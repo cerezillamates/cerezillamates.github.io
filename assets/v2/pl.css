@@ -185,7 +185,7 @@
 .pl-sis{margin:.6rem 0}
 
 /* método: lo esencial a la vista, la consulta plegada */
-.pl .pl-lead{font-size:1.08rem;line-height:1.55;border-left:4px solid var(--azul);padding:.2rem 0 .2rem .9rem;margin:.4rem 0 1rem;color:var(--tinta)}
+.pl .pl-lead{font-size:1.08rem;line-height:1.55;margin:.4rem 0 1rem;color:var(--tinta)}
 .pl details.pl-consulta{border:1px solid var(--linea);border-radius:6px;background:#fff;margin:1.2rem 0}
 .pl details.pl-consulta>summary{cursor:pointer;padding:.7rem .9rem;font-weight:700;color:var(--tinta);list-style:none;display:flex;gap:.6rem;align-items:baseline}
 .pl details.pl-consulta>summary::-webkit-details-marker{display:none}

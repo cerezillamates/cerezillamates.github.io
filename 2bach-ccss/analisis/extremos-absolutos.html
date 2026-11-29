@@ -21,7 +21,7 @@
 <meta property="og:description" content="Máximos y mínimos absolutos de una función en un intervalo cerrado para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: lista de candidatos, funciones a trozos, ejercicios de selectividad resueltos y autoevaluación.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261202">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261203">
 <script src="../../assets/v2/profe.js?v=20261123"></script>
 <script src="../../assets/v2/mates.js?v=20261127" defer></script>
 <script src="../../assets/v2/grafica.js?v=20261123" defer></script>
@@ -34,7 +34,7 @@
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button></div>
 </div></header>
 <div class="hoja">
-  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#metodo">Pasos</a></li><li><a href="#teoria">Teoría necesaria</a></li><li><a href="#ejemplos">Ejemplos resueltos</a></li><li><a href="#fallos">Errores frecuentes y consejos</a></li><li><a href="#entrenamiento">Ejercicios de aplicación</a></li><li><a href="#autoevaluacion">Autoevaluación</a></li><li><a href="#resumen">Resumen de fórmulas y conceptos</a></li></ol></div></nav></aside>
+  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#fallos">Ojo y trucos</a></li><li><a href="#metodo">Pasos</a></li><li><a href="#teoria">Teoría necesaria</a></li><li><a href="#ejemplos">Ejemplos resueltos</a></li><li><a href="#entrenamiento">Ejercicios de aplicación</a></li><li><a href="#autoevaluacion">Autoevaluación</a></li><li><a href="#resumen">Resumen de fórmulas y conceptos</a></li></ol></div></nav></aside>
   <main class="cuerpo" id="contenido">
 <header class="portada-pag">
   <p class="curso">Análisis, bloque C, apartado 3</p>
@@ -42,18 +42,22 @@
   <p class="entrada">«¿Cuándo fue máximo el beneficio y cuánto?», «¿cuál es la velocidad mínima del día?». En contexto, la función vive en un intervalo cerrado, y el valor más alto o más bajo puede estar en un extremo del intervalo, no solo donde <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f&#x27;=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span></span></span>.</p>
 </header>
 
+<section id="fallos" class="postit" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Los extremos del intervalo también son candidatos.</li><li>Un máximo relativo no es absoluto sin comparar.</li><li>Puntos frontera no derivables: candidatos.</li><li>Responde cuándo <b>y</b> cuánto, con unidades.</li></ul>
+  <h3>Truco</h3><ul><li>Tabla de candidatos con sus valores.</li><li>Si empatan, el extremo está en los dos.</li></ul>
+</section>
+
 <section id="metodo">
   <h2>Pasos</h2>
   <div class="recuadro metodo"><span class="tit">Extremos absolutos en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mopen">[</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">]</span></span></span></span></span></span></span>
     <ol>
-      <li><b>Continuidad en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mopen">[</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">]</span></span></span></span></span></span></b>, si es a trozos.</li>
-      <li><b>Deriva</b> y resuelve <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f&#x27;(x)=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span></span></span>. Quédate con las soluciones que estén dentro del intervalo (y del trozo).</li>
-      <li><b>Lista de candidatos:</b> esas soluciones, los puntos frontera y los dos extremos <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span></span></span></span> y <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathnormal">b</span></span></span></span></span></span>.</li>
-      <li><b>Calcula <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span></span> en cada candidato</b> y ordénalos en una tabla.</li>
-      <li><b>Concluye:</b> el mayor valor es el máximo absoluto y el menor, el mínimo absoluto. Di dónde se alcanzan y cuánto valen, con unidades.</li>
+      <li><b>Continuidad</b> en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mopen">[</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">]</span></span></span></span></span></span> si es a trozos.</li>
+      <li><b><span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f&#x27;(x)=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span></span></span></b> dentro del intervalo (y del trozo).</li>
+      <li><b>Candidatos:</b> esas soluciones, puntos frontera, <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span></span></span></span> y <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathnormal">b</span></span></span></span></span></span>.</li>
+      <li><b>Tabla</b> con <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span></span> en cada candidato.</li>
+      <li><b>Concluye:</b> dónde y cuánto, con unidades.</li>
     </ol></div>
   <p class="con-nota"><span class="nota roja" role="note">Si no comparas valores, no está justificado.</span>Un máximo relativo no tiene por qué ser el absoluto. Lo que lo demuestra es la tabla de valores.</p>
-  <span class="escribe">«La velocidad máxima del día es de 116 km/h, a las 16 horas, y la mínima de 44 km/h, a las 4 horas.»</span>
 </section>
 
 <section id="teoria">
@@ -158,18 +162,6 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   </article>
 </section>
 
-<section id="fallos">
-  <h2>Errores frecuentes y consejos</h2>
-  <div class="recuadro fallo"><span class="tit">Errores que cuestan nota</span>
-    <ul>
-      <li><b>Olvidar los extremos del intervalo.</b> En el apartado C del oro, el máximo está en el día 31.</li>
-      <li><b>Dar el máximo relativo como absoluto</b> sin comparar con los demás candidatos.</li>
-      <li><b>Olvidar los puntos frontera</b> donde la función no es derivable.</li>
-      <li><b>Responder solo el «cuándo» o solo el «cuánto».</b> Se piden los dos, con unidades.</li>
-      <li><b>Resolver la ecuación de la alerta en el trozo equivocado.</b> Mira antes en qué trozo puede alcanzarse el valor.</li>
-    </ul></div>
-  <div class="recuadro consejo"><span class="tit">Consejos para resolverlo</span><ul><li>Haz siempre una tabla con los candidatos y sus valores: es la justificación.</li><li>Si tienes la monotonía hecha, úsala para descartar candidatos, pero escribe la comparación.</li><li>Si dos candidatos empatan, el extremo se alcanza en los dos puntos.</li></ul></div>
-</section>
 
 <section id="entrenamiento">
   <h2>Ejercicios de aplicación</h2>
@@ -225,6 +217,11 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       <p class="porque">Cuándo y cuánto, con unidades y en el contexto.</p></li>
   </ol>
   <div class="marcador" aria-live="polite"></div>
+</section>
+
+<section id="en-el-examen">
+  <h2>En el examen</h2>
+  <span class="escribe">«La velocidad máxima del día es de 116 km/h, a las 16 horas, y la mínima de 44 km/h, a las 4 horas.»</span>
 </section>
 
 <section id="resumen">
