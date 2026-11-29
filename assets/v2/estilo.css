@@ -971,3 +971,9 @@ h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 .tpau-prio.p3{background:#f1f2f5;color:var(--tinta-2)}
 .chuleta.n2{font-size:.8em}.chuleta.n2 td{min-width:3.6em;padding:5px 4px}
 .mano .r:has(>.esquema),.mano .r:has(>.desliza){grid-template-columns:minmax(0,1fr)}.mano .r>.desliza,.mano .r>.esquema{grid-column:1/-1;margin:0 0 .25rem}
+.tpau-enun{border-left:0;background:none;padding:0}
+.tpau-prio{font-style:italic;font-weight:600;font-size:.92rem;font-family:inherit;line-height:inherit;vertical-align:baseline;text-transform:none;letter-spacing:0;padding:0;border-radius:0;background:none!important;margin-right:6px}
+.tpau-prio.p1{color:var(--rojo)}.tpau-prio.p2{color:var(--azul)}.tpau-prio.p3{color:var(--tinta-2)}
+.tpau-preg{border:0;border-radius:0;padding:0;background:none;color:var(--azul)}
+.tpau-preg:hover,.tpau-preg:focus-visible{text-decoration:underline}
+.tpau-ej,.tpau-final{border-top:1px solid var(--linea)}
