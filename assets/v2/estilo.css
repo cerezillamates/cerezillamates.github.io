@@ -937,3 +937,24 @@ details.niveles>summary{cursor:pointer;font:600 1rem var(--f-titulo);color:var(-
 .tpau-preg:hover,.tpau-preg:focus-visible{border-color:var(--azul);color:var(--azul)}
 .tpau-ayuda{font-size:.9rem;color:var(--tinta-2);margin:4px 0 0}
 .tpau-qp{font-weight:400;color:var(--tinta-2)}
+
+/* ---------- Selectividad dentro de cada subapartado de la teoría ---------- */
+.tpau-sub{margin:22px 0 34px;padding:14px 0 0;border-top:2px solid var(--tinta)}
+.tpau-ejtit{font:700 .8rem var(--f-titulo);letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-2);margin:0 0 6px}
+.tpau-sub>.ejemplo{margin-bottom:22px}
+.tpau-en-sub{margin:8px 0 0}
+.tpau-cabsub h4{margin:0;font:800 1.15rem var(--f-titulo)}
+.tpau-cabsub p{margin:2px 0 12px;font-size:.9rem;color:var(--tinta-2)}
+.tpau-ok{color:var(--verde)}
+.tpau-dos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:900px){.tpau-dos{grid-template-columns:1fr}}
+.tpau-col{margin:0 0 6px}
+.tpau-col span{color:var(--tinta-2);font-size:.88rem}
+.tpau-lista{margin:0 0 12px;padding-left:1.4em}
+.tpau-lista li{margin:0 0 6px;font-size:.92rem;line-height:1.35}
+.tpau-abre{all:unset;cursor:pointer;font-weight:700;color:var(--azul)}
+.tpau-abre:hover,.tpau-abre:focus-visible{text-decoration:underline}
+.tpau-otros{margin:4px 0 0;padding-left:1.2em}
+.tpau-en-sub .tpau-ej{margin-top:4px}
+.tpau-en-sub .tpau-ej,.tpau-en-sub .tpau-final{border-top:1px solid var(--linea)}
+.tpau-yaej{color:var(--verde);font-weight:700;font-size:.85rem}

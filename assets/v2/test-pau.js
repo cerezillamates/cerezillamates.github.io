@@ -74,13 +74,15 @@ const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGraf
 const caja = document.createElement("div");
 caja.className = "tpau";
 caja.innerHTML = `<p class="tpau-carga">Cargando los ejercicios de selectividad…</p>`;
+$$(".tpau-sub[data-s]").forEach(d => { const p = document.createElement("p"); p.className = "tpau-carga"; p.textContent = "Cargando los problemas de selectividad…"; d.appendChild(p); });
 const intro = sec.querySelector("h2 + p");
 const lista = sec.querySelector("ol.pau-sel");
 (lista || sec.lastElementChild).before(caja);
 
-const empieza = () => carga().then(monta).catch(() => { caja.innerHTML = `<p class="tpau-carga">No se han podido cargar los ejercicios. Están en la <a href="selectividad.html#lista">tabla con filtros</a>.</p>`; });
+const empieza = () => carga().then(monta).catch(err => { console.error("test-pau", err); caja.innerHTML = `<p class="tpau-carga">No se han podido cargar los ejercicios. Están en la <a href="selectividad.html#lista">tabla con filtros</a>.</p>`; });
 if(location.hash === "#selectividad" || !("IntersectionObserver" in window)) empieza();
-else { const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); empieza(); } }, {rootMargin:"1500px 0px"}); io.observe(sec); }
+else { const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); empieza(); } }, {rootMargin:"1500px 0px"});
+  io.observe(sec); $$(".tpau-sub").forEach(d => io.observe(d)); }
 
 function monta(){
   const P = window.PAU; if(!P) throw new Error("sin datos");
@@ -99,9 +101,12 @@ function monta(){
     if(/\\int/.test(x) && !r.some(k => ["integral definida","primitiva","área"].includes(k))) r.push(/\\int_/.test(x) ? "integral definida" : "primitiva");
     return e._p = r; };
   /* el menor grupo de ejercicios de un subtipo en el que sale todo lo que se pregunta en ese subtipo */
-  const cubre = xs => { const quedan = new Set(xs.flatMap(preguntas)), elegidos = [];
-    while(quedan.size){ let mejor = null, m = 0; xs.forEach(e => { const g = preguntas(e).filter(k => quedan.has(k)).length; if(g > m){ m = g; mejor = e; } });
-      if(!mejor) break; elegidos.push(mejor); preguntas(mejor).forEach(k => quedan.delete(k)); }
+  /* un problema tipo = qué te preguntan + qué función es (racional, con raíz, a trozos, con contexto…) */
+  const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
+  const rasgos = e => preguntas(e).concat(funcion(e).map(t => "f:" + t));
+  const cubre = xs => { const quedan = new Set(xs.flatMap(rasgos)), elegidos = [];
+    while(quedan.size){ let mejor = null, m = 0; xs.forEach(e => { const g = rasgos(e).filter(k => quedan.has(k)).length; if(g > m){ m = g; mejor = e; } });
+      if(!mejor) break; elegidos.push(mejor); rasgos(mejor).forEach(k => quedan.delete(k)); }
     return elegidos.length ? elegidos : xs.slice(0, 1); };
   const AP = new Map(); APUNTES.forEach(x => { if(x.n && !AP.has(x.n)) AP.set(x.n, x); });
   const valor = e => (e.sol || AP.has(e.n) ? 0 : 2) + (e.c === "Andalucía" ? 0 : 1);   // primero los resueltos y los de Andalucía
@@ -131,130 +136,174 @@ function monta(){
   const noEntra = s => /no entra/i.test(s || ""), noEsteAno = s => /^Plantear/i.test(s || "");
 
   if(lista) lista.hidden = true;
-  if(intro) intro.innerHTML = `Todos los ejercicios de la PAU de este apartado (2017-2026, de todas las comunidades), ordenados por tipos. Son los mismos que en la <a href="selectividad.html?a=${aps[0]}#lista">tabla con filtros</a>.`;
+  const subs = $$(".tpau-sub[data-s]");
+  if(intro) intro.innerHTML = subs.length
+    ? `Para repasar el apartado entero, con los ejercicios de todos los subapartados mezclados. Cada subapartado de la teoría tiene sus propios problemas tipo.`
+    : `Todos los ejercicios de la PAU de este apartado (2017-2026, de todas las comunidades), ordenados por tipos. Son los mismos que en la <a href="selectividad.html?a=${aps[0]}#lista">tabla con filtros</a>.`;
 
-  /* ---------- estado ---------- */
-  let HECHOS = new Set(lee(HECHOS_CLAVE) || []);
+  /* ---------- estado común ---------- */
   const est = Object.assign({bien:[], repasar:[]}, lee(CLAVE) || {});
   const guardaEst = () => guarda(CLAVE, {bien:est.bien, repasar:est.repasar});
-  let cola = [], i = 0, modo = "";
+  const arriba = el => { const r = el.getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .6) el.scrollIntoView({block:"start"}); };
+  const etiquetaPreg = e => (funcion(e).length ? ` <span class="tpau-qp">· ${esc(funcion(e).join(", "))}</span>` : "") + (preguntas(e).length ? ` <span class="tpau-qp">· te preguntan: ${esc(preguntas(e).join(", "))}</span>` : "");
+  const titulo = e => e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y}`;
 
-  /* ---------- portada del test: los tipos ---------- */
-  function portada(){
-    const filas = TIPOS.map((t, k) => {
+  /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
+  function corredor(caja, alSalir){
+    let cola = [], i = 0, nombre = "";
+    function pinta(){
+      if(i >= cola.length) return final();
+      const e = cola[i], t = tipoDe(e);
+      const ap = e.suelto ? e.ap : AP.get(e.n);
+      const solAp = ap && ap.sol ? `<div class="tpau-solap"><p class="tpau-nota">Resuelto en los apuntes (${esc(ap.origen)}):</p>${ap.b !== e.b && !e.suelto ? `<div class="tpau-enunap">${ap.b}</div>` : ""}${ap.sol}</div>` : "";
+      const sol = e.sol
+        ? `<article class="hojaex">${e.sol}</article>${solAp ? `<details class="tpau-mas"><summary>Cómo se resuelve en los apuntes</summary>${solAp}</details>` : ""}`
+        : solAp || `<p class="tpau-sinsol">Este ejercicio no está resuelto a mano en la web.</p>`;
+      const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
+      const aviso = noEntra(t.s) ? `<p class="recuadro aviso">Este tipo no entra en la PAU de Andalucía; está para que lo conozcas.</p>`
+        : noEsteAno(t.s) ? `<p class="recuadro aviso">Plantear la función a partir del enunciado no entra en 2026-27.</p>` : "";
+      const enlace = e.suelto ? (e.base ? `<a class="tpau-n" href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.base}">el ejercicio entero: nº ${e.base} en la tabla</a>` : "")
+        : `<a class="tpau-n" href="selectividad.html#e${e.n}" target="_blank" rel="noopener">nº ${e.n} en la tabla</a>`;
+      caja.innerHTML = `
+        <div class="tpau-ej" tabindex="-1">
+          <div class="tpau-cab"><p class="tpau-donde"><b>${esc(nombre || nombreTipo(t))}</b>${etiquetaPreg(e)}</p><p class="tpau-pos">${i+1} / ${cola.length}</p></div>
+          <div class="tpau-barra" aria-hidden="true"><span style="width:${100*i/cola.length}%"></span></div>
+          ${aviso}
+          <p class="tpau-origen">${titulo(e)}${e.suelto ? "" : ` <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span>`} ${enlace}</p>
+          <div class="tpau-enun pau-enun">${e.b}</div>
+          <div class="tpau-acc">
+            <button type="button" class="boton azul" data-acc="ver">Ver la solución</button>
+            <button type="button" class="boton fino" data-acc="saltar">${i+1 < cola.length ? "Siguiente" : "Terminar"}</button>
+            ${i ? `<button type="button" class="boton fino" data-acc="atras">Anterior</button>` : ""}
+            <button type="button" class="boton fino" data-acc="salir">Volver</button>
+          </div>
+          <div class="tpau-sol" hidden>
+            ${sol}${otro ? `<p>${otro}</p>` : ""}
+            <p class="tpau-pregunta">¿Te ha salido?</p>
+            <div class="tpau-acc">
+              <button type="button" class="boton tpau-bien" data-acc="bien">Me ha salido</button>
+              <button type="button" class="boton tpau-mal" data-acc="mal">Lo tengo que repasar</button>
+            </div>
+          </div>
+        </div>`;
+      compone(caja);
+    }
+    function final(){
+      const bien = cola.filter(e => est.bien.includes(e.n)), mal = cola.filter(e => est.repasar.includes(e.n));
+      caja.innerHTML = `
+        <div class="tpau-final" tabindex="-1">
+          <p class="tpau-donde"><b>Terminado</b></p>
+          <p>Te han salido <b>${bien.length}</b> de ${cola.length}.${mal.length ? ` Tienes que repasar ${mal.length}:` : ""}</p>
+          ${mal.length ? `<ul class="tpau-repasa">${mal.map(e => `<li>${titulo(e)}</li>`).join("")}</ul>` : ""}
+          <div class="tpau-acc">
+            ${mal.length ? `<button type="button" class="boton azul" data-acc="repetir">Repetir los que tengo que repasar</button>` : ""}
+            <button type="button" class="boton fino" data-acc="salir">Volver</button>
+          </div>
+        </div>`;
+    }
+    function marca(bien){
+      const n = cola[i].n;
+      est.bien = est.bien.filter(x => x !== n); est.repasar = est.repasar.filter(x => x !== n);
+      (bien ? est.bien : est.repasar).push(n); guardaEst();
+      if(bien && typeof n === "number"){ const H = new Set(lee(HECHOS_CLAVE) || []); H.add(n); guarda(HECHOS_CLAVE, [...H]); }
+      i++; pinta(); arriba(caja);
+    }
+    caja.addEventListener("click", ev => {
+      const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
+      const acc = b.dataset.acc;
+      if(acc === "ver"){ const s = $(".tpau-sol", caja); s.hidden = false; b.hidden = true; s.scrollIntoView({block:"nearest"}); $(".tpau-bien", caja).focus({preventScroll:true}); }
+      else if(acc === "saltar"){ i++; pinta(); arriba(caja); }
+      else if(acc === "atras"){ i = Math.max(0, i-1); pinta(); arriba(caja); }
+      else if(acc === "bien") marca(true);
+      else if(acc === "mal") marca(false);
+      else if(acc === "repetir"){ cola = cola.filter(e => est.repasar.includes(e.n)); i = 0; pinta(); arriba(caja); }
+      else if(acc === "salir"){ cola = []; alSalir(); arriba(caja); }
+    });
+    return { empieza(xs, desde, nom){ cola = xs; i = desde || 0; nombre = nom || ""; pinta(); arriba(caja); const ej = $(".tpau-ej", caja); if(ej) ej.focus({preventScroll:true}); } };
+  }
+
+  /* ---------- un subapartado de la teoría: sus problemas tipo y todos sus ejercicios ---------- */
+  subs.forEach(div => {
+    const a = +div.dataset.a, s = div.dataset.s;
+    const t = TIPOS.find(x => x.a === a && x.s === s); if(!t) return;
+    const viejo = div.querySelector(".pau-enlace"); if(viejo) viejo.hidden = true;
+    $$(".tpau-carga", div).forEach(x => x.remove());
+    const zona = document.createElement("div"); zona.className = "tpau tpau-en-sub"; div.appendChild(zona);
+    const tipos = cubre(t.ex);
+    /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
+    const delEjemplo = new Set();
+    $$(".ejemplo", div).forEach(art => { const o = art.textContent.slice(0, 400).toLowerCase();
+      t.ex.forEach(e => { if(o.includes(String(e.y)) && o.includes(e.c.split(/[ .]/)[0].toLowerCase().slice(0, 6))) delEjemplo.add(e.n); }); });
+    const run = corredor(zona, portadaSub);
+    function portadaSub(){
+      const cnt = {}; t.ex.forEach(e => preguntas(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
       const hechos = t.ex.filter(e => est.bien.includes(e.n)).length;
+      zona.innerHTML = `
+        <div class="tpau-cabsub"><h4>Selectividad: ${esc(s)}</h4>
+          <p>${t.ex.length} ejercicios de la PAU${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
+        <div class="tpau-dos">
+          <div>
+            <p class="tpau-col"><b>En clase: los problemas tipo</b> <span>(${tipos.length}, sin repetir: entre todos sale cada pregunta y cada tipo de función)</span></p>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li><button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${delEjemplo.has(e.n) ? ` <span class="tpau-yaej">· es el ejemplo resuelto de arriba</span>` : ""}</li>`).join("")}</ol>
+            <button type="button" class="boton azul" data-ir="clase">Hacerlos uno detrás de otro</button>
+          </div>
+          <div>
+            <p class="tpau-col"><b>En casa: practica</b> <span>(todos los de este subapartado)</span></p>
+            <div class="tpau-acc">
+              <button type="button" class="boton fino" data-ir="casa">Todos (${t.ex.length})</button>
+              ${t.ex.some(e => est.repasar.includes(e.n)) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
+            </div>
+            <p class="tpau-o">O solo los que te preguntan…</p>
+            <div class="tpau-pregs">${PREG.map(([q]) => q).filter(q => cnt[q]).map(q => `<button type="button" class="tpau-preg" data-q="${esc(q)}">${esc(q)} <small>${cnt[q]}</small></button>`).join("")}</div>
+          </div>
+        </div>`;
+    }
+    zona.addEventListener("click", ev => {
+      const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
+      if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`);
+      else if(b.dataset.ir === "casa") run.empieza(t.ex, 0, s);
+      else if(b.dataset.ir === "repasar") run.empieza(t.ex.filter(e => est.repasar.includes(e.n)), 0, `${s}: para repasar`);
+      else if(b.classList.contains("tpau-abre")) run.empieza(tipos, +b.dataset.k, `${s}: problemas tipo`);
+      else if(b.classList.contains("tpau-preg")) run.empieza(t.ex.filter(e => preguntas(e).includes(b.dataset.q)), 0, `${s}: te preguntan ${b.dataset.q}`);
+    });
+    portadaSub(); compone(zona);
+  });
+
+  /* ---------- la sección del final: el apartado entero ---------- */
+  const runG = corredor(caja, portada);
+  function portada(){
+    const nRep = est.repasar.filter(n => TODOS.some(e => e.n === n)).length;
+    const lista = subs.length ? "" : TIPOS.map((t, k) => {
       const cnt = {}; t.ex.forEach(e => preguntas(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
       const chips = PREG.map(([q]) => q).filter(q => cnt[q]).map(q => `<button type="button" class="tpau-preg" data-k="${k}" data-q="${esc(q)}">${esc(q)} <small>${cnt[q]}</small></button>`).join("");
       const aviso = noEntra(t.s) ? ` <span class="tpau-aviso">no entra en Andalucía</span>` : noEsteAno(t.s) ? ` <span class="tpau-aviso">no entra en 2026-27</span>` : "";
       return `<li><button type="button" class="tpau-tipo" data-k="${k}"><span class="tpau-nom">${esc(nombreTipo(t))}</span>${aviso}</button>
-        <span class="tpau-cuenta">${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}${hechos ? ` · <b>${hechos} ${hechos === 1 ? "me ha salido" : "me han salido"}</b>` : ""}</span>
+        <span class="tpau-cuenta">${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}</span>
         ${t.a ? `<a class="tpau-tabla" href="${enlaceTabla(t)}">en la tabla</a>` : ""}
-        ${chips ? `<div class="tpau-pregs"><span>Qué te preguntan:</span> ${chips}</div>` : ""}</li>`;
-    }).join("");
-    const nRep = est.repasar.filter(n => TODOS.some(e => e.n === n)).length;
+        ${chips ? `<div class="tpau-pregs"><span>Qué te preguntan:</span> ${chips}</div>` : ""}</li>`; }).join("");
+    const extra = subs.length && TIPOS.some(t => !subs.some(d => +d.dataset.a === t.a && d.dataset.s === t.s))
+      ? `<p class="tpau-o">Subtipos que no tienen subapartado en la teoría:</p><ul class="tpau-otros">${TIPOS.map((t, k) => subs.some(d => +d.dataset.a === t.a && d.dataset.s === t.s) ? "" : `<li><button type="button" class="tpau-tipo" data-k="${k}">${esc(nombreTipo(t))}</button> <span class="tpau-cuenta">${t.ex.length}</span></li>`).join("")}</ul>` : "";
     caja.innerHTML = `
       <div class="tpau-portada">
-        <p class="tpau-resumen"><b>${TODOS.length} ejercicios</b> de ${TIPOS.length} ${TIPOS.length === 1 ? "tipo" : "tipos"}. ${TODOS.filter(e => e.sol || e.suelto || AP.has(e.n)).length} resueltos en la web; el resto, con la solución de otro profe.</p>
+        <p class="tpau-resumen"><b>${TODOS.length} ejercicios</b> de ${TIPOS.length} ${TIPOS.length === 1 ? "subtipo" : "subtipos"}.</p>
         <div class="tpau-empezar">
           <button type="button" class="boton azul" data-modo="tipos">Todos los problemas tipo (${NTIPOS})</button>
-          <button type="button" class="boton fino" data-modo="uno">Uno de cada subtipo (${TIPOS.length})</button>
-          <button type="button" class="boton fino" data-modo="todos">Todos, tipo a tipo (${TODOS.length})</button>
+          <button type="button" class="boton fino" data-modo="azar">10 al azar</button>
+          <button type="button" class="boton fino" data-modo="todos">Todos (${TODOS.length})</button>
           ${nRep ? `<button type="button" class="boton fino" data-modo="repasar">Los que tengo que repasar (${nRep})</button>` : ""}
         </div>
-        <p class="tpau-ayuda">«Todos los problemas tipo» elige, en cada subtipo, los ejercicios justos para que salga todo lo que se pregunta en él.</p>
-        <p class="tpau-o">O elige un subtipo, o dentro de él lo que te preguntan:</p>
-        <ol class="tpau-tipos">${filas}</ol>
+        ${lista ? `<p class="tpau-o">O elige un subtipo, o dentro de él lo que te preguntan:</p><ol class="tpau-tipos">${lista}</ol>` : extra}
       </div>`;
   }
-
-  /* ---------- un ejercicio ---------- */
-  function pinta(){
-    if(i >= cola.length) return final();
-    const e = cola[i], t = tipoDe(e), k = TIPOS.indexOf(t);
-    const ap = e.suelto ? e.ap : AP.get(e.n);
-    const solAp = ap && ap.sol ? `<div class="tpau-solap"><p class="tpau-nota">Resuelto en los apuntes (${esc(ap.origen)}):</p>${ap.b !== e.b && !e.suelto ? `<div class="tpau-enunap">${ap.b}</div>` : ""}${ap.sol}</div>` : "";
-    const sol = e.sol
-      ? `<article class="hojaex">${e.sol}</article>${solAp ? `<details class="tpau-mas"><summary>Cómo se resuelve en los apuntes</summary>${solAp}</details>` : ""}`
-      : solAp || `<p class="tpau-sinsol">Este ejercicio no está resuelto a mano en la web.</p>`;
-    const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
-    const aviso = noEntra(t.s) ? `<p class="recuadro aviso">Este tipo no entra en la PAU de Andalucía; está para que lo conozcas.</p>`
-      : noEsteAno(t.s) ? `<p class="recuadro aviso">Plantear la función a partir del enunciado no entra en 2026-27.</p>` : "";
-    caja.innerHTML = `
-      <div class="tpau-ej" tabindex="-1">
-        <div class="tpau-cab">
-          <p class="tpau-donde">Subtipo ${k+1} de ${TIPOS.length} · <b>${esc(nombreTipo(t))}</b>${preguntas(e).length ? ` <span class="tpau-qp">· te preguntan: ${esc(preguntas(e).join(", "))}</span>` : ""}</p>
-          <p class="tpau-pos">${i+1} / ${cola.length}</p>
-        </div>
-        <div class="tpau-barra" aria-hidden="true"><span style="width:${100*i/cola.length}%"></span></div>
-        ${aviso}
-        <p class="tpau-origen">${e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span>`}
-          ${e.suelto ? (e.base ? `<a class="tpau-n" href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.base}">el ejercicio entero: nº ${e.base} en la tabla</a>` : "") : `<a class="tpau-n" href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.n}">nº ${e.n} en la tabla</a>`}</p>
-        <div class="tpau-enun pau-enun">${e.b}</div>
-        <div class="tpau-acc">
-          <button type="button" class="boton azul" data-acc="ver">Ver la solución</button>
-          <button type="button" class="boton fino" data-acc="saltar">Saltar</button>
-          ${i ? `<button type="button" class="boton fino" data-acc="atras">Anterior</button>` : ""}
-          <button type="button" class="boton fino" data-acc="salir">Salir del test</button>
-        </div>
-        <div class="tpau-sol" hidden>
-          ${sol}${otro ? `<p>${otro}</p>` : ""}
-          <p class="tpau-pregunta">¿Te ha salido?</p>
-          <div class="tpau-acc">
-            <button type="button" class="boton tpau-bien" data-acc="bien">Me ha salido</button>
-            <button type="button" class="boton tpau-mal" data-acc="mal">Lo tengo que repasar</button>
-          </div>
-        </div>
-      </div>`;
-    compone(caja);
-  }
-
-  function final(){
-    const bien = cola.filter(e => est.bien.includes(e.n)), mal = cola.filter(e => est.repasar.includes(e.n));
-    caja.innerHTML = `
-      <div class="tpau-final" tabindex="-1">
-        <p class="tpau-donde"><b>Test terminado</b></p>
-        <p>Te han salido <b>${bien.length}</b> de ${cola.length}.${mal.length ? ` Tienes que repasar ${mal.length}:` : ""}</p>
-        ${mal.length ? `<ul class="tpau-repasa">${mal.map(e => `<li>${esc(nombreTipo(tipoDe(e)))}: ${esc(e.c)}${e.suelto ? "" : ` · ${esc(e.cv)} ${e.y} <a href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.n}">nº ${e.n}</a>`}</li>`).join("")}</ul>` : ""}
-        <div class="tpau-acc">
-          ${mal.length ? `<button type="button" class="boton azul" data-modo="repasar">Repetir los que tengo que repasar</button>` : ""}
-          <button type="button" class="boton fino" data-acc="salir">Volver a los tipos</button>
-        </div>
-      </div>`;
-    $(".tpau-final", caja).focus({preventScroll:true});
-  }
-
-  const arriba = () => { const r = caja.getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .6) caja.scrollIntoView({block:"start"}); };
-  function inicia(m, k, q){
-    modo = m;
-    if(m === "uno") cola = TIPOS.map(t => t.ex[0]);
-    else if(m === "tipos") cola = TIPOS.flatMap(t => cubre(t.ex));
-    else if(m === "preg") cola = TIPOS[k].ex.filter(e => preguntas(e).includes(q));
-    else if(m === "todos") cola = TODOS.slice();
-    else if(m === "tipo") cola = TIPOS[k].ex.slice();
-    else cola = TODOS.filter(e => est.repasar.includes(e.n));
-    i = 0; pinta(); arriba(); const ej = $(".tpau-ej", caja); if(ej) ej.focus({preventScroll:true});
-  }
-  function marca(bien){
-    const n = cola[i].n;
-    est.bien = est.bien.filter(x => x !== n); est.repasar = est.repasar.filter(x => x !== n);
-    (bien ? est.bien : est.repasar).push(n); guardaEst();
-    HECHOS = new Set(lee(HECHOS_CLAVE) || []);
-    if(bien && typeof n === "number"){ HECHOS.add(n); guarda(HECHOS_CLAVE, [...HECHOS]); }
-    i++; pinta(); arriba();
-  }
-
   caja.addEventListener("click", ev => {
-    const b = ev.target.closest("button"); if(!b) return;
-    if(b.dataset.modo) return inicia(b.dataset.modo);
-    if(b.classList.contains("tpau-tipo")) return inicia("tipo", +b.dataset.k);
-    if(b.classList.contains("tpau-preg")) return inicia("preg", +b.dataset.k, b.dataset.q);
-    const acc = b.dataset.acc;
-    if(acc === "ver"){ const s = $(".tpau-sol", caja); s.hidden = false; b.hidden = true; const sl = $('[data-acc="saltar"]', caja); if(sl) sl.textContent = "Siguiente sin marcar"; s.scrollIntoView({block:"nearest"}); $(".tpau-bien", caja).focus({preventScroll:true}); }
-    else if(acc === "saltar"){ i++; pinta(); arriba(); }
-    else if(acc === "atras"){ i = Math.max(0, i-1); pinta(); arriba(); }
-    else if(acc === "bien") marca(true);
-    else if(acc === "mal") marca(false);
-    else if(acc === "salir"){ portada(); arriba(); }
+    const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
+    const m = b.dataset.modo;
+    if(m === "tipos") runG.empieza(TIPOS.flatMap(t => cubre(t.ex)), 0, "Problemas tipo de todo el apartado");
+    else if(m === "todos") runG.empieza(TODOS.slice(), 0, "");
+    else if(m === "azar") runG.empieza(TODOS.slice().sort(() => Math.random() - .5).slice(0, 10), 0, "Repaso al azar");
+    else if(m === "repasar") runG.empieza(TODOS.filter(e => est.repasar.includes(e.n)), 0, "Para repasar");
+    else if(b.classList.contains("tpau-tipo")) runG.empieza(TIPOS[+b.dataset.k].ex, 0, "");
+    else if(b.classList.contains("tpau-preg")) runG.empieza(TIPOS[+b.dataset.k].ex.filter(e => preguntas(e).includes(b.dataset.q)), 0, "");
   });
   portada();
 }
