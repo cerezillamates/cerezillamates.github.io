@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261130c")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130e").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261130d")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130f").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -194,6 +194,7 @@ function monta(){
       const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
       const aviso = (avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : "")
         + (e.av ? `<p class="recuadro aviso">${esc(e.av)}</p>` : "")
+        + (e.t10 ? `<p class="recuadro aviso"><b>Dónde está la trampa:</b> ${esc(e.t10)}</p>` : "")
         + (e.roto ? `<p class="recuadro aviso">El enunciado de este ejercicio se copió mal del examen: compruébalo en la solución en PDF.</p>` : "");
       const enlace = e.suelto ? (e.base ? `<a class="tpau-n" href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.base}">el ejercicio entero: nº ${e.base} en la tabla</a>` : "")
         : `<a class="tpau-n" href="selectividad.html#e${e.n}" target="_blank" rel="noopener">nº ${e.n} en la tabla</a>`;
@@ -306,7 +307,11 @@ function monta(){
     const candidatos = t.ex.filter(e => !ya.includes(e) && typeof e.n === "number");
     const explica = noEntra(t.s) || noEsteAno(t.s) || !candidatos.length ? null : candidatos.slice().sort((x, y) => nota(y) - nota(x) || y.y - x.y)[0];
     if(explica) explica._prio = 0;
-    const tipos = (explica ? [explica] : []).concat(prioriza(cubre(t.ex, fijos, explica ? ya.concat([explica]) : ya), t.ex, t.s)).concat(posibles);
+    const base = (explica ? [explica] : []).concat(prioriza(cubre(t.ex, fijos, explica ? ya.concat([explica]) : ya), t.ex, t.s));
+    /* los del «Repaso para el 10» de este subtipo que no estén ya: al final, como difíciles, con su trampa */
+    const dificiles = t.ex.filter(e => e.t10 && !base.includes(e) && !ya.includes(e) && !noEntra(t.s));
+    dificiles.forEach(e => e._prio = 4);
+    const tipos = base.concat(dificiles).concat(posibles);
     (window.PAU_ELEGIDOS = window.PAU_ELEGIDOS || {})[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n);
     /* ejemplos de la PAU que no hacen falta en clase (los que no son de la PAU no se muestran) */
     const extras = fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
@@ -327,7 +332,7 @@ function monta(){
           <div>
             ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
             <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"><span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}</li>`).join("")}</ol>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"><span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
             ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
             ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
             ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}
