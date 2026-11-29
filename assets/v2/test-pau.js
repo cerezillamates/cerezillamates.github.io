@@ -224,8 +224,10 @@ function monta(){
 
   /* ---------- un subapartado de la teoría: sus problemas tipo y todos sus ejercicios ---------- */
   subs.forEach(div => {
-    const a = +div.dataset.a, s = div.dataset.s;
-    const t = TIPOS.find(x => x.a === a && x.s === s); if(!t) return;
+    const a = +div.dataset.a, s0 = div.dataset.s || null;
+    const t = TIPOS.find(x => x.a === a && x.s === s0); if(!t) return;
+    const s = s0 || APT[a];
+    const conTitulo = div.previousElementSibling && div.previousElementSibling.classList.contains("tpau-h3");
     const viejo = div.querySelector(".pau-enlace"); if(viejo) viejo.hidden = true;
     $$(".tpau-carga", div).forEach(x => x.remove());
     const zona = document.createElement("div"); zona.className = "tpau tpau-en-sub"; div.appendChild(zona);
@@ -239,7 +241,7 @@ function monta(){
       const cnt = {}; t.ex.forEach(e => preguntas(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
       const hechos = t.ex.filter(e => est.bien.includes(e.n)).length;
       zona.innerHTML = `
-        <div class="tpau-cabsub"><h4>Selectividad: ${esc(s)}</h4>
+        <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU de este tipo" : `Selectividad: ${esc(s)}`}</h4>
           <p>${t.ex.length} ejercicios de la PAU${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
         <div class="tpau-dos">
           <div>
@@ -281,8 +283,8 @@ function monta(){
         <span class="tpau-cuenta">${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}</span>
         ${t.a ? `<a class="tpau-tabla" href="${enlaceTabla(t)}">en la tabla</a>` : ""}
         ${chips ? `<div class="tpau-pregs"><span>Qué te preguntan:</span> ${chips}</div>` : ""}</li>`; }).join("");
-    const extra = subs.length && TIPOS.some(t => !subs.some(d => +d.dataset.a === t.a && d.dataset.s === t.s))
-      ? `<p class="tpau-o">Subtipos que no tienen subapartado en la teoría:</p><ul class="tpau-otros">${TIPOS.map((t, k) => subs.some(d => +d.dataset.a === t.a && d.dataset.s === t.s) ? "" : `<li><button type="button" class="tpau-tipo" data-k="${k}">${esc(nombreTipo(t))}</button> <span class="tpau-cuenta">${t.ex.length}</span></li>`).join("")}</ul>` : "";
+    const extra = subs.length && TIPOS.some(t => !subs.some(d => +d.dataset.a === t.a && (d.dataset.s || null) === t.s))
+      ? `<p class="tpau-o">Subtipos que no tienen subapartado en la teoría:</p><ul class="tpau-otros">${TIPOS.map((t, k) => subs.some(d => +d.dataset.a === t.a && (d.dataset.s || null) === t.s) ? "" : `<li><button type="button" class="tpau-tipo" data-k="${k}">${esc(nombreTipo(t))}</button> <span class="tpau-cuenta">${t.ex.length}</span></li>`).join("")}</ul>` : "";
     caja.innerHTML = `
       <div class="tpau-portada">
         <p class="tpau-resumen"><b>${TODOS.length} ejercicios</b> de ${TIPOS.length} ${TIPOS.length === 1 ? "subtipo" : "subtipos"}.</p>

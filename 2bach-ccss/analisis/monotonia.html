@@ -21,11 +21,11 @@
 <meta property="og:description" content="Crecimiento, decrecimiento y extremos relativos con la derivada para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: tabla de signos, funciones a trozos, ejercicios de selectividad resueltos y autoevaluación.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261211">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261212">
 <script src="../../assets/v2/profe.js?v=20261123"></script>
 <script src="../../assets/v2/mates.js?v=20261127" defer></script>
 <script src="../../assets/v2/grafica.js?v=20261123" defer></script>
-<script src="../../assets/v2/test-pau.js?v=20261129c" defer></script>
+<script src="../../assets/v2/test-pau.js?v=20261129d" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -35,7 +35,7 @@
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button></div>
 </div></header>
 <div class="hoja">
-  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#fallos">Ojo y trucos</a></li><li><a href="#metodo">Pasos</a></li><li><a href="#teoria">Teoría necesaria</a></li><li><a href="#ejemplos">Ejemplos resueltos</a></li><li><a href="#selectividad">Selectividad</a></li><li><a href="#entrenamiento">Ejercicios de aplicación</a></li><li><a href="#autoevaluacion">Autoevaluación</a></li><li><a href="#resumen">Resumen de fórmulas y conceptos</a></li></ol></div></nav></aside>
+  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#fallos">Ojo y trucos</a></li><li><a href="#metodo">Pasos</a></li><li><a href="#teoria">Teoría necesaria</a></li><li><a href="#ejemplos">Problemas tipo de la PAU</a></li><li><a href="#selectividad">Selectividad</a></li><li><a href="#entrenamiento">Ejercicios de aplicación</a></li><li><a href="#autoevaluacion">Autoevaluación</a></li><li><a href="#resumen">Resumen de fórmulas y conceptos</a></li></ol></div></nav></aside>
   <main class="cuerpo" id="contenido">
 <div class="cabeza-postit">
 <header class="portada-pag">
@@ -80,9 +80,14 @@
 </section>
 
 <section id="ejemplos">
-  <h2>Ejemplos resueltos</h2>
-
-  <article class="ejemplo" id="ej-polinomio">
+  <h2>Problemas tipo de la PAU</h2>
+  <p class="tpau-intro">Un subapartado por cada tipo de ejercicio que sale en la PAU. En cada uno, el ejemplo resuelto paso a paso (si lo hay), los problemas tipo para hacer en clase y todos los ejercicios para practicar en casa.</p>
+  <h3 id="tipo-1" class="tpau-h3">Monotonía, extremos y gráfica</h3>
+  <div class="tpau-sub" data-a="7" data-s="Monotonía, extremos y gráfica"></div>
+  <h3 id="tipo-2" class="tpau-h3">Monotonía y extremos</h3>
+  <div class="tpau-sub" data-a="7" data-s="Monotonía y extremos">
+<p class="tpau-ejtit">Ejemplo resuelto paso a paso</p>
+<article class="ejemplo" id="ej-polinomio">
     <header><h3>Una cúbica</h3><span class="fuente">Andalucía, PEvAU junio 2019, opción A, ejercicio 2, apartado b</span></header>
     <div class="enunciado">
       <p>Estudie la monotonía de la función <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>9</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f(x)=x^3-9x+2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">9</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span></span></span></span></span></span>. <span class="tenue">(El enunciado pide también la curvatura, que se trabaja en el apartado C4.)</span></p>
@@ -442,7 +447,8 @@ c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">)</span></span></span></span></span></span></span>. <a class="a-hoja" href="examenes-c.html#jun2019">Así queda escrito en la hoja del examen</a></div>
   </article>
 
-  <article class="ejemplo" id="ej-glucosa">
+<p class="tpau-ejtit">Ejemplo resuelto paso a paso</p>
+<article class="ejemplo" id="ej-glucosa">
     <header><h3>La glucosa de un paciente</h3><span class="fuente">Andalucía, PAU ordinaria 2025, ejercicio 3</span></header>
     <div class="enunciado">
       <p>A un paciente con diabetes se le monitoriza durante un día completo, suministrándole un medicamento a mediodía. La cantidad de glucosa en sangre (mg/dl) en cada instante <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span></span></span></span> (horas) es</p>
@@ -496,6 +502,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     </div>
     <div class="respuesta"><b>Respuesta.</b> a) De las 0 a las 6 horas y de las 20 a las 24 horas. b) El nivel más alto, 330 mg/dl, a las 6 horas; el más bajo, 90 mg/dl, a las 0 horas. c) A las 17 horas y a las 23 horas. <a class="a-hoja" href="examenes-c.html#glucosa">Así queda escrito en la hoja del examen</a></div>
   </article>
+</div>
 </section>
 
 
