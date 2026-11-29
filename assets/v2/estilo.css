@@ -191,9 +191,16 @@ kbd{font:600 .85em var(--f-texto);border:1px solid var(--cuadro-fuerte);border-b
 .escribe::before{content:"En el examen escribe";display:block;font:700 .82rem var(--f-titulo);color:var(--azul);margin-bottom:2px}
 
 /* ---------- Tablas ---------- */
-.tabla{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:.98rem;font-variant-numeric:tabular-nums}
-.tabla th,.tabla td{border-bottom:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}
-.tabla th{font:700 .9rem var(--f-titulo);border-bottom:1.5px solid var(--tinta)}
+/* Sin rayas: cada dato en su casilla de color pastel, como fichas de estudio */
+.tabla{width:calc(100% + 12px);border-collapse:separate;border-spacing:6px;margin:6px -6px 14px;font-size:.98rem;font-variant-numeric:tabular-nums}
+.tabla th,.tabla td{border:0;padding:10px 14px;text-align:left;vertical-align:middle}
+.tabla th{font:600 .82rem var(--f-titulo);color:var(--tinta-2);padding:0 14px 0;letter-spacing:.01em}
+.tabla td{background:#fbf6e8;border-radius:10px}
+.tabla td:first-child{background:#e9eefb;font-weight:600;color:#26335c}
+.tabla tr:nth-child(4n+2) td:first-child{background:#e6f3ea;color:#1f4a2c}
+.tabla tr:nth-child(4n+3) td:first-child{background:#fbe9e7;color:#6b2a22}
+.tabla tr:nth-child(4n+4) td:first-child{background:#f1e9f8;color:#46285e}
+.tabla tr.grupo th{color:var(--tinta);font-size:.95rem;padding-top:12px}
 .tabla td.c,.tabla th.c{text-align:center}
 .desliza{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
@@ -428,8 +435,8 @@ details.sol>summary{padding:6px 0}
 /* Tablas de dos o tres columnas con texto: apiladas en móvil */
 @media (max-width:600px){
   .tabla.apila thead{display:none}
-  .tabla.apila tr{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--linea)}
-  .tabla.apila td{border:0;padding:0}
+  .tabla.apila tr{display:grid;gap:4px;padding:6px 0}
+  .tabla.apila td{border:0}
   .tabla.apila td:first-child{font-weight:700}
 }
 /* ====== Ronda 3 ====== */
