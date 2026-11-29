@@ -51,7 +51,7 @@ const basicos = [];
 });
 { const h = sec.querySelector("h2"); if(h) h.textContent = "Ejercicios de selectividad";
   const a = document.querySelector('.hilo a[href="#selectividad"]'); if(a) a.textContent = "Ejercicios de selectividad"; }
-if(basicos.length){
+if(false && basicos.length){
   const d = document.createElement("details"); d.className = "niveles tpau-basicos";
   d.innerHTML = `<summary>Para empezar: ejercicios básicos y medios (${basicos.length}), no son de la PAU</summary><ol class="ejercicios"></ol>`;
   basicos.forEach(li => d.querySelector("ol").appendChild(li));
@@ -100,14 +100,15 @@ function monta(){
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
   const rasgos = e => preguntas(e).concat(funcion(e).map(t => "f:" + t));
   /* primero con los enunciados bien copiados; los mal copiados solo si traen algo que no sale en ningún otro */
-  const cubre = (todos, fijos = []) => { const quedan = new Set(todos.flatMap(rasgos)), elegidos = fijos.slice();
-    fijos.forEach(e => rasgos(e).forEach(k => quedan.delete(k)));
-    const voraz = xs => { while(quedan.size){ let mejor = null, m = 0; xs.forEach(e => { const g = rasgos(e).filter(k => quedan.has(k)).length; if(g > m){ m = g; mejor = e; } });
-      if(!mejor) break; elegidos.push(mejor); rasgos(mejor).forEach(k => quedan.delete(k)); } };
+  /* «En clase»: el menor grupo de ejercicios en el que sale todo lo que se pregunta en el subtipo, sin repetir.
+     Un ejemplo resuelto solo entra si hace falta; a igualdad, se prefiere el ejemplo (ya está resuelto paso a paso). */
+  const cubre = (todos, ejemplos = []) => { const quedan = new Set(todos.flatMap(rasgos)), elegidos = [];
+    const voraz = xs => { while(quedan.size){ let mejor = null, m = 0;
+        xs.forEach(e => { const g = rasgos(e).filter(k => quedan.has(k)).length; if(g > m || (g === m && g > 0 && ejemplos.includes(e) && !ejemplos.includes(mejor))){ m = g; mejor = e; } });
+        if(!mejor) break; elegidos.push(mejor); rasgos(mejor).forEach(k => quedan.delete(k)); } };
     voraz(todos.filter(e => !e.roto)); voraz(todos.filter(e => e.roto));
-    /* sin repetir: se quita cualquier ejercicio cuyo tipo ya sale entero en los demás (primero los que no son ejemplo) */
     const sobra = e => { const otros = new Set(elegidos.filter(x => x !== e).flatMap(rasgos)); return rasgos(e).every(k => otros.has(k)); };
-    [...elegidos.filter(e => !fijos.includes(e)).reverse(), ...fijos.slice().reverse()].forEach(e => { if(elegidos.length > 1 && sobra(e)) elegidos.splice(elegidos.indexOf(e), 1); });
+    [...elegidos.filter(e => !ejemplos.includes(e)).reverse(), ...elegidos.filter(e => ejemplos.includes(e)).reverse()].forEach(e => { if(elegidos.length > 1 && sobra(e)) elegidos.splice(elegidos.indexOf(e), 1); });
     return elegidos.length ? elegidos : todos.slice(0, 1); };
   const AP = new Map(); APUNTES.forEach(x => { if(x.n && !AP.has(x.n)) AP.set(x.n, x); });
   const valor = e => (e.sol || AP.has(e.n) ? 0 : 2) + (e.c === "Andalucía" ? 0 : 1);   // primero los resueltos y los de Andalucía
@@ -265,7 +266,8 @@ function monta(){
       if(ex){ EJ.set(n, art); fijos.push(ex); }
       else { const h = art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
     });
-    const tipos = pseudo.concat(cubre(t.ex, fijos));
+    const tipos = cubre(t.ex, fijos);
+    const extras = fijos.filter(e => !tipos.includes(e));   // ejemplos de la PAU de este subtipo que no hacen falta en clase
     /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
     const delEjemplo = new Set(fijos.map(e => e.n).concat(pseudo.map(e => e.n)));
     const run = corredor(zona, portadaSub);
@@ -282,6 +284,7 @@ function monta(){
             <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
             <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}"><button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}</li>`).join("")}</ol>
             <button type="button" class="boton azul" data-ir="clase">Empezar</button>
+            ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}
           </div>
           <div>
             <p class="tpau-col"><b>En casa</b></p>
@@ -299,6 +302,7 @@ function monta(){
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`);
       else if(b.dataset.ir === "casa") run.empieza(t.ex, 0, s);
       else if(b.dataset.ir === "repasar") run.empieza(t.ex.filter(e => est.repasar.includes(e.n)), 0, `${s}: para repasar`);
+      else if(b.dataset.x !== undefined) run.empieza([extras[+b.dataset.x]], 0, `${s}: ejemplo resuelto`);
       else if(b.classList.contains("tpau-abre")) run.empieza(tipos, +b.dataset.k, `${s}: problemas tipo`);
       else if(b.classList.contains("tpau-preg")) run.empieza(t.ex.filter(e => preguntas(e).includes(b.dataset.q)), 0, `${s}: te preguntan ${b.dataset.q}`);
     });
