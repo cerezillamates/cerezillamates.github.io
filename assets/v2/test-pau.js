@@ -64,7 +64,7 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261129c")
+    window.PAU ? null : script("pau/datos.js?v=20261129e")
   ]);
   return cargando;
 }
@@ -91,23 +91,20 @@ function monta(){
   const entra = e => !e.ne && (Array.isArray(REGLA) ? REGLA.includes(e.a) : REGLA.test(palabras(e.b)));
   const aps = Array.isArray(REGLA) ? REGLA : [...new Set(P.ex.filter(entra).map(e => e.a))].sort((a,b) => a-b);
   /* segunda clasificación dentro de cada subtipo: qué te preguntan */
-  const PREG = [["dominio",/dominio/],["cortes con los ejes",/corte|puntos? de intersecci[oó]n con los ejes/],["signo",/signo|positiv|negativ|p[eé]rdidas/],["límites",/l[ií]mite|tiende|a largo plazo|con el paso del tiempo|se estabiliza/],
-    ["continuidad",/continu/],["derivabilidad",/derivab/],["asíntotas",/as[ií]ntot/],["recta tangente",/tangente/],["monotonía",/crec|decrec|monoton|aumenta|disminuye/],
-    ["máximos y mínimos",/m[aá]xim|m[ií]nim|extremo|[oó]ptim/],["curvatura",/curvatura|c[oó]ncav|convex|inflexi/],["gráfica",/represent|esbo[zc]|dibuj|traz[ae] la gr/],["recorrido",/recorrido|imagen de la funci/],
-    ["parámetros",/par[aá]metro|valor(es)? de (las constantes |los n[uú]meros )?[abckm]\b|calcul\w* [abck] y|halla\w* [abck] y|determin\w* [abck] y/],["primitiva",/primitiva|integral indefinida/],["integral definida",/integral definida|calcul\w* la integral|eval[uú]a la integral/],["área",/[aá]rea|recinto|superficie/]];
-  const preguntas = e => { if(e._p) return e._p; const t = palabras(e.b), x = (e.b.match(/\$[^$]*\$/g) || []).join(" ");
-    const r = PREG.filter(([, re]) => re.test(t)).map(([k]) => k);
-    if(/\\lim/.test(x) && !r.includes("límites")) r.push("límites");
-    if(/\\int/.test(x) && !r.some(k => ["integral definida","primitiva","área"].includes(k))) r.push(/\\int_/.test(x) ? "integral definida" : "primitiva");
-    return e._p = r; };
+  /* qué te preguntan: las letras de la profesora (campo L), las mismas que en la tabla con filtros */
+  const LET = P.letras || {};
+  const PREG = Object.keys(LET).map(l => [LET[l].toLowerCase(), l]);
+  const preguntas = e => (e.L || []).filter(l => LET[l]).map(l => LET[l].toLowerCase());
   /* el menor grupo de ejercicios de un subtipo en el que sale todo lo que se pregunta en ese subtipo */
   /* un problema tipo = qué te preguntan + qué función es (racional, con raíz, a trozos, con contexto…) */
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
   const rasgos = e => preguntas(e).concat(funcion(e).map(t => "f:" + t));
-  const cubre = xs => { const quedan = new Set(xs.flatMap(rasgos)), elegidos = [];
-    while(quedan.size){ let mejor = null, m = 0; xs.forEach(e => { const g = rasgos(e).filter(k => quedan.has(k)).length; if(g > m){ m = g; mejor = e; } });
-      if(!mejor) break; elegidos.push(mejor); rasgos(mejor).forEach(k => quedan.delete(k)); }
-    return elegidos.length ? elegidos : xs.slice(0, 1); };
+  /* primero con los enunciados bien copiados; los mal copiados solo si traen algo que no sale en ningún otro */
+  const cubre = todos => { const quedan = new Set(todos.flatMap(rasgos)), elegidos = [];
+    const voraz = xs => { while(quedan.size){ let mejor = null, m = 0; xs.forEach(e => { const g = rasgos(e).filter(k => quedan.has(k)).length; if(g > m){ m = g; mejor = e; } });
+      if(!mejor) break; elegidos.push(mejor); rasgos(mejor).forEach(k => quedan.delete(k)); } };
+    voraz(todos.filter(e => !e.roto)); voraz(todos.filter(e => e.roto));
+    return elegidos.length ? elegidos : todos.slice(0, 1); };
   const AP = new Map(); APUNTES.forEach(x => { if(x.n && !AP.has(x.n)) AP.set(x.n, x); });
   const valor = e => (e.sol || AP.has(e.n) ? 0 : 2) + (e.c === "Andalucía" ? 0 : 1);   // primero los resueltos y los de Andalucía
   const porRecientes = (x, y) => valor(x) - valor(y) || y.y - x.y || x.n - y.n;
@@ -133,12 +130,15 @@ function monta(){
   const nombreTipo = t => t.s === null ? APT[t.a] : (varios && t.a ? `${APT[t.a]} · ` : "") + t.s;
   const tipoDe = e => e.suelto ? TIPOS[TIPOS.length-1] : TIPOS.find(t => t.a === e.a && (t.s === null || t.s === e.s));
   const enlaceTabla = t => !t.a ? "" : `selectividad.html?a=${t.a}${t.s === null ? "" : `&s=${encodeURIComponent(t.s)}`}#lista`;
-  const noEntra = s => /no entra/i.test(s || ""), noEsteAno = s => /^Plantear/i.test(s || "");
+  const noEntra = s => /\(no entran?( en Andalucía)?\)$/i.test(s || ""), noEsteAno = s => /^Plantear/i.test(s || ""), sinGrafica = s => /no entra representarla/i.test(s || "");
+  const avisoTipo = s => noEntra(s) ? "Este tipo no entra en la PAU de Andalucía; está para que lo conozcas."
+    : noEsteAno(s) ? "Plantear la función a partir del enunciado no entra en 2026-27; está por si entra otros años."
+    : sinGrafica(s) ? "En este tipo no entra representar la gráfica (denominador de grado 2); el resto de preguntas, sí." : "";
 
   if(lista) lista.hidden = true;
   const subs = $$(".tpau-sub[data-s]");
   if(intro) intro.innerHTML = subs.length
-    ? `Para repasar el apartado entero, con los ejercicios de todos los subapartados mezclados. Cada subapartado de la teoría tiene sus propios problemas tipo.`
+    ? `Repaso de todo el apartado.`
     : `Todos los ejercicios de la PAU de este apartado (2017-2026, de todas las comunidades), ordenados por tipos. Son los mismos que en la <a href="selectividad.html?a=${aps[0]}#lista">tabla con filtros</a>.`;
 
   /* ---------- estado común ---------- */
@@ -160,8 +160,9 @@ function monta(){
         ? `<article class="hojaex">${e.sol}</article>${solAp ? `<details class="tpau-mas"><summary>Cómo se resuelve en los apuntes</summary>${solAp}</details>` : ""}`
         : solAp || `<p class="tpau-sinsol">Este ejercicio no está resuelto a mano en la web.</p>`;
       const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
-      const aviso = noEntra(t.s) ? `<p class="recuadro aviso">Este tipo no entra en la PAU de Andalucía; está para que lo conozcas.</p>`
-        : noEsteAno(t.s) ? `<p class="recuadro aviso">Plantear la función a partir del enunciado no entra en 2026-27.</p>` : "";
+      const aviso = (avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : "")
+        + (e.av ? `<p class="recuadro aviso">${esc(e.av)}</p>` : "")
+        + (e.roto ? `<p class="recuadro aviso">El enunciado de este ejercicio se copió mal del examen: compruébalo en la solución en PDF.</p>` : "");
       const enlace = e.suelto ? (e.base ? `<a class="tpau-n" href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.base}">el ejercicio entero: nº ${e.base} en la tabla</a>` : "")
         : `<a class="tpau-n" href="selectividad.html#e${e.n}" target="_blank" rel="noopener">nº ${e.n} en la tabla</a>`;
       caja.innerHTML = `
@@ -205,7 +206,7 @@ function monta(){
       const n = cola[i].n;
       est.bien = est.bien.filter(x => x !== n); est.repasar = est.repasar.filter(x => x !== n);
       (bien ? est.bien : est.repasar).push(n); guardaEst();
-      if(bien && typeof n === "number"){ const H = new Set(lee(HECHOS_CLAVE) || []); H.add(n); guarda(HECHOS_CLAVE, [...H]); }
+      if(typeof n === "number"){ const H = new Set(lee(HECHOS_CLAVE) || []); if(bien) H.add(n); else H.delete(n); guarda(HECHOS_CLAVE, [...H]); }
       i++; pinta(); arriba(caja);
     }
     caja.addEventListener("click", ev => {
@@ -225,7 +226,8 @@ function monta(){
   /* ---------- un subapartado de la teoría: sus problemas tipo y todos sus ejercicios ---------- */
   subs.forEach(div => {
     const a = +div.dataset.a, s0 = div.dataset.s || null;
-    const t = TIPOS.find(x => x.a === a && x.s === s0); if(!t) return;
+    const t = TIPOS.find(x => x.a === a && x.s === s0);
+    if(!t){ $$(".tpau-carga", div).forEach(x => x.textContent = "No hay ejercicios de la PAU de este tipo."); return; }
     const s = s0 || APT[a];
     const conTitulo = div.previousElementSibling && div.previousElementSibling.classList.contains("tpau-h3");
     const viejo = div.querySelector(".pau-enlace"); if(viejo) viejo.hidden = true;
@@ -233,29 +235,29 @@ function monta(){
     const zona = document.createElement("div"); zona.className = "tpau tpau-en-sub"; div.appendChild(zona);
     const tipos = cubre(t.ex);
     /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
-    const delEjemplo = new Set();
-    $$(".ejemplo", div).forEach(art => { const o = art.textContent.slice(0, 400).toLowerCase();
-      t.ex.forEach(e => { if(o.includes(String(e.y)) && o.includes(e.c.split(/[ .]/)[0].toLowerCase().slice(0, 6))) delEjemplo.add(e.n); }); });
+    const delEjemplo = new Set($$(".ejemplo[data-n]", div).map(art => +art.dataset.n));
     const run = corredor(zona, portadaSub);
     function portadaSub(){
       const cnt = {}; t.ex.forEach(e => preguntas(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
-      const hechos = t.ex.filter(e => est.bien.includes(e.n)).length;
+      const H = new Set(lee(HECHOS_CLAVE) || []);
+      const hechos = t.ex.filter(e => est.bien.includes(e.n) || H.has(e.n)).length;
       zona.innerHTML = `
-        <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU de este tipo" : `Selectividad: ${esc(s)}`}</h4>
-          <p>${t.ex.length} ejercicios de la PAU${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
+        <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU" : `Ejercicios de la PAU: ${esc(s)}`}</h4>
+          <p>${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
         <div class="tpau-dos">
           <div>
-            <p class="tpau-col"><b>En clase: los problemas tipo</b> <span>(${tipos.length}, sin repetir: entre todos sale cada pregunta y cada tipo de función)</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li><button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${delEjemplo.has(e.n) ? ` <span class="tpau-yaej">· es el ejemplo resuelto de arriba</span>` : ""}</li>`).join("")}</ol>
-            <button type="button" class="boton azul" data-ir="clase">Hacerlos uno detrás de otro</button>
+            ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
+            <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li><button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) ? ` <span class="tpau-yaej">· es el ejemplo resuelto</span>` : ""}</li>`).join("")}</ol>
+            <button type="button" class="boton azul" data-ir="clase">Empezar</button>
           </div>
           <div>
-            <p class="tpau-col"><b>En casa: practica</b> <span>(todos los de este subapartado)</span></p>
+            <p class="tpau-col"><b>En casa</b></p>
             <div class="tpau-acc">
               <button type="button" class="boton fino" data-ir="casa">Todos (${t.ex.length})</button>
               ${t.ex.some(e => est.repasar.includes(e.n)) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
             </div>
-            <p class="tpau-o">O solo los que te preguntan…</p>
+            <p class="tpau-o">Solo los que preguntan…</p>
             <div class="tpau-pregs">${PREG.map(([q]) => q).filter(q => cnt[q]).map(q => `<button type="button" class="tpau-preg" data-q="${esc(q)}">${esc(q)} <small>${cnt[q]}</small></button>`).join("")}</div>
           </div>
         </div>`;
@@ -284,17 +286,17 @@ function monta(){
         ${t.a ? `<a class="tpau-tabla" href="${enlaceTabla(t)}">en la tabla</a>` : ""}
         ${chips ? `<div class="tpau-pregs"><span>Qué te preguntan:</span> ${chips}</div>` : ""}</li>`; }).join("");
     const extra = subs.length && TIPOS.some(t => !subs.some(d => +d.dataset.a === t.a && (d.dataset.s || null) === t.s))
-      ? `<p class="tpau-o">Subtipos que no tienen subapartado en la teoría:</p><ul class="tpau-otros">${TIPOS.map((t, k) => subs.some(d => +d.dataset.a === t.a && (d.dataset.s || null) === t.s) ? "" : `<li><button type="button" class="tpau-tipo" data-k="${k}">${esc(nombreTipo(t))}</button> <span class="tpau-cuenta">${t.ex.length}</span></li>`).join("")}</ul>` : "";
+      ? `<p class="tpau-o">Además:</p><ul class="tpau-otros">${TIPOS.map((t, k) => subs.some(d => +d.dataset.a === t.a && (d.dataset.s || null) === t.s) ? "" : `<li><button type="button" class="tpau-tipo" data-k="${k}">${esc(nombreTipo(t))}</button> <span class="tpau-cuenta">${t.ex.length}</span></li>`).join("")}</ul>` : "";
     caja.innerHTML = `
       <div class="tpau-portada">
-        <p class="tpau-resumen"><b>${TODOS.length} ejercicios</b> de ${TIPOS.length} ${TIPOS.length === 1 ? "subtipo" : "subtipos"}.</p>
+        <p class="tpau-resumen"><b>${TODOS.length} ejercicios</b>.</p>
         <div class="tpau-empezar">
           <button type="button" class="boton azul" data-modo="tipos">Todos los problemas tipo (${NTIPOS})</button>
           <button type="button" class="boton fino" data-modo="azar">10 al azar</button>
           <button type="button" class="boton fino" data-modo="todos">Todos (${TODOS.length})</button>
           ${nRep ? `<button type="button" class="boton fino" data-modo="repasar">Los que tengo que repasar (${nRep})</button>` : ""}
         </div>
-        ${lista ? `<p class="tpau-o">O elige un subtipo, o dentro de él lo que te preguntan:</p><ol class="tpau-tipos">${lista}</ol>` : extra}
+        ${lista ? `<p class="tpau-o">Por tipos:</p><ol class="tpau-tipos">${lista}</ol>` : extra}
       </div>`;
   }
   caja.addEventListener("click", ev => {
