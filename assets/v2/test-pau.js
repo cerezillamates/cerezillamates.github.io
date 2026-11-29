@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261130b")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130c").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261130c")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130e").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -299,9 +299,9 @@ function monta(){
       c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:"", f:[], L:[], ap:{origen:"apuntes de clase", b:x.b, sol:x.sol}}));
     posibles.forEach(e => e._prio = 3);
     const ya = t.ex.filter(e => !e.suelto && yaHecho(e));
-    /* el ejercicio para explicar el subapartado: el de más nivel y el más completo (lo más típico del subtipo y lo que más pregunta) */
+    /* el ejercicio para explicar el subapartado: primero los de 2026; entre ellos, el de más nivel y el más completo (lo más típico del subtipo y lo que más pregunta) */
     const frec = {}; t.ex.forEach(e => rasgos(e).forEach(k => frec[k] = (frec[k] || 0) + 1));
-    const nota = e => (e.lv || 0) * 2 + (e.roto ? -6 : 0) + (e.c === "Andalucía" ? 1 : 0) + (e.y >= 2023 ? .3 : 0)
+    const nota = e => (e.y === 2026 ? 10 : 0) + (e.lv || 0) * 2 + (e.roto ? -6 : 0) + (e.c === "Andalucía" ? 1 : 0) + (e.y >= 2023 ? .3 : 0)
       + rasgos(e).reduce((s, k) => s + frec[k] / t.ex.length, 0) + rasgos(e).length * .3;
     const candidatos = t.ex.filter(e => !ya.includes(e) && typeof e.n === "number");
     const explica = noEntra(t.s) || noEsteAno(t.s) || !candidatos.length ? null : candidatos.slice().sort((x, y) => nota(y) - nota(x) || y.y - x.y)[0];
