@@ -879,3 +879,12 @@ body.pizarra .cabeza-postit>.pinchado h3{break-before:column;margin-top:0}
 body.pizarra .cabeza-postit>.pinchado li{break-inside:avoid}
 body.pizarra #metodo>h2{margin-bottom:8px}
 body.pizarra .recuadro.metodo ol>li{margin:.35em 0}
+/* Ejercicios de selectividad dentro de cada apartado */
+.pau-sel>li{margin-bottom:22px}
+.pau-sel .pau-sub{display:inline-block;font:600 .78rem var(--f-titulo);color:#5b6b8c;background:#eef3fb;border-radius:999px;padding:1px 9px;margin-left:4px}
+.pau-sel .pau-b p{margin:.35em 0}
+.pau-sel .mano .r{display:block}
+.pau-sel .mano .r>p{overflow-x:auto;overflow-y:hidden}
+.pau-sel .mano .anota{position:static;display:block;margin:0 0 6px}
+details.niveles{margin:18px 0}
+details.niveles>summary{cursor:pointer;font:600 1rem var(--f-titulo);color:var(--azul)}
