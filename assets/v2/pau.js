@@ -197,7 +197,7 @@ function arranca(){
   opts($("#f-a"), [["","Todos"],["F","Funciones y derivadas (1-14)"],["I","Integrales (15-19)"], ...Object.keys(APT).map(a => [a, `${a}. ${APT[a]}`])]);
   const enAp = (e, a) => !a || (a==="F" ? FUN(e.a) : a==="I" ? !FUN(e.a) : e.a === +a);
   const subtipos = () => { const a = $("#f-a").value; const unico = a && a !== "F" && a !== "I";
-    const ss = unico ? [...new Set(EX.filter(e => enAp(e,a)).map(e => e.s).filter(Boolean))] : [];
+    const ss = unico ? ((window.PAU.subtipos||{})[a] || [...new Set(EX.filter(e => enAp(e,a)).map(e => e.s).filter(Boolean))]) : [];
     opts($("#f-s2"), [["", unico ? "Todos" : "Elige antes un apartado"], ...ss.map(s => [s,s])]); $("#f-s2").disabled = !unico; };
   subtipos();
   opts($("#f-t"), [["","Cualquier cosa"], ...Object.keys(LET).map(l => [l, `${l} · ${LET[l]}`])]);
