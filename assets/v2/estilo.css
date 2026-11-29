@@ -847,13 +847,31 @@ details.ej[open]>summary{margin-bottom:4px}
 .tipos-pau tr.grupo th{padding-top:16px;font-size:.95rem}
 .tipos-pau td:last-child{white-space:nowrap}
 /* Pósit de errores y trucos, pinchado arriba al inicio de cada apartado */
-.postit{position:relative;background:#fff3a6;color:#3b3200;padding:26px 26px 16px;margin:6px 0 30px;max-width:640px;box-shadow:0 8px 18px rgba(0,0,0,.13),0 1px 0 rgba(0,0,0,.05);transform:rotate(-.7deg);border-radius:2px 2px 4px 14px/2px 2px 4px 6px}
-.postit::before{content:"";position:absolute;top:-10px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a80 0,#e53935 45%,#9b1c1c 100%);box-shadow:0 3px 4px rgba(0,0,0,.35)}
-.postit::after{content:"";position:absolute;top:8px;left:50%;width:3px;height:9px;margin-left:-1px;background:rgba(0,0,0,.18);border-radius:2px}
-.postit h2,.postit h3{font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;margin:0 0 6px;color:#b3261e;border:0;padding:0}
-.postit h3{color:#2e7d32;margin-top:12px}
-.postit ul{margin:0;padding-left:1.15em}
-.postit li{margin:3px 0;line-height:1.4}
-.postit li::marker{color:#b3261e}
-.postit h3+ul li::marker{color:#2e7d32}
-.postit .katex{color:inherit}
+.pinchado{position:relative;background:#fff3a6;color:#3b3200;padding:26px 26px 16px;margin:6px 0 30px;max-width:640px;box-shadow:0 8px 18px rgba(0,0,0,.13),0 1px 0 rgba(0,0,0,.05);transform:rotate(-.7deg);border-radius:2px 2px 4px 14px/2px 2px 4px 6px}
+.pinchado::before{content:"";position:absolute;top:-10px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a80 0,#e53935 45%,#9b1c1c 100%);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.pinchado::after{content:"";position:absolute;top:8px;left:50%;width:3px;height:9px;margin-left:-1px;background:rgba(0,0,0,.18);border-radius:2px}
+.pinchado h2,.pinchado h3{font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;margin:0 0 6px;color:#b3261e;border:0;padding:0}
+.pinchado h3{color:#2e7d32;margin-top:12px}
+.pinchado ul{margin:0;padding-left:1.15em}
+.pinchado li{margin:3px 0;line-height:1.4}
+.pinchado li::marker{color:#b3261e}
+.pinchado h3+ul li::marker{color:#2e7d32}
+.pinchado .katex{color:inherit}
+/* Título y pósit en la misma fila: el pósit es para repasar, no para leer en clase */
+.cabeza-postit{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;align-items:start;max-width:calc(var(--texto) + 300px)}
+.cabeza-postit>.portada-pag{max-width:none}
+.cabeza-postit>.pinchado{margin:40px 0 0;align-self:start;padding:20px 18px 12px;font-size:.84rem;max-width:none;transform:rotate(1.2deg)}
+.cabeza-postit>.pinchado h2,.cabeza-postit>.pinchado h3{font-size:1.35rem}
+.cabeza-postit>.pinchado li{margin:2px 0;line-height:1.32}
+@media (max-width:900px){.cabeza-postit{grid-template-columns:minmax(0,1fr)}.cabeza-postit>.pinchado{margin:0 0 24px;max-width:520px}}
+body.pizarra .cabeza-postit{max-width:min(96vw,1300px);grid-template-columns:minmax(0,1fr) 300px}
+body.pizarra .cabeza-postit>.portada-pag{padding:18px 0 6px}
+body.pizarra .cabeza-postit .entrada{display:none}
+body.pizarra .cabeza-postit>.pinchado{font-size:.62em;margin-top:18px}
+body.pizarra #metodo{padding-top:8px}
+body.pizarra .cabeza-postit{grid-template-columns:minmax(0,1fr) 560px;gap:30px}
+body.pizarra .cabeza-postit>.pinchado{column-count:2;column-gap:26px;padding:18px 20px 10px}
+body.pizarra .cabeza-postit>.pinchado h3{break-before:column;margin-top:0}
+body.pizarra .cabeza-postit>.pinchado li{break-inside:avoid}
+body.pizarra #metodo>h2{margin-bottom:8px}
+body.pizarra .recuadro.metodo ol>li{margin:.35em 0}
