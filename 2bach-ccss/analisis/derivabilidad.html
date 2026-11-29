@@ -21,11 +21,11 @@
 <meta property="og:description" content="Derivabilidad de funciones a trozos para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: derivadas laterales, relación con la continuidad, método, ejercicios de selectividad resueltos y autoevaluación.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261210">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261212">
 <script src="../../assets/v2/profe.js?v=20261123"></script>
 <script src="../../assets/v2/mates.js?v=20261127" defer></script>
 <script src="../../assets/v2/grafica.js?v=20261123" defer></script>
-<script src="../../assets/v2/test-pau.js?v=20261129b" defer></script>
+<script src="../../assets/v2/test-pau.js?v=20261129d" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -35,7 +35,7 @@
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button></div>
 </div></header>
 <div class="hoja">
-  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#fallos">Ojo y trucos</a></li><li><a href="#metodo">Pasos</a></li><li><a href="#teoria">Teoría necesaria</a></li><li><a href="#ejemplos">Ejemplos resueltos</a></li><li><a href="#selectividad">Selectividad</a></li><li><a href="#entrenamiento">Ejercicios de aplicación</a></li><li><a href="#autoevaluacion">Autoevaluación</a></li><li><a href="#resumen">Resumen de fórmulas y conceptos</a></li></ol></div></nav></aside>
+  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#fallos">Ojo y trucos</a></li><li><a href="#metodo">Pasos</a></li><li><a href="#teoria">Teoría necesaria</a></li><li><a href="#ejemplos">Problemas tipo de la PAU</a></li><li><a href="#selectividad">Selectividad</a></li><li><a href="#entrenamiento">Ejercicios de aplicación</a></li><li><a href="#autoevaluacion">Autoevaluación</a></li><li><a href="#resumen">Resumen de fórmulas y conceptos</a></li></ol></div></nav></aside>
   <main class="cuerpo" id="contenido">
 <div class="cabeza-postit">
 <header class="portada-pag">
@@ -83,9 +83,12 @@
 </section>
 
 <section id="ejemplos">
-  <h2>Ejemplos resueltos</h2>
-
-  <article class="ejemplo" id="ej-almazara">
+  <h2>Problemas tipo de la PAU</h2>
+  <p class="tpau-intro">Un subapartado por cada tipo de ejercicio que sale en la PAU. En cada uno, el ejemplo resuelto paso a paso (si lo hay), los problemas tipo para hacer en clase y todos los ejercicios para practicar en casa.</p>
+  <h3 id="tipo-1" class="tpau-h3">Continuidad y derivabilidad: funciones a trozos</h3>
+  <div class="tpau-sub" data-a="2" data-s="">
+<p class="tpau-ejtit">Ejemplo resuelto paso a paso</p>
+<article class="ejemplo" id="ej-almazara">
     <header><h3>La almazara</h3><span class="fuente">Andalucía, PEvAU septiembre 2018, opción B, ejercicio 2</span></header>
     <div class="enunciado">
       <p>El beneficio, en miles de euros, que ha obtenido una almazara a lo largo de 50 años viene dado por</p>
@@ -119,7 +122,8 @@
       <span class="escribe">«En el año 40 el beneficio cambia bruscamente su tendencia: venía bajando y empieza a subir.»</span>
   </article>
 
-  <article class="ejemplo" id="ej-covid">
+<p class="tpau-ejtit">Ejemplo resuelto paso a paso</p>
+<article class="ejemplo" id="ej-covid">
     <header><h3>Los diagnósticos por PCR</h3><span class="fuente">Andalucía, PEvAU extraordinaria 2021, ejercicio 4</span></header>
     <div class="enunciado">
       <p>El número de diagnosticados por PCR en Andalucía, en miles de personas, se aproxima por</p>
@@ -147,7 +151,8 @@
     <div class="respuesta"><b>Respuesta.</b> a) Continua en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0,2</mn><mo separator="true">;</mo><mtext> </mtext><mn>10</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0{,}2;\,10]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mopen">[</span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">2</span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">10</span><span class="mclose">]</span></span></span></span></span></span> y derivable salvo en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1,8</mn></mrow><annotation encoding="application/x-tex">t=1{,}8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">8</span></span></span></span></span></span> y <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">t=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">5</span></span></span></span></span></span>. b) El máximo se alcanza en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>8,3</mn></mrow><annotation encoding="application/x-tex">t=8{,}3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">8</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">3</span></span></span></span></span></span> meses, con 5 825 diagnosticados. <a class="a-hoja" href="examenes-b.html#covid">Así queda escrito en la hoja del examen</a></div>
   </article>
 
-  <article class="ejemplo" id="ej-trinidad">
+<p class="tpau-ejtit">Ejemplo resuelto paso a paso</p>
+<article class="ejemplo" id="ej-trinidad">
     <header><h3>El fondo de inversión de Trinidad</h3><span class="fuente">Andalucía, extraordinaria 2025, ejercicio 3</span></header>
     <div class="enunciado">
       <p>Trinidad deposita 5000 € en un fondo y el capital final tras <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span></span></span></span> años es</p>
@@ -172,6 +177,29 @@
     </div>
     <div class="respuesta"><b>Respuesta.</b> a) 3 años y medio. b) 565,03 €. c) Continua en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[0,+\infty)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">+</span><span class="mord">∞</span><span class="mclose">)</span></span></span></span></span></span>; derivable en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0,1</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[0{,}1)\cup(1,+\infty)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mopen">[</span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">+</span><span class="mord">∞</span><span class="mclose">)</span></span></span></span></span></span>. d) Crece en todo su dominio. <a class="a-hoja" href="examenes-b.html#trinidad">Así queda escrito en la hoja del examen</a></div>
   </article>
+</div>
+  <h3 id="tipo-2" class="tpau-h3">Continuidad y derivabilidad con parámetros</h3>
+  <div class="tpau-sub" data-a="3" data-s=""></div>
+  <h3 id="tipo-3" class="tpau-h3">Recta tangente</h3>
+  <div class="tpau-sub" data-a="6" data-s=""></div>
+  <h3 id="tipo-4" class="tpau-h3">Monotonía, extremos y curvatura (a trozos)</h3>
+  <div class="tpau-sub" data-a="7" data-s=""></div>
+  <h3 id="tipo-5" class="tpau-h3">Extremos absolutos en un intervalo cerrado</h3>
+  <div class="tpau-sub" data-a="8" data-s=""></div>
+  <h3 id="tipo-6" class="tpau-h3">Problemas: cúbicas y grado 4</h3>
+  <div class="tpau-sub" data-a="10" data-s=""></div>
+  <h3 id="tipo-7" class="tpau-h3">Problemas: racionales</h3>
+  <div class="tpau-sub" data-a="11" data-s=""></div>
+  <h3 id="tipo-8" class="tpau-h3">Problemas: exponenciales, logarítmicas y radicales</h3>
+  <div class="tpau-sub" data-a="12" data-s=""></div>
+  <h3 id="tipo-9" class="tpau-h3">Primitivas</h3>
+  <div class="tpau-sub" data-a="15" data-s=""></div>
+  <h3 id="tipo-10" class="tpau-h3">Integral definida. Regla de Barrow</h3>
+  <div class="tpau-sub" data-a="16" data-s=""></div>
+  <h3 id="tipo-11" class="tpau-h3">Área bajo una curva</h3>
+  <div class="tpau-sub" data-a="17" data-s=""></div>
+  <h3 id="tipo-12" class="tpau-h3">Integrales y áreas a trozos</h3>
+  <div class="tpau-sub" data-a="19" data-s=""></div>
 </section>
 
 
