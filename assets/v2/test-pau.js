@@ -33,12 +33,16 @@ const PUNTOS = ["", "•", "••", "•••"], NIVEL = ["", "Básico", "Medi
 /* ---------- «Ejercicios de aplicación» y «Ejercicios de examen» se funden con Selectividad ----------
    Los ejercicios de la PAU que había en esas secciones (con su solución de los apuntes) pasan al test;
    los básicos y medios que no son de la PAU se quedan plegados al final. El HTML no se toca. */
-const APUNTES = [];
+const APUNTES = [], POSIBLES = [];
 const basicos = [];
 ["entrenamiento", "pau"].forEach(id => {
   const s = document.getElementById(id); if(!s) return;
   $$("ol.ejercicios > li", s).forEach(li => {
     const o = li.querySelector(".origen");
+    if(!o && li.dataset.posible){ const c = li.cloneNode(true); const det = c.querySelector("details.sol"); let sol = "";
+      if(det){ const sm = det.querySelector("summary"); if(sm) sm.remove(); sol = det.innerHTML; det.remove(); }
+      c.querySelectorAll(".nivel").forEach(x => x.remove());
+      POSIBLES.push({s: li.dataset.posible, tema: li.dataset.tema || "", b: c.innerHTML.trim(), sol}); return; }
     if(!o){ basicos.push(li); return; }
     const c = li.cloneNode(true);
     const det = c.querySelector("details.sol"); let sol = "";
@@ -266,8 +270,11 @@ function monta(){
       if(ex){ EJ.set(n, art); fijos.push(ex); }
       else { const h = art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
     });
-    const tipos = cubre(t.ex, fijos);
-    const extras = fijos.filter(e => !tipos.includes(e));   // ejemplos de la PAU de este subtipo que no hacen falta en clase
+    const posibles = POSIBLES.filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${k}`, suelto:true, posible:true, _t:t,
+      c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:"", f:[], L:[], ap:{origen:"apuntes de clase", b:x.b, sol:x.sol}}));
+    const tipos = cubre(t.ex, fijos).concat(posibles);
+    /* ejemplos de la PAU que no hacen falta en clase (los que no son de la PAU no se muestran) */
+    const extras = fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
     /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
     const delEjemplo = new Set(fijos.map(e => e.n).concat(pseudo.map(e => e.n)));
     const run = corredor(zona, portadaSub);
