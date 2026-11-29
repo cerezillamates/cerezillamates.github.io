@@ -191,16 +191,13 @@ kbd{font:600 .85em var(--f-texto);border:1px solid var(--cuadro-fuerte);border-b
 .escribe::before{content:"En el examen escribe";display:block;font:700 .82rem var(--f-titulo);color:var(--azul);margin-bottom:2px}
 
 /* ---------- Tablas ---------- */
-/* Sin rayas: cada dato en su casilla de color pastel, como fichas de estudio */
-.tabla{width:calc(100% + 12px);border-collapse:separate;border-spacing:6px;margin:6px -6px 14px;font-size:.98rem;font-variant-numeric:tabular-nums}
-.tabla th,.tabla td{border:0;padding:10px 14px;text-align:left;vertical-align:middle}
-.tabla th{font:600 .82rem var(--f-titulo);color:var(--tinta-2);padding:0 14px 0;letter-spacing:.01em}
-.tabla td{background:#fbf6e8;border-radius:10px}
-.tabla td:first-child{background:#e9eefb;font-weight:600;color:#26335c}
-.tabla tr:nth-child(4n+2) td:first-child{background:#e6f3ea;color:#1f4a2c}
-.tabla tr:nth-child(4n+3) td:first-child{background:#fbe9e7;color:#6b2a22}
-.tabla tr:nth-child(4n+4) td:first-child{background:#f1e9f8;color:#46285e}
-.tabla tr.grupo th{color:var(--tinta);font-size:.95rem;padding-top:12px}
+/* Tabla como un cuadro de texto pastel: sin rayas ni casillas, solo aire entre filas */
+.tabla{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 18px;font-size:.98rem;font-variant-numeric:tabular-nums;background:#f2f6fc;border:1px solid #dce5f2;border-radius:14px;padding:6px 10px}
+.tabla th,.tabla td{border:0;padding:9px 12px;text-align:left;vertical-align:top;background:none}
+.tabla th{font:600 .8rem var(--f-titulo);color:#5b6b8c;padding:8px 12px 2px}
+.tabla td:first-child{font-weight:600;color:#23407a;min-width:8.5em}
+.tabla tbody tr+tr td{padding-top:12px}
+.tabla tr.grupo th{color:var(--tinta);font-size:.95rem;padding-top:14px}
 .tabla td.c,.tabla th.c{text-align:center}
 .desliza{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
