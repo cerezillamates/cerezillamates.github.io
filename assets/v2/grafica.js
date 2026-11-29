@@ -222,7 +222,7 @@ function labDos(el){
     if(!cont) g.punto(1,dcha,true);
     g.texto(1,3, der ? "continua y derivable" : cont ? "continua, con esquina" : "", "etq mano"+(der?" verde":""), "start", 12, 26);
     g.pinta();
-    L.lectura.innerHTML = tx(`Continuidad: $a+b+2=${fmt(a).replace(",","{,}")}+(${fmt(b).replace(",","{,}").replace("−","-")})+2=${fmt(dcha).replace(",","{,}").replace("−","-")}$, ${cont ? "igual a $3$ ✓" : "distinto de $3$"}. Derivabilidad: $2a+b=${fmt(2*a+b).replace(",","{,}").replace("−","-")}$, ${Math.abs(2*a+b-6)<1e-9 ? "igual a $6$ ✓" : "distinto de $6$"}. `) +
+    L.lectura.innerHTML = tx(`Continuidad: $a+b+2=${fmt(a).replace(",","{,}")}+${b<0?"("+fmt(b).replace(",","{,}").replace("−","-")+")":fmt(b).replace(",","{,}")}+2=${fmt(dcha).replace(",","{,}").replace("−","-")}$, ${cont ? "igual a $3$ ✓" : "distinto de $3$"}. Derivabilidad: $2a+b=${fmt(2*a+b).replace(",","{,}").replace("−","-")}$, ${Math.abs(2*a+b-6)<1e-9 ? "igual a $6$ ✓" : "distinto de $6$"}. `) +
       (der ? `<span class="ok">Las dos condiciones a la vez: es el sistema que resuelve el ejercicio.</span>` : "Busca los valores que cumplen las dos ecuaciones.");
   };
   ra.addEventListener("input", pon); rb.addEventListener("input", pon); pon();
