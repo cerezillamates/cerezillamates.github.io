@@ -258,7 +258,9 @@ function monta(){
       const n = cola[i].n;
       est.bien = est.bien.filter(x => x !== n); est.repasar = est.repasar.filter(x => x !== n);
       (bien ? est.bien : est.repasar).push(n); guardaEst();
-      if(typeof n === "number"){ const H = new Set(lee(HECHOS_CLAVE) || []); if(bien) H.add(n); else H.delete(n); guarda(HECHOS_CLAVE, [...H]); }
+      if(typeof n === "number"){ const H = new Set(lee(HECHOS_CLAVE) || []); const k = clave(cola[i]);
+        const mismos = window.PAU.ex.filter(x => x.n === n || (k && clave(x) === k)).map(x => x.n);
+        mismos.forEach(m => bien ? H.add(m) : H.delete(m)); guarda(HECHOS_CLAVE, [...H]); }
       i++; pinta(); arriba(caja);
     }
     caja.addEventListener("click", ev => {
@@ -311,10 +313,13 @@ function monta(){
     /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
     const delEjemplo = new Set(fijos.map(e => e.n).concat(pseudo.map(e => e.n)));
     const run = corredor(zona, portadaSub);
+    let faltan = [];
     function portadaSub(){
       const cnt = {}; t.ex.forEach(e => preguntas(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
       const H = new Set(lee(HECHOS_CLAVE) || []);
       const hechos = t.ex.filter(e => est.bien.includes(e.n) || H.has(e.n)).length;
+      faltan = t.ex.filter(e => !est.bien.includes(e.n) && !H.has(e.n));
+      const cntF = {}; faltan.forEach(e => preguntas(e).forEach(q => cntF[q] = (cntF[q] || 0) + 1));
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU" : `Ejercicios de la PAU: ${esc(s)}`}</h4>
           <p>${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
@@ -330,23 +335,23 @@ function monta(){
           <div>
             <p class="tpau-col"><b>En casa</b></p>
             <div class="tpau-acc">
-              <button type="button" class="boton fino" data-ir="casa">Todos (${t.ex.length})</button>
+              ${faltan.length ? `<button type="button" class="boton fino" data-ir="casa">Los que te faltan (${faltan.length})</button>` : `<p class="tpau-ayuda">Te han salido todos.</p>`}
               ${t.ex.some(e => est.repasar.includes(e.n)) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
             </div>
-            <p class="tpau-o">Solo los que preguntan…</p>
-            <div class="tpau-pregs">${PREG.map(([q]) => q).filter(q => cnt[q]).map(q => `<button type="button" class="tpau-preg" data-q="${esc(q)}">${esc(q)} <small>${cnt[q]}</small></button>`).join("")}</div>
+            ${faltan.length ? `<p class="tpau-o">De los que te faltan, solo los que preguntan…</p>` : ""}
+            ${faltan.length ? `<div class="tpau-pregs">${PREG.map(([q]) => q).filter(q => cntF[q]).map(q => `<button type="button" class="tpau-preg" data-q="${esc(q)}">${esc(q)} <small>${cntF[q]}</small></button>`).join("")}</div>` : ""}
           </div>
         </div>`;
     }
     zona.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`);
-      else if(b.dataset.ir === "casa") run.empieza(t.ex, 0, s);
+      else if(b.dataset.ir === "casa") run.empieza(faltan, 0, `${s}: los que te faltan`);
       else if(b.dataset.ir === "repasar") run.empieza(t.ex.filter(e => est.repasar.includes(e.n)), 0, `${s}: para repasar`);
       else if(b.dataset.x !== undefined) run.empieza([extras[+b.dataset.x]], 0, `${s}: ejemplo resuelto`);
       else if(b.dataset.y !== undefined) run.empieza(ya, +b.dataset.y, `${s}: ya hechos en otro apartado`);
       else if(b.classList.contains("tpau-abre")) run.empieza(tipos, +b.dataset.k, `${s}: problemas tipo`);
-      else if(b.classList.contains("tpau-preg")) run.empieza(t.ex.filter(e => preguntas(e).includes(b.dataset.q)), 0, `${s}: te preguntan ${b.dataset.q}`);
+      else if(b.classList.contains("tpau-preg")) run.empieza(faltan.filter(e => preguntas(e).includes(b.dataset.q)), 0, `${s}: te preguntan ${b.dataset.q}`);
     });
     portadaSub(); compone(zona);
   });
