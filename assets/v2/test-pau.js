@@ -69,7 +69,7 @@ function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
     window.PAU ? null : script("pau/datos.js?v=20261130d")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130f").catch(() => null));
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130g").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -309,7 +309,9 @@ function monta(){
     if(explica) explica._prio = 0;
     const base = (explica ? [explica] : []).concat(prioriza(cubre(t.ex, fijos, explica ? ya.concat([explica]) : ya), t.ex, t.s));
     /* los del «Repaso para el 10» de este subtipo que no estén ya: al final, como difíciles, con su trampa */
-    const dificiles = t.ex.filter(e => e.t10 && !base.includes(e) && !ya.includes(e) && !noEntra(t.s));
+    /* un difícil se repite aunque ya se hiciera en otro apartado: su trampa es de este apartado */
+    const dificiles = t.ex.filter(e => e.t10 && !base.includes(e) && !noEntra(t.s));
+    dificiles.filter(e => ya.includes(e)).forEach(e => { e._otraVez = yaHecho(e); ya.splice(ya.indexOf(e), 1); });
     dificiles.forEach(e => e._prio = 4);
     const tipos = base.concat(dificiles).concat(posibles);
     (window.PAU_ELEGIDOS = window.PAU_ELEGIDOS || {})[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n);
@@ -332,7 +334,7 @@ function monta(){
           <div>
             ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
             <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"><span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"><span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e._otraVez ? ` <span class="tpau-qp">· otra vez: ya salió en ${esc(NOMPAG[e._otraVez] || e._otraVez)}</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
             ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
             ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
             ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}
