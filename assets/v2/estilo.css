@@ -827,4 +827,18 @@ details.ej[open]>summary{margin-bottom:4px}
 
 .portada-pag .atajo{margin:10px 0 4px}
 .portada-pag .atajo svg{width:24px;height:24px}
-.esquema{font-size:.88em}
+.esquema{font-size:.84em}
+/* Chuleta de funciones a trozos: recta real arriba */
+.chuleta{table-layout:auto}
+.chuleta td{min-width:5.5em}
+.chuleta tr.recta td,.mano .chuleta tr.recta td,.chuleta tr.recta td:first-child{border:none!important;position:relative;height:2.4em;padding:0}
+.chuleta tr.recta td.izq::after,.chuleta tr.recta td.pto::after,.chuleta tr.recta td.der::after{content:"";position:absolute;left:0;right:0;top:66%;border-top:2px solid currentColor}
+.chuleta tr.recta td.izq::before{content:"";position:absolute;left:-3px;top:calc(66% - 5px);border-style:solid;border-width:6px 11px 6px 0;border-color:transparent currentColor transparent transparent}
+.chuleta tr.recta td.der::before{content:"";position:absolute;right:-3px;top:calc(66% - 5px);border-style:solid;border-width:6px 0 6px 11px;border-color:transparent transparent transparent currentColor}
+.chuleta tr.recta td.izq>span{position:absolute;left:2px;top:0;font-size:.9em}
+.chuleta tr.recta td.der>span{position:absolute;right:2px;top:0;font-size:.9em}
+.chuleta tr.recta td.pto>i{position:absolute;left:50%;top:22%;bottom:0;border-left:2px solid currentColor}
+.chuleta tr.recta td.pto>span{position:absolute;left:calc(50% + 7px);top:0}
+.chuleta tr:nth-child(2) td{font-weight:600;border-bottom:1.5px solid currentColor}
+.chuleta td{padding:6px 7px}
+.chuleta{font-size:.88em}
