@@ -69,7 +69,7 @@ function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
     window.PAU ? null : script("pau/datos.js?v=20261130b")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130b").catch(() => null));
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130c").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -297,10 +297,10 @@ function monta(){
       c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:"", f:[], L:[], ap:{origen:"apuntes de clase", b:x.b, sol:x.sol}}));
     posibles.forEach(e => e._prio = 3);
     const ya = t.ex.filter(e => !e.suelto && yaHecho(e));
-    /* el ejercicio para explicar el subapartado: resuelto a mano, de Andalucía si puede ser, con lo más típico del subtipo */
+    /* el ejercicio para explicar el subapartado: el de más nivel y el más completo (lo más típico del subtipo y lo que más pregunta) */
     const frec = {}; t.ex.forEach(e => rasgos(e).forEach(k => frec[k] = (frec[k] || 0) + 1));
-    const nota = e => (e.sol ? 4 : AP.has(e.n) ? 3 : 0) + (e.c === "Andalucía" ? 2 : 0) + (e.roto ? -6 : 0) + (e.lv === 2 ? .6 : e.lv === 3 ? .2 : 0)
-      + (e.y >= 2023 ? .5 : 0) + rasgos(e).reduce((s, k) => s + frec[k] / t.ex.length, 0) - Math.max(0, rasgos(e).length - 5) * .4;
+    const nota = e => (e.lv || 0) * 2 + (e.roto ? -6 : 0) + (e.c === "Andalucía" ? 1 : 0) + (e.y >= 2023 ? .3 : 0)
+      + rasgos(e).reduce((s, k) => s + frec[k] / t.ex.length, 0) + rasgos(e).length * .3;
     const candidatos = t.ex.filter(e => !ya.includes(e) && typeof e.n === "number");
     const explica = noEntra(t.s) || noEsteAno(t.s) || !candidatos.length ? null : candidatos.slice().sort((x, y) => nota(y) - nota(x) || y.y - x.y)[0];
     if(explica) explica._prio = 0;
