@@ -114,6 +114,21 @@ function monta(){
     const sobra = e => { const otros = new Set(elegidos.filter(x => x !== e).flatMap(rasgos)); return rasgos(e).every(k => otros.has(k)); };
     [...elegidos.filter(e => !ejemplos.includes(e)).reverse(), ...elegidos.filter(e => ejemplos.includes(e)).reverse()].forEach(e => { if(elegidos.length > 1 && sobra(e)) elegidos.splice(elegidos.indexOf(e), 1); });
     return elegidos.length ? elegidos : todos.slice(0, 1); };
+  /* prioridad, por si no da tiempo: 1 imprescindible (lo que ha salido en Andalucía; al menos uno por tipo),
+     2 importante (lo que ha salido en 2024-2026 en otras comunidades), 3 si da tiempo (el resto) */
+  const prioriza = (elegidos, todos, s) => {
+    const resto = elegidos.slice(), orden = [];
+    const toma = (meta, prio) => { const q = new Set(meta); resto.forEach(e => rasgos(e).forEach(() => {}));
+      while(q.size){ let mejor = null, m = 0; resto.forEach(e => { const g = rasgos(e).filter(k => q.has(k)).length + (e.c === "Andalucía" ? .5 : 0); if(g > m){ m = g; mejor = e; } });
+        if(!mejor || m < 1) break; mejor._prio = prio; orden.push(mejor); resto.splice(resto.indexOf(mejor), 1); rasgos(mejor).forEach(k => q.delete(k)); } };
+    const fuera = noEntra(s) || noEsteAno(s);
+    if(!fuera){
+      toma(todos.filter(e => e.c === "Andalucía").flatMap(rasgos), 1);
+      if(!orden.length && resto.length){ const e = resto.sort((x, y) => rasgos(y).length - rasgos(x).length)[0]; e._prio = 1; orden.push(e); resto.splice(0, 1); }
+      toma(todos.filter(e => e.y >= 2024).flatMap(rasgos), 2);
+    }
+    resto.forEach(e => { e._prio = 3; orden.push(e); });
+    return orden; };
   const AP = new Map(); APUNTES.forEach(x => { if(x.n && !AP.has(x.n)) AP.set(x.n, x); });
   const valor = e => (e.sol || AP.has(e.n) ? 0 : 2) + (e.c === "Andalucía" ? 0 : 1);   // primero los resueltos y los de Andalucía
   const porRecientes = (x, y) => valor(x) - valor(y) || y.y - x.y || x.n - y.n;
@@ -272,7 +287,8 @@ function monta(){
     });
     const posibles = POSIBLES.filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${k}`, suelto:true, posible:true, _t:t,
       c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:"", f:[], L:[], ap:{origen:"apuntes de clase", b:x.b, sol:x.sol}}));
-    const tipos = cubre(t.ex, fijos).concat(posibles);
+    posibles.forEach(e => e._prio = 3);
+    const tipos = prioriza(cubre(t.ex, fijos), t.ex, t.s).concat(posibles);
     /* ejemplos de la PAU que no hacen falta en clase (los que no son de la PAU no se muestran) */
     const extras = fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
     /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
@@ -289,7 +305,7 @@ function monta(){
           <div>
             ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
             <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}"><button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}</li>`).join("")}</ol>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio || 3}"><span class="tpau-prio p${e._prio || 3}" title="${["", "Imprescindible", "Importante", "Si da tiempo"][e._prio || 3]}">${["", "Imprescindible", "Importante", "Si da tiempo"][e._prio || 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}</li>`).join("")}</ol>
             <button type="button" class="boton azul" data-ir="clase">Empezar</button>
             ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}
           </div>

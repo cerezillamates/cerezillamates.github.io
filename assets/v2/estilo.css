@@ -965,3 +965,7 @@ h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 .js .tpau-sub>.ejemplo,.js .tpau-sub>.tpau-ejtit{display:none}
 .tpau-hueco>.ejemplo{margin:6px 0 10px}
 .tpau-extra{margin:2px 0 0;padding-left:1.2em;font-size:.92rem}
+.tpau-prio{display:inline-block;font:700 .68rem var(--f-titulo);text-transform:uppercase;letter-spacing:.03em;padding:0 6px;border-radius:3px;margin-right:4px;vertical-align:1px}
+.tpau-prio.p1{background:var(--rojo);color:#fff}
+.tpau-prio.p2{background:var(--azul-claro);color:var(--azul)}
+.tpau-prio.p3{background:#f1f2f5;color:var(--tinta-2)}
