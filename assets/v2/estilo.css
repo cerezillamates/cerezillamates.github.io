@@ -961,3 +961,6 @@ details.niveles>summary{cursor:pointer;font:600 1rem var(--f-titulo);color:var(-
 .tpau-intro{color:var(--tinta-2)}
 h3.tpau-h3{margin:42px 0 4px;font-size:1.35rem}
 h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
+/* los ejemplos resueltos de cada tipo se abren desde «En clase», no se ven sueltos */
+.js .tpau-sub>.ejemplo,.js .tpau-sub>.tpau-ejtit{display:none}
+.tpau-hueco>.ejemplo{margin:6px 0 10px}

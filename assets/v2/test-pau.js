@@ -100,10 +100,14 @@ function monta(){
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
   const rasgos = e => preguntas(e).concat(funcion(e).map(t => "f:" + t));
   /* primero con los enunciados bien copiados; los mal copiados solo si traen algo que no sale en ningún otro */
-  const cubre = todos => { const quedan = new Set(todos.flatMap(rasgos)), elegidos = [];
+  const cubre = (todos, fijos = []) => { const quedan = new Set(todos.flatMap(rasgos)), elegidos = fijos.slice();
+    fijos.forEach(e => rasgos(e).forEach(k => quedan.delete(k)));
     const voraz = xs => { while(quedan.size){ let mejor = null, m = 0; xs.forEach(e => { const g = rasgos(e).filter(k => quedan.has(k)).length; if(g > m){ m = g; mejor = e; } });
       if(!mejor) break; elegidos.push(mejor); rasgos(mejor).forEach(k => quedan.delete(k)); } };
     voraz(todos.filter(e => !e.roto)); voraz(todos.filter(e => e.roto));
+    /* sin repetir: se quita cualquier ejercicio cuyo tipo ya sale entero en los demás (primero los que no son ejemplo) */
+    const sobra = e => { const otros = new Set(elegidos.filter(x => x !== e).flatMap(rasgos)); return rasgos(e).every(k => otros.has(k)); };
+    [...elegidos.filter(e => !fijos.includes(e)).reverse(), ...fijos.slice().reverse()].forEach(e => { if(elegidos.length > 1 && sobra(e)) elegidos.splice(elegidos.indexOf(e), 1); });
     return elegidos.length ? elegidos : todos.slice(0, 1); };
   const AP = new Map(); APUNTES.forEach(x => { if(x.n && !AP.has(x.n)) AP.set(x.n, x); });
   const valor = e => (e.sol || AP.has(e.n) ? 0 : 2) + (e.c === "Andalucía" ? 0 : 1);   // primero los resueltos y los de Andalucía
@@ -128,7 +132,8 @@ function monta(){
   if(!TODOS.length){ caja.innerHTML = ""; return; }
   const varios = aps.length > 1;
   const nombreTipo = t => t.s === null ? APT[t.a] : (varios && t.a ? `${APT[t.a]} · ` : "") + t.s;
-  const tipoDe = e => e.suelto ? TIPOS[TIPOS.length-1] : TIPOS.find(t => t.a === e.a && (t.s === null || t.s === e.s));
+  const EJ = new Map();   // nº del ejercicio → su ejemplo resuelto paso a paso (article.ejemplo)
+  const tipoDe = e => e._t ? e._t : e.suelto ? TIPOS[TIPOS.length-1] : TIPOS.find(t => t.a === e.a && (t.s === null || t.s === e.s));
   const enlaceTabla = t => !t.a ? "" : `selectividad.html?a=${t.a}${t.s === null ? "" : `&s=${encodeURIComponent(t.s)}`}#lista`;
   const noEntra = s => /\(no entran?( en Andalucía)?\)$/i.test(s || ""), noEsteAno = s => /^Plantear/i.test(s || ""), sinGrafica = s => /no entra representarla/i.test(s || "");
   const avisoTipo = s => noEntra(s) ? "Este tipo no entra en la PAU de Andalucía; está para que lo conozcas."
@@ -146,7 +151,7 @@ function monta(){
   const guardaEst = () => guarda(CLAVE, {bien:est.bien, repasar:est.repasar});
   const arriba = el => { const r = el.getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .6) el.scrollIntoView({block:"start"}); };
   const etiquetaPreg = e => (funcion(e).length ? ` <span class="tpau-qp">· ${esc(funcion(e).join(", "))}</span>` : "") + (preguntas(e).length ? ` <span class="tpau-qp">· te preguntan: ${esc(preguntas(e).join(", "))}</span>` : "");
-  const titulo = e => e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y}`;
+  const titulo = e => e.pseudoEj ? `Ejemplo resuelto: ${esc(e.c)}` : e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y}`;
 
   /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
   function corredor(caja, alSalir){
@@ -165,6 +170,25 @@ function monta(){
         + (e.roto ? `<p class="recuadro aviso">El enunciado de este ejercicio se copió mal del examen: compruébalo en la solución en PDF.</p>` : "");
       const enlace = e.suelto ? (e.base ? `<a class="tpau-n" href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.base}">el ejercicio entero: nº ${e.base} en la tabla</a>` : "")
         : `<a class="tpau-n" href="selectividad.html#e${e.n}" target="_blank" rel="noopener">nº ${e.n} en la tabla</a>`;
+      const art = e.pseudoEj ? e.ejemplo : EJ.get(e.n);
+      if(art){
+        caja.innerHTML = `
+        <div class="tpau-ej" tabindex="-1">
+          <div class="tpau-cab"><p class="tpau-donde"><b>${esc(nombre || nombreTipo(t))}</b>${etiquetaPreg(e)}</p><p class="tpau-pos">${i+1} / ${cola.length}</p></div>
+          <div class="tpau-barra" aria-hidden="true"><span style="width:${100*i/cola.length}%"></span></div>
+          ${aviso}
+          ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span> ${enlace}</p>`}
+          <div class="tpau-hueco"></div>
+          <div class="tpau-acc">
+            <button type="button" class="boton fino" data-acc="saltar">${i+1 < cola.length ? "Siguiente" : "Terminar"}</button>
+            ${i ? `<button type="button" class="boton fino" data-acc="atras">Anterior</button>` : ""}
+            <button type="button" class="boton fino" data-acc="salir">Volver</button>
+          </div>
+          ${e.pseudoEj ? "" : `<div class="tpau-acc"><button type="button" class="boton tpau-bien" data-acc="bien">Me ha salido</button><button type="button" class="boton tpau-mal" data-acc="mal">Lo tengo que repasar</button></div>`}
+        </div>`;
+        $(".tpau-hueco", caja).appendChild(art); art.hidden = false;
+        return;
+      }
       caja.innerHTML = `
         <div class="tpau-ej" tabindex="-1">
           <div class="tpau-cab"><p class="tpau-donde"><b>${esc(nombre || nombreTipo(t))}</b>${etiquetaPreg(e)}</p><p class="tpau-pos">${i+1} / ${cola.length}</p></div>
@@ -233,9 +257,17 @@ function monta(){
     const viejo = div.querySelector(".pau-enlace"); if(viejo) viejo.hidden = true;
     $$(".tpau-carga", div).forEach(x => x.remove());
     const zona = document.createElement("div"); zona.className = "tpau tpau-en-sub"; div.appendChild(zona);
-    const tipos = cubre(t.ex);
+    const pseudo = [], fijos = [];
+    $$(".ejemplo", div).forEach(art => {
+      const tit = art.previousElementSibling; if(tit && tit.classList.contains("tpau-ejtit")) tit.remove();
+      art.remove(); art.hidden = true;
+      const n = +art.dataset.n, ex = t.ex.find(e => e.n === n);
+      if(ex){ EJ.set(n, art); fijos.push(ex); }
+      else { const h = art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
+    });
+    const tipos = pseudo.concat(cubre(t.ex, fijos));
     /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
-    const delEjemplo = new Set($$(".ejemplo[data-n]", div).map(art => +art.dataset.n));
+    const delEjemplo = new Set(fijos.map(e => e.n).concat(pseudo.map(e => e.n)));
     const run = corredor(zona, portadaSub);
     function portadaSub(){
       const cnt = {}; t.ex.forEach(e => preguntas(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
@@ -248,7 +280,7 @@ function monta(){
           <div>
             ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
             <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li><button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) ? ` <span class="tpau-yaej">· es el ejemplo resuelto</span>` : ""}</li>`).join("")}</ol>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}"><button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}</li>`).join("")}</ol>
             <button type="button" class="boton azul" data-ir="clase">Empezar</button>
           </div>
           <div>
