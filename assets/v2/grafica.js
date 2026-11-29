@@ -541,6 +541,19 @@ function labArea(el){
 
 /* ---------- Gráficas estáticas descritas en HTML: data-graf="nombre" ---------- */
 const ESTATICAS = {
+  /* Límites (soluciones a mano): la parábola con sus puntos de corte y el signo a cada lado */
+  limPar4(svg){ const g = Graf(svg,{x:[-4,4],y:[-5,6],alto:230}).ejes({px:1,py:2});
+    g.curva(x=>x*x-4,-3.4,3.4); g.punto(-2,0); g.punto(2,0);
+    g.texto(-3.3,1.2,"+","etq mano","middle"); g.texto(0,-2.2,"−","etq mano","middle"); g.texto(3.3,1.2,"+","etq mano","middle");
+    g.texto(1.2,4.8,"y = x² − 4","etq","start"); g.pinta(); },
+  limPar1(svg){ const g = Graf(svg,{x:[-3,3],y:[-2,5],alto:230}).ejes({px:1,py:1});
+    g.curva(x=>x*x-1,-2.4,2.4); g.punto(-1,0); g.punto(1,0);
+    g.texto(-2.3,0.8,"+","etq mano","middle"); g.texto(0,-0.6,"−","etq mano","middle"); g.texto(2.3,0.8,"+","etq mano","middle");
+    g.texto(0.6,4.3,"y = x² − 1","etq","start"); g.pinta(); },
+  limParCuad(svg){ const g = Graf(svg,{x:[-2,4],y:[-1,5],alto:230}).ejes({px:1,py:1});
+    g.curva(x=>(x-1)*(x-1),-1.2,3.2); g.punto(1,0);
+    g.texto(-1,1.6,"+","etq mano","middle"); g.texto(3,1.6,"+","etq mano","middle");
+    g.texto(1,0,"solo corta en x = 1","etq mano","middle",0,22); g.texto(1.8,4.3,"y = (x − 1)²","etq","start"); g.pinta(); },
   ingresos26(svg){ const g = Graf(svg,{x:[0,6.6],y:[50,70],alto:320}).ejes({px:1,py:5,nx:"t (años)",ny:"miles de €"});
     const f=t=>-t*t*t+10.5*t*t-30*t+80; g.curva(f,1,6);
     [[1,59.5],[2,54],[3.5,60.75],[5,67.5],[6,62]].forEach(([u,v])=>g.punto(u,v));
