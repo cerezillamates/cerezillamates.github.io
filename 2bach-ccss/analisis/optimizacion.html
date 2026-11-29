@@ -21,7 +21,7 @@
 <meta property="og:description" content="Problemas de optimización en contexto económico para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: beneficio, ingresos y costes, máximos y mínimos con la derivada, ejercicios de selectividad resueltos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261202">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261203">
 <script src="../../assets/v2/profe.js?v=20261123"></script>
 <script src="../../assets/v2/mates.js?v=20261127" defer></script>
 <script src="../../assets/v2/grafica.js?v=20261123" defer></script>
@@ -34,7 +34,7 @@
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button></div>
 </div></header>
 <div class="hoja">
-  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#metodo">Pasos</a></li><li><a href="#teoria">Teoría necesaria</a></li><li><a href="#ejemplos">Ejemplos resueltos</a></li><li><a href="#mas-ejemplos">Coste medio y elasticidad</a></li><li><a href="#no-entra">Para otros cursos: plantear la función</a></li><li><a href="#fallos">Errores frecuentes y consejos</a></li><li><a href="#entrenamiento">Ejercicios de aplicación</a></li><li><a href="#autoevaluacion">Autoevaluación</a></li><li><a href="#resumen">Resumen de fórmulas y conceptos</a></li></ol></div></nav></aside>
+  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#fallos">Ojo y trucos</a></li><li><a href="#metodo">Pasos</a></li><li><a href="#teoria">Teoría necesaria</a></li><li><a href="#ejemplos">Ejemplos resueltos</a></li><li><a href="#mas-ejemplos">Coste medio y elasticidad</a></li><li><a href="#no-entra">Para otros cursos: plantear la función</a></li><li><a href="#entrenamiento">Ejercicios de aplicación</a></li><li><a href="#autoevaluacion">Autoevaluación</a></li><li><a href="#resumen">Resumen de fórmulas y conceptos</a></li></ol></div></nav></aside>
   <main class="cuerpo" id="contenido">
 <header class="portada-pag">
   <p class="curso">Análisis, bloque C, apartado 7</p>
@@ -42,17 +42,21 @@
   <p class="entrada">¿Cuántas toneladas hay que vender para ganar lo máximo? ¿A qué precio se ingresa más? En la PAU de Andalucía la optimización llega casi siempre con la función dada, o a un paso de ella: beneficio = ingresos − costes. Después es encontrar un extremo absoluto y contestar con unidades.</p>
 </header>
 
+<section id="fallos" class="postit" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li><span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo stretchy="false">(</mo><mn>0,2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>40</mn><mi>x</mi><mo>+</mo><mn>5000</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-(0{,}2x^2+40x+5000)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">−</span><span class="mopen">(</span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">40</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">5000</span><span class="mclose">)</span></span></span></span></span></span>: el paréntesis cambia todos los signos.</li><li>Justifica que es máximo.</li><li>Cuidado con las unidades (miles, toneladas).</li><li>Da la cantidad <b>y</b> el beneficio.</li><li>Fuera del dominio no vale.</li></ul>
+  <h3>Truco</h3><ul><li>Escribe en palabras qué se maximiza.</li><li>Parábola hacia abajo: positiva entre las raíces.</li></ul>
+</section>
+
 <section id="metodo">
   <h2>Pasos</h2>
   <div class="recuadro metodo"><span class="tit">Problema de optimización</span>
     <ol>
-      <li><b>La función que se optimiza</b>, si no te la dan: escríbela con la variable y su dominio (cantidades <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ge0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord"><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span></span></span>, intervalo del enunciado).</li>
-      <li><b>Derivada e igualar a cero.</b> Quédate con las soluciones del dominio.</li>
-      <li><b>Justifica</b> que es máximo o mínimo: tabla de signos de <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">f&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span></span> o signo de <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup></mrow><annotation encoding="application/x-tex">f&#x27;&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span></span></span></span></span></span>. Si hay intervalo cerrado, compara con los extremos.</li>
-      <li><b>Calcula el valor óptimo</b>, sustituyendo en la función original.</li>
-      <li><b>Responde en el contexto</b>: cuánto hay que producir, a qué precio, cuánto se gana, con unidades.</li>
+      <li><b>Función</b> con su variable y su dominio.</li>
+      <li><b><span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f&#x27;=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span></span></span></b> en el dominio.</li>
+      <li><b>Justifica</b> el máximo o mínimo.</li>
+      <li><b>Valor óptimo</b> en la función original.</li>
+      <li><b>Responde</b> en el contexto, con unidades.</li>
     </ol></div>
-  <span class="escribe">«Hay que vender 275 toneladas. El beneficio máximo es de 10 125 €.»</span>
 </section>
 
 <section id="teoria">
@@ -245,18 +249,6 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   </article>
 </section>
 
-<section id="fallos">
-  <h2>Errores frecuentes y consejos</h2>
-  <div class="recuadro fallo"><span class="tit">Errores que cuestan nota</span>
-    <ul>
-      <li><b>Restar mal los costes:</b> el paréntesis de <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo stretchy="false">(</mo><mn>0,2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>40</mn><mi>x</mi><mo>+</mo><mn>5000</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-(0{,}2x^2+40x+5000)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">−</span><span class="mopen">(</span><span class="mord">0</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">40</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">5000</span><span class="mclose">)</span></span></span></span></span></span> cambia todos los signos.</li>
-      <li><b>No justificar</b> que el punto con <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B&#x27;=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span></span></span> es un máximo.</li>
-      <li><b>Mezclar unidades:</b> miles de euros, miles de kilogramos, toneladas.</li>
-      <li><b>Dar solo la cantidad</b> sin el beneficio, o al revés.</li>
-      <li><b>Olvidar el dominio:</b> producciones negativas o fuera del intervalo no valen.</li>
-    </ul></div>
-  <div class="recuadro consejo"><span class="tit">Consejos para resolverlo</span><ul><li>Escribe primero en palabras qué se maximiza y en función de qué.</li><li>Para «beneficio positivo» con una parábola hacia abajo: entre las dos raíces.</li><li>Termina con una frase que conteste exactamente a la pregunta.</li></ul></div>
-</section>
 
 <section id="entrenamiento">
   <h2>Ejercicios de aplicación</h2>
@@ -290,6 +282,11 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       <p class="porque">Hacia abajo: por encima del eje entre las raíces.</p></li>
   </ol>
   <div class="marcador" aria-live="polite"></div>
+</section>
+
+<section id="en-el-examen">
+  <h2>En el examen</h2>
+  <span class="escribe">«Hay que vender 275 toneladas. El beneficio máximo es de 10 125 €.»</span>
 </section>
 
 <section id="resumen">

@@ -115,7 +115,7 @@ h4{font-size:1.06rem}
 .portada-pag .pregunta b{font-family:var(--f-titulo)}
 
 /* ---------- Texto del cuerpo ---------- */
-.cuerpo>section{max-width:var(--texto);padding-top:30px;margin-top:26px;border-top:1px solid var(--linea)}
+.cuerpo>section{max-width:var(--texto);padding-top:30px;margin-top:26px}
 .cuerpo>section:first-of-type{border-top:0;margin-top:0}
 .cuerpo>section>h2{margin-bottom:16px}
 .cuerpo h3{margin:28px 0 10px}
@@ -134,13 +134,13 @@ kbd{font:600 .85em var(--f-texto);border:1px solid var(--cuadro-fuerte);border-b
 .formulas .formula{margin:0}
 
 /* ---------- Los tres recuadros (sin sombra, raya a la izquierda) ---------- */
-.recuadro{margin:22px 0;padding:4px 0 4px 18px;border-left:4px solid var(--tinta)}
+.recuadro{margin:22px 0;padding:12px 16px;border:1px solid var(--linea);border-radius:4px}
 .recuadro>.tit{font:700 1rem var(--f-titulo);margin:0 0 6px;display:block}
 .recuadro>:last-child{margin-bottom:0}
-.recuadro.def{border-color:var(--azul)}
+.recuadro.def{}
 .recuadro.def>.tit{color:var(--azul)}
-.recuadro.metodo{border-color:var(--tinta);background:linear-gradient(90deg,#f4f6fa,transparent 70%);padding:14px 0 14px 18px}
-.recuadro.fallo{border-color:var(--rojo)}
+.recuadro.metodo{}
+.recuadro.fallo{}
 .recuadro.fallo>.tit{color:var(--rojo)}
 .recuadro.metodo ol{counter-reset:paso;list-style:none;padding:0;margin:0}
 .recuadro.metodo ol>li{counter-increment:paso;position:relative;padding-left:2.2em;margin:.55em 0}
@@ -185,9 +185,9 @@ kbd{font:600 .85em var(--f-texto);border:1px solid var(--cuadro-fuerte);border-b
   repeating-linear-gradient(135deg,#f6f7fa 0 8px,#fdfdfb 8px 16px)}
 .tapa .cuenta{font-size:.92rem;color:var(--tinta-2);margin-right:auto}
 .tapa .boton{font-size:.92rem;padding:8px 12px}
-.respuesta{margin:10px 18px 16px;padding:10px 14px;border:2px solid var(--verde);border-radius:var(--radio);background:var(--verde-claro)}
+.respuesta{margin:10px 18px 16px;padding:10px 14px;border-radius:var(--radio);background:var(--verde-claro)}
 .respuesta b:first-child{color:var(--verde)}
-.escribe{display:block;margin:6px 0 12px;padding:10px 14px;background:var(--azul-claro);border-left:3px solid var(--azul);font-size:.98rem}
+.escribe{display:block;margin:6px 0 12px;padding:10px 14px;background:var(--azul-claro);border-radius:4px;font-size:.98rem}
 .escribe::before{content:"En el examen escribe";display:block;font:700 .82rem var(--f-titulo);color:var(--azul);margin-bottom:2px}
 
 /* ---------- Tablas ---------- */
@@ -248,7 +248,7 @@ details.sol>summary{cursor:pointer;font-weight:700;color:var(--azul);list-style:
 details.sol>summary::-webkit-details-marker{display:none}
 details.sol>summary::before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:2px;background:linear-gradient(currentColor,currentColor) center/8px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 8px no-repeat}
 details.sol[open]>summary::before{background:linear-gradient(currentColor,currentColor) center/8px 1.5px no-repeat}
-details.sol>.dentro{margin-top:10px;padding:12px 16px;border-left:3px solid var(--verde);background:#fbfdfc}
+details.sol>.dentro{margin-top:10px;padding:12px 16px;border:1px solid var(--linea);border-radius:4px;background:#fbfdfc}
 
 /* ---------- Autoevaluación (corrige con bolígrafo verde o rojo) ---------- */
 .prueba{counter-reset:pr;margin:0;padding:0;list-style:none}
@@ -260,7 +260,7 @@ details.sol>.dentro{margin-top:10px;padding:12px 16px;border-left:3px solid var(
 .opciones button:hover{border-color:var(--tinta)}
 .opciones button[data-estado="bien"]{border-color:var(--verde);background:var(--verde-claro)}
 .opciones button[data-estado="mal"]{border-color:var(--rojo);background:var(--rojo-claro);text-decoration:line-through;text-decoration-color:var(--rojo)}
-.porque{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--verde);display:none}
+.porque{margin:10px 0 0;padding:8px 12px;background:#f3f8f4;border-radius:4px;display:none}
 .porque.mal{border-color:var(--rojo)}
 li[data-respondida] .porque{display:block}
 .marcador{display:flex;align-items:baseline;gap:12px;margin:14px 0;font-size:1.05rem}
@@ -593,7 +593,7 @@ body.inicio .hoja{max-width:1320px}
 .objetivos{margin:18px 0 0;font-size:1rem}
 .objetivos b{font-family:var(--f-titulo)}
 .objetivos ul{margin:4px 0 0!important}
-.recuadro.consejo{border-color:var(--verde)}
+.recuadro.consejo{}
 .recuadro.consejo>.tit{color:var(--verde)}
 /* Soluciones de los ejercicios, escritas a mano y anotadas */
 details.sol>.dentro.mano{border-left:0;background-color:#fff;padding:10px 16px 12px 46px;border:1px solid var(--linea);
@@ -846,3 +846,14 @@ details.ej[open]>summary{margin-bottom:4px}
 .tipos-pau{margin:8px 0 22px}
 .tipos-pau tr.grupo th{padding-top:16px;font-size:.95rem}
 .tipos-pau td:last-child{white-space:nowrap}
+/* Pósit de errores y trucos, pinchado arriba al inicio de cada apartado */
+.postit{position:relative;background:#fff3a6;color:#3b3200;padding:26px 26px 16px;margin:6px 0 30px;max-width:640px;box-shadow:0 8px 18px rgba(0,0,0,.13),0 1px 0 rgba(0,0,0,.05);transform:rotate(-.7deg);border-radius:2px 2px 4px 14px/2px 2px 4px 6px}
+.postit::before{content:"";position:absolute;top:-10px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a80 0,#e53935 45%,#9b1c1c 100%);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.postit::after{content:"";position:absolute;top:8px;left:50%;width:3px;height:9px;margin-left:-1px;background:rgba(0,0,0,.18);border-radius:2px}
+.postit h2,.postit h3{font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;margin:0 0 6px;color:#b3261e;border:0;padding:0}
+.postit h3{color:#2e7d32;margin-top:12px}
+.postit ul{margin:0;padding-left:1.15em}
+.postit li{margin:3px 0;line-height:1.4}
+.postit li::marker{color:#b3261e}
+.postit h3+ul li::marker{color:#2e7d32}
+.postit .katex{color:inherit}
