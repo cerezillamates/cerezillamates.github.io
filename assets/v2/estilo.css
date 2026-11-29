@@ -842,3 +842,7 @@ details.ej[open]>summary{margin-bottom:4px}
 .chuleta tr:nth-child(2) td{font-weight:600;border-bottom:1.5px solid currentColor}
 .chuleta td{padding:6px 7px}
 .chuleta{font-size:.88em}
+.pau-enlace{margin:8px 0 2px;font-size:.95rem}
+.tipos-pau{margin:8px 0 22px}
+.tipos-pau tr.grupo th{padding-top:16px;font-size:.95rem}
+.tipos-pau td:last-child{white-space:nowrap}
