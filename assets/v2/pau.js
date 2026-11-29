@@ -237,6 +237,11 @@ function arranca(){
   const IDS = ["f-q","f-a","f-s2","f-t","f-fn","f-ctx","f-lv","f-c","f-y","f-v","f-s","f-p","f-ne"];
   function guardaFiltros(){ try{ sessionStorage.setItem("mates:pau-filtros3", JSON.stringify(IDS.map(i => { const el = $("#"+i); return el.type==="checkbox" ? el.checked : el.value; }))); }catch(e){} }
   try{ const f = JSON.parse(sessionStorage.getItem("mates:pau-filtros3")); if(f){ IDS.forEach((i,k) => { if(i === "f-s2") return; const el = $("#"+i); if(el.type==="checkbox") el.checked = !!f[k]; else el.value = f[k] ?? ""; }); subtipos(); $("#f-s2").value = f[2] || ""; } }catch(e){}
+  /* enlaces desde la teoría: selectividad.html?a=1&s=Dominio#lista */
+  { const q = new URLSearchParams(location.search); if(q.has("a") || q.has("s") || q.has("t")){
+      IDS.forEach(i => { const el = $("#"+i); if(el.type==="checkbox") el.checked = false; else el.value = ""; });
+      $("#f-a").value = q.get("a") || ""; subtipos(); $("#f-s2").value = q.get("s") || ""; $("#f-t").value = q.get("t") || "";
+      if(window.innerWidth >= 700) $("#pau-filtros-d").open = true; } }
   let tq; $("#pau-filtros").addEventListener("input", ev => { if(ev.target.id === "f-a"){ subtipos(); $("#f-s2").value = ""; } clearTimeout(tq); tq = setTimeout(() => pintaLista(true), ev.target.id === "f-q" ? 250 : 0); });
   $("#pau-filtros").addEventListener("submit", ev => ev.preventDefault());
   $("#pau-mas").addEventListener("click", () => pintaLista(false));
