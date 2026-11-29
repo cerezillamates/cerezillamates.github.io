@@ -977,3 +977,5 @@ h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 .tpau-preg{border:0;border-radius:0;padding:0;background:none;color:var(--azul)}
 .tpau-preg:hover,.tpau-preg:focus-visible{text-decoration:underline}
 .tpau-ej,.tpau-final{border-top:1px solid var(--linea)}
+.tpau-ya{font-size:.92rem;color:var(--tinta-2);margin:6px 0 12px}.tpau-ya .tpau-abre{font-weight:600}
+.tpau-prio.p0{color:var(--tinta);font-style:normal;font-weight:800}
