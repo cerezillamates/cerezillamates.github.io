@@ -215,7 +215,7 @@ function monta(){
           </div>
           ${e.pseudoEj ? "" : `<div class="tpau-acc"><button type="button" class="boton tpau-bien" data-acc="bien">Me ha salido</button><button type="button" class="boton tpau-mal" data-acc="mal">Lo tengo que repasar</button></div>`}
         </div>`;
-        $(".tpau-hueco", caja).appendChild(art); art.hidden = false; compone(caja);
+        $(".tpau-hueco", caja).appendChild(art); art.hidden = false; compone(caja); marcado();
         return;
       }
       caja.innerHTML = `
@@ -240,7 +240,7 @@ function monta(){
             </div>
           </div>
         </div>`;
-      compone(caja);
+      compone(caja); marcado();
     }
     function final(){
       const bien = cola.filter(e => est.bien.includes(e.n)), mal = cola.filter(e => est.repasar.includes(e.n));
@@ -262,7 +262,15 @@ function monta(){
       if(typeof n === "number"){ const H = new Set(lee(HECHOS_CLAVE) || []); const k = clave(cola[i]);
         const mismos = window.PAU.ex.filter(x => x.n === n || (k && clave(x) === k)).map(x => x.n);
         mismos.forEach(m => bien ? H.add(m) : H.delete(m)); guarda(HECHOS_CLAVE, [...H]); }
-      i++; pinta(); arriba(caja);
+      /* el ejercicio se queda en pantalla: solo se marca; se pasa al siguiente con «Siguiente» */
+      marcado();
+    }
+    function marcado(){
+      const n = cola[i] && cola[i].n, bien = est.bien.includes(n), mal = est.repasar.includes(n);
+      const bb = $(".tpau-bien", caja), bm = $(".tpau-mal", caja);
+      if(bb){ bb.setAttribute("aria-pressed", bien); bb.textContent = bien ? "✓ Me ha salido" : "Me ha salido"; }
+      if(bm){ bm.setAttribute("aria-pressed", mal); bm.textContent = mal ? "✓ Lo tengo que repasar" : "Lo tengo que repasar"; }
+      if(bien || mal){ const s = $(".tpau-sol", caja); if(s) s.hidden = false; const v = $('[data-acc="ver"]', caja); if(v) v.hidden = true; }
     }
     caja.addEventListener("click", ev => {
       const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
@@ -334,7 +342,7 @@ function monta(){
           <div>
             ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
             <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"><span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e._otraVez ? ` <span class="tpau-qp">· otra vez: ya salió en ${esc(NOMPAG[e._otraVez] || e._otraVez)}</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"><span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${est.bien.includes(e.n) || H.has(e.n) ? ` <b class="tpau-ok">· te ha salido</b>` : ""}${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e._otraVez ? ` <span class="tpau-qp">· otra vez: ya salió en ${esc(NOMPAG[e._otraVez] || e._otraVez)}</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
             ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
             ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
             ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}
