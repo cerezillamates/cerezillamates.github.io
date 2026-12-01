@@ -1,0 +1,36 @@
+/* bateria.css — batería tipo test (ver bateria.js) */
+body.bt{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:clamp(17px,1.25vw + 8px,24px)}
+#bat{max-width:900px;margin:0 auto;padding:16px}
+.bt-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:16px}
+.bt-card h1{font:800 1.6em/1.15 var(--f-d);margin:.2em 0 .5em}
+.bt-card h2{font:800 1.2em var(--f-d);margin:0 0 .4em}
+.bt-k{margin:0;color:var(--rose);font-weight:800}
+.bt-l{display:flex;flex-direction:column;gap:4px;font-weight:700;margin:12px 0}
+.bt-l input,.bt-num input,#vlin{font:inherit;padding:.4em .6em;border:2px solid var(--line);border-radius:10px;min-width:0}
+#vlin{width:100%;box-sizing:border-box;margin-bottom:8px}
+.bt-bots{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bt-b{font:800 .95em var(--f-d);padding:.55em 1em;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.bt-b.main{background:var(--ind);border-color:var(--ind);color:#fff}
+.bt-b:disabled{opacity:.5;cursor:default}
+.bt-aviso{color:var(--rose);font-weight:700}
+.bt-cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:700}
+.bt-sec{color:var(--ind)} .bt-cont{color:var(--muted);font-size:.85em}
+.bt-barra{height:6px;background:var(--line);border-radius:3px;margin:8px 0 14px;overflow:hidden}.bt-barra i{display:block;height:100%;background:var(--ok)}
+.bt-q{font-size:1.08em;line-height:1.45;margin-bottom:14px}
+.bt-q table{margin:.5em auto}
+.bt-ops{display:flex;flex-direction:column;gap:8px}
+.bt-op{font:inherit;text-align:left;padding:.55em .8em;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.bt-op:hover:not(:disabled){border-color:var(--ind)}
+.bt-op.bien{border-color:var(--ok);background:var(--ok-bg)} .bt-op.mal{border-color:var(--rose);background:var(--rose-bg);text-decoration:line-through}
+.bt-num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bt-num input{width:9em}
+.bt-fb{margin-top:14px;padding:12px 14px;border-radius:12px;line-height:1.45}
+.bt-fb.bien{background:var(--ok-bg);border:2px solid var(--ok)} .bt-fb.mal{background:var(--rose-bg);border:2px solid var(--rose)} .bt-fb.aviso{background:var(--amb-bg,#fff7e0)}
+.bt-pista{margin:.4em 0}.bt-fb small{color:var(--muted)}
+.bt-pts{font-weight:900;color:var(--ok);margin-left:.3em}
+.bt-ex{margin:.5em 0 .8em;font-family:"Caveat","Comic Sans MS",cursive;font-size:1.3em;color:#1d4ed8;line-height:1.2}
+.bt-ex .katex{font-size:.8em}
+.bt-t{border-collapse:collapse;margin:8px 0 14px;width:100%}.bt-t td{border-bottom:1px solid var(--line);padding:.3em .4em}.bt-t td:last-child{text-align:right;font-weight:800}
+.bt-cod{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ind-bg,#e8edfc);border-radius:12px;padding:10px 14px}
+.bt-cod b{font:900 1.6em ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--ind)}
+.bt-linea{font-weight:800;background:#f4f5f8;padding:.4em .6em;border-radius:8px;word-break:break-word}
+.bt-peq{font-size:.85em;color:var(--muted)}

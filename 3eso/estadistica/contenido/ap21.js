@@ -1,92 +1,101 @@
 /* 3.º ESO · Estadística · BATERÍA PARA EL TRABAJO FINAL (en este tema no hay examen)
-   20 ejercicios en el orden del trabajo: preparar, limpiar, tabla, gráficos, medidas (con cuartiles, σ y CV) y conclusiones.
-   Cuartiles con el método de clase. Ninguno repite los de la explicación ni los de clase. */
+   Tipo test (bateria.html): 20 preguntas en el orden del trabajo. No se pasa hasta acertar; pista y retroalimentación.
+   0,5 a la primera, 0,25 a la segunda, 0 después. Al final, nota y código para Moodle.
+   Cuartiles con el método de clase. No repite los ejercicios de la explicación ni los de clase. */
 (function(){
-const F = EST.F;
-function tf(xs, ns, acum){ const N = ns.reduce((a,b)=>a+b,0); let acc = 0;
-  return EST.tabla(["$x_i$","$n_i$"].concat(acum?["$N_i$"]:[],["$f_i$","%"]), xs.map((x,i)=>{ acc += ns[i]; return [x, ns[i]].concat(acum?[acc]:[],[F(ns[i]/N,4), F(ns[i]/N*100,2)+" %"]); }), ["Total",N].concat(acum?[""]:[],["1","100 %"])); }
-const P = "1. Preparar la encuesta", L = "2. Ordenar y limpiar", T = "3. La tabla", G = "4. Los gráficos", M = "5. Las medidas", C = "6. Concluir y el vídeo";
-const tempT = EST.tabla(["°C","$x_i$","$n_i$","$N_i$","$f_i$","%","$x_i \\cdot n_i$","$x_i^2 \\cdot n_i$"],[
-  ["[20, 24)",22,2,2,"0,0833","8,33 %",44,968],["[24, 28)",26,5,7,"0,2083","20,83 %",130,3380],["[28, 32)",30,9,16,"0,375","37,5 %",270,8100],
-  ["[32, 36)",34,6,22,"0,25","25 %",204,6936],["[36, 40)",38,2,24,"0,0833","8,33 %",76,2888]],["Total","",24,"","1","100 %",724,22272]);
+const P = "1. Preparar la encuesta", L = "2. Ordenar y limpiar", T = "3. La tabla", G = "4. Los gráficos", M = "5. Las medidas", C = "6. Concluir";
+const min10 = "Minutos que tardan 10 alumnos: 8, 10, 12, 12, 14, 15, 15, 18, 20, 55 (el de 55 vive en una aldea).";
+const temp = EST.tabla(["°C","$x_i$","$n_i$","$N_i$","$x_i \\cdot n_i$","$x_i^2 \\cdot n_i$"],[
+  ["[20, 24)",22,2,2,44,968],["[24, 28)",26,5,7,130,3380],["[28, 32)",30,9,16,270,8100],["[32, 36)",34,6,22,204,6936],["[36, 40)",38,2,24,76,2888]],["Total","",24,"",724,22272]);
+const tempQ = "Temperatura al sol a las 12 durante 24 días:"+temp;
+const bas = "Gramos de basura de clase en 12 días: 320, 410, 280, 500, 350, 390, 300, 450, 380, 600, 340, 360.";
 
 TEMA.registrar({
   num: "B", pref: "B", seccion: "Batería para el trabajo final", bateria: true,
   titulo: "Batería para el trabajo final",
 
-  casa: [
-    { nivel:P, enun:"Un grupo pregunta: «¿Haces mucho deporte?». ¿Qué problema tiene? Escribe una pregunta cuantitativa y otra cualitativa ordinal mejores.",
-      pasos:["«Mucho» depende de cada uno: las respuestas no se pueden comparar.", "Cuantitativa continua: «¿Cuántos minutos de deporte haces a la semana?»", "Cualitativa ordinal: «¿Cuántos días haces deporte: ninguno, 1 o 2, 3 o 4, 5 o más?»"],
-      res:"Hay que preguntar algo que se pueda medir o contar, o dar opciones con orden." },
-    { nivel:P, enun:"El instituto tiene 600 alumnos en 6 cursos de 100. Queréis una muestra de 30. ¿Qué porcentaje es? ¿Cómo la elegís para que sea representativa?",
-      pasos:["$\\dfrac{30}{600} \\cdot 100 = 5\\,\\%$", "Para que estén todos los cursos: 5 alumnos de cada curso ($6 \\cdot 5 = 30$).", "En cada curso, los 5 se sortean con la lista."],
-      res:"El 5 %: 5 alumnos sorteados de cada curso." },
-    { nivel:L, enun:"Temperaturas apuntadas (°C): 24, 25, 23, 250, 26, 24. Calcula la media con el 250 y después de corregirlo (era 25). ¿Qué ha pasado?",
-      pasos:["Con el error: $\\bar{x} = \\dfrac{372}{6} = 62$ °C: imposible.", "Corregido: $\\bar{x} = \\dfrac{24 + 25 + 23 + 25 + 26 + 24}{6} = \\dfrac{147}{6} = 24,5$ °C"],
-      res:"Un solo dato mal escrito cambia la media de 24,5 a 62 °C: hay que limpiar antes de calcular." },
-    { nivel:L, enun:"Respuestas a «¿Cuánto tardas en llegar?»: 15 min, 0,5 h, 1 h, 20 min, 45 min. Ponlo todo en minutos y calcula la media.",
-      pasos:["0,5 h = 30 min y 1 h = 60 min.", "Datos: 15, 30, 60, 20, 45.", "$\\bar{x} = \\dfrac{170}{5} = 34$ min"],
-      res:"Media: <b>34 min</b>. En la encuesta, pon la unidad: «en minutos»." },
-    { nivel:L, enun:"Minutos que tardan 10 alumnos: 8, 10, 12, 12, 14, 15, 15, 18, 20, 55. El de 55 vive en una aldea. ¿Es atípico? ¿Lo quitáis?",
-      pasos:["$Q_1$: $10 \\cdot 0,25 = 2,5$ → lugar 3.º → 12. $Q_3$: $10 \\cdot 0,75 = 7,5$ → lugar 8.º → 18.", "$RI = 18 - 12 = 6$. Límite de arriba: $18 + 1,5 \\cdot 6 = 27$.", "55 pasa de 27: es atípico.", "Pero es un dato <b>real</b>: no se quita. Se explica y se usa la mediana: $Me = \\dfrac{14 + 15}{2} = 14,5$ min."],
-      res:"Es atípico, pero es real: se deja y se da la mediana (14,5 min)." },
-    { nivel:T, enun:"Bancos en 16 calles (grupo 4): 0, 2, 1, 1, 3, 0, 2, 1, 4, 1, 2, 0, 1, 3, 1, 2. Haz la tabla con $n_i$, $N_i$, $f_i$ y %.",
-      pasos:[tf([0,1,2,3,4],[3,6,4,2,1],true), "Compruebo: las $n_i$ suman 16 ✓"],
-      res:"Lo más frecuente es 1 banco (37,5 %)." },
-    { nivel:T, enun:"Temperatura al sol (°C) a las 12 durante 24 días, agrupada: [20, 24) 2, [24, 28) 5, [28, 32) 9, [32, 36) 6 y [36, 40) 2. Haz la tabla con marcas de clase, $N_i$, $f_i$, % y las columnas para la media y la varianza.",
-      pasos:["Marca de clase: el centro, $\\dfrac{20 + 24}{2} = 22$, y así todas.", tempT],
-      res:"La tabla de arriba: la usamos en B.9 y B.12." },
-    { nivel:T, enun:"Ruido en la calle, opinión de 40 vecinos: poco 6, normal 14, bastante 12, mucho 8. Haz la tabla con $N_i$. ¿Qué % nota «bastante» o «mucho»?",
-      pasos:[tf(["Poco","Normal","Bastante","Mucho"],[6,14,12,8],true), "«Bastante» o «mucho»: $12 + 8 = 20$ → $\\dfrac{20}{40} = 0,5$ → 50 %"],
-      res:"El <b>50 %</b> nota bastante o mucho ruido." },
-    { nivel:G, enun:"Dibuja el histograma y el polígono de las temperaturas de B.7.",
-      pasos:["Barras pegadas; el polígono une las marcas de clase.", EST.histo(["20","24","28","32","36","40"],[2,5,9,6,2],{poligono:true, titulo:"temperatura al sol (°C)"})],
-      res:"El gráfico de arriba." },
-    { nivel:G, enun:"Dibuja el diagrama de caja de los minutos de B.5 (8, 10, 12, 12, 14, 15, 15, 18, 20, 55), con el 55 como dato atípico.",
-      pasos:["$Q_1 = 12$, $Me = 14,5$, $Q_3 = 18$.", "El bigote de arriba llega al mayor dato que no es atípico: 20. El 55 se dibuja como un punto suelto.", EST.caja(8,12,14.5,18,20,{titulo:"minutos (el 55, punto aparte)"})],
-      res:"Caja de 12 a 18, mediana 14,5, bigotes de 8 a 20 y el 55 aparte." },
-    { nivel:G, enun:"¿Qué gráfico usa cada grupo? <b>1)</b> Cómo vienen al instituto <b>2)</b> Temperatura al sol, 24 días agrupados <b>3)</b> Gramos de basura de cada tipo en una semana <b>4)</b> Bancos por calle",
-      pasos:["<b>1)</b> Sectores o barras: cualitativa.", "<b>2)</b> Histograma y polígono: intervalos.", "<b>3)</b> Sectores: reparto de un total.", "<b>4)</b> Barras: discreta. Y una caja para comparar calles."],
-      res:"1) sectores, 2) histograma, 3) sectores y 4) barras." },
-    { nivel:M, enun:"Con la tabla de B.7, calcula la media, la desviación típica y el CV. ¿Es grande la dispersión?",
-      pasos:["$\\bar{x} = \\dfrac{724}{24} \\approx 30,17$ °C", "$\\sigma^2 = \\dfrac{22\\,272}{24} - 30,17^2 = 928 - 910,03 \\approx 17,97$", "$\\sigma = \\sqrt{17,97} \\approx 4,24$ °C", "$CV = \\dfrac{4,24}{30,17} \\approx 0,14$ → 14 %, menos del 30 %"],
-      res:"$\\bar{x} \\approx 30,17$ °C, $\\sigma \\approx 4,24$ °C y CV 0,14: dispersión pequeña." },
-    { nivel:M, enun:"Gramos de basura de clase en 12 días: 320, 410, 280, 500, 350, 390, 300, 450, 380, 600, 340, 360. Calcula los cuartiles y el rango intercuartílico. ¿Hay algún día atípico?",
-      pasos:["Ordeno: 280, 300, 320, 340, 350, 360, 380, 390, 410, 450, 500, 600", "$Q_1$: $12 \\cdot 0,25 = 3$ → media del 3.º y el 4.º: $\\dfrac{320 + 340}{2} = 330$", "$Me$: $12 \\cdot 0,5 = 6$ → $\\dfrac{360 + 380}{2} = 370$", "$Q_3$: $12 \\cdot 0,75 = 9$ → $\\dfrac{410 + 450}{2} = 430$",
-             "$RI = 100$. Límites: $330 - 150 = 180$ y $430 + 150 = 580$. El 600 pasa."],
-      res:"$Q_1 = 330$, $Me = 370$, $Q_3 = 430$ g. El día de <b>600 g</b> es atípico." },
-    { nivel:M, enun:"Temperatura a las 12 durante 8 días. Al sol: 32, 34, 31, 35, 33, 30, 34, 35. A la sombra: 25, 26, 24, 27, 25, 26, 24, 27. Calcula la media, la σ y el CV de cada uno.",
-      pasos:["Sol: $\\bar{x} = \\dfrac{264}{8} = 33$. $\\sigma^2 = \\dfrac{8736}{8} - 33^2 = 1092 - 1089 = 3$ → $\\sigma \\approx 1,73$. $CV \\approx 0,05$",
-             "Sombra: $\\bar{x} = \\dfrac{204}{8} = 25,5$. $\\sigma^2 = \\dfrac{5212}{8} - 25,5^2 = 651,5 - 650,25 = 1,25$ → $\\sigma \\approx 1,12$. $CV \\approx 0,04$",
-             "Diferencia de medias: $33 - 25,5 = 7,5$ °C"],
-      res:"Los dos son muy regulares; a la sombra hace de media <b>7,5 °C menos</b>." },
-    { nivel:M, enun:"Vuestros minutos están en B2:B31 de la plantilla de Excel. Escribe las fórmulas de la media, la mediana, la desviación típica, el rango y el % de alumnos que tardan 20 minutos o más.",
-      pasos:["<code>=PROMEDIO(B2:B31)</code> · <code>=MEDIANA(B2:B31)</code>", "<code>=DESVEST.P(B2:B31)</code>: la de toda la población, nuestra σ.", "<code>=MAX(B2:B31)-MIN(B2:B31)</code>", "<code>=CONTAR.SI(B2:B31;\">=20\")/30</code> con formato %"],
-      res:"Las fórmulas de arriba (DESVEST.P, no DESVEST)." },
-    { nivel:M, enun:"Con la calculadora, datos 2, 4, 6, 8. Sale $\\sigma_x \\approx 2,24$ y $s_x \\approx 2,58$. ¿Cuál ponéis en el trabajo? Compruébalo a mano.",
-      pasos:["A mano: $\\bar{x} = 5$ y $\\sigma^2 = \\dfrac{4 + 16 + 36 + 64}{4} - 25 = 30 - 25 = 5$ → $\\sigma = \\sqrt5 \\approx 2,24$", "Es $\\sigma_x$. La $s_x$ divide entre $N - 1$: es otra."],
-      res:"$\\sigma_x \\approx 2,24$." },
-    { nivel:M, enun:"Con la tabla de los bancos de B.6 (0: 3; 1: 6; 2: 4; 3: 2; 4: 1), calcula la media, la mediana, la moda, la σ y el CV.",
-      pasos:["$\\bar{x} = \\dfrac{0 + 6 + 8 + 6 + 4}{16} = \\dfrac{24}{16} = 1,5$ bancos", "$N = 16$ → lugares 8.º y 9.º. Con $N_i$ (3, 9…) los dos están en el 1 → $Me = 1$. $Mo = 1$",
-             "$\\sigma^2 = \\dfrac{0 + 6 + 16 + 18 + 16}{16} - 1,5^2 = 3,5 - 2,25 = 1,25$ → $\\sigma \\approx 1,12$", "$CV = \\dfrac{1,12}{1,5} \\approx 0,75$: dispersión grande"],
-      res:"Media 1,5, mediana 1, moda 1, $\\sigma \\approx 1,12$ y CV 0,75: unas calles tienen muchos bancos y otras ninguno." },
-    { nivel:C, enun:"Resultados de un grupo: media 19,5 min, mediana 16 min, $Q_3 = 25$ min, $\\sigma = 9,2$ min. ¿Verdadero o falso? <b>a)</b> «La mitad tarda 16 minutos o menos». <b>b)</b> «Casi todos tardan 19,5 minutos». <b>c)</b> «Un 25 % tarda 25 minutos o más».",
-      pasos:["<b>a)</b> Verdadero: es la mediana.", "<b>b)</b> Falso: $CV = \\dfrac{9,2}{19,5} \\approx 0,47$, los datos están muy separados de la media.", "<b>c)</b> Verdadero: por encima de $Q_3$ queda el 25 %."],
-      res:"a) Verdadero, b) falso y c) verdadero." },
-    { nivel:C, enun:"De 60 alumnos, 15 vienen en coche y 3 en bici. Propuesta: con un carril bici, 6 de los del coche vendrían en bici. ¿Cómo cambian los porcentajes?",
-      pasos:["Coche: antes $\\dfrac{15}{60} = 25\\,\\%$; después $\\dfrac{9}{60} = 15\\,\\%$", "Bici: antes $\\dfrac{3}{60} = 5\\,\\%$; después $\\dfrac{9}{60} = 15\\,\\%$"],
-      res:"Coche del 25 % al <b>15 %</b>; bici del 5 % al <b>15 %</b>." },
-    { nivel:C, enun:"Tenéis menos de 5 minutos y sois 4. Escribe el guion del vídeo: qué se ve, qué se dice y quién lo dice.",
-      pasos:["0:00–0:30 (alumno 1): la pregunta y una imagen del pueblo.", "0:30–1:30 (alumno 2): cómo recogimos y limpiamos los datos.", "1:30–3:00 (alumno 3): tabla y gráficos, uno a uno.", "3:00–4:00 (alumno 4): las medidas y qué significan aquí.", "4:00–4:45 (todos): tres conclusiones con números y la propuesta."],
-      res:"Cada uno habla algo más de un minuto y el vídeo dura menos de 5." }
+  test: [
+    { sec:P, q:"Un grupo pregunta: «¿Haces mucho deporte?». ¿Qué pregunta es mejor para calcular la media y la desviación típica?",
+      opciones:["«¿Haces mucho, normal o poco deporte?»","«¿Cuántos minutos de deporte haces a la semana?»","«¿Te gusta el deporte?»"], ok:1,
+      retro:["Es cualitativa ordinal: no tiene media ni σ.",null,"Es una opinión, no una cantidad."],
+      pista:"La media y la σ solo se calculan con números que se miden o se cuentan.",
+      explic:"Los minutos a la semana son cuantitativa continua: se pueden calcular la media, la σ y los cuartiles." },
+    { sec:P, q:"El instituto tiene 600 alumnos. Sorteáis 30, 5 de cada curso. ¿Qué porcentaje de la población es la muestra?", sol:5, unidad:"%",
+      pista:"$\\dfrac{30}{600}$ y después por 100.",
+      explic:"$\\dfrac{30}{600} \\cdot 100 = 5\\,\\%$" },
+    { sec:L, q:"Temperaturas apuntadas (°C): 24, 25, 23, 250, 26, 24. El 250 era 25. ¿Cuál es la media después de corregirlo?", sol:24.5, unidad:"°C",
+      pista:"Cambia el 250 por 25, suma los 6 datos y divide entre 6.", pista2:"$24 + 25 + 23 + 25 + 26 + 24 = 147$",
+      explic:"$\\dfrac{147}{6} = 24,5$ °C. Con el error salía $\\dfrac{372}{6} = 62$ °C: por eso hay que limpiar antes de calcular." },
+    { sec:L, q:"Respuestas a «¿Cuánto tardas en llegar?»: 15 min, 0,5 h, 1 h, 20 min, 45 min. ¿Cuál es la media en minutos?", sol:34, unidad:"min",
+      pista:"Pasa las horas a minutos: 0,5 h = 30 min.", pista2:"Datos: 15, 30, 60, 20, 45.",
+      explic:"$\\dfrac{15 + 30 + 60 + 20 + 45}{5} = \\dfrac{170}{5} = 34$ min" },
+    { sec:L, q:min10+" Con el método de clase, $Q_1 = 12$ y $Q_3 = 18$. ¿A partir de qué valor un dato es atípico por arriba?", sol:27,
+      pista:"$RI = Q_3 - Q_1$. El límite de arriba es $Q_3 + 1,5 \\cdot RI$.",
+      explic:"$RI = 18 - 12 = 6$. Límite: $18 + 1,5 \\cdot 6 = 27$. El 55 es atípico." },
+    { sec:L, q:min10+" El 55 es atípico. ¿Qué hacéis con él?",
+      opciones:["Lo quitamos","Lo dejamos, lo explicamos y damos la mediana","Lo cambiamos por la media"], ok:1,
+      retro:["Es un dato real: si lo quitas, escondes que hay alumnos que viven lejos.",null,"Inventar un dato nunca vale."],
+      pista:"¿Es un error al apuntarlo o es un dato verdadero?",
+      explic:"Es real: se deja. Como sube mucho la media, se da también la mediana: $Me = \\dfrac{14 + 15}{2} = 14,5$ min." },
+    { sec:T, q:"Bancos en 16 calles: 0 bancos: 3 calles; 1: 6; 2: 4; 3: 2; 4: 1. ¿Qué porcentaje de calles tiene 2 bancos o menos?", sol:81.25, tol:0.011, unidad:"%",
+      pista:"«2 o menos» es la frecuencia acumulada $N_i$ del 2.", pista2:"$3 + 6 + 4 = 13$ calles de 16.",
+      explic:"$N_i = 13$ → $\\dfrac{13}{16} = 0,8125$ → 81,25 %" },
+    { sec:T, q:tempQ+"¿Cuántos días hubo menos de 32 °C?", sol:16,
+      pista:"Es la frecuencia acumulada $N_i$ del intervalo [28, 32).",
+      explic:"$2 + 5 + 9 = 16$ días: la $N_i$ de [28, 32)." },
+    { sec:T, q:"Ruido en la calle, opinión de 40 vecinos: poco 6, normal 14, bastante 12, mucho 8. ¿Qué porcentaje nota «bastante» o «mucho» ruido?", sol:50, unidad:"%",
+      pista:"Suma los dos y divide entre 40.",
+      explic:"$12 + 8 = 20$ → $\\dfrac{20}{40} = 0,5$ → 50 %" },
+    { sec:G, q:tempQ+"¿Qué gráfico usáis en el vídeo?",
+      opciones:["Diagrama de barras separadas","Histograma con su polígono","Diagrama de sectores"], ok:1,
+      retro:["Los datos están en intervalos seguidos: las barras van pegadas.",null,"Las temperaturas no se reparten como un total."],
+      pista:"Datos agrupados en intervalos.",
+      explic:"Intervalos → histograma (barras pegadas) y el polígono por las marcas de clase."+EST.histo(["20","24","28","32","36","40"],[2,5,9,6,2],{poligono:true, titulo:"temperatura (°C)"}) },
+    { sec:G, q:min10+" En el diagrama de caja, el 55 se dibuja como un punto suelto. ¿Hasta qué valor llega el bigote de arriba?", sol:20,
+      pista:"El bigote llega al mayor dato que no es atípico (el límite era 27).",
+      explic:"El mayor dato que no pasa de 27 es 20."+EST.caja(8,12,14.5,18,20,{titulo:"minutos (el 55, punto aparte)"}) },
+    { sec:M, q:tempQ+"Calcula la media (con dos decimales).", sol:30.17, tol:0.011, unidad:"°C",
+      pista:"$\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$: la suma está en la tabla.",
+      explic:"$\\bar{x} = \\dfrac{724}{24} \\approx 30,17$ °C" },
+    { sec:M, q:tempQ+"Calcula la desviación típica σ (con dos decimales).", sol:4.24, tol:0.011, unidad:"°C",
+      pista:"$\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2$ y después la raíz.", pista2:"$\\dfrac{22\\,272}{24} = 928$ y $\\bar{x}^2 \\approx 910,03$.",
+      explic:"$\\sigma^2 = 928 - 30,17^2 \\approx 17,97$ → $\\sigma = \\sqrt{17,97} \\approx 4,24$ °C" },
+    { sec:M, q:"Con $\\bar{x} \\approx 30,17$ °C y $\\sigma \\approx 4,24$ °C, ¿cuánto vale el coeficiente de variación? (con dos decimales)", sol:0.14, tol:0.006,
+      pista:"$CV = \\dfrac{\\sigma}{\\bar{x}}$",
+      explic:"$CV = \\dfrac{4,24}{30,17} \\approx 0,14$: menos del 30 %, dispersión pequeña." },
+    { sec:M, q:bas+" Calcula $Q_3$ con el método de clase.", sol:430, unidad:"g",
+      pista:"Ordena. $12 \\cdot 0,75 = 9$ es entero: media del lugar 9.º y el 10.º.", pista2:"Ordenados: 280, 300, 320, 340, 350, 360, 380, 390, 410, 450, 500, 600.",
+      explic:"9.º = 410 y 10.º = 450 → $Q_3 = \\dfrac{410 + 450}{2} = 430$ g" },
+    { sec:M, q:bas+" $Q_1 = 330$ g y $Q_3 = 430$ g. ¿Qué dato es atípico?", sol:600, unidad:"g",
+      pista:"$RI = 100$. Calcula $Q_1 - 1,5 \\cdot RI$ y $Q_3 + 1,5 \\cdot RI$.",
+      explic:"Límites: $330 - 150 = 180$ y $430 + 150 = 580$. Solo el <b>600</b> se sale." },
+    { sec:M, q:"Vuestros minutos están en B2:B31 de la plantilla de Excel. ¿Qué fórmula da nuestra desviación típica σ?",
+      opciones:["<code>=DESVEST(B2:B31)</code>","<code>=DESVEST.P(B2:B31)</code>","<code>=VAR.P(B2:B31)</code>"], ok:1,
+      retro:["DESVEST divide entre $N - 1$: es la $s_x$ de la calculadora.",null,"VAR.P es la varianza $\\sigma^2$, no la σ."],
+      pista:"Es la de toda la población (P).",
+      explic:"<code>=DESVEST.P</code> divide entre $N$: es nuestra σ (la $\\sigma_x$ de la calculadora)." },
+    { sec:M, q:"Con la calculadora, datos 2, 4, 6, 8. Salen $\\sigma_x \\approx 2,24$ y $s_x \\approx 2,58$. ¿Cuál ponéis en el trabajo?",
+      opciones:["$\\sigma_x \\approx 2,24$","$s_x \\approx 2,58$"], ok:0,
+      retro:[null,"La $s_x$ divide entre $N - 1$; en clase usamos la σ de la población."],
+      pista:"Compruébalo a mano: $\\sigma^2 = \\dfrac{\\sum x_i^2}{N} - \\bar{x}^2$.",
+      explic:"$\\bar{x} = 5$ y $\\sigma^2 = \\dfrac{120}{4} - 25 = 5$ → $\\sigma = \\sqrt5 \\approx 2,24$: es $\\sigma_x$." },
+    { sec:C, q:"Resultados de un grupo: media 19,5 min, mediana 16 min, $Q_3 = 25$ min y $\\sigma = 9,2$ min. ¿Qué conclusión es correcta?",
+      opciones:["Casi todos tardan unos 19,5 minutos","La mitad tarda 16 minutos o menos","El 75 % tarda más de 25 minutos"], ok:1,
+      retro:["$CV = \\dfrac{9,2}{19,5} \\approx 0,47$: los datos están muy separados de la media.",null,"Por encima de $Q_3$ queda el 25 %, no el 75 %."],
+      pista:"¿Qué dice la mediana? ¿Y cuánto queda por encima de $Q_3$?",
+      explic:"La mediana deja la mitad por debajo: la mitad tarda 16 minutos o menos." },
+    { sec:C, q:"De 60 alumnos, 15 vienen en coche. Propuesta: con un carril bici, 6 de ellos vendrían en bici. ¿Qué porcentaje vendría entonces en coche?", sol:15, unidad:"%",
+      pista:"Después vienen en coche $15 - 6$ alumnos. ¿Qué % es de 60?",
+      explic:"$15 - 6 = 9$ → $\\dfrac{9}{60} = 0,15$ → 15 % (antes, 25 %)" }
   ],
 
   laminas: [
     { portada:true, cuerpo:[] },
-    { titulo:"Cómo usar la batería", cuerpo:[
-      {p:"En este tema no hay examen: se evalúa el trabajo final. Estos 20 ejercicios van en el orden del trabajo."},
-      {html:EST.tabla(["Pasos del trabajo","Ejercicios"],[["1. Preparar la encuesta","B.1 y B.2"],["2. Ordenar y limpiar","B.3 a B.5"],["3. La tabla","B.6 a B.8"],["4. Los gráficos","B.9 a B.11"],["5. Las medidas","B.12 a B.17"],["6. Concluir y el vídeo","B.18 a B.20"]], null, "tw")},
-      {html:`<p><a class="btn main" href="tareas.html?ap=21">Abrir la batería</a></p>`}
+    { titulo:"La batería", cuerpo:[
+      {p:"En este tema no hay examen: se evalúa el trabajo final. La batería son 20 preguntas en el orden del trabajo."},
+      {html:EST.tabla(["Pasos del trabajo","Preguntas"],[["1. Preparar la encuesta","1 y 2"],["2. Ordenar y limpiar","3 a 6"],["3. La tabla","7 a 9"],["4. Los gráficos","10 y 11"],["5. Las medidas","12 a 18"],["6. Concluir","19 y 20"]], null, "tw")},
+      {def:["No se pasa a la siguiente hasta acertar. 0,5 puntos a la primera, 0,25 a la segunda y 0 después. Al terminar sale la nota y un código: se pega en la tarea de Moodle."], etq:"Cómo funciona"},
+      {html:`<p><a class="btn main" href="bateria.html">Abrir la batería</a></p>`}
     ]}
   ]
 });
