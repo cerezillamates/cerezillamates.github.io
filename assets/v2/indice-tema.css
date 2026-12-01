@@ -1,0 +1,31 @@
+/* indice-tema.css — portada de tema en una pantalla (ver indice-tema.js) */
+body.ix{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b)}
+#indice{max-width:1500px;margin:0 auto;padding:12px 22px 26px}
+.ix-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin-bottom:12px}
+.ix-cab .migas{width:100%;font-size:.85rem;font-weight:700}
+.ix-cab .migas a{color:var(--ind);text-decoration:none}.ix-cab .migas span{margin:0 6px;color:var(--muted)}
+.ix-cab h1{font:800 2.1rem/1 var(--f-d);margin:0}
+.ix-cab h1 small{font-size:.5em;color:var(--rose);margin-left:.6em;font-weight:700}
+.ix-nota{margin:0;color:var(--muted);font-size:.95rem}
+.ix-aps,.ix-extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ix-extra{margin-top:12px}
+.ix-ap{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ix-ap:hover{border-color:var(--ind)}
+.ix-top{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr;column-gap:10px;align-items:center;color:inherit;text-decoration:none}
+.ix-dib{grid-row:1/3;width:96px;height:58px}
+.ix-n{font:800 1.7rem/1 var(--f-d);color:var(--ind)}
+.ix-top h2{font:800 1.08rem/1.15 var(--f-d);margin:0;align-self:start}
+.ix-x .ix-top h2{grid-row:1/3;align-self:center}
+.ix-ap p{margin:0;font-size:.88rem;line-height:1.35;color:var(--muted);flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ix-bs{display:flex;flex-wrap:wrap;gap:6px}
+.ix-b{font:700 .9rem var(--f-d);padding:7px 11px;border-radius:9px;border:2px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none}
+.ix-b::-webkit-details-marker{display:none}
+.ix-b.main{background:var(--ind);border-color:var(--ind);color:#fff}
+.ix-b.verde{background:var(--ok);border-color:var(--ok);color:#fff}
+.ix-b:hover{filter:brightness(1.1)}
+.ix-cab .ix-vid{margin-left:auto;position:relative}
+.ix-cab .ix-vid[open] #ix-vlist{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:min(520px,90vw);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.ix-vid #ix-vlist{font-size:.88rem;max-height:220px;overflow:auto}
+.ix-vid #ix-vlist p{margin:0 0 6px;display:block;-webkit-line-clamp:unset;color:var(--ink)}
+.ix-vid a{color:var(--ind)}
+@media (max-width:600px){#indice{padding:10px 12px}.ix-cab h1{font-size:1.7rem}}

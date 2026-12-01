@@ -7,6 +7,7 @@ window.TEMA = window.TEMA || {};
 TEMA.info = {
   curso: "3.º ESO", cursoUrl: "3eso.html",
   tema: "Estadística",
+  notaClase: "Los ejercicios que no termines en clase, en casa: aquí tienes la solución paso a paso de todos.",
   apartados: [
     {num:1, ico:"📋", corto:"Variables", titulo:"Población, muestra y caracteres", desc:"Población, muestra e individuo. Caracteres cualitativos y cuantitativos (discretos y continuos). ¿Es representativa la muestra?", listo:true},
     {num:2, ico:"🧮", corto:"Tablas", titulo:"Tablas de frecuencias", desc:"Frecuencia absoluta nᵢ, acumulada Nᵢ, relativa fᵢ y porcentaje. Tablas con huecos.", listo:true},
@@ -18,3 +19,4 @@ TEMA.info = {
     {num:8, ico:"🔢", corto:"Calculadora", titulo:"Con la calculadora y con Excel", desc:"El modo Estadística de la CASIO (la nueva y la antigua), qué significa cada letra y las fórmulas de Excel.", listo:true}
   ]
 };
+document.documentElement.classList.add("compacto");

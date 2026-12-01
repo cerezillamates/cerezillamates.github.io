@@ -8,7 +8,7 @@ TEMA.registrar({
   titulo: "Autoevaluación",
   laminas: [
     { portada:true, cuerpo:[
-      {nota:["Responde cada pregunta. Si fallas, lee la pista y vuelve a intentarlo: el marcador cuenta lo que aciertas <b>a la primera</b>. Al terminar verás tu nota. Puedes repetir cuantas veces quieras."], etq:"✅ ¿Cómo funciona?"}
+      {nota:["Responde cada pregunta. Si fallas, lee la pista y vuelve a intentarlo: el marcador cuenta lo que aciertas <b>a la primera</b>. Al terminar verás tu nota. Puedes repetir cuantas veces quieras."], etq:"¿Cómo funciona?"}
     ]},
     { titulo:"Recoger y ordenar los datos", cuerpo:[
       {comp:{q:"Preguntamos a 50 de los 400 alumnos. Los 50 son la…", opciones:["población","muestra"], ok:1, explic:"La muestra es la parte a la que preguntamos.", pista:"¿Son todos o una parte?"}},

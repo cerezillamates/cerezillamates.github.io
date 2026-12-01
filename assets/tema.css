@@ -238,6 +238,17 @@ body.sin-cursor,body.sin-cursor *{cursor:none!important}
 .t-n{font:800 .9em var(--f-d);color:#fff;background:var(--ind);border-radius:10px;width:1.8em;height:1.8em;display:grid;place-items:center}
 .t-ej .nivel{font-size:.55em;border:2px solid currentColor}
 @media (max-aspect-ratio:1/1){.todos{grid-template-columns:1fr}}
+/* enunciados grandes, de 2 en 2: sin tarjetas, el número en el margen */
+.todos.grande{grid-template-columns:1fr;gap:.9em}
+.todos.grande .t-ej{display:grid;grid-template-columns:auto 1fr;column-gap:.6em;align-items:start;background:none;box-shadow:none;border-radius:0;padding:0 0 .7em;border-bottom:2px solid var(--line);line-height:1.35}
+.todos.grande .t-ej:last-child{border-bottom:0}
+.todos.grande .t-cab{flex-direction:column;align-items:flex-start;gap:.2em;margin:0}
+.todos.grande .t-n{font-size:.8em}
+.todos.grande .t-ej .nivel{font-size:.38em}
+.t-pags{display:flex;flex-wrap:wrap;gap:.3em;margin-top:.6em;font-size:.42em}
+.t-pags button{font:700 1em var(--f-d);border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:.25em .7em;cursor:pointer}
+.t-pags button.on{background:var(--ind);border-color:var(--ind);color:#fff}
+.nota-clase{font-weight:700;margin:.4em 0}
 /* tablas de proporcionalidad con operaciones y cuadro de la regla de tres */
 table.t{border-collapse:separate;border-spacing:0;margin:.4em auto;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--sombra)}
 table.t th,table.t td{padding:.25em .7em;text-align:center;border-bottom:1px solid var(--line)}
@@ -518,3 +529,24 @@ body.estudio .wrap{padding-bottom:110px}
 .volver-apps{margin:18px 0 0}
 @keyframes hojaIn{from{opacity:0}to{opacity:1}}
 @media (max-width:560px){.elige{grid-template-columns:1fr}.apps{grid-template-columns:repeat(3,1fr)}.app-i{width:76px;height:76px;font-size:2.1rem;border-radius:20px}.apps.mini{grid-template-columns:repeat(2,1fr)}}
+/* pasos en dos columnas como en un cuaderno (la columna izquierda primero): sin huecos cuando un paso es alto */
+.lamina .pasos:not(.lineal){display:block;columns:2;column-gap:.7em}
+.lamina .pasos:not(.lineal)>li{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 .4em}
+.lamina .pasos:not(.lineal):has(>li:only-child){columns:1}
+.lamina .pasos li table.t td,.lamina .pasos li table.t th{padding-top:.12em;padding-bottom:.12em}
+@media (max-width:700px){.lamina .pasos:not(.lineal){columns:1}}
+/* ===== formato compacto (temas que lo piden en info.js): menos relleno, etiquetas en línea,
+   definición y ejemplo lado a lado → la letra sale más grande en la pizarra ===== */
+html.compacto .lamina .b-def,html.compacto .lamina .b-prop,html.compacto .lamina .b-aviso,html.compacto .lamina .b-nota,html.compacto .lamina .b-ej,html.compacto .lamina .b-resumen,html.compacto .lamina .b-truco{padding:.4em .7em;margin:.35em 0;border-radius:12px}
+html.compacto .lamina .etq{float:left;margin:.2em .55em 0 0;font-size:.6em;padding:.15em .55em}
+html.compacto .lamina .b-ej .etq,html.compacto .lamina .b-resumen .etq,html.compacto .lamina .b-def>.etq:has(+ul),html.compacto .lamina .b-prop>.etq:has(+ul){float:none;margin:0 0 .2em}
+html.compacto .lamina p{margin:.3em 0}
+html.compacto .lamina .pasos{margin-top:.3em}
+html.compacto .lamina .b-ej>.res{margin-top:.35em}
+html.compacto .lamina table.t td,html.compacto .lamina table.t th{padding-top:.15em;padding-bottom:.15em}
+html.compacto .lamina:has(>.b-def+.b-ej),html.compacto .lamina:has(>.b-prop+.b-ej),html.compacto .lamina:has(>.b-def+table){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:.8em;align-items:start}
+html.compacto .lamina:has(>.b-def+.b-ej)>*:not(.b-def):not(.b-prop):not(.b-ej),html.compacto .lamina:has(>.b-prop+.b-ej)>*:not(.b-prop):not(.b-ej):not(.b-def){grid-column:1/-1}
+html.compacto .lamina:has(>.b-def+table)>*:not(.b-def):not(table){grid-column:1/-1}
+html.compacto .lamina>.b-def+.b-ej,html.compacto .lamina>.b-prop+.b-ej,html.compacto .lamina>.b-def+table{margin-top:.35em}
+@media (max-aspect-ratio:1/1){html.compacto .lamina{display:block!important}}
+.lamina .cols .pasos:not(.lineal){columns:1}

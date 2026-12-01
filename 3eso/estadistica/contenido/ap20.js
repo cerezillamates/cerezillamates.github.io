@@ -86,17 +86,17 @@ TEMA.registrar({
     ]},
     { titulo:"¿Qué me piden? Busca tu caja", cuerpo:[
       {html:`<div class="cols" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em">
-        <div class="b-prop"><span class="etq">📋 Población y muestra</span><p>todos / la parte. Cualitativo: palabras. Discreto: se cuenta. Continuo: se mide.</p></div>
-        <div class="b-prop"><span class="etq">🧮 Tabla</span><p>$n_i$, $N_i$, $f_i = \\dfrac{n_i}{N}$ y % $= f_i \\cdot 100$</p></div>
-        <div class="b-prop"><span class="etq">📊 Gráficos</span><p>ángulo $= \\dfrac{n_i}{N} \\cdot 360°$. Intervalos: histograma.</p></div>
-        <div class="b-prop"><span class="etq">⚖ Media</span><p>$\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$. Ponderada: cada nota por su %.</p></div>
-        <div class="b-prop"><span class="etq">🎯 Mediana y moda</span><p>ordeno; lugar $N \\cdot 0,5$. Moda: la que más se repite.</p></div>
-        <div class="b-prop"><span class="etq">📦 Intervalos</span><p>$[a, b)$; marca $\\dfrac{a + b}{2}$; modal y mediano con $N_i$.</p></div>
-        <div class="b-prop"><span class="etq">📐 Cuartiles</span><p>lugar $N \\cdot 0,25$; entero: media con el siguiente; si no, subo.</p></div>
-        <div class="b-prop"><span class="etq">📏 Dispersión</span><p>$\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2$; $\\sigma = \\sqrt{\\sigma^2}$</p></div>
-        <div class="b-prop"><span class="etq">🏅 Regularidad</span><p>$CV = \\dfrac{\\sigma}{\\bar{x}}$; menos del 30 %: pequeña. Menor CV, más regular.</p></div></div>`}
+        <div class="b-prop"><span class="etq">Población y muestra</span><p>todos / la parte. Cualitativo: palabras. Discreto: se cuenta. Continuo: se mide.</p></div>
+        <div class="b-prop"><span class="etq">Tabla</span><p>$n_i$, $N_i$, $f_i = \\dfrac{n_i}{N}$ y % $= f_i \\cdot 100$</p></div>
+        <div class="b-prop"><span class="etq">Gráficos</span><p>ángulo $= \\dfrac{n_i}{N} \\cdot 360°$. Intervalos: histograma.</p></div>
+        <div class="b-prop"><span class="etq">Media</span><p>$\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$. Ponderada: cada nota por su %.</p></div>
+        <div class="b-prop"><span class="etq">Mediana y moda</span><p>ordeno; lugar $N \\cdot 0,5$. Moda: la que más se repite.</p></div>
+        <div class="b-prop"><span class="etq">Intervalos</span><p>$[a, b)$; marca $\\dfrac{a + b}{2}$; modal y mediano con $N_i$.</p></div>
+        <div class="b-prop"><span class="etq">Cuartiles</span><p>lugar $N \\cdot 0,25$; entero: media con el siguiente; si no, subo.</p></div>
+        <div class="b-prop"><span class="etq">Dispersión</span><p>$\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2$; $\\sigma = \\sqrt{\\sigma^2}$</p></div>
+        <div class="b-prop"><span class="etq">Regularidad</span><p>$CV = \\dfrac{\\sigma}{\\bar{x}}$; menos del 30 %: pequeña. Menor CV, más regular.</p></div></div>`}
     ]},
-    { titulo:"✅ Antes de entregar el control", cuerpo:[
+    { titulo:"Antes de entregar el control", cuerpo:[
       {prop:[{lista:[
         "¿Las $n_i$ suman $N$? ¿Los % suman 100? ¿Los ángulos, 360°?",
         "¿He <b>ordenado</b> los datos antes de la mediana y los cuartiles?",
