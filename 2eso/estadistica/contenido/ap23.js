@@ -112,6 +112,27 @@ TEMA.registrar({
       ]},
       {p:"Si un grupo no puede recoger datos, puede usar datos oficiales (INE, Eurostat, datos abiertos de Madrid). Están en el apartado 6."}
     ]},
+    { titulo:"Programas del concurso", cuerpo:[
+      {p:"El manual del concurso explica estos programas. Podéis usar el que queráis para los gráficos."},
+      {html:EST.tabla(["Programa","Para qué"],[
+  [`<a href="https://www.geogebra.org" target="_blank" rel="noopener">GeoGebra</a>`,"hoja de cálculo, medidas y gráficos estadísticos"],
+  ["Hojas de cálculo de Google","tablas, fórmulas y gráficos, en grupo y en la nube"],
+  [`<a href="https://www.chartgo.com/index_es.jsp" target="_blank" rel="noopener">Chartgo</a>`,"gráficos rápidos pegando los datos"],
+  [`<a href="https://www.datawrapper.de/" target="_blank" rel="noopener">Datawrapper</a>`,"gráficos y mapas muy limpios para presentar"],
+  [`<a href="https://www.chartblocks.com/en/" target="_blank" rel="noopener">Chartblocks</a>`,"gráficos a partir de una tabla"],
+  [`<a href="https://www.tableau.com/es-es/products/trial" target="_blank" rel="noopener">Tableau</a>`,"gráficos interactivos (pide registrarse con el correo del centro)"],
+  [`<a href="https://www.instamaps.cat/" target="_blank" rel="noopener">Instamaps</a>`,"mapas con vuestros datos (parques, contenedores…)"],
+  ["R Commander","estadística con R, para quien quiera ir más allá"]], null, "tw")}
+    ]},
+    { titulo:"Bases de datos oficiales", cuerpo:[
+      {p:"Si un grupo no puede recoger sus datos, o quiere compararlos con los de España o Europa. Todas se descargan en Excel."},
+      {html:EST.tabla(["Base de datos","Qué tiene"],[
+  [`<a href="https://www.ine.es/dyngs/ODS/es/objetivo.htm?id=4907" target="_blank" rel="noopener">INE</a>`,"indicadores del ODS 11 en España por comunidades (vivienda, población)"],
+  [`<a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table" target="_blank" rel="noopener">Eurostat</a>`,"reciclaje de residuos urbanos en los países europeos"],
+  [`<a href="https://datos.madrid.es/" target="_blank" rel="noopener">Datos abiertos de Madrid</a>`,"viajeros de la EMT, recogida de residuos por distritos"],
+  [`<a href="https://ourworldindata.org/grapher/average-exposure-pm25-pollution" target="_blank" rel="noopener">Banco Mundial (en Our World in Data)</a>`,"contaminación del aire por partículas PM2,5 por países"],
+  [`<a href="https://unstats.un.org/sdgs/dataportal" target="_blank" rel="noopener">Naciones Unidas (SDG Data Portal)</a>`,"espacio público abierto en ciudades de todo el mundo (meta 11.7)"]], null, "tw")}
+    ]},
     { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
     { titulo:"Para el profesor", cuerpo:[
       {prop:[{lista:["Saberes: población y muestra, tipos de variables, tablas, gráficos, media, mediana, moda, rango, hoja de cálculo y porcentajes.",

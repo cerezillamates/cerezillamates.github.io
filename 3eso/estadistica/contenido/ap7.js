@@ -71,10 +71,25 @@ TEMA.registrar({
     ]},
     { titulo:"El coeficiente de variación", cuerpo:[
       {def:["El <b>coeficiente de variación</b> compara la desviación típica con la media. Si es menor que 0,30 (30 %), la dispersión es <b>pequeña</b>; si es mayor, <b>grande</b>. Para comparar dos grupos: el de menor CV es el más <b>regular</b>."], etq:"Definición"},
-      {formula:"CV = \\dfrac{\\sigma}{\\bar{x}}"},
+      {formula:"CV = \\dfrac{\\sigma}{\\bar{x}} \\qquad \\text{(por 100, en \\%)}"},
       {ej:{enun:"Paradas A y B: las dos con media 14 minutos. $\\sigma_A \\approx 1,29$ y $\\sigma_B \\approx 6,22$.",
         pasos:["A: $CV = \\dfrac{1,29}{14} \\approx 0,09$ → 9 %, dispersión pequeña", "B: $CV = \\dfrac{6,22}{14} \\approx 0,44$ → 44 %, dispersión grande"],
         res:"En la parada A se sabe mejor lo que se va a esperar.", lineal:true}}
+    ]},
+    { titulo:"La desviación media", cuerpo:[
+      {def:["La <b>desviación media</b> es la media de lo que se separa cada dato de la media, sin tener en cuenta el signo (en valor absoluto)."], etq:"Definición"},
+      {formula:"DM = \\dfrac{|x_1 - \\bar{x}| + |x_2 - \\bar{x}| + \\dots + |x_N - \\bar{x}|}{N}"},
+      {ej:{enun:"Minutos de retraso de un autobús en cinco trayectos: 5, 7, 9, 10, 12.",
+        pasos:["$\\bar{x} = \\dfrac{43}{5} = 8,6$", "Distancias a la media: 3,6; 1,6; 0,4; 1,4; 3,4", "$DM = \\dfrac{10,4}{5} = 2,08$ min"],
+        res:"De media, los retrasos se separan 2,08 min de la media.", lineal:true}},
+      {p:"En el manual del concurso se llama MAD. Es más fácil de entender que $\\sigma$, pero en clase usamos sobre todo $\\sigma$."}
+    ]},
+    { titulo:"La forma de los datos", cuerpo:[
+      {def:["<b>Simétricos</b>: el histograma es igual a los dos lados del centro; media y mediana casi iguales.", "<b>Asimetría positiva</b> (cola a la derecha): unos pocos datos muy grandes; la media es mayor que la mediana.", "<b>Asimetría negativa</b> (cola a la izquierda): unos pocos datos muy pequeños; la media es menor que la mediana."], etq:"Definición"},
+      {cols:[
+        [{ej:{enun:"Minutos esperando el autobús: 0,5; 0,7; 1; 1,2; 1,5; 2; 5; 10.", pasos:["Media ≈ 2,74 y mediana 1,35: la media es mayor.", "La mayoría espera menos de 2 minutos, y el 5 y el 10 alargan la cola derecha."], res:"Asimetría positiva.", lineal:true}}],
+        [{p:"La <b>curtosis</b> mide si los datos están muy apiñados en el centro (pico alto y estrecho) o repartidos (forma aplanada). Solo hace falta saber qué significa."}]
+      ]}
     ]},
     { titulo:"Si sumo o multiplico todos los datos", cuerpo:[
       {def:["Si sumo un número a todos los datos, la media sube ese número y $\\sigma$ <b>no cambia</b>: los datos se mueven juntos.", "Si multiplico todos por un número, la media y $\\sigma$ <b>se multiplican</b> por él."], etq:"Propiedad"},

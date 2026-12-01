@@ -81,14 +81,14 @@ TEMA.registrar({
     ]},
     { titulo:"Con una tabla de frecuencias", cuerpo:[
       {p:"Cuando los datos vienen en una tabla, cada valor $x_i$ sale $n_i$ veces."},
-      {def:[`<ol class="lista"><li>Añado la columna $N_i$ y la columna $x_i \\cdot n_i$.</li><li>Media: $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$ (la suma de la última columna entre $N$).</li><li>Mediana: calculo el lugar del centro y busco en la columna $N_i$ el primer valor que llega a ese lugar.</li><li>Moda: el valor con la $n_i$ más grande.</li></ol>`], etq:"Método"}
+      {def:[`<ol class="lista"><li>Añado la columna $N_i$ y la columna $x_i \\cdot n_i$.</li><li>Media: $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$ (la suma de la última columna entre $N$).</li><li>Mediana: calculo el lugar del centro y lo busco en la columna $N_i$. O, con el % acumulado, el primer valor que llega al 50 % (si es justo el 50 %, la media de ese valor y el siguiente).</li><li>Moda: el valor con la $n_i$ más grande.</li></ol>`], etq:"Método"}
     ]},
     { titulo:"Con una tabla: ejemplo", cuerpo:[
       {ej:{enun:"Personas que viven en 25 viviendas: 1 (3 viviendas), 2 (5), 3 (8), 4 (6), 5 (3).",
         pasos:[tm([1,2,3,4,5],[3,5,8,6,3]),
                "Media: $\\bar{x} = \\dfrac{76}{25} = 3,04$ personas",
                "Mediana: $N = 25$ es impar → lugar $\\dfrac{25 + 1}{2} = 13$. En la $N_i$: hasta el 2 llego al lugar 8 y hasta el 3, al 16. El 13 está en el 3.",
-               "Moda: la $n_i$ más grande es 8 → el 3."],
+               "Con el % acumulado: 12 %, 32 %, 64 %… El primero que llega al 50 % es el del 3 → $Me = 3$ ✓", "Moda: la $n_i$ más grande es 8 → el 3."],
         res:"$\\bar{x} = 3,04$ personas, $Me = 3$ y $Mo = 3$."}}
     ]},
     { titulo:"La media ponderada", cuerpo:[

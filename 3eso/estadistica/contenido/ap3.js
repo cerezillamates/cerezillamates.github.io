@@ -99,6 +99,13 @@ TEMA.registrar({
            return `<svg viewBox="0 0 200 205" style="width:100%;max-width:11em;display:block;margin:.2em auto" role="img" aria-label="Rosa de Nightingale">${s}</svg><p style="text-align:center;font-size:.8em;color:var(--muted)">Esquema: turistas por mes, con el pico en verano</p>`; })()}]
       ]}
     ]},
+    { titulo:"Más gráficos del concurso", cuerpo:[
+      {def:["<b>Gráfico dinámico</b>: se mueve o se puede filtrar; enseña cómo cambian los datos con el tiempo (por ejemplo, las emisiones de CO₂ año a año).",
+            "<b>Mapa con línea de tiempo</b>: un mapa que cambia con los años; dice qué pasó, dónde y cuándo.",
+            "<b>Polígonos para comparar</b>: dos polígonos en el mismo gráfico (por ejemplo, el tiempo hasta el trabajo en 2012 y en 2022) se comparan mejor que dos histogramas.",
+            "<b>Cajas para comparar</b>: dos cajas una al lado de la otra comparan la contaminación de dos ciudades."], etq:"Definición"},
+      {p:"Se hacen con programas como Datawrapper, Tableau o GeoGebra (mira el trabajo final)."}
+    ]},
     { titulo:"Gráficos que engañan", cuerpo:[
       {cols:[
         [{html:engana([48,52],45,54,["2024","2025"]," %")}, {p:"Eje desde 45: parece que el reciclaje se ha triplicado."}],

@@ -8,6 +8,23 @@ function tg(e, ns, o={}){ let acc = 0, S = 0; const N = ns.reduce((a,b)=>a+b,0);
   return EST.tabla(["Intervalo","$x_i$","$n_i$","$N_i$"].concat(o.media===false?[]:["$x_i \\cdot n_i$"]), ns.map((n,i)=>{ const m = (e[i]+e[i+1])/2; acc += n; S += m*n;
     return [`[${F(e[i])}, ${F(e[i+1])})`, F(m), n, acc].concat(o.media===false?[]:[F(m*n)]); }), ["Total","",N,""].concat(o.media===false?[]:[F(S)])); }
 
+// polígono de frecuencias acumuladas con los dos triángulos semejantes del intervalo donde cae «obj»
+function ojiva(e, Ni, obj, etq){
+  const W = 330, H = 236, x0 = 44, y0 = 195, sx = (W-60)/(e[e.length-1]-e[0]), sy = 175/Ni[Ni.length-1];
+  const X = v => x0 + (v-e[0])*sx, Y = v => y0 - v*sy;
+  const pts = [[e[0],0]].concat(Ni.map((n,i)=>[e[i+1],n]));
+  const k = Ni.findIndex(n=>n>=obj), a = e[k], b = e[k+1], N0 = k ? Ni[k-1] : 0, N1 = Ni[k], x = a + (obj-N0)/(N1-N0)*(b-a);
+  let s = `<line x1="${x0}" y1="${y0}" x2="${W-10}" y2="${y0}" stroke="#1b2130" stroke-width="1.5"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="10" stroke="#1b2130" stroke-width="1.5"/>`;
+  e.forEach(v=>{ s += `<text x="${X(v)}" y="${y0+15}" font-size="14" text-anchor="middle" fill="#525b6c">${F(v)}</text>`; });
+  Ni.forEach(n=>{ s += `<text x="${x0-5}" y="${Y(n)+4}" font-size="13" text-anchor="end" fill="#525b6c">${n}</text><line x1="${x0}" x2="${W-10}" y1="${Y(n)}" y2="${Y(n)}" stroke="#e5e7eb"/>`; });
+  s += `<polygon points="${X(a)},${Y(N0)} ${X(b)},${Y(N0)} ${X(b)},${Y(N1)}" fill="#1c3dc2" opacity=".15" stroke="#1c3dc2" stroke-width="1.5"/>`;
+  s += `<polygon points="${X(a)},${Y(N0)} ${X(x)},${Y(N0)} ${X(x)},${Y(obj)}" fill="#d2232a" opacity=".3" stroke="#d2232a" stroke-width="2"/>`;
+  s += `<polyline points="${pts.map(([u,v])=>X(u)+","+Y(v)).join(" ")}" fill="none" stroke="#1b2130" stroke-width="2.5"/>` + pts.map(([u,v])=>`<circle cx="${X(u)}" cy="${Y(v)}" r="3.5" fill="#1b2130"/>`).join("");
+  s += `<line x1="${x0}" y1="${Y(obj)}" x2="${X(x)}" y2="${Y(obj)}" stroke="#d2232a" stroke-dasharray="5 4" stroke-width="1.5"/><line x1="${X(x)}" y1="${Y(obj)}" x2="${X(x)}" y2="${y0}" stroke="#d2232a" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  s += `<text x="${x0-5}" y="${Y(obj)+4}" font-size="14" font-weight="700" text-anchor="end" fill="#d2232a">${F(obj)}</text><text x="${X(x)}" y="${y0+34}" font-size="15" font-weight="800" text-anchor="middle" fill="#d2232a">${etq} ≈ ${F(x)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H+12}" style="width:100%;max-width:22em;display:block;margin:.2em auto" role="img" aria-label="Polígono de frecuencias acumuladas">${s}</svg>`;
+}
+
 TEMA.registrar({
   num: 5,
   titulo: "Datos agrupados en intervalos",
@@ -64,10 +81,33 @@ TEMA.registrar({
         res:"De media, 11,83 m² de zona verde por habitante."}}
     ]},
     { titulo:"Intervalo modal e intervalo mediano", cuerpo:[
-      {def:["<b>Intervalo modal</b>: el de la $n_i$ más grande (la barra más alta).", "<b>Intervalo mediano</b>: el que tiene el dato del centro. Calculo $\\dfrac{N}{2}$ y busco la primera $N_i$ que llega a ese número."], etq:"Definición"},
+      {def:["<b>Intervalo modal</b>: el de la $n_i$ más grande (la barra más alta).", "<b>Intervalo mediano</b>: el que tiene el dato del centro. Calculo $\\dfrac{N}{2}$ y busco la primera $N_i$ que llega a ese número; o el primer intervalo cuyo % acumulado llega al 50 %."], etq:"Definición"},
       {cols:[
         [{ej:{enun:"Zona verde de 30 barrios (la tabla anterior).", pasos:["Modal: la $n_i$ más grande es 11 → [10, 15).", "Mediano: $\\dfrac{30}{2} = 15$. La $N_i$ va 3, 11, 22…: 11 no llega a 15 y 22 sí → [10, 15)."], res:"Modal y mediano: [10, 15).", lineal:true}}],
         [{html:EST.histo(["0","5","10","15","20","25"],[3,8,11,6,2],{titulo:"m² de zona verde por habitante"})}]
+      ]}
+    ]},
+    { titulo:"Ampliación: la mediana exacta", cuerpo:[
+      {p:"El intervalo mediano dice dónde está la mediana, pero no el valor exacto. Para calcularlo, dibujo el <b>polígono de frecuencias acumuladas</b>: une los puntos (extremo derecho de cada intervalo, $N_i$)."},
+      {cols:[
+        [{html:ojiva([0,5,10,15,20,25],[3,11,22,28,30],15,"Me")}],
+        [{ej:{enun:"Zona verde de 30 barrios: $N_i$ = 3, 11, 22, 28, 30. Busco el valor que deja 15 barrios por debajo.",
+          pasos:["15 está entre $N_i = 11$ (en 10 m²) y $N_i = 22$ (en 15 m²): en [10, 15).",
+                 "Triángulo grande: base 5 (de 10 a 15) y altura $22 - 11 = 11$. Triángulo pequeño: base $x$ y altura $15 - 11 = 4$.",
+                 "Son semejantes: $\\dfrac{x}{5} = \\dfrac{4}{11} \\Rightarrow x = \\dfrac{20}{11} \\approx 1,82$",
+                 "$Me \\approx 10 + 1,82 = 11,82$ m²"],
+          res:"$Me \\approx 11,82$ m²", lineal:true}}]
+      ]}
+    ]},
+    { titulo:"Ampliación: cuartiles exactos", cuerpo:[
+      {def:["Igual que la mediana, buscando $\\dfrac{N}{4}$ para $Q_1$ y $\\dfrac{3N}{4}$ para $Q_3$. Con letras, si el intervalo es $[L, L + a)$:"], etq:"Método"},
+      {formula:"\\text{valor} = L + \\dfrac{\\text{lo que busco} - N_{i-1}}{n_i} \\cdot a"},
+      {cols:[
+        [{html:ojiva([0,5,10,15,20,25],[3,11,22,28,30],7.5,"Q₁")}],
+        [{ej:{enun:"Zona verde de 30 barrios. $Q_1$: busco $\\dfrac{30}{4} = 7,5$. $Q_3$: busco $\\dfrac{3 \\cdot 30}{4} = 22,5$.",
+          pasos:["$Q_1$: 7,5 está en [5, 10), entre $N_i$ 3 y 11 → $Q_1 = 5 + \\dfrac{7,5 - 3}{8} \\cdot 5 \\approx 7,81$ m²",
+                 "$Q_3$: 22,5 está en [15, 20), entre $N_i$ 22 y 28 → $Q_3 = 15 + \\dfrac{22,5 - 22}{6} \\cdot 5 \\approx 15,42$ m²"],
+          res:"$Q_1 \\approx 7,81$ y $Q_3 \\approx 15,42$ m²", lineal:true}}]
       ]}
     ]},
     { titulo:"Hacer los intervalos", cuerpo:[

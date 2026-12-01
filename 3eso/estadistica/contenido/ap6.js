@@ -21,13 +21,13 @@ TEMA.registrar({
       pasos:["$Q_1$: $10 \\cdot 0,25 = 2,5$ → subo al lugar 3 → $Q_1 = 16$", "$Me$: $10 \\cdot 0,5 = 5$ → lugares 5.º y 6.º: $\\dfrac{17 + 18}{2} = 17,5$", "$Q_3$: $10 \\cdot 0,75 = 7,5$ → subo al lugar 8 → $Q_3 = 19$", "Rango intercuartílico: $19 - 16 = 3$", EST.caja(15,16,17.5,19,23)],
       res:"$Q_1 = 16$, $Me = 17,5$, $Q_3 = 19$ y rango intercuartílico 3." },
     { nivel:"Práctica", min:6,
-      enun:"Días a la semana que vienen andando 20 compañeros: 0 (3 alumnos), 1 (2), 2 (4), 3 (3), 4 (2), 5 (6). Calcula los cuartiles con la columna $N_i$ y dibuja la caja.",
-      pasos:[EST.tabla(["$x_i$","$n_i$","$N_i$"],[[0,3,3],[1,2,5],[2,4,9],[3,3,12],[4,2,14],[5,6,20]],["Total",20,""]),
-             "$Q_1$: $20 \\cdot 0,25 = 5$ → lugares 5.º y 6.º. El 5.º es 1 (lugares 4 y 5) y el 6.º es 2 → $Q_1 = \\dfrac{1 + 2}{2} = 1,5$",
-             "$Me$: lugares 10.º y 11.º, los dos son 3 → $Me = 3$",
-             "$Q_3$: $20 \\cdot 0,75 = 15$ → lugares 15.º y 16.º, los dos son 5 → $Q_3 = 5$",
+      enun:"Días a la semana que vienen andando 20 compañeros: 0 (3 alumnos), 1 (2), 2 (4), 3 (3), 4 (2), 5 (6). Calcula los cuartiles y el percentil 40 con la columna del % acumulado, comprueba $Q_1$ con los lugares y dibuja la caja.",
+      pasos:[EST.tabla(["$x_i$","$n_i$","$N_i$","% acumulado"],[[0,3,3,"15 %"],[1,2,5,"25 %"],[2,4,9,"45 %"],[3,3,12,"60 %"],[4,2,14,"70 %"],[5,6,20,"100 %"]],["Total",20,"",""]),
+             "$Q_1$: el 25 % es justo el del 1 → media del 1 y el 2: $Q_1 = 1,5$. Con lugares: $20 \\cdot 0,25 = 5$, los datos 5.º y 6.º son 1 y 2 ✓",
+             "$Me$: el primero que llega al 50 % es 60 % → $Me = 3$. $Q_3$: el primero que llega al 75 % es 100 % → $Q_3 = 5$",
+             "$P_{40}$: el primero que llega al 40 % es 45 % → $P_{40} = 2$",
              EST.caja(0,1.5,3,5,5,{titulo:"días andando"})],
-      res:"$Q_1 = 1,5$, $Me = 3$ y $Q_3 = 5$. La caja es: 0, 1,5, 3, 5, 5." },
+      res:"$Q_1 = 1,5$, $Me = 3$, $Q_3 = 5$ y $P_{40} = 2$. La caja es: 0, 1,5, 3, 5, 5." },
     { min:7, nivel:"Práctica",
       enun:"Kilos de basura que tiran 14 casas en una semana: 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 14. Calcula los cuartiles y el rango intercuartílico. ¿Hay algún dato atípico?",
       pasos:["$Q_1$: $14 \\cdot 0,25 = 3,5$ → subo al lugar 4.º → $Q_1 = 2$",
@@ -49,7 +49,7 @@ TEMA.registrar({
   laminas: [
     { portada:true, cuerpo:[] },
     { titulo:"Los cuartiles", cuerpo:[
-      {def:["Los <b>cuartiles</b> parten los datos ordenados en cuatro partes con el mismo número de datos.", "$Q_1$ deja por debajo el 25 %; la mediana, $Q_2 = Me$, el 50 %; y $Q_3$, el 75 %."], etq:"Definición"},
+      {def:["Los <b>cuartiles</b> parten los datos ordenados en cuatro partes con el mismo número de datos.", "$Q_1$ deja por debajo el 25 %; la mediana, $Q_2 = Me$, el 50 %; y $Q_3$, el 75 %.", "Los <b>percentiles</b> hacen lo mismo con 100 partes: el percentil 90 deja por debajo el 90 % de los datos."], etq:"Definición"},
       {def:[`<ol class="lista"><li>Ordeno los datos de menor a mayor.</li><li>Calculo el lugar: $N \\cdot 0,25$ para $Q_1$, $N \\cdot 0,5$ para $Me$ y $N \\cdot 0,75$ para $Q_3$.</li><li>Si el lugar <b>no es entero</b>, subo al lugar siguiente. Si <b>es entero</b>, hago la media de ese dato y el siguiente.</li></ol>`], etq:"Método de clase"}
     ]},
     { titulo:"Cuando el lugar no es entero", cuerpo:[
@@ -64,8 +64,17 @@ TEMA.registrar({
                "$Q_3$: $16 \\cdot 0,75 = 12$ → media del 12.º y el 13.º: $\\dfrac{5 + 6}{2} = 5,5$", EST.fila([0,1,1,2,2,2,3,3,4,4,5,5,6,7,8,10],[3,4,7,8,11,12],true)],
         res:"$Q_1 = 2$, $Me = 3,5$ y $Q_3 = 5,5$ contenedores.", lineal:true}}
     ]},
+    { titulo:"Con una tabla: la columna del % acumulado", cuerpo:[
+      {def:[`<ol class="lista"><li>Añado la columna del <b>% acumulado</b> ($F_i \\cdot 100$).</li><li>Para $Q_1$ busco el primer valor cuyo % acumulado <b>llega al 25 %</b>; para $Me$, al 50 %; para $Q_3$, al 75 %; para el percentil $P_k$, al $k$ %.</li><li>Si el % acumulado es <b>justo</b> ese número, hago la media de ese valor y el siguiente.</li></ol>`], etq:"Método"},
+      {ej:{enun:"Contenedores en 20 calles: 0 (2 calles), 1 (5), 2 (8), 3 (3), 4 (2).",
+        pasos:[EST.tabla(["$x_i$","$n_i$","$N_i$","% acumulado"],[[0,2,2,"10 %"],[1,5,7,"35 %"],[2,8,15,"75 %"],[3,3,18,"90 %"],[4,2,20,"100 %"]]),
+               "$Q_1$: el primero que llega al 25 % es 35 % → $Q_1 = 1$. $Me$: el primero que llega al 50 % es 75 % → $Me = 2$",
+               "$Q_3$: el 75 % es justo el del 2 → media del 2 y el 3: $Q_3 = 2,5$. $P_{90}$: justo 90 % en el 3 → $P_{90} = \\dfrac{3 + 4}{2} = 3,5$"],
+        res:"$Q_1 = 1$, $Me = 2$, $Q_3 = 2,5$ y $P_{90} = 3,5$ contenedores.", lineal:true}},
+      {p:"Sale lo mismo que con los lugares: $Q_3$ está en el lugar $20 \\cdot 0,75 = 15$, entero, y los datos 15.º y 16.º son 2 y 3."}
+    ]},
     { titulo:"El diagrama de caja y bigotes", cuerpo:[
-      {def:["Se dibuja con cinco números: <b>mínimo</b>, $Q_1$, $Me$, $Q_3$ y <b>máximo</b>. La caja va de $Q_1$ a $Q_3$ y tiene el 50 % central de los datos. Los bigotes llegan al mínimo y al máximo."], etq:"Definición"},
+      {def:["Se dibuja con cinco números: <b>mínimo</b>, $Q_1$, $Me$, $Q_3$ y <b>máximo</b>. La caja va de $Q_1$ a $Q_3$ y tiene el 50 % central de los datos. Los bigotes llegan al mínimo y al máximo.", "Si hay datos atípicos, el bigote llega solo hasta el último dato que no es atípico, y los atípicos se dibujan como puntos sueltos."], etq:"Definición"},
       {html:EST.caja(0,2,3.5,5.5,10,{titulo:"contenedores por calle"})},
       {formula:"\\text{rango intercuartílico: } RI = Q_3 - Q_1 = 5,5 - 2 = 3,5"}
     ]},
@@ -92,6 +101,7 @@ TEMA.registrar({
     { titulo:"Resumen", cuerpo:[
       {resumen:[{lista:["Lugar: $N \\cdot 0,25$, $N \\cdot 0,5$ y $N \\cdot 0,75$, con los datos ordenados.",
         "No entero: subo al lugar siguiente. Entero: media de ese dato y el siguiente.",
+        "Con tabla: el primer valor cuyo % acumulado llega al 25 %, 50 %, 75 % (o al $k$ % para $P_k$). Si es justo, media con el siguiente.",
         "Caja: mín, $Q_1$, $Me$, $Q_3$, máx. $RI = Q_3 - Q_1$.",
         "Atípico: fuera de $Q_1 - 1,5 \\cdot RI$ y $Q_3 + 1,5 \\cdot RI$."]}]},
       {estudio:[

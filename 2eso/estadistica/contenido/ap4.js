@@ -86,14 +86,14 @@ TEMA.registrar({
     ]},
     { titulo:"Con una tabla de frecuencias", cuerpo:[
       {p:"Cuando los datos vienen en una tabla, cada valor $x_i$ sale $n_i$ veces."},
-      {def:[`<ol class="lista"><li>Añado la columna $N_i$ y la columna $x_i \\cdot n_i$.</li><li>Media: $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$ (la suma de la última columna entre $N$).</li><li>Mediana: calculo el lugar del centro y lo busco en la columna $N_i$.</li><li>Moda: el valor con la $n_i$ más grande.</li></ol>`], etq:"Método"}
+      {def:[`<ol class="lista"><li>Añado la columna $N_i$ y la columna $x_i \\cdot n_i$.</li><li>Media: $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$ (la suma de la última columna entre $N$).</li><li>Mediana: calculo el lugar del centro y lo busco en la columna $N_i$. O, con el % acumulado, el primer valor que llega al 50 % (si es justo el 50 %, la media de ese valor y el siguiente).</li><li>Moda: el valor con la $n_i$ más grande.</li></ol>`], etq:"Método"}
     ]},
     { titulo:"Con una tabla: ejemplo", cuerpo:[
       {ej:{enun:"Árboles por calle en 20 calles: 0 (3 calles), 1 (6), 2 (7), 3 (3), 4 (1).",
         pasos:[tm([0,1,2,3,4],[3,6,7,3,1]),
                "Media: $\\dfrac{33}{20} = 1,65$ árboles",
                "Mediana: $N = 20$ es par → lugares 10.º y 11.º. En la $N_i$: hasta el 1 llego al lugar 9 y hasta el 2, al 16. Los dos están en el 2 → $Me = 2$",
-               "Moda: la $n_i$ más grande es 7 → $Mo = 2$"],
+               "Con el % acumulado: 15 %, 45 %, 80 %… El primero que llega al 50 % es el del 2 → $Me = 2$ ✓", "Moda: la $n_i$ más grande es 7 → $Mo = 2$"],
         res:"Media 1,65, mediana 2 y moda 2 árboles."}}
     ]},
     { titulo:"El dato que falta", cuerpo:[

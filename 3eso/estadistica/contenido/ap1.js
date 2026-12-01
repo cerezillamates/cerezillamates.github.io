@@ -63,6 +63,20 @@ TEMA.registrar({
         pasos:["Población: los 600 alumnos.", "Muestra: los 60 a los que pregunta.", "Individuo: cada alumno. Carácter: los minutos que tarda."], res:"Se estudia a 60 para saber cómo son los 600.", lineal:true}},
       {p:"Si estudiamos a toda la población, es un <b>censo</b>. Se hace cuando son pocos; si son muchos, se usa una muestra."}
     ]},
+    { titulo:"Parámetro y estadístico", cuerpo:[
+      {def:["<b>Parámetro</b>: un número que resume a toda la población.", "<b>Estadístico</b>: el mismo número calculado con la muestra. Sirve para estimar el parámetro."], etq:"Definición"},
+      {ej:{enun:"Población: las ciudades europeas de más de 50 000 habitantes. Muestra: 100 de ellas elegidas al azar.",
+        pasos:["Parámetro: el porcentaje de <b>todas</b> esas ciudades que tienen zona de bajas emisiones (ZBE).", "Estadístico: el porcentaje de las <b>100</b> de la muestra que la tienen. Si 38 la tienen, el estadístico es 38 %."],
+        res:"Con el 38 % de la muestra estimamos el porcentaje de toda la población.", lineal:true}},
+      {p:"Una <b>subpoblación</b> es una parte de la población con algo en común: por ejemplo, las ciudades españolas de más de 50 000 habitantes."}
+    ]},
+    { titulo:"Variables dependientes e independientes", cuerpo:[
+      {def:["Dos variables son <b>dependientes</b> si están relacionadas: cuando cambia una, suele cambiar la otra. Si no tienen relación, son <b>independientes</b>."], etq:"Definición"},
+      {cols:[
+        [{ej:{etq:"Dependientes", enun:"Habitantes de una ciudad y número de líneas de autobús.", pasos:["Cuantos más habitantes, más líneas suele haber."], res:"Están relacionadas.", lineal:true}}],
+        [{ej:{etq:"Independientes", enun:"Color de los autobuses y m² de zona verde de la ciudad.", pasos:["Uno no tiene nada que ver con el otro."], res:"No están relacionadas.", lineal:true}}]
+      ]}
+    ]},
     { titulo:"Tipos de carácter", cuerpo:[
       {html:arbol},
       {p:"Que la respuesta sea un número no basta: el número de la línea de autobús o el código postal son nombres, y por eso son cualitativos."}
@@ -89,7 +103,8 @@ TEMA.registrar({
       {resumen:[{lista:["Población: todos. Muestra: la parte que estudiamos. Censo: estudiar a todos.",
         "Cualitativo: palabras; ordinal si tienen orden, nominal si no.",
         "Cuantitativo: discreto si se cuenta, continuo si se mide.",
-        "Muestra representativa: al azar y con todos los grupos; si no, tiene sesgo."]}]},
+        "Muestra representativa: al azar y con todos los grupos; si no, tiene sesgo.",
+        "Parámetro: de la población. Estadístico: de la muestra, para estimar el parámetro."]}]},
       {estudio:[
         {comp:{q:"Medimos el ruido en 30 de las 200 calles del pueblo. Las 30 calles son la…", opciones:["población","muestra"], ok:1, explic:"La muestra es la parte que estudiamos.", pista:"¿Son todas o una parte?"}},
         {comp:{q:"«El número de contenedores de una calle» es un carácter…", opciones:["cualitativo","cuantitativo discreto","cuantitativo continuo"], ok:1, explic:"Se cuenta.", pista:"¿Se cuenta o se mide?"}},
