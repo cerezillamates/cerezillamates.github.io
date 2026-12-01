@@ -1,12 +1,23 @@
 /* 3.º ESO · Estadística · Apartado 3: Gráficos estadísticos
-   Barras (y polígono), sectores (el ángulo) e histograma. Gráficos dibujados con EST (graficos.js). */
+   Barras y polígono, sectores (el ángulo), histograma, pictograma, rosa de Nightingale y gráficos que engañan.
+   Contexto ODS 11. Rehecho el 1-dic-2026: una idea por pantalla, cada gráfico con su ejemplo. */
 (function(){
-const elige = `<div class="est-fr">
-  <div><b>Cualitativo</b><span> barras o  sectores</span><i>deporte, color, transporte</i></div>
-  <div><b>Cuantitativo discreto</b><span> barras o  polígono</span><i>hermanos, goles</i></div>
-  <div><b>Continuo o en intervalos</b><span>▮▮ histograma (barras pegadas)</span><i>alturas, tiempos</i></div>
-  <div><b>Parte de un todo</b><span> sectores</span><i>cómo se reparte el 100 %</i></div></div>`;
+const F = EST.F;
+const elige = EST.tabla(["Variable","Gráfico"],[
+  ["Cualitativa (transporte, tipo de residuo)","barras o sectores"],
+  ["Cuantitativa discreta (líneas de autobús, árboles)","barras y polígono"],
+  ["Continua o en intervalos (minutos, m², kg)","histograma (barras pegadas)"],
+  ["Cómo se reparte un total","sectores"],
+  ["Cómo cambia algo con el tiempo","polígono (una línea)"]], null, "tw");
 const tAng = (et, ni, g) => EST.tabla(["", "$n_i$", "cálculo", "ángulo"], et.map((e,i)=>[e, ni[i], `$${ni[i]} \\cdot ${g}°$`, `${ni[i]*g}°`]), ["Total", ni.reduce((a,b)=>a+b,0), "", "360°"]);
+// dos barras con el eje vertical que empieza en «desde»
+function engana(v, desde, hasta, et, suf){
+  const h = 150, base = 120, esc = y => base - (y-desde)/(hasta-desde)*100;
+  let s = `<line x1="46" y1="${base}" x2="210" y2="${base}" stroke="#1b2130" stroke-width="2"/><line x1="46" y1="12" x2="46" y2="${base}" stroke="#1b2130" stroke-width="2"/>`;
+  [desde, hasta].forEach(t=>{ s += `<text x="40" y="${esc(t)+4}" font-size="11" text-anchor="end" fill="#525b6c">${F(t)}</text>`; });
+  v.forEach((y,k)=>{ const x = 76 + k*70; s += `<rect x="${x}" y="${esc(y)}" width="40" height="${base-esc(y)}" fill="${k?"#d2232a":"#1c3dc2"}"/><text x="${x+20}" y="${esc(y)-5}" font-size="12" font-weight="700" text-anchor="middle">${F(y)}${suf||""}</text><text x="${x+20}" y="${base+16}" font-size="12" text-anchor="middle">${et[k]}</text>`; });
+  return `<svg viewBox="0 0 230 ${h}" style="width:100%;max-width:13em;display:block;margin:.3em auto" role="img" aria-label="Gráfico de barras">${s}</svg>`;
+}
 
 TEMA.registrar({
   num: 3,
@@ -17,54 +28,65 @@ TEMA.registrar({
   ],
 
   clase: [
-    { min:6, nivel:"Aplicación", enun:"Estación favorita de 30 vecinos: verano 12, primavera 9, otoño 6 e invierno 3. ¿Cuántos grados tiene cada sector?",
-      pasos:["$360° : 30 = 12°$ por persona.", tAng(["Verano","Primavera","Otoño","Invierno"],[12,9,6,3],12)],
-      res:"Verano 144°, primavera 108°, otoño 72° e invierno 36°." },
-    { min:6, nivel:"Aplicación", enun:"Horas de deporte a la semana de los alumnos de una clase."+EST.barras(["1","2","3","4","5"],[3,7,8,4,2],{titulo:"horas a la semana"})+"<b>a)</b> ¿Cuántos alumnos hay? <b>b)</b> ¿Cuál es el valor más frecuente? <b>c)</b> ¿Qué porcentaje hace 3 horas o más?",
-      pasos:["<b>a)</b> $3 + 7 + 8 + 4 + 2 = 24$ alumnos", "<b>b)</b> La barra más alta: 3 horas", "<b>c)</b> 3 horas o más: $8 + 4 + 2 = 14$ → $\\dfrac{14}{24} \\cdot 100 \\approx 58,33\\,\\%$"],
-      res:"a) 24 alumnos. b) 3 horas. c) Un 58,33 %." },
+    { nivel:"Aplicación", min:6,
+      enun:"Cómo vienen al instituto 36 alumnos: andando 15, autobús 12, coche 6 y bici 3. Calcula el ángulo de cada sector y dibuja el diagrama.",
+      pasos:["Los 36 alumnos son los 360°: cada alumno, $360° : 36 = 10°$", tAng(["Andando","Autobús","Coche","Bici"],[15,12,6,3],10),
+             EST.sectores(["Andando","Autobús","Coche","Bici"],[15,12,6,3])],
+      res:"150°, 120°, 60° y 30°." },
+    { nivel:"Aplicación", min:5,
+      enun:"Kilos de vidrio que ha reciclado el instituto cada mes."+EST.barras(["ene","feb","mar","abr","may"],[30,25,35,40,20],{eje:"kg", titulo:"vidrio reciclado"})+"<b>a)</b> ¿Qué mes se recicló más? <b>b)</b> ¿Cuántos kilos en total? <b>c)</b> ¿Qué porcentaje se recicló en ese mes?",
+      pasos:["<b>a)</b> La barra más alta es abril: 40 kg.", "<b>b)</b> $30 + 25 + 35 + 40 + 20 = 150$ kg", "<b>c)</b> $\\dfrac{40}{150} \\cdot 100 \\approx 26,67\\,\\%$"],
+      res:"a) Abril. b) 150 kg. c) El 26,67 %." },
+    { nivel:"Práctica", min:6,
+      enun:"Edad de 40 usuarios del carril bici: [10, 20) 8, [20, 30) 12, [30, 40) 10, [40, 50) 6 y [50, 60) 4. Dibuja el histograma y el polígono. ¿Qué porcentaje tiene menos de 30 años?",
+      pasos:["Barras pegadas; el polígono une los centros de arriba.", EST.histo(["10","20","30","40","50","60"],[8,12,10,6,4],{poligono:true, titulo:"edad (años)"}),
+             "Menos de 30: $8 + 12 = 20$ → $\\dfrac{20}{40} = 0,5$ → 50 %"],
+      res:"El <b>50 %</b> tiene menos de 30 años." },
     { nivel:"Práctica", min:4,
-      enun:"¿Cuál es el gráfico más adecuado en cada caso? <b>a)</b> El tiempo que estudian 30 alumnos, en intervalos [0, 15), [15, 30), [30, 45)… <b>b)</b> Qué parte de la programación de la tele es cada tipo de programa. <b>c)</b> El número de bicicletas vendidas cada año de 2019 a 2024.",
-      pasos:["<b>a)</b> <b>Histograma</b>: carácter continuo agrupado en intervalos.", "<b>b)</b> <b>Sectores</b>: queremos ver la parte de un todo.", "<b>c)</b> <b>Barras</b>: cada año es una barra y se ve cómo cambia."],
-      res:"a) Histograma. b) Sectores. c) Barras." },
-    { min:6, nivel:"Práctica", enun:"Peso de las mochilas de 30 alumnos: [2, 4) 4, [4, 6) 9, [6, 8) 12 y [8, 10) 5 (en kg). Dibuja el histograma.",
-      pasos:["Barras pegadas; en el eje horizontal, los extremos de los intervalos.", EST.histo(["2","4","6","8","10"],[4,9,12,5],{titulo:"peso (kg)"})],
-      res:"El intervalo con más alumnos es [6, 8)." },
-    { min:6, nivel:"Problema", enun:"En un diagrama de sectores de 60 alumnos, el sector de «baloncesto» mide 84°. ¿Cuántos alumnos prefieren baloncesto?",
-      pasos:["Cada alumno son $360° : 60 = 6°$.", "$84° : 6° = 14$ alumnos"],
-      res:"Prefieren baloncesto <b>14 alumnos</b>." },
-    { min:6, nivel:"Reto", enun:"Un periódico dibuja las ventas de dos años con barras de 900 y 1000 unidades, pero el eje vertical empieza en 850. ¿Qué impresión da? ¿Es correcto?",
-      pasos:["Desde 850, una barra mide 50 y la otra 150: parece que se vende el triple.", "En realidad, 1000 es solo un 11 % más que 900.", "El eje de las barras debe empezar en 0."],
-      res:"Engaña: exagera la diferencia. El eje debe empezar en 0." }
+      enun:"¿Qué gráfico usarías? <b>a)</b> El tipo de residuo que más tiran 30 familias <b>b)</b> La temperatura de la plaza cada hora del día <b>c)</b> Los m² de zona verde por habitante de 50 barrios, en intervalos <b>d)</b> Las líneas de autobús que pasan por cada calle",
+      pasos:[elige, "<b>a)</b> Sectores o barras. <b>b)</b> Polígono. <b>c)</b> Histograma. <b>d)</b> Barras."],
+      res:"a) sectores o barras, b) polígono, c) histograma y d) barras." },
+    { nivel:"Problema", min:4,
+      enun:"En una encuesta a 80 vecinos, el sector «voy en bici» mide 54°. ¿Cuántos vecinos van en bici? ¿Qué porcentaje es?",
+      pasos:["Qué parte del círculo es: $\\dfrac{54}{360} = 0,15$", "Vecinos: $0,15 \\cdot 80 = 12$", "Porcentaje: $0,15 \\cdot 100 = 15\\,\\%$"],
+      res:"<b>12 vecinos</b>, el <b>15 %</b>." },
+    { nivel:"Reto", min:5,
+      enun:"El Ayuntamiento publica los viajeros del autobús urbano en dos meses con el eje vertical desde 9000:"+engana([9200,9800],9000,10000,["mayo","junio"])+"Dice: «¡Los viajeros se han triplicado!». ¿Es verdad? ¿Cuánto han subido en %?",
+      pasos:["La barra roja parece el triple porque el eje empieza en 9000, no en 0.", "Han subido $9800 - 9200 = 600$ viajeros.", "$\\dfrac{600}{9200} \\cdot 100 \\approx 6,52\\,\\%$"],
+      res:"<b>No</b>: han subido un <b>6,52 %</b>. El eje engaña." }
   ],
 
   laminas: [
-    { portada:true, cuerpo:[
-      {html:`<p class="gancho">Una imagen vale más que mil datos. ¿Qué gráfico elijo?</p>`}
-    ]},
-    { titulo:"¿Qué gráfico elijo?", cuerpo:[ {html:elige} ]},
+    { portada:true, cuerpo:[] },
+    { titulo:"¿Qué gráfico elijo?", cuerpo:[ {p:"Depende del tipo de variable y de lo que quiero enseñar."}, {html:elige} ]},
     { titulo:"Diagrama de barras y polígono", cuerpo:[
       {cols:[
-        [{prop:["Una barra para cada valor, <b>separadas</b>. La altura es la $n_i$.", "El <b>polígono de frecuencias</b> une los extremos de las barras."], etq:"Barras"}],
-        [{html:EST.barras(["0","1","2","3","4"],[2,5,6,4,3],{poligono:true, titulo:"goles por partido"})}]
+        [{def:["Una barra para cada valor, <b>separadas</b>. La altura de cada barra es su $n_i$.", "El <b>polígono de frecuencias</b> une las puntas de las barras."], etq:"Definición"},
+         {p:"Líneas de autobús que pasan por 20 calles: 0 (3 calles), 1 (6), 2 (5), 3 (4), 4 (2)."}],
+        [{html:EST.barras(["0","1","2","3","4"],[3,6,5,4,2],{poligono:true, titulo:"líneas de autobús por calle"})}]
       ], cols2:true}
     ]},
-    { titulo:"Diagrama de sectores: el ángulo", cuerpo:[
+    { titulo:"Diagrama de sectores", cuerpo:[
+      {def:["El círculo entero, 360°, son todos los datos. Cada valor se lleva un sector proporcional a su $n_i$."], etq:"Definición"},
       {formula:"\\text{ángulo} = \\dfrac{n_i}{N} \\cdot 360°"},
-      {ej:{enun:"Comida favorita de 40 alumnos: pizza 14, pasta 10, paella 8, hamburguesa 6 y ensalada 2.",
-        pasos:["Cada persona: $360° : 40 = 9°$", "Pizza: $14 \\cdot 9° = 126°$", EST.sectores(["Pizza","Pasta","Paella","Hamburguesa","Ensalada"],[14,10,8,6,2])],
-        res:"Los ángulos suman 360°: se dibujan con el transportador."}}
+      {cols:[
+        [{ej:{enun:"Cómo se mueven 40 vecinos: a pie 14, bus 12, coche 8, bici 6.",
+          pasos:["Cada vecino: $360° : 40 = 9°$", "A pie $14 \\cdot 9° = 126°$; bus 108°; coche 72°; bici 54°", "Compruebo: suman 360°."], res:"126°, 108°, 72° y 54°.", lineal:true}}],
+        [{html:EST.sectores(["A pie","Bus","Coche","Bici"],[14,12,8,6])}]
+      ]}
     ]},
     { titulo:"Histograma", cuerpo:[
       {cols:[
-        [{prop:["Para datos <b>continuos en intervalos</b>.", "Barras <b>pegadas</b>: cada una va de un extremo al otro del intervalo.", "El polígono une los centros de arriba (las marcas de clase)."], etq:"Histograma"}],
-        [{html:EST.histo(["0","30","60","90","120","150"],[4,10,14,8,4],{poligono:true, titulo:"minutos de lectura"})}]
+        [{def:["Para datos en <b>intervalos</b>. Las barras van <b>pegadas</b>, porque los intervalos están seguidos.", "El polígono une los centros de arriba de las barras (las marcas de clase)."], etq:"Definición"},
+         {p:"Minutos de espera de 30 personas en la parada: [0, 5) 6, [5, 10) 10, [10, 15) 8, [15, 20) 4, [20, 25) 2."}],
+        [{html:EST.histo(["0","5","10","15","20","25"],[6,10,8,4,2],{poligono:true, titulo:"minutos de espera"})}]
       ], cols2:true}
     ]},
     { titulo:"Leer un gráfico", cuerpo:[
-      {ej:{enun:"Con el diagrama de barras de los goles: ¿cuántos partidos? ¿En qué % marcó 3 o más?",
-        pasos:["$N$ = suma de las alturas: $2 + 5 + 6 + 4 + 3 = 20$", "3 o más: $4 + 3 = 7$ → $\\dfrac{7}{20} \\cdot 100 = 35\\,\\%$"],
-        res:"20 partidos; marcó 3 o más en el 35 %."}}
+      {cols:[
+        [{ej:{enun:"Bicis prestadas en la estación del pueblo cada día.", pasos:["Total: $20 + 25 + 15 + 30 + 10 = 100$ bicis", "El jueves: $\\dfrac{30}{100} = 0,3$ → 30 %", "Más de 20 bicis: martes y jueves."], res:"El jueves se prestó el 30 % de las bicis.", lineal:true}}],
+        [{html:EST.barras(["L","M","X","J","V"],[20,25,15,30,10],{titulo:"bicis prestadas"})}]
+      ]}
     ]},
     { titulo:"Otros gráficos", cuerpo:[
       {cols:[
@@ -77,19 +99,34 @@ TEMA.registrar({
            return `<svg viewBox="0 0 200 205" style="width:100%;max-width:11em;display:block;margin:.2em auto" role="img" aria-label="Rosa de Nightingale">${s}</svg><p style="text-align:center;font-size:.8em;color:var(--muted)">Esquema: turistas por mes, con el pico en verano</p>`; })()}]
       ]}
     ]},
+    { titulo:"Más gráficos del concurso", cuerpo:[
+      {def:["<b>Gráfico dinámico</b>: se mueve o se puede filtrar; enseña cómo cambian los datos con el tiempo (por ejemplo, las emisiones de CO₂ año a año).",
+            "<b>Mapa con línea de tiempo</b>: un mapa que cambia con los años; dice qué pasó, dónde y cuándo.",
+            "<b>Polígonos para comparar</b>: dos polígonos en el mismo gráfico (por ejemplo, el tiempo hasta el trabajo en 2012 y en 2022) se comparan mejor que dos histogramas.",
+            "<b>Cajas para comparar</b>: dos cajas una al lado de la otra comparan la contaminación de dos ciudades."], etq:"Definición"},
+      {p:"Se hacen con programas como Datawrapper, Tableau o GeoGebra (mira el trabajo final)."}
+    ]},
+    { titulo:"Gráficos que engañan", cuerpo:[
+      {cols:[
+        [{html:engana([48,52],45,54,["2024","2025"]," %")}, {p:"Eje desde 45: parece que el reciclaje se ha triplicado."}],
+        [{html:engana([48,52],0,60,["2024","2025"]," %")}, {p:"Eje desde 0: ha pasado del 48 % al 52 %."}]
+      ]},
+      {aviso:["Mira siempre dónde empieza el eje vertical antes de sacar conclusiones."], etq:"Cuidado"}
+    ]},
     { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Barras pegadas en un discreto</b> o separadas en un histograma."], etq:"Error 1"},
-      {aviso:["<b>Sectores con un carácter cuantitativo</b>: los sectores son para ver partes de un todo, sobre todo cualitativos."], etq:"Error 2"},
-      {aviso:["<b>Olvidar el título y el nombre de los ejes</b>."], etq:"Error 3"}
+      {aviso:["<b>Barras pegadas en un diagrama de barras</b>, o separadas en un histograma."], etq:"Error 1"},
+      {aviso:["<b>Sectores con una variable que no reparte un total</b> (la temperatura de cada hora): se usa un polígono."], etq:"Error 2"},
+      {aviso:["<b>Olvidar el título y el nombre de los ejes.</b>"], etq:"Error 3"}
     ]},
     { titulo:"Resumen", cuerpo:[
-      {resumen:[{lista:["Cualitativo: barras o sectores. Discreto: barras o polígono. Intervalos: histograma.",
+      {resumen:[{lista:["Cualitativa: barras o sectores. Discreta: barras y polígono. Intervalos: histograma.",
         "Ángulo del sector: $\\dfrac{n_i}{N} \\cdot 360°$. Los ángulos suman 360°.",
-        "Para leer un gráfico: la altura de cada barra es su $n_i$."]}]},
+        "La altura de cada barra es su $n_i$.",
+        "Mira dónde empieza el eje vertical."]}]},
       {estudio:[
-        {comp:{q:"10 de 40 alumnos prefieren el baloncesto. ¿Cuántos grados tiene su sector?", sol:90, unidad:"°", explic:"$\\dfrac{10}{40} \\cdot 360° = 90°$", pista:"La parte del total por 360°."}},
-        {comp:{q:"Para el deporte favorito uso un diagrama de…", opciones:["sectores","histograma"], ok:0, explic:"Es cualitativo: barras o sectores.", pista:"El histograma es para intervalos."}},
-        {comp:{q:"Las alturas de 30 alumnos en intervalos se dibujan con un…", opciones:["diagrama de barras","histograma"], ok:1, explic:"Continuo en intervalos: histograma.", pista:"¿Barras pegadas o separadas?"}}
+        {comp:{q:"10 de 40 vecinos van en bus. ¿Cuántos grados tiene su sector?", sol:90, unidad:"°", explic:"$\\dfrac{10}{40} \\cdot 360° = 90°$", pista:"La parte del total por 360°."}},
+        {comp:{q:"Para el tipo de residuo uso un diagrama de…", opciones:["sectores","histograma"], ok:0, explic:"Es cualitativo.", pista:"El histograma es para intervalos."}},
+        {comp:{q:"Los minutos de espera en intervalos se dibujan con un…", opciones:["diagrama de barras","histograma"], ok:1, explic:"Intervalos: histograma, barras pegadas.", pista:"¿Barras pegadas o separadas?"}}
       ]}
     ]}
   ]

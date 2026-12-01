@@ -73,7 +73,7 @@ TEMA.registrar({
         [{p:"<b>No</b> es representativa: preguntar en la parada del autobús si la gente usa el autobús."}],
         [{p:"<b>Sí</b> es representativa: sortear 3 alumnos de cada clase para saber cuánto tardan en llegar."}]
       ]},
-      {nota:["Si toda la población es pequeña (las notas de tu clase), se estudia entera y no hace falta muestra."]}
+      {p:"Si toda la población es pequeña (los árboles de tu calle), se estudia entera: es un <b>censo</b>."}
     ]},
     { titulo:"Variables estadísticas", cuerpo:[
       {p:"La <b>variable</b> es lo que estudiamos de cada individuo. Puede ser una palabra o un número."},
@@ -83,9 +83,13 @@ TEMA.registrar({
     ]},
     { titulo:"Cómo distingo el tipo", cuerpo:[
       {p:"Me hago dos preguntas, una detrás de otra."},
-      {html:`<div class="est-arbol"><p><b>¿Palabras o números?</b></p>
-        <p>Palabras → <b>cualitativa</b>. ¿Tienen orden? Sí → <b>ordinal</b>. No → <b>nominal</b>.</p>
-        <p>Números → <b>cuantitativa</b>. ¿Se cuenta o se mide? Se cuenta → <b>discreta</b>. Se mide → <b>continua</b>.</p></div>`},
+      {html:`<div class="est-arbol">
+  <div class="ea-q">¿Se responde con un <b>número</b> que cuenta o mide algo?</div>
+  <div class="ea-ramas">
+    <div class="ea-r c-rose"><span class="ea-no">NO</span><b>Cualitativa</b><small>se responde con palabras</small><i>con orden: <b>ordinal</b> (ruido: poco, normal, mucho)<br>sin orden: <b>nominal</b> (medio de transporte)</i></div>
+    <div class="ea-r c-sky"><span class="ea-si">SÍ</span><b>Cuantitativa</b><small>¿se cuenta o se mide?</small>
+      <div class="ea-sub"><div><span>se cuenta</span><b>Discreta</b><i>árboles de una calle</i></div><div><span>se mide</span><b>Continua</b><i>minutos de espera</i></div></div></div>
+  </div></div>`},
       {ej:{enun:"Los kilos de basura que tira una casa en un día.",
         pasos:["Es un número → cuantitativa.", "Se mide con la báscula (2,3 kg) → continua."], res:"Cuantitativa continua."}}
     ]},

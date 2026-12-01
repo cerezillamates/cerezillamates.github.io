@@ -55,7 +55,7 @@ TEMA.registrar({
     { titulo:"Cómo trabaja un científico de datos", cuerpo:[
       {p:"Siempre los mismos pasos. Son los que vais a seguir vosotros."},
       {html:flujo},
-      {nota:["Ordenar y limpiar parece fácil, pero es lo que más tiempo lleva: un dato mal escrito estropea la media y la desviación típica."]}
+      {p:"Ordenar y limpiar parece fácil, pero es lo que más tiempo lleva: un dato mal escrito estropea la media y la desviación típica."}
     ]},
     { titulo:"Los grupos", cuerpo:[ {html:grupos} ]},
     { titulo:"Mis datos", cuerpo:[
@@ -75,7 +75,7 @@ TEMA.registrar({
         pasos:[tgr, "Media: $\\bar{x} = \\dfrac{390}{20} = 19,5$ min", "Varianza: $\\sigma^2 = \\dfrac{9300}{20} - 19,5^2 = 465 - 380,25 = 84,75$", "$\\sigma = \\sqrt{84,75} \\approx 9,21$ min y $CV = \\dfrac{9,21}{19,5} \\approx 0,47$",
                "Intervalo modal y mediano: [10, 20).", "Tardan menos de 20 minutos $3 + 8 = 11$ de 20: $\\dfrac{11}{20} \\cdot 100 = 55\\,\\%$"],
         res:"De media, 19,5 minutos; el 55 % tarda menos de 20."}},
-      {nota:["Sin agrupar, la media sale $\\dfrac{360}{20} = 18$ min: al agrupar hacemos como si todos valieran la marca de clase."]}
+      {p:"Sin agrupar, la media sale $\\dfrac{360}{20} = 18$ min: al agrupar hacemos como si todos valieran la marca de clase."}
     ]},
     { titulo:"Los minutos: el histograma", cuerpo:[
       {html:EST.histo(["0","10","20","30","40"],[3,8,6,3],{poligono:true, titulo:"minutos hasta el instituto"})},
@@ -109,7 +109,28 @@ TEMA.registrar({
         [{p:"<b>La calculadora de los grupos</b>: escribís los datos y salen la tabla, las medidas, los cuartiles y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora</a></p>`}],
         [{p:"<b>La plantilla de Excel</b>: una hoja por grupo con las fórmulas puestas. Se escribe solo en las casillas amarillas."}, {html:`<p><a class="btn" href="Plantilla_datos_ODS11.xlsx" download>Descargar la plantilla</a></p>`}]
       ]},
-      {p:"Si un grupo no puede recoger datos, usa datos oficiales: <a href=\"https://www.ine.es/dyngs/ODS/es/objetivo.htm?id=4907\" target=\"_blank\" rel=\"noopener\">INE</a> (vivienda por comunidades), <a href=\"https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table\" target=\"_blank\" rel=\"noopener\">Eurostat</a> (reciclaje en Europa), <a href=\"https://datos.madrid.es/\" target=\"_blank\" rel=\"noopener\">datos abiertos de Madrid</a> (viajeros de la EMT, basura por distritos) u <a href=\"https://ourworldindata.org/grapher/average-exposure-pm25-pollution\" target=\"_blank\" rel=\"noopener\">Our World in Data</a> (contaminación por países). Todos se descargan en Excel."}
+      {p:"En las dos pantallas siguientes tenéis los programas y las bases de datos oficiales del concurso."}
+    ]},
+    { titulo:"Programas del concurso", cuerpo:[
+      {p:"El manual del concurso explica estos programas. Podéis usar el que queráis para los gráficos."},
+      {html:EST.tabla(["Programa","Para qué"],[
+  [`<a href="https://www.geogebra.org" target="_blank" rel="noopener">GeoGebra</a>`,"hoja de cálculo, medidas y gráficos estadísticos"],
+  ["Hojas de cálculo de Google","tablas, fórmulas y gráficos, en grupo y en la nube"],
+  [`<a href="https://www.chartgo.com/index_es.jsp" target="_blank" rel="noopener">Chartgo</a>`,"gráficos rápidos pegando los datos"],
+  [`<a href="https://www.datawrapper.de/" target="_blank" rel="noopener">Datawrapper</a>`,"gráficos y mapas muy limpios para presentar"],
+  [`<a href="https://www.chartblocks.com/en/" target="_blank" rel="noopener">Chartblocks</a>`,"gráficos a partir de una tabla"],
+  [`<a href="https://www.tableau.com/es-es/products/trial" target="_blank" rel="noopener">Tableau</a>`,"gráficos interactivos (pide registrarse con el correo del centro)"],
+  [`<a href="https://www.instamaps.cat/" target="_blank" rel="noopener">Instamaps</a>`,"mapas con vuestros datos (parques, contenedores…)"],
+  ["R Commander","estadística con R, para quien quiera ir más allá"]], null, "tw")}
+    ]},
+    { titulo:"Bases de datos oficiales", cuerpo:[
+      {p:"Si un grupo no puede recoger sus datos, o quiere compararlos con los de España o Europa. Todas se descargan en Excel."},
+      {html:EST.tabla(["Base de datos","Qué tiene"],[
+  [`<a href="https://www.ine.es/dyngs/ODS/es/objetivo.htm?id=4907" target="_blank" rel="noopener">INE</a>`,"indicadores del ODS 11 en España por comunidades (vivienda, población)"],
+  [`<a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table" target="_blank" rel="noopener">Eurostat</a>`,"reciclaje de residuos urbanos en los países europeos"],
+  [`<a href="https://datos.madrid.es/" target="_blank" rel="noopener">Datos abiertos de Madrid</a>`,"viajeros de la EMT, recogida de residuos por distritos"],
+  [`<a href="https://ourworldindata.org/grapher/average-exposure-pm25-pollution" target="_blank" rel="noopener">Banco Mundial (en Our World in Data)</a>`,"contaminación del aire por partículas PM2,5 por países"],
+  [`<a href="https://unstats.un.org/sdgs/dataportal" target="_blank" rel="noopener">Naciones Unidas (SDG Data Portal)</a>`,"espacio público abierto en ciudades de todo el mundo (meta 11.7)"]], null, "tw")}
     ]},
     { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
     { titulo:"Para el profesor", cuerpo:[

@@ -67,7 +67,7 @@ TEMA.registrar({
     ]},
     { titulo:"Las fórmulas", cuerpo:[
       {html:formulas},
-      {nota:["Valen igual en Hojas de cálculo de Google y en Excel en español. Los argumentos se separan con punto y coma."]}
+      {p:"Valen igual en Hojas de cálculo de Google y en Excel en español. Los argumentos se separan con punto y coma."}
     ]},
     { titulo:"La tabla de frecuencias", cuerpo:[
       {cols:[
@@ -91,7 +91,8 @@ TEMA.registrar({
         [`<a href="https://www.ine.es/dyngs/ODS/es/objetivo.htm?id=4907" target="_blank" rel="noopener">INE</a>`,"España por comunidades: vivienda, población (indicadores del ODS 11)"],
         [`<a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table" target="_blank" rel="noopener">Eurostat</a>`,"Reciclaje de basura en los países europeos"],
         [`<a href="https://datos.madrid.es/" target="_blank" rel="noopener">Datos abiertos de Madrid</a>`,"Viajeros de los autobuses de la EMT, basura por distritos"],
-        [`<a href="https://ourworldindata.org/grapher/average-exposure-pm25-pollution" target="_blank" rel="noopener">Our World in Data</a>`,"Contaminación del aire (partículas PM2,5) por países"]], null, "tw")}
+        [`<a href="https://ourworldindata.org/grapher/average-exposure-pm25-pollution" target="_blank" rel="noopener">Banco Mundial (en Our World in Data)</a>`,"Contaminación del aire (partículas PM2,5) por países"],
+        [`<a href="https://unstats.un.org/sdgs/dataportal" target="_blank" rel="noopener">Naciones Unidas</a>`,"Espacio público abierto en ciudades de todo el mundo"]], null, "tw")}
     ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:["<b>Olvidar el =</b>: sin él, la hoja escribe el texto y no calcula."], etq:"Error 1"},

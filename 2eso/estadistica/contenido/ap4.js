@@ -30,12 +30,12 @@ TEMA.registrar({
              "Es una variable cualitativa: no se pueden sumar colores. No hay media ni mediana."],
       res:"$Mo =$ <b>amarillo</b>. No hay media." },
     { nivel:"Aplicación", min:5,
-      enun:"Las notas de Lucía en Matemáticas este curso son 6, 8, 5, 9, 8, 6, 10, 4. Calcula la media, la mediana, la moda y el rango.",
+      enun:"Kilos de basura que tira una familia en 8 días: 6, 8, 5, 9, 8, 6, 10, 4. Calcula la media, la mediana, la moda y el rango.",
       pasos:["$\\bar{x} = \\dfrac{6 + 8 + 5 + 9 + 8 + 6 + 10 + 4}{8} = \\dfrac{56}{8} = 7$",
              "Ordeno: 4, 5, 6, 6, 8, 8, 9, 10. $N = 8$ es par → lugares 4.º y 5.º → $Me = \\dfrac{6 + 8}{2} = 7$",
              "El 6 y el 8 salen 2 veces: es <b>bimodal</b> → $Mo = 6$ y $Mo = 8$",
              "Rango: $10 - 4 = 6$"],
-      res:"Media 7, mediana 7, modas 6 y 8, rango 6." },
+      res:"Media 7 kg, mediana 7 kg, modas 6 y 8 kg, rango 6 kg." },
     { nivel:"Práctica", min:6,
       enun:"Personas que viven en cada casa de una calle: 1 persona: 4 casas; 2: 6; 3: 5; 4: 3; 5: 2. Calcula la media, la mediana y la moda.",
       pasos:[tm([1,2,3,4,5],[4,6,5,3,2]),
@@ -50,50 +50,57 @@ TEMA.registrar({
              "No es $\\dfrac{12 + 15}{2} = 13,5$ porque 2.º B tiene más alumnos y pesa más."],
       res:"La media es <b>13,67 min</b>." },
     { nivel:"Reto", min:6,
-      enun:"Escribe 5 números enteros que tengan media 6, mediana 5 y moda 4.",
+      enun:"Cinco calles tienen de media 6 farolas, mediana 5 y moda 4. ¿Cuántas farolas puede tener cada calle?",
       pasos:["Suma: $6 \\cdot 5 = 30$.", "Ordenados: el del centro es 5 → _ , _ , 5, _ , _.",
              "La moda 4 tiene que salir 2 veces → 4, 4, 5, _ , _.",
              "Los dos últimos suman $30 - 13 = 17$, distintos y mayores que 5: por ejemplo 8 y 9."],
-      res:"Por ejemplo <b>4, 4, 5, 8, 9</b> (también 4, 4, 5, 7, 10 o 4, 4, 5, 6, 11)." }
+      res:"Por ejemplo <b>4, 4, 5, 8 y 9</b> farolas (también 4, 4, 5, 7, 10 o 4, 4, 5, 6, 11)." }
   ],
 
   laminas: [
     { portada:true, cuerpo:[] },
     { titulo:"La media", cuerpo:[
-      {p:"La media es lo que tocaría a cada uno si lo repartiésemos todo a partes iguales."},
+      {def:["La <b>media</b> $\\bar{x}$ es lo que le tocaría a cada dato si lo repartiéramos todo a partes iguales."], etq:"Definición"},
       {formula:"\\bar{x} = \\dfrac{\\text{suma de todos los datos}}{N}"},
-      {ej:{enun:"Incidencias diarias del autobús urbano una semana: lunes 5, martes 6, miércoles 2, jueves 5, viernes 8.",
-        pasos:["$\\bar{x} = \\dfrac{5 + 6 + 2 + 5 + 8}{5} = \\dfrac{26}{5} = 5,2$"], res:"De media, 5,2 incidencias al día."}},
-      {nota:["La media puede ser un número que no está entre los datos, y puede tener decimales aunque los datos no los tengan."]}
-    ]},
-    { titulo:"La moda", cuerpo:[
-      {def:["La <b>moda</b> $Mo$ es el dato que más se repite."], etq:"Moda"},
-      {ej:{enun:"Plazas libres en una estación de bicis, contadas 11 veces: 1, 2, 2, 3, 4, 5, 6, 7, 7, 7, 8.",
-        pasos:["El 7 sale 3 veces, más que ningún otro."], res:"$Mo = 7$"}},
-      {p:"Si dos datos empatan, hay dos modas (<b>bimodal</b>). Si no se repite ninguno, no hay moda. En una variable cualitativa, la moda es la única que se puede calcular."}
+      {cols:[
+        [{ej:{enun:"Incidencias del autobús urbano en una semana: lunes 5, martes 6, miércoles 2, jueves 5, viernes 8.",
+          pasos:["Sumo todos los datos: $5 + 6 + 2 + 5 + 8 = 26$", "Divido entre el número de datos, $N = 5$: $\\bar{x} = \\dfrac{26}{5} = 5,2$"],
+          res:"De media, 5,2 incidencias al día.", lineal:true}}],
+        [{html:EST.barras(["L","M","X","J","V"],[5,6,2,5,8],{eje:"incidencias", linea:5.2, lineaT:"media 5,2", titulo:"incidencias del autobús"})}]
+      ]},
+      {p:"Lo que sobra por encima de la línea llena lo que falta por debajo. La media puede tener decimales aunque los datos no los tengan."}
     ]},
     { titulo:"La mediana", cuerpo:[
-      {def:["La <b>mediana</b> $Me$ es el dato del centro cuando los datos están <b>ordenados</b>: deja la mitad por debajo y la mitad por encima."], etq:"Mediana"},
+      {def:["La <b>mediana</b> $Me$ es el dato que queda en el centro cuando los datos están <b>ordenados</b>: la mitad está por debajo y la mitad por encima."], etq:"Definición"},
+      {html:`<ol class="lista"><li>Ordeno los datos de menor a mayor.</li><li>Si $N$ es <b>impar</b>, la mediana es el dato del lugar $\\dfrac{N + 1}{2}$.</li><li>Si $N$ es <b>par</b>, hay dos datos en el centro: la mediana es su media.</li></ol>`},
       {cols:[
-        [{ej:{etq:"N impar", enun:"Minutos hasta el trabajo de 5 personas: 45, 58, 16, 29, 38.",
-          pasos:["Ordeno: 16, 29, 38, 45, 58.", "El del centro: lugar $\\dfrac{5 + 1}{2} = 3$"], res:"$Me = 38$ min"}}],
-        [{ej:{etq:"N par", enun:"Retraso del autobús en 6 días: 4, 0, 7, 3, 2, 8.",
-          pasos:["Ordeno: 0, 2, 3, 4, 7, 8.", "Hay dos en el centro: 3 y 4. Hago su media: $\\dfrac{3 + 4}{2} = 3,5$"], res:"$Me = 3,5$ min"}}]
+        [{ej:{etq:"N impar", enun:"Minutos hasta el trabajo de 5 personas: 45, 58, 16, 29, 38.", pasos:["Ordeno. Lugar $\\dfrac{5 + 1}{2} = 3$."+EST.fila([16,29,38,45,58],[2],true)], res:"$Me = 38$ min", lineal:true}}],
+        [{ej:{etq:"N par", enun:"Retraso del autobús en 6 días: 4, 0, 7, 3, 2, 8.", pasos:["Ordeno. En el centro, el 3.º y el 4.º."+EST.fila([0,2,3,4,7,8],[2,3],true), "$Me = \\dfrac{3 + 4}{2} = 3,5$"], res:"$Me = 3,5$ min", lineal:true}}]
       ]}
     ]},
+    { titulo:"La moda", cuerpo:[
+      {def:["La <b>moda</b> $Mo$ es el dato que más se repite."], etq:"Definición"},
+      {ej:{enun:"Plazas libres en una estación de bicis, contadas 11 veces a lo largo del día: 1, 2, 2, 3, 4, 5, 6, 7, 7, 7, 8.",
+        pasos:["El 7 sale 3 veces, más que ningún otro."+EST.fila([1,2,2,3,4,5,6,7,7,7,8],[7,8,9])], res:"$Mo = 7$ plazas", lineal:true}},
+      {p:"Si dos datos empatan, hay dos modas: es <b>bimodal</b>. Si no se repite ninguno, no hay moda. Con palabras (transporte, color del contenedor) solo hay moda."}
+    ]},
     { titulo:"Con una tabla de frecuencias", cuerpo:[
-      {formula:"\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}"},
-      {ej:{enun:"Árboles por calle: 0 (3 calles), 1 (6), 2 (7), 3 (3), 4 (1).",
+      {p:"Cuando los datos vienen en una tabla, cada valor $x_i$ sale $n_i$ veces."},
+      {def:[`<ol class="lista"><li>Añado la columna $N_i$ y la columna $x_i \\cdot n_i$.</li><li>Media: $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$ (la suma de la última columna entre $N$).</li><li>Mediana: calculo el lugar del centro y lo busco en la columna $N_i$. O, con el % acumulado, el primer valor que llega al 50 % (si es justo el 50 %, la media de ese valor y el siguiente).</li><li>Moda: el valor con la $n_i$ más grande.</li></ol>`], etq:"Método"}
+    ]},
+    { titulo:"Con una tabla: ejemplo", cuerpo:[
+      {ej:{enun:"Árboles por calle en 20 calles: 0 (3 calles), 1 (6), 2 (7), 3 (3), 4 (1).",
         pasos:[tm([0,1,2,3,4],[3,6,7,3,1]),
                "Media: $\\dfrac{33}{20} = 1,65$ árboles",
-               "Mediana: $N = 20$ → lugares 10.º y 11.º. Con la $N_i$: los dos están en el 2 (lugares 10 al 16) → $Me = 2$",
-               "Moda: la $n_i$ más grande, 7 → $Mo = 2$"],
-        res:"Media 1,65, mediana 2 y moda 2."}}
+               "Mediana: $N = 20$ es par → lugares 10.º y 11.º. En la $N_i$: hasta el 1 llego al lugar 9 y hasta el 2, al 16. Los dos están en el 2 → $Me = 2$",
+               "Con el % acumulado: 15 %, 45 %, 80 %… El primero que llega al 50 % es el del 2 → $Me = 2$ ✓", "Moda: la $n_i$ más grande es 7 → $Mo = 2$"],
+        res:"Media 1,65, mediana 2 y moda 2 árboles."}}
     ]},
     { titulo:"El dato que falta", cuerpo:[
-      {ej:{enun:"Ana tiene un 6, un 7, un 5 y un 8. ¿Qué nota necesita en el quinto examen para tener de media un 7?",
-        pasos:["Media 7 con 5 notas → la suma tiene que ser $7 \\cdot 5 = 35$", "Ya tiene $6 + 7 + 5 + 8 = 26$", "Le falta $35 - 26 = 9$"], res:"Necesita un <b>9</b>."}},
-      {def:["Media por $N$ = suma de todos los datos."], etq:"Método"}
+      {def:["Media · $N$ = suma de todos los datos. Calculo la suma que necesito y le resto la que ya tengo."], etq:"Método"},
+      {ej:{enun:"Un barrio ha reciclado 6, 7, 5 y 8 kg de papel en cuatro semanas. ¿Cuántos kilos tiene que reciclar la quinta para tener de media 7 kg?",
+        pasos:["Con 5 semanas y media 7, la suma tiene que ser $7 \\cdot 5 = 35$ kg.", "Ya lleva $6 + 7 + 5 + 8 = 26$ kg.", "Le faltan $35 - 26 = 9$ kg."],
+        res:"Tiene que reciclar 9 kg.", lineal:true}}
     ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:["<b>Calcular la mediana sin ordenar</b>: el del centro de la lista desordenada no es la mediana."], etq:"Error 1"},
@@ -106,10 +113,10 @@ TEMA.registrar({
         "Moda: el que más se repite. Con palabras, solo hay moda.",
         "El dato que falta: media · $N$ = suma."]}]},
       {estudio:[
-        {comp:{q:"Datos: 4, 6, 8, 10. Media =", sol:7, explic:"$\\dfrac{28}{4} = 7$", pista:"Suma y divide entre 4."}},
-        {comp:{q:"Datos: 3, 9, 5, 1, 7. Mediana =", sol:5, explic:"Ordenados: 1, 3, 5, 7, 9.", pista:"¡Ordena primero!"}},
-        {comp:{q:"Datos: 2, 4, 6, 10. Mediana =", sol:5, explic:"$\\dfrac{4 + 6}{2} = 5$", pista:"$N$ par: media de los dos del centro."}},
-        {comp:{q:"Datos: 1, 3, 3, 5, 3, 2. Moda =", sol:3, explic:"El 3 sale 3 veces.", pista:"El que más se repite."}}
+        {comp:{q:"Kilos de basura: 4, 6, 8, 10. Media =", sol:7, explic:"$\\dfrac{28}{4} = 7$", pista:"Suma y divide entre 4."}},
+        {comp:{q:"Minutos de espera: 3, 9, 5, 1, 7. Mediana =", sol:5, explic:"Ordenados: 1, 3, 5, 7, 9.", pista:"¡Ordena primero!"}},
+        {comp:{q:"Bicis aparcadas: 2, 4, 6, 10. Mediana =", sol:5, explic:"$\\dfrac{4 + 6}{2} = 5$", pista:"$N$ par: media de los dos del centro."}},
+        {comp:{q:"Contenedores llenos: 1, 3, 3, 5, 3, 2. Moda =", sol:3, explic:"El 3 sale 3 veces.", pista:"El que más se repite."}}
       ]}
     ]}
   ]

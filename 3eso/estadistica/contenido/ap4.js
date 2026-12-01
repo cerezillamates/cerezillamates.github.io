@@ -22,76 +22,110 @@ TEMA.registrar({
   ],
 
   clase: [
-    { min:6, nivel:"Aplicación", enun:"Horas que ha dormido Pablo cada noche de la semana: 8, 7, 9, 6, 8, 7, 8. Calcula la media (con dos decimales), la mediana, la moda y el rango.",
-      pasos:["$\\bar{x} = \\dfrac{53}{7} \\approx 7,57$ h", "Ordeno: 6, 7, 7, 8, 8, 8, 9 → lugar 4 → $Me = 8$", "$Mo = 8$ (3 veces)", "Rango: $9 - 6 = 3$"],
-      res:"Media 7,57 h, mediana 8, moda 8 y rango 3." },
-    { min:6, nivel:"Aplicación", enun:"Puntos de Marta en sus partidos de baloncesto: 12, 8, 15, 10, 8, 14, 9, 12, 8, 14. Calcula la media, la mediana, la moda y el rango.",
-      pasos:["$\\bar{x} = \\dfrac{110}{10} = 11$", "Ordeno: 8, 8, 8, 9, 10, 12, 12, 14, 14, 15 → lugares 5.º y 6.º → $Me = \\dfrac{10 + 12}{2} = 11$", "$Mo = 8$", "Rango: $15 - 8 = 7$"],
+    { nivel:"Aplicación", min:5,
+      enun:"Minutos que tarda Pablo en llegar al instituto cada día de una semana: 8, 7, 9, 6, 8, 7, 8. Calcula la media (con dos decimales), la mediana, la moda y el rango.",
+      pasos:["$\\bar{x} = \\dfrac{53}{7} \\approx 7,57$ min", "Ordeno: 6, 7, 7, 8, 8, 8, 9 → lugar 4 → $Me = 8$ min", "$Mo = 8$ (3 veces). Rango: $9 - 6 = 3$ min"],
+      res:"Media 7,57 min, mediana 8, moda 8 y rango 3." },
+    { nivel:"Aplicación", min:5,
+      enun:"Bicis aparcadas en la puerta del instituto durante 10 días: 12, 8, 15, 10, 8, 14, 9, 12, 8, 14. Calcula la media, la mediana, la moda y el rango.",
+      pasos:["$\\bar{x} = \\dfrac{110}{10} = 11$ bicis", "Ordeno: 8, 8, 8, 9, 10, 12, 12, 14, 14, 15. $N = 10$ → lugares 5.º y 6.º → $Me = \\dfrac{10 + 12}{2} = 11$", "$Mo = 8$. Rango: $15 - 8 = 7$"],
       res:"Media 11, mediana 11, moda 8 y rango 7." },
-    { min:6, nivel:"Práctica", enun:"Veces que van al cine al mes los alumnos de 2.º B: 0 (6 alumnos), 1 (9), 2 (7), 3 (3), 4 (1). Calcula la media, la mediana y la moda.",
-      pasos:[tm([0,1,2,3,4],[6,9,7,3,1]), "$\\bar{x} = \\dfrac{36}{26} \\approx 1,38$", "$N = 26$ es par: lugares 13.º y 14.º. Los dos están en el 1 (lugares 7 al 15) → $Me = 1$", "$Mo = 1$"],
+    { nivel:"Práctica", min:6,
+      enun:"Veces que usan el autobús a la semana 26 alumnos: 0 (6 alumnos), 1 (9), 2 (7), 3 (3), 4 (1). Calcula la media, la mediana y la moda.",
+      pasos:[tm([0,1,2,3,4],[6,9,7,3,1]), "$\\bar{x} = \\dfrac{36}{26} \\approx 1,38$ veces",
+             "$N = 26$ es par → lugares 13.º y 14.º. En la $N_i$, del 7 al 15 es el 1 → los dos son 1 → $Me = 1$", "$Mo = 1$ (9 alumnos)"],
       res:"Media 1,38, mediana 1 y moda 1." },
-    { min:6, nivel:"Práctica", enun:"Un equipo ha marcado 3, 1, 2 y 2 goles en cuatro partidos. ¿Cuántos goles tiene que marcar en el quinto para que su media sea 2,4?",
-      pasos:["Suma necesaria: $2,4 \\cdot 5 = 12$", "Ya tiene $3 + 1 + 2 + 2 = 8$", "Le faltan $12 - 8 = 4$"],
-      res:"Tiene que marcar <b>4 goles</b>." },
-    { min:6, nivel:"Práctica", enun:"Carmen ha sacado un 7, un 6, un 8 y un 9, que cuentan un 40 %, un 35 %, un 10 % y un 15 % de la nota. ¿Cuál es su nota?",
-      pasos:["$0,4 \\cdot 7 + 0,35 \\cdot 6 + 0,1 \\cdot 8 + 0,15 \\cdot 9$", "$= 2,8 + 2,1 + 0,8 + 1,35 = 7,05$"],
-      res:"Su nota es un <b>7,05</b>." },
-    { min:6, nivel:"Reto", enun:"En una empresa, 9 empleados cobran 1200 € y el jefe cobra 10 200 €. Calcula la media y la mediana. ¿Cuál representa mejor lo que se cobra?",
-      pasos:["Media: $\\dfrac{9 \\cdot 1200 + 10\\,200}{10} = \\dfrac{21\\,000}{10} = 2100$ €", "Mediana: los lugares 5.º y 6.º son 1200 → $Me = 1200$ €", "Un dato muy grande sube mucho la media, pero no la mediana."],
-      res:"Representa mejor la <b>mediana</b> (1200 €): casi todos cobran eso." }
+    { nivel:"Práctica", min:4,
+      enun:"Un pueblo ha recogido 3, 1, 2 y 2 toneladas de vidrio en cuatro meses. ¿Cuántas tiene que recoger el quinto mes para que la media sea 2,4 toneladas?",
+      pasos:["Suma necesaria: $2,4 \\cdot 5 = 12$ t", "Ya lleva $3 + 1 + 2 + 2 = 8$ t", "Le faltan $12 - 8 = 4$ t"],
+      res:"Tiene que recoger <b>4 toneladas</b>." },
+    { nivel:"Práctica", min:5,
+      enun:"Un barrio se puntúa en el ODS 11: zonas verdes 7 (cuenta el 40 %), transporte 6 (35 %), limpieza 8 (10 %) y ruido 9 (15 %). ¿Cuál es su nota?",
+      pasos:["Cada nota por su peso en decimal: $0,4 \\cdot 7 + 0,35 \\cdot 6 + 0,1 \\cdot 8 + 0,15 \\cdot 9$", "$= 2,8 + 2,1 + 0,8 + 1,35 = 7,05$", "Compruebo: los pesos suman $40 + 35 + 10 + 15 = 100\\,\\%$ ✓"],
+      res:"La nota del barrio es <b>7,05</b>." },
+    { nivel:"Reto", min:5,
+      enun:"En una calle, 9 casas gastan 120 litros de agua al día cada una y un hotel gasta 1920 litros. Calcula la media y la mediana. ¿Cuál describe mejor lo que gasta una casa?",
+      pasos:["Media: $\\dfrac{9 \\cdot 120 + 1920}{10} = \\dfrac{3000}{10} = 300$ L", "Mediana: los lugares 5.º y 6.º son 120 → $Me = 120$ L", "El hotel es un dato atípico: sube mucho la media."],
+      res:"La <b>mediana</b> (120 L): es lo que gasta casi todo el mundo." }
   ],
 
   laminas: [
-    { portada:true, cuerpo:[
-      {html:`<p class="gancho">Si tuviera que resumir todos los datos en un solo número, ¿cuál elijo?</p>`}
-    ]},
-    { titulo:"Las medidas de centralización", cuerpo:[ {html:tres} ]},
+    { portada:true, cuerpo:[] },
     { titulo:"La media", cuerpo:[
+      {def:["La <b>media</b> $\\bar{x}$ es lo que le tocaría a cada dato si lo repartiéramos todo a partes iguales."], etq:"Definición"},
+      {formula:"\\bar{x} = \\dfrac{\\text{suma de todos los datos}}{N}"},
       {cols:[
-        [{formula:"\\bar{x} = \\dfrac{\\text{suma de los datos}}{N}"}],
-        [{formula:"\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}"}]
+        [{ej:{enun:"Kilos de basura que tira una familia cada día de la semana: 6, 8, 5, 9, 7, 8, 6.",
+          pasos:["Sumo todos los datos: $6 + 8 + 5 + 9 + 7 + 8 + 6 = 49$", "Divido entre el número de datos, $N = 7$: $\\bar{x} = \\dfrac{49}{7} = 7$"],
+          res:"La media es 7 kg al día.", lineal:true}}],
+        [{html:EST.barras(["L","M","X","J","V","S","D"],[6,8,5,9,7,8,6],{eje:"kg", linea:7, lineaT:"media 7 kg", titulo:"basura de una familia"})}]
       ]},
-      {ej:{enun:"Notas de Lucía: 6, 8, 5, 9, 7, 8, 6.", pasos:["$\\bar{x} = \\dfrac{49}{7} = 7$"], res:"La media es 7."}},
-      {nota:["La media siempre está entre el dato menor y el mayor."]}
+      {p:"Lo que sobra por encima de la línea llena lo que falta por debajo. Por eso la media siempre está entre el dato menor y el mayor."}
     ]},
     { titulo:"La mediana", cuerpo:[
-      {prop:["Primero <b>ordeno</b> los datos de menor a mayor."], etq:"Lo primero"},
+      {def:["La <b>mediana</b> $Me$ es el dato que queda en el centro cuando los datos están <b>ordenados</b>: la mitad de los datos está por debajo y la mitad por encima."], etq:"Definición"},
+      {html:`<ol class="lista"><li>Ordeno los datos de menor a mayor.</li><li>Si $N$ es <b>impar</b>, la mediana es el dato del lugar $\\dfrac{N + 1}{2}$.</li><li>Si $N$ es <b>par</b>, hay dos datos en el centro: la mediana es su media.</li></ol>`},
       {cols:[
-        [{ej:{etq:"N impar", enun:"5, 6, 6, 7, 8, 8, 9 ($N = 7$)", pasos:["Lugar $\\dfrac{N + 1}{2} = 4$"], res:"$Me = 7$"}}],
-        [{ej:{etq:"N par", enun:"13, 13, 14, 14, 15, 15, 16, 16 ($N = 8$)", pasos:["Los del centro: lugares 4.º y 5.º", "$Me = \\dfrac{14 + 15}{2} = 14,5$"], res:"$Me = 14,5$"}}]
+        [{ej:{etq:"N impar", enun:"Minutos de espera del autobús en 7 días: 5, 6, 6, 7, 8, 8, 9 ($N = 7$)", pasos:["Lugar $\\dfrac{7 + 1}{2} = 4$: el 4.º dato es 7."+EST.fila([5,6,6,7,8,8,9],[3],true)], res:"$Me = 7$", lineal:true}}],
+        [{ej:{etq:"N par", enun:"Temperatura (°C) a las 8 h en 8 días: 13, 13, 14, 14, 15, 15, 16, 16 ($N = 8$)", pasos:["En el centro están el 4.º y el 5.º: 14 y 15."+EST.fila([13,13,14,14,15,15,16,16],[3,4],true), "$Me = \\dfrac{14 + 15}{2} = 14,5$"], res:"$Me = 14,5$", lineal:true}}]
       ]}
     ]},
     { titulo:"La moda", cuerpo:[
-      {def:["La <b>moda</b> es el valor que más se repite. Si hay dos, la distribución es <b>bimodal</b>. En un cualitativo, la moda es lo único que se puede calcular de las tres."], etq:"Moda"},
-      {ej:{enun:"Medio de transporte: a pie 9, bus 5, coche 4 y bici 2.", pasos:["No se puede sumar «bus» con «bici»: no hay media ni mediana."], res:"$Mo$ = a pie."}}
+      {def:["La <b>moda</b> $Mo$ es el dato que más se repite."], etq:"Definición"},
+      {cols:[
+        [{ej:{enun:"Medio de transporte de 20 alumnos: a pie 9, bus 5, coche 4 y bici 2.", pasos:["El que más se repite es «a pie» (9 veces): la barra más alta."], res:"$Mo$ = a pie", lineal:true}}],
+        [{html:EST.barras(["a pie","bus","coche","bici"],[9,5,4,2],{resalta:0, titulo:"transporte"})}]
+      ]},
+      {p:"Si dos datos empatan, hay dos modas: es <b>bimodal</b>. Si no se repite ninguno, no hay moda."},
+      {p:"En una variable cualitativa (palabras) no se puede sumar ni ordenar: solo hay moda."}
     ]},
     { titulo:"Con una tabla de frecuencias", cuerpo:[
-      {ej:{enun:"Número de calzado: 36 (3), 37 (5), 38 (8), 39 (6), 40 (3).",
-        pasos:[tm([36,37,38,39,40],[3,5,8,6,3]), "$\\bar{x} = \\dfrac{951}{25} = 38,04$", "$Me$: lugar 13. Miro la columna $N_i$: el 13 está en el 38."],
-        res:"$\\bar{x} = 38,04$, $Me = 38$ y $Mo = 38$."}}
+      {p:"Cuando los datos vienen en una tabla, cada valor $x_i$ sale $n_i$ veces."},
+      {def:[`<ol class="lista"><li>Añado la columna $N_i$ y la columna $x_i \\cdot n_i$.</li><li>Media: $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$ (la suma de la última columna entre $N$).</li><li>Mediana: calculo el lugar del centro y lo busco en la columna $N_i$. O, con el % acumulado, el primer valor que llega al 50 % (si es justo el 50 %, la media de ese valor y el siguiente).</li><li>Moda: el valor con la $n_i$ más grande.</li></ol>`], etq:"Método"}
     ]},
-    { titulo:"Media ponderada y el dato que falta", cuerpo:[
-      {cols:[
-        [{ej:{etq:"Ponderada", enun:"Exámenes 60 %, trabajos 30 %, actitud 10 %. Notas: 7, 9 y 10.", pasos:["$0,6 \\cdot 7 + 0,3 \\cdot 9 + 0,1 \\cdot 10 = 7,9$"], res:"Nota: 7,9"}}],
-        [{ej:{etq:"El dato que falta", enun:"6, 7, 5 y 8. ¿Qué nota hace falta para tener de media 7?", pasos:["Suma necesaria: $7 \\cdot 5 = 35$", "Falta: $35 - 26 = 9$"], res:"Un 9"}}]
-      ]}
+    { titulo:"Con una tabla: ejemplo", cuerpo:[
+      {ej:{enun:"Personas que viven en 25 viviendas: 1 (3 viviendas), 2 (5), 3 (8), 4 (6), 5 (3).",
+        pasos:[tm([1,2,3,4,5],[3,5,8,6,3]),
+               "Media: $\\bar{x} = \\dfrac{76}{25} = 3,04$ personas",
+               "Mediana: $N = 25$ es impar → lugar $\\dfrac{25 + 1}{2} = 13$. En la $N_i$: hasta el 2 llego al lugar 8 y hasta el 3, al 16. El 13 está en el 3.",
+               "Con el % acumulado: 12 %, 32 %, 64 %… El primero que llega al 50 % es el del 3 → $Me = 3$ ✓", "Moda: la $n_i$ más grande es 8 → el 3."],
+        res:"$\\bar{x} = 3,04$ personas, $Me = 3$ y $Mo = 3$."}}
+    ]},
+    { titulo:"La media ponderada", cuerpo:[
+      {def:["Cuando cada dato cuenta distinto, multiplico cada dato por lo que cuenta (su % en decimal) y sumo. Los pesos suman 1 (el 100 %)."], etq:"Método"},
+      {formula:"\\bar{x} = \\text{peso}_1 \\cdot x_1 + \\text{peso}_2 \\cdot x_2 + \\dots"},
+      {ej:{enun:"Los vecinos puntúan el autobús: frecuencia 7, puntualidad 9 y limpieza 10. La frecuencia cuenta el 60 %, la puntualidad el 30 % y la limpieza el 10 %.",
+        pasos:["$0,6 \\cdot 7 = 4,2$ · $0,3 \\cdot 9 = 2,7$ · $0,1 \\cdot 10 = 1$", "$4,2 + 2,7 + 1 = 7,9$"],
+        res:"La nota del autobús es 7,9."}}
+    ]},
+    { titulo:"El dato que falta", cuerpo:[
+      {def:["Media · $N$ = suma de todos los datos. Calculo la suma que necesito y le resto la que ya tengo."], etq:"Método"},
+      {ej:{enun:"Un barrio ha reciclado 6, 7, 5 y 8 kg de papel en cuatro semanas. ¿Cuántos kilos tiene que reciclar la quinta para tener de media 7 kg?",
+        pasos:["Con 5 semanas y media 7, la suma tiene que ser $7 \\cdot 5 = 35$ kg.", "Ya lleva $6 + 7 + 5 + 8 = 26$ kg.", "Le faltan $35 - 26 = 9$ kg."],
+        res:"Necesita reciclar 9 kg."}}
+    ]},
+    { titulo:"¿Qué medida uso?", cuerpo:[
+      {html:EST.tabla(["Si…","uso…"],[["la variable es cualitativa","la moda"],["hay datos muy distintos de los demás (atípicos)","la mediana"],["no hay datos raros","la media, que usa todos los datos"]], null, "tw")},
+      {ej:{enun:"Alquiler mensual de 7 pisos de una calle: 500, 550, 550, 600, 600, 650 y 2400 € (un ático).",
+        pasos:["Media: $\\dfrac{5850}{7} \\approx 835,71$ €: más que seis de los siete pisos.", "Mediana: el 4.º dato → $Me = 600$ €."+EST.fila([500,550,550,600,600,650,2400],[3])],
+        res:"Representa mejor lo que cuesta un piso normal la mediana (600 €)."}}
     ]},
     { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Calcular la mediana sin ordenar</b> los datos."], etq:"Error 1"},
+      {aviso:["<b>Calcular la mediana sin ordenar los datos.</b>"], etq:"Error 1"},
       {aviso:["<b>Con tabla, dividir entre el número de filas</b>: se divide entre $N$, el total de datos."], etq:"Error 2"},
-      {aviso:["<b>Decir que la moda es su frecuencia</b>: si el 38 sale 8 veces, la moda es 38, no 8."], etq:"Error 3"}
+      {aviso:["<b>Dar como moda su frecuencia</b>: si el 3 sale 8 veces, la moda es 3, no 8."], etq:"Error 3"}
     ]},
     { titulo:"Resumen", cuerpo:[
-      {resumen:[{lista:["Media: suma entre $N$ (con tabla, $\\sum x_i \\cdot n_i$ entre $N$).",
-        "Mediana: ordeno; $N$ impar, lugar $\\dfrac{N + 1}{2}$; $N$ par, la media de los dos del centro.",
-        "Moda: el que más se repite. Rango: mayor menos menor.",
-        "Media ponderada: cada dato por su % en decimal, y sumo."]}]},
+      {resumen:[{lista:["Media: suma de los datos entre $N$. Con tabla, $\\dfrac{\\sum x_i \\cdot n_i}{N}$.",
+        "Mediana: ordeno. $N$ impar: lugar $\\dfrac{N + 1}{2}$. $N$ par: media de los dos del centro.",
+        "Moda: el que más se repite. En cualitativas, solo hay moda.",
+        "Ponderada: cada dato por su peso en decimal, y sumo.",
+        "Con datos atípicos, mejor la mediana."]}]},
       {estudio:[
-        {comp:{q:"Datos: 4, 6, 8, 10. Media =", sol:7, explic:"$\\dfrac{28}{4} = 7$", pista:"Suma y divide entre 4."}},
-        {comp:{q:"Datos: 3, 9, 5, 1, 7. Mediana =", sol:5, explic:"Ordenados: 1, 3, 5, 7, 9 → el del centro es 5.", pista:"¡Ordena primero!"}},
-        {comp:{q:"Datos: 2, 4, 6, 10. Mediana =", sol:5, explic:"$\\dfrac{4 + 6}{2} = 5$", pista:"Con $N$ par, la media de los dos del centro."}},
-        {comp:{q:"Examen 8 (70 %) y trabajo 6 (30 %). Nota =", sol:7.4, explic:"$0,7 \\cdot 8 + 0,3 \\cdot 6 = 5,6 + 1,8 = 7,4$", pista:"Cada nota por su % en decimal."}}
+        {comp:{q:"Kilos de basura: 4, 6, 8, 10. Media =", sol:7, explic:"$\\dfrac{28}{4} = 7$", pista:"Suma y divide entre 4."}},
+        {comp:{q:"Datos: 3, 9, 5, 1, 7. Mediana =", sol:5, explic:"Ordenados: 1, 3, 5, 7, 9.", pista:"¡Ordena primero!"}},
+        {comp:{q:"Datos: 2, 4, 6, 10. Mediana =", sol:5, explic:"$\\dfrac{4 + 6}{2} = 5$", pista:"$N$ par: media de los dos del centro."}},
+        {comp:{q:"Un parque: limpieza 8 (cuenta el 70 %) y sombra 6 (el 30 %). Nota =", sol:7.4, explic:"$0,7 \\cdot 8 + 0,3 \\cdot 6 = 7,4$", pista:"Cada nota por su % en decimal."}}
       ]}
     ]}
   ]

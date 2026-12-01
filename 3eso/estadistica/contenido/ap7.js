@@ -9,11 +9,6 @@ function td(xs, ns, o={}){ // tabla para la varianza
   const cab = (o.int?["Intervalo"]:[]).concat(["$x_i$","$n_i$","$x_i \\cdot n_i$","$x_i^2 \\cdot n_i$"]);
   return EST.tabla(cab, filas, (o.int?["Total"]:[]).concat([o.int?"":"Total", N, F(S), F(S2)]));
 }
-const cuatro = `<div class="est-fr">
-  <div><b>Rango</b><span>mayor − menor</span><i>lo que ocupan los datos</i></div>
-  <div><b>$\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2$</b><span>varianza</span><i>se escribe sigma al cuadrado</i></div>
-  <div><b>$\\sigma = \\sqrt{\\sigma^2}$</b><span>desviación típica</span><i>cuánto se separan de la media</i></div>
-  <div><b>$CV = \\dfrac{\\sigma}{\\bar{x}}$</b><span>coeficiente de variación</span><i>menos del 30 %: dispersión pequeña</i></div></div>`;
 
 TEMA.registrar({
   num: 7,
@@ -23,14 +18,14 @@ TEMA.registrar({
   ],
 
   clase: [
-    { min:6, nivel:"Aplicación", enun:"Goles de un equipo en 5 partidos: 1, 2, 2, 3, 2. Calcula la media, la varianza y la desviación típica.",
+    { min:6, nivel:"Aplicación", enun:"Contenedores de vidrio que se llenan cada día en el pueblo durante 5 días: 1, 2, 2, 3, 2. Calcula la media, la varianza y la desviación típica.",
       pasos:["$\\bar{x} = \\dfrac{10}{5} = 2$", "$\\sigma^2 = \\dfrac{1 + 4 + 4 + 9 + 4}{5} - 2^2 = \\dfrac{22}{5} - 4 = 0,4$", "$\\sigma = \\sqrt{0,4} \\approx 0,63$"],
       res:"$\\bar{x} = 2$, $\\sigma^2 = 0,4$ y $\\sigma \\approx 0,63$." },
-    { min:6, nivel:"Aplicación", enun:"Veces que van al cine al mes 26 alumnos: 0 (6), 1 (9), 2 (7), 3 (3), 4 (1). Calcula la media, el rango, la varianza, la desviación típica y el CV.",
-      pasos:[td([0,1,2,3,4],[6,9,7,3,1]), "$\\bar{x} = \\dfrac{36}{26} \\approx 1,38$", "Rango: 4", "$\\sigma^2 = \\dfrac{80}{26} - 1,3846^2 \\approx 1,16$", "$\\sigma \\approx 1,08$", "$CV = \\dfrac{1,08}{1,38} \\approx 0,78$ → dispersión grande"],
-      res:"$\\bar{x} \\approx 1,38$, rango 4, $\\sigma^2 \\approx 1,16$, $\\sigma \\approx 1,08$ y CV ≈ 78 %." },
+    { min:6, nivel:"Aplicación", enun:"Coches por vivienda en 25 viviendas: 0 (4), 1 (10), 2 (8), 3 (3). Calcula la media, el rango, la varianza, la desviación típica y el CV.",
+      pasos:[td([0,1,2,3],[4,10,8,3]), "$\\bar{x} = \\dfrac{35}{25} = 1,4$ coches", "Rango: $3 - 0 = 3$", "$\\sigma^2 = \\dfrac{69}{25} - 1,4^2 = 2,76 - 1,96 = 0,8$", "$\\sigma = \\sqrt{0,8} \\approx 0,89$", "$CV = \\dfrac{0,89}{1,4} \\approx 0,64$ → dispersión grande"],
+      res:"$\\bar{x} = 1,4$, rango 3, $\\sigma^2 = 0,8$, $\\sigma \\approx 0,89$ y CV ≈ 64 %." },
     { nivel:"Práctica", min:8,
-      enun:"Temperaturas máximas (°C) de 20 días de primavera: [8, 10) 2 días, [10, 12) 5, [12, 14) 8, [14, 16) 4 y [16, 18) 1. Calcula la media, la desviación típica y el CV, e interpreta el resultado.",
+      enun:"Temperaturas máximas (°C) en el pueblo durante 20 días de primavera: [8, 10) 2 días, [10, 12) 5, [12, 14) 8, [14, 16) 4 y [16, 18) 1. Calcula la media, la desviación típica y el CV, e interpreta el resultado.",
       pasos:["Con intervalos uso las marcas de clase $x_i$.",
              td([9,11,13,15,17],[2,5,8,4,1],{int:["[8, 10)","[10, 12)","[12, 14)","[14, 16)","[16, 18)"]}),
              "$\\bar{x} = \\dfrac{254}{20} = 12,7$ °C",
@@ -42,58 +37,76 @@ TEMA.registrar({
       pasos:["Málaga: $\\bar{x} = 19$, $\\sigma \\approx 0,76$, $CV = \\dfrac{0,76}{19} = 0,04$", "Madrid: $\\bar{x} = 18$, $\\sigma \\approx 3,89$, $CV = \\dfrac{3,89}{18} \\approx 0,22$", "Menor CV → más regular."],
       res:"En <b>Málaga</b> las temperaturas son mucho más regulares." },
     { nivel:"Problema", min:6,
-      enun:"Puntos de un jugador en 4 partidos: 2, 4, 6, 8. <b>a)</b> Calcula la media y la desviación típica. <b>b)</b> Suma 5 a todos los datos y vuelve a calcularlas. <b>c)</b> Multiplica todos los datos por 3 y vuelve a calcularlas. <b>d)</b> ¿Qué ocurre?",
-      pasos:["<b>a)</b> $\\bar{x} = 5$. $\\sigma^2 = \\dfrac{120}{4} - 25 = 5$ → $\\sigma \\approx 2,24$",
-             "<b>b)</b> 7, 9, 11, 13: $\\bar{x} = 10$ y $\\sigma \\approx 2,24$",
-             "<b>c)</b> 6, 12, 18, 24: $\\bar{x} = 15$ y $\\sigma \\approx 6,71$",
-             "<b>d)</b> Al <b>sumar</b>, la media sube lo mismo y $\\sigma$ no cambia (los datos se mueven juntos). Al <b>multiplicar</b>, la media y $\\sigma$ se multiplican por 3."],
+      enun:"Agua que gastan 4 casas en un mes (m³): 3, 5, 7, 9. <b>a)</b> Calcula la media y la desviación típica. <b>b)</b> Si cada casa gasta 5 m³ más, ¿cuáles son? <b>c)</b> Si cada casa gasta el doble, ¿cuáles son? <b>d)</b> ¿Qué ocurre?",
+      pasos:["<b>a)</b> $\\bar{x} = \\dfrac{24}{4} = 6$. $\\sigma^2 = \\dfrac{9 + 25 + 49 + 81}{4} - 36 = 41 - 36 = 5$ → $\\sigma \\approx 2,24$",
+             "<b>b)</b> 8, 10, 12, 14: $\\bar{x} = 11$ y $\\sigma \\approx 2,24$",
+             "<b>c)</b> 6, 10, 14, 18: $\\bar{x} = 12$ y $\\sigma \\approx 4,47$",
+             "<b>d)</b> Al <b>sumar</b>, la media sube lo mismo y $\\sigma$ no cambia (los datos se mueven juntos). Al <b>multiplicar</b>, la media y $\\sigma$ se multiplican por 2."],
       res:"Sumar no cambia $\\sigma$; multiplicar la multiplica." },
-    { min:6, nivel:"Reto", enun:"¿Puede la desviación típica ser 0? ¿Y negativa?",
-      pasos:["Es 0 cuando todos los datos son <b>iguales</b>: no se separan nada de la media.", "Nunca es negativa: es una raíz cuadrada."],
+    { min:6, nivel:"Reto", enun:"¿Puede la desviación típica de las temperaturas de una semana ser 0? ¿Y negativa?",
+      pasos:["Es 0 cuando todos los datos son <b>iguales</b> (los 7 días la misma temperatura): no se separan nada de la media.", "Nunca es negativa: es una raíz cuadrada."],
       res:"Puede ser 0 (todos los datos iguales), pero nunca negativa." }
   ],
 
   laminas: [
-    { portada:true, cuerpo:[
-      {html:`<p class="gancho">Ana y Bea tienen de media 14 puntos. ¿Juegan igual?</p>`}
-    ]},
-    { titulo:"Las medidas de dispersión", cuerpo:[ {html:cuatro} ]},
+    { portada:true, cuerpo:[] },
     { titulo:"Misma media, distinta dispersión", cuerpo:[
+      {p:"Minutos de espera en dos paradas durante 6 días. Las dos tienen de media 14 minutos."},
       {cols:[
-        [{html:EST.barras(["1","2","3","4","5","6"],[12,14,15,16,13,14],{eje:"puntos",titulo:"Ana",color:"var(--ok)"})}],
-        [{html:EST.barras(["1","2","3","4","5","6"],[6,20,10,22,8,18],{eje:"puntos",titulo:"Bea",color:"var(--rose)"})}]
+        [{html:EST.barras(["L","M","X","J","V","S"],[12,14,15,16,13,14],{eje:"min", linea:14, lineaT:"media 14", titulo:"parada A", color:"#15803d"})}],
+        [{html:EST.barras(["L","M","X","J","V","S"],[6,20,10,22,8,18],{eje:"min", linea:14, lineaT:"media 14", titulo:"parada B", color:"#be123c"})}]
       ]},
-      {nota:["Las dos tienen media 14, pero los puntos de Bea se separan mucho más de la media."]}
+      {p:"En la A siempre se espera parecido; en la B, unos días muy poco y otros mucho. Las <b>medidas de dispersión</b> dicen cuánto se separan los datos de la media."}
     ]},
-    { titulo:"Calculamos la varianza", cuerpo:[
-      {ej:{enun:"Número de hermanos de 20 alumnos: 0 (3), 1 (9), 2 (5), 3 (2), 4 (1).",
-        pasos:[td([0,1,2,3,4],[3,9,5,2,1]), "$\\bar{x} = \\dfrac{29}{20} = 1,45$", "$\\sigma^2 = \\dfrac{63}{20} - 1,45^2 = 1,0475$", "$\\sigma = \\sqrt{1,0475} \\approx 1,02$"],
-        res:"$\\sigma^2 \\approx 1,05$ y $\\sigma \\approx 1,02$."}}
+    { titulo:"Rango, varianza y desviación típica", cuerpo:[
+      {def:["<b>Rango</b>: dato mayor menos dato menor.", "<b>Varianza</b> $\\sigma^2$: la media de los cuadrados de lo que se separa cada dato de la media.",
+            "<b>Desviación típica</b> $\\sigma$: la raíz de la varianza. Está en las mismas unidades que los datos (minutos, kg…)."], etq:"Definición"},
+      {formula:"\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2 \\qquad \\sigma = \\sqrt{\\sigma^2}"}
+    ]},
+    { titulo:"Calculamos la desviación típica", cuerpo:[
+      {ej:{enun:"Coches por familia en 20 familias: 0 (3), 1 (9), 2 (5), 3 (2), 4 (1).",
+        pasos:["Añado las columnas $x_i \\cdot n_i$ y $x_i^2 \\cdot n_i$ (cada $x_i$ al cuadrado, por su $n_i$).", td([0,1,2,3,4],[3,9,5,2,1]),
+               "Media: $\\bar{x} = \\dfrac{29}{20} = 1,45$", "Varianza: $\\sigma^2 = \\dfrac{63}{20} - 1,45^2 = 3,15 - 2,1025 = 1,0475$", "$\\sigma = \\sqrt{1,0475} \\approx 1,02$ coches"],
+        res:"$\\sigma \\approx 1,02$: los datos se separan de la media, de media, 1 coche."}}
     ]},
     { titulo:"El coeficiente de variación", cuerpo:[
-      {formula:"CV = \\dfrac{\\sigma}{\\bar{x}}"},
-      {prop:["Menos del 30 %: <b>dispersión pequeña</b>. Más: <b>grande</b>.", "Para comparar dos grupos: el de <b>menor CV</b> es el más <b>regular</b>."], etq:"Interpretar"},
-      {ej:{enun:"Ana: $\\sigma = 1,29$. Bea: $\\sigma = 6,22$. Las dos con media 14.", pasos:["Ana: $\\dfrac{1,29}{14} \\approx 0,09$", "Bea: $\\dfrac{6,22}{14} \\approx 0,44$"], res:"Ana es más regular."}}
+      {def:["El <b>coeficiente de variación</b> compara la desviación típica con la media. Si es menor que 0,30 (30 %), la dispersión es <b>pequeña</b>; si es mayor, <b>grande</b>. Para comparar dos grupos: el de menor CV es el más <b>regular</b>."], etq:"Definición"},
+      {formula:"CV = \\dfrac{\\sigma}{\\bar{x}} \\qquad \\text{(por 100, en \\%)}"},
+      {ej:{enun:"Paradas A y B: las dos con media 14 minutos. $\\sigma_A \\approx 1,29$ y $\\sigma_B \\approx 6,22$.",
+        pasos:["A: $CV = \\dfrac{1,29}{14} \\approx 0,09$ → 9 %, dispersión pequeña", "B: $CV = \\dfrac{6,22}{14} \\approx 0,44$ → 44 %, dispersión grande"],
+        res:"En la parada A se sabe mejor lo que se va a esperar.", lineal:true}}
     ]},
-    { titulo:"¿Y si sumo o multiplico todos los datos?", cuerpo:[
+    { titulo:"La desviación media", cuerpo:[
+      {def:["La <b>desviación media</b> es la media de lo que se separa cada dato de la media, sin tener en cuenta el signo (en valor absoluto)."], etq:"Definición"},
+      {formula:"DM = \\dfrac{|x_1 - \\bar{x}| + |x_2 - \\bar{x}| + \\dots + |x_N - \\bar{x}|}{N}"},
+      {ej:{enun:"Minutos de retraso de un autobús en cinco trayectos: 5, 7, 9, 10, 12.",
+        pasos:["$\\bar{x} = \\dfrac{43}{5} = 8,6$", "Distancias a la media: 3,6; 1,6; 0,4; 1,4; 3,4", "$DM = \\dfrac{10,4}{5} = 2,08$ min"],
+        res:"De media, los retrasos se separan 2,08 min de la media.", lineal:true}},
+      {p:"En el manual del concurso se llama MAD. Es más fácil de entender que $\\sigma$, pero en clase usamos sobre todo $\\sigma$."}
+    ]},
+    { titulo:"La forma de los datos", cuerpo:[
+      {def:["<b>Simétricos</b>: el histograma es igual a los dos lados del centro; media y mediana casi iguales.", "<b>Asimetría positiva</b> (cola a la derecha): unos pocos datos muy grandes; la media es mayor que la mediana.", "<b>Asimetría negativa</b> (cola a la izquierda): unos pocos datos muy pequeños; la media es menor que la mediana."], etq:"Definición"},
       {cols:[
-        [{prop:["<b>Sumo</b> un número: la media sube eso y $\\sigma$ <b>no cambia</b>."], etq:"Sumar"}],
-        [{prop:["<b>Multiplico</b> por un número: la media y $\\sigma$ <b>se multiplican</b> por él."], etq:"Multiplicar"}]
-      ]},
-      {html:EST.tabla(["Datos","$\\bar{x}$","$\\sigma$"],[["2, 4, 6, 8","5","2,24"],["7, 9, 11, 13 (+5)","10","2,24"],["6, 12, 18, 24 (·3)","15","6,71"]])}
+        [{ej:{enun:"Minutos esperando el autobús: 0,5; 0,7; 1; 1,2; 1,5; 2; 5; 10.", pasos:["Media ≈ 2,74 y mediana 1,35: la media es mayor.", "La mayoría espera menos de 2 minutos, y el 5 y el 10 alargan la cola derecha."], res:"Asimetría positiva.", lineal:true}}],
+        [{p:"La <b>curtosis</b> mide si los datos están muy apiñados en el centro (pico alto y estrecho) o repartidos (forma aplanada). Solo hace falta saber qué significa."}]
+      ]}
+    ]},
+    { titulo:"Si sumo o multiplico todos los datos", cuerpo:[
+      {def:["Si sumo un número a todos los datos, la media sube ese número y $\\sigma$ <b>no cambia</b>: los datos se mueven juntos.", "Si multiplico todos por un número, la media y $\\sigma$ <b>se multiplican</b> por él."], etq:"Propiedad"},
+      {html:EST.tabla(["Agua (m³)","$\\bar{x}$","$\\sigma$"],[["2, 4, 6, 8","5","2,24"],["7, 9, 11, 13 (+5)","10","2,24"],["6, 12, 18, 24 (·3)","15","6,71"]])}
     ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:["<b>Elevar al cuadrado $x_i \\cdot n_i$</b>: se eleva solo $x_i$ y después se multiplica por $n_i$."], etq:"Error 1"},
       {aviso:["<b>Olvidar restar $\\bar{x}^2$</b> en la varianza."], etq:"Error 2"},
-      {aviso:["<b>Usar $s_x$</b> en la calculadora: la nuestra es $\\sigma_x$."], etq:"Error 3"}
+      {aviso:["<b>Usar $s_x$ en la calculadora</b>: la nuestra es $\\sigma_x$."], etq:"Error 3"}
     ]},
     { titulo:"Resumen", cuerpo:[
-      {resumen:[{lista:["Rango: mayor − menor.", "Varianza: $\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2$.", "Desviación típica: $\\sigma = \\sqrt{\\sigma^2}$.", "$CV = \\dfrac{\\sigma}{\\bar{x}}$: menos del 30 %, dispersión pequeña. Menor CV, más regular."]}]},
+      {resumen:[{lista:["Rango: mayor − menor.", "Varianza: $\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2$. Desviación típica: $\\sigma = \\sqrt{\\sigma^2}$.",
+        "$CV = \\dfrac{\\sigma}{\\bar{x}}$: menos del 30 %, dispersión pequeña. Menor CV, más regular.", "Sumar a todos: $\\sigma$ igual. Multiplicar: $\\sigma$ se multiplica."]}]},
       {estudio:[
-        {comp:{q:"Datos: 2, 4, 6, 8. $\\sigma$ = (con dos decimales)", sol:2.24, tol:0.011, explic:"$\\bar{x} = 5$; $\\sigma^2 = \\dfrac{120}{4} - 25 = 5$; $\\sigma = \\sqrt5 \\approx 2,24$", pista:"Primero la media y la suma de los cuadrados."}},
-        {comp:{q:"$\\bar{x} = 20$ y $\\sigma = 5$. $CV =$", sol:0.25, explic:"$\\dfrac{5}{20} = 0,25$", pista:"$\\sigma$ entre la media."}},
-        {comp:{q:"$CV = 0,45$. La dispersión es…", opciones:["pequeña","grande"], ok:1, explic:"45 % es más del 30 %.", pista:"Compara con el 30 %."}},
-        {comp:{q:"$\\sigma = 2$. Sumo 5 a todos los datos. Nueva $\\sigma$ =", sol:2, explic:"Al sumar, $\\sigma$ no cambia.", pista:"¿Se separan más los datos?"}}
+        {comp:{q:"Kilos de basura: 2, 4, 6, 8. $\\sigma$ = (con dos decimales)", sol:2.24, tol:0.011, explic:"$\\sigma^2 = \\dfrac{120}{4} - 25 = 5$ → $\\sqrt5 \\approx 2,24$", pista:"Media 5; suma de cuadrados 120."}},
+        {comp:{q:"$\\bar{x} = 20$ min y $\\sigma = 5$ min. $CV =$", sol:0.25, explic:"$\\dfrac{5}{20} = 0,25$", pista:"$\\sigma$ entre la media."}},
+        {comp:{q:"$CV = 0,45$. La dispersión es…", opciones:["pequeña","grande"], ok:1, explic:"Más del 30 %.", pista:"Compara con 0,30."}}
       ]}
     ]}
   ]
