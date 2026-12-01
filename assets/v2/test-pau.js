@@ -207,7 +207,7 @@ function monta(){
           ${aviso}
           ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span> ${enlace}</p>`}
           <div class="tpau-hueco"></div>
-          ${!e.pseudoEj && e.sol ? `<details class="tpau-mas"><summary>Solución del ejercicio entero</summary><article class="hojaex">${e.sol}</article></details>` : ""}
+          ${!e.pseudoEj && e.sol ? `<details class="tpau-mas"><summary>Solución</summary><article class="hojaex">${e.sol}</article></details>` : ""}
           <div class="tpau-acc">
             <button type="button" class="boton fino" data-acc="saltar">${i+1 < cola.length ? "Siguiente" : "Terminar"}</button>
             ${i ? `<button type="button" class="boton fino" data-acc="atras">Anterior</button>` : ""}
