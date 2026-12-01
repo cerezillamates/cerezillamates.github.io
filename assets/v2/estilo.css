@@ -986,3 +986,11 @@ h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 .boton.tpau-bien[aria-pressed="true"]{background:var(--verde);color:#fff}
 .boton.tpau-mal[aria-pressed="true"]{background:var(--rojo, #b3261e);border-color:var(--rojo, #b3261e);color:#fff}
 .tpau-tic{display:inline-grid;place-items:center;width:1.35em;height:1.35em;margin-right:.4em;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:.9em;line-height:1;vertical-align:-.15em}
+@media (min-width:641px){.v-movil{display:none!important}}
+@media (max-width:640px){.v-ancho{display:none!important}}
+.tpau-pend{color:var(--tinta-suave, #555);font-style:italic}
+.mano .lado{display:flex;flex-wrap:wrap;gap:0 36px;align-items:flex-start}
+.mano .lado>div{flex:0 1 auto;min-width:0}
+.mano .lado{gap:0 18px}
+.mano .lado .esquema{font-size:.74em}
+@media (min-width:1400px){.mano .lado{margin-right:-110px}}
