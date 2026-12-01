@@ -45,10 +45,10 @@ window.EST = {
       s += `<rect x="${cx-bw*.18}" y="${y}" width="${bw*.36}" height="${bh}" rx="3" style="fill:${o.resalta===i?"var(--rose)":(o.color||PAL[0])};opacity:${o.poligono?.35:1}"/>` + T(cx, y-5, F(ni[i]), {fs:12}) + T(cx, h-16, e, {fs:12});
       pts.push(`${cx},${y}`); });
     if(o.poligono) s += `<polyline points="${pts.join(" ")}" style="fill:none;stroke:var(--rose);stroke-width:3"/>` + pts.map(p=>`<circle cx="${p.split(",")[0]}" cy="${p.split(",")[1]}" r="4.5" style="fill:var(--rose)"/>`).join("");
-    if(o.linea!=null){ const yl = h-34-o.linea/max*(h-56); s += `<line x1="44" x2="${w-10}" y1="${yl}" y2="${yl}" style="stroke:var(--rose);stroke-width:2.5;stroke-dasharray:7 5"/>` + T(w-12, yl-6, o.lineaT||F(o.linea), {a:"end", fs:12, c:"var(--rose)"}); }
+    if(o.linea!=null){ const yl = h-34-o.linea/max*(h-56); s += `<line x1="44" x2="${w-10}" y1="${yl}" y2="${yl}" style="stroke:var(--rose);stroke-width:2.5;stroke-dasharray:7 5"/>` + T(w-8, yl+4, o.lineaT||F(o.linea), {a:"start", fs:11, c:"var(--rose)"}); }
     if(o.resalta!=null){ /* resalta la barra k (la moda) */ }
     if(o.titulo) s += T(w/2, h-1, o.titulo, {fs:12, c:"var(--muted)"});
-    return svg(w, h+(o.titulo?6:0), s, "Diagrama de barras");
+    return svg(w + (o.linea!=null?70:0), h+(o.titulo?6:0), s, "Diagrama de barras");
   },
   histo(ext, ni, o={}){
     const n = ni.length, w = Math.max(340, 70 + n*62), h = 230, max0 = Math.max(...ni), paso = pasoDe(max0), max = Math.ceil(max0/paso)*paso || 1;
