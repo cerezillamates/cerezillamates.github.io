@@ -190,7 +190,7 @@ function monta(){
       const solAp = ap && ap.sol ? `<div class="tpau-solap"><p class="tpau-nota">Resuelto en los apuntes (${esc(ap.origen)}):</p>${ap.b !== e.b && !e.suelto ? `<div class="tpau-enunap">${ap.b}</div>` : ""}${ap.sol}</div>` : "";
       const sol = e.sol
         ? `<article class="hojaex">${e.sol}</article>${solAp ? `<details class="tpau-mas"><summary>Cómo se resuelve en los apuntes</summary>${solAp}</details>` : ""}`
-        : solAp || `<p class="tpau-sinsol">Este ejercicio no está resuelto a mano en la web.</p>`;
+        : solAp || `<p class="tpau-sinsol">Este ejercicio no está resuelto en la web.</p>`;
       const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
       const aviso = (avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : "")
         + (e.av ? `<p class="recuadro aviso">${esc(e.av)}</p>` : "")
@@ -207,7 +207,7 @@ function monta(){
           ${aviso}
           ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span> ${enlace}</p>`}
           <div class="tpau-hueco"></div>
-          ${!e.pseudoEj && e.sol ? `<details class="tpau-mas"><summary>Solución a mano del ejercicio entero</summary><article class="hojaex">${e.sol}</article></details>` : ""}
+          ${!e.pseudoEj && e.sol ? `<details class="tpau-mas"><summary>Solución del ejercicio entero</summary><article class="hojaex">${e.sol}</article></details>` : ""}
           <div class="tpau-acc">
             <button type="button" class="boton fino" data-acc="saltar">${i+1 < cola.length ? "Siguiente" : "Terminar"}</button>
             ${i ? `<button type="button" class="boton fino" data-acc="atras">Anterior</button>` : ""}
