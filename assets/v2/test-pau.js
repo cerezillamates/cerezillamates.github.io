@@ -413,7 +413,6 @@ function monta(){
         <p class="tpau-resumen"><b>${TODOS.length} ejercicios</b>.</p>
         <div class="tpau-empezar">
           <button type="button" class="boton azul" data-modo="tipos">Todos los problemas tipo (${NTIPOS})</button>
-          <button type="button" class="boton fino" data-modo="azar">10 al azar</button>
           <button type="button" class="boton fino" data-modo="todos">Todos (${TODOS.length})</button>
           ${nRep ? `<button type="button" class="boton fino" data-modo="repasar">Los que tengo que repasar (${nRep})</button>` : ""}
         </div>
@@ -425,7 +424,6 @@ function monta(){
     const m = b.dataset.modo;
     if(m === "tipos") runG.empieza(TIPOS.flatMap(t => cubre(t.ex)), 0, "Problemas tipo de todo el apartado");
     else if(m === "todos") runG.empieza(TODOS.slice(), 0, "");
-    else if(m === "azar") runG.empieza(TODOS.slice().sort(() => Math.random() - .5).slice(0, 10), 0, "Repaso al azar");
     else if(m === "repasar") runG.empieza(TODOS.filter(e => est.repasar.includes(e.n)), 0, "Para repasar");
     else if(b.classList.contains("tpau-tipo")) runG.empieza(TIPOS[+b.dataset.k].ex, 0, "");
     else if(b.classList.contains("tpau-preg")) runG.empieza(TIPOS[+b.dataset.k].ex.filter(e => preguntas(e).includes(b.dataset.q)), 0, "");

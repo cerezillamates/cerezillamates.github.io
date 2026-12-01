@@ -80,7 +80,7 @@ function arranca(){
   P.innerHTML = `<div class="pp-top"><b id="pp-n"></b><span id="pp-s"></span>
       <span class="pp-crono"><button type="button" id="pp-menos" title="Quitar 5 minutos">−5</button><span id="pp-cr" aria-live="off">20:00</span><button type="button" id="pp-mas" title="Añadir 5 minutos">+5</button><button type="button" id="pp-play" class="pp-main">Empezar</button><button type="button" id="pp-reset" title="Reiniciar el cronómetro">↺</button></span></div>
     <div class="pp-cuerpo" id="pp-b"></div>
-    <div class="pp-pie"><button type="button" id="pp-ant">◀ Anterior</button><button type="button" id="pp-azar">Otro al azar</button><button type="button" id="pp-sol" hidden>Solución</button><a id="pp-otro" target="_blank" rel="noopener">Solución de otro profe</a><button type="button" id="pp-full">Pantalla completa</button><button type="button" id="pp-sig">Siguiente ▶</button><button type="button" id="pp-cerrar" class="pp-main">Cerrar</button></div>`;
+    <div class="pp-pie"><button type="button" id="pp-ant">◀ Anterior</button><button type="button" id="pp-sol" hidden>Solución</button><a id="pp-otro" target="_blank" rel="noopener">Solución de otro profe</a><button type="button" id="pp-full">Pantalla completa</button><button type="button" id="pp-sig">Siguiente ▶</button><button type="button" id="pp-cerrar" class="pp-main">Cerrar</button></div>`;
   document.body.appendChild(P);
   let PCUR = null, PMIN = 20, PREST = 1200, PRUN = null, PLISTA = null, PFOCO = null;
   const fmt = t => { const a = Math.abs(t); return (t < 0 ? "+" : "") + String(Math.floor(a/60)).padStart(2,"0") + ":" + String(a%60).padStart(2,"0"); };
@@ -103,7 +103,6 @@ function arranca(){
   const listaP = () => PLISTA || EX.map(e => e.n);
   const mueve = d => { const l = listaP(); const i = l.indexOf(PCUR); const m = l[(i + d + l.length) % l.length]; if(m) proyecta(m); };
   $("#pp-ant").onclick = () => mueve(-1); $("#pp-sig").onclick = () => mueve(1);
-  $("#pp-azar").onclick = () => { const l = listaP(); proyecta(l[Math.floor(Math.random()*l.length)]); };
   $("#pp-sol").onclick = () => { const h = $("#pp-hoja"); if(!h) return; h.hidden = !h.hidden; $("#pp-sol").textContent = h.hidden ? "Solución" : "Ocultar solución"; };
   $("#pp-full").onclick = () => { if(document.fullscreenElement) document.exitFullscreen(); else if(P.requestFullscreen) P.requestFullscreen(); };
   const cierra = () => { para(); P.hidden = true; document.documentElement.classList.remove("pau-proyectando"); if(document.fullscreenElement) document.exitFullscreen(); if(PFOCO && PFOCO.focus) PFOCO.focus(); };
@@ -246,7 +245,6 @@ function arranca(){
   $("#pau-filtros").addEventListener("submit", ev => ev.preventDefault());
   $("#pau-mas").addEventListener("click", () => pintaLista(false));
   $("#pau-limpia").addEventListener("click", () => { IDS.forEach(i => { const el = $("#"+i); if(el.type==="checkbox") el.checked = false; else el.value = ""; }); subtipos(); pintaLista(true); });
-  $("#pau-azar").addEventListener("click", () => { const xs = filtrados(); if(!xs.length) return; proyecta(xs[Math.floor(Math.random()*xs.length)].n, xs.map(e => e.n)); });
   $("#pau-proy-lista").addEventListener("click", () => { const xs = filtrados(); if(!xs.length) return; proyecta(xs[0].n, xs.map(e => e.n)); });
   $("#pau-lista").addEventListener("click", ev => { const a = ev.target.closest("a.pau-n"); if(a){ VOLVER = "#lista"; RECUERDA = window.scrollY; } });
 
