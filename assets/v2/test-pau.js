@@ -143,7 +143,9 @@ function monta(){
   /* tipos = apartado + subtipo, en el orden del apartado */
   const TIPOS = [];
   aps.forEach(a => {
-    const ex = P.ex.filter(e => e.a === a && entra(e));
+    const ex = P.ex.filter(e => e.a === a && entra(e))
+      /* ejercicios de otro apartado con preguntas que se hacen aquí: se terminan en este apartado */
+      .concat(P.ex.flatMap(e => (e.pend || []).filter(q => q.a === a && Array.isArray(REGLA)).map(q => Object.assign({}, e, {a, s:q.s, _termina:q, _de:e.a}))));
     if(!ex.length) return;
     /* en Derivabilidad y Curvatura los ejercicios vienen de muchos apartados: un tipo por apartado */
     if(!Array.isArray(REGLA)) return TIPOS.push({a, s:null, ex: ex.sort(porRecientes)});
@@ -178,6 +180,22 @@ function monta(){
   const guardaEst = () => guarda(CLAVE, {bien:est.bien, repasar:est.repasar});
   const arriba = el => { const r = el.getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .6) el.scrollIntoView({block:"start"}); };
   const etiquetaPreg = e => (funcion(e).length ? ` <span class="tpau-qp">· ${esc(funcion(e).join(", "))}</span>` : "") + (preguntas(e).length ? ` <span class="tpau-qp">· te preguntan: ${esc(preguntas(e).join(", "))}</span>` : "");
+  /* apartados de un ejercicio que todavía no se pueden hacer en esta página */
+  const IPAG = (CL.orden || []).indexOf(pagina);
+  const despues = pg => IPAG >= 0 && (CL.orden || []).indexOf(pg) > IPAG;
+  const pendientes = e => { if(!e.sol || !/class="pend"/.test(e.sol)) return [];
+    const t = document.createElement("template"); t.innerHTML = e.sol;
+    return [...t.content.querySelectorAll(".pend")].filter(b => despues(b.dataset.p)).map(b => ({l:b.dataset.l, q:b.dataset.q, p:b.dataset.p})); };
+  const procesa = h => { if(!h || !/class="pend"/.test(h)) return h;
+    const t = document.createElement("template"); t.innerHTML = h;
+    t.content.querySelectorAll(".pend").forEach(b => { if(!despues(b.dataset.p)) return;
+      const n = document.createElement("div"); n.className = "r";
+      n.innerHTML = `<p class="tpau-pend"><b>${esc(b.dataset.l)}</b> (${esc(b.dataset.q)}): todavía no. Lo terminarás en <a href="${b.dataset.p}.html#selectividad">${esc(NOMPAG[b.dataset.p] || b.dataset.p)}</a>.</p>`;
+      b.replaceWith(n); });
+    return t.innerHTML; };
+  const avisoPend = e => { const ps = pendientes(e); if(!ps.length) return "";
+    return `<p class="recuadro aviso">Todavía no puedes hacer ${ps.map(q => `<b>${esc(q.l)}</b> (${esc(q.q)}): lo terminarás en <a href="${q.p}.html#selectividad">${esc(NOMPAG[q.p] || q.p)}</a>`).join("; ")}.</p>`; };
+  const avisoTermina = e => e._termina ? `<p class="recuadro aviso">Este ejercicio empezó en ${esc(NOMPAG[(window.PAU.paginas || {})[e._de]] || "otro apartado")}. Aquí lo terminas: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>` : "";
   const titulo = e => e.pseudoEj ? `Ejemplo resuelto: ${esc(e.c)}` : e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y}`;
 
   /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
@@ -189,12 +207,13 @@ function monta(){
       const ap = e.suelto ? e.ap : AP.get(e.n);
       const solAp = ap && ap.sol ? `<div class="tpau-solap"><p class="tpau-nota">Resuelto en los apuntes (${esc(ap.origen)}):</p>${ap.b !== e.b && !e.suelto ? `<div class="tpau-enunap">${ap.b}</div>` : ""}${ap.sol}</div>` : "";
       const sol = e.sol
-        ? `<article class="hojaex">${e.sol}</article>${solAp ? `<details class="tpau-mas"><summary>Cómo se resuelve en los apuntes</summary>${solAp}</details>` : ""}`
+        ? `<article class="hojaex">${procesa(e.sol)}</article>${solAp ? `<details class="tpau-mas"><summary>Cómo se resuelve en los apuntes</summary>${solAp}</details>` : ""}`
         : solAp || `<p class="tpau-sinsol">Este ejercicio no está resuelto en la web.</p>`;
       const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
       const aviso = (avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : "")
         + (e.av ? `<p class="recuadro aviso">${esc(e.av)}</p>` : "")
         + (e.t10 ? `<p class="recuadro aviso"><b>Dónde está la trampa:</b> ${esc(e.t10)}</p>` : "")
+        + avisoPend(e) + avisoTermina(e)
         + (e.roto ? `<p class="recuadro aviso">El enunciado de este ejercicio se copió mal del examen: compruébalo en la solución en PDF.</p>` : "");
       const enlace = e.suelto ? (e.base ? `<a class="tpau-n" href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.base}">el ejercicio entero: nº ${e.base} en la tabla</a>` : "")
         : `<a class="tpau-n" href="selectividad.html#e${e.n}" target="_blank" rel="noopener">nº ${e.n} en la tabla</a>`;
@@ -207,7 +226,7 @@ function monta(){
           ${aviso}
           ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span> ${enlace}</p>`}
           <div class="tpau-hueco"></div>
-          ${!e.pseudoEj && e.sol ? `<details class="tpau-mas"><summary>Solución</summary><article class="hojaex">${e.sol}</article></details>` : ""}
+          ${!e.pseudoEj && e.sol ? `<details class="tpau-mas"><summary>Solución</summary><article class="hojaex">${procesa(e.sol)}</article></details>` : ""}
           <div class="tpau-acc">
             <button type="button" class="boton fino" data-acc="saltar">${i+1 < cola.length ? "Siguiente" : "Terminar"}</button>
             ${i ? `<button type="button" class="boton fino" data-acc="atras">Anterior</button>` : ""}
@@ -308,7 +327,7 @@ function monta(){
     const posibles = POSIBLES.filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${k}`, suelto:true, posible:true, _t:t,
       c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:"", f:[], L:[], ap:{origen:"apuntes de clase", b:x.b, sol:x.sol}}));
     posibles.forEach(e => e._prio = 3);
-    const ya = t.ex.filter(e => !e.suelto && yaHecho(e));
+    const ya = t.ex.filter(e => !e.suelto && !e._termina && yaHecho(e));
     /* el ejercicio para explicar el subapartado: primero los de 2026; entre ellos, el de más nivel y el más completo (lo más típico del subtipo y lo que más pregunta) */
     const frec = {}; t.ex.forEach(e => rasgos(e).forEach(k => frec[k] = (frec[k] || 0) + 1));
     const nota = e => (e.y === 2026 ? 10 : 0) + (e.lv || 0) * 2 + (e.roto ? -6 : 0) + (e.c === "Andalucía" ? 1 : 0) + (e.y >= 2023 ? .3 : 0)
@@ -322,7 +341,10 @@ function monta(){
     const dificiles = t.ex.filter(e => e.t10 && !base.includes(e) && !noEntra(t.s));
     dificiles.filter(e => ya.includes(e)).forEach(e => { e._otraVez = yaHecho(e); ya.splice(ya.indexOf(e), 1); });
     dificiles.forEach(e => e._prio = 4);
-    const tipos = base.concat(dificiles).concat(posibles);
+    /* los que empezaron en otro apartado y se terminan aquí: siempre en clase */
+    const terminar = t.ex.filter(e => e._termina && !base.includes(e) && !dificiles.includes(e));
+    terminar.forEach(e => e._prio = e._prio ?? 2);
+    const tipos = base.concat(terminar).concat(dificiles).concat(posibles);
     (window.PAU_ELEGIDOS = window.PAU_ELEGIDOS || {})[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n);
     /* ejemplos de la PAU que no hacen falta en clase (los que no son de la PAU no se muestran) */
     const extras = fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
@@ -343,7 +365,7 @@ function monta(){
           <div>
             ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
             <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"${est.bien.includes(e.n) || H.has(e.n) ? ` class="hecho"` : ""}>${est.bien.includes(e.n) || H.has(e.n) ? `<span class="tpau-tic" title="Hecho">✓</span>` : ""}<span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${est.bien.includes(e.n) || H.has(e.n) ? ` <b class="tpau-ok">hecho</b>` : ""}${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e._otraVez ? ` <span class="tpau-qp">· otra vez: ya salió en ${esc(NOMPAG[e._otraVez] || e._otraVez)}</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"${est.bien.includes(e.n) || H.has(e.n) ? ` class="hecho"` : ""}>${est.bien.includes(e.n) || H.has(e.n) ? `<span class="tpau-tic" title="Hecho">✓</span>` : ""}<span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${est.bien.includes(e.n) || H.has(e.n) ? ` <b class="tpau-ok">hecho</b>` : ""}${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e._otraVez ? ` <span class="tpau-qp">· otra vez: ya salió en ${esc(NOMPAG[e._otraVez] || e._otraVez)}</span>` : ""}${e._termina ? ` <span class="tpau-qp">· termínalo: ${esc(e._termina.l)}</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
             ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
             ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
             ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}
