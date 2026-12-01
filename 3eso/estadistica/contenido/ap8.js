@@ -31,30 +31,28 @@ TEMA.registrar({
   videos: [],
 
   clase: [
-    { min:6, nivel:"Aplicación", enun:"Con la calculadora: notas de 8 alumnos: 3, 5, 5, 6, 7, 7, 8, 9. Escribe $\\bar{x}$, $\\sigma_x$ y la mediana.",
+    { min:6, nivel:"Aplicación", enun:"Con la calculadora: kilos de basura que tiran 8 casas en una semana: 3, 5, 5, 6, 7, 7, 8, 9. Escribe $\\bar{x}$, $\\sigma_x$ y la mediana.",
       pasos:["$n = 8$", "$\\bar{x} = \\dfrac{50}{8} = 6,25$", "$\\sigma_x \\approx 1,79$", "Med $= \\dfrac{6 + 7}{2} = 6,5$"],
       res:"$\\bar{x} = 6,25$, $\\sigma \\approx 1,79$ y $Me = 6,5$." },
     { nivel:"Práctica", min:5,
-      enun:"Con la calculadora, usando la columna de frecuencias: hermanos de 20 alumnos: 0 (3), 1 (9), 2 (5), 3 (2), 4 (1). Calcula la media y la desviación típica.",
+      enun:"Con la calculadora, usando la columna de frecuencias, comprueba la media y la desviación típica de los coches por familia del apartado 7: 0 (3), 1 (9), 2 (5), 3 (2), 4 (1).",
       pasos:["Activo la columna Frec. En x: 0, 1, 2, 3, 4. En Frec: 3, 9, 5, 2, 1.", "$n = 20$ (si no sale 20, falta algún dato)", "$\\bar{x} = 1,45$ y $\\sigma_x \\approx 1,02$"],
       res:"$\\bar{x} = 1,45$ y $\\sigma \\approx 1,02$, igual que a mano." },
     { nivel:"Práctica", min:4,
-      enun:"Tenemos 25 datos en la columna A de Excel, de A2 a A26. Escribe las fórmulas para calcular: <b>a)</b> la media <b>b)</b> la desviación típica <b>c)</b> cuántos datos son mayores o iguales que 30 <b>d)</b> el CV.",
+      enun:"Los minutos que tardan 25 alumnos en llegar están en la columna A de Excel, de A2 a A26. Escribe las fórmulas para calcular: <b>a)</b> la media <b>b)</b> la desviación típica <b>c)</b> cuántos datos son mayores o iguales que 30 <b>d)</b> el CV.",
       pasos:["<b>a)</b> "+X("=PROMEDIO(A2:A26)"), "<b>b)</b> "+X("=DESVESTP(A2:A26)")+" (la P: la de la población)", "<b>c)</b> "+X('=CONTAR.SI(A2:A26;">=30")'), "<b>d)</b> "+X("=DESVESTP(A2:A26)/PROMEDIO(A2:A26)")],
       res:"Fórmulas escritas con = al principio y el rango A2:A26." },
     { min:6, nivel:"Problema", enun:"Un compañero escribe en Excel «=DESVEST(A2:A31)» y le sale 6,39, pero a ti te sale 6,07. ¿Quién tiene razón?",
       pasos:["DESVEST es la desviación de una muestra (como $s_x$): sale un poco mayor.", "La nuestra es DESVESTP (como $\\sigma_x$)."],
       res:"Tú: hay que usar <b>DESVESTP</b>." },
-    { min:6, nivel:"Reto", enun:"Con la calculadora, $Q_1$ de 1, 2, 3, 4, 5, 6, 7, 8 puede salir 2,5 y con CUARTIL.INC de Excel sale 2,75. ¿Cuál ponemos en el examen?",
+    { min:6, nivel:"Reto", enun:"Con la calculadora, $Q_1$ de 1, 2, 3, 4, 5, 6, 7, 8 puede salir 2,5 y con CUARTIL.INC de Excel sale 2,75. ¿Cuál ponemos en el trabajo?",
       pasos:["Hay varios criterios para los cuartiles.", "El nuestro: $8 \\cdot 0,25 = 2$ → entero → media del 2.º y el 3.º → 2,5."],
-      res:"En el examen, el método de clase: <b>2,5</b>." }
+      res:"En clase y en el trabajo, el método de clase: <b>2,5</b>." }
   ],
 
   laminas: [
-    { portada:true, cuerpo:[
-      {html:`<p class="gancho">Lo mismo de tres formas: a mano para entenderlo, con la calculadora para el examen y con Excel para muchos datos.</p>`}
-    ]},
-    { titulo:"CASIO: la nueva (fx-991 SP CW)", cuerpo:[ {html:nueva}, {nota:["Es la de pantalla con iconos."]} ]},
+    { portada:true, cuerpo:[] },
+    { titulo:"CASIO: la nueva (fx-991 SP CW)", cuerpo:[ {html:nueva}, {p:"Es la de pantalla con iconos."} ]},
     { titulo:"CASIO: la antigua (fx-570 / 991 SP X II)", cuerpo:[ {html:antigua} ]},
     { titulo:"Qué significa cada letra", cuerpo:[
       {html:letras},
@@ -67,11 +65,11 @@ TEMA.registrar({
     ]},
     { titulo:"Los cuartiles: nuestro método", cuerpo:[
       {prop:["Lugar $N \\cdot 0,25$ (o $N \\cdot 0,75$). Si sale entero, media de ese dato y el siguiente; si no, subo al lugar siguiente."], etq:"Método de clase"},
-      {nota:["La calculadora y CUARTIL.INC de Excel usan otros criterios y a veces dan otro número. No está mal, pero en clase y en el examen usamos el nuestro. La plantilla de Excel del concurso ya lo lleva."]}
+      {p:"La calculadora y CUARTIL.INC de Excel usan otros criterios y a veces dan otro número. No está mal, pero en clase y en el trabajo usamos el nuestro. La plantilla de Excel del concurso ya lo lleva."}
     ]},
     { titulo:"Excel: las fórmulas", cuerpo:[
       {html:excel},
-      {nota:["Siempre empiezan por =. A2:A31 es «desde A2 hasta A31». Decimales con coma."]}
+      {p:"Siempre empiezan por =. A2:A31 es «desde A2 hasta A31». Decimales con coma."}
     ]},
     { titulo:"Excel: la tabla y el gráfico", cuerpo:[
       {html:pasos([["La columna de los valores","Escribe los valores distintos y al lado "+X("=CONTAR.SI(…)")+": esa es la $n_i$."],

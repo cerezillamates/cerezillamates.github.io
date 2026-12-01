@@ -67,7 +67,7 @@ TEMA.registrar({
     ]},
     { titulo:"Las fórmulas", cuerpo:[
       {html:formulas},
-      {nota:["Valen igual en Hojas de cálculo de Google y en Excel en español. Los argumentos se separan con punto y coma."]}
+      {p:"Valen igual en Hojas de cálculo de Google y en Excel en español. Los argumentos se separan con punto y coma."}
     ]},
     { titulo:"La tabla de frecuencias", cuerpo:[
       {cols:[

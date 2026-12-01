@@ -55,7 +55,7 @@ TEMA.registrar({
     { titulo:"Cómo trabaja un científico de datos", cuerpo:[
       {p:"Siempre los mismos pasos. Son los que vais a seguir vosotros."},
       {html:flujo},
-      {nota:["Ordenar y limpiar parece fácil, pero es lo que más tiempo lleva: un dato mal escrito estropea la media y la desviación típica."]}
+      {p:"Ordenar y limpiar parece fácil, pero es lo que más tiempo lleva: un dato mal escrito estropea la media y la desviación típica."}
     ]},
     { titulo:"Los grupos", cuerpo:[ {html:grupos} ]},
     { titulo:"Mis datos", cuerpo:[
@@ -75,7 +75,7 @@ TEMA.registrar({
         pasos:[tgr, "Media: $\\bar{x} = \\dfrac{390}{20} = 19,5$ min", "Varianza: $\\sigma^2 = \\dfrac{9300}{20} - 19,5^2 = 465 - 380,25 = 84,75$", "$\\sigma = \\sqrt{84,75} \\approx 9,21$ min y $CV = \\dfrac{9,21}{19,5} \\approx 0,47$",
                "Intervalo modal y mediano: [10, 20).", "Tardan menos de 20 minutos $3 + 8 = 11$ de 20: $\\dfrac{11}{20} \\cdot 100 = 55\\,\\%$"],
         res:"De media, 19,5 minutos; el 55 % tarda menos de 20."}},
-      {nota:["Sin agrupar, la media sale $\\dfrac{360}{20} = 18$ min: al agrupar hacemos como si todos valieran la marca de clase."]}
+      {p:"Sin agrupar, la media sale $\\dfrac{360}{20} = 18$ min: al agrupar hacemos como si todos valieran la marca de clase."}
     ]},
     { titulo:"Los minutos: el histograma", cuerpo:[
       {html:EST.histo(["0","10","20","30","40"],[3,8,6,3],{poligono:true, titulo:"minutos hasta el instituto"})},

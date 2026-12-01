@@ -5,10 +5,10 @@
 const F = EST.F;
 function tf(xs, ns, o={}){
   const N = ns.reduce((a,b)=>a+b,0); let acc = 0;
-  const cab = ["$x_i$","$n_i$"].concat(o.acum?["$N_i$"]:[], ["$f_i$","%"]);
+  const cab = ["$x_i$","$n_i$"].concat(o.acum?["$N_i$"]:[], ["$f_i$"], o.acum?["$F_i$"]:[], ["%"]);
   const filas = xs.map((x,i)=>{ acc += ns[i]; const f = ns[i]/N;
-    return [x, ns[i]].concat(o.acum?[acc]:[], [o.frac?`$\\frac{${ns[i]}}{${N}} = ${F(f,4)}$`:F(f,4), F(f*100,2)+" %"]); });
-  return EST.tabla(cab, filas, ["Total", N].concat(o.acum?[""]:[], ["1","100 %"]));
+    return [x, ns[i]].concat(o.acum?[acc]:[], [o.frac?`$\\frac{${ns[i]}}{${N}} = ${F(f,4)}$`:F(f,4)], o.acum?[F(acc/N,4)]:[], [F(f*100,2)+" %"]); });
+  return EST.tabla(cab, filas, ["Total", N].concat(o.acum?[""]:[], ["1"], o.acum?[""]:[], ["100 %"]));
 }
 
 TEMA.registrar({
@@ -31,8 +31,7 @@ TEMA.registrar({
       enun:"Opinión de 40 vecinos sobre la limpieza de las calles: mal 6, regular 14, bien 15 y muy bien 5. Haz la tabla con $N_i$. ¿Cuántos vecinos opinan «regular» o peor? ¿Qué porcentaje es?",
       pasos:["Es cualitativa <b>ordinal</b> (de peor a mejor): sí se acumula.",
              tf(["Mal","Regular","Bien","Muy bien"],[6,14,15,5],{acum:true}),
-             "«Regular» o peor: miro la $N_i$ de «regular» → 20 vecinos.",
-             "$\\dfrac{20}{40} \\cdot 100 = 50\\,\\%$"],
+             "«Regular» o peor: miro la fila de «regular»: $N_i = 20$ vecinos y $F_i = 0,5$ → 50 %."],
       res:"<b>20 vecinos</b> opinan «regular» o peor: el <b>50 %</b>." },
     { nivel:"Práctica", min:5,
       enun:"Completa la tabla. Hay $N = 50$ datos. $x_i$: 0, 1, 2, 3. $n_i$: 5, ?, ?, 10. %: 10 %, 30 %, ?, 20 %.",
@@ -61,7 +60,7 @@ TEMA.registrar({
       {p:"Con muchos datos sueltos no se ve nada. Los ordeno en una tabla y cuento."},
       {def:["<b>Frecuencia absoluta $n_i$</b>: cuántas veces sale un valor.", "<b>$N$</b>: el número total de datos.", "<b>Frecuencia relativa $f_i$</b>: la parte del total que es ese valor."], etq:"Definición"},
       {formula:"f_i = \\dfrac{n_i}{N} \\qquad \\% = f_i \\cdot 100"},
-      {nota:["Las $n_i$ suman $N$. Las $f_i$ suman 1. Los % suman 100."]}
+      {p:"Las $n_i$ suman $N$, las $f_i$ suman 1 y los % suman 100. Así compruebo la tabla."}
     ]},
     { titulo:"Hacemos la tabla", cuerpo:[
       {ej:{enun:"Árboles en 20 calles del pueblo: 1, 2, 0, 2, 1, 3, 2, 1, 0, 2, 4, 1, 2, 3, 1, 0, 2, 1, 3, 2.",
@@ -73,15 +72,33 @@ TEMA.registrar({
       {html:tf(["A pie","Autobús","Metro","Coche","Bici o patinete"],[78,52,34,26,10])},
       {p:"Solo el 5 % va en bici o patinete. Con un carril bici seguro podrían ser más: es lo que busca el ODS 11."}
     ]},
-    { titulo:"Frecuencia acumulada", cuerpo:[
-      {def:["<b>Frecuencia acumulada $N_i$</b>: voy sumando las $n_i$ hasta ese valor. Dice cuántos datos hay <b>hasta</b> ese valor.", "Solo tiene sentido si los valores tienen orden (números u ordinales)."], etq:"Definición"},
-      {html:EST.tabla(["Año","km nuevos de carril bici","km acumulados"],[["2023","12","12"],["2024","18","12 + 18 = 30"],["2025","9","30 + 9 = 39"]])},
-      {p:"La última $N_i$ es siempre $N$: al final de 2025 hay 39 km."}
+    { titulo:"Frecuencias acumuladas", cuerpo:[
+      {def:["<b>Frecuencia absoluta acumulada $N_i$</b>: cuántos datos hay con valor <b>menor o igual</b> que $x_i$. Se calcula sumando las $n_i$ hasta esa fila.",
+            "<b>Frecuencia relativa acumulada $F_i$</b>: qué parte del total tiene valor menor o igual que $x_i$. Por 100, el <b>% acumulado</b>."], etq:"Definición"},
+      {formula:"F_i = \\dfrac{N_i}{N}"},
+      {p:"La última $N_i$ es $N$ y la última $F_i$ es 1. Solo se acumula si los valores tienen orden (números u ordinales)."}
+    ]},
+    { titulo:"Frecuencias acumuladas: ejemplo", cuerpo:[
+      {ej:{enun:"Árboles en 20 calles: 0 (3 calles), 1 (6), 2 (7), 3 (3), 4 (1).",
+        pasos:["$N_i$: voy sumando las $n_i$. $F_i$: cada $N_i$ entre 20.",
+               EST.tabla(["$x_i$","$n_i$","$N_i$","$F_i$"],[[0,3,"3","$\\frac{3}{20} = 0,15$"],[1,6,"$3 + 6 = 9$","$\\frac{9}{20} = 0,45$"],[2,7,"$9 + 7 = 16$","$\\frac{16}{20} = 0,8$"],[3,3,"$16 + 3 = 19$","$\\frac{19}{20} = 0,95$"],[4,1,"$19 + 1 = 20$","$\\frac{20}{20} = 1$"]]),
+               "Fila del 2: 16 calles, el 80 %, tienen 2 árboles o menos. Las otras $20 - 16 = 4$ tienen más de 2."],
+        res:"El 80 % de las calles tiene 2 árboles o menos.", lineal:true}}
+    ]},
+    { titulo:"Frecuencias acumuladas: otro ejemplo", cuerpo:[
+      {cols:[
+        [{ej:{enun:"Kilómetros de carril bici construidos cada año: 2023: 12, 2024: 18, 2025: 9.",
+          pasos:[EST.tabla(["Año","km nuevos","km acumulados"],[["2023","12","12"],["2024","18","$12 + 18 = 30$"],["2025","9","$30 + 9 = 39$"]])],
+          res:"Al final de 2025 hay 39 km.", lineal:true}}],
+        [{ej:{enun:"Opinión de 20 vecinos sobre el parque: mal 2, regular 6, bien 8, muy bien 4.",
+          pasos:["Tiene orden: sí se acumula.", EST.tabla(["","$n_i$","$N_i$","$F_i$"],[["Mal",2,2,"0,1"],["Regular",6,8,"0,4"],["Bien",8,16,"0,8"],["Muy bien",4,20,"1"]])],
+          res:"El 40 % opina «regular» o peor.", lineal:true}}]
+      ]}
     ]},
     { titulo:"Tablas con huecos", cuerpo:[
       {ej:{enun:"Hay $N = 50$ datos y el valor 1 tiene el 30 %. ¿Cuál es su $n_i$?",
         pasos:["$n_i$ es el 30 % de 50: paso el % a decimal y multiplico.", "$0,30 \\cdot 50 = 15$"], res:"$n_i = 15$."}},
-      {ej:{enun:"Las $N_i$ son 3, 9, 16, 20. ¿Cuáles son las $n_i$?",
+      {ej:{enun:"Las $N_i$ de los árboles por calle son 3, 9, 16, 20. ¿Cuáles son las $n_i$?",
         pasos:["Cada $n_i$ es lo que sube la $N_i$:", "3, $9 - 3 = 6$, $16 - 9 = 7$, $20 - 16 = 4$"], res:"$n_i$: 3, 6, 7 y 4."}}
     ]},
     { titulo:"Errores típicos", cuerpo:[
@@ -91,7 +108,7 @@ TEMA.registrar({
     ]},
     { titulo:"Resumen", cuerpo:[
       {resumen:[{lista:["$n_i$: cuántas veces sale. $f_i = \\dfrac{n_i}{N}$. % $= f_i \\cdot 100$.",
-        "$N_i$: voy sumando. Solo si hay orden.",
+        "$N_i$: datos menores o iguales que $x_i$ (voy sumando). $F_i = \\dfrac{N_i}{N}$. Solo si hay orden.",
         "Las $n_i$ suman $N$, las $f_i$ suman 1 y los % suman 100."]}]},
       {estudio:[
         {comp:{q:"Datos: 2, 3, 2, 1, 2, 3. ¿Cuál es la $n_i$ del 2?", sol:3, explic:"El 2 sale 3 veces.", pista:"Cuenta cuántas veces sale el 2."}},

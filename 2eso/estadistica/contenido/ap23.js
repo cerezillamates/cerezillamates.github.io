@@ -50,7 +50,7 @@ TEMA.registrar({
     { titulo:"Cómo trabaja un científico de datos", cuerpo:[
       {p:"Siempre los mismos pasos. Son los que vais a seguir vosotros."},
       {html:flujo},
-      {nota:["Ordenar y limpiar parece fácil, pero es lo que más tiempo lleva: un dato mal escrito estropea la media."]}
+      {p:"Ordenar y limpiar parece fácil, pero es lo que más tiempo lleva: un dato mal escrito estropea la media."}
     ]},
     { titulo:"Los grupos", cuerpo:[ {html:grupos} ]},
     { titulo:"Mi trabajo: la pregunta y los datos", cuerpo:[
@@ -110,7 +110,7 @@ TEMA.registrar({
         [{p:"<b>La calculadora de la web</b>: escribís los datos y salen la tabla, las medidas y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora</a></p>`}],
         [{p:"<b>La hoja de cálculo</b> (Google o Excel), como en el apartado 6. Los gráficos se copian en la presentación."}, {html:`<p><a class="btn" href="apuntes.html?ap=6">Apartado 6</a></p>`}]
       ]},
-      {nota:["Si un grupo no puede recoger datos, puede usar datos oficiales (INE, Eurostat, datos abiertos de Madrid). Están en el apartado 6."]}
+      {p:"Si un grupo no puede recoger datos, puede usar datos oficiales (INE, Eurostat, datos abiertos de Madrid). Están en el apartado 6."}
     ]},
     { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
     { titulo:"Para el profesor", cuerpo:[

@@ -1,21 +1,17 @@
 /* 3.º ESO · Estadística · Apartado 2: Tablas de frecuencias
-   nᵢ (absoluta), Nᵢ (absoluta acumulada), fᵢ = nᵢ/N (relativa) y % = fᵢ · 100. */
+   nᵢ, fᵢ, %, y las acumuladas: Nᵢ (absoluta acumulada), Fᵢ (relativa acumulada) y % acumulado. Contexto ODS 11.
+   Rehecho el 1-dic-2026: explicación de las frecuencias acumuladas, una idea por pantalla. */
 (function(){
 const F = EST.F;
-// tabla de frecuencias completa: xs valores, ns frecuencias; acum: con columna Nᵢ; frac: fᵢ como fracción
+// tabla completa: o.acum → Nᵢ y Fᵢ; o.pacum → % acumulado; o.frac → fᵢ como fracción
 function tf(xs, ns, o={}){
   const N = ns.reduce((a,b)=>a+b,0); let acc = 0;
-  const cab = ["$x_i$","$n_i$"].concat(o.acum?["$N_i$"]:[], ["$f_i$","%"]);
+  const cab = ["$x_i$","$n_i$"].concat(o.acum?["$N_i$"]:[], ["$f_i$"], o.acum?["$F_i$"]:[], ["%"], o.pacum?["% acum."]:[]);
   const filas = xs.map((x,i)=>{ acc += ns[i]; const f = ns[i]/N;
-    return [x, ns[i]].concat(o.acum?[acc]:[], [o.frac?`$\\frac{${ns[i]}}{${N}} = ${F(f,4)}$`:F(f,4), F(f*100,2)+" %"]); });
-  const tot = ["Total", N].concat(o.acum?[""]:[], ["1","100 %"]);
-  return EST.tabla(cab, filas, tot);
+    return [x, ns[i]].concat(o.acum?[acc]:[], [o.frac?`$\\frac{${ns[i]}}{${N}} = ${F(f,4)}$`:F(f,4)], o.acum?[F(acc/N,4)]:[], [F(f*100,2)+" %"], o.pacum?[F(acc/N*100,2)+" %"]:[]); });
+  return EST.tabla(cab, filas, ["Total", N].concat(o.acum?[""]:[], ["1"], o.acum?[""]:[], ["100 %"], o.pacum?[""]:[]));
 }
-const cuatro = `<div class="est-fr">
-  <div><b>$n_i$</b><span>frecuencia absoluta</span><i>cuántas veces sale</i></div>
-  <div><b>$N_i$</b><span>absoluta acumulada</span><i>voy sumando las $n_i$</i></div>
-  <div><b>$f_i = \\dfrac{n_i}{N}$</b><span>frecuencia relativa</span><i>la parte del total</i></div>
-  <div><b>$\\% = f_i \\cdot 100$</b><span>porcentaje</span><i>de cada 100</i></div></div>`;
+const cont = "2, 1, 1, 1, 3, 3, 1, 2, 0, 0, 2, 2, 4, 2, 2, 2, 1, 3, 4, 2";
 
 TEMA.registrar({
   num: 2,
@@ -25,75 +21,95 @@ TEMA.registrar({
   ],
 
   clase: [
-    { min:6, nivel:"Aplicación", enun:"Número de mascotas de 16 familias: 0, 1, 1, 2, 0, 3, 1, 0, 1, 2, 1, 0, 4, 1, 2, 1. Haz la tabla de frecuencias completa.",
-      pasos:["$N = 16$", tf([0,1,2,3,4],[4,7,3,1,1],{acum:true,frac:true})],
-      res:"Lo más frecuente es 1 mascota (43,75 %)." },
+    { nivel:"Aplicación", min:7,
+      enun:"Personas que viven en 20 viviendas de una calle: 4, 3, 2, 2, 3, 5, 3, 4, 1, 1, 2, 2, 1, 3, 2, 2, 3, 4, 5, 4. Haz la tabla con $n_i$, $N_i$, $f_i$, $F_i$ y %. ¿Cuántas viviendas tienen 3 personas o menos? ¿Qué porcentaje es?",
+      pasos:["Cuento cada valor y voy sumando para la $N_i$.", tf([1,2,3,4,5],[3,6,5,4,2],{acum:true}),
+             "3 personas o menos: la $N_i$ del 3 → 14 viviendas.", "La $F_i$ del 3 es 0,7 → 70 %."],
+      res:"<b>14 viviendas</b>, el <b>70 %</b>, tienen 3 personas o menos." },
     { nivel:"Aplicación", min:5,
-      enun:"Deporte favorito de 20 alumnos: fútbol 7, baloncesto 5, natación 4 y pádel 4. Haz la tabla de frecuencias (absoluta, relativa y porcentaje). ¿Tiene sentido la columna $N_i$?",
-      pasos:[tf(["Fútbol","Baloncesto","Natación","Pádel"],[7,5,4,4],{frac:true}),
-             "Es <b>cualitativo y no se puede ordenar</b>: no tiene sentido acumular (¿«hasta baloncesto»?)."],
-      res:"Fútbol 35 %, baloncesto 25 %, natación 20 % y pádel 20 %. Sin columna $N_i$." },
-    { min:6, nivel:"Práctica", enun:"Libros leídos en vacaciones ($N = 50$). $x_i$: 0, 1, 2, 3, 4. $n_i$: 5, ?, 15, ?, 10. %: 10 %, 20 %, 30 %, 20 %, 20 %. Completa la tabla.",
-      pasos:["$x = 1$: el 20 % de 50 $= 0,20 \\cdot 50 = 10$", "$x = 3$: el 20 % de 50 $= 0,20 \\cdot 50 = 10$", "Compruebo: $5 + 10 + 15 + 10 + 10 = 50$ ✓"],
-      res:"Faltan $n_i = 10$ y $n_i = 10$." },
+      enun:"Residuo que más tira cada una de 25 familias: orgánico 10, envases 7, papel 5 y vidrio 3. Haz la tabla con $n_i$, $f_i$ y %. ¿Tiene sentido la $N_i$?",
+      pasos:[tf(["Orgánico","Envases","Papel","Vidrio"],[10,7,5,3],{frac:true}),
+             "Es cualitativo <b>nominal</b>: no hay orden, así que «hasta papel» no significa nada. No se acumula."],
+      res:"Orgánico 40 %, envases 28 %, papel 20 % y vidrio 12 %. Sin $N_i$." },
+    { nivel:"Práctica", min:6,
+      enun:"Valoración del transporte público por 40 vecinos: muy mala 4, mala 8, regular 14, buena 10 y muy buena 4. Haz la tabla con $N_i$ y $F_i$. ¿Qué porcentaje la valora «regular» o peor?",
+      pasos:["Es <b>ordinal</b> (de peor a mejor): sí se acumula.", tf(["Muy mala","Mala","Regular","Buena","Muy buena"],[4,8,14,10,4],{acum:true}),
+             "«Regular» o peor: la $F_i$ de «regular» es 0,65."],
+      res:"El <b>65 %</b> la valora regular o peor." },
+    { nivel:"Práctica", min:6,
+      enun:"Días con mala calidad del aire en un mes en 50 ciudades. Completa: $x_i$: 0, 1, 2, 3, 4. $n_i$: 5, ?, ?, 10, ?. %: 10 %, ?, 30 %, 20 %, 10 %.",
+      pasos:["El % que falta: $100 - 10 - 30 - 20 - 10 = 30\\,\\%$", "Cada $n_i$ es su % de 50: $x = 1$: $0,30 \\cdot 50 = 15$ · $x = 2$: $0,30 \\cdot 50 = 15$ · $x = 4$: $0,10 \\cdot 50 = 5$",
+             "Compruebo: $5 + 15 + 15 + 10 + 5 = 50$ ✓"],
+      res:"Faltan $n_i$ 15, 15 y 5, y el 30 %." },
     { nivel:"Problema", min:6,
-      enun:"Opinión de 30 vecinos sobre el autobús: muy mal 3, mal 6, normal 11, bien 7 y muy bien 3. Haz la tabla con $N_i$. ¿Cuántos vecinos opinan «normal» o peor? ¿Qué porcentaje?",
-      pasos:["Es cualitativo pero <b>ordenable</b> (de peor a mejor): sí se acumula.",
-             tf(["Muy mal","Mal","Normal","Bien","Muy bien"],[3,6,11,7,3],{acum:true}),
-             "«Normal» o peor: lo dice la columna $N_i$ en «normal» → 20 vecinos.",
-             "$\\dfrac{20}{30} \\cdot 100 \\approx 66,67\\,\\%$"],
-      res:"<b>20 vecinos</b> opinan «normal» o peor: el <b>66,67 %</b>." },
-    { min:6, nivel:"Problema", enun:"De una tabla solo sabemos la columna $N_i$: 2, 7, 15, 18, 20 para los valores 1, 2, 3, 4, 5. Calcula las $n_i$ y el porcentaje de cada valor.",
-      pasos:["Cada $n_i$ es lo que <b>sube</b> la acumulada: 2, $7 - 2 = 5$, $15 - 7 = 8$, $18 - 15 = 3$, $20 - 18 = 2$.",
-             tf([1,2,3,4,5],[2,5,8,3,2],{acum:true})],
-      res:"$n_i$: 2, 5, 8, 3 y 2. Porcentajes: 10 %, 25 %, 40 %, 15 % y 10 %." },
-    { min:6, nivel:"Reto", enun:"Lucía dice que en su tabla los porcentajes suman 101 %. ¿Está mal hecha?",
-      pasos:["Puede estar bien: al <b>redondear</b> cada % se pierde o se gana un poco.", "Por ejemplo, con 3 datos iguales: 33,3 % + 33,3 % + 33,3 % = 99,9 %.", "Si la diferencia es grande (110 %), sí hay un error."],
-      res:"Un 101 % puede ser solo del redondeo." }
+      enun:"De una tabla de 40 calles solo queda la columna $F_i$ de las líneas de autobús que pasan: 1 línea: 0,15; 2: 0,40; 3: 0,75; 4: 0,90; 5: 1. Calcula las $n_i$.",
+      pasos:["Paso a $N_i$ multiplicando por 40: $0,15 \\cdot 40 = 6$, 16, 30, 36 y 40.", "Cada $n_i$ es lo que sube la $N_i$: 6, $16 - 6 = 10$, $30 - 16 = 14$, $36 - 30 = 6$, $40 - 36 = 4$",
+             tf([1,2,3,4,5],[6,10,14,6,4],{acum:true})],
+      res:"Las $n_i$ son 6, 10, 14, 6 y 4." },
+    { nivel:"Reto", min:5,
+      enun:"En una tabla, un valor tiene $n_i = 9$ y $f_i = 0,15$. ¿Cuántos datos hay? Si los valores anteriores suman 21 datos, ¿cuánto vale su porcentaje acumulado?",
+      pasos:["$f_i = \\dfrac{n_i}{N}$ → $N = \\dfrac{n_i}{f_i} = \\dfrac{9}{0,15} = 60$",
+             "Su $N_i$: $21 + 9 = 30$. $F_i = \\dfrac{30}{60} = 0,5$ → 50 %"],
+      res:"Hay <b>60</b> datos y su % acumulado es el <b>50 %</b>." }
   ],
 
   laminas: [
-    { portada:true, cuerpo:[
-      {html:`<p class="gancho">Tengo 20 respuestas desordenadas. ¿Cómo las resumo?</p>`}
-    ]},
-    { titulo:"Las cuatro frecuencias", cuerpo:[
-      {html:cuatro},
-      {nota:["$N$ es el número total de datos."]}
+    { portada:true, cuerpo:[] },
+    { titulo:"Frecuencia absoluta y relativa", cuerpo:[
+      {def:["<b>Frecuencia absoluta $n_i$</b>: cuántas veces sale el valor $x_i$. La suma de todas es $N$, el número de datos.",
+            "<b>Frecuencia relativa $f_i$</b>: qué parte del total es ese valor. Multiplicada por 100 es el <b>porcentaje</b>."], etq:"Definición"},
+      {formula:"f_i = \\dfrac{n_i}{N} \\qquad \\% = f_i \\cdot 100"},
+      {p:"Las $n_i$ suman $N$, las $f_i$ suman 1 y los % suman 100. Así compruebo la tabla."}
     ]},
     { titulo:"Hacemos la tabla", cuerpo:[
-      {ej:{enun:"¿Cuántos hermanos tienes? Respuestas de 20 alumnos: 1, 2, 0, 1, 3, 1, 2, 1, 0, 2, 1, 1, 4, 2, 1, 0, 1, 2, 3, 1.",
-        pasos:["Ordeno los valores y cuento cuántas veces sale cada uno.", tf([0,1,2,3,4],[3,9,5,2,1],{acum:true,frac:true})],
-        res:"El 45 % tiene 1 hermano y 17 alumnos tienen 2 hermanos o menos."}}
+      {ej:{enun:"Contenedores de reciclaje en 20 calles del pueblo: "+cont+".",
+        pasos:["Escribo los valores ordenados y cuento cuántas veces sale cada uno. Tacho cada dato al contarlo.",
+               tf([0,1,2,3,4],[2,5,8,3,2],{frac:true}), "Compruebo: $2 + 5 + 8 + 3 + 2 = 20$ ✓"],
+        res:"El 40 % de las calles tiene 2 contenedores.", lineal:true}}
     ]},
-    { titulo:"Comprueba siempre", cuerpo:[
-      {prop:[{lista:["Las $n_i$ suman $N$.", "La última $N_i$ es $N$.", "Las $f_i$ suman 1.", "Los % suman 100 (con el redondeo, puede salir 99,9 o 100,1)."]}], etq:"Comprobación"}
+    { titulo:"Frecuencias acumuladas", cuerpo:[
+      {def:["<b>Frecuencia absoluta acumulada $N_i$</b>: cuántos datos hay con valor <b>menor o igual</b> que $x_i$. Se calcula sumando las $n_i$ hasta esa fila.",
+            "<b>Frecuencia relativa acumulada $F_i$</b>: qué parte del total tiene valor menor o igual que $x_i$. Por 100, el <b>% acumulado</b>."], etq:"Definición"},
+      {formula:"F_i = \\dfrac{N_i}{N}"},
+      {p:"La última $N_i$ es $N$ y la última $F_i$ es 1. Solo se acumula si los valores tienen orden: números u ordinales."}
     ]},
-    { titulo:"¿Y si es cualitativo?", cuerpo:[
+    { titulo:"Frecuencias acumuladas: ejemplo", cuerpo:[
+      {ej:{enun:"Contenedores en 20 calles: 0 (2 calles), 1 (5), 2 (8), 3 (3), 4 (2).",
+        pasos:["$N_i$: voy sumando las $n_i$. $F_i$: cada $N_i$ entre 20.",
+               EST.tabla(["$x_i$","$n_i$","$N_i$","$F_i$"],[[0,2,"2","$\\frac{2}{20} = 0,1$"],[1,5,"$2 + 5 = 7$","$\\frac{7}{20} = 0,35$"],[2,8,"$7 + 8 = 15$","$\\frac{15}{20} = 0,75$"],[3,3,"$15 + 3 = 18$","$\\frac{18}{20} = 0,9$"],[4,2,"$18 + 2 = 20$","$\\frac{20}{20} = 1$"]]),
+               "Fila del 2: 15 calles, el 75 %, tienen 2 o menos. Las otras $20 - 15 = 5$ tienen más de 2."],
+        res:"El 75 % de las calles tiene 2 contenedores o menos.", lineal:true}}
+    ]},
+    { titulo:"Con una variable cualitativa", cuerpo:[
       {cols:[
-        [{prop:["<b>No ordenable</b> (deporte, color): $n_i$, $f_i$ y %. <b>No se acumula</b>."], etq:"Deporte"}],
-        [{prop:["<b>Ordenable</b> (muy mal, mal, normal…): <b>sí se acumula</b>: «normal o peor»."], etq:"Opinión"}]
+        [{def:["<b>Nominal</b> (tipo de residuo): $n_i$, $f_i$ y %. <b>No se acumula</b>: «hasta papel» no significa nada."], etq:"Sin orden"}],
+        [{def:["<b>Ordinal</b> (calidad del aire: buena, regular, mala): <b>sí se acumula</b>: «regular o mejor»."], etq:"Con orden"}]
       ]},
-      {html:tf(["Fútbol","Baloncesto","Natación","Pádel"],[7,5,4,4])}
+      {html:tf(["Buena","Regular","Mala"],[12,6,2],{acum:true})},
+      {p:"Calidad del aire en 20 días: 18 días, el 90 %, fue regular o buena."}
     ]},
     { titulo:"Tablas con huecos", cuerpo:[
-      {ej:{enun:"Hay $N = 40$ datos y el valor 1 tiene el 30 %. ¿Cuál es su $n_i$?",
-        pasos:["$n_i$ es <b>el 30 % de 40</b>: paso el % a decimal y multiplico.", "$0,30 \\cdot 40 = 12$"], res:"$n_i = 12$."}},
-      {truco:["Si me dan la $N_i$, la $n_i$ es lo que <b>sube</b> respecto a la fila de arriba."], etq:"Truco"}
+      {def:[`<ol class="lista"><li>Si sé el % y $N$: $n_i$ = el % de $N$ (paso el % a decimal y multiplico).</li><li>Si sé las $N_i$: $n_i$ es lo que sube la $N_i$ respecto a la fila de arriba.</li><li>Si sé $n_i$ y $f_i$: $N = \\dfrac{n_i}{f_i}$.</li></ol>`], etq:"Método"},
+      {cols:[
+        [{ej:{enun:"Hay $N = 40$ calles y el 30 % tiene 1 contenedor. ¿Cuántas calles son?", pasos:["$0,30 \\cdot 40 = 12$"], res:"$n_i = 12$ calles.", lineal:true}}],
+        [{ej:{enun:"Las $N_i$ de los contenedores son 3, 9, 16 y 20. ¿Cuáles son las $n_i$?", pasos:["Lo que sube cada $N_i$: 3, $9 - 3 = 6$, $16 - 9 = 7$, $20 - 16 = 4$"], res:"$n_i$: 3, 6, 7 y 4.", lineal:true}}]
+      ]}
     ]},
     { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Olvidar un dato al contar</b>: tacha cada dato cuando lo cuentes y comprueba que las $n_i$ suman $N$."], etq:"Error 1"},
-      {aviso:["<b>Acumular un cualitativo no ordenable</b>: «hasta baloncesto» no significa nada."], etq:"Error 2"},
-      {aviso:["<b>Dar $f_i$ como porcentaje</b>: 0,45 es el 45 %."], etq:"Error 3"}
+      {aviso:["<b>Olvidar un dato al contar</b>: tacha cada dato y comprueba que las $n_i$ suman $N$."], etq:"Error 1"},
+      {aviso:["<b>Acumular un cualitativo nominal</b>: «hasta envases» no significa nada."], etq:"Error 2"},
+      {aviso:["<b>Leer la $N_i$ como «exactamente»</b>: $N_i = 15$ en el 2 son las calles con 2 <b>o menos</b>, no las que tienen 2."], etq:"Error 3"}
     ]},
     { titulo:"Resumen", cuerpo:[
-      {resumen:[{lista:["$n_i$: cuántas veces. $N_i$: voy sumando. $f_i = \\dfrac{n_i}{N}$. % $= f_i \\cdot 100$.",
-        "Las $n_i$ suman $N$, las $f_i$ suman 1 y los % suman 100.",
-        "Solo se acumula si los valores se pueden ordenar."]}]},
+      {resumen:[{lista:["$n_i$: cuántas veces sale. $f_i = \\dfrac{n_i}{N}$. % $= f_i \\cdot 100$.",
+        "$N_i$: datos menores o iguales que $x_i$ (voy sumando). $F_i = \\dfrac{N_i}{N}$.",
+        "Las $n_i$ suman $N$; las $f_i$, 1; los %, 100. La última $N_i$ es $N$ y la última $F_i$, 1.",
+        "Solo se acumula si hay orden."]}]},
       {estudio:[
-        {comp:{q:"Datos: 2, 3, 2, 1, 2, 3. ¿Cuál es la $n_i$ del 2?", sol:3, explic:"El 2 sale 3 veces.", pista:"Cuenta cuántas veces sale el 2."}},
+        {comp:{q:"Contenedores: 2, 3, 2, 1, 2, 3. ¿Cuál es la $n_i$ del 2?", sol:3, explic:"El 2 sale 3 veces.", pista:"Cuenta cuántas veces sale el 2."}},
         {comp:{q:"Un valor sale 6 veces de 24 datos. $f_i =$", sol:0.25, explic:"$f_i = \\dfrac{6}{24} = 0,25$", pista:"Divide $n_i$ entre $N$."}},
-        {comp:{q:"$f_i = 0,35$. ¿Qué porcentaje es?", sol:35, unidad:"%", explic:"$0,35 \\cdot 100 = 35\\,\\%$", pista:"Multiplica por 100."}},
-        {comp:{q:"Las $n_i$ son 3, 5 y 4. ¿Cuánto vale la $N_i$ del tercer valor?", sol:12, explic:"$3 + 5 + 4 = 12$", pista:"Suma las $n_i$ hasta ese valor."}}
+        {comp:{q:"Las $n_i$ son 3, 5 y 4 ($N = 12$). $F_i$ del segundo valor =", sol:0.6667, tol:0.005, explic:"$N_i = 8$ y $\\dfrac{8}{12} \\approx 0,67$", pista:"Suma hasta ese valor y divide entre $N$."}},
+        {comp:{q:"$F_i = 0,35$. ¿Qué porcentaje de datos es menor o igual que ese valor?", sol:35, unidad:"%", explic:"$0,35 \\cdot 100 = 35\\,\\%$", pista:"Multiplica por 100."}}
       ]}
     ]}
   ]
