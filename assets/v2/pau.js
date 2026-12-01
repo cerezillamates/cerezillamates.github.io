@@ -29,6 +29,15 @@ function arranca(){
   const BASE = $("[data-repaso]") ? "selectividad.html" : "";
   let LISTA_ACTUAL = null;
 
+  /* desde una página de la teoría: se resaltan los apartados que se hacen allí (?marca=a,b) */
+  const MARCA = (() => { try{ const m = new URLSearchParams(location.search).get("marca") || ""; return m ? m.toLowerCase().split(",").filter(x => /^[a-z0-9]+$/.test(x)) : []; }catch(e){ return []; } })();
+  const MARCA_N = (() => { try{ return +(new URLSearchParams(location.search).get("n") || 0); }catch(e){ return 0; } })();
+  const resalta = e => { if(!MARCA.length || (MARCA_N && e.n !== MARCA_N)) return e.b;
+    return e.b.replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = " " + h.replace(/<[^>]+>/g, " ").trim() + " ";
+      const k = /^\s*(?:Tarea\s+)?\(?(?:(\d\.\d[A-D])\s|((?:[a-dA-D](?:\.\d)?)|(?:i{1,3}|iv))[.)]\)?\.?\s)/.exec(t);
+      const l = k && (k[1] || k[2]).toLowerCase().replace(/[^a-z0-9]/g, "");
+      return l && MARCA.includes(l) ? `<p class="pau-toca">${h}</p>` : m; }); };
+
   /* ---------- KaTeX y gráficas en lo que se pinta después ---------- */
   const compone = el => {
     const hazlo = () => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -48,7 +57,7 @@ function arranca(){
         <label class="pau-hecho"><input type="checkbox" data-hecho="${e.n}"${HECHOS.has(e.n)?" checked":""}> Hecho</label></span>
       </div>
       ${e.ne ? `<p class="recuadro aviso pau-ne">No entra en la PAU de Andalucía: funciones trigonométricas.</p>` : ""}
-      <div class="pau-enun">${e.b}</div>
+      <div class="pau-enun">${resalta(e)}</div>
       <p class="pau-etq"><span class="pau-nivel n${e.lv}">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span><span class="pau-ap">${e.a}. ${esc(APT[e.a])}</span>${e.s ? `<span class="pau-sub">${esc(e.s)}</span>` : ""}${e.f.map(t => `<span class="pau-tag">${esc(t)}</span>`).join("")}<span class="pau-cv">${esc(e.k)} en el documento de apartados</span></p>
       <p class="pau-acc">${tema}</p>${sol}`;
   }
