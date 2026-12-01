@@ -38,7 +38,7 @@ function arranca(){
   /* ---------- ficha de un ejercicio ---------- */
   const codigo = e => `${e.L.join("-")}${PUNTOS[e.lv]}`;
   function ficha(e, abierta){
-    const sol = e.sol ? `<details class="sol pau-sol"${abierta?" open":""}><summary>Solución a mano</summary><article class="hojaex">${e.sol}</article></details>` : "";
+    const sol = e.sol ? `<details class="sol pau-sol"${abierta?" open":""}><summary>Solución</summary><article class="hojaex">${e.sol}</article></details>` : "";
     const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
     const tema = PAG[e.a] ? `<a class="pau-tema" href="${PAG[e.a]}">Repasa la teoría</a>` : "";
     return `<div class="pau-cab">
@@ -80,7 +80,7 @@ function arranca(){
   P.innerHTML = `<div class="pp-top"><b id="pp-n"></b><span id="pp-s"></span>
       <span class="pp-crono"><button type="button" id="pp-menos" title="Quitar 5 minutos">−5</button><span id="pp-cr" aria-live="off">20:00</span><button type="button" id="pp-mas" title="Añadir 5 minutos">+5</button><button type="button" id="pp-play" class="pp-main">Empezar</button><button type="button" id="pp-reset" title="Reiniciar el cronómetro">↺</button></span></div>
     <div class="pp-cuerpo" id="pp-b"></div>
-    <div class="pp-pie"><button type="button" id="pp-ant">◀ Anterior</button><button type="button" id="pp-azar">Otro al azar</button><button type="button" id="pp-sol" hidden>Solución a mano</button><a id="pp-otro" target="_blank" rel="noopener">Solución de otro profe</a><button type="button" id="pp-full">Pantalla completa</button><button type="button" id="pp-sig">Siguiente ▶</button><button type="button" id="pp-cerrar" class="pp-main">Cerrar</button></div>`;
+    <div class="pp-pie"><button type="button" id="pp-ant">◀ Anterior</button><button type="button" id="pp-azar">Otro al azar</button><button type="button" id="pp-sol" hidden>Solución</button><a id="pp-otro" target="_blank" rel="noopener">Solución de otro profe</a><button type="button" id="pp-full">Pantalla completa</button><button type="button" id="pp-sig">Siguiente ▶</button><button type="button" id="pp-cerrar" class="pp-main">Cerrar</button></div>`;
   document.body.appendChild(P);
   let PCUR = null, PMIN = 20, PREST = 1200, PRUN = null, PLISTA = null, PFOCO = null;
   const fmt = t => { const a = Math.abs(t); return (t < 0 ? "+" : "") + String(Math.floor(a/60)).padStart(2,"0") + ":" + String(a%60).padStart(2,"0"); };
@@ -95,7 +95,7 @@ function arranca(){
     if(P.hidden) PFOCO = document.activeElement;
     $("#pp-n").textContent = `nº ${e.n} [${codigo(e)}]`; $("#pp-s").textContent = titulo(e);
     $("#pp-b").innerHTML = `${e.ne ? `<p class="recuadro aviso pau-ne">No entra en la PAU de Andalucía: funciones trigonométricas.</p>` : ""}<div class="pau-enun">${e.b}</div>${e.sol ? `<article class="hojaex" id="pp-hoja" hidden>${e.sol}</article>` : ""}`;
-    $("#pp-sol").hidden = !e.sol; $("#pp-sol").textContent = "Solución a mano";
+    $("#pp-sol").hidden = !e.sol; $("#pp-sol").textContent = "Solución";
     const o = $("#pp-otro"); o.hidden = !e.u; if(e.u) o.href = e.u;
     compone($("#pp-b"));
     P.hidden = false; document.documentElement.classList.add("pau-proyectando"); $("#pp-cerrar").focus();
@@ -104,7 +104,7 @@ function arranca(){
   const mueve = d => { const l = listaP(); const i = l.indexOf(PCUR); const m = l[(i + d + l.length) % l.length]; if(m) proyecta(m); };
   $("#pp-ant").onclick = () => mueve(-1); $("#pp-sig").onclick = () => mueve(1);
   $("#pp-azar").onclick = () => { const l = listaP(); proyecta(l[Math.floor(Math.random()*l.length)]); };
-  $("#pp-sol").onclick = () => { const h = $("#pp-hoja"); if(!h) return; h.hidden = !h.hidden; $("#pp-sol").textContent = h.hidden ? "Solución a mano" : "Ocultar solución"; };
+  $("#pp-sol").onclick = () => { const h = $("#pp-hoja"); if(!h) return; h.hidden = !h.hidden; $("#pp-sol").textContent = h.hidden ? "Solución" : "Ocultar solución"; };
   $("#pp-full").onclick = () => { if(document.fullscreenElement) document.exitFullscreen(); else if(P.requestFullscreen) P.requestFullscreen(); };
   const cierra = () => { para(); P.hidden = true; document.documentElement.classList.remove("pau-proyectando"); if(document.fullscreenElement) document.exitFullscreen(); if(PFOCO && PFOCO.focus) PFOCO.focus(); };
   $("#pp-cerrar").onclick = cierra;
@@ -153,7 +153,7 @@ function arranca(){
     const aps = [...new Set(xs.map(e => e.a))].sort((a,b) => a-b);
     const lets = Object.keys(LET).filter(l => xs.some(e => e.L.includes(l)));
     leyenda.innerHTML = `<p class="pau-ayuda"><b>El número grande es el apartado.</b> Toca uno para resaltar sus ejercicios en la tabla:</p><ul class="pau-ley">${aps.map(a => `<li><button type="button" data-res="a${a}" aria-pressed="false"><b>${a}</b> ${esc(APT[a])} <small>(${xs.filter(e=>e.a===a).length})</small></button></li>`).join("")}</ul>
-      <p class="pau-ayuda"><b>Los puntos son la dificultad</b>: • básica, •• media, ••• alta. Debajo va el número del ejercicio (fuera de Andalucía, también la convocatoria). Con raya roja abajo: resuelto a mano. ★: destacado. Tachado: no entra en Andalucía.</p>`;
+      <p class="pau-ayuda"><b>Los puntos son la dificultad</b>: • básica, •• media, ••• alta. Debajo va el número del ejercicio (fuera de Andalucía, también la convocatoria). Con raya roja abajo: resuelto. ★: destacado. Tachado: no entra en Andalucía.</p>`;
     $("#pau-resaltar").innerHTML = `<span>Resaltar lo que te preguntan:</span>` + lets.map(l => `<button type="button" class="pau-letra-b" data-res="l${l}" aria-pressed="false" title="${esc(LET[l])}"><b>${l}</b> ${esc(LET[l])}</button>`).join("");
     const A = xs.filter(e => e.c === "Andalucía");
     const cols = [["MOD","Modelo"],["ORD","Ordinaria"],["R1","Ord. supl. 1"],["R2","Ord. supl. 2"],["EXT","Extraord."],["R3","Ext. supl. 1"],["R4","Ext. supl. 2"]];
