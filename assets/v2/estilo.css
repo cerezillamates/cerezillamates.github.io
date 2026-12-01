@@ -994,3 +994,10 @@ h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 .mano .lado{gap:0 18px}
 .mano .lado .esquema{font-size:.74em}
 @media (min-width:1400px){.mano .lado{margin-right:-110px}}
+.tpau-tic.tpau-x{background:#c62828}
+.tpau-mal-t{color:#c62828}
+.tpau-lista li .tpau-mal-t{font-weight:700}
+.tpau-casa{margin:.4rem 0 .8rem}
+.tpau-casa>summary{cursor:pointer;color:var(--azul)}
+p.tpau-pend{color:#555;font-style:italic}
+.pau-enun p.pau-toca{background:#fff4b8;box-shadow:-.5rem 0 0 #fff4b8,.5rem 0 0 #fff4b8;border-left:4px solid #e0a800;padding-left:.4rem}
