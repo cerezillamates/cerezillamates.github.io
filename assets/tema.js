@@ -407,7 +407,8 @@ function siguienteAp(){ const L = TEMA.info.apartados||[], i = L.findIndex(a=>St
 function encajar(z, lam){
   const alto = z.clientHeight - parseFloat(getComputedStyle(z).paddingTop) - 12;
   const cabe = f => { lam.style.fontSize = f+"px"; return lam.offsetHeight <= alto && z.scrollWidth <= z.clientWidth + 1; };
-  const max = Math.min(56, Math.max(18, z.clientHeight/17, z.clientWidth/40));
+  const grande = lam.querySelector(".todos.grande");
+  const max = grande ? Math.min(66, Math.max(20, z.clientHeight/12, z.clientWidth/26)) : Math.min(56, Math.max(18, z.clientHeight/17, z.clientWidth/40));
   if(!cabe(max)){
     let lo = 8, hi = max;
     for(let k=0;k<14;k++){ const m=(lo+hi)/2; cabe(m) ? lo=m : hi=m; }
@@ -609,7 +610,7 @@ function camino(ap, aqui){
   return `<nav class="camino" aria-label="Pasos de la sesión">
     ${paso("estudiar","📘","1. Explicación",url("estudiar"),"Apuntes del apartado")}
     ${ap.clase?paso("clase","✏️","2. Ejercicios de clase",url("clase"),`${ap.clase.length} ejercicios: todos juntos y corrección uno a uno`):""}
-    ${ap.casa?(ap.num==="R"?paso("casa","📋","2. Ejercicios de repaso",url("casa"),`${ap.casa.length} ejercicios con soluciones: de aquí sale el control`):paso("casa","🏠","3. Tareas para casa",url("casa"),`${ap.casa.length} ejercicios con soluciones`)):""}
+    ${ap.casa?(ap.bateria?paso("casa","📋","2. Batería",url("casa"),`${ap.casa.length} ejercicios con soluciones para preparar el trabajo`):ap.num==="R"?paso("casa","📋","2. Ejercicios de repaso",url("casa"),`${ap.casa.length} ejercicios con soluciones: de aquí sale el control`):paso("casa","🏠","3. Tareas para casa",url("casa"),`${ap.casa.length} ejercicios con soluciones`)):""}
     ${!ap.clase && TEMA.info.final ? paso("fin","🔎","2. "+TEMA.info.final.t,TEMA.info.final.url,TEMA.info.final.d||"") : ""}
   </nav>
   <div class="cam-pie"><a class="btn" href="./">← Volver al tema</a>${sig?`<a class="btn main" href="apuntes.html?ap=${sig.num}">Apartado ${sig.num}: ${sig.titulo} →</a>`:""}</div>`;
@@ -624,8 +625,12 @@ function clase(ap){
   document.body.className = "proy act";
   // i = -1 → todos los enunciados; 0..n-1 → corrección; n → final
   const h0 = location.hash.slice(1);
-  let i = (h0===""||h0==="todos") ? -1 : Math.min(Math.max(parseInt(h0,10)-1,-1), E.length);
+  let i = (h0===""||h0.startsWith("todos")) ? -1 : Math.min(Math.max(parseInt(h0,10)-1,-1), E.length);
   if(isNaN(i)) i = -1;
+  /* enunciados en grande: de 2 en 2 (se leen desde el fondo); «todos juntos» los pone en una pantalla */
+  let juntos = false; try { juntos = localStorage.getItem("clase-juntos")==="1"; } catch(err){}
+  const POR = () => juntos ? E.length : 2, NP = () => Math.ceil(E.length/POR());
+  let pg = /^todos-(\d+)$/.test(h0) ? Math.min(parseInt(h0.slice(6),10)-1, NP()-1) : 0;
   document.body.innerHTML = `<div class="proy-app">
     <header class="proy-cab"><div class="linea"><a href="./" title="Volver al tema">✕</a>
       <span>✏️ Ejercicios de clase · ${ap._nt}</span><span class="sp"></span><span id="cont" class="cont" style="color:#fff"></span></div>
@@ -637,7 +642,8 @@ function clase(ap){
     <div class="lamina-zona" id="zona"><div class="lamina" id="lam"></div></div>
     <div class="proy-bot">
       <button class="pb" id="ant" aria-label="Anterior">◀</button>
-      <button class="pb" id="todos">📋 Todos los enunciados</button>
+      <button class="pb" id="todos">📋 Enunciados</button>
+      <button class="pb" id="tam" title="Enunciados de 2 en 2 (grandes) o todos juntos">🔍 Todos juntos</button>
       <button class="pb paso-b" id="paso">👣 Siguiente paso</button>
       <button class="pb ver-sol" id="verTodo">👁 Ver toda la solución</button>
       <button class="pb prim" id="sig" aria-label="Siguiente">▶</button>
@@ -661,16 +667,21 @@ function clase(ap){
   const nivel = e => e.nivel ? `<span class="nivel n-${e.nivel.toLowerCase()}">${e.nivel}</span>` : "";
   function ocultos(){ return [...lam.querySelectorAll(".paso.oculto")]; }
   function pintar(){
-    $("cont").textContent = i<0 ? "Enunciados" : i<E.length ? `Corrección ${ap._pre}${i+1} · ${i+1} de ${E.length}` : "✓";
+    $("cont").textContent = i<0 ? (NP()>1 ? `Enunciados · pantalla ${pg+1} de ${NP()}` : "Enunciados") : i<E.length ? `Corrección ${ap._pre}${i+1} · ${i+1} de ${E.length}` : "✓";
     $("bar").style.width = (i<0 ? 0 : Math.min(i+1,E.length)/E.length*100)+"%";
-    history.replaceState(null,"", i<0 ? "#todos" : "#"+(i+1));
+    history.replaceState(null,"", i<0 ? (pg ? "#todos-"+(pg+1) : "#todos") : "#"+(i+1));
     if(i<0){
-      $("tit").innerHTML = `Ejercicios <span class="de">· ${E.length} ejercicios · unos ${minTotal} min</span>`;
-      lam.innerHTML = `<div class="todos">${E.map((e,k)=>`<div class="t-ej"><div class="t-cab"><span class="t-n">${ap._pre}${k+1}</span>${nivel(e)}</div><div>${tx(e.enun)}</div></div>`).join("")}</div>`;
+      const a = pg*POR(), b = Math.min(a+POR(), E.length);
+      const rango = juntos || E.length<=2 ? `${E.length} ejercicios` : `${ap._pre}${a+1}${b-a>1?" y "+ap._pre+b:""} de ${E.length}`;
+      $("tit").innerHTML = `Ejercicios <span class="de">· ${rango} · unos ${minTotal} min</span>`;
+      const pags = NP()>1 ? `<div class="t-pags">${Array.from({length:NP()},(_,k)=>`<button data-p="${k}" class="${k===pg?"on":""}">${ap._pre}${k*POR()+1}${Math.min((k+1)*POR(),E.length)>k*POR()+1?"–"+Math.min((k+1)*POR(),E.length):""}</button>`).join("")}</div>` : "";
+      lam.innerHTML = `<div class="todos ${juntos?"":"grande"}">${E.slice(a,b).map((e,k)=>`<div class="t-ej"><div class="t-cab"><span class="t-n">${ap._pre}${a+k+1}</span>${nivel(e)}</div><div>${tx(e.enun)}</div></div>`).join("")}</div>${pags}`;
+      lam.querySelectorAll(".t-pags button").forEach(x=>x.onclick=()=>{ pg=+x.dataset.p; pintar(); });
     } else if(i===E.length){
       $("tit").innerHTML = "¡Corrección terminada!";
       const sig = siguienteAp();
       lam.innerHTML = `<div class="final-act"><div class="gran">🎉</div><p>Habéis hecho y corregido los <b>${E.length} ejercicios de clase</b> ${ap._del}.</p>
+        ${TEMA.info.notaClase?`<p class="nota-clase">${TEMA.info.notaClase}</p>`:""}
         <div class="final-bot">${ap.casa?`<a class="pb paso-b" href="${url("casa")}">🏠 Tareas para casa</a>`:""}
         <a class="pb" href="${url("proyectar")}">📘 Repasar la explicación</a>
         ${sig?`<a class="pb prim" href="apuntes.html?ap=${sig.num}&modo=proyectar">Apartado ${sig.num} ▶</a>`:""}</div></div>`;
@@ -691,9 +702,13 @@ function clase(ap){
     const corr = i>=0 && i<E.length, n = ocultos().length;
     $("ant").disabled = i<0;
     $("sig").disabled = i===E.length;
-    $("sig").textContent = i<0 ? "✅ Empezar a corregir ▶" : i===E.length-1 ? "Terminar ▶" : "▶";
-    $("sig").classList.toggle("ir-clase", i<0);
+    $("ant").disabled = i<0 && pg===0;
+    const masPags = i<0 && pg<NP()-1;
+    $("sig").textContent = masPags ? "Siguientes ▶" : i<0 ? "✅ Empezar a corregir ▶" : i===E.length-1 ? "Terminar ▶" : "▶";
+    $("sig").classList.toggle("ir-clase", i<0 && !masPags);
     $("todos").style.display = i<0 ? "none" : "";
+    $("tam").style.display = i<0 && E.length>2 ? "" : "none";
+    $("tam").textContent = juntos ? "🔍 Más grandes" : "🔍 Todos juntos";
     $("paso").style.display = corr ? "" : "none";
     $("verTodo").style.display = (corr && n) ? "" : "none";
     $("paso").disabled = n===0;
@@ -708,9 +723,11 @@ function clase(ap){
     actualizar(); A.paso(ocultos()[0]); return true;
   }
   function verTodo(){ lam.querySelectorAll(".actual").forEach(x=>x.classList.remove("actual")); ocultos().forEach(p=>p.classList.remove("oculto")); actualizar(); A.cerrar(); }
-  const sig = ()=>{ if(i<E.length){ i++; pintar(); } }, ant = ()=>{ if(i>=0){ i--; pintar(); } };
+  const sig = ()=>{ if(i<0 && pg<NP()-1){ pg++; pintar(); } else if(i<E.length){ i++; pintar(); } },
+        ant = ()=>{ if(i<0){ if(pg>0){ pg--; pintar(); } } else { i--; if(i<0) pg=NP()-1; pintar(); } };
   $("sig").onclick = sig; $("ant").onclick = ant; $("paso").onclick = verPaso; $("verTodo").onclick = verTodo;
-  $("todos").onclick = ()=>{ i=-1; pintar(); };
+  $("todos").onclick = ()=>{ i=-1; pg=0; pintar(); };
+  $("tam").onclick = ()=>{ juntos=!juntos; pg=0; try{ localStorage.setItem("clase-juntos", juntos?"1":"0"); }catch(err){} pintar(); };
   $("fs").onclick = pantallaCompleta;
   document.addEventListener("keydown", e=>{
     if(e.target.closest("input,textarea")) return;
@@ -732,17 +749,18 @@ function casa(ap){
   const E = ap.casa || ap.clase || [];
   document.body.className = "estudio casa";
   const rep = ap.num === "R";   // repaso para el control: una sola lista agrupada por apartados
+  const bat = !!ap.bateria;     // batería para preparar el trabajo final (sin examen): por pasos del trabajo
   const NIV = [["Básico","🟢 Ejercicios básicos"],["Consolidación","🔵 Para consolidar"],["Problema","🟠 Problemas"],["Para pensar","🔴 Para pensar más"]];
   let h = `<header class="hero"><div class="wrap">
     <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${TEMA.info.tema}</a></nav>
-    <div class="kicker">${rep ? "📋 Repaso para el control" : "🏠 Tareas para casa · "+ap._ap}</div>
-    <h1>${rep ? `Los ${E.length} ejercicios de repaso` : ap._nt}</h1>
-    <p class="lead">${rep ? "De aquí salen los ejercicios del control: hazlos todos. " : ""}Hazlos en tu cuaderno y después comprueba. Si te atascas, abre la solución <b>paso a paso</b>: mira solo el primer paso e intenta seguir tú.</p>
+    <div class="kicker">${bat ? "Trabajo final" : rep ? "📋 Repaso para el control" : "🏠 Tareas para casa · "+ap._ap}</div>
+    <h1>${bat ? `Batería: ${E.length} ejercicios para preparar el trabajo` : rep ? `Los ${E.length} ejercicios de repaso` : ap._nt}</h1>
+    <p class="lead">${bat ? "Van en el orden del trabajo: preparar, limpiar, tabla, gráficos, medidas y conclusiones. " : rep ? "De aquí salen los ejercicios del control: hazlos todos. " : ""}Hazlos en tu cuaderno y después comprueba. Si te atascas, abre la solución <b>paso a paso</b>: mira solo el primer paso e intenta seguir tú.</p>
     <div class="est-cab"><a class="btn main" href="${url("estudiar")}">📘 Repasar la explicación</a><button class="btn" onclick="print()">🖨 Imprimir</button></div>
   </div></header><div class="wrap">`;
   let n = 0;
   // niveles propios (Reto, N1, 1 punto…) después de los habituales, en el orden en que aparecen
-  const propios = [...new Set(E.map(e=>e.nivel||"Básico"))].filter(k=>!NIV.some(x=>x[0]===k)).map(k=>[k,(rep?"":"⭐ ")+k]);
+  const propios = [...new Set(E.map(e=>e.nivel||"Básico"))].filter(k=>!NIV.some(x=>x[0]===k)).map(k=>[k,(rep||bat?"":"⭐ ")+k]);
   const unico = !E.some(e=>NIV.some(x=>x[0]===(e.nivel||"Básico"))) && ap.casa === undefined;
   (unico ? [["*", "📝 Ejercicios"]] : NIV.concat(propios)).forEach(([k,t])=>{
     const L = k==="*" ? E : E.filter(e=>(e.nivel||"Básico")===k); if(!L.length) return;

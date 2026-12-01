@@ -20,6 +20,16 @@ function ejes(w, h, max, paso, et){
 const pasoDe = m => m<=6?1:m<=12?2:m<=30?5:m<=60?10:m<=150?25:50;
 window.EST = {
   F,
+  picto(et, val, cada, o={}){
+    const filas = et.length, maxN = Math.max(...val.map(v=>Math.ceil(v/cada))), w = 130 + maxN*34, h = 20 + filas*40 + 26;
+    const arbol = (x, y, medio) => `<g${medio?` clip-path="url(#pmedio${x})"`:""}>${medio?`<clipPath id="pmedio${x}"><rect x="${x-14}" y="${y-18}" width="14" height="40"/></clipPath>`:""}<circle cx="${x}" cy="${y-4}" r="12" style="fill:${o.color||"#15803d"}"/><rect x="${x-2.5}" y="${y+6}" width="5" height="12" style="fill:#92400e"/></g>`;
+    let s = "";
+    et.forEach((e,i)=>{ const y = 34 + i*40, n = val[i]/cada; s += T(112, y+4, e, {a:"end", fs:13});
+      for(let k=0; k<Math.floor(n+1e-9); k++) s += arbol(140 + k*34, y, false);
+      if(n - Math.floor(n+1e-9) > 0.01) s += arbol(140 + Math.floor(n)*34, y, true); });
+    s += T(w/2, h-6, o.leyenda || `cada dibujo = ${F(cada)}`, {fs:12, c:"var(--muted)"});
+    return svg(w, h, s, "Pictograma");
+  },
   tabla(cab, filas, total, cls){
     const td = c => `<td>${c}</td>`;
     return `<table class="t tfr${cls?" "+cls:""}"><tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr>${filas.map(f=>`<tr>${f.map(td).join("")}</tr>`).join("")}${total?`<tr class="tot">${total.map(c=>`<td><b>${c}</b></td>`).join("")}</tr>`:""}</table>`;
@@ -95,5 +105,19 @@ window.EST = {
 .est-cal>b{background:var(--ind);color:#fff;border-radius:99px;width:1.6em;height:1.6em;display:grid;place-items:center;font-size:.9em}
 .est-cal>div b{color:var(--ind)}
 .est-kbd{display:inline-block;border:2px solid var(--ink);border-bottom-width:4px;border-radius:7px;padding:0 .35em;font-weight:800;font-size:.9em;background:var(--card)}
+/* situación de aprendizaje: las etapas, las diapositivas y lo escrito a mano */
+.sa-flujo{display:flex;align-items:stretch;gap:.25em;margin:.4em 0}
+.sa-flujo>div{flex:1;min-width:0;border-top:.3em solid var(--ind);background:var(--card);border-radius:0 0 10px 10px;padding:.35em .5em;display:flex;flex-direction:column;gap:.1em}
+.sa-flujo>div:nth-of-type(2n){border-top-color:var(--rose)}
+.sa-flujo b{font:800 1.5em/1 var(--f-d);color:var(--ind)} .sa-flujo>div:nth-of-type(2n) b{color:var(--rose)}
+.sa-flujo span{font-weight:800;line-height:1.15} .sa-flujo i{font-style:normal;color:var(--muted);font-size:.82em;line-height:1.25}
+.sa-flujo>em{align-self:center;font-style:normal;color:var(--muted);font-weight:800}
+.sa-diapos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45em;margin:.4em 0}
+.sa-d{aspect-ratio:16/10;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:.3em .45em;display:flex;flex-direction:column;gap:.15em;overflow:hidden;font-size:.78em;line-height:1.2}
+.sa-d b{font-family:var(--f-d);color:var(--ind)} .sa-d small{color:var(--muted);font-size:.85em}
+.sa-d i{font-style:normal;margin-top:auto;font-size:.8em;color:var(--rose);font-weight:800}
+.sa-mano{font-family:"Caveat","Comic Sans MS",cursive;font-size:1.25em;color:#1d4ed8;line-height:1.15;transform:rotate(-.6deg);margin:.25em 0}
+.sa-mano s{color:#b91c1c}
+@media (max-width:700px){.sa-flujo{flex-direction:column}.sa-flujo>em{transform:rotate(90deg)}.sa-diapos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .est-xl{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--ok-bg);color:var(--ok);padding:0 .3em;border-radius:5px;white-space:nowrap}
 `; document.head.appendChild(st); })();
