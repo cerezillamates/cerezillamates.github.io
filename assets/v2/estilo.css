@@ -983,3 +983,5 @@ h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 .tpau-trampa{display:block;font-family:var(--f-mano,"Caveat",cursive);color:var(--rojo);font-size:1.05rem;line-height:1.25;margin:2px 0 0}
 .parada-subs{list-style:none;margin:-4px 0 8px;padding:0 0 0 26px;font-size:.84rem;line-height:1.3}.parada-subs li{margin:0 0 3px}.parada-subs a{color:var(--tinta-2);text-decoration:none}.parada-subs a:hover{color:var(--azul);text-decoration:underline}
 .linea ol.parada-subs{padding:0 0 6px 40px!important;margin:-6px 0 4px!important}.linea ol.parada-subs::before{display:none}.linea ol.parada-subs li{margin:0 0 3px!important}
+.boton.tpau-bien[aria-pressed="true"]{background:var(--verde);color:#fff}
+.boton.tpau-mal[aria-pressed="true"]{background:var(--rojo, #b3261e);border-color:var(--rojo, #b3261e);color:#fff}
