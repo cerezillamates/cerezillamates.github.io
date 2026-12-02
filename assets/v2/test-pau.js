@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261202d")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130g").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261202e")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261202e").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -134,7 +134,7 @@ function monta(){
   const PREG = Object.keys(LET).map(l => [LET[l].toLowerCase(), l]);
   const preguntas = e => (e.L || []).filter(l => LET[l]).map(l => LET[l].toLowerCase());
   /* el menor grupo de ejercicios de un subtipo en el que sale todo lo que se pregunta en ese subtipo */
-  /* un problema tipo = qué te preguntan + qué función es (racional, con raíz, a trozos, con contexto…) */
+  /* un problema tipo = qué te preguntan + qué función es (racional, irracional, a trozos, con contexto…) */
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
   const rasgos = e => preguntas(e).concat(funcion(e).map(t => "f:" + t));
   /* primero con los enunciados bien copiados; los mal copiados solo si traen algo que no sale en ningún otro */
