@@ -1001,3 +1001,6 @@ h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 .tpau-casa>summary{cursor:pointer;color:var(--azul)}
 p.tpau-pend{color:#555;font-style:italic}
 .pau-enun p.pau-toca{background:#fff4b8;box-shadow:-.5rem 0 0 #fff4b8,.5rem 0 0 #fff4b8;border-left:4px solid #e0a800;padding-left:.4rem}
+.pau-chip.repasar{background:#fde0e0;border-color:#c62828;color:#c62828}
+.pau-chip.repasar::after{content:"✗";margin-left:2px;font-weight:700}
+li[data-k].repasar>.pau-n::after{content:" ✗ repasar";color:#c62828;font-weight:700}
