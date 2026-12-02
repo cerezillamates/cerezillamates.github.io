@@ -213,7 +213,7 @@ function arranca(){
     opts($("#f-s2"), [["", unico ? "Todos" : "Elige antes un apartado"], ...ss.map(s => [s,s])]); $("#f-s2").disabled = !unico; };
   subtipos();
   opts($("#f-t"), [["","Cualquier cosa"], ...Object.keys(LET).map(l => [l, `${l} · ${LET[l]}`])]);
-  const FTIPOS = [["Polinómica","Polinómica"],["Racional","Racional"],["Exponencial","Exponencial"],["Logarítmica","Logarítmica"],["Con raíz","Con raíz"],["Trozos","A trozos"],["Valor absoluto","Con valor absoluto"]];
+  const FTIPOS = [["Polinómica","Polinómica"],["Racional","Racional"],["Exponencial","Exponencial"],["Logarítmica","Logarítmica"],["Irracional","Irracional"],["Trozos","A trozos"],["Valor absoluto","Con valor absoluto"]];
   opts($("#f-fn"), [["","Cualquiera"], ...FTIPOS.filter(t => EX.some(e => e.f.includes(t[0])))]);
   opts($("#f-ctx"), [["","Con y sin contexto"],["Con contexto","Con contexto (un problema)"],["Sin contexto","Sin contexto (solo la función)"]]);
   opts($("#f-c"), [["","Todas"],["Andalucía","Andalucía"],["otras","Todas menos Andalucía"], ...COMS.map(c => [c,c])]);
