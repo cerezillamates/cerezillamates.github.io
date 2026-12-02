@@ -3,10 +3,10 @@
    Ejemplos del manual de la Gymkana: incidencias del autobús, plazas libres de la estación de bicis, tiempo al trabajo. */
 (function(){
 const F = EST.F;
-function tm(xs, ns){ // tabla con Nᵢ y xᵢ·nᵢ
+function tm(xs, ns, nota){ // tabla con Nᵢ y xᵢ·nᵢ
   let acc = 0, S = 0; const N = ns.reduce((a,b)=>a+b,0);
   const filas = xs.map((x,i)=>{ acc += ns[i]; S += x*ns[i]; return [x, ns[i], acc, F(x*ns[i])]; });
-  return EST.tabla(["$x_i$","$n_i$","$N_i$","$x_i \\cdot n_i$"], filas, ["Total", N, "", F(S)]);
+  return nota ? EST.tablaNota(["$x_i$","$n_i$","$N_i$","$x_i \\cdot n_i$"], filas, ["Total", N, "", F(S)], ["","","voy sumando: para buscar la mediana","cada valor por su $n_i$"], ["","$N$","","esta suma entre $N$ da la media"]) : EST.tabla(["$x_i$","$n_i$","$N_i$","$x_i \\cdot n_i$"], filas, ["Total", N, "", F(S)]);
 }
 
 TEMA.registrar({
@@ -90,7 +90,7 @@ TEMA.registrar({
     ]},
     { titulo:"Con una tabla: ejemplo", cuerpo:[
       {ej:{enun:"Árboles por calle en 20 calles: 0 (3 calles), 1 (6), 2 (7), 3 (3), 4 (1).",
-        pasos:[tm([0,1,2,3,4],[3,6,7,3,1]),
+        pasos:[tm([0,1,2,3,4],[3,6,7,3,1], true),
                "Media: $\\dfrac{33}{20} = 1,65$ árboles",
                "Mediana: $N = 20$ es par → lugares 10.º y 11.º. En la $N_i$: hasta el 1 llego al lugar 9 y hasta el 2, al 16. Los dos están en el 2 → $Me = 2$",
                "Con el % acumulado: 15 %, 45 %, 80 %… El primero que llega al 50 % es el del 2 → $Me = 2$ ✓", "Moda: la $n_i$ más grande es 7 → $Mo = 2$"],

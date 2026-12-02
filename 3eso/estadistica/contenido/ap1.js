@@ -87,6 +87,14 @@ TEMA.registrar({
                "Líneas de autobús: se cuentan → <b>cuantitativo discreto</b>.", "Minutos de espera y m² de zona verde: se miden → <b>cuantitativo continuo</b>."],
         res:"Un carácter de cada tipo, y dos continuos."}}
     ]},
+    { titulo:"Cuantitativos y cualitativos se completan", cuerpo:[
+      {p:"Para estudiar el autobús del pueblo hacen falta los dos tipos de datos."},
+      {cols:[
+        [{def:["Cuántos autobuses pasan al día, cuántos minutos se espera, cuántos viajeros lleva cada línea.","Sirven para <b>medir y comparar</b>."], etq:"Cuantitativos"}],
+        [{def:["Qué opinan los viajeros, si el autobús es cómodo, si las paradas son accesibles.","Sirven para saber <b>cómo lo vive la gente</b>."], etq:"Cualitativos"}]
+      ]},
+      {p:"Con solo números no sabemos qué siente la gente; con solo opiniones no podemos medir. En el trabajo final, recoged de los dos."}
+    ]},
     { titulo:"¿Es representativa la muestra?", cuerpo:[
       {def:["Una muestra es <b>representativa</b> si se parece a la población: elegida <b>al azar</b> y con individuos de <b>todos los grupos</b>. Si no, tiene <b>sesgo</b>."], etq:"Definición"},
       {cols:[

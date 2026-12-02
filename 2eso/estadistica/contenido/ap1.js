@@ -93,6 +93,14 @@ TEMA.registrar({
       {ej:{enun:"Los kilos de basura que tira una casa en un día.",
         pasos:["Es un número → cuantitativa.", "Se mide con la báscula (2,3 kg) → continua."], res:"Cuantitativa continua."}}
     ]},
+    { titulo:"Cuantitativas y cualitativos se completan", cuerpo:[
+      {p:"Para estudiar el autobús del pueblo hacen falta los dos tipos de datos."},
+      {cols:[
+        [{def:["Cuántos autobuses pasan al día, cuántos minutos se espera, cuántos viajeros lleva cada línea.","Sirven para <b>medir y comparar</b>."], etq:"Cuantitativas"}],
+        [{def:["Qué opinan los viajeros, si el autobús es cómodo, si las paradas son accesibles.","Sirven para saber <b>cómo lo vive la gente</b>."], etq:"Cualitativas"}]
+      ]},
+      {p:"Con solo números no sabemos qué siente la gente; con solo opiniones no podemos medir. En el trabajo final, recoged de los dos."}
+    ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:["<b>Pensar que todo número es cuantitativo</b>: el código postal, el dorsal o el teléfono son etiquetas. No tiene sentido sumarlos: son <b>cualitativos</b>."], etq:"Error 1"},
       {aviso:["<b>Confundir la muestra con la población</b>: la población son todos; la muestra, los que preguntamos."], etq:"Error 2"},

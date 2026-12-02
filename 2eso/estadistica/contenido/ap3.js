@@ -105,6 +105,14 @@ TEMA.registrar({
       ]},
       {aviso:["Mira siempre dónde empieza el eje vertical antes de sacar conclusiones."], etq:"Cuidado"}
     ]},
+    { titulo:"Leer datos reales", cuerpo:[
+      {p:"Datos del manual del concurso. Partículas contaminantes PM10 en 2025, en dos estaciones de la Comunidad de Madrid."},
+      {cols:[
+        [{html:EST.barras(["Getafe","Puerto de Cotos"],[22,7],{eje:"µg/m³", titulo:"PM10 en 2025"})}],
+        [{ej:{enun:"¿Cuántas veces más partículas hay en Getafe?", pasos:["$\\dfrac{22}{7} \\approx 3,14$", "Getafe está junto a carreteras y fábricas; el Puerto de Cotos, en la sierra."], res:"Unas 3 veces más.", lineal:true}}]
+      ]},
+      {p:"Viviendas en España que no son de residencia habitual: en 2001, el 32,6 %; en 2025, el 27,8 %. Pero su número ha subido de 6,84 a 7,52 millones: el porcentaje baja porque las otras viviendas han crecido más."}
+    ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:["<b>Barras pegadas en un diagrama de barras</b>: se pegan solo en el histograma."], etq:"Error 1"},
       {aviso:["<b>Sectores que no suman 360°</b>: comprueba siempre la suma."], etq:"Error 2"},

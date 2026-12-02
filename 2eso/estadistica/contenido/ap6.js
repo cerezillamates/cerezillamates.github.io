@@ -85,6 +85,12 @@ TEMA.registrar({
         "Pongo título y nombre a los ejes."]},
       {aviso:["Mira dónde empieza el eje vertical: tiene que empezar en 0."], etq:"Cuidado"}
     ]},
+    { titulo:"Otros programas para los gráficos", cuerpo:[
+      {def:["<b>GeoGebra</b> (<a href=\"https://www.geogebra.org\" target=\"_blank\" rel=\"noopener\">geogebra.org</a>): Vista → Hoja de cálculo; seleccionas la columna → <b>Análisis de una variable</b> y salen las barras, el histograma y todas las medidas.",
+            "<b>Chartgo</b> (<a href=\"https://www.chartgo.com/index_es.jsp\" target=\"_blank\" rel=\"noopener\">chartgo.com</a>): pegas los valores y las frecuencias y eliges barras, líneas o sectores.",
+            "<b>Datawrapper</b> (<a href=\"https://www.datawrapper.de/\" target=\"_blank\" rel=\"noopener\">datawrapper.de</a>): gráficos muy limpios para la presentación."], etq:"Tres programas del concurso"},
+      {p:"Con cualquiera, el gráfico se copia en la presentación del trabajo final."}
+    ]},
     { titulo:"Datos reales para descargar", cuerpo:[
       {p:"Para el trabajo podéis usar datos vuestros o datos oficiales. Se descargan en Excel y se trabajan igual."},
       {html:EST.tabla(["Dónde","Qué datos"],[
