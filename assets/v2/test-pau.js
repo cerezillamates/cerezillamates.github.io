@@ -68,11 +68,45 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261202a")
+    window.PAU ? null : script("pau/datos.js?v=20261202d")
   ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261130g").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
+
+/* ---------- tarjetas: cada problema tipo en su tarjeta de color, con un mapa arriba para encontrarlo ---------- */
+(() => {
+  const grupos = [];   /* un color por grupo (lo que va antes de « · » en el título); si solo hay un grupo, un color por tarjeta */
+  const colorDe = g => { let k = grupos.indexOf(g); if(k < 0){ grupos.push(g); k = grupos.length - 1; } return k % 6; };
+  const tarjetas = [];
+  /* tarjetas ya hechas en el HTML (teoría + sus ejercicios) */
+  const texto = h => { if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml, .vh").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+  $$(".tarjeta-tipo").forEach(t => tarjetas.push({t, grupo:"", nombre: texto(t.querySelector("h3"))}));
+  const subs = $$(".tpau-sub[data-s]").filter(d => !d.closest(".tarjeta-tipo"));
+  const titulos = subs.map(d => { const h = d.previousElementSibling && d.previousElementSibling.matches("h3.tpau-h3") ? d.previousElementSibling : null; return h ? texto(h) : d.dataset.s.trim(); });
+  const varios = new Set(titulos.map(x => x.split(" · ").length > 1 ? x.split(" · ")[0] : "")).size > 1;
+  subs.forEach((d, i) => {
+    const h = d.previousElementSibling && d.previousElementSibling.matches("h3.tpau-h3") ? d.previousElementSibling : null;
+    const tit = titulos[i], partes = tit.split(" · ");
+    const grupo = partes.length > 1 ? partes[0] : "", nombre = partes.length > 1 ? partes.slice(1).join(" · ") : tit;
+    const t = document.createElement("div"); t.className = "tarjeta-tipo c" + (varios ? colorDe(grupo) : i % 6);
+    t.id = (h && h.id) ? h.id + "-t" : "tipo-t" + (i + 1);
+    d.before(t); if(h) t.appendChild(h); t.appendChild(d);
+    tarjetas.push({t, grupo: varios ? grupo : "", nombre});
+  });
+  if(tarjetas.length < 2) return;
+  tarjetas.sort((x, y) => x.t.compareDocumentPosition(y.t) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  /* el mapa: una ficha por grupo, o una por tarjeta si no hay grupos */
+  const nav = document.createElement("nav"); nav.className = "tipos-mapa"; nav.setAttribute("aria-label", "Problemas tipo");
+  const cls = t => [...t.classList].find(c => /^c\d$/.test(c)) || "c0";
+  const porGrupo = []; tarjetas.forEach(x => { const g = x.grupo || ("·" + x.t.id); let G = porGrupo.find(y => y.g === g); if(!G) porGrupo.push(G = {g, nom: x.grupo, xs: []}); G.xs.push(x); });
+  nav.innerHTML = porGrupo.map(G => G.nom
+    ? `<div class="tipos-grupo ${cls(G.xs[0].t)}"><p class="tipos-g">${esc(G.nom)}</p><ul>${G.xs.map(x => `<li><a href="#${x.t.id}">${esc(x.nombre)}</a></li>`).join("")}</ul></div>`
+    : `<a class="tipos-grupo tipos-uno ${cls(G.xs[0].t)}" href="#${G.xs[0].t.id}">${esc(G.xs[0].nombre)}</a>`).join("");
+  const primera = tarjetas[0].t, seccion = primera.closest("section");
+  const h2 = seccion && seccion.querySelector("h2"); const tras = h2 && h2.nextElementSibling && h2.nextElementSibling.tagName === "P" ? h2.nextElementSibling : h2;
+  if(seccion && seccion.id === "teoria") primera.before(nav); else (tras || primera).after(nav);
+})();
 
 /* ---------- arranque ---------- */
 const caja = document.createElement("div");

@@ -1004,3 +1004,23 @@ p.tpau-pend{color:#555;font-style:italic}
 .pau-chip.repasar{background:#fde0e0;border-color:#c62828;color:#c62828}
 .pau-chip.repasar::after{content:"✗";margin-left:2px;font-weight:700}
 li[data-k].repasar>.pau-n::after{content:" ✗ repasar";color:#c62828;font-weight:700}
+/* tarjetas de los problemas tipo (pedido de la profesora, dic-2026) */
+.tarjeta-tipo{--t:#eef4ff;--o:#2f5bb7;background:var(--t);border-radius:16px;padding:6px 22px 18px;margin:26px 0;scroll-margin-top:80px}
+.tarjeta-tipo.c1{--t:#ecf8ef;--o:#2b7a46}.tarjeta-tipo.c2{--t:#fff5e5;--o:#a85d00}.tarjeta-tipo.c3{--t:#f4efff;--o:#6a3fb5}.tarjeta-tipo.c4{--t:#ffeff3;--o:#b3305a}.tarjeta-tipo.c5{--t:#e9f8f7;--o:#16756f}
+.tarjeta-tipo>h3.tpau-h3{margin:14px 0 2px;color:var(--o)}
+.tarjeta-tipo>.tpau-sub{border-top:0;margin:8px 0 0;padding-top:4px}
+.tarjeta-tipo .tpau-cabsub h4{color:var(--o)}
+.tarjeta-tipo .tpau-en-sub{background:#fff;border-radius:12px;padding:14px 16px}
+.tipos-mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0 26px}
+.tipos-grupo{--t:#eef4ff;--o:#2f5bb7;background:var(--t);border-radius:14px;padding:10px 14px}
+.tipos-grupo.c1{--t:#ecf8ef;--o:#2b7a46}.tipos-grupo.c2{--t:#fff5e5;--o:#a85d00}.tipos-grupo.c3{--t:#f4efff;--o:#6a3fb5}.tipos-grupo.c4{--t:#ffeff3;--o:#b3305a}.tipos-grupo.c5{--t:#e9f8f7;--o:#16756f}
+.tipos-g{margin:0 0 6px;font:700 .95rem var(--f-titulo);color:var(--o)}
+.tipos-grupo ul{margin:0;padding:0;list-style:none}
+.tipos-grupo li{margin:3px 0}
+.tipos-grupo a{color:var(--tinta);text-decoration:none;font-size:.92rem;line-height:1.3}
+.tipos-grupo a::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--o);margin-right:.45em;vertical-align:.08em}
+.tipos-grupo a:hover{text-decoration:underline}
+a.tipos-uno{display:block;color:var(--o);font:700 1rem var(--f-titulo);text-decoration:none}
+a.tipos-uno:hover{text-decoration:underline}
+.tarjeta-tipo>h3:first-child{margin-top:14px;color:var(--o)}
+.tarjeta-tipo .recuadro,.tarjeta-tipo .tabla,.tarjeta-tipo .lab{background:#fff}
