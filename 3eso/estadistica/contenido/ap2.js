@@ -56,10 +56,13 @@ TEMA.registrar({
   laminas: [
     { portada:true, cuerpo:[] },
     { titulo:"Frecuencia absoluta y relativa", cuerpo:[
-      {def:["<b>Frecuencia absoluta $n_i$</b>: cuántas veces sale el valor $x_i$. La suma de todas es $N$, el número de datos.",
-            "<b>Frecuencia relativa $f_i$</b>: qué parte del total es ese valor. Multiplicada por 100 es el <b>porcentaje</b>."], etq:"Definición"},
-      {formula:"f_i = \\dfrac{n_i}{N} \\qquad \\% = f_i \\cdot 100"},
-      {p:"Las $n_i$ suman $N$, las $f_i$ suman 1 y los % suman 100. Así compruebo la tabla."}
+      {p:"Contenedores de reciclaje en 20 calles. La tabla resume los 20 datos; los bocadillos explican cada columna y cada suma."},
+      {html:EST.tablaNota(["$x_i$","$n_i$","$f_i$","%"],
+        [[0,2,"$\\frac{2}{20} = 0,1$","10 %"],[1,5,"$\\frac{5}{20} = 0,25$","25 %"],[2,8,"$\\frac{8}{20} = 0,4$","40 %"],[3,3,"$\\frac{3}{20} = 0,15$","15 %"],[4,2,"$\\frac{2}{20} = 0,1$","10 %"]],
+        ["Total","$N = 20$","1","100 %"],
+        ["los valores, ordenados","<b>frecuencia absoluta</b>: cuántas veces sale","<b>frecuencia relativa</b>: $n_i$ entre $N$","$f_i$ por 100"],
+        ["","$2 + 5 + 8 + 3 + 2 = 20$: todos los datos","las $f_i$ suman 1","los % suman 100"])},
+      {formula:"f_i = \\dfrac{n_i}{N} \\qquad \\% = f_i \\cdot 100"}
     ]},
     { titulo:"Hacemos la tabla", cuerpo:[
       {ej:{enun:"Contenedores de reciclaje en 20 calles del pueblo: "+cont+".",
@@ -76,7 +79,8 @@ TEMA.registrar({
     { titulo:"Frecuencias acumuladas: ejemplo", cuerpo:[
       {ej:{enun:"Contenedores en 20 calles: 0 (2 calles), 1 (5), 2 (8), 3 (3), 4 (2).",
         pasos:["$N_i$: voy sumando las $n_i$. $F_i$: cada $N_i$ entre 20.",
-               EST.tabla(["$x_i$","$n_i$","$N_i$","$F_i$"],[[0,2,"2","$\\frac{2}{20} = 0,1$"],[1,5,"$2 + 5 = 7$","$\\frac{7}{20} = 0,35$"],[2,8,"$7 + 8 = 15$","$\\frac{15}{20} = 0,75$"],[3,3,"$15 + 3 = 18$","$\\frac{18}{20} = 0,9$"],[4,2,"$18 + 2 = 20$","$\\frac{20}{20} = 1$"]]),
+               EST.tablaNota(["$x_i$","$n_i$","$N_i$","$F_i$"],[[0,2,"2","$\\frac{2}{20} = 0,1$"],[1,5,"$2 + 5 = 7$","$\\frac{7}{20} = 0,35$"],[2,8,"$7 + 8 = 15$","$\\frac{15}{20} = 0,75$"],[3,3,"$15 + 3 = 18$","$\\frac{18}{20} = 0,9$"],[4,2,"$18 + 2 = 20$","$\\frac{20}{20} = 1$"]],null,
+                 ["","","voy sumando las $n_i$: datos con valor ≤ $x_i$","$N_i$ entre $N$"],["","","la última es $N$","la última es 1"]),
                "Fila del 2: 15 calles, el 75 %, tienen 2 o menos. Las otras $20 - 15 = 5$ tienen más de 2."],
         res:"El 75 % de las calles tiene 2 contenedores o menos.", lineal:true}}
     ]},
@@ -85,8 +89,8 @@ TEMA.registrar({
         [{def:["<b>Nominal</b> (tipo de residuo): $n_i$, $f_i$ y %. <b>No se acumula</b>: «hasta papel» no significa nada."], etq:"Sin orden"}],
         [{def:["<b>Ordinal</b> (calidad del aire: buena, regular, mala): <b>sí se acumula</b>: «regular o mejor»."], etq:"Con orden"}]
       ]},
-      {html:tf(["Buena","Regular","Mala"],[12,6,2],{acum:true})},
-      {p:"Calidad del aire en 20 días: 18 días, el 90 %, fue regular o buena."}
+      {html:tf(["Baja (menos de 50 km)","Media (de 50 a 100 km)","Alta (más de 100 km)"],[30,40,30],{acum:true})},
+      {p:"Kilómetros de carril bici en 100 ciudades europeas (ejemplo del manual del concurso): el 70 % tiene una red baja o media."}
     ]},
     { titulo:"Tablas con huecos", cuerpo:[
       {def:[`<ol class="lista"><li>Si sé el % y $N$: $n_i$ = el % de $N$ (paso el % a decimal y multiplico).</li><li>Si sé las $N_i$: $n_i$ es lo que sube la $N_i$ respecto a la fila de arriba.</li><li>Si sé $n_i$ y $f_i$: $N = \\dfrac{n_i}{f_i}$.</li></ol>`], etq:"Método"},

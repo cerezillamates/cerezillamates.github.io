@@ -77,6 +77,11 @@ TEMA.registrar({
         ["El gráfico","Selecciona los valores y las $n_i$ → Insertar → Columnas (cuantitativa) o Sectores (cualitativa)."],
         ["Dejarlo bien","Título y nombre de los dos ejes."]])}
     ]},
+    { titulo:"Con GeoGebra", cuerpo:[
+      {def:[`<ol class="lista"><li><a href="https://www.geogebra.org" target="_blank" rel="noopener">geogebra.org</a> → GeoGebra Clásico. Menú → Vista → marca solo <b>Hoja de cálculo</b>.</li><li>Datos en la columna A (y frecuencias en la B, si las hay).</li><li>Selecciona la columna → <b>Análisis de una variable</b>: histograma, barras o caja, y el botón Σx da todas las medidas.</li><li>Varias columnas → <b>Análisis multivariable</b>: cajas una al lado de otra para comparar.</li></ol>`], etq:"Método"},
+      {html:EST.tabla(["Quiero…","Escribo…"],[["la media","<code>media(A2:A21)</code>"],["la media con frecuencias","<code>media(A2:A6, B2:B6)</code>"],["la mediana","<code>mediana(A2:A21)</code>"],["nuestra σ (de la población)","<code>de(A2:A21)</code>"]], null, "tw")},
+      {aviso:["<code>demuestral</code> es la $s$ (divide entre $N - 1$) y <code>q1</code>, <code>q3</code> usan otro método: en clase, $\\sigma$ con <code>de</code> y los cuartiles con nuestro método."], etq:"Cuidado"}
+    ]},
     { titulo:"Errores que se repiten", cuerpo:[
       {aviso:["Decimales con <b>punto</b>: en Excel en español van con coma (12,5)."], etq:"Error 1"},
       {aviso:["<b>DESVEST</b> en vez de <b>DESVESTP</b>, o $s_x$ en vez de $\\sigma_x$."], etq:"Error 2"},

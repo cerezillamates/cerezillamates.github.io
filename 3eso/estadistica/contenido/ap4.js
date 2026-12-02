@@ -3,10 +3,10 @@
    media ponderada y el dato que falta para una media. */
 (function(){
 const F = EST.F;
-function tm(xs, ns){ // tabla con xᵢ·nᵢ y Nᵢ
+function tm(xs, ns, nota){ // tabla con xᵢ·nᵢ y Nᵢ
   let acc = 0, S = 0; const N = ns.reduce((a,b)=>a+b,0);
   const filas = xs.map((x,i)=>{ acc += ns[i]; S += x*ns[i]; return [x, ns[i], acc, F(x*ns[i])]; });
-  return EST.tabla(["$x_i$","$n_i$","$N_i$","$x_i \\cdot n_i$"], filas, ["Total", N, "", F(S)]);
+  return nota ? EST.tablaNota(["$x_i$","$n_i$","$N_i$","$x_i \\cdot n_i$"], filas, ["Total", N, "", F(S)], ["","","voy sumando: para buscar la mediana","cada valor por su $n_i$"], ["","$N$","","esta suma entre $N$ da la media"]) : EST.tabla(["$x_i$","$n_i$","$N_i$","$x_i \\cdot n_i$"], filas, ["Total", N, "", F(S)]);
 }
 const tres = `<div class="est-fr">
   <div><b>Media $\\bar{x}$</b><span>reparto a partes iguales</span><i>sumo y divido entre $N$</i></div>
@@ -85,7 +85,7 @@ TEMA.registrar({
     ]},
     { titulo:"Con una tabla: ejemplo", cuerpo:[
       {ej:{enun:"Personas que viven en 25 viviendas: 1 (3 viviendas), 2 (5), 3 (8), 4 (6), 5 (3).",
-        pasos:[tm([1,2,3,4,5],[3,5,8,6,3]),
+        pasos:[tm([1,2,3,4,5],[3,5,8,6,3], true),
                "Media: $\\bar{x} = \\dfrac{76}{25} = 3,04$ personas",
                "Mediana: $N = 25$ es impar → lugar $\\dfrac{25 + 1}{2} = 13$. En la $N_i$: hasta el 2 llego al lugar 8 y hasta el 3, al 16. El 13 está en el 3.",
                "Con el % acumulado: 12 %, 32 %, 64 %… El primero que llega al 50 % es el del 3 → $Me = 3$ ✓", "Moda: la $n_i$ más grande es 8 → el 3."],

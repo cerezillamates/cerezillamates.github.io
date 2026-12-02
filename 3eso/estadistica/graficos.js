@@ -33,6 +33,11 @@ window.EST = {
     s += T(w/2, h-6, o.leyenda || `cada dibujo = ${F(cada)}`, {fs:12, c:"var(--muted)"});
     return svg(w, h, s, "Pictograma");
   },
+  /* tabla con bocadillos: arriba[k] explica la columna k; abajo[k] explica el total de la columna k */
+  tablaNota(cab, filas, total, arriba, abajo){
+    const fila = (L, cls) => (L && L.some(x=>x)) ? `<tr class="bocr ${cls}">${cab.map((_,k)=>`<td>${L[k]?`<span class="boc">${L[k]}</span>`:""}</td>`).join("")}</tr>` : "";
+    return `<table class="t tfr tnota">${fila(arriba,"arr")}<tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr>${filas.map(f=>`<tr>${f.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}${total?`<tr class="tot">${total.map(c=>`<td><b>${c}</b></td>`).join("")}</tr>`:""}${fila(abajo,"aba")}</table>`;
+  },
   tabla(cab, filas, total, cls){
     const td = c => `<td>${c}</td>`;
     return `<table class="t tfr${cls?" "+cls:""}"><tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr>${filas.map(f=>`<tr>${f.map(td).join("")}</tr>`).join("")}${total?`<tr class="tot">${total.map(c=>`<td><b>${c}</b></td>`).join("")}</tr>`:""}</table>`;
@@ -124,5 +129,14 @@ window.EST = {
 .sa-mano{font-family:"Caveat","Comic Sans MS",cursive;font-size:1.25em;color:#1d4ed8;line-height:1.15;transform:rotate(-.6deg);margin:.25em 0}
 .sa-mano s{color:#b91c1c}
 @media (max-width:700px){.sa-flujo{flex-direction:column}.sa-flujo>em{transform:rotate(90deg)}.sa-diapos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* bocadillos sobre una tabla: la teoría encima del ejercicio */
+.tnota{border-collapse:separate;border-spacing:0}
+.tnota tr.bocr td{background:none!important;border:0!important;padding:.15em .25em!important;white-space:normal!important;text-align:center!important}
+.tnota tr.arr td{vertical-align:bottom}.tnota tr.aba td{vertical-align:top}
+.boc{display:inline-block;position:relative;max-width:11em;background:#fff7d6;border:2px solid #f59e0b;border-radius:10px;padding:.15em .45em;font:700 .8em/1.2 var(--f-b);color:#7c2d12}
+.boc .katex{font-size:1em}
+.arr .boc{margin-bottom:.45em}.aba .boc{margin-top:.45em}
+.arr .boc::after,.aba .boc::after{content:"";position:absolute;left:50%;margin-left:-.4em;border:.4em solid transparent}
+.arr .boc::after{top:100%;border-top-color:#f59e0b}.aba .boc::after{bottom:100%;border-bottom-color:#f59e0b}
 .est-xl{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--ok-bg);color:var(--ok);padding:0 .3em;border-radius:5px;white-space:nowrap}
 `; document.head.appendChild(st); })();

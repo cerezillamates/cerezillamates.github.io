@@ -87,6 +87,14 @@ TEMA.registrar({
         [{html:EST.histo(["0","5","10","15","20","25"],[3,8,11,6,2],{titulo:"m² de zona verde por habitante"})}]
       ]}
     ]},
+    { titulo:"Comparar dos grupos con intervalos", cuerpo:[
+      {ej:{enun:"Zona verde por habitante en 60 barrios de una ciudad (ejemplo del manual): 30 del centro y 30 de la periferia.",
+        pasos:[EST.tabla(["m²","$x_i$","Centro","Periferia"],[["[0, 5)","2,5",14,4],["[5, 10)","7,5",10,8],["[10, 15)","12,5",5,11],["[15, 20)","17,5",1,7]],["Total","",30,30]),
+               "Centro: $\\bar{x} = \\dfrac{2,5 \\cdot 14 + 7,5 \\cdot 10 + 12,5 \\cdot 5 + 17,5 \\cdot 1}{30} = \\dfrac{190}{30} \\approx 6,33$ m²",
+               "Periferia: $\\bar{x} = \\dfrac{2,5 \\cdot 4 + 7,5 \\cdot 8 + 12,5 \\cdot 11 + 17,5 \\cdot 7}{30} = \\dfrac{330}{30} = 11$ m²",
+               "Intervalo modal: centro [0, 5); periferia [10, 15)."],
+        res:"En el centro hay casi la mitad de zona verde por habitante: hacen falta parques en el centro (meta 11.7).", lineal:true}}
+    ]},
     { titulo:"Ampliación: la mediana exacta", cuerpo:[
       {p:"El intervalo mediano dice dónde está la mediana, pero no el valor exacto. Para calcularlo, dibujo el <b>polígono de frecuencias acumuladas</b>: une los puntos (extremo derecho de cada intervalo, $N_i$)."},
       {cols:[

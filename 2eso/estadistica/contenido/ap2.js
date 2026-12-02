@@ -57,10 +57,13 @@ TEMA.registrar({
   laminas: [
     { portada:true, cuerpo:[] },
     { titulo:"Frecuencia absoluta y relativa", cuerpo:[
-      {p:"Con muchos datos sueltos no se ve nada. Los ordeno en una tabla y cuento."},
-      {def:["<b>Frecuencia absoluta $n_i$</b>: cuántas veces sale un valor.", "<b>$N$</b>: el número total de datos.", "<b>Frecuencia relativa $f_i$</b>: la parte del total que es ese valor."], etq:"Definición"},
-      {formula:"f_i = \\dfrac{n_i}{N} \\qquad \\% = f_i \\cdot 100"},
-      {p:"Las $n_i$ suman $N$, las $f_i$ suman 1 y los % suman 100. Así compruebo la tabla."}
+      {p:"Árboles en 20 calles del pueblo. La tabla resume los 20 datos; los bocadillos explican cada columna y cada suma."},
+      {html:EST.tablaNota(["$x_i$","$n_i$","$f_i$","%"],
+        [[0,3,"$\\frac{3}{20} = 0,15$","15 %"],[1,6,"$\\frac{6}{20} = 0,3$","30 %"],[2,7,"$\\frac{7}{20} = 0,35$","35 %"],[3,3,"$\\frac{3}{20} = 0,15$","15 %"],[4,1,"$\\frac{1}{20} = 0,05$","5 %"]],
+        ["Total","$N = 20$","1","100 %"],
+        ["los valores, ordenados","<b>frecuencia absoluta</b>: cuántas veces sale","<b>frecuencia relativa</b>: $n_i$ entre $N$","$f_i$ por 100"],
+        ["","$3 + 6 + 7 + 3 + 1 = 20$: todos los datos","las $f_i$ suman 1","los % suman 100"])},
+      {formula:"f_i = \\dfrac{n_i}{N} \\qquad \\% = f_i \\cdot 100"}
     ]},
     { titulo:"Hacemos la tabla", cuerpo:[
       {ej:{enun:"Árboles en 20 calles del pueblo: 1, 2, 0, 2, 1, 3, 2, 1, 0, 2, 4, 1, 2, 3, 1, 0, 2, 1, 3, 2.",
@@ -81,7 +84,8 @@ TEMA.registrar({
     { titulo:"Frecuencias acumuladas: ejemplo", cuerpo:[
       {ej:{enun:"Árboles en 20 calles: 0 (3 calles), 1 (6), 2 (7), 3 (3), 4 (1).",
         pasos:["$N_i$: voy sumando las $n_i$. $F_i$: cada $N_i$ entre 20.",
-               EST.tabla(["$x_i$","$n_i$","$N_i$","$F_i$"],[[0,3,"3","$\\frac{3}{20} = 0,15$"],[1,6,"$3 + 6 = 9$","$\\frac{9}{20} = 0,45$"],[2,7,"$9 + 7 = 16$","$\\frac{16}{20} = 0,8$"],[3,3,"$16 + 3 = 19$","$\\frac{19}{20} = 0,95$"],[4,1,"$19 + 1 = 20$","$\\frac{20}{20} = 1$"]]),
+               EST.tablaNota(["$x_i$","$n_i$","$N_i$","$F_i$"],[[0,3,"3","$\\frac{3}{20} = 0,15$"],[1,6,"$3 + 6 = 9$","$\\frac{9}{20} = 0,45$"],[2,7,"$9 + 7 = 16$","$\\frac{16}{20} = 0,8$"],[3,3,"$16 + 3 = 19$","$\\frac{19}{20} = 0,95$"],[4,1,"$19 + 1 = 20$","$\\frac{20}{20} = 1$"]],null,
+                 ["","","voy sumando las $n_i$: datos con valor ≤ $x_i$","$N_i$ entre $N$"],["","","la última es $N$","la última es 1"]),
                "Fila del 2: 16 calles, el 80 %, tienen 2 árboles o menos. Las otras $20 - 16 = 4$ tienen más de 2."],
         res:"El 80 % de las calles tiene 2 árboles o menos.", lineal:true}}
     ]},

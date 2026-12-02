@@ -106,6 +106,22 @@ TEMA.registrar({
             "<b>Cajas para comparar</b>: dos cajas una al lado de la otra comparan la contaminación de dos ciudades."], etq:"Definición"},
       {p:"Se hacen con programas como Datawrapper, Tableau o GeoGebra (mira el trabajo final)."}
     ]},
+    { titulo:"Leer datos reales: la vivienda en España", cuerpo:[
+      {p:"Datos del manual del concurso (INE). Viviendas principales (donde vive alguien todo el año) y no principales (segundas residencias y vacías), en millones."},
+      {cols:[
+        [{html:EST.tabla(["","2001","2025"],[["Principales","14,15","19,52"],["No principales","6,84","7,52"],["% no principales","32,6 %","27,8 %"]])}],
+        [{ej:{enun:"¿Hay menos viviendas no principales que en 2001?",
+          pasos:["Las principales suben un $\\dfrac{19,52}{14,15} \\approx 1,38$ → un 38 %.", "Las no principales también suben (de 6,84 a 7,52), pero menos: un 10 %.", "Por eso su <b>porcentaje</b> baja: $\\dfrac{7,52}{19,52 + 7,52} \\approx 27,8\\,\\%$."],
+          res:"No: hay más, pero pesan menos en el total.", lineal:true}}]
+      ]},
+      {aviso:["Un porcentaje que baja no quiere decir que el número baje. Mira siempre los dos."], etq:"Cuidado"}
+    ]},
+    { titulo:"Leer datos reales: índices y porcentajes", cuerpo:[
+      {def:["Un <b>índice base 100</b> compara cada año con uno de partida: un índice 138 quiere decir un 38 % más que el año base."], etq:"Definición"},
+      {ej:{enun:"Viviendas principales en España, índice con base 2001 = 100: en 2011 vale 128 y en 2025, 138.",
+        pasos:["De 2001 a 2011 sube 28 puntos; de 2011 a 2025, solo 10.", "La mayor parte del aumento de estos 25 años fue en la primera década."], res:"Crecimiento rápido hasta 2011 y lento después.", lineal:true}},
+      {p:"Viviendas no principales en 2025: Ávila 57 %, Teruel 55 %, Soria y Zamora 52 %; en el otro extremo, Bizkaia 9 % y Madrid 12 %. Con porcentajes se comparan provincias de tamaños muy distintos."}
+    ]},
     { titulo:"Gráficos que engañan", cuerpo:[
       {cols:[
         [{html:engana([48,52],45,54,["2024","2025"]," %")}, {p:"Eje desde 45: parece que el reciclaje se ha triplicado."}],
