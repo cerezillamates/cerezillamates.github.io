@@ -16,6 +16,10 @@ const CLAVE = "mates:pau-analisis:hechos";
 let HECHOS = new Set();
 try{ HECHOS = new Set(JSON.parse(localStorage.getItem(CLAVE)) || []); }catch(e){}
 const guarda = () => { try{ localStorage.setItem(CLAVE, JSON.stringify([...HECHOS])); }catch(e){} };
+/* los que marcaste «Lo tengo que repasar» en las páginas de la teoría (test-pau.js) */
+const REPASAR = new Set();
+try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(!/^mates:test-pau:/.test(k)) continue;
+  const v = JSON.parse(localStorage.getItem(k)) || {}; (v.repasar || []).forEach(n => { if(typeof n === "number") REPASAR.add(n); }); } }catch(e){}
 const PUNTOS = ["", "•", "••", "•••"], NIVEL = ["", "Básica", "Media", "Alta"];
 
 function arranca(){
@@ -65,8 +69,8 @@ function arranca(){
   /* ---------- progreso ---------- */
   function progreso(){
     $$("input[data-hecho]").forEach(i => { i.checked = HECHOS.has(+i.dataset.hecho); });
-    $$(".pau-chip[data-n]").forEach(c => c.classList.toggle("hecho", HECHOS.has(+c.dataset.n)));
-    $$("li[data-k]").forEach(li => li.classList.toggle("hecho", HECHOS.has(+li.dataset.n)));
+    $$(".pau-chip[data-n]").forEach(c => { c.classList.toggle("hecho", HECHOS.has(+c.dataset.n)); c.classList.toggle("repasar", !HECHOS.has(+c.dataset.n) && REPASAR.has(+c.dataset.n)); });
+    $$("li[data-k]").forEach(li => { li.classList.toggle("hecho", HECHOS.has(+li.dataset.n)); li.classList.toggle("repasar", !HECHOS.has(+li.dataset.n) && REPASAR.has(+li.dataset.n)); });
     const r = $("#rep-llevas");
     if(r){ const xs = $$("#rep-seleccion li[data-k]").map(li => +li.dataset.n).filter(Boolean); const k = xs.filter(n => HECHOS.has(n)).length;
       r.textContent = `Llevas ${k} de ${xs.length}`; $("#rep-barra").style.width = (xs.length ? 100*k/xs.length : 0) + "%"; }
@@ -134,7 +138,7 @@ function arranca(){
       const ord = xs.slice().sort((a,b) => (b.y - a.y) || (b.lv - a.lv));
       const top = ord.filter(e => e.c === "Andalucía").slice(0,3).concat(ord.filter(e => e.c !== "Andalucía" && e.lv >= 2).slice(0,3));
       const resto = ord.filter(e => !top.includes(e));
-      const chips = ys => ys.map(e => `<a class="pau-chip${e.sol?" con-sol":""}${HECHOS.has(e.n)?" hecho":""}" data-n="${e.n}" href="selectividad.html#e${e.n}" title="${esc(titulo(e))}">${e.a}${PUNTOS[e.lv]}<small>${e.n}</small></a>`).join("");
+      const chips = ys => ys.map(e => `<a class="pau-chip${e.sol?" con-sol":""}${HECHOS.has(e.n)?" hecho":REPASAR.has(e.n)?" repasar":""}" data-n="${e.n}" href="selectividad.html#e${e.n}" title="${esc(titulo(e))}">${e.a}${PUNTOS[e.lv]}<small>${e.n}</small></a>`).join("");
       return `<details class="pau-grupo"><summary><b>${tit}</b> <small>(${xs.length})</small></summary>
         <p class="pau-ayuda">Primero estos: los últimos de Andalucía y los más difíciles de otras comunidades.</p><p class="pau-chips">${chips(top)}</p>
         ${resto.length ? `<details class="pau-resto"><summary>Ver los ${resto.length} restantes</summary><p class="pau-chips">${chips(resto)}</p></details>` : ""}</details>`;
