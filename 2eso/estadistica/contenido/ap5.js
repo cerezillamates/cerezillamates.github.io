@@ -28,7 +28,7 @@ TEMA.registrar({
              "<b>c)</b> No hay datos raros: la <b>media</b>, que usa todos los datos."],
       res:"a) moda, b) mediana y c) media." },
     { nivel:"Práctica", min:6,
-      enun:"Ruido (dB) en dos calles medido 5 horas. Calle Mayor: 62, 65, 70, 68, 65. Calle Olmo: 50, 72, 64, 75, 69. Calcula la media y el rango de cada una. ¿En cuál es el ruido más regular?",
+      enun:"Ruido (dB) en dos calles medido 5 horas. Calcula la media y el rango de cada una. ¿En cuál es el ruido más regular?"+EST.datos([["Hora","1.ª","2.ª","3.ª","4.ª","5.ª"],["Calle Mayor",62,65,70,68,65],["Calle Olmo",50,72,64,75,69]]),
       pasos:["Mayor: $\\dfrac{330}{5} = 66$ dB. Rango: $70 - 62 = 8$ dB",
              "Olmo: $\\dfrac{330}{5} = 66$ dB. Rango: $75 - 50 = 25$ dB",
              "La misma media: es más regular la de menos rango."],
