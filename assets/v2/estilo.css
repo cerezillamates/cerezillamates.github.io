@@ -1032,3 +1032,7 @@ a.tipos-uno:hover{text-decoration:underline}
 .tarjeta-tipo .dos-col .recuadro{margin:0}
 @media (max-width:760px){.tarjeta-tipo .dos-col{grid-template-columns:1fr}}
 .tarjeta-tipo details.ej{background:#fff;border-radius:12px;padding:8px 14px;margin:12px 0}
+.ramas{display:grid;gap:8px;margin:10px 0 4px}
+.rama{display:grid;grid-template-columns:9.5em 2.2em 1fr;align-items:center;background:#f2f6fc;border:1px solid #dce5f2;border-radius:12px;padding:8px 14px}
+.rama .si{font-weight:600;color:#23407a}
+.rama .fl{text-align:center;color:var(--azul)}
