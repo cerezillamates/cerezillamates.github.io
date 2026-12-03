@@ -34,6 +34,12 @@ TEMA.registrar({
              "$\\sigma = \\sqrt{4,11} \\approx 2,03$ °C",
              "$CV = \\dfrac{2,03}{12,7} \\approx 0,16$ → 16 %: <b>dispersión pequeña</b>."],
       res:"Media 12,7 °C, $\\sigma \\approx 2,03$ °C y CV ≈ 16 %: temperaturas bastante parecidas." },
+    { nivel:"Práctica", min:5,
+      enun:"Alquiler en dos barrios. Barrio A: media 800 €, $\\sigma = 120$ €. Barrio B: media 500 €, $\\sigma = 100$ €. ¿En cuál son más parecidos los precios?",
+      pasos:["Las medias son muy distintas: comparo el CV, no la $\\sigma$.",
+             "A: $CV = \\dfrac{120}{800} = 0,15$ → 15 %",
+             "B: $CV = \\dfrac{100}{500} = 0,2$ → 20 %"],
+      res:"En el barrio <b>A</b>: aunque su $\\sigma$ es mayor, su CV es menor." },
     { min:6, nivel:"Práctica", enun:"Temperaturas máximas (°C) de una semana. Málaga: 18, 19, 20, 19, 18, 20, 19. Madrid: 12, 15, 20, 24, 22, 16, 17. ¿Dónde son más regulares?",
       pasos:["Málaga: $\\bar{x} = 19$, $\\sigma \\approx 0,76$, $CV = \\dfrac{0,76}{19} = 0,04$", "Madrid: $\\bar{x} = 18$, $\\sigma \\approx 3,89$, $CV = \\dfrac{3,89}{18} \\approx 0,22$", "Menor CV → más regular."],
       res:"En <b>Málaga</b> las temperaturas son mucho más regulares." },
@@ -46,7 +52,14 @@ TEMA.registrar({
       res:"Sumar no cambia $\\sigma$; multiplicar la multiplica." },
     { min:6, nivel:"Reto", enun:"¿Puede la desviación típica de las temperaturas de una semana ser 0? ¿Y negativa?",
       pasos:["Es 0 cuando todos los datos son <b>iguales</b> (los 7 días la misma temperatura): no se separan nada de la media.", "Nunca es negativa: es una raíz cuadrada."],
-      res:"Puede ser 0 (todos los datos iguales), pero nunca negativa." }
+      res:"Puede ser 0 (todos los datos iguales), pero nunca negativa." },
+    { nivel:"Problema", min:8,
+      enun:"Minutos de retraso de un tren en 6 días: 2, 4, 4, 5, 7, 8. Calcula la media, la varianza, la desviación típica y el CV. ¿Cuántos días están entre $\\bar{x} - \\sigma$ y $\\bar{x} + \\sigma$?",
+      pasos:["$\\bar{x} = \\dfrac{30}{6} = 5$ min",
+             "Cuadrados: $4 + 16 + 16 + 25 + 49 + 64 = 174$. $\\sigma^2 = \\dfrac{174}{6} - 5^2 = 29 - 25 = 4$",
+             "$\\sigma = \\sqrt{4} = 2$ min. $CV = \\dfrac{2}{5} = 0,4$ → 40 %",
+             "De $5 - 2 = 3$ a $5 + 2 = 7$: los días con 4, 4, 5 y 7"],
+      res:"$\\bar{x} = 5$, $\\sigma^2 = 4$, $\\sigma = 2$, CV 40 %. <b>4 de los 6 días</b> están a menos de una $\\sigma$ de la media." }
   ],
 
   laminas: [
@@ -65,10 +78,25 @@ TEMA.registrar({
       {formula:"\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2 \\qquad \\sigma = \\sqrt{\\sigma^2}"}
     ]},
     { titulo:"Calculamos la desviación típica", cuerpo:[
-      {ej:{enun:"Coches por familia en 20 familias: 0 (3), 1 (9), 2 (5), 3 (2), 4 (1).",
-        pasos:["Añado las columnas $x_i \\cdot n_i$ y $x_i^2 \\cdot n_i$ (cada $x_i$ al cuadrado, por su $n_i$).", td([0,1,2,3,4],[3,9,5,2,1],{nota:true}),
-               "Media: $\\bar{x} = \\dfrac{29}{20} = 1,45$", "Varianza: $\\sigma^2 = \\dfrac{63}{20} - 1,45^2 = 3,15 - 2,1025 = 1,0475$", "$\\sigma = \\sqrt{1,0475} \\approx 1,02$ coches"],
-        res:"$\\sigma \\approx 1,02$: los datos se separan de la media, de media, 1 coche."}}
+      {p:"Coches por familia en 20 familias."},
+      {html:EST.desliza({cab:["$x_i$","$n_i$","$x_i \\cdot n_i$","$x_i^2 \\cdot n_i$"],
+        filas:[["0","3",["0",2],["0",6]],
+               ["1",["9",0,"",[1,5]],["$1 \\cdot 9 = 9$",1],["$1^2 \\cdot 9 = 9$",5]],
+               ["2","5",["10",2],["$2^2 \\cdot 5 = 20$",6]],
+               ["3","2",["6",2],["18",6]],
+               ["4","1",["4",2],["16",6]]],
+        total:["Total","$N = 20$",["29",3],["63",7]],
+        pasos:["Primero la media, como siempre.",
+               "Cada valor por su $n_i$: $1 \\cdot 9 = 9$.",
+               "Igual en el resto de filas.",
+               "Suman 29.",
+               "Media: $\\bar{x} = \\frac{29}{20} = 1,45$ coches.",
+               "Nueva columna: cada $x_i$ <b>al cuadrado</b>, por su $n_i$: $1^2 \\cdot 9 = 9$.",
+               "Segunda fila: $2^2 \\cdot 5 = 4 \\cdot 5 = 20$. Igual en el resto.",
+               "Suman 63.",
+               "Varianza: $\\sigma^2 = \\frac{63}{20} - 1,45^2 = 3,15 - 2,1025 = 1,0475$",
+               "$\\sigma = \\sqrt{1,0475} \\approx 1,02$ coches: los datos se separan de la media, de media, 1 coche."]})},
+      {formula:"\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2 \\qquad \\sigma = \\sqrt{\\sigma^2}"}
     ]},
     { titulo:"La varianza con datos sueltos", cuerpo:[
       {p:"Sin tabla, se puede hacer como dice la definición: lo que se separa cada dato de la media, al cuadrado, y la media de esos cuadrados."},

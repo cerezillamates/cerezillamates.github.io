@@ -35,6 +35,13 @@ TEMA.registrar({
       pasos:[tm([0,1,2,3,4],[6,9,7,3,1]), "$\\bar{x} = \\dfrac{36}{26} \\approx 1,38$ veces",
              "$N = 26$ es par → lugares 13.º y 14.º. En la $N_i$, del 7 al 15 es el 1 → los dos son 1 → $Me = 1$", "$Mo = 1$ (9 alumnos)"],
       res:"Media 1,38, mediana 1 y moda 1." },
+    { nivel:"Práctica", min:6,
+      enun:"Veces que reciclan al mes 30 familias: 2 veces (4 familias), 3 (6), 4 (5), 5 (9), 6 (6). Calcula la media, la mediana con el % acumulado y la moda.",
+      pasos:["$\\sum x_i \\cdot n_i = 8 + 18 + 20 + 45 + 36 = 127$. $\\bar{x} = \\dfrac{127}{30} \\approx 4,23$",
+             "$N_i$: 4, 10, 15, 24, 30. % acumulado: 13,33 %, 33,33 %, <b>50 %</b>, 80 %, 100 %",
+             "El 4 llega <b>justo</b> al 50 %: media del 4 y el siguiente, $Me = \\dfrac{4 + 5}{2} = 4,5$",
+             "La $n_i$ más grande es 9: $Mo = 5$"],
+      res:"$\\bar{x} \\approx 4,23$, $Me = 4,5$ y $Mo = 5$." },
     { nivel:"Práctica", min:4,
       enun:"Un pueblo ha recogido 3, 1, 2 y 2 toneladas de vidrio en cuatro meses. ¿Cuántas tiene que recoger el quinto mes para que la media sea 2,4 toneladas?",
       pasos:["Suma necesaria: $2,4 \\cdot 5 = 12$ t", "Ya lleva $3 + 1 + 2 + 2 = 8$ t", "Le faltan $12 - 8 = 4$ t"],
@@ -46,7 +53,13 @@ TEMA.registrar({
     { nivel:"Reto", min:5,
       enun:"En una calle, 9 casas gastan 120 litros de agua al día cada una y un hotel gasta 1920 litros. Calcula la media y la mediana. ¿Cuál describe mejor lo que gasta una casa?",
       pasos:["Media: $\\dfrac{9 \\cdot 120 + 1920}{10} = \\dfrac{3000}{10} = 300$ L", "Mediana: los lugares 5.º y 6.º son 120 → $Me = 120$ L", "El hotel es un dato atípico: sube mucho la media."],
-      res:"La <b>mediana</b> (120 L): es lo que gasta casi todo el mundo." }
+      res:"La <b>mediana</b> (120 L): es lo que gasta casi todo el mundo." },
+    { nivel:"Problema", min:6,
+      enun:"El barrio Norte tiene 1200 habitantes y 6 m² de zona verde por habitante. El barrio Sur tiene 800 habitantes y 11 m². Un concejal dice: «En el distrito hay de media 8,5 m² por habitante». ¿Tiene razón?",
+      pasos:["Ha hecho $\\dfrac{6 + 11}{2} = 8,5$, como si los dos barrios tuvieran la misma gente.",
+             "Zona verde: Norte $1200 \\cdot 6 = 7200$ m²; Sur $800 \\cdot 11 = 8800$ m². Total 16 000 m²",
+             "Media: $\\dfrac{16\\,000}{2000} = 8$ m² por habitante"],
+      res:"No: la media es <b>8 m²</b>. Hay que ponderar por los habitantes de cada barrio." }
   ],
 
   laminas: [
@@ -63,12 +76,22 @@ TEMA.registrar({
       {p:"Lo que sobra por encima de la línea llena lo que falta por debajo. Por eso la media siempre está entre el dato menor y el mayor."}
     ]},
     { titulo:"La mediana", cuerpo:[
-      {def:["La <b>mediana</b> $Me$ es el dato que queda en el centro cuando los datos están <b>ordenados</b>: la mitad de los datos está por debajo y la mitad por encima."], etq:"Definición"},
-      {html:`<ol class="lista"><li>Ordeno los datos de menor a mayor.</li><li>Si $N$ es <b>impar</b>, la mediana es el dato del lugar $\\dfrac{N + 1}{2}$.</li><li>Si $N$ es <b>par</b>, hay dos datos en el centro: la mediana es su media.</li></ol>`},
+      {p:"La mediana es el dato del centro cuando los datos están <b>ordenados</b>."},
       {cols:[
-        [{ej:{etq:"N impar", enun:"Minutos de espera del autobús en 7 días: 5, 6, 6, 7, 8, 8, 9 ($N = 7$)", pasos:["Lugar $\\dfrac{7 + 1}{2} = 4$: el 4.º dato es 7."+EST.fila([5,6,6,7,8,8,9],[3],true)], res:"$Me = 7$", lineal:true}}],
-        [{ej:{etq:"N par", enun:"Temperatura (°C) a las 8 h en 8 días: 13, 13, 14, 14, 15, 15, 16, 16 ($N = 8$)", pasos:["En el centro están el 4.º y el 5.º: 14 y 15."+EST.fila([13,13,14,14,15,15,16,16],[3,4],true), "$Me = \\dfrac{14 + 15}{2} = 14,5$"], res:"$Me = 14,5$", lineal:true}}]
-      ]}
+        [{html:EST.desliza({datos:[8,5,9,6,7,6,8], cab:null,
+          filas:[["1.º","2.º","3.º","4.º","5.º","6.º","7.º"],[["5",1],["6",1],["6",1],["7",1,"",[2,3]],["8",1],["8",1],["9",1]]],
+          pasos:["Minutos de espera del autobús en 7 días.",
+                 "Ordeno de menor a mayor.",
+                 "$N = 7$ es impar: el centro es el lugar $\\frac{7 + 1}{2} = 4$.",
+                 "$Me = 7$ min: 3 datos por debajo y 3 por encima."]})}],
+        [{html:EST.desliza({datos:[15,13,16,14,13,16,14,15], cab:null,
+          filas:[["1.º","2.º","3.º","4.º","5.º","6.º","7.º","8.º"],[["13",1],["13",1],["14",1],["14",1,"",[2,3]],["15",1,"",[2,3]],["15",1],["16",1],["16",1]]],
+          pasos:["Temperatura (°C) a las 8 h en 8 días.",
+                 "Ordeno de menor a mayor.",
+                 "$N = 8$ es par: en el centro hay dos, el 4.º y el 5.º.",
+                 "$Me = \\frac{14 + 15}{2} = 14,5$ °C: la media de los dos."]})}]
+      ]},
+      {def:["<b>Mediana</b> $Me$: con los datos ordenados, el del centro. $N$ impar: el del lugar $\\frac{N + 1}{2}$. $N$ par: la media de los dos del centro."], etq:"Definición"}
     ]},
     { titulo:"La moda", cuerpo:[
       {def:["La <b>moda</b> $Mo$ es el dato que más se repite."], etq:"Definición"},
@@ -80,16 +103,25 @@ TEMA.registrar({
       {p:"En una variable cualitativa (palabras) no se puede sumar ni ordenar: solo hay moda."}
     ]},
     { titulo:"Con una tabla de frecuencias", cuerpo:[
-      {p:"Cuando los datos vienen en una tabla, cada valor $x_i$ sale $n_i$ veces."},
-      {def:[`<ol class="lista"><li>Añado la columna $N_i$ y la columna $x_i \\cdot n_i$.</li><li>Media: $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$ (la suma de la última columna entre $N$).</li><li>Mediana: calculo el lugar del centro y lo busco en la columna $N_i$. O, con el % acumulado, el primer valor que llega al 50 % (si es justo el 50 %, la media de ese valor y el siguiente).</li><li>Moda: el valor con la $n_i$ más grande.</li></ol>`], etq:"Método"}
-    ]},
-    { titulo:"Con una tabla: ejemplo", cuerpo:[
-      {ej:{enun:"Personas que viven en 25 viviendas: 1 (3 viviendas), 2 (5), 3 (8), 4 (6), 5 (3).",
-        pasos:[tm([1,2,3,4,5],[3,5,8,6,3], true),
-               "Media: $\\bar{x} = \\dfrac{76}{25} = 3,04$ personas",
-               "Mediana: $N = 25$ es impar → lugar $\\dfrac{25 + 1}{2} = 13$. En la $N_i$: hasta el 2 llego al lugar 8 y hasta el 3, al 16. El 13 está en el 3.",
-               "Con el % acumulado: 12 %, 32 %, 64 %… El primero que llega al 50 % es el del 3 → $Me = 3$ ✓", "Moda: la $n_i$ más grande es 8 → el 3."],
-        res:"$\\bar{x} = 3,04$ personas, $Me = 3$ y $Mo = 3$."}}
+      {p:"Personas que viven en 25 viviendas. Cada valor $x_i$ sale $n_i$ veces."},
+      {html:EST.desliza({cab:["$x_i$","$n_i$","$x_i \\cdot n_i$","$N_i$","% acum."],
+        filas:[["1",["3",0,"",[1]],["$1 \\cdot 3 = 3$",1],["3",5],["12 %",6]],
+               ["2","5",["$2 \\cdot 5 = 10$",2],["8",5,"",[7]],["32 %",6]],
+               ["3",["8",0,"",[8]],["$3 \\cdot 8 = 24$",2],["16",5,"",[7]],["64 %",6,"",[7]]],
+               ["4","6",["$4 \\cdot 6 = 24$",2],["22",5],["88 %",6]],
+               ["5","3",["$5 \\cdot 3 = 15$",2],["25",5],["100 %",6]]],
+        total:["Total","$N = 25$",["76",3],"",""],
+        pasos:["Busco la media, la mediana y la moda.",
+               "Cada valor por las veces que sale: $1 \\cdot 3 = 3$ personas.",
+               "Igual en las demás filas.",
+               "Sumo: 76 personas en total.",
+               "<b>Media</b>: $\\bar{x} = \\frac{76}{25} = 3,04$ personas por vivienda.",
+               "Para la mediana voy sumando las $n_i$: la $N_i$.",
+               "Y el % acumulado: cada $N_i$ entre 25, por 100.",
+               "$N = 25$ es impar: lugar $\\frac{25 + 1}{2} = 13$. Hasta el 2 llego al 8; hasta el 3, al 16: <b>$Me = 3$</b>. Con el %: el primero que llega al 50 % es el 64 %, el del 3 ✓",
+               "<b>Moda</b>: la $n_i$ más grande es 8, la del 3: $Mo = 3$.",
+               "Media 3,04, mediana 3 y moda 3 personas."]})},
+      {def:["Con el % acumulado, la mediana es el primer valor que <b>llega al 50 %</b>. Si es justo el 50 %, la media de ese valor y el siguiente."], etq:"Método"}
     ]},
     { titulo:"La media ponderada", cuerpo:[
       {def:["Cuando cada dato cuenta distinto, multiplico cada dato por lo que cuenta (su % en decimal) y sumo. Los pesos suman 1 (el 100 %)."], etq:"Método"},

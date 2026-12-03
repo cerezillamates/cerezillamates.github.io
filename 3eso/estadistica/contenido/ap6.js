@@ -28,6 +28,13 @@ TEMA.registrar({
              "$P_{40}$: el primero que llega al 40 % es 45 % → $P_{40} = 2$",
              EST.caja(0,1.5,3,5,5,{titulo:"días andando"})],
       res:"$Q_1 = 1,5$, $Me = 3$, $Q_3 = 5$ y $P_{40} = 2$. La caja es: 0, 1,5, 3, 5, 5." },
+    { nivel:"Práctica", min:6,
+      enun:"Bicis prestadas en una estación durante 9 días: 14, 20, 11, 25, 18, 16, 30, 12, 22. Calcula los cuartiles y el rango intercuartílico.",
+      pasos:["Ordeno: 11, 12, 14, 16, 18, 20, 22, 25, 30",
+             "$Q_1$: $9 \\cdot 0,25 = 2,25$, no es entero → subo al 3.º: 14",
+             "$Me$: $9 \\cdot 0,5 = 4,5$ → 5.º: 18. $Q_3$: $9 \\cdot 0,75 = 6,75$ → 7.º: 22",
+             "$RI = 22 - 14 = 8$"],
+      res:"$Q_1 = 14$, $Me = 18$, $Q_3 = 22$ y $RI = 8$ bicis." },
     { min:7, nivel:"Práctica",
       enun:"Kilos de basura que tiran 14 casas en una semana: 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 14. Calcula los cuartiles y el rango intercuartílico. ¿Hay algún dato atípico?",
       pasos:["$Q_1$: $14 \\cdot 0,25 = 3,5$ → subo al lugar 4.º → $Q_1 = 2$",
@@ -43,7 +50,13 @@ TEMA.registrar({
     { min:6, nivel:"Problema", enun:"Minutos de retraso de dos líneas de autobús durante un mes. Línea A: mín 2, $Q_1 = 5$, $Me = 6$, $Q_3 = 7$, máx 9. Línea B: mín 1, $Q_1 = 3$, $Me = 6$, $Q_3 = 8$, máx 10. Dibuja las dos cajas. ¿Con qué línea sabes mejor lo que vas a esperar?",
       pasos:[EST.caja(2,5,6,7,9,{titulo:"línea A"}), EST.caja(1,3,6,8,10,{titulo:"línea B"}),
              "Rango intercuartílico: A $7 - 5 = 2$ y B $8 - 3 = 5$.", "Las dos tienen la misma mediana, pero la caja de A es mucho más estrecha."],
-      res:"La <b>línea A</b>: su 50 % central está más junto." }
+      res:"La <b>línea A</b>: su 50 % central está más junto." },
+    { nivel:"Problema", min:8,
+      enun:"Horas de móvil al día de 200 alumnos: 1 h (30 alumnos), 2 h (50), 3 h (60), 4 h (40), 5 h (20). Calcula $P_{20}$, $Me$ y $P_{80}$ con el % acumulado. Pedro usa el móvil 4 horas: ¿entre qué percentiles está?",
+      pasos:["%: 15, 25, 30, 20, 10. % acumulado: 15 %, 40 %, 70 %, 90 %, 100 %",
+             "$P_{20}$: el primero que llega al 20 % es el 40 % → 2 h. $Me$: llega al 50 % el 70 % → 3 h. $P_{80}$: el 90 % → 4 h",
+             "Con 3 h o menos está el 70 %; con 4 h o menos, el 90 %: Pedro está entre el percentil 70 y el 90."],
+      res:"$P_{20} = 2$ h, $Me = 3$ h y $P_{80} = 4$ h. Pedro, entre los percentiles 70 y 90." }
   ],
 
   laminas: [
@@ -65,13 +78,22 @@ TEMA.registrar({
         res:"$Q_1 = 2$, $Me = 3,5$ y $Q_3 = 5,5$ contenedores.", lineal:true}}
     ]},
     { titulo:"Con una tabla: la columna del % acumulado", cuerpo:[
-      {def:[`<ol class="lista"><li>Añado la columna del <b>% acumulado</b> ($F_i \\cdot 100$).</li><li>Para $Q_1$ busco el primer valor cuyo % acumulado <b>llega al 25 %</b>; para $Me$, al 50 %; para $Q_3$, al 75 %; para el percentil $P_k$, al $k$ %.</li><li>Si el % acumulado es <b>justo</b> ese número, hago la media de ese valor y el siguiente.</li></ol>`], etq:"Método"},
-      {ej:{enun:"Contenedores en 20 calles: 0 (2 calles), 1 (5), 2 (8), 3 (3), 4 (2).",
-        pasos:[EST.tabla(["$x_i$","$n_i$","$N_i$","% acumulado"],[[0,2,2,"10 %"],[1,5,7,"35 %"],[2,8,15,"75 %"],[3,3,18,"90 %"],[4,2,20,"100 %"]]),
-               "$Q_1$: el primero que llega al 25 % es 35 % → $Q_1 = 1$. $Me$: el primero que llega al 50 % es 75 % → $Me = 2$",
-               "$Q_3$: el 75 % es justo el del 2 → media del 2 y el 3: $Q_3 = 2,5$. $P_{90}$: justo 90 % en el 3 → $P_{90} = \\dfrac{3 + 4}{2} = 3,5$"],
-        res:"$Q_1 = 1$, $Me = 2$, $Q_3 = 2,5$ y $P_{90} = 3,5$ contenedores.", lineal:true}},
-      {p:"Sale lo mismo que con los lugares: $Q_3$ está en el lugar $20 \\cdot 0,75 = 15$, entero, y los datos 15.º y 16.º son 2 y 3."}
+      {p:"Contenedores en 20 calles. Para los cuartiles basta la columna del % acumulado."},
+      {html:EST.desliza({cab:["$x_i$","$n_i$","$N_i$","% acum."],
+        filas:[["0","2",["2",1],["10 %",2]],
+               ["1","5",["7",1],["35 %",2,"",[3]]],
+               ["2","8",["15",1],["75 %",2,"",[4,5]]],
+               ["3","3",["18",1],["90 %",2,"",[5,6]]],
+               ["4","2",["20",1],["100 %",2,"",[6]]]],
+        total:["Total","$N = 20$","",""],
+        pasos:["Busco $Q_1$, $Me$, $Q_3$ y el percentil 90.",
+               "Voy sumando las $n_i$.",
+               "Cada $N_i$ entre 20, por 100.",
+               "$Q_1$: el primero que <b>llega al 25 %</b> es el 35 %, el del 1: $Q_1 = 1$.",
+               "$Me$: el primero que llega al 50 % es el 75 %, el del 2: $Me = 2$.",
+               "$Q_3$: el 75 % es <b>justo</b> el del 2: media del 2 y el siguiente, $Q_3 = \\frac{2 + 3}{2} = 2,5$.",
+               "$P_{90}$: justo 90 % en el 3: $P_{90} = \\frac{3 + 4}{2} = 3,5$."]})},
+      {def:["$Q_1$: el primer valor que <b>llega al 25 %</b>; $Me$, al 50 %; $Q_3$, al 75 %; $P_k$, al $k$ %. Si es <b>justo</b> ese %, la media de ese valor y el siguiente."], etq:"Método"}
     ]},
     { titulo:"El diagrama de caja y bigotes", cuerpo:[
       {def:["Se dibuja con cinco números: <b>mínimo</b>, $Q_1$, $Me$, $Q_3$ y <b>máximo</b>. La caja va de $Q_1$ a $Q_3$ y tiene el 50 % central de los datos. Los bigotes llegan al mínimo y al máximo.", "Si hay datos atípicos, el bigote llega solo hasta el último dato que no es atípico, y los atípicos se dibujan como puntos sueltos."], etq:"Definición"},

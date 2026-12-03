@@ -34,6 +34,12 @@ TEMA.registrar({
              "Porcentaje: lo divido entre 30 y le doy formato %: <code>=CONTAR.SI(A2:A31;\"bici\")/30</code>"],
       res:"<code>=CONTAR.SI(A2:A31;\"bici\")</code> y, para el %, lo mismo dividido entre 30." },
     { nivel:"Práctica", min:5,
+      enun:"En A2:A11 están los minutos de espera de 10 días: 6, 9, 11, 9, 14, 7, 9, 12, 10, 13. ¿Qué sale con <code>=PROMEDIO(A2:A11)</code>, <code>=MAX(A2:A11)-MIN(A2:A11)</code> y <code>=CONTAR.SI(A2:A11;9)</code>?",
+      pasos:["PROMEDIO: $\\dfrac{100}{10} = 10$",
+             "MAX − MIN: $14 - 6 = 8$, el rango",
+             "CONTAR.SI cuenta cuántas veces sale el 9: 3"],
+      res:"10, 8 y 3." },
+    { nivel:"Práctica", min:5,
       enun:"Pablo escribe en D2 <code>=CONTAR.SI(A2:A21;C2)</code> y la arrastra hacia abajo. En D3 sale <code>=CONTAR.SI(A3:A22;C3)</code> y las cuentas salen mal. ¿Qué ha pasado? ¿Cómo se arregla?",
       pasos:["Al arrastrar, la hoja mueve <b>todas</b> las celdas una fila: los datos pasan a ser A3:A22 y se pierde A2.",
              "Los datos tienen que quedarse quietos: se fijan con el signo $.",
@@ -52,7 +58,13 @@ TEMA.registrar({
              "Columna C: los valores sin repetir. Columna D: <code>=CONTAR.SI($A$2:$A$31;C2)</code> y arrastrar.",
              "Selecciono C y D → Insertar → Gráfico → Gráfico de columnas.",
              "Compruebo a mano la media y la mediana."],
-      res:"Es la primera parte del trabajo final: así vais a tratar vuestros datos." }
+      res:"Es la primera parte del trabajo final: así vais a tratar vuestros datos." },
+    { nivel:"Problema", min:6,
+      enun:"Lucía tiene en B2:B21 los minutos que tardan en llegar 20 compañeros. Quiere saber qué porcentaje tarda <b>más de 15 minutos</b>. ¿Qué fórmula escribe? Si la cuenta da 6, ¿qué % sale?",
+      pasos:["CONTAR.SI con la condición entre comillas: <code>=CONTAR.SI(B2:B21;\">15\")</code>",
+             "Para el %, la divido entre el total: <code>=CONTAR.SI(B2:B21;\">15\")/20</code> con formato %",
+             "$\\dfrac{6}{20} = 0,3$ → 30 %"],
+      res:"<code>=CONTAR.SI(B2:B21;\">15\")/20</code>: el <b>30 %</b>." }
   ],
 
   laminas: [

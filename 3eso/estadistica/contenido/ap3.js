@@ -42,6 +42,12 @@ TEMA.registrar({
       pasos:["Barras pegadas; el polígono une los centros de arriba.", EST.histo(["10","20","30","40","50","60"],[8,12,10,6,4],{poligono:true, titulo:"edad (años)"}),
              "Menos de 30: $8 + 12 = 20$ → $\\dfrac{20}{40} = 0,5$ → 50 %"],
       res:"El <b>50 %</b> tiene menos de 30 años." },
+    { nivel:"Práctica", min:6,
+      enun:"Minutos de espera en una parada."+EST.histo(["0","4","8","12","16"],[5,9,7,3],{titulo:"minutos de espera"})+"<b>a)</b> ¿Cuántas personas hay? <b>b)</b> ¿Qué % espera menos de 8 minutos? <b>c)</b> ¿Por dónde pasa el polígono de frecuencias?",
+      pasos:["<b>a)</b> $5 + 9 + 7 + 3 = 24$ personas",
+             "<b>b)</b> Menos de 8: $5 + 9 = 14$. $\\dfrac{14}{24} \\approx 0,5833$ → 58,33 %",
+             "<b>c)</b> Por las marcas de clase, a la altura de cada barra: (2, 5), (6, 9), (10, 7) y (14, 3)."],
+      res:"a) 24 personas. b) 58,33 %. c) Por los puntos medios de arriba de cada barra." },
     { nivel:"Práctica", min:4,
       enun:"¿Qué gráfico usarías? <b>a)</b> El tipo de residuo que más tiran 30 familias <b>b)</b> La temperatura de la plaza cada hora del día <b>c)</b> Los m² de zona verde por habitante de 50 barrios, en intervalos <b>d)</b> Las líneas de autobús que pasan por cada calle",
       pasos:[elige, "<b>a)</b> Sectores o barras. <b>b)</b> Polígono. <b>c)</b> Histograma. <b>d)</b> Barras."],
@@ -53,7 +59,13 @@ TEMA.registrar({
     { nivel:"Reto", min:5,
       enun:"El Ayuntamiento publica los viajeros del autobús urbano en dos meses con el eje vertical desde 9000:"+engana([9200,9800],9000,10000,["mayo","junio"])+"Dice: «¡Los viajeros se han triplicado!». ¿Es verdad? ¿Cuánto han subido en %?",
       pasos:["La barra roja parece el triple porque el eje empieza en 9000, no en 0.", "Han subido $9800 - 9200 = 600$ viajeros.", "$\\dfrac{600}{9200} \\cdot 100 \\approx 6,52\\,\\%$"],
-      res:"<b>No</b>: han subido un <b>6,52 %</b>. El eje engaña." }
+      res:"<b>No</b>: han subido un <b>6,52 %</b>. El eje engaña." },
+    { nivel:"Problema", min:7,
+      enun:"Viajes en coche en un pueblo. En 2015, de 300 viajes, el sector «coche» medía 180°. En 2025, de 400 viajes, mide 144°. El Ayuntamiento dice que «ahora se usa menos el coche». ¿Es verdad?",
+      pasos:["2015: $\\dfrac{180°}{360°} = 0,5$ → 50 %: $0,5 \\cdot 300 = 150$ viajes",
+             "2025: $\\dfrac{144°}{360°} = 0,4$ → 40 %: $0,4 \\cdot 400 = 160$ viajes",
+             "El % baja, pero el número de viajes en coche sube: hay más viajes en total."],
+      res:"En proporción sí (del 50 % al 40 %), pero hay <b>más</b> viajes en coche: de 150 a 160." }
   ],
 
   laminas: [

@@ -33,6 +33,12 @@ TEMA.registrar({
              tf(["Mal","Regular","Bien","Muy bien"],[6,14,15,5],{acum:true}),
              "«Regular» o peor: miro la fila de «regular»: $N_i = 20$ vecinos y $F_i = 0,5$ → 50 %."],
       res:"<b>20 vecinos</b> opinan «regular» o peor: el <b>50 %</b>." },
+    { nivel:"Práctica", min:6,
+      enun:"Contenedores llenos que encuentra el camión de la basura en 16 calles: 1, 0, 2, 1, 3, 1, 0, 2, 1, 1, 2, 0, 1, 2, 4, 1. Haz la tabla con $n_i$, $f_i$ y %. ¿Qué % de calles tiene más de 1 contenedor lleno?",
+      pasos:["Cuento: el 0 sale 3 veces, el 1 sale 7, el 2 sale 4, el 3 sale 1 y el 4 sale 1. Suman 16 ✓",
+             EST.tabla(["$x_i$","$n_i$","$f_i$","%"],[[0,3,"$\\frac{3}{16} = 0,1875$","18,75 %"],[1,7,"$\\frac{7}{16} = 0,4375$","43,75 %"],[2,4,"$\\frac{4}{16} = 0,25$","25 %"],[3,1,"$\\frac{1}{16} = 0,0625$","6,25 %"],[4,1,"$\\frac{1}{16} = 0,0625$","6,25 %"]],["Total",16,"1","100 %"]),
+             "Más de 1: el 2, el 3 y el 4: $25 + 6,25 + 6,25 = 37,5\\,\\%$"],
+      res:"El <b>37,5 %</b> de las calles tiene más de 1 contenedor lleno." },
     { nivel:"Práctica", min:5,
       enun:"Completa la tabla. Hay $N = 50$ datos. $x_i$: 0, 1, 2, 3. $n_i$: 5, ?, ?, 10. %: 10 %, 30 %, ?, 20 %.",
       pasos:["El % que falta: $100 - 10 - 30 - 20 = 40\\,\\%$",
@@ -51,68 +57,72 @@ TEMA.registrar({
       pasos:["Otros: $60 - 24 - 12 - 9 - 6 = 9$ kg",
              tf(["Orgánico","Papel","Envases","Vidrio","Otros"],[24,12,9,6,9]),
              "Se recicla o se hace compost todo menos «otros»: $100 - 15 = 85\\,\\%$"],
-      res:"Orgánico 40 %, papel 20 %, envases 15 %, vidrio 10 % y otros 15 %. El <b>85 %</b> se podría aprovechar." }
+      res:"Orgánico 40 %, papel 20 %, envases 15 %, vidrio 10 % y otros 15 %. El <b>85 %</b> se podría aprovechar." },
+    { nivel:"Problema", min:8,
+      enun:"Encuesta a 80 vecinos sobre el ruido de su calle: poco, normal, mucho o muchísimo. «Poco» es el 15 %; «normal» lo dicen 28 vecinos; «mucho» tiene $f_i = 0,3$ y el resto dice «muchísimo». Haz la tabla con $n_i$, $f_i$, % y $N_i$. ¿Cuántos vecinos notan un ruido normal o menos?",
+      pasos:["Poco: el 15 % de 80 $= 0,15 \\cdot 80 = 12$ vecinos",
+             "Mucho: $0,3 \\cdot 80 = 24$ vecinos. Muchísimo: $80 - 12 - 28 - 24 = 16$",
+             EST.tabla(["Ruido","$n_i$","$f_i$","%","$N_i$"],[["Poco",12,"0,15","15 %",12],["Normal",28,"$\\frac{28}{80} = 0,35$","35 %",40],["Mucho",24,"0,3","30 %",64],["Muchísimo",16,"$\\frac{16}{80} = 0,2$","20 %",80]],["Total",80,"1","100 %",""]),
+             "Tiene orden: se acumula. «Normal o menos»: la $N_i$ de «normal», 40."],
+      res:"<b>40 vecinos</b>, la mitad, notan un ruido normal o menos." }
   ],
 
   laminas: [
     { portada:true, cuerpo:[] },
-    { titulo:"Frecuencia absoluta y relativa", cuerpo:[
-      {p:"Árboles en 20 calles del pueblo. La tabla resume los 20 datos; los bocadillos explican cada columna y cada suma."},
-      {html:EST.tablaNota(["$x_i$","$n_i$","$f_i$","%"],
-        [[0,3,"$\\frac{3}{20} = 0,15$","15 %"],[1,6,"$\\frac{6}{20} = 0,3$","30 %"],[2,7,"$\\frac{7}{20} = 0,35$","35 %"],[3,3,"$\\frac{3}{20} = 0,15$","15 %"],[4,1,"$\\frac{1}{20} = 0,05$","5 %"]],
-        ["Total","$N = 20$","1","100 %"],
-        ["los valores, ordenados","<b>frecuencia absoluta</b>: cuántas veces sale","<b>frecuencia relativa</b>: $n_i$ entre $N$","$f_i$ por 100"],
-        ["","$3 + 6 + 7 + 3 + 1 = 20$: todos los datos","las $f_i$ suman 1","los % suman 100"])},
+    { titulo:"Contar los datos", cuerpo:[
+      {p:"Árboles en 20 calles del pueblo. Cuento cuántas veces sale cada valor."},
+      {html:EST.tablaFrec({datos:[1,2,0,2,1,3,2,1,0,2,4,1,2,3,1,0,2,1,3,2], cols:["n"], nombre:"calles"})},
+      {def:["<b>Frecuencia absoluta</b> $n_i$: cuántas veces sale el valor $x_i$. Todas juntas suman $N$, el número de datos."], etq:"Definición"}
+    ]},
+    { titulo:"Frecuencia relativa y porcentaje", cuerpo:[
+      {p:"Con las mismas 20 calles. La relativa dice qué parte del total es cada valor."},
+      {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[3,6,7,3,1], cols:["n","f","%"], frac:true, nombre:"calles",
+        fin:"Se lee así: el 35 % de las calles tiene 2 árboles."})},
       {formula:"f_i = \\dfrac{n_i}{N} \\qquad \\% = f_i \\cdot 100"}
     ]},
-    { titulo:"Hacemos la tabla", cuerpo:[
-      {ej:{enun:"Árboles en 20 calles del pueblo: 1, 2, 0, 2, 1, 3, 2, 1, 0, 2, 4, 1, 2, 3, 1, 0, 2, 1, 3, 2.",
-        pasos:["Escribo los valores ordenados y cuento cuántas veces sale cada uno.", tf([0,1,2,3,4],[3,6,7,3,1],{frac:true}), "Compruebo: las $n_i$ suman 20 y los % suman 100."],
-        res:"El 35 % de las calles tiene 2 árboles."}}
+    { titulo:"¿Para qué sirve la relativa?", cuerpo:[
+      {p:"Usan el parque 12 de los 40 vecinos de la calle Sol y 15 de los 60 de la calle Luna. ¿Dónde se usa más?"},
+      {html:EST.desliza({cab:["Calle","Lo usan","Vecinos","$f_i$","%"],
+        filas:[["Sol","12","40",["$\\frac{12}{40} = 0,3$",2],["30 %",3,"dz-c"]],["Luna","15","60",["$\\frac{15}{60} = 0,25$",2],["25 %",3]]],
+        pasos:["En la calle Luna lo usan más vecinos: 15 frente a 12. Pero la calle Luna tiene más vecinos.",
+               "No comparo 12 con 15: cada calle tiene un total distinto.",
+               "Divido entre el total de cada calle.",
+               "En proporción se usa más en la calle <b>Sol</b>: el 30 % frente al 25 %."]})},
+      {aviso:["Grupos de distinto tamaño se comparan con la $f_i$ o el %, nunca con la $n_i$."], etq:"Cuidado"}
     ]},
-    { titulo:"Una variable cualitativa", cuerpo:[
-      {p:"Con palabras se hace igual. Medio de transporte de 200 alumnos para ir al instituto:"},
-      {html:tf(["A pie","Autobús","Metro","Coche","Bici o patinete"],[78,52,34,26,10])},
-      {p:"Solo el 5 % va en bici o patinete. Con un carril bici seguro podrían ser más: es lo que busca el ODS 11."}
+    { titulo:"Con palabras", cuerpo:[
+      {p:"Medio de transporte de 200 alumnos. La tabla se hace igual."},
+      {html:EST.tablaFrec({valores:["A pie","Autobús","Metro","Coche","Bici o patinete"], ns:[78,52,34,26,10], cols:["n","f","%"], xi:"Transporte", nombre:"alumnos",
+        fin:"Solo el 5 % va en bici o patinete. Con un carril bici seguro podrían ser más: es lo que busca el ODS 11."})}
     ]},
     { titulo:"Frecuencias acumuladas", cuerpo:[
-      {def:["<b>Frecuencia absoluta acumulada $N_i$</b>: cuántos datos hay con valor <b>menor o igual</b> que $x_i$. Se calcula sumando las $n_i$ hasta esa fila.",
-            "<b>Frecuencia relativa acumulada $F_i$</b>: qué parte del total tiene valor menor o igual que $x_i$. Por 100, el <b>% acumulado</b>."], etq:"Definición"},
-      {formula:"F_i = \\dfrac{N_i}{N}"},
-      {p:"La última $N_i$ es $N$ y la última $F_i$ es 1. Solo se acumula si los valores tienen orden (números u ordinales)."}
+      {p:"¿Cuántas calles tienen 2 árboles <b>o menos</b>? Para eso se acumula: voy sumando."},
+      {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[3,6,7,3,1], cols:["n","N","F"], frac:true, nombre:"calles",
+        fin:"Fila del 2: 16 calles, el 80 %, tienen 2 árboles o menos. Las otras 4 tienen más."})},
+      {def:["<b>Frecuencia absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b>: $F_i = \\dfrac{N_i}{N}$."], etq:"Definición"}
     ]},
-    { titulo:"Frecuencias acumuladas: ejemplo", cuerpo:[
-      {ej:{enun:"Árboles en 20 calles: 0 (3 calles), 1 (6), 2 (7), 3 (3), 4 (1).",
-        pasos:["$N_i$: voy sumando las $n_i$. $F_i$: cada $N_i$ entre 20.",
-               EST.tablaNota(["$x_i$","$n_i$","$N_i$","$F_i$"],[[0,3,"3","$\\frac{3}{20} = 0,15$"],[1,6,"$3 + 6 = 9$","$\\frac{9}{20} = 0,45$"],[2,7,"$9 + 7 = 16$","$\\frac{16}{20} = 0,8$"],[3,3,"$16 + 3 = 19$","$\\frac{19}{20} = 0,95$"],[4,1,"$19 + 1 = 20$","$\\frac{20}{20} = 1$"]],null,
-                 ["","","voy sumando las $n_i$: datos con valor ≤ $x_i$","$N_i$ entre $N$"],["","","la última es $N$","la última es 1"]),
-               "Fila del 2: 16 calles, el 80 %, tienen 2 árboles o menos. Las otras $20 - 16 = 4$ tienen más de 2."],
-        res:"El 80 % de las calles tiene 2 árboles o menos.", lineal:true}}
-    ]},
-    { titulo:"Frecuencias acumuladas: otro ejemplo", cuerpo:[
-      {cols:[
-        [{ej:{enun:"Kilómetros de carril bici construidos cada año: 2023: 12, 2024: 18, 2025: 9.",
-          pasos:[EST.tabla(["Año","km nuevos","km acumulados"],[["2023","12","12"],["2024","18","$12 + 18 = 30$"],["2025","9","$30 + 9 = 39$"]])],
-          res:"Al final de 2025 hay 39 km.", lineal:true}}],
-        [{ej:{enun:"Opinión de 20 vecinos sobre el parque: mal 2, regular 6, bien 8, muy bien 4.",
-          pasos:["Tiene orden: sí se acumula.", EST.tabla(["","$n_i$","$N_i$","$F_i$"],[["Mal",2,2,"0,1"],["Regular",6,8,"0,4"],["Bien",8,16,"0,8"],["Muy bien",4,20,"1"]])],
-          res:"El 40 % opina «regular» o peor.", lineal:true}}]
-      ]}
+    { titulo:"Acumular con palabras", cuerpo:[
+      {p:"Opinión de 20 vecinos sobre el parque. Va de peor a mejor: tiene orden y se puede acumular."},
+      {html:EST.tablaFrec({valores:["Mal","Regular","Bien","Muy bien"], ns:[2,6,8,4], cols:["n","N","F"], xi:"Opinión", nombre:"vecinos",
+        fin:"El 40 % opina «regular» o peor."})},
+      {aviso:["Con el transporte no se acumula: «hasta autobús» no significa nada."], etq:"Cuidado"}
     ]},
     { titulo:"Tablas con huecos", cuerpo:[
-      {ej:{enun:"Hay $N = 50$ datos y el valor 1 tiene el 30 %. ¿Cuál es su $n_i$?",
-        pasos:["$n_i$ es el 30 % de 50: paso el % a decimal y multiplico.", "$0,30 \\cdot 50 = 15$"], res:"$n_i = 15$."}},
-      {ej:{enun:"Las $N_i$ de los árboles por calle son 3, 9, 16, 20. ¿Cuáles son las $n_i$?",
-        pasos:["Cada $n_i$ es lo que sube la $N_i$:", "3, $9 - 3 = 6$, $16 - 9 = 7$, $20 - 16 = 4$"], res:"$n_i$: 3, 6, 7 y 4."}}
+      {cols:[
+        [{ej:{enun:"Hay $N = 50$ datos y el valor 1 tiene el 30 %. ¿Cuál es su $n_i$?",
+          pasos:["El 30 % de 50: $0,30 \\cdot 50 = 15$"], res:"$n_i = 15$", lineal:true}}],
+        [{ej:{enun:"Las $N_i$ son 3, 9, 16 y 20. ¿Cuáles son las $n_i$?",
+          pasos:["Cada $n_i$ es lo que sube la $N_i$: 3, $9 - 3 = 6$, $16 - 9 = 7$, $20 - 16 = 4$"], res:"3, 6, 7 y 4", lineal:true}}]
+      ]}
     ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:["<b>Olvidar un dato al contar</b>: tacha cada dato y comprueba que las $n_i$ suman $N$."], etq:"Error 1"},
-      {aviso:["<b>Acumular una variable sin orden</b>: «hasta autobús» no significa nada."], etq:"Error 2"},
-      {aviso:["<b>Comparar grupos distintos con $n_i$</b>: 9 de 30 es menos que 8 de 25. Se comparan los %."], etq:"Error 3"}
+      {aviso:["<b>Acumular una variable sin orden</b>, como el transporte."], etq:"Error 2"},
+      {aviso:["<b>Comparar grupos distintos con $n_i$</b>: se comparan los %."], etq:"Error 3"}
     ]},
     { titulo:"Resumen", cuerpo:[
       {resumen:[{lista:["$n_i$: cuántas veces sale. $f_i = \\dfrac{n_i}{N}$. % $= f_i \\cdot 100$.",
-        "$N_i$: datos menores o iguales que $x_i$ (voy sumando). $F_i = \\dfrac{N_i}{N}$. Solo si hay orden.",
+        "$N_i$: voy sumando las $n_i$. $F_i = \\dfrac{N_i}{N}$. Solo si hay orden.",
         "Las $n_i$ suman $N$, las $f_i$ suman 1 y los % suman 100."]}]},
       {estudio:[
         {comp:{q:"Datos: 2, 3, 2, 1, 2, 3. ¿Cuál es la $n_i$ del 2?", sol:3, explic:"El 2 sale 3 veces.", pista:"Cuenta cuántas veces sale el 2."}},
@@ -122,5 +132,6 @@ TEMA.registrar({
       ]}
     ]}
   ]
+
 });
 })();
