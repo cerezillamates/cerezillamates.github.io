@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261202e")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261202e").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261203g")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261203g").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -231,7 +231,7 @@ function monta(){
       const k = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " ");
       if(!k) return dentro ? "" : m;
       dentro = norm(etq(k)) in o; if(!dentro) return m;
-      const pg = o[norm(etq(k))], lab = etq(k) + (k[1] ? "" : ")");
+      const pg = e._termina && deDespues(e) ? pgDe(e) : o[norm(etq(k))], lab = etq(k) + (k[1] ? "" : ")");
       return e._sinAcabar ? "" : `<p class="tpau-pend"><b>${esc(lab)}</b> todavía no: lo harás en <a href="${pg}.html#selectividad">${esc(NOMPAG[pg] || pg)}</a>.</p>`; }); };
   const filtraSol = (e, h) => { const o = ocultas(e); if(!h || !Object.keys(o).length) return h;
     const tp = document.createElement("template"); tp.innerHTML = h; const mano = tp.content.querySelector(".mano") || tp.content;
@@ -304,12 +304,16 @@ function monta(){
       n.innerHTML = `<p class="tpau-pend"><b>${esc(b.dataset.l)}</b> (${esc(b.dataset.q)}): todavía no. Lo terminarás en <a href="${b.dataset.p}.html#selectividad">${esc(NOMPAG[b.dataset.p] || b.dataset.p)}</a>.</p>`;
       b.replaceWith(n); });
     return t.innerHTML; };
-  const avisoPend = e => { const o = ocultas(e);
+  const avisoPend = e => { if(e._termina && deDespues(e)) return ""; const o = ocultas(e);
     const ps = pendientes(e).concat(e._sinAcabar ? [] : Object.entries(o).filter(([l, pg]) => pg && !pendientes(e).some(q => q.p === pg)).map(([l, pg]) => ({l: l + ")", q: "", p: pg})));
     if(!ps.length) return "";
     return `<p class="recuadro aviso">Todavía no puedes hacer ${ps.map(q => `<b>${esc(q.l)}</b>${q.q ? ` (${esc(q.q)})` : ""}: lo terminarás en <a href="${q.p}.html#selectividad">${esc(NOMPAG[q.p] || q.p)}</a>`).join("; ")}.</p>`; };
   const avisoSinAcabar = e => e._sinAcabar ? `<p class="recuadro aviso">Ejercicio sin acabar de ${esc(NOMPAG[mainPg(e)] || "otro apartado")}: aquí haces solo lo que toca en este apartado.</p>` : "";
-  const avisoTermina = e => e._termina ? `<p class="recuadro aviso">Este ejercicio empezó en ${esc(NOMPAG[(window.PAU.paginas || {})[e._de]] || "otro apartado")}. Aquí lo terminas: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>` : "";
+  const pgDe = e => ((window.PAU.paginas || {})[e._de] || "").replace(/\.html$/, "");
+  const deDespues = e => idx(pgDe(e)) > IPAG2;
+  const avisoTermina = e => !e._termina ? "" : deDespues(e)
+    ? `<p class="recuadro aviso">Este ejercicio es de ${esc(NOMPAG[pgDe(e)] || "otro apartado")}. Aquí haces solo: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>`
+    : `<p class="recuadro aviso">Este ejercicio empezó en ${esc(NOMPAG[pgDe(e)] || "otro apartado")}. Aquí lo terminas: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>`;
   const titulo = e => e.pseudoEj ? `Ejemplo resuelto: ${esc(e.c)}` : e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y}`;
 
   /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
@@ -459,7 +463,10 @@ function monta(){
     /* los que empezaron en otro apartado y se terminan aquí: siempre en clase */
     const terminar = t.ex.filter(e => e._termina && !base.includes(e) && !dificiles.includes(e));
     terminar.forEach(e => e._prio = e._prio ?? 2);
-    const tipos = base.concat(terminar).concat(dificiles).concat(posibles);
+    /* los que la profesora quiere siempre en clase (campo cl) */
+    const fijosCl = t.ex.filter(e => e.cl && !base.includes(e) && !dificiles.includes(e) && !terminar.includes(e));
+    fijosCl.forEach(e => e._prio = 1);
+    const tipos = base.concat(fijosCl).sort((x, y) => (x._prio ?? 3) - (y._prio ?? 3)).concat(terminar).concat(dificiles).concat(posibles);
     (window.PAU_ELEGIDOS = window.PAU_ELEGIDOS || {})[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n);
     /* ejemplos de la PAU que no hacen falta en clase (los que no son de la PAU no se muestran) */
     const extras = fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
@@ -481,7 +488,7 @@ function monta(){
           <div>
             ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
             <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"${esBien(e) ? ` class="hecho"` : ""}>${marcaLista(e)}<span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${textoLista(e)}${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e._otraVez ? ` <span class="tpau-qp">· otra vez: ya salió en ${esc(NOMPAG[e._otraVez] || e._otraVez)}</span>` : ""}${e._termina ? ` <span class="tpau-qp">· termínalo: ${esc(e._termina.l)}</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
+            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"${esBien(e) ? ` class="hecho"` : ""}>${marcaLista(e)}<span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${textoLista(e)}${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e._otraVez ? ` <span class="tpau-qp">· otra vez: ya salió en ${esc(NOMPAG[e._otraVez] || e._otraVez)}</span>` : ""}${e._termina ? ` <span class="tpau-qp">· ${deDespues(e) ? "aquí solo" : "termínalo"}: ${esc(e._termina.l)}</span>` : ""}${e.t10 ? `<span class="tpau-trampa">${esc(e.t10)}</span>` : ""}</li>`).join("")}</ol>
             ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
             ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
             ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}
