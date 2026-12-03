@@ -47,21 +47,21 @@ textarea{width:100%;min-height:3.2em;resize:vertical}
 </div></header>
 <main class="wrap">
   <section class="card">
-    <h2>👥 Nuestro grupo</h2>
+    <h2>Nuestro grupo</h2>
     <div class="fila">
       <label>Grupo <select id="pre"><option value="1">1 · Movilidad</option><option value="2">2 · Temperaturas</option><option value="3">3 · Residuos</option><option value="4">4 · Inventario del barrio</option></select></label>
       <label>Nombre del equipo <input id="eq" placeholder="nombre del equipo" autocomplete="off"></label>
-      <span class="noprint" style="display:flex;gap:8px"><button class="btn" id="demo">↺ Datos de ejemplo</button><button class="btn main" id="imp">🖨 Imprimir</button></span>
+      <span class="noprint" style="display:flex;gap:8px"><button class="btn" id="demo">↺ Datos de ejemplo</button><button class="btn main" id="imp">Imprimir</button></span>
     </div>
     <p class="muted noprint">Números separados por espacios (decimales con coma). Lo cualitativo, separado por punto y coma.</p>
   </section>
   <section class="card noprint">
-    <h2>✍️ Los datos</h2>
-    <div class="fila"><label>📏 Variable 1 <input id="l1"></label><label style="flex:0 1 110px">unidad <input id="u1"></label><label style="flex:0 1 170px">agrupar de … en … (vacío: sin agrupar) <input id="a1" inputmode="decimal"></label></div>
+    <h2>Los datos</h2>
+    <div class="fila"><label>Variable 1 <input id="l1"></label><label style="flex:0 1 110px">unidad <input id="u1"></label><label style="flex:0 1 170px">agrupar de … en … (vacío: sin agrupar) <input id="a1" inputmode="decimal"></label></div>
     <textarea id="d1"></textarea>
-    <div class="fila" style="margin-top:8px"><label>📐 Variable 2 <input id="l2"></label><label style="flex:0 1 110px">unidad <input id="u2"></label><label style="flex:0 1 170px">agrupar de … en … <input id="a2" inputmode="decimal"></label></div>
+    <div class="fila" style="margin-top:8px"><label>Variable 2 <input id="l2"></label><label style="flex:0 1 110px">unidad <input id="u2"></label><label style="flex:0 1 170px">agrupar de … en … <input id="a2" inputmode="decimal"></label></div>
     <textarea id="d2"></textarea>
-    <div class="fila" style="margin-top:8px"><label>💬 Variable cualitativa <input id="l3"></label></div>
+    <div class="fila" style="margin-top:8px"><label>Variable cualitativa <input id="l3"></label></div>
     <textarea id="d3"></textarea>
     <div class="fila" style="margin-top:8px"><label style="flex:0 1 260px">El dato que nos preocupa: % de la variable 1 que es mayor o igual que <input id="th" inputmode="decimal"></label></div>
   </section>
@@ -117,7 +117,7 @@ function variable(t, nombre, unidad, amp, umbral){
   }
   let extra = "";
   const T = num(umbral);
-  if(umbral !== undefined && isFinite(T)){ const k = s.filter(x=>x>=T).length; extra = `<p>📌 Datos de ${F(T)}${u} o más: ${k} de ${N} → <b>${F(k/N*100,1)} %</b></p>`; }
+  if(umbral !== undefined && isFinite(T)){ const k = s.filter(x=>x>=T).length; extra = `<p>Datos de ${F(T)}${u} o más: ${k} de ${N} → <b>${F(k/N*100,1)} %</b></p>`; }
   return `<section class="card"><h2>${esc(nombre)}</h2>
     <div class="medidas"><div><b>${N}</b><span>N, cuántos datos</span></div><div><b>${F(m)}${u}</b><span>media x̄</span></div><div><b>${F(me)}${u}</b><span>mediana</span></div>
     <div><b>${modas.length>3?"no hay":modas.map(F).join(" y ")}</b><span>moda</span></div><div><b>${F(s[N-1]-s[0])}</b><span>rango</span></div>
@@ -133,9 +133,9 @@ function cualitativa(t, nombre){
 }
 function calcular(){
   $("out").innerHTML = (($("eq").value.trim()) ? `<section class="card"><h2>Equipo: ${esc($("eq").value)}</h2></section>` : "")
-    + variable($("d1").value, "📏 "+($("l1").value||"Variable 1"), $("u1").value, $("a1").value, $("th").value)
-    + variable($("d2").value, "📐 "+($("l2").value||"Variable 2"), $("u2").value, $("a2").value)
-    + cualitativa($("d3").value, "💬 "+($("l3").value||"Variable cualitativa"));
+    + variable($("d1").value, ""+($("l1").value||"Variable 1"), $("u1").value, $("a1").value, $("th").value)
+    + variable($("d2").value, ""+($("l2").value||"Variable 2"), $("u2").value, $("a2").value)
+    + cualitativa($("d3").value, ""+($("l3").value||"Variable cualitativa"));
 }
 function guardar(){ const o = {pre:$("pre").value}; CAMPOS.forEach(k=>o[k]=$(k).value); try{ localStorage.setItem("est3-sa", JSON.stringify(o)); }catch(e){} }
 function cargarPre(k){ const p = PRE[k]; Object.keys(p).forEach(c=>{ if($(c)) $(c).value = p[c]; }); }
