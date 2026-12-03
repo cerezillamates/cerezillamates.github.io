@@ -86,7 +86,7 @@ EST.tablaFrec = function(o){
       valores.forEach((v,i)=>{ const txt = i===0 ? String(Ns[0]) : `$${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$`;
         const msg = i===0 ? `$N_i$: voy sumando las $n_i$. La primera es igual: <b>${Ns[0]}</b>.`
           : i===valores.length-1 ? `Última: $${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$. Sale $N$: ✓ están todos.`
-          : `Sumo la $n_i$ de esta fila a la $N_i$ de arriba: $${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$. Hay ${Ns[i]} ${nom} con valor ${vx(v)} o menos.`;
+          : `Sumo la $n_i$ de esta fila a la $N_i$ de arriba: $${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$. Hay ${Ns[i]} ${nom} ${o.menos ? o.menos[i] : "con valor "+vx(v)+" o menos"}.`;
         const k = nuevo(msg); filas[i].push(celA[i] = [txt, k, "", []]); luz(celN[i], k); if(i) luz(celA[i-1], k); });
       total.push("");
     }

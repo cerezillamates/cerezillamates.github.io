@@ -86,10 +86,11 @@ TEMA.registrar({
       {def:["<b>Absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b>: $F_i = \\dfrac{N_i}{N}$; por 100, el % acumulado."], etq:"Definición"},
       {aviso:["$N_i = 15$ en el 2 son las calles con 2 <b>o menos</b>, no las que tienen exactamente 2."], etq:"Error típico"}
     ]},
-    { titulo:"Con una variable cualitativa", cuerpo:[
-      {p:"Red de carril bici en 100 ciudades europeas (ejemplo del manual del concurso). Va de menos a más: se puede acumular."},
-      {html:EST.tablaFrec({valores:["Baja (&lt; 50 km)","Media (50 a 100 km)","Alta (&gt; 100 km)"], ns:[30,40,30], cols:["n","N","F"], xi:"Red", nombre:"ciudades",
-        fin:"El 70 % de las ciudades tiene una red baja o media."})},
+    { titulo:"Acumular con intervalos", cuerpo:[
+      {p:"Kilómetros de carril bici en 100 ciudades europeas (ejemplo del manual del concurso). Los datos van en intervalos, de menos a más: se pueden acumular."},
+      {html:EST.tablaFrec({valores:["$[0, 50)$","$[50, 100)$","$[100, +\\infty)$"], ns:[30,40,30], cols:["n","N","F"], xi:"$I_i$ (km)", nombre:"ciudades",
+        menos:["con menos de 50 km","con menos de 100 km","en total"],
+        fin:"El 70 % de las ciudades tiene menos de 100 km de carril bici."})},
       {aviso:["Una variable <b>nominal</b> (tipo de residuo) no se acumula: «hasta papel» no significa nada."], etq:"Cuidado"}
     ]},
     { titulo:"Tablas con huecos", cuerpo:[
