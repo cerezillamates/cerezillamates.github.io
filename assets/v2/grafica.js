@@ -342,11 +342,11 @@ function labAcercate(el){
   const L = lab(el);
   const casos = {
     hueco:{t:"0/0 en x = 1", f:x=>(x*x+x-2)/(x*x-x), a:1, x:[-0.5,3], y:[-2,6], lim:"3",
-      tex:"\\lim\\limits_{x\\to1}\\dfrac{x^2+x-2}{x^2-x}", fin:"Por los dos lados los valores se acercan a $3$, aunque $f(1)$ no existe (hay un hueco): el límite es $3$."},
+      tex:"\\lim\\limits_{x\\to1}\\dfrac{x^2+x-2}{x^2-x}", fin:"Por los dos lados los valores se acercan a $3$, aunque $f(1)$ no existe (hay un hueco): el límite es $3$.", que:"Discontinuidad evitable en $x=1$: un hueco, no hay asíntota."},
     polo:{t:"k/0 en x = 2", f:x=>(6-2*x)/(x-2), a:2, x:[-1,5], y:[-12,10],
-      tex:"\\lim\\limits_{x\\to2}\\dfrac{6-2x}{x-2}", fin:"Por la izquierda los valores bajan sin parar ($-\\infty$) y por la derecha suben ($+\\infty$): no existe el límite en $x=2$."},
+      tex:"\\lim\\limits_{x\\to2}\\dfrac{6-2x}{x-2}", fin:"Por la izquierda los valores bajan sin parar ($-\\infty$) y por la derecha suben ($+\\infty$): no existe el límite en $x=2$.", que:"Asíntota vertical: $x=2$."},
     inf:{t:"t → +∞", f:t=>(12*t-24)/(t+3), inf:true,
-      tex:"\\lim\\limits_{t\\to+\\infty}\\dfrac{12t-24}{t+3}", fin:"Por muy lejos que vayas, los valores se pegan a $12$ por debajo: el límite es $12$ y nunca se alcanza."}
+      tex:"\\lim\\limits_{t\\to+\\infty}\\dfrac{12t-24}{t+3}", fin:"Por muy lejos que vayas, los valores se pegan a $12$ por debajo: el límite es $12$ y nunca se alcanza.", que:"Asíntota horizontal: $y=12$."}
   };
   L.mandos.innerHTML = `<div class="segmentado" role="group" aria-label="Límite">${Object.entries(casos).map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="false">${c.t}</button>`).join("")}</div>
     <label class="campo"><span>Acércate</span> <input type="range" data-p="p" min="0" max="1" step="0.01" value="0.2"><output></output></label>`;
@@ -362,7 +362,7 @@ function labAcercate(el){
       const g = Graf(L.svg, {x:[0, T*1.15], y:[-10,16], alto:340}).ejes({py:4, nx:"t", ny:"f(t)"});
       g.recta(0,12,T*1.15,12,"guia"); g.curva(c.f, 0, T*1.15, "", 500); g.punto(T, f);
       g.texto(T*1.15, 12, "y = 12", "etq mano", "end", -4, -8); g.pinta();
-      L.lectura.innerHTML = tx(`$${c.tex}$. Para $t=${fmt(T,0).replace(/\s/g,"\\,")}$: $f(t)=${n(f,6)}$, a $${n(12-f,6)}$ de $12$. `) + (p > 0.9 ? tx(`<span class="ok">${c.fin}</span>`) : "Lleva el deslizador hacia la derecha.");
+      L.lectura.innerHTML = tx(`$${c.tex}$. Para $t=${fmt(T,0).replace(/\s/g,"\\,")}$: $f(t)=${n(f,6)}$, a $${n(12-f,6)}$ de $12$. `) + (p > 0.9 ? tx(`<span class="ok">${c.fin}</span> <b>${c.que}</b>`) : "Lleva el deslizador hacia la derecha.");
     } else {
       const h = Math.pow(10, -0.3 - 3.2*p), a = c.a, iz = c.f(a-h), de = c.f(a+h);
       out.textContent = "h = " + fmt(h, 4);
@@ -373,7 +373,7 @@ function labAcercate(el){
       [[a-h,iz],[a+h,de]].forEach(([u,v])=>{ if(v>c.y[1]) g.texto(u,c.y[1],"↑ "+fmt(v,0),"etq mano","middle",0,16);
         else if(v<c.y[0]) g.texto(u,c.y[0],"↓ "+fmt(v,0),"etq mano","middle",0,-6); else g.punto(u,v,false,6); });
       g.pinta();
-      L.lectura.innerHTML = tx(`$${c.tex}$. Por la izquierda, $f(${n(a-h)})=${n(iz,4)}$; por la derecha, $f(${n(a+h)})=${n(de,4)}$. `) + (p > 0.9 ? tx(`<span class="${k==="hueco"?"ok":"mal"}">${c.fin}</span>`) : "Acerca los dos puntos a la recta discontinua.");
+      L.lectura.innerHTML = tx(`$${c.tex}$. Por la izquierda, $f(${n(a-h)})=${n(iz,4)}$; por la derecha, $f(${n(a+h)})=${n(de,4)}$. `) + (p > 0.9 ? tx(`<span class="${k==="hueco"?"ok":"mal"}">${c.fin}</span> <b>${c.que}</b>`) : "Acerca los dos puntos a la recta discontinua.");
     }
     L.mandos.querySelectorAll(".segmentado button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.k===k));
   };
