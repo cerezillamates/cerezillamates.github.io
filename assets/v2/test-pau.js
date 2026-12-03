@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261203i")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261203g").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261203n")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261203n").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -206,10 +206,12 @@ function monta(){
   const RE_ETQ = /^\s*(?:<b>)?\s*(?:Tarea\s+)?\(?(?:(\d\.\d[A-D])\s|((?:[a-dA-D](?:\.\d)?)|(?:i{1,3}|iv))[.)]\)?\.?(?:<\/b>)?\s)/;
   const etq = k => k && (k[1] || k[2]);
   const norm = l => l.toLowerCase().replace(/[^a-z0-9]/g, "");
+  /* «B.3.» de Madrid es el número del ejercicio, no un apartado, cuando luego vienen a), b)… */
+  const cabecera = (e, l) => /^[A-D]\.\d$/.test(l || "") && /<p>\s*(?:<b>)?\s*a\)/.test(e.b || "");
   const partes = e => { if(e._partes) return e._partes; const out = [];
     (e.b || "").replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
       const k = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " ");
-      if(k) out.push({l: norm(etq(k)), txt: t, pg: paginaDe(t)}); return m; });
+      if(k && !cabecera(e, etq(k))) out.push({l: norm(etq(k)), txt: t, pg: paginaDe(t)}); return m; });
     return e._partes = out; };
   const mainPg = e => (window.PAU.paginas || {})[e._de || e.a] ? (window.PAU.paginas[e._de || e.a]).replace(/\.html$/, "") : null;
   /* qué apartados se ven aquí: en su página, todo menos lo de páginas posteriores; si se termina aquí, solo lo de esta página */
@@ -228,7 +230,7 @@ function monta(){
   const enunciado = e => { const o = ocultas(e); if(!Object.keys(o).length) return e.b;
     let dentro = false;   /* los párrafos que siguen a un apartado oculto (sin etiqueta propia) también se ocultan */
     return e.b.replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ");
-      const k = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " ");
+      const k0 = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " "), k = k0 && !cabecera(e, etq(k0)) ? k0 : null;
       if(!k) return dentro ? "" : m;
       dentro = norm(etq(k)) in o; if(!dentro) return m;
       const pg = e._termina && deDespues(e) ? pgDe(e) : o[norm(etq(k))], lab = etq(k) + (k[1] ? "" : ")");
