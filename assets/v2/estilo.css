@@ -1036,3 +1036,5 @@ a.tipos-uno:hover{text-decoration:underline}
 .rama{display:grid;grid-template-columns:9.5em 2.2em 1fr;align-items:center;background:#f2f6fc;border:1px solid #dce5f2;border-radius:12px;padding:8px 14px}
 .rama .si{font-weight:600;color:#23407a}
 .rama .fl{text-align:center;color:var(--azul)}
+.ramas.en-paso .rama{display:block;padding:6px 12px;line-height:1.6}
+.ramas.en-paso .rama .fl{margin:0 6px}
