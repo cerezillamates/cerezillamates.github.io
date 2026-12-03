@@ -1033,7 +1033,7 @@ a.tipos-uno:hover{text-decoration:underline}
 @media (max-width:760px){.tarjeta-tipo .dos-col{grid-template-columns:1fr}}
 .tarjeta-tipo details.ej{background:#fff;border-radius:12px;padding:8px 14px;margin:12px 0}
 .ramas{display:grid;gap:8px;margin:10px 0 4px}
-.rama{display:grid;grid-template-columns:9.5em 2.2em 1fr;align-items:center;background:#f2f6fc;border:1px solid #dce5f2;border-radius:12px;padding:8px 14px}
+.rama{display:grid;grid-template-columns:minmax(9.5em,max-content) 2.2em 1fr;align-items:center;background:#f2f6fc;border:1px solid #dce5f2;border-radius:12px;padding:8px 14px}
 .rama .si{font-weight:600;color:#23407a}
 .rama .fl{text-align:center;color:var(--azul)}
 .ramas.en-paso .rama{display:block;padding:6px 12px;line-height:1.6}
@@ -1072,3 +1072,5 @@ a.tipos-uno:hover{text-decoration:underline}
 .res-pasos{column-span:all}
 .tarjeta-tipo .dos-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .tarjeta-tipo mark,.recuadro mark{background:#fff3a6;color:inherit;border-radius:4px;padding:0 3px}
+.ramas:not(.en-paso){grid-template-columns:max-content 2.2em 1fr}
+.ramas:not(.en-paso)>.rama{grid-column:1/-1;grid-template-columns:subgrid}
