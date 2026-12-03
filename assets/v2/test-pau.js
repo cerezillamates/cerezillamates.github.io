@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261203o")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261203o").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261203q")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261203q").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -209,11 +209,12 @@ function monta(){
   /* «B.3.» de Madrid es el número del ejercicio, no un apartado, cuando luego vienen a), b)… */
   const cabecera = (e, l) => /^[A-D]\.\d$/.test(l || "") && /<p>\s*(?:<b>)?\s*a\)/.test(e.b || "");
   /* clasificar las discontinuidades de una racional (hueco o A.V.) se hace en Asíntotas, en su tarjeta */
-  const ajustaPg = (e, pg) => pg === "continuidad" && e.s === "Discontinuidades de una racional" ? "asintotas" : pg;
+  const ajustaPg = (e, pg, l) => (e.aqui || []).includes(l) ? ((window.PAU.paginas || {})[e._de || e.a] || "").replace(/\.html$/, "") || pg
+    : pg === "continuidad" && e.s === "Discontinuidades de una racional" ? "asintotas" : pg;
   const partes = e => { if(e._partes) return e._partes; const out = [];
     (e.b || "").replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
       const k = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " ");
-      if(k && !cabecera(e, etq(k))) out.push({l: norm(etq(k)), txt: t, pg: ajustaPg(e, paginaDe(t))}); return m; });
+      if(k && !cabecera(e, etq(k))) out.push({l: norm(etq(k)), txt: t, pg: ajustaPg(e, paginaDe(t), norm(etq(k)))}); return m; });
     return e._partes = out; };
   const mainPg = e => (window.PAU.paginas || {})[e._de || e.a] ? (window.PAU.paginas[e._de || e.a]).replace(/\.html$/, "") : null;
   /* qué apartados se ven aquí: en su página, todo menos lo de páginas posteriores; si se termina aquí, solo lo de esta página */

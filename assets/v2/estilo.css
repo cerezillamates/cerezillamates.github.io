@@ -1058,3 +1058,17 @@ a.tipos-uno:hover{text-decoration:underline}
 .cadena li{position:relative}
 .cadena li:not(:last-child)::after{content:"→";color:var(--azul);position:absolute;right:-21px;top:50%;transform:translateY(-50%);font-weight:700}
 .cadena li:not(:last-child){margin-right:26px}
+/* signo de k/0 en dos */
+.signo-k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.sk{background:#f2f6fc;border-radius:10px;padding:8px 10px 2px;text-align:center}
+.sk>b{display:block;color:#23407a}
+.sk .formula{margin:2px 0;padding:2px 0}
+.tarjeta-tipo .recuadro{margin:10px 0}
+.tarjeta-tipo>p{margin:8px 0}
+.tarjeta-tipo .rama{padding:6px 12px}
+/* resúmenes sin huecos: en columnas */
+.res-tarjetas{display:block;columns:2 300px;column-gap:14px}
+.res-t{break-inside:avoid;margin:0 0 14px}
+.res-pasos{column-span:all}
+.tarjeta-tipo .dos-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tarjeta-tipo mark,.recuadro mark{background:#fff3a6;color:inherit;border-radius:4px;padding:0 3px}
