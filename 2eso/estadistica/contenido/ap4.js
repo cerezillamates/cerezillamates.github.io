@@ -36,6 +36,12 @@ TEMA.registrar({
              "El 6 y el 8 salen 2 veces: es <b>bimodal</b> → $Mo = 6$ y $Mo = 8$",
              "Rango: $10 - 4 = 6$"],
       res:"Media 7 kg, mediana 7 kg, modas 6 y 8 kg, rango 6 kg." },
+    { nivel:"Práctica", min:5,
+      enun:"Minutos que tarda en pasar el autobús en 9 días: 12, 7, 15, 7, 10, 9, 7, 14, 9. Calcula la media, la mediana y la moda.",
+      pasos:["Media: $\\dfrac{12 + 7 + 15 + 7 + 10 + 9 + 7 + 14 + 9}{9} = \\dfrac{90}{9} = 10$ min",
+             "Ordeno: 7, 7, 7, 9, 9, 10, 12, 14, 15. $N = 9$ impar → lugar $\\dfrac{9 + 1}{2} = 5$: $Me = 9$",
+             "El 7 sale 3 veces: $Mo = 7$"],
+      res:"Media 10 min, mediana 9 min y moda 7 min." },
     { nivel:"Práctica", min:6,
       enun:"Personas que viven en cada casa de una calle: 1 persona: 4 casas; 2: 6; 3: 5; 4: 3; 5: 2. Calcula la media, la mediana y la moda.",
       pasos:[tm([1,2,3,4,5],[4,6,5,3,2]),
@@ -54,7 +60,14 @@ TEMA.registrar({
       pasos:["Suma: $6 \\cdot 5 = 30$.", "Ordenados: el del centro es 5 → _ , _ , 5, _ , _.",
              "La moda 4 tiene que salir 2 veces → 4, 4, 5, _ , _.",
              "Los dos últimos suman $30 - 13 = 17$, distintos y mayores que 5: por ejemplo 8 y 9."],
-      res:"Por ejemplo <b>4, 4, 5, 8 y 9</b> farolas (también 4, 4, 5, 7, 10 o 4, 4, 5, 6, 11)." }
+      res:"Por ejemplo <b>4, 4, 5, 8 y 9</b> farolas (también 4, 4, 5, 7, 10 o 4, 4, 5, 6, 11)." },
+    { nivel:"Problema", min:8,
+      enun:"Bicis que hay en 50 viviendas de un barrio: ninguna, el 30 %; 1 bici, el 26 %; 2 bicis, el 24 % y 3 bicis, el 20 %. Calcula la media, la mediana y la moda.",
+      pasos:["Paso los % a $n_i$: $0,30 \\cdot 50 = 15$; $0,26 \\cdot 50 = 13$; $0,24 \\cdot 50 = 12$; $0,20 \\cdot 50 = 10$",
+             "Media: $\\dfrac{0 \\cdot 15 + 1 \\cdot 13 + 2 \\cdot 12 + 3 \\cdot 10}{50} = \\dfrac{67}{50} = 1,34$ bicis",
+             "% acumulado: 30 %, 56 %, 80 %, 100 %. El primero que llega al 50 % es el del 1: $Me = 1$",
+             "La $n_i$ más grande es 15: $Mo = 0$"],
+      res:"Media 1,34 bicis, mediana 1 y moda 0." }
   ],
 
   laminas: [
@@ -71,12 +84,22 @@ TEMA.registrar({
       {p:"Lo que sobra por encima de la línea llena lo que falta por debajo. La media puede tener decimales aunque los datos no los tengan."}
     ]},
     { titulo:"La mediana", cuerpo:[
-      {def:["La <b>mediana</b> $Me$ es el dato que queda en el centro cuando los datos están <b>ordenados</b>: la mitad está por debajo y la mitad por encima."], etq:"Definición"},
-      {html:`<ol class="lista"><li>Ordeno los datos de menor a mayor.</li><li>Si $N$ es <b>impar</b>, la mediana es el dato del lugar $\\dfrac{N + 1}{2}$.</li><li>Si $N$ es <b>par</b>, hay dos datos en el centro: la mediana es su media.</li></ol>`},
+      {p:"La mediana es el dato del centro cuando los datos están <b>ordenados</b>."},
       {cols:[
-        [{ej:{etq:"N impar", enun:"Minutos hasta el trabajo de 5 personas: 45, 58, 16, 29, 38.", pasos:["Ordeno. Lugar $\\dfrac{5 + 1}{2} = 3$."+EST.fila([16,29,38,45,58],[2],true)], res:"$Me = 38$ min", lineal:true}}],
-        [{ej:{etq:"N par", enun:"Retraso del autobús en 6 días: 4, 0, 7, 3, 2, 8.", pasos:["Ordeno. En el centro, el 3.º y el 4.º."+EST.fila([0,2,3,4,7,8],[2,3],true), "$Me = \\dfrac{3 + 4}{2} = 3,5$"], res:"$Me = 3,5$ min", lineal:true}}]
-      ]}
+        [{html:EST.desliza({datos:[45,58,16,29,38], cab:null,
+          filas:[["1.º","2.º","3.º","4.º","5.º"],[["16",1],["29",1],["38",1,"",[2,3]],["45",1],["58",1]]],
+          pasos:["Minutos hasta el trabajo de 5 personas.",
+                 "Ordeno de menor a mayor.",
+                 "$N = 5$ es impar: el centro es el lugar $\\frac{5 + 1}{2} = 3$.",
+                 "$Me = 38$ min: 2 datos por debajo y 2 por encima."]})}],
+        [{html:EST.desliza({datos:[4,0,7,3,2,8], cab:null,
+          filas:[["1.º","2.º","3.º","4.º","5.º","6.º"],[["0",1],["2",1],["3",1,"",[2,3]],["4",1,"",[2,3]],["7",1],["8",1]]],
+          pasos:["Retraso del autobús en 6 días (min).",
+                 "Ordeno de menor a mayor.",
+                 "$N = 6$ es par: en el centro hay dos, el 3.º y el 4.º.",
+                 "$Me = \\frac{3 + 4}{2} = 3,5$ min: la media de los dos."]})}]
+      ]},
+      {def:["<b>Mediana</b> $Me$: con los datos ordenados, el del centro. Si $N$ es impar, el del lugar $\\frac{N + 1}{2}$. Si $N$ es par, la media de los dos del centro."], etq:"Definición"}
     ]},
     { titulo:"La moda", cuerpo:[
       {def:["La <b>moda</b> $Mo$ es el dato que más se repite."], etq:"Definición"},
@@ -85,16 +108,24 @@ TEMA.registrar({
       {p:"Si dos datos empatan, hay dos modas: es <b>bimodal</b>. Si no se repite ninguno, no hay moda. Con palabras (transporte, color del contenedor) solo hay moda."}
     ]},
     { titulo:"Con una tabla de frecuencias", cuerpo:[
-      {p:"Cuando los datos vienen en una tabla, cada valor $x_i$ sale $n_i$ veces."},
-      {def:[`<ol class="lista"><li>Añado la columna $N_i$ y la columna $x_i \\cdot n_i$.</li><li>Media: $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}$ (la suma de la última columna entre $N$).</li><li>Mediana: calculo el lugar del centro y lo busco en la columna $N_i$. O, con el % acumulado, el primer valor que llega al 50 % (si es justo el 50 %, la media de ese valor y el siguiente).</li><li>Moda: el valor con la $n_i$ más grande.</li></ol>`], etq:"Método"}
-    ]},
-    { titulo:"Con una tabla: ejemplo", cuerpo:[
-      {ej:{enun:"Árboles por calle en 20 calles: 0 (3 calles), 1 (6), 2 (7), 3 (3), 4 (1).",
-        pasos:[tm([0,1,2,3,4],[3,6,7,3,1], true),
-               "Media: $\\dfrac{33}{20} = 1,65$ árboles",
-               "Mediana: $N = 20$ es par → lugares 10.º y 11.º. En la $N_i$: hasta el 1 llego al lugar 9 y hasta el 2, al 16. Los dos están en el 2 → $Me = 2$",
-               "Con el % acumulado: 15 %, 45 %, 80 %… El primero que llega al 50 % es el del 2 → $Me = 2$ ✓", "Moda: la $n_i$ más grande es 7 → $Mo = 2$"],
-        res:"Media 1,65, mediana 2 y moda 2 árboles."}}
+      {p:"Árboles por calle en 20 calles. Cada valor $x_i$ sale $n_i$ veces."},
+      {html:EST.desliza({cab:["$x_i$","$n_i$","$x_i \\cdot n_i$","$N_i$"],
+        filas:[["0",["3",0,"",[1]],["$0 \\cdot 3 = 0$",1],["3",5]],
+               ["1","6",["$1 \\cdot 6 = 6$",2],["9",5,"",[6]]],
+               ["2",["7",0,"",[7]],["$2 \\cdot 7 = 14$",2],["16",5,"",[6]]],
+               ["3","3",["$3 \\cdot 3 = 9$",2],["19",5]],
+               ["4","1",["$4 \\cdot 1 = 4$",2],["20",5]]],
+        total:["Total","$N = 20$",["33",3],""],
+        pasos:["Busco la media, la mediana y la moda.",
+               "Cada valor por las veces que sale: las 3 calles sin árboles suman $0 \\cdot 3 = 0$ árboles.",
+               "Igual en las demás filas.",
+               "Sumo: hay 33 árboles en total.",
+               "<b>Media</b>: el total entre las 20 calles: $\\bar{x} = \\frac{33}{20} = 1,65$ árboles.",
+               "Para la mediana voy sumando las $n_i$: es la $N_i$.",
+               "$N = 20$ es par: busco los lugares 10.º y 11.º. Hasta el 1 llego al 9; hasta el 2, al 16. Los dos están en el 2: <b>$Me = 2$</b>.",
+               "<b>Moda</b>: la $n_i$ más grande es 7, la del 2: $Mo = 2$.",
+               "Media 1,65, mediana 2 y moda 2 árboles."]})},
+      {formula:"\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}"}
     ]},
     { titulo:"El dato que falta", cuerpo:[
       {def:["Media · $N$ = suma de todos los datos. Calculo la suma que necesito y le resto la que ya tengo."], etq:"Método"},

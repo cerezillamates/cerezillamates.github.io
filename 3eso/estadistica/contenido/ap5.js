@@ -49,6 +49,12 @@ TEMA.registrar({
              tg([50,55,60,65,70,75,80,85],[1,3,5,7,4,3,1],{media:false}),
              "70 dB o más: $24 - 16 = 8$ calles → $\\dfrac{8}{24} \\cdot 100 \\approx 33,33\\,\\%$"],
       res:"Una de cada tres calles (33,33 %) tiene 70 dB o más." },
+    { nivel:"Práctica", min:7,
+      enun:"Kilómetros de 60 viajes en bici. Solo tenemos el % acumulado: [0, 10) 15 %, [10, 20) 45 %, [20, 30) 80 % y [30, 40) 100 %. Calcula las $n_i$, la media y el intervalo mediano.",
+      pasos:["% de cada intervalo: 15, $45 - 15 = 30$, $80 - 45 = 35$, $100 - 80 = 20$. $n_i$: $0,15 \\cdot 60 = 9$; 18; 21; 12",
+             "Marcas: 5, 15, 25, 35. $\\bar{x} = \\dfrac{45 + 270 + 525 + 420}{60} = \\dfrac{1260}{60} = 21$ km",
+             "El primero que llega al 50 % es el 80 %: [20, 30)"],
+      res:"$n_i$: 9, 18, 21 y 12. Media 21 km. Intervalo mediano [20, 30)." },
     { nivel:"Práctica", min:4,
       enun:"De una tabla de los minutos de viaje en metro solo sabemos que las marcas de clase son 15, 25, 35 y 45, y que todos los intervalos tienen la misma amplitud. ¿Cuáles son los intervalos?",
       pasos:["Entre dos marcas hay 10: la amplitud es 10.", "Cada intervalo va 5 a cada lado de su marca: 15 → [10, 20)."],
@@ -62,7 +68,13 @@ TEMA.registrar({
     { nivel:"Reto", min:4,
       enun:"Pablo agrupa los kilos de basura en los intervalos [0, 10], [10, 20], [20, 30]. ¿Qué problema tiene? ¿Cómo se arregla?",
       pasos:["Con corchetes cerrados en los dos lados, un dato de 10 kg entra en [0, 10] y en [10, 20]: se contaría dos veces.", "Se arregla con intervalos cerrados por la izquierda y abiertos por la derecha: [0, 10), [10, 20), [20, 30)."],
-      res:"Cada dato tiene que ir en un solo intervalo: [0, 10), [10, 20), [20, 30)." }
+      res:"Cada dato tiene que ir en un solo intervalo: [0, 10), [10, 20), [20, 30)." },
+    { nivel:"Problema", min:8,
+      enun:"Minutos de deporte al día de 20 chicos de un barrio con parque y 20 de otro sin parque. Con parque: [0, 30) 2, [30, 60) 6, [60, 90) 8, [90, 120) 4. Sin parque: [0, 30) 7, [30, 60) 8, [60, 90) 4, [90, 120) 1. Compara las medias y los intervalos medianos.",
+      pasos:["Marcas: 15, 45, 75, 105.",
+             "Con parque: $\\dfrac{30 + 270 + 600 + 420}{20} = \\dfrac{1320}{20} = 66$ min. $N_i$: 2, 8, 16 → los lugares 10.º y 11.º están en [60, 90)",
+             "Sin parque: $\\dfrac{105 + 360 + 300 + 105}{20} = \\dfrac{870}{20} = 43,5$ min. $N_i$: 7, 15 → [30, 60)"],
+      res:"Con parque hacen de media 66 min frente a 43,5, y el intervalo mediano es más alto: [60, 90) frente a [30, 60)." }
   ],
 
   laminas: [
@@ -74,11 +86,22 @@ TEMA.registrar({
       {p:"Ejemplo: en [10, 15) entran el 10 y el 14,9, pero no el 15. Su marca de clase es $\\dfrac{10 + 15}{2} = 12,5$."}
     ]},
     { titulo:"La tabla y la media", cuerpo:[
-      {p:"La media se calcula como con una tabla, pero cada intervalo cuenta como su marca de clase:"},
-      {formula:"\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}"},
-      {ej:{enun:"m² de zona verde por habitante en 30 barrios: [0, 5) 3, [5, 10) 8, [10, 15) 11, [15, 20) 6, [20, 25) 2.",
-        pasos:[tg([0,5,10,15,20,25],[3,8,11,6,2]), "$\\bar{x} = \\dfrac{355}{30} \\approx 11,83$ m²"],
-        res:"De media, 11,83 m² de zona verde por habitante."}}
+      {p:"m² de zona verde por habitante en 30 barrios. Cada intervalo cuenta como su <b>marca de clase</b>, el punto medio."},
+      {html:EST.desliza({cab:["m²","$n_i$","$x_i$","$x_i \\cdot n_i$"],
+        filas:[["[0, 5)",["3",0,"",[3]],["$\\frac{0 + 5}{2} = 2,5$",1],["$2,5 \\cdot 3 = 7,5$",3]],
+               ["[5, 10)","8",["7,5",2],["60",4]],
+               ["[10, 15)","11",["12,5",2],["137,5",4]],
+               ["[15, 20)","6",["17,5",2],["105",4]],
+               ["[20, 25)","2",["22,5",2],["45",4]]],
+        total:["Total","$N = 30$","",["355",5]],
+        pasos:["Con intervalos no sé cada dato: tomo el punto medio.",
+               "Marca de clase del primero: $\\frac{0 + 5}{2} = 2,5$.",
+               "Las demás van de 5 en 5: 7,5; 12,5; 17,5 y 22,5.",
+               "Ahora, como con una tabla normal: $2,5 \\cdot 3 = 7,5$.",
+               "Igual en el resto.",
+               "Sumo: 355.",
+               "<b>Media</b>: $\\bar{x} = \\frac{355}{30} \\approx 11,83$ m² por habitante."]})},
+      {formula:"\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}"}
     ]},
     { titulo:"Intervalo modal e intervalo mediano", cuerpo:[
       {def:["<b>Intervalo modal</b>: el de la $n_i$ más grande (la barra más alta).", "<b>Intervalo mediano</b>: el que tiene el dato del centro. Calculo $\\dfrac{N}{2}$ y busco la primera $N_i$ que llega a ese número; o el primer intervalo cuyo % acumulado llega al 50 %."], etq:"Definición"},

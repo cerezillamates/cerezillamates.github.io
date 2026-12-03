@@ -242,6 +242,11 @@ body.sin-cursor,body.sin-cursor *{cursor:none!important}
 .todos.grande{grid-template-columns:1fr;gap:.9em}
 .todos.grande .t-ej{display:grid;grid-template-columns:auto 1fr;column-gap:.6em;align-items:start;background:none;box-shadow:none;border-radius:0;padding:0 0 .7em;border-bottom:2px solid var(--line);line-height:1.35}
 .todos.grande .t-ej:last-child{border-bottom:0}
+.todos.grande.cuatro{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4em;row-gap:.7em}
+.todos.grande.cuatro .t-ej{border-bottom:2px solid var(--line)}
+.todos.grande.cuatro .est-g{max-width:9.5em!important;margin:.15em auto!important}
+.todos.grande.cuatro .t-ej:nth-last-child(-n+2){border-bottom:0}
+@media (max-aspect-ratio:1/1){.todos.grande.cuatro{grid-template-columns:1fr}.todos.grande.cuatro .t-ej:nth-last-child(2){border-bottom:2px solid var(--line)}}
 .todos.grande .t-cab{flex-direction:column;align-items:flex-start;gap:.2em;margin:0}
 .todos.grande .t-n{font-size:.8em}
 .todos.grande .t-ej .nivel{font-size:.38em}

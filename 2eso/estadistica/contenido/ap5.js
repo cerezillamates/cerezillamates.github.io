@@ -27,6 +27,12 @@ TEMA.registrar({
              "<b>b)</b> Hay un dato atípico (el hotel): mejor la <b>mediana</b>.",
              "<b>c)</b> No hay datos raros: la <b>media</b>, que usa todos los datos."],
       res:"a) moda, b) mediana y c) media." },
+    { nivel:"Práctica", min:6,
+      enun:"Ruido (dB) en dos calles medido 5 horas. Calle Mayor: 62, 65, 70, 68, 65. Calle Olmo: 50, 72, 64, 75, 69. Calcula la media y el rango de cada una. ¿En cuál es el ruido más regular?",
+      pasos:["Mayor: $\\dfrac{330}{5} = 66$ dB. Rango: $70 - 62 = 8$ dB",
+             "Olmo: $\\dfrac{330}{5} = 66$ dB. Rango: $75 - 50 = 25$ dB",
+             "La misma media: es más regular la de menos rango."],
+      res:"Las dos tienen media 66 dB; la calle <b>Mayor</b> es más regular (rango 8 frente a 25)." },
     { nivel:"Problema", min:6,
       enun:"Alquiler mensual de 6 pisos de una calle: 500, 550, 520, 480, 510 y 2100 €. Una inmobiliaria anuncia: «Alquiler medio en la calle: 777 €». ¿Es verdad? ¿Es justo decirlo así?",
       pasos:["$\\bar{x} = \\dfrac{4660}{6} \\approx 776,67$ € → la cuenta está bien hecha.",
@@ -43,7 +49,13 @@ TEMA.registrar({
       pasos:["La suma era $10 \\cdot 5 = 50$. Con el error sube $40 - 14 = 26$: suma 76.",
              "Media con el error: $\\dfrac{76}{5} = 15,2$",
              "La mediana es el dato del centro: el mayor sigue siendo el último, el del centro no cambia."],
-      res:"La media pasa a <b>15,2</b>. La mediana <b>no cambia</b>." }
+      res:"La media pasa a <b>15,2</b>. La mediana <b>no cambia</b>." },
+    { nivel:"Problema", min:7,
+      enun:"Partículas PM10 (µg/m³) medidas en 6 días: 18, 20, 22, 19, 21 y un día que no se lee bien. La media de los 6 días es 25. ¿Cuánto midió ese día? ¿Es un dato atípico? ¿Qué medida resume mejor los 6 días?",
+      pasos:["Suma de los 6 días: $25 \\cdot 6 = 150$. Ya tengo $18 + 20 + 22 + 19 + 21 = 100$. Falta $150 - 100 = 50$",
+             "50 está muy lejos de los demás (de 18 a 22): es atípico.",
+             "Ordeno: 18, 19, 20, 21, 22, 50. $Me = \\dfrac{20 + 21}{2} = 20,5$"],
+      res:"Ese día midió <b>50</b>, un dato atípico. La mediana (20,5) representa mejor los días normales que la media (25)." }
   ],
 
   laminas: [

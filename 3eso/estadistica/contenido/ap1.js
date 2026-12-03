@@ -36,6 +36,12 @@ TEMA.registrar({
              "<b>b)</b> No: de madrugada casi no hay tráfico. Hay que medir a distintas horas.",
              "<b>c)</b> Sí: están elegidas al azar entre todas las viviendas."],
       res:"Solo la c) es representativa." },
+    { nivel:"Práctica", min:5,
+      enun:"¿Parámetro o estadístico? <b>a)</b> Según el censo, la edad media de todos los vecinos es 43 años. <b>b)</b> De 200 vecinos encuestados, el 62 % usa el autobús. <b>c)</b> Según el inventario, el 100 % de las farolas del pueblo son LED. <b>d)</b> La espera media de 50 viajeros es de 7 minutos.",
+      pasos:["Parámetro: sale de <b>toda</b> la población. Estadístico: sale de una <b>muestra</b>.",
+             "<b>a)</b> Censo: todos → parámetro. <b>b)</b> 200 vecinos: muestra → estadístico.",
+             "<b>c)</b> Inventario de todas las farolas → parámetro. <b>d)</b> 50 viajeros → estadístico."],
+      res:"a) y c) parámetros; b) y d) estadísticos." },
     { nivel:"Práctica", min:4,
       enun:"¿Estudiarías a toda la población (censo) o a una muestra? <b>a)</b> Los árboles de las calles de tu barrio <b>b)</b> Qué opinan del metro los 3 millones de habitantes de Madrid <b>c)</b> Cuántas horas duran las farolas LED de un lote antes de fundirse",
       pasos:["<b>a)</b> Censo: son pocas calles y se pueden contar todas.", "<b>b)</b> Muestra: preguntar a 3 millones cuesta demasiado tiempo y dinero.",
@@ -51,7 +57,13 @@ TEMA.registrar({
       enun:"La web del Ayuntamiento pone una encuesta: «¿Usas el carril bici?». Responden 400 personas y el 85 % dice que sí. El periódico titula: «El 85 % de los vecinos usa el carril bici». ¿Es correcto?",
       pasos:["Responde quien quiere: los que usan el carril bici tienen más interés en contestar.", "Además, solo responde quien entra en la web del Ayuntamiento.",
              "La muestra no es al azar: tiene sesgo. El 85 % es de los que contestaron, no de todos los vecinos."],
-      res:"<b>No</b>: la muestra se elige sola y no representa a todo el pueblo." }
+      res:"<b>No</b>: la muestra se elige sola y no representa a todo el pueblo." },
+    { nivel:"Problema", min:7,
+      enun:"Queremos saber si las calles con más árboles están más frescas en verano. ¿Cuál es la variable independiente y cuál la dependiente? ¿De qué tipo es cada una? ¿Cómo recogerías los datos?",
+      pasos:["Lo que pensamos que influye es el número de árboles: <b>independiente</b>. Lo que cambia por él es la temperatura: <b>dependiente</b>.",
+             "Árboles: cuantitativa discreta (se cuentan). Temperatura: cuantitativa continua (se mide).",
+             "Muestra: unas 30 calles sorteadas de todos los barrios. En cada una cuento los árboles y mido la temperatura <b>el mismo día y a la misma hora</b>, para que solo cambie lo que estudiamos."],
+      res:"Independiente: árboles (discreta). Dependiente: temperatura (continua). Calles al azar, medidas a la misma hora." }
   ],
 
   laminas: [

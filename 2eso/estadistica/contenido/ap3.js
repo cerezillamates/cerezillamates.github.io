@@ -44,6 +44,12 @@ TEMA.registrar({
       pasos:[EST.barras(["7 h","8 h","9 h","10 h","11 h"],[12,30,8,5,6],{poligono:true, eje:"viajeros"}),
              "El pico del polígono está a las 8 h: es cuando se entra al instituto."],
       res:"La hora punta es a las <b>8 h</b> (30 viajeros)." },
+    { nivel:"Práctica", min:6,
+      enun:"Plazas libres en 5 estaciones de bicis del pueblo a las 9 h."+EST.barras(["Centro","Plaza","Estación","Parque","Mercado"],[12,6,9,3,6],{titulo:"plazas libres"})+"<b>a)</b> ¿Cuántas plazas libres hay en total? <b>b)</b> ¿Qué % de ellas está en el Centro? <b>c)</b> ¿Qué ángulo tendría el Centro en un diagrama de sectores?",
+      pasos:["<b>a)</b> $12 + 6 + 9 + 3 + 6 = 36$ plazas",
+             "<b>b)</b> $\\dfrac{12}{36} \\approx 0,3333$ → 33,33 %",
+             "<b>c)</b> Cada plaza: $360° : 36 = 10°$. Centro: $12 \\cdot 10° = 120°$"],
+      res:"a) 36 plazas. b) 33,33 %. c) 120°." },
     { nivel:"Problema", min:5,
       enun:"Minutos que tardan unos alumnos en llegar al instituto:"+EST.histo(["0","10","20","30","40"],[6,9,4,1],{titulo:"minutos"})+"<b>a)</b> ¿Cuántos alumnos hay? <b>b)</b> ¿Cuántos tardan menos de 20 minutos? ¿Qué %?",
       pasos:["En el histograma las barras van <b>pegadas</b>: los intervalos están seguidos.",
@@ -62,7 +68,14 @@ TEMA.registrar({
              "Orgánico $40 \\cdot 3,6° = 144°$ · papel $20 \\cdot 3,6° = 72°$ · envases $15 \\cdot 3,6° = 54°$ · vidrio $10 \\cdot 3,6° = 36°$ · otros 54°",
              "Compruebo: $144 + 72 + 54 + 36 + 54 = 360°$ ✓",
              EST.sectores(["Orgánico","Papel","Envases","Vidrio","Otros"],[40,20,15,10,15])],
-      res:"144°, 72°, 54°, 36° y 54°." }
+      res:"144°, 72°, 54°, 36° y 54°." },
+    { nivel:"Problema", min:7,
+      enun:"En el diagrama de sectores de cómo vienen 120 alumnos, «andando» mide 150°, «autobús» 120° y «bici» 30°. El resto es «coche». ¿Cuántos grados mide «coche»? Haz la tabla con $n_i$ y %.",
+      pasos:["Coche: $360° - 150° - 120° - 30° = 60°$",
+             "Cada alumno: $360° : 120 = 3°$. Para pasar de grados a alumnos, divido entre 3.",
+             EST.tabla(["Transporte","Grados","$n_i$","%"],[["Andando","150°","$150 : 3 = 50$","41,67 %"],["Autobús","120°","40","33,33 %"],["Coche","60°","20","16,67 %"],["Bici","30°","10","8,33 %"]],["Total","360°",120,"100 %"]),
+             "Compruebo: $50 + 40 + 20 + 10 = 120$ ✓"],
+      res:"Coche 60°: 20 alumnos. Andando 50, autobús 40 y bici 10." }
   ],
 
   laminas: [
@@ -75,11 +88,19 @@ TEMA.registrar({
       ], cols2:true}
     ]},
     { titulo:"Diagrama de sectores", cuerpo:[
-      {p:"Todos los datos son el círculo entero, 360°. Cada dato se lleva la misma parte."},
-      {formula:"\\text{grados de cada dato} = 360° : N \\qquad \\text{ángulo} = n_i \\cdot (360° : N)"},
-      {ej:{enun:"Transporte de 40 alumnos: andando 18, autobús 10, coche 8 y bici 4.",
-        pasos:["$360° : 40 = 9°$ cada alumno", "Andando $18 \\cdot 9° = 162°$, autobús 90°, coche 72° y bici 36°", EST.sectores(["Andando","Autobús","Coche","Bici"],[18,10,8,4])],
-        res:"Los ángulos suman 360°."}}
+      {p:"Transporte de 40 alumnos. El círculo entero, 360°, son los 40 alumnos."},
+      {cols:[
+        [{html:EST.desliza({cab:["Transporte","$n_i$","Ángulo"],
+          filas:[["Andando","18",["$18 \\cdot 9° = 162°$",2]],["Autobús","10",["$10 \\cdot 9° = 90°$",3]],["Coche","8",["$8 \\cdot 9° = 72°$",3]],["Bici","4",["$4 \\cdot 9° = 36°$",3]]],
+          total:["Total","40",["360°",4]],
+          pasos:["Primero, cuántos grados le tocan a cada alumno.",
+                 "$360° : 40 = 9°$ cada alumno.",
+                 "Andando van 18 alumnos: $18 \\cdot 9° = 162°$.",
+                 "Igual con el resto: $n_i$ por 9°.",
+                 "Compruebo: $162 + 90 + 72 + 36 = 360$ ✓"]})}],
+        [{html:EST.sectores(["Andando","Autobús","Coche","Bici"],[18,10,8,4])}]
+      ], cols2:true},
+      {formula:"\\text{ángulo} = n_i \\cdot \\dfrac{360°}{N}"}
     ]},
     { titulo:"Pictogramas", cuerpo:[
       {cols:[
@@ -106,12 +127,20 @@ TEMA.registrar({
       {aviso:["Mira siempre dónde empieza el eje vertical antes de sacar conclusiones."], etq:"Cuidado"}
     ]},
     { titulo:"Leer datos reales", cuerpo:[
-      {p:"Datos del manual del concurso. Partículas contaminantes PM10 en 2025, en dos estaciones de la Comunidad de Madrid."},
+      {p:"Partículas contaminantes PM10 en 2025, en dos estaciones de la Comunidad de Madrid."},
       {cols:[
         [{html:EST.barras(["Getafe","Puerto de Cotos"],[22,7],{eje:"µg/m³", titulo:"PM10 en 2025"})}],
-        [{ej:{enun:"¿Cuántas veces más partículas hay en Getafe?", pasos:["$\\dfrac{22}{7} \\approx 3,14$", "Getafe está junto a carreteras y fábricas; el Puerto de Cotos, en la sierra."], res:"Unas 3 veces más.", lineal:true}}]
-      ]},
-      {p:"Viviendas en España que no son de residencia habitual: en 2001, el 32,6 %; en 2025, el 27,8 %. Pero su número ha subido de 6,84 a 7,52 millones: el porcentaje baja porque las otras viviendas han crecido más."}
+        [{ej:{enun:"¿Cuántas veces más partículas hay en Getafe?", pasos:["$\\dfrac{22}{7} \\approx 3,14$"], res:"Unas 3 veces más.", lineal:true}},
+         {p:"Getafe está junto a carreteras y fábricas; el Puerto de Cotos, en la sierra."}]
+      ]}
+    ]},
+    { titulo:"El % baja, pero el número sube", cuerpo:[
+      {p:"Viviendas de España que no son de residencia habitual:"},
+      {html:EST.tabla(["Año","Millones","% del total"],[["2001","6,84","32,6 %"],["2025","7,52","27,8 %"]])},
+      {cols:[
+        [{html:`<p style="text-align:center"><span class="boc">El número <b>sube</b>: de 6,84 a 7,52 millones</span></p>`}],
+        [{html:`<p style="text-align:center"><span class="boc">El % <b>baja</b>: el resto de viviendas ha crecido más</span></p>`}]
+      ]}
     ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:["<b>Barras pegadas en un diagrama de barras</b>: se pegan solo en el histograma."], etq:"Error 1"},

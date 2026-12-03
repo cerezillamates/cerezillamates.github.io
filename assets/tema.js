@@ -571,7 +571,7 @@ function proyectar(ap){
   }
   function sig(){ if(i<L.length-1){ i++; pintar(); } else if(fin) location.href = fin.u; }
   function ant(){ if(i>0){ i--; pintar(); } }
-  function avanzar(){ if(!verPaso()) sig(); }
+  function avanzar(){ if(window.EST && EST.avanza && EST.avanza($("lam"))) return; if(!verPaso()) sig(); }
   $("sig").onclick = sig; $("ant").onclick = ant; $("paso").onclick = verPaso;
   $("fs").onclick = pantallaCompleta;
   document.addEventListener("keydown", e=>{
@@ -629,7 +629,7 @@ function clase(ap){
   if(isNaN(i)) i = -1;
   /* enunciados en grande: de 2 en 2 (se leen desde el fondo); «todos juntos» los pone en una pantalla */
   let juntos = false; try { juntos = localStorage.getItem("clase-juntos")==="1"; } catch(err){}
-  const POR = () => juntos ? E.length : 2, NP = () => Math.ceil(E.length/POR());
+  const PP = TEMA.info.porPantalla || 2, POR = () => juntos ? E.length : PP, NP = () => Math.ceil(E.length/POR());
   let pg = /^todos-(\d+)$/.test(h0) ? Math.min(parseInt(h0.slice(6),10)-1, NP()-1) : 0;
   document.body.innerHTML = `<div class="proy-app">
     <header class="proy-cab"><div class="linea"><a href="./" title="Volver al tema">✕</a>
@@ -643,7 +643,7 @@ function clase(ap){
     <div class="proy-bot">
       <button class="pb" id="ant" aria-label="Anterior">◀</button>
       <button class="pb" id="todos">📋 Enunciados</button>
-      <button class="pb" id="tam" title="Enunciados de 2 en 2 (grandes) o todos juntos">🔍 Todos juntos</button>
+      <button class="pb" id="tam" title="Enunciados por pantallas (grandes) o todos juntos">🔍 Todos juntos</button>
       <button class="pb paso-b" id="paso">👣 Siguiente paso</button>
       <button class="pb ver-sol" id="verTodo">👁 Ver toda la solución</button>
       <button class="pb prim" id="sig" aria-label="Siguiente">▶</button>
@@ -672,10 +672,10 @@ function clase(ap){
     history.replaceState(null,"", i<0 ? (pg ? "#todos-"+(pg+1) : "#todos") : "#"+(i+1));
     if(i<0){
       const a = pg*POR(), b = Math.min(a+POR(), E.length);
-      const rango = juntos || E.length<=2 ? `${E.length} ejercicios` : `${ap._pre}${a+1}${b-a>1?" y "+ap._pre+b:""} de ${E.length}`;
+      const rango = juntos || E.length<=PP ? `${E.length} ejercicios` : `${ap._pre}${a+1}${b-a>1?(b-a>2?"–":" y ")+ap._pre+b:""} de ${E.length}`;
       $("tit").innerHTML = `Ejercicios <span class="de">· ${rango} · unos ${minTotal} min</span>`;
       const pags = NP()>1 ? `<div class="t-pags">${Array.from({length:NP()},(_,k)=>`<button data-p="${k}" class="${k===pg?"on":""}">${ap._pre}${k*POR()+1}${Math.min((k+1)*POR(),E.length)>k*POR()+1?"–"+Math.min((k+1)*POR(),E.length):""}</button>`).join("")}</div>` : "";
-      lam.innerHTML = `<div class="todos ${juntos?"":"grande"}">${E.slice(a,b).map((e,k)=>`<div class="t-ej"><div class="t-cab"><span class="t-n">${ap._pre}${a+k+1}</span>${nivel(e)}</div><div>${tx(e.enun)}</div></div>`).join("")}</div>${pags}`;
+      lam.innerHTML = `<div class="todos ${juntos?"":"grande"+(PP>2&&b-a>2?" cuatro":"")}">${E.slice(a,b).map((e,k)=>`<div class="t-ej"><div class="t-cab"><span class="t-n">${ap._pre}${a+k+1}</span>${nivel(e)}</div><div>${tx(e.enun)}</div></div>`).join("")}</div>${pags}`;
       lam.querySelectorAll(".t-pags button").forEach(x=>x.onclick=()=>{ pg=+x.dataset.p; pintar(); });
     } else if(i===E.length){
       $("tit").innerHTML = "¡Corrección terminada!";
