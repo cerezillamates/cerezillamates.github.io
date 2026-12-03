@@ -19,13 +19,14 @@ EST.desliza = function(o){
   const td = (c, tag) => { const [t, k, cls, luz] = celda(c); const l = luz && luz.length ? ` data-l=" ${luz.join(" ")} "` : "";
     return `<${tag}${l}${k?` data-k="${k}" class="dz-off${cls?" "+cls:""}"`:(cls?` class="${cls}"`:"")}>${t}</${tag}>`; };
   const claves = o.datos ? [...new Set(o.datos)] : [];
-  const fichas = o.datos ? `<div class="dz-datos">${o.datos.map(d=>`<span data-x="${claves.indexOf(d)}">${typeof d==="number"?F(d):d}</span>`).join("")}</div>` : "";
-  const mk = {}; if(o.marcas) for(const k in o.marcas) mk[k] = claves.indexOf(o.marcas[k]);
+  const clave = (d, i) => o.datosClave ? o.datosClave[i] : claves.indexOf(d);
+  const fichas = o.datos ? `<div class="dz-datos">${o.datos.map((d,i)=>`<span data-x="${clave(d,i)}">${typeof d==="number"?F(d):d}</span>`).join("")}</div>` : "";
+  const mk = {}; if(o.marcas) for(const k in o.marcas) mk[k] = o.datosClave ? o.marcas[k] : claves.indexOf(o.marcas[k]);
   const marcas = o.marcas ? ` data-m="${Object.entries(mk).map(([k,x])=>k+":"+x).join(",")}"` : "";
   const tabla = `<table class="t tfr dz-t">${o.cab?`<tr>${o.cab.map(c=>td(c,"th")).join("")}</tr>`:""}${o.filas.map(f=>`<tr>${f.map(c=>td(c,"td")).join("")}</tr>`).join("")}${o.total?`<tr class="tot">${o.total.map(c=>{ const [t,k,cl,lz]=celda(c); return td([`<b>${t}</b>`,k,cl,lz],"td"); }).join("")}</tr>`:""}</table>`;
   const msgs = `<div class="dz-msgs">${o.pasos.map((m,k)=>`<div class="boc dz-msg${k?" dz-off":""}" data-k="${k}">${m}</div>`).join("")}</div>`;
   const ctl = `<div class="dz-ctl"><button type="button" class="dz-ant" aria-label="Paso anterior">◀</button><input type="range" min="0" max="${S}" value="0" step="1" aria-label="Construir la tabla paso a paso"><button type="button" class="dz-sig" aria-label="Paso siguiente">▶</button><span class="dz-n">0 / ${S}</span><button type="button" class="dz-todo">Todo</button></div>`;
-  return `<div class="desl" data-v="0"${marcas}>${fichas}<div class="dz-cuerpo">${zzEnvolver(tabla, o.zz, !!o.cab, o.fl)}${msgs}</div>${ctl}</div>`;
+  return `<div class="desl" data-v="0"${marcas}>${fichas}<div class="dz-cuerpo">${zzEnvolver(tabla, o.zz, !!o.cab, o.fl)}${msgs}${o.lado ? `<div class="dz-lado${o.ladoK?" dz-off":""}" data-k="${o.ladoK||0}">${o.lado}</div>` : ""}</div>${ctl}</div>`;
 };
 /* Zigzag para las acumuladas: de la N_i de arriba a la n_i de la fila y de ahí a la N_i (igual con f_i y F_i).
    zz: [[paso, [[fila, col, "d"|"i"], …]], …]  (fila contada sin la cabecera; "d": borde derecho, "i": izquierdo) */
@@ -89,6 +90,10 @@ if(window.MutationObserver) new MutationObserver(ms=>{
   if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1 && (n.matches(".zz-w") || n.querySelector(".zz-w"))))) zzTodos();
 }).observe(document.documentElement, {childList:true, subtree:true});
 document.addEventListener("DOMContentLoaded", ()=>zzTodos());
+/* datos de un enunciado en una tabla horizontal: filas = [["$x_i$", 0, 1, 2], ["$n_i$", 3, 5, 2]] */
+EST.datos = function(filas, cls){
+  return `<table class="t tdat${cls?" "+cls:""}">${filas.map((f,r)=>`<tr>${f.map((c,k)=>k===0?`<th>${c}</th>`:`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+};
 /* tabla fija con zigzag (soluciones) */
 EST.tablaZZ = function(cab, filas, total, zz, fl){
   const tabla = EST.tabla ? EST.tabla(cab, filas, total) : "";
@@ -119,6 +124,7 @@ function poner(box, v){
   box.querySelectorAll("[data-k]").forEach(e=>{
     const k = +e.dataset.k;
     if(e.classList.contains("dz-msg")){ e.classList.toggle("dz-off", k!==v); return; }
+    if(e.classList.contains("dz-lado")){ e.classList.toggle("dz-off", k>v); return; }
     e.classList.toggle("dz-off", k>v); e.classList.toggle("dz-ahora", k===v && v>0);
   });
   box.querySelectorAll("[data-l]").forEach(e=>e.classList.toggle("dz-luz", e.dataset.l.includes(" "+v+" ")));
@@ -150,81 +156,118 @@ document.addEventListener("keydown", e=>{ if(e.target.closest && e.target.closes
 
 /* Tabla de frecuencias paso a paso */
 EST.tablaFrec = function(o){
-  let valores = o.valores, ns = o.ns;
+  let valores = o.valores, ns = o.ns, datosClave = null;
+  if(o.intervalos){
+    valores = o.intervalos.map(([a,b])=>`$[${F(a)}, ${F(b)})$`);
+    o.marcas = o.marcas || o.intervalos.map(([a,b])=>(a+b)/2); o.extremos = o.intervalos[0];
+    if(o.datos){ datosClave = o.datos.map(d=>o.intervalos.findIndex(([a,b])=>d>=a && d<b)); ns = o.intervalos.map((_,k)=>datosClave.filter(x=>x===k).length); }
+  }
   if(o.datos && !ns){ valores = valores || [...new Set(o.datos)].sort((a,b)=>a-b); ns = valores.map(v=>o.datos.filter(d=>d===v).length); }
   const N = ns.reduce((a,b)=>a+b,0), cols = o.cols || ["n","f","%"], nom = o.nombre || "datos";
-  const cabs = {n:"$n_i$", N:"$N_i$", f:"$f_i$", F:"$F_i$", "%":"%", "%a":"% acum.", "F%":"$F_i$ (%)"};
-  const cab = [o.xi || "$x_i$"].concat(cols.map(c=>cabs[c]));
-  const filas = valores.map(v=>[typeof v==="number"?F(v):v]), total = ["Total"];
-  const pasos = [o.ini || (o.datos ? `Hay ${N} datos sin ordenar. Voy contando cuántas veces sale cada valor.` : `Las $n_i$ ya están contadas: hay ${N} datos.`)], marcas = {};
+  const xs = o.marcas || valores.map(v=>typeof v==="number" ? v : null);   /* valor numérico de cada fila (marca de clase si hay intervalos) */
+  const cabs = {n:"$n_i$", N:"$N_i$", f:"$f_i$", F:"$F_i$", "%":"%", "%a":"% acum.", "F%":"$F_i$ (%)", m:"$x_i$", xn:"$x_i \\cdot n_i$", x2n:"$x_i^2 \\cdot n_i$", ang:"Ángulo"};
+  const cab = [o.xi || (o.marcas ? "$I_i$" : "$x_i$")].concat(cols.map(c=>cabs[c]));
+  const pasos = [], marcas = {}, zz = [];
   const nuevo = (msg, m) => { pasos.push(msg); if(m!=null) marcas[pasos.length-1] = m; return pasos.length-1; };
   const vx = v => typeof v==="number" ? F(v) : `«${v}»`;
-  let acc = 0; const Ns = ns.map(n=>acc+=n); const celN = [], celA = [], celf = [], zz = []; let celT = null;
-  const fr = ns.map(n=>Math.round(n/N*1e4)/1e4); let ac2 = 0; const Fs = fr.map(f=>ac2 = Math.round((ac2+f)*1e4)/1e4);
-  const zF = cols.indexOf("F") === cols.indexOf("f")+1 && cols.includes("f") && Math.abs(Fs[Fs.length-1]-1) < 1e-9;
-  const pc = ns.map(n=>Math.round(n/N*1e4)/100); let ac3 = 0; const Ps = pc.map(x=>ac3 = Math.round((ac3+x)*100)/100);
-  const celP = [];
-  const luz = (c, k) => { if(c) c[3].push(k); };
+  const X = o.X ? `$X$ = ${o.X}. ` : "";
+  /* paso 0 y escribir los datos */
+  let kx = 0;
+  if(o.datos){ nuevo(o.ini || `${X}Hay ${N} datos sin ordenar. Voy contando cuántos ${o.intervalos?"caen en cada intervalo":"hay de cada valor"} y lo escribo en la tabla.`); }
+  else { nuevo(o.ini || "Primero escribo los datos en una tabla."); kx = nuevo(o.escribe || `${X}Escribo cada valor con su $n_i$.`); }
+  const filas = valores.map(v=>[[typeof v==="number"?F(v):v, kx]]), total = [["Total", kx]];
+  let acc = 0; const Ns = ns.map(n=>acc+=n);
+  const fr = ns.map(n=>Math.round(n/N*1e4)/1e4); let a2 = 0; const Fs = fr.map(f=>a2 = Math.round((a2+f)*1e4)/1e4);
+  const pc = ns.map(n=>Math.round(n/N*1e4)/100); let a3 = 0; const Ps = pc.map(x=>a3 = Math.round((a3+x)*100)/100);
+  const C = {}; const luz = (c, k) => { if(c) c[3].push(k); };
+  const col = c => 1 + cols.indexOf(c);
+  const pegado = (a, b) => cols.includes(a) && cols.indexOf(b) === cols.indexOf(a)+1;
+  const menos = (i, v) => o.menos ? o.menos[i] : "con valor "+vx(v)+" o menos";
+  /* columna «primera fila explicada, el resto igual» */
+  function simple(c, txt, m1, mResto, tot){
+    C[c] = [];
+    const k1 = nuevo(m1); C[c][0] = [txt(0), k1, "", []]; filas[0].push(C[c][0]);
+    const k2 = valores.length > 1 ? nuevo(mResto) : k1;
+    for(let i=1;i<valores.length;i++){ C[c][i] = [txt(i), k2, "", []]; filas[i].push(C[c][i]); }
+    if(tot){ const k = nuevo(tot[1]); total.push(C[c+"T"] = [tot[0], k, "", []]); return [k1,k2,k]; }
+    total.push(""); return [k1,k2];
+  }
+  /* columna acumulada con zigzag */
+  function acumula(c, src, vals, fmt, m0, mi, mfin){
+    C[c] = []; const z = pegado(src, c), cs = col(src), cc = col(c);
+    valores.forEach((v,i)=>{
+      const msg = i===0 ? m0 : i===valores.length-1 ? mfin(i) : mi(i, v);
+      const k = nuevo(msg); C[c][i] = [fmt(vals[i]), k, "", []]; filas[i].push(C[c][i]);
+      luz(C[src] && C[src][i], k); if(i) luz(C[c][i-1], k);
+      if(z) zz.push([k, (i ? [[i-1, cc, "i"]] : []).concat([[i, cs, "d"], [i, cc, "i"]])]);
+    });
+    total.push("");
+  }
   cols.forEach(c=>{
     if(c==="n"){
-      if(o.datos) valores.forEach((v,i)=>{ const k = nuevo(`Cuento los ${vx(v)}: salen <b>${ns[i]}</b> veces. Es su <b>frecuencia absoluta</b> $n_i$.`, v); filas[i].push(celN[i] = [String(ns[i]), k, "", []]); });
-      else valores.forEach((v,i)=>filas[i].push(celN[i] = [String(ns[i]), 0, "", []]));
-      const k = nuevo(`Sumo la columna: $${ns.join(" + ")} = ${N}$. Es $N$, el total de ${nom}.`); total.push(celT = [`$N = ${N}$`, k, "", []]);
-      celN.forEach(c=>c[3].push(k));
+      C.n = [];
+      if(o.datos) valores.forEach((v,i)=>{ const k = o.intervalos ? nuevo(`Cuento los datos de ${v}: desde ${F(o.intervalos[i][0])} hasta menos de ${F(o.intervalos[i][1])}. Son <b>${ns[i]}</b>.`, i)
+          : nuevo(`Cuento los ${vx(v)}: salen <b>${ns[i]}</b> veces. Es su <b>frecuencia absoluta</b> $n_i$.`, v); filas[i].push(C.n[i] = [String(ns[i]), k, "", []]); });
+      else valores.forEach((v,i)=>filas[i].push(C.n[i] = [String(ns[i]), kx, "", []]));
+      const k = nuevo(`Sumo la columna: $${ns.join(" + ")} = ${N}$. Es $N$, el total de ${nom}.`); total.push(C.nT = [`$N = ${N}$`, k, "", []]);
+      C.n.forEach(c=>c[3].push(k));
     }
-    if(c==="N"){
-      const zN = cols.indexOf("N") === cols.indexOf("n")+1;
-      valores.forEach((v,i)=>{ const txt = (i===0 || zN) ? String(Ns[i]) : `$${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$`;
-        const msg = i===0 ? `$N_i$: voy sumando las $n_i$. La primera es igual: <b>${Ns[0]}</b>.`
-          : i===valores.length-1 ? `Última: $${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$. Sale $N$: ✓ están todos.`
-          : `Sumo la $n_i$ de esta fila a la $N_i$ de arriba: $${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$. Hay ${Ns[i]} ${nom} ${o.menos ? o.menos[i] : "con valor "+vx(v)+" o menos"}.`;
-        const k = nuevo(msg); filas[i].push(celA[i] = [txt, k, "", []]); luz(celN[i], k); if(i) luz(celA[i-1], k);
-        if(zN){ const cn = 1 + cols.indexOf("n"), cN = 1 + cols.indexOf("N"); zz.push([k, (i ? [[i-1, cN, "i"]] : []).concat([[i, cn, "d"], [i, cN, "i"]])]); } });
-      total.push("");
+    else if(c==="m"){
+      const e = o.extremos;
+      simple("m", i=>F(xs[i]), `Marca de clase: el centro del intervalo. $\\frac{${F(e[0])} + ${F(e[1])}}{2} = ${F(xs[0])}$`, `Las demás, igual: el centro de cada intervalo.`);
     }
-    if(c==="F%"){
-      const zP = cols.indexOf("F%") === cols.indexOf("%")+1 && Math.abs(Ps[Ps.length-1]-100) < 1e-9;
-      const cp = 1 + cols.indexOf("%"), cF = 1 + cols.indexOf("F%"); const celQ = [];
-      valores.forEach((v,i)=>{
-        const val = zP ? Ps[i] : Math.round(Ns[i]/N*1e4)/100;
-        const msg = !zP ? (i===0 ? `$F_i$ en %: cada $N_i$ entre ${N}, por 100. Primera fila: ${F(val,2)} %.` : `$\\frac{${Ns[i]}}{${N}} \\cdot 100 = ${F(val,2)}$ %.`)
-          : i===0 ? `$F_i$ en %: voy sumando los %, igual que la $N_i$. La primera es igual: <b>${F(val,2)} %</b>.`
-          : i===valores.length-1 ? `Última: $${F(Ps[i-1],2)} + ${F(pc[i],2)} = 100$ % ✓`
-          : `$${F(Ps[i-1],2)} + ${F(pc[i],2)} = ${F(val,2)}$ %: el ${F(val,2)} % de los ${nom} ${o.menos ? o.menos[i] : "tiene valor "+vx(v)+" o menos"}.`;
-        const k = nuevo(msg); filas[i].push(celQ[i] = [`${F(val,2)} %`, k, "", []]); luz(celP[i], k); if(i) luz(celQ[i-1], k);
-        if(zP) zz.push([k, (i ? [[i-1, cF, "i"]] : []).concat([[i, cp, "d"], [i, cF, "i"]])]); });
-      total.push(""); return;
+    else if(c==="N"){
+      acumula("N", "n", Ns, v=>String(v),
+        `$N_i$: voy sumando las $n_i$. La primera es igual: <b>${Ns[0]}</b>.`,
+        (i,v)=>`$${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$: hay ${Ns[i]} ${nom} ${menos(i,v)}.`,
+        i=>`Última: $${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$. Sale $N$ ✓`);
     }
-    if(c==="F" && zF){
-      const cf = 1 + cols.indexOf("f"), cF = 1 + cols.indexOf("F"); const celF = [];
-      valores.forEach((v,i)=>{
-        const msg = i===0 ? `$F_i$: voy sumando las $f_i$, igual que la $N_i$. La primera es igual: <b>${F(Fs[0],4)}</b>.`
-          : i===valores.length-1 ? `Última: $${F(Fs[i-1],4)} + ${F(fr[i],4)} = 1$ ✓`
-          : `$${F(Fs[i-1],4)} + ${F(fr[i],4)} = ${F(Fs[i],4)}$: la parte de ${nom} ${o.menos ? o.menos[i] : "con valor "+vx(v)+" o menos"}.`;
-        const k = nuevo(msg); filas[i].push(celF[i] = [`$${F(Fs[i],4)}$`, k, "", []]); luz(celf[i], k); if(i) luz(celF[i-1], k);
-        zz.push([k, (i ? [[i-1, cF, "i"]] : []).concat([[i, cf, "d"], [i, cF, "i"]])]); });
-      total.push(""); return;
+    else if(c==="f"){
+      const [k1] = simple("f", i=>o.frac ? `$\\frac{${ns[i]}}{${N}} = ${F(fr[i],4)}$` : F(fr[i],4),
+        `$f_i$: cada $n_i$ entre ${N}. Primera fila: $\\frac{${ns[0]}}{${N}} = ${F(fr[0],4)}$`, `Igual en el resto de filas.`, ["1", `Las $f_i$ suman 1.`]);
+      luz(C.n[0], k1); luz(C.nT, k1);
     }
-    if(c==="f" || c==="F" || c==="%" || c==="%a"){
-      const base = c==="f"||c==="%" ? ns : Ns;
-      const txt = i => { const q = base[i]/N;
-        if(c==="f"||c==="F") return o.frac ? `$\\frac{${base[i]}}{${N}} = ${F(q,4)}$` : `$${F(q,4)}$`;
-        return `${F(q*100,2)} %`; };
-      const sym = {f:"$f_i$", F:"$F_i$", "%":"%", "%a":"% acumulado"}[c];
-      const m1 = c==="f" ? `$f_i$: divido cada $n_i$ entre ${N}. Primera fila: $\\frac{${ns[0]}}{${N}} = ${F(ns[0]/N,4)}$.`
-        : c==="F" ? `$F_i$: divido cada $N_i$ entre ${N}. Primera fila: $\\frac{${Ns[0]}}{${N}} = ${F(Ns[0]/N,4)}$.`
-        : c==="%" ? `%: multiplico cada $f_i$ por 100. Primera fila: $${F(ns[0]/N,4)} \\cdot 100 = ${F(ns[0]/N*100,2)}$ %.`
-        : `% acumulado: $F_i$ por 100. Primera fila: ${F(Ns[0]/N*100,2)} %.`;
-      const k1 = nuevo(m1); const c0 = [txt(0), k1, "", []]; filas[0].push(c0); if(c==="f") celf[0] = c0; if(c==="%") celP[0] = c0; luz(c==="f"||c==="%" ? celN[0] : celA[0], k1); luz(celT, k1);
-      const k2 = nuevo(c==="F"||c==="%a" ? `Igual en el resto. La última es ${c==="F"?"1":"100 %"}: ✓.` : `Igual en el resto de filas.`);
-      for(let i=1;i<valores.length;i++){ const ci = [txt(i), k2, "", []]; filas[i].push(ci); if(c==="f") celf[i] = ci; if(c==="%") celP[i] = ci; }
-      if(c==="f"){ const k = nuevo(`Las $f_i$ suman 1: son todos los ${nom}.`); total.push(["1", k]); }
-      else if(c==="%"){ const k = nuevo(`Los % suman 100.`); total.push(["100 %", k]); }
-      else total.push("");
+    else if(c==="%"){
+      const [k1] = simple("%", i=>F(pc[i],2)+" %", `%: cada $f_i$ por 100. Primera fila: $${F(fr[0],4)} \\cdot 100 = ${F(pc[0],2)}$ %`, `Igual en el resto de filas.`, ["100 %", `Los % suman 100.`]);
+      luz(C.f && C.f[0], k1);
+    }
+    else if(c==="F%"){
+      const ok = Math.abs(Ps[Ps.length-1]-100) < 1e-9 && pegado("%","F%");
+      if(ok) acumula("F%", "%", Ps, v=>F(v,2)+" %",
+        `$F_i$ en %: voy sumando los %, igual que la $N_i$. La primera es igual: <b>${F(Ps[0],2)} %</b>.`,
+        (i,v)=>`$${F(Ps[i-1],2)} + ${F(pc[i],2)} = ${F(Ps[i],2)}$ %: el ${F(Ps[i],2)} % de los ${nom} ${o.menos ? o.menos[i] : "tiene valor "+vx(v)+" o menos"}.`,
+        i=>`Última: $${F(Ps[i-1],2)} + ${F(pc[i],2)} = 100$ % ✓`);
+      else { const [k1] = simple("F%", i=>F(Ns[i]/N*100,2)+" %", `$F_i$ en %: cada $N_i$ entre ${N}, por 100. Primera fila: ${F(Ns[0]/N*100,2)} %`, `Igual en el resto. La última es 100 % ✓`); luz(C.N && C.N[0], k1); }
+    }
+    else if(c==="F"){
+      const ok = Math.abs(Fs[Fs.length-1]-1) < 1e-9 && pegado("f","F");
+      if(ok) acumula("F", "f", Fs, v=>F(v,4),
+        `$F_i$: voy sumando las $f_i$. La primera es igual: <b>${F(Fs[0],4)}</b>.`,
+        (i,v)=>`$${F(Fs[i-1],4)} + ${F(fr[i],4)} = ${F(Fs[i],4)}$`, i=>`Última: $${F(Fs[i-1],4)} + ${F(fr[i],4)} = 1$ ✓`);
+      else { const [k1] = simple("F", i=>F(Ns[i]/N,4), `$F_i$: cada $N_i$ entre ${N}. Primera fila: $\\frac{${Ns[0]}}{${N}} = ${F(Ns[0]/N,4)}$`, `Igual en el resto. La última es 1 ✓`); luz(C.N && C.N[0], k1); }
+    }
+    else if(c==="%a"){
+      const [k1] = simple("%a", i=>F(Ns[i]/N*100,2)+" %", `% acumulado: cada $N_i$ entre ${N}, por 100. Primera fila: $\\frac{${Ns[0]}}{${N}} \\cdot 100 = ${F(Ns[0]/N*100,2)}$ %`, `Igual en el resto. La última es 100 % ✓`);
+      luz(C.N && C.N[0], k1);
+    }
+    else if(c==="xn"){
+      const S = xs.reduce((s,x,i)=>s+x*ns[i],0);
+      const [k1] = simple("xn", i=>F(xs[i]*ns[i],2), `Cada ${o.marcas?"marca":"valor"} por su $n_i$: $${F(xs[0])} \\cdot ${ns[0]} = ${F(xs[0]*ns[0],2)}$`, `Igual en el resto de filas.`, [F(S,2), `Sumo la columna: ${F(S,2)}.`]);
+      luz(C.n[0], k1);
+    }
+    else if(c==="x2n"){
+      const S = xs.reduce((s,x,i)=>s+x*x*ns[i],0);
+      const [k1] = simple("x2n", i=>F(xs[i]*xs[i]*ns[i],2), `Cada ${o.marcas?"marca":"valor"} <b>al cuadrado</b>, por su $n_i$: $${F(xs[0])}^2 \\cdot ${ns[0]} = ${F(xs[0]*xs[0]*ns[0],2)}$`, `Igual en el resto de filas.`, [F(S,2), `Sumo la columna: ${F(S,2)}.`]);
+      luz(C.n[0], k1);
+    }
+    else if(c==="ang"){
+      const g = 360/N;
+      const [k1] = simple("ang", i=>F(ns[i]*g,2)+"°", `Cada dato se lleva $360° : ${N} = ${F(g,2)}°$. Primera fila: $${ns[0]} \\cdot ${F(g,2)}° = ${F(ns[0]*g,2)}°$`, `Igual en el resto: $n_i$ por ${F(g,2)}°.`, ["360°", `Los ángulos suman 360° ✓`]);
+      luz(C.n[0], k1);
     }
   });
-  if(o.fin) nuevo(o.fin);
-  return EST.desliza({datos:o.datos, cab, filas, total, pasos, marcas, zz});
+  [].concat(o.fin || []).forEach(m=>nuevo(m));
+  return EST.desliza({datos:o.datos, datosClave, cab, filas, total, pasos, marcas, zz, lado:o.lado, ladoK:o.lado ? (o.ladoK || pasos.length-1) : 0});
 };
 })();
 (function(){ if(document.getElementById("dz-css")) return; const st = document.createElement("style"); st.id = "dz-css"; st.textContent = `
@@ -233,6 +276,9 @@ EST.tablaFrec = function(o){
 .zz-w>table{margin:0!important}
 .zz-w .tfr td,.zz-w .tfr th{padding-left:.8em!important;padding-right:.8em!important}
 .pasos li:has(.zz-w),.pasos li:has(.desl),.pasos li:has(table){column-span:all}
+.tdat{margin:.35em auto!important;width:auto!important}
+.tdat th{background:#e8edff;white-space:nowrap}
+.tdat td,.tdat th{padding:.15em .55em!important;text-align:center}
 .zz-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .dz-t td.dz-hueco{color:#be123c;font-weight:900;position:relative}
 .desl[data-v="0"] .dz-t td.dz-hueco.dz-off::after{content:""}
@@ -250,6 +296,8 @@ EST.tablaFrec = function(o){
 .dz-t td.dz-luz{background:#e0f2fe!important;box-shadow:inset 0 0 0 2px #38bdf8}
 .dz-t td.dz-ahora,.dz-t th.dz-ahora{background:#fde68a!important;box-shadow:inset 0 0 0 2px #f59e0b}
 .dz-msgs{display:grid;width:13em;max-width:100%}
+.dz-lado{max-width:14em}.dz-lado.dz-off{visibility:hidden}.dz-lado .est-g{margin:0 auto!important}
+.enun-act .est-g{max-width:11em!important}
 .dz-msg{grid-area:1/1;align-self:center;max-width:none!important;font-size:.95em!important;padding:.45em .65em!important;text-align:left}
 .dz-msg.dz-off{visibility:hidden}
 .dz-msg::after{content:"";position:absolute;top:50%;right:100%;margin-top:-.45em;border:.45em solid transparent;border-right-color:#f59e0b}
