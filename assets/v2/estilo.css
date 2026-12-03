@@ -1027,3 +1027,4 @@ a.tipos-uno:hover{text-decoration:underline}
 .mapa-pasos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .mapa-pasos .recuadro{margin:0}
 @media (max-width:760px){.mapa-pasos{grid-template-columns:1fr}}
+.ecu-asin{background:#fff3a6;border-radius:5px;padding:1px 6px;font-weight:700;white-space:nowrap}
