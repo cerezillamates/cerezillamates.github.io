@@ -1024,3 +1024,6 @@ a.tipos-uno{display:block;color:var(--o);font:700 1rem var(--f-titulo);text-deco
 a.tipos-uno:hover{text-decoration:underline}
 .tarjeta-tipo>h3:first-child{margin-top:14px;color:var(--o)}
 .tarjeta-tipo .recuadro,.tarjeta-tipo .tabla,.tarjeta-tipo .lab{background:#fff}
+.mapa-pasos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.mapa-pasos .recuadro{margin:0}
+@media (max-width:760px){.mapa-pasos{grid-template-columns:1fr}}
