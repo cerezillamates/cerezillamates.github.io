@@ -6,7 +6,9 @@
      ColaCao Original (Idilia Foods) · Leche entera UHT COVAP · Galletas María (900 g, 141 galletas,
      columna «por galleta» de 6,4 g) · Tortas de aceite Inés Rosales (180 g, 6 tortas de 30 g) ·
      Tulipán, materia grasa para untar 59 %.
-   IR (ingesta de referencia de un adulto medio, 8400 kJ / 2000 kcal): Reglamento (UE) 1169/2011, anexo XIII. */
+   IR (ingesta de referencia de un adulto medio, 8400 kJ / 2000 kcal): Reglamento (UE) 1169/2011, anexo XIII.
+   3-dic-2026 (profesora): solo lo indispensable. La lámina «Los pasos, con el ejemplo» (cada paso con el ejemplo
+   del azúcar del ColaCao al lado) se deja proyectada mientras los grupos trabajan. */
 (function(){
 const R = String.raw;
 const td = v => v === "x" ? `<td class="x">x</td>` : `<td>${v}</td>`;
@@ -73,6 +75,18 @@ const CSS = `<style>
 .sa2-cart ol{margin:.1em 0 0 1.1em;padding:0}
 .sa2-cart li{margin:.1em 0}
 @media (max-width:700px){.sa2-cart .zona{grid-template-columns:1fr}}
+/* los pasos con el ejemplo al lado: la lámina que se deja proyectada */
+.sa2-pe{border-collapse:separate;border-spacing:0 .3em;width:100%;font-size:1.02em;line-height:1.25}
+.sa2-pe th{font:800 .85em var(--f-d,system-ui);text-align:left;padding:0 .6em;color:#4f46e5}
+.sa2-pe td{background:var(--card,#fff);padding:.35em .6em;vertical-align:middle}
+.sa2-pe td:first-child{border-radius:12px 0 0 12px;width:1.6em;text-align:center}
+.sa2-pe td:last-child{border-radius:0 12px 12px 0;background:#fffbea;border-left:3px solid #f59e0b}
+.sa2-pe td.que{width:38%}
+.sa2-pe b.n{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#4f46e5;color:#fff}
+.sa2-pe .ej{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .7em}
+.sa2-pe .f{display:inline-block;padding:.15em .55em;background:#eef2ff;border-radius:10px}
+.sa2-pe .cuadro{font-size:.85em}
+.sa2-pe small{color:#555}
 </style>`;
 
 /* --- etiqueta real: filas = [nombre, por 100, mi ración, sangría] --- */
@@ -113,22 +127,27 @@ const merienda = `${CSS}
 </div>
 <p style="font-size:.9em;margin-top:.4em">👉 La leche aparece <b>dos veces</b>, en el desayuno y en la merienda: hay que contarla las dos veces.</p>`;
 
-/* --- los pasos del proyecto --- */
-const pasosProyecto = R`${CSS}
-<div class="sa2-paso"><b class="n">1</b><b>Apunto qué tomo y cuánta cantidad</b>
-  <span class="f">Ejemplo: «2 cucharadas de ColaCao = <b>14 g</b>». Sin la cantidad no se puede calcular nada.</span></div>
-<div class="sa2-paso"><b class="n">2</b><b>Foto de la etiqueta</b> y busco la columna de <b>100 g</b> o <b>100 ml</b>
-  <span class="f">Ejemplo: el ColaCao tiene <b>70 g de azúcar por cada 100 g</b>.</span></div>
-<div class="sa2-paso"><b class="n">3</b><b>Regla de tres: de 100 g a mis 14 g</b> (más ColaCao → más azúcar: <b>D</b>)
-  ${cuadro("ColaCao (g)", "Azúcar (g)", ["100","70"], ["14","x"])}
-  <span class="f">El azúcar de <b>1 gramo</b>: $70 : 100 = 0,7$ · y de mis 14 g: $0,7 \cdot 14 = 9,8$ g</span></div>
-<div class="sa2-paso"><b class="n">4</b><b>Sumo</b> todos los productos
-  <span class="f">Ejemplo (azúcares): $9,8 + 9,2 + 6,5 + 5,1 = 30,6$ g… hasta llegar a los <b>39,8 g</b> del día.</span></div>
-<div class="sa2-paso"><b class="n">5</b><b>¿Qué % del día es?</b> Si 90 g de azúcar es el 100 %…
-  <span class="f">$39,8 : 90 = 0,442... \to$ <b>44 %</b> del azúcar del día</span></div>
-<div class="sa2-paso"><b class="n">6</b><b>Semáforo, terrones y conclusiones</b>
-  <span class="f">🟢 menos del 25 % · 🟡 del 25 % al 50 % · 🔴 más del 50 % · $39,8 : 4 \approx 10$ terrones</span></div>
-<div class="sa2-paso"><b class="n">7</b><b>Cartulina</b> y exposición de 2 minutos</div>`;
+/* --- LOS PASOS CON EL EJEMPLO (se deja proyectada mientras trabajan) --- */
+const pasos = R`${CSS}<table class="sa2-pe">
+<tr><th></th><th>Lo que hago</th><th>Ejemplo: el azúcar de mi ColaCao</th></tr>
+<tr><td><b class="n">1</b></td><td class="que"><b>Apunto qué tomo y cuánto</b></td>
+  <td>2 cucharadas de ColaCao = <b>14 g</b></td></tr>
+<tr><td><b class="n">2</b></td><td class="que"><b>Busco en la etiqueta</b> la columna de <b>100 g</b> (o 100 ml)</td>
+  <td>En 100 g de ColaCao hay <b>70 g</b> de azúcar</td></tr>
+<tr><td><b class="n">3</b></td><td class="que"><b>De 100 g a lo que tomo</b><br><small>más ColaCao → más azúcar: D</small></td>
+  <td><div class="ej">${cuadro("ColaCao (g)", "Azúcar (g)", ["100","70"], ["14","x"])}
+  <span class="f">Azúcar de 1 g: $70 : 100 = 0,7$ g</span>
+  <span class="f">Mis 14 g: $0,7 \cdot 14 = 9,8$ g</span></div></td></tr>
+<tr><td><b class="n">4</b></td><td class="que"><b>Lo mismo con cada producto</b> y <b>sumo</b></td>
+  <td><div class="ej"><span class="f">Desayuno: $9,8 + 9,2 + 6,5 = 25,5$ g</span>
+  <span class="f">Con la merienda: $25,5 + 14,3 = 39,8$ g</span></div></td></tr>
+<tr><td><b class="n">5</b></td><td class="que"><b>¿Qué % del día es?</b><br><small>90 g de azúcar es todo el día: el 100 %</small></td>
+  <td><div class="ej"><span class="f">$39,8 : 90 = 0,442...$</span><span class="f">$0,44 \to 44\,\%$</span></div></td></tr>
+<tr><td><b class="n">6</b></td><td class="que"><b>Semáforo y terrones</b><br><small>🟢 menos del 25 % · 🟡 del 25 al 50 % · 🔴 más del 50 %</small></td>
+  <td><div class="ej"><span class="f">44 % → 🟡</span><span class="f">$39,8 : 4 \approx 10$ terrones</span></div></td></tr>
+<tr><td><b class="n">7</b></td><td class="que"><b>Cartulina</b> y exposición de 2 minutos</td>
+  <td>Tabla, gráfico, conclusiones y un cambio saludable</td></tr>
+</table>`;
 
 /* --- qué es el IR --- */
 const ir = `${CSS}<table class="sa2-ir">
@@ -138,44 +157,12 @@ const ir = `${CSS}<table class="sa2-ir">
   <tr><td>🍬 Azúcares</td><td>90 g</td></tr>
   <tr><td>🧂 Sal</td><td>6 g</td></tr></table>`;
 
-const queEsIR = R`${CSS}
-<div class="sa2-paso"><b>IR = Ingesta de Referencia</b>
-  <span class="f">La <b>cantidad de todo el día</b> para un adulto medio de 2000 kcal: 90 g de azúcares, 70 g de grasas, 6 g de sal…</span></div>
-<div class="sa2-paso"><b>El «%IR» de la etiqueta</b> dice qué parte del día entero te comes con <b>una ración</b></div>
-<div class="sa2-paso"><b>Lo compruebo</b>: la etiqueta del ColaCao dice que una taza tiene 19 g de azúcares y es el <b>21 %</b>
-  <span class="f">$19 : 90 = 0,211... \to 21\,\%$ → ¡me sale lo mismo! ✔</span></div>
-<div class="sa2-paso"><b>Ojo</b>
-  <span class="f">Es una <b>referencia para comparar</b>, no una norma: cada persona necesita una cantidad distinta.</span>
-  <span class="f">En vitaminas y minerales la etiqueta pone <b>VRN</b> (la leche: 110 mg de calcio = 14 %). El VRN funciona igual, pero con vitaminas y minerales.</span></div>`;
-
-
 /* --- dónde está el IR en la etiqueta --- */
 const dondeIR = `${CSS}
-<div class="sa2-etqs" style="grid-template-columns:1.15fr 1fr">
-  <div>
-    <img class="sa2-foto" src="img/colacao_tabla.jpg" alt="Tabla nutricional del ColaCao" loading="lazy">
-    <p class="sa2-cap"><b>① La columna «%IR por taza».</b> Qué parte del día entero te comes con <b>una taza</b>: azúcares <b>21 %</b>, saturadas 12 %, sal 4 %…</p>
-  </div>
-  <div>
-    <img class="sa2-foto chica" src="img/colacao_ir.jpg" alt="Nota de la etiqueta: IR, ingesta de referencia" loading="lazy">
-    <p class="sa2-cap"><b>② La nota de abajo.</b> Dice qué es: <b>IR = Ingesta de Referencia de un adulto medio (8400 kJ / 2000 kcal)</b>. Todas las etiquetas la llevan.</p>
-    <img class="sa2-foto chica" src="img/galletas_ir.jpg" alt="Nota del paquete de galletas" loading="lazy">
-    <p class="sa2-cap"><b>③ En las galletas</b> está la nota… pero <b>no hay columna de %IR</b>. Entonces lo calculo yo.</p>
-  </div>
-</div>`;
-
-const comoIR = R`${CSS}
-<div class="sa2-paso"><b>⚠️ La etiqueta NO dice los gramos del día</b>
-  <span class="f">Solo pone las 2000 kcal de energía. Los gramos de azúcar, grasa y sal de todo el día están en la <b>norma europea</b>, y son estos 👉</span></div>
-<div class="sa2-paso"><b>La cuenta</b> es siempre la misma
-  <span class="f">$\% = \dfrac{\text{gramos que tomo}}{\text{gramos de todo el día}} \cdot 100$</span></div>
-<div class="sa2-paso"><b>Lo compruebo con la etiqueta</b>: una taza tiene 19 g de azúcares
-  <span class="f">$19 : 90 = 0,211... \to 21\,\%$ → ¡es justo lo que pone el bote! ✔</span></div>
-<div class="sa2-paso"><b>Y donde no viene</b> (5 galletas, 6,5 g de azúcares)
-  <span class="f">$6,5 : 90 = 0,072... \to 7\,\%$ del azúcar del día</span></div>
-<div class="sa2-paso"><b>Ojo</b>
-  <span class="f">Es una <b>referencia para comparar</b>, no una norma: cada persona necesita una cantidad distinta.</span>
-  <span class="f">En vitaminas y minerales la etiqueta pone <b>VRN</b> (la leche: 110 mg de calcio = 14 %). El VRN funciona igual, pero con vitaminas y minerales.</span></div>`;
+<img class="sa2-foto" style="max-height:38vh" src="img/colacao_tabla.jpg" alt="Tabla nutricional del ColaCao" loading="lazy">
+<p class="sa2-cap"><b>%IR</b> = qué parte de <b>todo el día</b> te comes. Una taza de ColaCao: azúcares <b>21 %</b>.<br>
+<b>IR</b> = Ingesta de Referencia de un adulto medio (2000 kcal al día).<br>
+Si la etiqueta no trae la columna de %IR (las galletas), lo calculo yo.</p>`;
 
 /* --- mis tablas --- */
 function tabla(tit, filas, totales){
@@ -201,10 +188,7 @@ const totalDia = R`${CSS}<table class="sa2-mia">
   <tr class="ir"><td>Cantidad del día (IR)</td><td>2000</td><td>70</td><td>20</td><td>90</td><td>6</td></tr>
   <tr class="pc"><td>% del día</td><td>33 %</td><td>49 %</td><td>66 %</td><td>44 %</td><td>15 %</td></tr>
   </tbody></table>
-  <p class="sa2-manot">↑ ¿De dónde sale el 44 %?<br>
-  Azúcares: 39,8 : 90 = 0,4422…<br>
-  Redondeo: 0,4422… ≈ 0,44 → <b>44 %</b><br>
-  Saturadas: 13,2 : 20 = 0,66 → <b>66 %</b></p>`;
+`;
 
 /* --- la cartulina --- */
 function barra(nombre, pc, color){
@@ -264,8 +248,8 @@ TEMA.registrar({
       ]}
     ]},
 
-    { titulo:"🧭 Los pasos del proyecto", cuerpo:[
-      {html:pasosProyecto}
+    { titulo:"🧭 Los pasos, con el ejemplo", cuerpo:[
+      {html:pasos}
     ]},
 
     { titulo:"🏷 Las etiquetas de mi desayuno", cuerpo:[
@@ -276,12 +260,8 @@ TEMA.registrar({
       {html:merienda}
     ]},
 
-    { titulo:"🔍 ¿Dónde está el IR en la etiqueta?", cuerpo:[
-      {html:dondeIR}
-    ]},
-
-    { titulo:"🧮 ¿Y cómo se calcula el %IR?", cuerpo:[
-      {cols:[ [{html:comoIR}], [{html:`${ir}<p style="font-size:.85em;margin-top:.4em">Cantidades de <b>todo el día</b> para un adulto medio de 2000 kcal. Vienen en el <b>Reglamento europeo de etiquetado</b> y son las cantidades con las que comparamos siempre.</p>`}] ]}
+    { titulo:"🔍 El IR: lo de todo el día", cuerpo:[
+      {cols:[ [{html:dondeIR}], [{html:`${ir}<p style="font-size:.85em;margin-top:.4em">Las cantidades de <b>todo el día</b> (el 100 %), del Reglamento europeo de etiquetado. Con ellas comparamos siempre.</p>`}] ]}
     ]},
 
     { titulo:"➕ Paso 4: mis tablas", cuerpo:[
@@ -299,7 +279,7 @@ TEMA.registrar({
     { titulo:"🚀 ¡Ahora vosotros!", cuerpo:[
       {html:`<div class="sa-fases">
         <div class="casa"><b>🏠 Antes</b><span>Cada uno trae la <b>foto de la etiqueta</b> de lo que desayuna y merienda, y apunta <b>cuánto toma</b>.</span></div>
-        <div><b>Sesión 1</b><span>Pasos 3, 4 y 5: <b>de 100 g a vuestra ración</b>, las dos tablas y el % del día.</span></div>
+        <div><b>Sesión 1</b><span>Con la lámina de los pasos proyectada, pasos 3, 4 y 5: <b>de 100 g a vuestra ración</b>, las dos tablas y el % del día.</span></div>
         <div><b>Sesión 2</b><span>Pasos 6 y 7: semáforo, terrones y la <b>cartulina</b> del grupo.</span></div>
         <div><b>Sesión 3</b><span><b>Exposiciones</b> de 2 minutos.</span></div></div>`},
       {html:`<table class="t"><tr><th>Se evalúa</th><th>Cuenta</th></tr>
