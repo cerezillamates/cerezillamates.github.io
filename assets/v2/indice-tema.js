@@ -42,7 +42,6 @@
     <h1>${info.tema}<small>${info.curso}</small></h1>${I.nota?`<p class="ix-nota">${I.nota}</p>`:""}<details class="ix-vid"><summary class="ix-b">Vídeos</summary><div id="ix-vlist">Cargando…</div></details></header>
   <section class="ix-aps">${L.map(a=>`<article class="ix-ap">
       <a class="ix-top" href="apuntes.html?ap=${a.num}&modo=proyectar">${dib((I.dib||{})[a.num])}<span class="ix-n">${a.num}</span><h2>${a.titulo}</h2></a>
-      <p>${a.desc}</p>
       <div class="ix-bs">${btn(["Explicar",`apuntes.html?ap=${a.num}&modo=proyectar`,"main"])}${btn(["Ejercicios",`clase.html?ap=${a.num}`,"verde"])}${btn(["Apuntes",`apuntes.html?ap=${a.num}`])}</div>
     </article>`).join("")}</section>
   <section class="ix-extra">${(I.extra||[]).map(x=>`<article class="ix-ap ix-x${x.ancho?" ancho":""}">

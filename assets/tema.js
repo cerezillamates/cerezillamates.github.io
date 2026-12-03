@@ -49,7 +49,7 @@ function ejemplo(e, modo){
   const proy = modo==="proyectar";
   const pasos = pasosHTML(e.pasos, false);
   const enun = e.enun ? (proy && !e.sinMarca ? `<div class="enun paso marca" data-g="${esc(GUIA_LEER)}">${tx(marcar(e.enun))}</div>` : `<div class="enun">${tx(e.enun)}</div>`) : "";
-  return `<div class="b-ej"><span class="etq">${e.etq||"✍️ Ejemplo resuelto"}</span>
+  return `<div class="b-ej"><span class="etq">${e.etq?tx(e.etq):"✍️ Ejemplo resuelto"}</span>
     ${enun}
     ${pasos?`<ol class="pasos${e.lineal?" lineal":""}">${pasos}</ol>`:""}
     ${e.res?`<div class="res paso" data-g="${esc(GUIA_RES)}">${tx(cortarFlechas(e.res))}</div>`:""}</div>`;
