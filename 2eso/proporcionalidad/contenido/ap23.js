@@ -4,7 +4,9 @@
    TODO con reglas de tres (también el porcentaje), que es el método de 2.º ESO.
    Etiquetas reales (fotos de la profesora): ColaCao Original (Idilia Foods),
    leche entera UHT COVAP y galletas María (900 g, 141 galletas, columna «por galleta» de 6,4 g).
-   IR (ingesta de referencia de un adulto medio, 8400 kJ / 2000 kcal): Reglamento (UE) 1169/2011, anexo XIII. */
+   IR (ingesta de referencia de un adulto medio, 8400 kJ / 2000 kcal): Reglamento (UE) 1169/2011, anexo XIII.
+   3-dic-2026 (profesora): solo lo indispensable. La lámina «Los pasos, con el ejemplo» (cada paso con el ejemplo
+   del azúcar del ColaCao al lado) se deja proyectada mientras los grupos trabajan. */
 (function(){
 const R = String.raw;
 const td = v => v === "x" ? `<td class="x">x</td>` : `<td>${v}</td>`;
@@ -64,6 +66,18 @@ const CSS = `<style>
 .sa2-cart .terr{letter-spacing:.05em}
 .sa2-cart ol{margin:.1em 0 0 1.1em;padding:0}
 @media (max-width:700px){.sa2-cart .zona{grid-template-columns:1fr}}
+/* los pasos con el ejemplo al lado: la lámina que se deja proyectada */
+.sa2-pe{border-collapse:separate;border-spacing:0 .3em;width:100%;font-size:1.02em;line-height:1.25}
+.sa2-pe th{font:800 .85em var(--f-d,system-ui);text-align:left;padding:0 .6em;color:#4f46e5}
+.sa2-pe td{background:var(--card,#fff);padding:.35em .6em;vertical-align:middle}
+.sa2-pe td:first-child{border-radius:12px 0 0 12px;width:1.6em;text-align:center}
+.sa2-pe td:last-child{border-radius:0 12px 12px 0;background:#fffbea;border-left:3px solid #f59e0b}
+.sa2-pe td.que{width:38%}
+.sa2-pe b.n{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#4f46e5;color:#fff}
+.sa2-pe .ej{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .7em}
+.sa2-pe .f{display:inline-block;padding:.15em .55em;background:#eef2ff;border-radius:10px}
+.sa2-pe .cuadro{font-size:.85em}
+.sa2-pe small{color:#555}
 </style>`;
 
 /* --- etiqueta real --- */
@@ -87,17 +101,9 @@ const etiquetas = `${CSS}
 
 /* --- dónde está el IR --- */
 const dondeIR = `${CSS}
-<div class="sa2-etqs" style="grid-template-columns:1.15fr 1fr">
-  <div>
-    <img class="sa2-foto" src="img/colacao_tabla.jpg" alt="Tabla nutricional del ColaCao" loading="lazy">
-    <p class="sa2-cap"><b>① La columna «%IR por taza».</b> Qué parte de <b>todo el día</b> te comes con una taza: azúcares <b>21 %</b>, sal 4 %…</p>
-  </div>
-  <div>
-    <img class="sa2-foto chica" src="img/colacao_ir.jpg" alt="Nota de la etiqueta sobre el IR" loading="lazy">
-    <p class="sa2-cap"><b>② La nota de abajo.</b> Dice qué significa: <b>IR = Ingesta de Referencia de un adulto medio (2000 kcal al día)</b>. Todas las etiquetas llevan esta nota.</p>
-    <p class="sa2-cap">⚠️ La etiqueta <b>no</b> dice los <b>gramos</b> de todo el día. Esos gramos están en la <b>norma europea</b> 👉 en la lámina siguiente.</p>
-  </div>
-</div>`;
+<img class="sa2-foto" style="max-height:38vh" src="img/colacao_tabla.jpg" alt="Tabla nutricional del ColaCao" loading="lazy">
+<p class="sa2-cap"><b>%IR</b> = qué parte de <b>todo el día</b> te comes. Una taza de ColaCao: azúcares <b>21 %</b>.<br>
+<b>IR</b> = Ingesta de Referencia de un adulto medio (2000 kcal al día).</p>`;
 
 /* --- la tabla del día --- */
 const ir = `${CSS}<table class="sa2-ir">
@@ -106,36 +112,26 @@ const ir = `${CSS}<table class="sa2-ir">
   <tr><td>🍬 Azúcares</td><td>90 g</td></tr>
   <tr><td>🧂 Sal</td><td>6 g</td></tr></table>`;
 
-const comoIR = R`${CSS}
-<div class="sa2-paso"><b>La pregunta es siempre la misma</b>
-  <span class="f">Si <b>90 g</b> de azúcar es la cantidad de <b>todo el día (el 100 %)</b>, mis gramos ¿qué % son?</span></div>
-<div class="sa2-paso"><b>Y se resuelve con una regla de tres</b> (más azúcar → más %: <b>D</b>)
-  ${cuadro("Azúcar (g)", "Porcentaje", ["90","100"], ["19","x"])}
-  <span class="f">$\dfrac{90}{19} = \dfrac{100}{x} \;\Rightarrow\; x = \dfrac{19 \cdot 100}{90} = 21,1... \approx 21\,\%$</span></div>
-<div class="sa2-paso"><b>¡Es lo que pone el bote!</b> ✔
-  <span class="f">La etiqueta dice que la taza tiene 19 g de azúcares y es el <b>21 % del IR</b>. Nos ha salido lo mismo.</span></div>`;
-
-/* --- los pasos del proyecto --- */
-const pasosProyecto = R`${CSS}
-<div class="sa2-paso"><b class="n">1</b><b>Apunto qué desayuno y cuánto</b>
-  <span class="f">«2 cucharadas de ColaCao (14 g), 200 ml de leche, 5 galletas». Sin la cantidad no se puede calcular nada.</span></div>
-<div class="sa2-paso"><b class="n">2</b><b>Guardo la etiqueta</b> (o le hago una foto)
-  <span class="f">Me fijo en la columna de <b>100 g</b> o <b>100 ml</b>.</span></div>
-<div class="sa2-paso"><b class="n">3</b><b>Regla de tres</b>: de 100 g a lo que yo tomo</div>
-<div class="sa2-paso"><b class="n">4</b><b>Sumo</b> los tres productos</div>
-<div class="sa2-paso"><b class="n">5</b><b>Otra regla de tres</b>: ¿qué % del día son esos gramos?
-  <span class="f">Y los <b>terrones</b> de azúcar: 1 terrón = 4 g</span></div>
-<div class="sa2-paso"><b class="n">6</b><b>Cartulina</b> y exposición de 2 minutos</div>`;
-
-/* --- mis cuentas --- */
-const cuentas2 = R`${CSS}
-<div class="sa2-paso"><b class="n">4</b><b>Sumo el azúcar del desayuno</b>
-  <span class="f">$9,8 + 9,2 + 6,5 = 25,5$ g de azúcar</span></div>
-<div class="sa2-paso"><b class="n">5</b><b>¿Qué % del día es?</b> Si 90 g de azúcar es el 100 %…
-  ${cuadro("Azúcar (g)", "Porcentaje", ["90","100"], ["25,5","x"])}
-  <span class="f">$x = \dfrac{25,5 \cdot 100}{90} = 28,3... \approx 28\,\%$</span></div>
-<div class="sa2-paso"><b class="n">6</b><b>Los terrones</b> (1 terrón = 4 g)
-  <span class="f">$25,5 : 4 = 6,3... \approx 6$ terrones</span></div>`;
+/* --- LOS PASOS CON EL EJEMPLO (se deja proyectada mientras trabajan) --- */
+const pasos = R`${CSS}<table class="sa2-pe">
+<tr><th></th><th>Lo que hago</th><th>Ejemplo: el azúcar de mi ColaCao</th></tr>
+<tr><td><b class="n">1</b></td><td class="que"><b>Apunto qué tomo y cuánto</b></td>
+  <td>2 cucharadas de ColaCao = <b>14 g</b></td></tr>
+<tr><td><b class="n">2</b></td><td class="que"><b>Busco en la etiqueta</b> la columna de <b>100 g</b> (o 100 ml)</td>
+  <td>En 100 g de ColaCao hay <b>70 g</b> de azúcar</td></tr>
+<tr><td><b class="n">3</b></td><td class="que"><b>Regla de tres:</b> de 100 g a lo que tomo<br><small>más ColaCao → más azúcar: D</small></td>
+  <td><div class="ej">${cuadro("ColaCao (g)", "Azúcar (g)", ["100","70"], ["14","x"])}
+  <span class="f">$\dfrac{100}{14} = \dfrac{70}{x}$</span>
+  <span class="f">$x = \dfrac{14 \cdot 70}{100} = 9,8$ g</span></div></td></tr>
+<tr><td><b class="n">4</b></td><td class="que"><b>Lo mismo con cada producto</b> y <b>sumo</b></td>
+  <td><div class="ej"><span class="f">$9,8 + 9,2 + 6,5 = 25,5$ g</span><small>ColaCao + leche + galletas</small></div></td></tr>
+<tr><td><b class="n">5</b></td><td class="que"><b>Regla de tres:</b> ¿qué % del día es?<br><small>90 g de azúcar es todo el día: el 100 %</small></td>
+  <td><div class="ej">${cuadro("Azúcar (g)", "Porcentaje", ["90","100"], ["25,5","x"])}
+  <span class="f">$\dfrac{90}{25,5} = \dfrac{100}{x}$</span>
+  <span class="f">$x = \dfrac{25,5 \cdot 100}{90} \approx 28\,\%$</span></div></td></tr>
+<tr><td><b class="n">6</b></td><td class="que"><b>Cartulina:</b> tabla, semáforo, terrones y conclusiones</td>
+  <td><div class="ej"><span class="f">28 % → 🟡</span><span class="f">$25,5 : 4 \approx 6$ terrones</span></div></td></tr>
+</table>`;
 
 /* --- mi tabla --- */
 const tabla = R`${CSS}<table class="sa2-mia">
@@ -148,10 +144,7 @@ const tabla = R`${CSS}<table class="sa2-mia">
   <tr><td>Cantidad del día (IR)</td><td>2000</td><td>70</td><td>90</td><td>6</td></tr>
   <tr class="pc"><td>% del día</td><td>17 %</td><td>19 %</td><td>28 %</td><td>9 %</td></tr>
   </tbody></table>
-  <p class="sa2-manot">↑ ¿De dónde sale el 28 %?<br>
-  90 g → 100 % · 25,5 g → x<br>
-  x = 25,5 · 100 : 90 = 28,33…<br>
-  Redondeo: 28,33… ≈ <b>28 %</b></p>`;
+`;
 
 /* --- la cartulina --- */
 function barra(nombre, pc, color){
@@ -211,24 +204,16 @@ TEMA.registrar({
       ]}
     ]},
 
-    { titulo:"🧭 Los pasos del proyecto", cuerpo:[
-      {html:pasosProyecto}
+    { titulo:"🧭 Los pasos, con el ejemplo", cuerpo:[
+      {html:pasos}
     ]},
 
     { titulo:"🏷 Mis tres etiquetas", cuerpo:[
       {html:etiquetas}
     ]},
 
-    { titulo:"🔍 ¿Dónde está el IR en la etiqueta?", cuerpo:[
-      {html:dondeIR}
-    ]},
-
-    { titulo:"🧮 ¿Y cómo se calcula el %IR?", cuerpo:[
-      {cols:[ [{html:comoIR}], [{html:`${ir}<p style="font-size:.88em;margin-top:.4em">Cantidades de <b>todo el día</b> para un adulto medio de 2000 kcal. Son las cantidades con las que comparamos siempre.</p>`}] ]}
-    ]},
-
-    { titulo:"✍️ Sumar y sacar el % del día", cuerpo:[
-      {html:cuentas2}
+    { titulo:"🔍 El IR: lo de todo el día", cuerpo:[
+      {cols:[ [{html:dondeIR}], [{html:`${ir}<p style="font-size:.88em;margin-top:.4em">Las cantidades de <b>todo el día</b> (el 100 %). Con ellas comparamos siempre.</p>`}] ]}
     ]},
 
     { titulo:"📊 Mi tabla del desayuno", cuerpo:[
@@ -242,7 +227,7 @@ TEMA.registrar({
     { titulo:"🚀 ¡Ahora vosotros!", cuerpo:[
       {html:`<div class="sa-fases">
         <div class="casa"><b>🏠 Antes</b><span>Cada uno <b>guarda la etiqueta</b> (o le hace una foto) de lo que desayuna y apunta <b>cuánto toma</b>.</span></div>
-        <div><b>Sesión 1</b><span>Pasos 3 y 4: las <b>reglas de tres</b> de cada producto y la suma.</span></div>
+        <div><b>Sesión 1</b><span>Pasos 1 a 4, con la lámina de los pasos proyectada: las <b>reglas de tres</b> de cada producto y la suma.</span></div>
         <div><b>Sesión 2</b><span>Pasos 5 y 6: el <b>% del día</b>, los terrones y la <b>cartulina</b>.</span></div>
         <div><b>Sesión 3</b><span><b>Exposiciones</b> de 2 minutos.</span></div></div>`},
       {html:`<table class="t"><tr><th>Se evalúa</th><th>Cuenta</th></tr>
