@@ -5,6 +5,7 @@
 const F = EST.F;
 // tabla completa: o.acum → Nᵢ y Fᵢ; o.pacum → % acumulado; o.frac → fᵢ como fracción
 function tf(xs, ns, o={}){
+  if(o.acum) return EST.tablaAcum(xs, ns, {cols:o.cols||["n","N","f","%","F%"], xi:o.xi});
   const N = ns.reduce((a,b)=>a+b,0); let acc = 0;
   const cab = ["$x_i$","$n_i$"].concat(o.acum?["$N_i$"]:[], ["$f_i$"], o.acum?["$F_i$"]:[], ["%"], o.pacum?["% acum."]:[]);
   const filas = xs.map((x,i)=>{ acc += ns[i]; const f = ns[i]/N;
@@ -24,7 +25,7 @@ TEMA.registrar({
     { nivel:"Aplicación", min:7,
       enun:"Personas que viven en 20 viviendas de una calle: 4, 3, 2, 2, 3, 5, 3, 4, 1, 1, 2, 2, 1, 3, 2, 2, 3, 4, 5, 4. Haz la tabla con $n_i$, $N_i$, $f_i$, $F_i$ y %. ¿Cuántas viviendas tienen 3 personas o menos? ¿Qué porcentaje es?",
       pasos:["Cuento cada valor y voy sumando para la $N_i$.", tf([1,2,3,4,5],[3,6,5,4,2],{acum:true}),
-             "3 personas o menos: la $N_i$ del 3 → 14 viviendas.", "La $F_i$ del 3 es 0,7 → 70 %."],
+             "3 personas o menos: la $N_i$ del 3 → 14 viviendas.", "La $F_i$ del 3: 70 %."],
       res:"<b>14 viviendas</b>, el <b>70 %</b>, tienen 3 personas o menos." },
     { nivel:"Aplicación", min:5,
       enun:"Residuo que más tira cada una de 25 familias: orgánico 10, envases 7, papel 5 y vidrio 3. Haz la tabla con $n_i$, $f_i$ y %. ¿Tiene sentido la $N_i$?",
@@ -34,18 +35,21 @@ TEMA.registrar({
     { nivel:"Práctica", min:6,
       enun:"Valoración del transporte público por 40 vecinos: muy mala 4, mala 8, regular 14, buena 10 y muy buena 4. Haz la tabla con $N_i$ y $F_i$. ¿Qué porcentaje la valora «regular» o peor?",
       pasos:["Es <b>ordinal</b> (de peor a mejor): sí se acumula.", tf(["Muy mala","Mala","Regular","Buena","Muy buena"],[4,8,14,10,4],{acum:true}),
-             "«Regular» o peor: la $F_i$ de «regular» es 0,65."],
+             "«Regular» o peor: la $F_i$ de «regular», 65 %."],
       res:"El <b>65 %</b> la valora regular o peor." },
     { nivel:"Práctica", min:6,
       enun:"Calidad del aire en 30 días: muy mala 1, mala 3, regular 5, buena 9 y muy buena 12. Haz la tabla con $f_i$, %, $N_i$ y $F_i$. ¿Qué % de días fue regular o peor? ¿Y buena o mejor?",
       pasos:["Es ordinal: la ordeno de menor a mayor, de peor a mejor calidad.",
-             EST.tabla(["Calidad","$n_i$","$f_i$","%","$N_i$","$F_i$"],[["Muy mala",1,"0,0333","3,33 %",1,"0,0333"],["Mala",3,"0,1","10 %",4,"0,1333"],["Regular",5,"0,1667","16,67 %",9,"0,3"],["Buena",9,"0,3","30 %",18,"0,6"],["Muy buena",12,"0,4","40 %",30,"1"]],["Total",30,"1","100 %","",""]),
-             "«Regular o peor»: la $F_i$ de regular, 0,3 → 30 %",
+             tf(["Muy mala","Mala","Regular","Buena","Muy buena"],[1,3,5,9,12],{acum:true, xi:"Calidad"}),
+             "«Regular o peor»: la $F_i$ de regular, 30 %",
              "«Buena o mejor» es el resto: $100 - 30 = 70\\,\\%$"],
       res:"Regular o peor, el <b>30 %</b>; buena o mejor, el <b>70 %</b>." },
     { nivel:"Práctica", min:6,
       enun:"Días con mala calidad del aire en un mes en 50 ciudades. Completa: $x_i$: 0, 1, 2, 3, 4. $n_i$: 5, ?, ?, 10, ?. %: 10 %, ?, 30 %, 20 %, 10 %.",
-      pasos:["El % que falta: $100 - 10 - 30 - 20 - 10 = 30\\,\\%$", "Cada $n_i$ es su % de 50: $x = 1$: $0,30 \\cdot 50 = 15$ · $x = 2$: $0,30 \\cdot 50 = 15$ · $x = 4$: $0,10 \\cdot 50 = 5$",
+      pasos:["El % que falta es lo que queda hasta 100: $100 - 70 = 30\\,\\%$",
+             "Cada $n_i$ que falta es su % de 50.",
+             EST.tablaZZ(["$x_i$","$n_i$","%"],[["0","5","10 %"],["1","<b style=\"color:#be123c\">$0,30 \\cdot 50 = 15$</b>","<b style=\"color:#be123c\">$100 - 70 = 30$ %</b>"],["2","<b style=\"color:#be123c\">$0,30 \\cdot 50 = 15$</b>","30 %"],["3","10","20 %"],["4","<b style=\"color:#be123c\">$0,10 \\cdot 50 = 5$</b>","10 %"]],["Total","50","100 %"],null,
+               [[[5,2],[1,2]],[[1,2],[1,1]],[[2,2],[2,1]],[[4,2],[4,1]]]),
              "Compruebo: $5 + 15 + 15 + 10 + 5 = 50$ ✓"],
       res:"Faltan $n_i$ 15, 15 y 5, y el 30 %." },
     { nivel:"Problema", min:6,
@@ -61,8 +65,8 @@ TEMA.registrar({
     { nivel:"Problema", min:8,
       enun:"Días a la semana que usan la bici 200 personas. Menos de 1 día: el 35 %. De 1 a 2 días: 45 personas. De 3 a 4 días: $f_i = 0,25$. El resto, 5 o más. Completa la tabla con $n_i$, $f_i$, $N_i$ y $F_i$. ¿Qué % usa la bici 3 días o más?",
       pasos:["Menos de 1: $0,35 \\cdot 200 = 70$. De 3 a 4: $0,25 \\cdot 200 = 50$. 5 o más: $200 - 70 - 45 - 50 = 35$",
-             EST.tabla(["Días","$n_i$","$f_i$","$N_i$","$F_i$"],[["Menos de 1",70,"0,35",70,"0,35"],["1 a 2",45,"0,225",115,"0,575"],["3 a 4",50,"0,25",165,"0,825"],["5 o más",35,"0,175",200,"1"]],["Total",200,"1","",""]),
-             "3 o más es lo que no llega a 2: $1 - 0,575 = 0,425$"],
+             tf(["Menos de 1","1 a 2","3 a 4","5 o más"],[70,45,50,35],{acum:true, xi:"Días"}),
+             "3 o más es lo que queda: $100 - 57,5 = 42,5$ %"],
       res:"El <b>42,5 %</b> usa la bici 3 días o más." }
   ],
 
@@ -81,24 +85,52 @@ TEMA.registrar({
     ]},
     { titulo:"Frecuencias acumuladas", cuerpo:[
       {p:"¿Cuántas calles tienen 2 contenedores <b>o menos</b>? Voy sumando las $n_i$."},
-      {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[2,5,8,3,2], cols:["n","N","F","%a"], frac:true, nombre:"calles",
+      {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[2,5,8,3,2], cols:["n","N","f","%","F%"], nombre:"calles",
         fin:"Fila del 2: 15 calles, el 75 %, tienen 2 o menos. Las otras 5 tienen más de 2."})},
-      {def:["<b>Absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b>: $F_i = \\dfrac{N_i}{N}$; por 100, el % acumulado."], etq:"Definición"},
+      {def:["<b>Absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b> $F_i = \\dfrac{N_i}{N}$; en %, voy sumando los %. Zigzag: de la $n_i$ saco la $N_i$ y del % saco la $F_i$."], etq:"Definición"},
       {aviso:["$N_i = 15$ en el 2 son las calles con 2 <b>o menos</b>, no las que tienen exactamente 2."], etq:"Error típico"}
     ]},
     { titulo:"Acumular con intervalos", cuerpo:[
       {p:"Kilómetros de carril bici en 100 ciudades europeas (ejemplo del manual del concurso). Los datos van en intervalos, de menos a más: se pueden acumular."},
-      {html:EST.tablaFrec({valores:["$[0, 50)$","$[50, 100)$","$[100, +\\infty)$"], ns:[30,40,30], cols:["n","N","F"], xi:"$I_i$ (km)", nombre:"ciudades",
+      {html:EST.tablaFrec({valores:["$[0, 50)$","$[50, 100)$","$[100, +\\infty)$"], ns:[30,40,30], cols:["n","N","f","%","F%"], xi:"$I_i$ (km)", nombre:"ciudades",
         menos:["con menos de 50 km","con menos de 100 km","en total"],
         fin:"El 70 % de las ciudades tiene menos de 100 km de carril bici."})},
       {aviso:["Una variable <b>nominal</b> (tipo de residuo) no se acumula: «hasta papel» no significa nada."], etq:"Cuidado"}
     ]},
-    { titulo:"Tablas con huecos", cuerpo:[
-      {cols:[
-        [{ej:{etq:"Sé el % y $N$", enun:"$N = 40$ calles; el 30 % tiene 1 contenedor.", pasos:["$0,30 \\cdot 40 = 12$"], res:"$n_i = 12$", lineal:true}}],
-        [{ej:{etq:"Sé las $N_i$", enun:"$N_i$: 3, 9, 16 y 20.", pasos:["Lo que sube cada $N_i$: 3, $9 - 3 = 6$, $16 - 9 = 7$, $20 - 16 = 4$"], res:"$n_i$: 3, 6, 7 y 4", lineal:true}}],
-        [{ej:{etq:"Sé $n_i$ y $f_i$", enun:"$n_i = 12$ y $f_i = 0,3$.", pasos:["$f_i = \\dfrac{n_i}{N}$, así que $N = \\dfrac{12}{0,3} = 40$"], res:"$N = 40$", lineal:true}}]
-      ]}
+    { titulo:"Tablas con huecos: los %", cuerpo:[
+      {p:"Hay $N = 60$ calles. Las flechas dicen de qué casillas sale cada hueco."},
+      {html:EST.desliza({cab:["$x_i$","$n_i$","%"],
+        filas:[["0","9","15 %"],["1",["$0,40 \\cdot 60 = 24$",1,"dz-hueco"],"40 %"],["2","21",["$\\frac{21}{60} = 0,35$ → 35 %",2,"dz-hueco"]],["3",["$60 - 54 = 6$",3,"dz-hueco"],["$100 - 90 = 10$ %",4,"dz-hueco"]]],
+        total:["Total","60","100 %"],
+        fl:[[1,[1,2],[1,1]],[2,[2,1],[2,2]],[3,[4,1],[3,1]],[4,[4,2],[3,2]]],
+        pasos:["Faltan cuatro casillas.",
+               "El 40 % de 60: $0,40 \\cdot 60 = 24$",
+               "$\\frac{21}{60} = 0,35$ → 35 %",
+               "Lo que falta para 60: $9 + 24 + 21 = 54$ y $60 - 54 = 6$",
+               "Lo que falta para el 100 %: $15 + 40 + 35 = 90$ y $100 - 90 = 10$ %. Compruebo: $\\frac{6}{60} = 0,1$ ✓"]})}
+    ]},
+    { titulo:"Tablas con huecos: de $N_i$ a $n_i$", cuerpo:[
+      {p:"Solo tengo la $N_i$. Cada $n_i$ es lo que sube la $N_i$ desde la fila de arriba."},
+      {html:EST.desliza({cab:["$x_i$","$N_i$","$n_i$"],
+        filas:[["1","4",["4",1,"dz-hueco"]],["2","11",["$11 - 4 = 7$",2,"dz-hueco"]],["3","19",["$19 - 11 = 8$",3,"dz-hueco"]],["4","25",["$25 - 19 = 6$",4,"dz-hueco"]]],
+        zz:[[1,[[0,1,"d"],[0,2,"i"]]],[2,[[0,1,"d"],[1,1,"d"],[1,2,"i"]]],[3,[[1,1,"d"],[2,1,"d"],[2,2,"i"]]],[4,[[2,1,"d"],[3,1,"d"],[3,2,"i"]]]],
+        pasos:["Faltan las $n_i$.",
+               "La primera es igual: 4.",
+               "De 4 a 11 sube 7: $n_i = 11 - 4 = 7$",
+               "$19 - 11 = 8$",
+               "$25 - 19 = 6$. Compruebo: $4 + 7 + 8 + 6 = 25$ ✓"]})}
+    ]},
+    { titulo:"Tablas con huecos: el total $N$", cuerpo:[
+      {p:"No sé cuántos datos hay. Con una fila que tenga $n_i$ y $f_i$ lo saco: $f_i = \\dfrac{n_i}{N}$, así que $N = \\dfrac{n_i}{f_i}$."},
+      {html:EST.desliza({cab:["$x_i$","$n_i$","$f_i$"],
+        filas:[["1",["$0,25 \\cdot 40 = 10$",2,"dz-hueco"],"0,25"],["2",["12",0,"",[1]],["0,3",0,"",[1]]],["3",["$40 - 22 = 18$",3,"dz-hueco"],["$\\frac{18}{40} = 0,45$",4,"dz-hueco"]]],
+        total:["Total",["$\\frac{12}{0,3} = 40$",1,"dz-hueco"],"1"],
+        fl:[[2,[0,2],[0,1]],[3,[3,1],[2,1]],[4,[2,1],[2,2]]],
+        pasos:["Faltan $N$, dos $n_i$ y una $f_i$.",
+               "La fila del 2 tiene $n_i$ y $f_i$: $N = \\frac{12}{0,3} = 40$",
+               "$n_i = f_i \\cdot N$: $0,25 \\cdot 40 = 10$",
+               "Lo que falta para 40: $10 + 12 = 22$ y $40 - 22 = 18$",
+               "$f_i = \\frac{18}{40} = 0,45$. Compruebo: $0,25 + 0,3 + 0,45 = 1$ ✓"]})}
     ]},
     { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["$n_i$: cuántas veces sale. $f_i = \\dfrac{n_i}{N}$. % $= f_i \\cdot 100$.",
