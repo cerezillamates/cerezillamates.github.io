@@ -96,7 +96,7 @@ TEMA.registrar({
                "Suman 63.",
                "Varianza: $\\sigma^2 = \\frac{63}{20} - 1,45^2 = 3,15 - 2,1025 = 1,0475$",
                "$\\sigma = \\sqrt{1,0475} \\approx 1,02$ coches: los datos se separan de la media, de media, 1 coche."]})},
-      {formula:"\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2 \\qquad \\sigma = \\sqrt{\\sigma^2}"}
+      {aviso:["Se eleva al cuadrado solo $x_i$ y después se multiplica por $n_i$: no $(x_i \\cdot n_i)^2$.","No olvides restar $\\bar{x}^2$."], etq:"Error típico"}
     ]},
     { titulo:"La varianza con datos sueltos", cuerpo:[
       {p:"Sin tabla, se puede hacer como dice la definición: lo que se separa cada dato de la media, al cuadrado, y la media de esos cuadrados."},
@@ -134,12 +134,7 @@ TEMA.registrar({
       {def:["Si sumo un número a todos los datos, la media sube ese número y $\\sigma$ <b>no cambia</b>: los datos se mueven juntos.", "Si multiplico todos por un número, la media y $\\sigma$ <b>se multiplican</b> por él."], etq:"Propiedad"},
       {html:EST.tabla(["Agua (m³)","$\\bar{x}$","$\\sigma$"],[["2, 4, 6, 8","5","2,24"],["7, 9, 11, 13 (+5)","10","2,24"],["6, 12, 18, 24 (·3)","15","6,71"]])}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Elevar al cuadrado $x_i \\cdot n_i$</b>: se eleva solo $x_i$ y después se multiplica por $n_i$."], etq:"Error 1"},
-      {aviso:["<b>Olvidar restar $\\bar{x}^2$</b> en la varianza."], etq:"Error 2"},
-      {aviso:["<b>Usar $s_x$ en la calculadora</b>: la nuestra es $\\sigma_x$."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Rango: mayor − menor.", "Varianza: $\\sigma^2 = \\dfrac{\\sum x_i^2 \\cdot n_i}{N} - \\bar{x}^2$. Desviación típica: $\\sigma = \\sqrt{\\sigma^2}$.",
         "$CV = \\dfrac{\\sigma}{\\bar{x}}$: menos del 30 %, dispersión pequeña. Menor CV, más regular.", "Sumar a todos: $\\sigma$ igual. Multiplicar: $\\sigma$ se multiplica."]}]},
       {estudio:[

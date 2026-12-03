@@ -82,7 +82,8 @@ TEMA.registrar({
       {p:"¿Cuántas calles tienen 2 contenedores <b>o menos</b>? Voy sumando las $n_i$."},
       {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[2,5,8,3,2], cols:["n","N","F","%a"], frac:true, nombre:"calles",
         fin:"Fila del 2: 15 calles, el 75 %, tienen 2 o menos. Las otras 5 tienen más de 2."})},
-      {def:["<b>Absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b>: $F_i = \\dfrac{N_i}{N}$; por 100, el % acumulado."], etq:"Definición"}
+      {def:["<b>Absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b>: $F_i = \\dfrac{N_i}{N}$; por 100, el % acumulado."], etq:"Definición"},
+      {aviso:["$N_i = 15$ en el 2 son las calles con 2 <b>o menos</b>, no las que tienen exactamente 2."], etq:"Error típico"}
     ]},
     { titulo:"Con una variable cualitativa", cuerpo:[
       {p:"Red de carril bici en 100 ciudades europeas (ejemplo del manual del concurso). Va de menos a más: se puede acumular."},
@@ -97,12 +98,7 @@ TEMA.registrar({
         [{ej:{etq:"Sé $n_i$ y $f_i$", enun:"$n_i = 12$ y $f_i = 0,3$.", pasos:["$f_i = \\dfrac{n_i}{N}$, así que $N = \\dfrac{12}{0,3} = 40$"], res:"$N = 40$", lineal:true}}]
       ]}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Olvidar un dato al contar</b>: tacha cada dato y comprueba que las $n_i$ suman $N$."], etq:"Error 1"},
-      {aviso:["<b>Acumular un cualitativo nominal</b>: «hasta envases» no significa nada."], etq:"Error 2"},
-      {aviso:["<b>Leer la $N_i$ como «exactamente»</b>: $N_i = 15$ en el 2 son las calles con 2 <b>o menos</b>, no las que tienen 2."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["$n_i$: cuántas veces sale. $f_i = \\dfrac{n_i}{N}$. % $= f_i \\cdot 100$.",
         "$N_i$: datos menores o iguales que $x_i$ (voy sumando). $F_i = \\dfrac{N_i}{N}$.",
         "Las $n_i$ suman $N$; las $f_i$, 1; los %, 100. La última $N_i$ es $N$ y la última $F_i$, 1.",

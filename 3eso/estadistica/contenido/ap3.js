@@ -70,7 +70,7 @@ TEMA.registrar({
 
   laminas: [
     { portada:true, cuerpo:[] },
-    { titulo:"¿Qué gráfico elijo?", cuerpo:[ {p:"Depende del tipo de variable y de lo que quiero enseñar."}, {html:elige} ]},
+    { titulo:"¿Qué gráfico elijo?", cuerpo:[  {html:elige} ]},
     { titulo:"Diagrama de barras y polígono", cuerpo:[
       {cols:[
         [{def:["Una barra para cada valor, <b>separadas</b>. La altura de cada barra es su $n_i$.", "El <b>polígono de frecuencias</b> une las puntas de las barras."], etq:"Definición"},
@@ -112,11 +112,10 @@ TEMA.registrar({
       ]}
     ]},
     { titulo:"Más gráficos del concurso", cuerpo:[
-      {def:["<b>Gráfico dinámico</b>: se mueve o se puede filtrar; enseña cómo cambian los datos con el tiempo (por ejemplo, las emisiones de CO₂ año a año).",
-            "<b>Mapa con línea de tiempo</b>: un mapa que cambia con los años; dice qué pasó, dónde y cuándo.",
-            "<b>Polígonos para comparar</b>: dos polígonos en el mismo gráfico (por ejemplo, el tiempo hasta el trabajo en 2012 y en 2022) se comparan mejor que dos histogramas.",
-            "<b>Cajas para comparar</b>: dos cajas una al lado de la otra comparan la contaminación de dos ciudades."], etq:"Definición"},
-      {p:"Se hacen con programas como Datawrapper, Tableau o GeoGebra (mira el trabajo final)."}
+      {lista:["<b>Gráfico dinámico</b>: se mueve con el tiempo (las emisiones de CO₂ año a año).",
+              "<b>Mapa con línea de tiempo</b>: qué pasó, dónde y cuándo.",
+              "<b>Dos polígonos</b> o <b>dos cajas</b> juntos: para comparar dos grupos o dos años."]},
+      {p:"Se hacen con Datawrapper, Tableau o GeoGebra."}
     ]},
     { titulo:"Leer datos reales: la vivienda en España", cuerpo:[
       {p:"Datos del manual del concurso (INE). Viviendas principales (donde vive alguien todo el año) y no principales (segundas residencias y vacías), en millones."},
@@ -132,7 +131,6 @@ TEMA.registrar({
       {def:["Un <b>índice base 100</b> compara cada año con uno de partida: un índice 138 quiere decir un 38 % más que el año base."], etq:"Definición"},
       {ej:{enun:"Viviendas principales en España, índice con base 2001 = 100: en 2011 vale 128 y en 2025, 138.",
         pasos:["De 2001 a 2011 sube 28 puntos; de 2011 a 2025, solo 10.", "La mayor parte del aumento de estos 25 años fue en la primera década."], res:"Crecimiento rápido hasta 2011 y lento después.", lineal:true}},
-      {p:"Viviendas no principales en 2025: Ávila 57 %, Teruel 55 %, Soria y Zamora 52 %; en el otro extremo, Bizkaia 9 % y Madrid 12 %. Con porcentajes se comparan provincias de tamaños muy distintos."}
     ]},
     { titulo:"Gráficos que engañan", cuerpo:[
       {cols:[
@@ -141,12 +139,7 @@ TEMA.registrar({
       ]},
       {aviso:["Mira siempre dónde empieza el eje vertical antes de sacar conclusiones."], etq:"Cuidado"}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Barras pegadas en un diagrama de barras</b>, o separadas en un histograma."], etq:"Error 1"},
-      {aviso:["<b>Sectores con una variable que no reparte un total</b> (la temperatura de cada hora): se usa un polígono."], etq:"Error 2"},
-      {aviso:["<b>Olvidar el título y el nombre de los ejes.</b>"], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Cualitativa: barras o sectores. Discreta: barras y polígono. Intervalos: histograma.",
         "Ángulo del sector: $\\dfrac{n_i}{N} \\cdot 360°$. Los ángulos suman 360°.",
         "La altura de cada barra es su $n_i$.",

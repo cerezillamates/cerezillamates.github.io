@@ -112,12 +112,7 @@ TEMA.registrar({
         [`<a href="https://ourworldindata.org/grapher/average-exposure-pm25-pollution" target="_blank" rel="noopener">Banco Mundial (en Our World in Data)</a>`,"Contaminación del aire (partículas PM2,5) por países"],
         [`<a href="https://unstats.un.org/sdgs/dataportal" target="_blank" rel="noopener">Naciones Unidas</a>`,"Espacio público abierto en ciudades de todo el mundo"]], null, "tw")}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Olvidar el =</b>: sin él, la hoja escribe el texto y no calcula."], etq:"Error 1"},
-      {aviso:["<b>Arrastrar sin $</b>: los datos se mueven y las cuentas salen mal."], etq:"Error 2"},
-      {aviso:["<b>Decimales con punto</b>: 12.5 no es un número para la hoja en español."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Un dato en cada fila. Fórmulas con =.",
         "PROMEDIO, MEDIANA, MODA, MAX − MIN y CONTAR.",
         "CONTAR.SI con $ para la tabla de frecuencias.",
