@@ -4,6 +4,7 @@
 (function(){
 const F = EST.F;
 function tf(xs, ns, o={}){
+  if(o.acum) return EST.tablaAcum(xs, ns, {cols:o.cols||["n","N","f","%","F%"], xi:o.xi});
   const N = ns.reduce((a,b)=>a+b,0); let acc = 0;
   const cab = ["$x_i$","$n_i$"].concat(o.acum?["$N_i$"]:[], ["$f_i$"], o.acum?["$F_i$"]:[], ["%"]);
   const filas = xs.map((x,i)=>{ acc += ns[i]; const f = ns[i]/N;
@@ -25,13 +26,13 @@ TEMA.registrar({
       res:"Andando 44 %, autobús 28 %, coche 20 % y bici 8 %." },
     { nivel:"Aplicación", min:6,
       enun:"Veces que 24 alumnos han ido al parque esta semana: 2, 3, 1, 0, 2, 2, 4, 1, 3, 2, 1, 2, 0, 3, 2, 1, 2, 5, 1, 2, 3, 2, 1, 0. Haz la tabla con $n_i$, $N_i$, $f_i$ y %.",
-      pasos:["Los valores son números: se pueden ordenar y <b>sí</b> se acumula.", tf([0,1,2,3,4,5],[3,6,9,4,1,1],{acum:true})],
+      pasos:["Los valores son números: se pueden ordenar y <b>sí</b> se acumula.", tf([0,1,2,3,4,5],[3,6,9,4,1,1],{acum:true, cols:["n","N","f","%"]})],
       res:"La última $N_i$ es 24 ✓. Lo más frecuente es ir 2 veces (37,5 %)." },
     { nivel:"Práctica", min:6,
       enun:"Opinión de 40 vecinos sobre la limpieza de las calles: mal 6, regular 14, bien 15 y muy bien 5. Haz la tabla con $N_i$. ¿Cuántos vecinos opinan «regular» o peor? ¿Qué porcentaje es?",
       pasos:["Es cualitativa <b>ordinal</b> (de peor a mejor): sí se acumula.",
              tf(["Mal","Regular","Bien","Muy bien"],[6,14,15,5],{acum:true}),
-             "«Regular» o peor: miro la fila de «regular»: $N_i = 20$ vecinos y $F_i = 0,5$ → 50 %."],
+             "«Regular» o peor: miro la fila de «regular»: $N_i = 20$ vecinos y $F_i$ = 50 %."],
       res:"<b>20 vecinos</b> opinan «regular» o peor: el <b>50 %</b>." },
     { nivel:"Práctica", min:6,
       enun:"Contenedores llenos que encuentra el camión de la basura en 16 calles: 1, 0, 2, 1, 3, 1, 0, 2, 1, 1, 2, 0, 1, 2, 4, 1. Haz la tabla con $n_i$, $f_i$ y %. ¿Qué % de calles tiene más de 1 contenedor lleno?",
@@ -62,7 +63,7 @@ TEMA.registrar({
       enun:"Encuesta a 80 vecinos sobre el ruido de su calle: poco, normal, mucho o muchísimo. «Poco» es el 15 %; «normal» lo dicen 28 vecinos; «mucho» tiene $f_i = 0,3$ y el resto dice «muchísimo». Haz la tabla con $n_i$, $f_i$, % y $N_i$. ¿Cuántos vecinos notan un ruido normal o menos?",
       pasos:["Poco: el 15 % de 80 $= 0,15 \\cdot 80 = 12$ vecinos",
              "Mucho: $0,3 \\cdot 80 = 24$ vecinos. Muchísimo: $80 - 12 - 28 - 24 = 16$",
-             EST.tabla(["Ruido","$n_i$","$f_i$","%","$N_i$"],[["Poco",12,"0,15","15 %",12],["Normal",28,"$\\frac{28}{80} = 0,35$","35 %",40],["Mucho",24,"0,3","30 %",64],["Muchísimo",16,"$\\frac{16}{80} = 0,2$","20 %",80]],["Total",80,"1","100 %",""]),
+             tf(["Poco","Normal","Mucho","Muchísimo"],[12,28,24,16],{acum:true, xi:"Ruido", cols:["n","N","f","%"]}),
              "Tiene orden: se acumula. «Normal o menos»: la $N_i$ de «normal», 40."],
       res:"<b>40 vecinos</b>, la mitad, notan un ruido normal o menos." }
   ],
@@ -92,23 +93,38 @@ TEMA.registrar({
     ]},
     { titulo:"Frecuencias acumuladas", cuerpo:[
       {p:"¿Cuántas calles tienen 2 árboles <b>o menos</b>? Para eso se acumula: voy sumando."},
-      {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[3,6,7,3,1], cols:["n","N","F"], frac:true, nombre:"calles",
+      {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[3,6,7,3,1], cols:["n","N","f","%","F%"], nombre:"calles",
         fin:"Fila del 2: 16 calles, el 80 %, tienen 2 árboles o menos. Las otras 4 tienen más."})},
-      {def:["<b>Frecuencia absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b>: $F_i = \\dfrac{N_i}{N}$."], etq:"Definición"}
+      {def:["<b>Frecuencia absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b> $F_i$: la parte de los datos con valor menor o igual que $x_i$; en %, voy sumando los %. Zigzag: de la $n_i$ saco la $N_i$ y del % saco la $F_i$."], etq:"Definición"}
     ]},
     { titulo:"Acumular con palabras", cuerpo:[
       {p:"Opinión de 20 vecinos sobre el parque. Las palabras tienen orden, de peor a mejor: se puede acumular."},
-      {html:EST.tablaFrec({valores:["Mal","Regular","Bien","Muy bien"], ns:[2,6,8,4], cols:["n","N","F"], xi:"Opinión", nombre:"vecinos",
+      {html:EST.tablaFrec({valores:["Mal","Regular","Bien","Muy bien"], ns:[2,6,8,4], cols:["n","N","f","%","F%"], xi:"Opinión", nombre:"vecinos",
         fin:"El 40 % opina «regular» o peor."})},
       {aviso:["Con el transporte no se acumula: «hasta autobús» no significa nada."], etq:"Cuidado"}
     ]},
-    { titulo:"Tablas con huecos", cuerpo:[
-      {cols:[
-        [{ej:{enun:"Hay $N = 50$ datos y el valor 1 tiene el 30 %. ¿Cuál es su $n_i$?",
-          pasos:["El 30 % de 50: $0,30 \\cdot 50 = 15$"], res:"$n_i = 15$", lineal:true}}],
-        [{ej:{enun:"Las $N_i$ son 3, 9, 16 y 20. ¿Cuáles son las $n_i$?",
-          pasos:["Cada $n_i$ es lo que sube la $N_i$: 3, $9 - 3 = 6$, $16 - 9 = 7$, $20 - 16 = 4$"], res:"3, 6, 7 y 4", lineal:true}}]
-      ]}
+    { titulo:"Tablas con huecos: los %", cuerpo:[
+      {p:"Hay $N = 40$ datos. Las flechas dicen qué cuenta hago para rellenar cada hueco."},
+      {html:EST.desliza({cab:["$x_i$","$n_i$","%"],
+        filas:[["0","8","20 %"],["1",["$0,35 \\cdot 40 = 14$",1,"dz-hueco"],"35 %"],["2","12",["$\\frac{12}{40} = 0,3$ → 30 %",2,"dz-hueco"]],["3",["$40 - 34 = 6$",3,"dz-hueco"],["$100 - 85 = 15$ %",4,"dz-hueco"]]],
+        total:["Total","40","100 %"],
+        fl:[[1,[1,2],[1,1]],[2,[2,1],[2,2]],[3,[4,1],[3,1]],[4,[4,2],[3,2]]],
+        pasos:["Faltan cuatro casillas.",
+               "El 35 % de 40: $0,35 \\cdot 40 = 14$",
+               "$\\frac{12}{40} = 0,3$ → 30 %",
+               "Lo que falta para llegar a 40: $8 + 14 + 12 = 34$ y $40 - 34 = 6$",
+               "Lo que falta para el 100 %: $20 + 35 + 30 = 85$ y $100 - 85 = 15$ %. Compruebo: $\\frac{6}{40} = 0,15$ ✓"]})}
+    ]},
+    { titulo:"Tablas con huecos: de $N_i$ a $n_i$", cuerpo:[
+      {p:"Solo tengo la $N_i$. Cada $n_i$ es lo que sube la $N_i$ desde la fila de arriba."},
+      {html:EST.desliza({cab:["$x_i$","$N_i$","$n_i$"],
+        filas:[["0","3",["3",1,"dz-hueco"]],["1","9",["$9 - 3 = 6$",2,"dz-hueco"]],["2","16",["$16 - 9 = 7$",3,"dz-hueco"]],["3","20",["$20 - 16 = 4$",4,"dz-hueco"]]],
+        zz:[[1,[[0,1,"d"],[0,2,"i"]]],[2,[[0,1,"d"],[1,1,"d"],[1,2,"i"]]],[3,[[1,1,"d"],[2,1,"d"],[2,2,"i"]]],[4,[[2,1,"d"],[3,1,"d"],[3,2,"i"]]]],
+        pasos:["Faltan las $n_i$.",
+               "La primera es igual: 3.",
+               "De 3 a 9 sube 6: $n_i = 9 - 3 = 6$",
+               "$16 - 9 = 7$",
+               "$20 - 16 = 4$. Compruebo: $3 + 6 + 7 + 4 = 20$ ✓"]})}
     ]},
     { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["$n_i$: cuántas veces sale. $f_i = \\dfrac{n_i}{N}$. % $= f_i \\cdot 100$.",
