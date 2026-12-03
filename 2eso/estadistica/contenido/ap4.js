@@ -125,7 +125,8 @@ TEMA.registrar({
                "$N = 20$ es par: busco los lugares 10.º y 11.º. Hasta el 1 llego al 9; hasta el 2, al 16. Los dos están en el 2: <b>$Me = 2$</b>.",
                "<b>Moda</b>: la $n_i$ más grande es 7, la del 2: $Mo = 2$.",
                "Media 1,65, mediana 2 y moda 2 árboles."]})},
-      {formula:"\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}"}
+      {formula:"\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{N}"},
+      {aviso:["Se divide entre $N$, el total de datos, no entre el número de filas.", "La moda es el valor (2 árboles), no las veces que sale (7)."], etq:"Error típico"}
     ]},
     { titulo:"El dato que falta", cuerpo:[
       {def:["Media · $N$ = suma de todos los datos. Calculo la suma que necesito y le resto la que ya tengo."], etq:"Método"},
@@ -133,12 +134,7 @@ TEMA.registrar({
         pasos:["Con 5 semanas y media 7, la suma tiene que ser $7 \\cdot 5 = 35$ kg.", "Ya lleva $6 + 7 + 5 + 8 = 26$ kg.", "Le faltan $35 - 26 = 9$ kg."],
         res:"Tiene que reciclar 9 kg.", lineal:true}}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Calcular la mediana sin ordenar</b>: el del centro de la lista desordenada no es la mediana."], etq:"Error 1"},
-      {aviso:["<b>En una tabla, dividir entre el número de filas</b>: se divide entre $N$, el total de datos."], etq:"Error 2"},
-      {aviso:["<b>Dar como moda la frecuencia</b>: la moda es el dato (2 árboles), no cuántas veces sale (7)."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Media: sumo todos y divido entre $N$. Con tabla, $\\dfrac{\\sum x_i \\cdot n_i}{N}$.",
         "Mediana: ordeno. $N$ impar: el del centro. $N$ par: la media de los dos del centro.",
         "Moda: el que más se repite. Con palabras, solo hay moda.",

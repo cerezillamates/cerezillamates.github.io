@@ -2,6 +2,9 @@
    Todo en el contexto del ODS 11 (ciudades y comunidades sostenibles). Rehecho el 1-dic-2026: una idea por pantalla,
    definición + ejemplo, sin tarjetas de frases sueltas. */
 (function(){
+const puntos = (()=>{ let g = ""; for(let k=0;k<40;k++){ const x = 16 + (k%10)*26, y = 16 + Math.floor(k/10)*30, m = [2,15,27,34].includes(k);
+  g += `<circle cx="${x}" cy="${y-5}" r="5" style="fill:${m?"#be123c":"#94a3b8"}"/><rect x="${x-7}" y="${y+1}" width="14" height="11" rx="5" style="fill:${m?"#be123c":"#94a3b8"}"/>`; }
+  return `<svg viewBox="0 0 270 150" style="width:100%;max-width:17em;display:block;margin:auto;font-family:var(--f-b)">${g}<text x="135" y="144" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--muted)">cada muñeco = 15 alumnos</text></svg>`; })();
 const arbol = `<div class="est-arbol">
   <div class="ea-q">¿Se responde con un <b>número</b> que cuenta o mide algo?</div>
   <div class="ea-ramas">
@@ -69,11 +72,12 @@ TEMA.registrar({
   laminas: [
     { portada:true, cuerpo:[] },
     { titulo:"Población y muestra", cuerpo:[
-      {def:["<b>Población</b>: todos los individuos que queremos estudiar.", "<b>Muestra</b>: la parte de la población que estudiamos de verdad.", "<b>Individuo</b>: cada uno de ellos.",
-            "<b>Carácter</b> (o variable): lo que estudiamos de cada individuo."], etq:"Definición"},
-      {ej:{enun:"El Ayuntamiento quiere saber cuánto tardan en llegar al instituto sus 600 alumnos. Pregunta a 60.",
-        pasos:["Población: los 600 alumnos.", "Muestra: los 60 a los que pregunta.", "Individuo: cada alumno. Carácter: los minutos que tarda."], res:"Se estudia a 60 para saber cómo son los 600.", lineal:true}},
-      {p:"Si estudiamos a toda la población, es un <b>censo</b>. Se hace cuando son pocos; si son muchos, se usa una muestra."}
+      {p:"Queremos saber cuánto tardan en llegar al instituto sus 600 alumnos. Preguntamos a 60."},
+      {cols:[
+        [{html:puntos}],
+        [{html:`<p><span class="boc">Población: <b>los 600 alumnos</b></span></p><p><span class="boc" style="border-color:#be123c;background:#ffe4e6;color:#9f1239">Muestra: <b>los 60</b> a los que preguntamos</span></p><p><span class="boc" style="border-color:#94a3b8;background:#f1f5f9;color:#334155">Individuo: <b>cada alumno</b>. Carácter: <b>los minutos</b> que tarda</span></p>`}]
+      ], cols2:true},
+      {p:"Si se estudia a toda la población, es un <b>censo</b>: se hace cuando son pocos."}
     ]},
     { titulo:"Parámetro y estadístico", cuerpo:[
       {def:["<b>Parámetro</b>: un número que resume a toda la población.", "<b>Estadístico</b>: el mismo número calculado con la muestra. Sirve para estimar el parámetro."], etq:"Definición"},
@@ -89,23 +93,22 @@ TEMA.registrar({
         [{ej:{etq:"Independientes", enun:"Color de los autobuses y m² de zona verde de la ciudad.", pasos:["Uno no tiene nada que ver con el otro."], res:"No están relacionadas.", lineal:true}}]
       ]}
     ]},
-    { titulo:"Tipos de carácter", cuerpo:[
-      {html:arbol},
-      {p:"Que la respuesta sea un número no basta: el número de la línea de autobús o el código postal son nombres, y por eso son cualitativos."}
-    ]},
     { titulo:"Clasificamos datos del ODS 11", cuerpo:[
-      {ej:{enun:"Medio de transporte, número de líneas de autobús de tu calle, minutos de espera en la parada, nivel de contaminación (bajo, medio, alto), metros cuadrados de zona verde por habitante.",
-        pasos:["Medio de transporte: palabras sin orden → <b>cualitativo nominal</b>.", "Nivel de contaminación: palabras con orden → <b>cualitativo ordinal</b>.",
-               "Líneas de autobús: se cuentan → <b>cuantitativo discreto</b>.", "Minutos de espera y m² de zona verde: se miden → <b>cuantitativo continuo</b>."],
-        res:"Un carácter de cada tipo, y dos continuos."}}
+      {html:EST.desliza({cab:["Carácter","Un dato","Tipo"],
+        filas:[["Medio de transporte","bus",["cualitativo <b>nominal</b>",1]],
+               ["Nivel de contaminación","medio",["cualitativo <b>ordinal</b>",2]],
+               ["Líneas de autobús de tu calle","3",["cuantitativo <b>discreto</b>",3]],
+               ["Minutos de espera en la parada","6,5",["cuantitativo <b>continuo</b>",4]],
+               ["Número de la línea de autobús","27",["cualitativo <b>nominal</b>",5]]],
+        pasos:["Me pregunto: ¿palabra o número? Si es número, ¿se cuenta o se mide?",
+               "Palabra sin orden.",
+               "Palabra con orden: bajo, medio, alto.",
+               "Número que se cuenta: 0, 1, 2…",
+               "Número que se mide: puede tener decimales. Aunque lo apuntemos sin decimales, sigue siendo continuo.",
+               "Es un número, pero es un <b>nombre</b>: no tiene sentido sumar líneas. Cualitativo."]})}
     ]},
-    { titulo:"Cuantitativos y cualitativos se completan", cuerpo:[
-      {p:"Para estudiar el autobús del pueblo hacen falta los dos tipos de datos."},
-      {cols:[
-        [{def:["Cuántos autobuses pasan al día, cuántos minutos se espera, cuántos viajeros lleva cada línea.","Sirven para <b>medir y comparar</b>."], etq:"Cuantitativos"}],
-        [{def:["Qué opinan los viajeros, si el autobús es cómodo, si las paradas son accesibles.","Sirven para saber <b>cómo lo vive la gente</b>."], etq:"Cualitativos"}]
-      ]},
-      {p:"Con solo números no sabemos qué siente la gente; con solo opiniones no podemos medir. En el trabajo final, recoged de los dos."}
+    { titulo:"Tipos de carácter", cuerpo:[
+      {html:arbol}
     ]},
     { titulo:"¿Es representativa la muestra?", cuerpo:[
       {def:["Una muestra es <b>representativa</b> si se parece a la población: elegida <b>al azar</b> y con individuos de <b>todos los grupos</b>. Si no, tiene <b>sesgo</b>."], etq:"Definición"},
@@ -114,12 +117,7 @@ TEMA.registrar({
         [{ej:{etq:"Bien elegida", enun:"Para saber cuánto tardan en llegar los alumnos, sorteamos 5 de cada curso.", pasos:["Hay alumnos de todos los cursos, elegidos al azar."], res:"Sí es representativa.", lineal:true}}]
       ]}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Confundir población y muestra</b>: la muestra es solo la parte que estudiamos."], etq:"Error 1"},
-      {aviso:["<b>Llamar cuantitativo a todo lo que lleva números</b>: la línea 7 del autobús o el código postal son cualitativos."], etq:"Error 2"},
-      {aviso:["<b>Llamar discreto a lo que redondeamos</b>: los minutos o la temperatura se miden; son continuos aunque los apuntemos sin decimales."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Población: todos. Muestra: la parte que estudiamos. Censo: estudiar a todos.",
         "Cualitativo: palabras; ordinal si tienen orden, nominal si no.",
         "Cuantitativo: discreto si se cuenta, continuo si se mide.",

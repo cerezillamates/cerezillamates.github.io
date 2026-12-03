@@ -74,20 +74,18 @@ TEMA.registrar({
     { titulo:"CASIO: la antigua (fx-570 / 991 SP X II)", cuerpo:[ {html:antigua} ]},
     { titulo:"Qué significa cada letra", cuerpo:[
       {html:letras},
-      {aviso:["El <b>CV no aparece</b>: se calcula a mano, $CV = \\dfrac{\\sigma}{\\bar{x}}$."], etq:"Cuidado"}
+      {aviso:["El <b>CV no aparece</b>: se calcula a mano, $CV = \\dfrac{\\sigma}{\\bar{x}}$."], etq:"Cuidado"},
+      {aviso:["$Q_1$ y $Q_3$ de la calculadora (y CUARTIL.INC de Excel) usan otro método y a veces dan otro número. En clase y en el trabajo, el nuestro."], etq:"Cuidado"}
     ]},
     { titulo:"Un ejemplo entero", cuerpo:[
       {ej:{enun:"Minutos de 10 alumnos: 5, 5, 8, 10, 10, 10, 12, 15, 20, 25.",
         pasos:["$n = 10$, $\\bar{x} = 12$, $\\sigma_x \\approx 6,07$", "mín 5, $Q_1 = 8$, Med 10, $Q_3 = 15$, máx 25", "$CV = \\dfrac{6,07}{12} \\approx 0,51$", EST.caja(5,8,10,15,25,{titulo:"minutos"})],
         res:"La mitad tarda 10 minutos o menos; el 25 % que peor lo tiene, más de 15."}}
     ]},
-    { titulo:"Los cuartiles: nuestro método", cuerpo:[
-      {prop:["Lugar $N \\cdot 0,25$ (o $N \\cdot 0,75$). Si sale entero, media de ese dato y el siguiente; si no, subo al lugar siguiente."], etq:"Método de clase"},
-      {p:"La calculadora y CUARTIL.INC de Excel usan otros criterios y a veces dan otro número. No está mal, pero en clase y en el trabajo usamos el nuestro. La plantilla de Excel del concurso ya lo lleva."}
-    ]},
     { titulo:"Excel: las fórmulas", cuerpo:[
       {html:excel},
-      {p:"Siempre empiezan por =. A2:A31 es «desde A2 hasta A31». Decimales con coma."}
+      {p:"Siempre empiezan por =. A2:A31 es «desde A2 hasta A31». Decimales con coma."},
+      {aviso:["Piensa si el resultado tiene sentido: una media de 400 minutos para ir al instituto es un dato mal escrito o un rango que se ha dejado datos fuera."], etq:"Error típico"}
     ]},
     { titulo:"Excel: la tabla y el gráfico", cuerpo:[
       {html:pasos([["La columna de los valores","Escribe los valores distintos y al lado "+X("=CONTAR.SI(…)")+": esa es la $n_i$."],
@@ -100,13 +98,7 @@ TEMA.registrar({
       {html:EST.tabla(["Quiero…","Escribo…"],[["la media","<code>media(A2:A21)</code>"],["la media con frecuencias","<code>media(A2:A6, B2:B6)</code>"],["la mediana","<code>mediana(A2:A21)</code>"],["nuestra σ (de la población)","<code>de(A2:A21)</code>"]], null, "tw")},
       {aviso:["<code>demuestral</code> es la $s$ (divide entre $N - 1$) y <code>q1</code>, <code>q3</code> usan otro método: en clase, $\\sigma$ con <code>de</code> y los cuartiles con nuestro método."], etq:"Cuidado"}
     ]},
-    { titulo:"Errores que se repiten", cuerpo:[
-      {aviso:["Decimales con <b>punto</b>: en Excel en español van con coma (12,5)."], etq:"Error 1"},
-      {aviso:["<b>DESVEST</b> en vez de <b>DESVESTP</b>, o $s_x$ en vez de $\\sigma_x$."], etq:"Error 2"},
-      {aviso:["<b>Olvidar el =</b> o dejar fuera del rango los últimos datos."], etq:"Error 3"},
-      {aviso:["<b>Fiarse sin pensar</b>: una media de 400 minutos para ir al instituto es un dato mal escrito."], etq:"Error 4"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Calculadora: Estadística → 1-Variable (con Frec si hay tabla).", "Nuestra desviación: $\\sigma_x$ en la calculadora y DESVESTP en Excel.", "El CV, a mano. Los cuartiles, con el método de clase."]}]},
       {estudio:[
         {comp:{q:"En la calculadora, nuestra desviación típica es…", opciones:["σx","sx"], ok:0, explic:"$\\sigma_x$ es la de la población, la de 3.º.", pista:"La de la letra griega."}},

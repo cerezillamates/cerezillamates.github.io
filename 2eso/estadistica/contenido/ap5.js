@@ -64,14 +64,15 @@ TEMA.registrar({
       {p:"La media dice dónde está el centro. El rango dice cuánto se separan los datos."},
       {formula:"\\text{Rango} = \\text{dato mayor} - \\text{dato menor}"},
       {ej:{enun:"Días con mala calidad del aire en 16 ciudades. El menor es 1 y el mayor es 20.",
-        pasos:["$20 - 1 = 19$"], res:"Rango: 19 días."}}
+        pasos:["$20 - 1 = 19$"], res:"Rango: 19 días."}},
+      {aviso:["El rango es un número, 19. No se dice «de 1 a 20»."], etq:"Error típico"}
     ]},
     { titulo:"Misma media, distinto reparto", cuerpo:[
       {cols:[
         [{html:EST.barras(["L","M","X","J","V"],[20,21,22,21,21],{eje:"°C", titulo:"Pueblo A", color:"#15803d"})}, {p:"Media 21 °C. Rango 2 °C."}],
         [{html:EST.barras(["L","M","X","J","V"],[12,30,21,25,17],{eje:"°C", titulo:"Pueblo B", color:"#be123c"})}, {p:"Media 21 °C. Rango 18 °C."}]
       ]},
-      {p:"Con la media sola no basta: en B la temperatura cambia mucho de un día a otro."}
+      {def:["Con la misma media, es más <b>regular</b> el grupo con <b>menos rango</b>: en A la temperatura casi no cambia; en B, mucho."], etq:"Para comparar"}
     ]},
     { titulo:"Datos atípicos", cuerpo:[
       {def:["Un <b>dato atípico</b> es un dato muy alejado de los demás."], etq:"Definición"},
@@ -82,21 +83,9 @@ TEMA.registrar({
         res:"La mediana (1,35 min) representa mejor lo normal."}}
     ]},
     { titulo:"¿Qué medida elijo?", cuerpo:[
-      {html:EST.tabla(["Si…","uso…"],[["la variable es cualitativa (palabras)","la moda"],["hay datos atípicos","la mediana"],["no hay datos raros","la media, que usa todos los datos"],["quiero saber si los datos están juntos o separados","el rango"]], null, "tw")},
-      {aviso:["La media se va hacia los datos atípicos. La mediana casi no se mueve."], etq:"Cuidado"}
+      {html:EST.tabla(["Si…","uso…"],[["la variable es cualitativa (palabras)","la moda"],["hay datos atípicos","la mediana"],["no hay datos raros","la media, que usa todos los datos"],["quiero saber si los datos están juntos o separados","el rango"]], null, "tw")}
     ]},
-    { titulo:"Comparar dos grupos", cuerpo:[
-      {ej:{enun:"Retraso de dos líneas de autobús en 5 días. Línea 1: 3, 4, 5, 4, 4. Línea 2: 0, 9, 1, 8, 2.",
-        pasos:["Línea 1: media 4 min, rango 2 min.", "Línea 2: media 4 min, rango 9 min."],
-        res:"Misma media; la línea 1 es más regular."}},
-      {def:["Primero comparo las medias. Si se parecen, el que tiene <b>menos rango</b> es el más regular."], etq:"Método"}
-    ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Dar el rango como «de 1 a 20»</b>: el rango es un número, $20 - 1 = 19$."], etq:"Error 1"},
-      {aviso:["<b>Usar la media con datos atípicos</b>: un alquiler de 2100 € sube la media de toda la calle."], etq:"Error 2"},
-      {aviso:["<b>Comparar solo las medias</b>: dos grupos con la misma media pueden ser muy distintos."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Rango = mayor − menor: cuánto se separan los datos.",
         "Un dato atípico mueve la media, pero casi no mueve la mediana.",
         "Cualitativa → moda. Con atípicos → mediana. Sin datos raros → media.",

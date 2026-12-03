@@ -106,7 +106,7 @@ TEMA.registrar({
       {cols:[
         [{def:["Cada dibujo vale una cantidad. Medio dibujo, la mitad."], etq:"Pictograma"},
          {p:"Árboles plantados en un año en cada distrito de una ciudad. Cada árbol dibujado son 50 árboles."},
-         {p:"Se ve de un vistazo que el Norte es el que más ha plantado (450) y el Este el que menos (150)."}],
+         {p:"Norte: 9 árboles dibujados, $9 \\cdot 50 = 450$."}],
         [{html:EST.picto(["Norte","Sur","Este","Oeste"],[450,300,150,250],50,{leyenda:"cada árbol = 50 árboles"})}]
       ], cols2:true}
     ]},
@@ -118,7 +118,7 @@ TEMA.registrar({
         [{html:EST.histo(["0","10","20","30","40"],[6,9,4,1],{titulo:"minutos hasta el instituto"})}]
       ], cols2:true}
     ]},
-    { titulo:"¿Qué gráfico elijo?", cuerpo:[ {html:elige} ]},
+    { titulo:"¿Qué gráfico elijo?", cuerpo:[ {html:elige}, {p:"Todo gráfico lleva título y el nombre de los ejes."} ]},
     { titulo:"Gráficos que engañan", cuerpo:[
       {cols:[
         [{html:engana(45)}, {p:"Eje desde 45: parece que el reciclaje se ha triplicado."}],
@@ -142,12 +142,7 @@ TEMA.registrar({
         [{html:`<p style="text-align:center"><span class="boc">El % <b>baja</b>: el resto de viviendas ha crecido más</span></p>`}]
       ]}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Barras pegadas en un diagrama de barras</b>: se pegan solo en el histograma."], etq:"Error 1"},
-      {aviso:["<b>Sectores que no suman 360°</b>: comprueba siempre la suma."], etq:"Error 2"},
-      {aviso:["<b>Olvidar los títulos de los ejes</b>: un gráfico sin nombre no se entiende."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Barras (separadas): cualitativas y discretas. El polígono une las puntas.",
         "Sectores: ángulo $= n_i \\cdot (360° : N)$. Suman 360°.",
         "Pictograma: cada dibujo vale una cantidad.",

@@ -90,11 +90,6 @@ TEMA.registrar({
                "En proporción se usa más en la calle <b>Sol</b>: el 30 % frente al 25 %."]})},
       {aviso:["Grupos de distinto tamaño se comparan con la $f_i$ o el %, nunca con la $n_i$."], etq:"Cuidado"}
     ]},
-    { titulo:"Con palabras", cuerpo:[
-      {p:"Medio de transporte de 200 alumnos. La tabla se hace igual."},
-      {html:EST.tablaFrec({valores:["A pie","Autobús","Metro","Coche","Bici o patinete"], ns:[78,52,34,26,10], cols:["n","f","%"], xi:"Transporte", nombre:"alumnos",
-        fin:"Solo el 5 % va en bici o patinete. Con un carril bici seguro podrían ser más: es lo que busca el ODS 11."})}
-    ]},
     { titulo:"Frecuencias acumuladas", cuerpo:[
       {p:"¿Cuántas calles tienen 2 árboles <b>o menos</b>? Para eso se acumula: voy sumando."},
       {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[3,6,7,3,1], cols:["n","N","F"], frac:true, nombre:"calles",
@@ -102,7 +97,7 @@ TEMA.registrar({
       {def:["<b>Frecuencia absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b>: $F_i = \\dfrac{N_i}{N}$."], etq:"Definición"}
     ]},
     { titulo:"Acumular con palabras", cuerpo:[
-      {p:"Opinión de 20 vecinos sobre el parque. Va de peor a mejor: tiene orden y se puede acumular."},
+      {p:"Opinión de 20 vecinos sobre el parque. Las palabras tienen orden, de peor a mejor: se puede acumular."},
       {html:EST.tablaFrec({valores:["Mal","Regular","Bien","Muy bien"], ns:[2,6,8,4], cols:["n","N","F"], xi:"Opinión", nombre:"vecinos",
         fin:"El 40 % opina «regular» o peor."})},
       {aviso:["Con el transporte no se acumula: «hasta autobús» no significa nada."], etq:"Cuidado"}
@@ -115,12 +110,7 @@ TEMA.registrar({
           pasos:["Cada $n_i$ es lo que sube la $N_i$: 3, $9 - 3 = 6$, $16 - 9 = 7$, $20 - 16 = 4$"], res:"3, 6, 7 y 4", lineal:true}}]
       ]}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Olvidar un dato al contar</b>: tacha cada dato y comprueba que las $n_i$ suman $N$."], etq:"Error 1"},
-      {aviso:["<b>Acumular una variable sin orden</b>, como el transporte."], etq:"Error 2"},
-      {aviso:["<b>Comparar grupos distintos con $n_i$</b>: se comparan los %."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["$n_i$: cuántas veces sale. $f_i = \\dfrac{n_i}{N}$. % $= f_i \\cdot 100$.",
         "$N_i$: voy sumando las $n_i$. $F_i = \\dfrac{N_i}{N}$. Solo si hay orden.",
         "Las $n_i$ suman $N$, las $f_i$ suman 1 y los % suman 100."]}]},

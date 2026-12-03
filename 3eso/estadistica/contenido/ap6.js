@@ -62,20 +62,21 @@ TEMA.registrar({
   laminas: [
     { portada:true, cuerpo:[] },
     { titulo:"Los cuartiles", cuerpo:[
-      {def:["Los <b>cuartiles</b> parten los datos ordenados en cuatro partes con el mismo número de datos.", "$Q_1$ deja por debajo el 25 %; la mediana, $Q_2 = Me$, el 50 %; y $Q_3$, el 75 %.", "Los <b>percentiles</b> hacen lo mismo con 100 partes: el percentil 90 deja por debajo el 90 % de los datos."], etq:"Definición"},
-      {def:[`<ol class="lista"><li>Ordeno los datos de menor a mayor.</li><li>Calculo el lugar: $N \\cdot 0,25$ para $Q_1$, $N \\cdot 0,5$ para $Me$ y $N \\cdot 0,75$ para $Q_3$.</li><li>Si el lugar <b>no es entero</b>, subo al lugar siguiente. Si <b>es entero</b>, hago la media de ese dato y el siguiente.</li></ol>`], etq:"Método de clase"}
-    ]},
-    { titulo:"Cuando el lugar no es entero", cuerpo:[
-      {ej:{enun:"Minutos de retraso de 11 autobuses: 3, 4, 5, 5, 6, 6, 7, 7, 8, 9, 10.",
-        pasos:["$Q_1$: $11 \\cdot 0,25 = 2,75$ → subo al lugar 3 → $Q_1 = 5$", "$Me$: $11 \\cdot 0,5 = 5,5$ → lugar 6 → $Me = 6$", "$Q_3$: $11 \\cdot 0,75 = 8,25$ → lugar 9 → $Q_3 = 8$",
-               EST.fila([3,4,5,5,6,6,7,7,8,9,10],[2,5,8],true)],
-        res:"$Q_1 = 5$, $Me = 6$ y $Q_3 = 8$ minutos.", lineal:true}}
+      {p:"Los cuartiles parten los datos ordenados en cuatro partes iguales: $Q_1$ deja por debajo el 25 %; $Me$, el 50 %; $Q_3$, el 75 %."},
+      {html:EST.desliza({cab:null, filas:[["1.º","2.º","3.º","4.º","5.º","6.º","7.º","8.º","9.º","10.º","11.º"],["3","4",["5",0,"",[1]],"5","6",["6",0,"",[2]],"7","7",["8",0,"",[3]],"9","10"],["","",["$Q_1$",1,"dz-c"],"","",["$Me$",2,"dz-c"],"","",["$Q_3$",3,"dz-c"],"",""]],
+        pasos:["Minutos de retraso de 11 autobuses, ya ordenados.",
+               "$Q_1$: lugar $11 \\cdot 0,25 = 2,75$. <b>No es entero</b>: subo al 3.º. $Q_1 = 5$.",
+               "$Me$: lugar $11 \\cdot 0,5 = 5,5$ → subo al 6.º. $Me = 6$.",
+               "$Q_3$: lugar $11 \\cdot 0,75 = 8,25$ → subo al 9.º. $Q_3 = 8$."]})},
+      {def:["Ordeno. Lugar: $N \\cdot 0,25$, $N \\cdot 0,5$ o $N \\cdot 0,75$. Si <b>no es entero</b>, subo al lugar siguiente. Si <b>es entero</b>, media de ese dato y el siguiente."], etq:"Método de clase"},
+      {aviso:["El cuartil es el <b>dato</b> que está en ese lugar, no el lugar: $Q_1 = 5$, no 3."], etq:"Error típico"}
     ]},
     { titulo:"Cuando el lugar es entero", cuerpo:[
-      {ej:{enun:"Contenedores de 16 calles: 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5, 6, 7, 8, 10.",
-        pasos:["$Q_1$: $16 \\cdot 0,25 = 4$ → media del 4.º y el 5.º: $\\dfrac{2 + 2}{2} = 2$", "$Me$: $16 \\cdot 0,5 = 8$ → media del 8.º y el 9.º: $\\dfrac{3 + 4}{2} = 3,5$",
-               "$Q_3$: $16 \\cdot 0,75 = 12$ → media del 12.º y el 13.º: $\\dfrac{5 + 6}{2} = 5,5$", EST.fila([0,1,1,2,2,2,3,3,4,4,5,5,6,7,8,10],[3,4,7,8,11,12],true)],
-        res:"$Q_1 = 2$, $Me = 3,5$ y $Q_3 = 5,5$ contenedores.", lineal:true}}
+      {html:EST.desliza({cab:null, filas:[["1.º","2.º","3.º","4.º","5.º","6.º","7.º","8.º","9.º","10.º","11.º","12.º","13.º","14.º","15.º","16.º"],["0","1","1",["2",0,"",[1]],["2",0,"",[1]],"2","3",["3",0,"",[2]],["4",0,"",[2]],"4","5",["5",0,"",[3]],["6",0,"",[3]],"7","8","10"],["","","",["$Q_1$",1,"dz-c"],["$Q_1$",1,"dz-c"],"","",["$Me$",2,"dz-c"],["$Me$",2,"dz-c"],"","",["$Q_3$",3,"dz-c"],["$Q_3$",3,"dz-c"],"","",""]],
+        pasos:["Contenedores de 16 calles, ya ordenados.",
+               "$Q_1$: lugar $16 \\cdot 0,25 = 4$. <b>Es entero</b>: media del 4.º y el 5.º, $\\frac{2 + 2}{2} = 2$.",
+               "$Me$: lugar 8 → media del 8.º y el 9.º, $\\frac{3 + 4}{2} = 3,5$.",
+               "$Q_3$: lugar 12 → media del 12.º y el 13.º, $\\frac{5 + 6}{2} = 5,5$."]})}
     ]},
     { titulo:"Con una tabla: la columna del % acumulado", cuerpo:[
       {p:"Contenedores en 20 calles. Para los cuartiles basta la columna del % acumulado."},
@@ -113,14 +114,9 @@ TEMA.registrar({
         pasos:["$Q_1$: $8 \\cdot 0,25 = 2$ → $\\dfrac{0,7 + 1}{2} = 0,85$. $Q_3$: $8 \\cdot 0,75 = 6$ → $\\dfrac{2 + 5}{2} = 3,5$",
                "$RI = 3,5 - 0,85 = 2,65$ y $1,5 \\cdot 2,65 = 3,975$", "Límite de arriba: $3,5 + 3,975 = 7,475$. El 10 lo pasa; el 5, no."],
         res:"El 10 es atípico: en la caja se dibuja como un punto suelto.", lineal:true}},
-      {p:"El manual del concurso calcula los cuartiles con otro método (lugar $\\frac{k}{4} \\cdot (N + 1)$). Salen valores parecidos; en clase usamos el nuestro."}
+
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>No ordenar los datos</b> antes de buscar los lugares."], etq:"Error 1"},
-      {aviso:["<b>Dar el lugar en vez del dato</b>: si el lugar es 3, $Q_1$ es el dato que está en el lugar 3, no el 3."], etq:"Error 2"},
-      {aviso:["<b>Fiarse de la calculadora o de CUARTIL.INC</b>: usan otro método y a veces dan otro número."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Lugar: $N \\cdot 0,25$, $N \\cdot 0,5$ y $N \\cdot 0,75$, con los datos ordenados.",
         "No entero: subo al lugar siguiente. Entero: media de ese dato y el siguiente.",
         "Con tabla: el primer valor cuyo % acumulado llega al 25 %, 50 %, 75 % (o al $k$ % para $P_k$). Si es justo, media con el siguiente.",

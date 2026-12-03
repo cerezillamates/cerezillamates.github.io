@@ -493,7 +493,7 @@ function estudiar(ap){
 /* ===================== MODO PROYECTAR ===================== */
 function proyectar(ap){
   document.body.className = "proy";
-  const L = ap.laminas;
+  const L = ap.laminas.filter(l=>!l.soloEstudio);
   let i = Math.min(Math.max(parseInt(location.hash.slice(1)||"1",10)-1,0), L.length-1);
   document.body.innerHTML = `<div class="proy-app">
     <header class="proy-cab"><div class="linea"><a href="${url("estudiar")}" title="Salir del modo proyectar">✕</a>

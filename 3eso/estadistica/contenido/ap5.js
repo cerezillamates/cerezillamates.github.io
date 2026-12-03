@@ -108,7 +108,8 @@ TEMA.registrar({
       {cols:[
         [{ej:{enun:"Zona verde de 30 barrios (la tabla anterior).", pasos:["Modal: la $n_i$ más grande es 11 → [10, 15).", "Mediano: $\\dfrac{30}{2} = 15$. La $N_i$ va 3, 11, 22…: 11 no llega a 15 y 22 sí → [10, 15)."], res:"Modal y mediano: [10, 15).", lineal:true}}],
         [{html:EST.histo(["0","5","10","15","20","25"],[3,8,11,6,2],{titulo:"m² de zona verde por habitante"})}]
-      ]}
+      ]},
+      {aviso:["El intervalo mediano no es el del centro de la tabla: se busca con la $N_i$."], etq:"Error típico"}
     ]},
     { titulo:"Comparar dos grupos con intervalos", cuerpo:[
       {ej:{enun:"Zona verde por habitante en 60 barrios de una ciudad (ejemplo del manual): 30 del centro y 30 de la periferia.",
@@ -148,12 +149,7 @@ TEMA.registrar({
                "Media con las marcas: $\\dfrac{2,5 \\cdot 2 + 7,5 \\cdot 7 + 12,5 \\cdot 7 + 17,5 \\cdot 4}{20} = \\dfrac{215}{20} = 10,75$ kg"],
         res:"Con los datos sueltos la media es 10,3 kg: al agrupar perdemos un poco de precisión.", lineal:true}}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Meter el extremo derecho</b>: el 15 no va en [10, 15), va en [15, 20)."], etq:"Error 1"},
-      {aviso:["<b>Multiplicar por un extremo</b> en vez de por la marca de clase."], etq:"Error 2"},
-      {aviso:["<b>Dar como intervalo mediano el del centro de la tabla</b>: hay que buscarlo con la $N_i$."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["$[a, b)$: entra $a$, no entra $b$. Marca de clase: $x_i = \\dfrac{a + b}{2}$.",
         "Media: $\\dfrac{\\sum x_i \\cdot n_i}{N}$ con las marcas. Es una aproximación.",
         "Modal: la $n_i$ más grande. Mediano: la primera $N_i$ que llega a $\\dfrac{N}{2}$.",

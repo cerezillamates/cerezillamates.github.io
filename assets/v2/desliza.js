@@ -122,6 +122,7 @@ EST.tablaFrec = function(o){
 .dz-t{margin:0!important}
 .dz-t .dz-off{color:transparent!important}.dz-t .dz-off *{visibility:hidden}
 .dz-t td.dz-c{background:var(--rose-bg,#ffe4e6)!important;color:var(--rose,#be123c);font-weight:900}
+.dz-t td.dz-c.dz-off{background:transparent!important}
 .dz-t.dz-sin th{display:none}
 .dz-t td.dz-luz{background:#e0f2fe!important;box-shadow:inset 0 0 0 2px #38bdf8}
 .dz-t td.dz-ahora,.dz-t th.dz-ahora{background:#fde68a!important;box-shadow:inset 0 0 0 2px #f59e0b}

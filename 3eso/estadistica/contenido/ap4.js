@@ -121,7 +121,8 @@ TEMA.registrar({
                "$N = 25$ es impar: lugar $\\frac{25 + 1}{2} = 13$. Hasta el 2 llego al 8; hasta el 3, al 16: <b>$Me = 3$</b>. Con el %: el primero que llega al 50 % es el 64 %, el del 3 ✓",
                "<b>Moda</b>: la $n_i$ más grande es 8, la del 3: $Mo = 3$.",
                "Media 3,04, mediana 3 y moda 3 personas."]})},
-      {def:["Con el % acumulado, la mediana es el primer valor que <b>llega al 50 %</b>. Si es justo el 50 %, la media de ese valor y el siguiente."], etq:"Método"}
+      {def:["Con el % acumulado, la mediana es el primer valor que <b>llega al 50 %</b>. Si es justo el 50 %, la media de ese valor y el siguiente."], etq:"Método"},
+      {aviso:["Se divide entre $N$, no entre el número de filas.","La moda es el valor (3 personas), no las veces que sale (8)."], etq:"Error típico"}
     ]},
     { titulo:"La media ponderada", cuerpo:[
       {def:["Cuando cada dato cuenta distinto, multiplico cada dato por lo que cuenta (su % en decimal) y sumo. Los pesos suman 1 (el 100 %)."], etq:"Método"},
@@ -142,12 +143,7 @@ TEMA.registrar({
         pasos:["Media: $\\dfrac{5850}{7} \\approx 835,71$ €: más que seis de los siete pisos.", "Mediana: el 4.º dato → $Me = 600$ €."+EST.fila([500,550,550,600,600,650,2400],[3])],
         res:"Representa mejor lo que cuesta un piso normal la mediana (600 €)."}}
     ]},
-    { titulo:"Errores típicos", cuerpo:[
-      {aviso:["<b>Calcular la mediana sin ordenar los datos.</b>"], etq:"Error 1"},
-      {aviso:["<b>Con tabla, dividir entre el número de filas</b>: se divide entre $N$, el total de datos."], etq:"Error 2"},
-      {aviso:["<b>Dar como moda su frecuencia</b>: si el 3 sale 8 veces, la moda es 3, no 8."], etq:"Error 3"}
-    ]},
-    { titulo:"Resumen", cuerpo:[
+    { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Media: suma de los datos entre $N$. Con tabla, $\\dfrac{\\sum x_i \\cdot n_i}{N}$.",
         "Mediana: ordeno. $N$ impar: lugar $\\dfrac{N + 1}{2}$. $N$ par: media de los dos del centro.",
         "Moda: el que más se repite. En cualitativas, solo hay moda.",
