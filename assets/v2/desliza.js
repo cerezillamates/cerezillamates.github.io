@@ -235,6 +235,7 @@ EST.tablaFrec = function(o){
 .pasos li:has(.zz-w),.pasos li:has(.desl),.pasos li:has(table){column-span:all}
 .zz-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .dz-t td.dz-hueco{color:#be123c;font-weight:900;position:relative}
+.desl[data-v="0"] .dz-t td.dz-hueco.dz-off::after{content:""}
 .dz-t td.dz-hueco.dz-off::after{content:"?";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#be123c;visibility:visible}
 .dz-datos{display:flex;flex-wrap:wrap;justify-content:center;gap:.22em;margin:0 auto .45em;max-width:44em}
 .dz-datos span{min-width:1.6em;padding:.08em .3em;text-align:center;border:2px solid var(--line,#d6d3e8);border-radius:8px;font-weight:800;background:#fff;transition:all .2s}
