@@ -1,4 +1,9 @@
-<!doctype html><html lang="es"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="es"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* proyectar en la pizarra */
+html.sa-proy body{font-size:1.25rem}
+html.sa-proy .sa-prof,html.sa-proy .sa-top a{display:none}
+html.sa-proy div[style*="max-width:1100px"]{max-width:none!important;padding:18px 32px!important}
+</style>
 <title>Situación de aprendizaje: ¿es saludable nuestra cesta de la compra? · 3.º ESO</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -424,22 +429,21 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
 </head>
 <body>
 <div style="max-width:1100px;margin:0 auto;padding:14px">
-  <p style="margin:0 0 6px"><a href="./">← Tema 3 · Proporcionalidad (3.º ESO)</a></p>
+  <p class="sa-top" style="margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px"><a href="./">← Tema 3 · Proporcionalidad (3.º ESO)</a><button class="btn" id="saProy" type="button">Proyectar en la pizarra</button></p>
   <section class="view" id="v-sa">
     <h2>🛒 Situación de aprendizaje: ¿es saludable nuestra cesta de la compra?</h2>
     <div class="vids"><a href="https://www.educaciontrespuntocero.com/familias/leer-etiquetas-nutricionales/" target="_blank" rel="noopener">📖 Claves para leer las etiquetas nutricionales</a></div>
 
     <div class="sa-hero">
-      <div class="node c-y"><h3>🎯 El reto</h3><p>Mirad las etiquetas de los productos que compráis en casa y calculad sus <b>porcentajes</b>. ¿Comemos de forma <b>saludable y equilibrada</b>? ¿Qué cambiaríamos?</p></div>
+      <div class="node c-y"><h3>🎯 El reto</h3><p>Leed las etiquetas de productos que tomamos a diario y calculad sus <b>porcentajes</b>. ¿Comemos de forma <b>saludable y equilibrada</b>? ¿Qué cambiaríamos?</p></div>
       <div class="node c-b"><h3>🖼 Producto final</h3><p>Una <b>cartulina por grupo</b> con la tabla de vuestra cesta, un gráfico, el semáforo y vuestras conclusiones. La presentáis en 2 minutos.</p></div>
-      <div class="node c-d"><h3>👥 Cómo</h3><p>Grupos de 3 o 4. Cada alumno trae <b>3 etiquetas</b>: algo del desayuno, algo de la merienda y algo de la comida.</p></div>
+      <div class="node c-d"><h3>👥 Cómo</h3><p>Grupos de 3 o 4. Todo se hace <b>en clase</b>: cada grupo elige <b>4 productos</b> de la calculadora: algo del desayuno, algo de la merienda y algo de la comida.</p></div>
     </div>
 
     <h3 class="sa-h">🗓 Paso a paso</h3>
     <ol class="sa-steps">
-      <li><span class="k">🏠</span><div><b>En casa · recogemos etiquetas</b><p>Haz una foto (o copia) de la <b>tabla nutricional</b> de 3 productos: la columna <b>«por 100 g»</b> y el tamaño de la <b>ración</b>.</p></div></li>
-      <li><span class="k">1</span><div><b>Sesión 1 · Leemos una etiqueta</b><p>Vemos qué significa cada fila y hacemos juntos el ejemplo de los cereales.</p></div></li>
-      <li><span class="k">2</span><div><b>Sesión 2 · Calculamos los %</b><p>Cada uno mete sus productos en la calculadora: % de azúcar, grasa y sal, semáforo y % de lo que puedes tomar al día.</p></div></li>
+      <li><span class="k">1</span><div><b>Sesión 1 · Leemos una etiqueta</b><p>Vemos qué significa cada fila, hacemos juntos el ejemplo de los cereales y cada grupo elige sus productos.</p></div></li>
+      <li><span class="k">2</span><div><b>Sesión 2 · Calculamos los %</b><p>Con la calculadora proyectada, cada grupo calcula sus productos en el cuaderno y lo comprobamos: % de azúcar, grasa y sal, semáforo y % de lo que puedes tomar al día.</p></div></li>
       <li><span class="k">3</span><div><b>Sesión 3 · La cesta del grupo</b><p>Juntamos los productos en la tabla de la cesta. ¿Cuántos rojos hay? ¿La energía se reparte como recomiendan?</p></div></li>
       <li><span class="k">4</span><div><b>Sesión 4 · Cartulina y exposición</b><p>Pasamos la tabla y el gráfico a la cartulina, escribimos las conclusiones y lo contamos a la clase.</p></div></li>
     </ol>
@@ -499,7 +503,7 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
 
     <h3 class="sa-h">🧮 Calculadora de etiquetas</h3>
     <div class="panel">
-      <p class="muted">Copia los datos «por 100 g» de tu etiqueta (o prueba con un ejemplo). Los ejemplos son valores aproximados parecidos a los de etiquetas reales: en el trabajo usad los de <b>vuestros</b> productos.</p>
+      <p class="muted">Elige un producto o copia los datos «por 100 g» de un envase. Son valores aproximados, parecidos a los de etiquetas reales.</p>
       <div class="chips" id="saEx"></div>
       <div class="sa-form">
         <label class="f sa-wide">Producto<input id="saN" autocomplete="off"></label>
@@ -586,7 +590,16 @@ const SA_PRE=[
   {name:'🥛 Yogur natural', n:'Yogur natural', r:125, v:{kcal:60,gra:3,sat:2,hc:4.5,azu:4.5,pro:4,sal:0.15}},
   {name:'🍟 Patatas de bolsa', n:'Patatas fritas de bolsa', r:40, v:{kcal:530,gra:33,sat:3.5,hc:50,azu:0.5,pro:6,sal:1.4}},
   {name:'🐟 Atún en aceite', n:'Atún en aceite', r:60, v:{kcal:200,gra:10,sat:1.8,hc:0,azu:0,pro:27,sal:1}},
-  {name:'🍫 Crema de cacao', n:'Crema de cacao', r:15, v:{kcal:540,gra:31,sat:10,hc:57,azu:56,pro:6,sal:0.1}}
+  {name:'🍫 Crema de cacao', n:'Crema de cacao', r:15, v:{kcal:540,gra:31,sat:10,hc:57,azu:56,pro:6,sal:0.1}},
+  {name:'🌾 Copos de avena', n:'Copos de avena', r:40, v:{kcal:370,gra:7,sat:1.2,hc:59,azu:1,pro:13,sal:0.02}},
+  {name:'🧁 Magdalenas', n:'Magdalenas', r:28, v:{kcal:430,gra:20,sat:2.5,hc:55,azu:25,pro:6,sal:0.8}},
+  {name:'🍫 Barrita de cereales', n:'Barrita de cereales', r:25, v:{kcal:400,gra:10,sat:4,hc:70,azu:30,pro:6,sal:0.4}},
+  {name:'🍓 Mermelada', n:'Mermelada', r:20, v:{kcal:250,gra:0.1,sat:0,hc:60,azu:58,pro:0.4,sal:0.05}},
+  {name:'🍖 Jamón cocido', n:'Jamón cocido', r:30, v:{kcal:110,gra:3,sat:1,hc:1,azu:1,pro:19,sal:2.2}},
+  {name:'🧀 Queso fresco', n:'Queso fresco', r:60, v:{kcal:180,gra:13,sat:9,hc:3,azu:3,pro:12,sal:0.9}},
+  {name:'🍅 Tomate frito', n:'Tomate frito', r:40, v:{kcal:80,gra:3.5,sat:0.4,hc:10,azu:8,pro:1.5,sal:1.2}},
+  {name:'🍕 Pizza congelada', n:'Pizza congelada', r:150, v:{kcal:250,gra:10,sat:4.5,hc:30,azu:3,pro:10,sal:1.3}},
+  {name:'🥜 Cacahuetes salados', n:'Cacahuetes tostados con sal', r:30, v:{kcal:600,gra:49,sat:7,hc:12,azu:4,pro:25,sal:1.2}}
 ];
 let SA_CESTA=[];
 const saLoadStore=()=>{ try{ SA_CESTA=JSON.parse(localStorage.getItem('saCesta'+LEVEL)||'[]')||[]; }catch(e){ SA_CESTA=[]; }
@@ -665,6 +678,14 @@ function saInit(){
 }
 
 saInit();
+})();
+</script>
+<script>
+(()=>{ const b=document.getElementById('saProy'); if(!b) return;
+  const pon=on=>{ document.documentElement.classList.toggle('sa-proy',on); b.textContent=on?'Salir de la pizarra':'Proyectar en la pizarra'; };
+  b.addEventListener('click',()=>{ const on=!document.documentElement.classList.contains('sa-proy'); pon(on);
+    try{ if(on && !document.fullscreenElement) document.documentElement.requestFullscreen(); else if(!on && document.fullscreenElement) document.exitFullscreen(); }catch(e){} });
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) pon(false); });
 })();
 </script>
 </body></html>
