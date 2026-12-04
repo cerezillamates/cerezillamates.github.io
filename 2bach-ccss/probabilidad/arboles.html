@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimentos compuestos: diagramas de árbol · Probabilidad · 2.º Bach CCSS</title>
+<meta name="description" content="Experimentos compuestos: diagramas de árbol para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Probabilidad: Experimentos compuestos: diagramas de árbol">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/arboles.html">
+<meta property="og:title" content="Experimentos compuestos: diagramas de árbol · Probabilidad · 2.º Bach CCSS">
+<meta property="og:description" content="Experimentos compuestos: diagramas de árbol para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261204e">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261204p">
+<script src="../../assets/v2/profe.js?v=20261204a"></script>
+<script src="../../assets/v2/mates.js?v=20261127" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261204p" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261204p" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Experimentos compuestos: diagramas de árbol</span></nav><a class="volver" href="index.html">Probabilidad</a>
+  <div class="acciones"></div>
+</div></header>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Probabilidad, apartado 5</p>
+  <h1>Experimentos compuestos: diagramas de árbol</h1>
+  <p class="entrada">Cuando el experimento tiene varias etapas (dos extracciones, tres disparos, un hombre y una mujer), se multiplica a lo largo del camino.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Sin reemplazamiento, en la segunda extracción hay <b>una menos</b>.</li><li>Varios órdenes posibles (HHM, HMH, MHH): súmalos todos.</li><li>«Al menos uno»: $1-P(\text{ninguno})$.</li></ul>
+  <h3>Truco</h3><ul><li>Método de las fracciones sucesivas: cada vez una menos arriba y abajo.</li><li>Independientes: el producto de las probabilidades.</li></ul>
+</section>
+</div>
+<section id="metodo">
+  <h2>Pasos</h2>
+  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">El camino</span><ol><li>Dibuja el árbol o escribe el orden de las extracciones.</li><li>Multiplica por el camino.</li></ol></div><div class="recuadro metodo"><span class="tit">Varios caminos</span><ol><li>Suma los caminos que cumplen lo que piden.</li><li>Si son muchos, usa el contrario.</li></ol></div></div>
+</section>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Sin reemplazamiento</h3>
+  <div class="recuadro def"><span class="tit">Fracciones sucesivas</span><div class="formula">$$ P(MMM)=\frac{12}{20}\cdot\frac{11}{19}\cdot\frac{10}{18} $$</div><p>Con reemplazamiento la urna no cambia y las extracciones son independientes.</p></div>
+  <div class="ppau" data-a="5" data-s="Sin reemplazamiento"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Independientes: al menos uno</h3>
+  <div class="recuadro def"><span class="tit">Sucesos independientes</span><div class="formula">$$ P(A\cap B\cap C)=P(A)\cdot P(B)\cdot P(C) $$</div><div class="formula">$$ P(\text{al menos uno})=1-P(\bar A)\cdot P(\bar B)\cdot P(\bar C) $$</div></div>
+  <div class="ppau" data-a="5" data-s="Independientes: al menos uno"></div>
+</div>
+</section>
+<section id="resumen">
+  <h2>Resumen de fórmulas y conceptos</h2>
+  <div class="res-tarjetas"><div class="res-t c0"><h3>Camino</h3><p>Se multiplica</p></div><div class="res-t c1"><h3>Varios caminos</h3><p>Se suman</p></div><div class="res-t c2"><h3>Al menos uno</h3><p>$1-P(\text{ninguno})$</p></div></div>
+  <nav class="siguiente" aria-label="Apartados"><a href="tablas.html"><small>Anterior</small><b>4. Tablas de contingencia</b></a><a class="sig" href="bayes.html"><small>Siguiente</small><b>6. Probabilidad total y teorema de Bayes</b></a></nav>
+</section>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>

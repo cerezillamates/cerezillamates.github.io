@@ -1,0 +1,25 @@
+/* Probabilidad (2.º Bach CCSS): ejercicios por tipo, árboles y tabla */
+.pp-h{margin:1.4rem 0 .4rem;font-size:1.05rem}
+.pp-h small{font-weight:400;color:var(--tenue,#667);margin-left:.3rem}
+.pp-g{font-weight:700;margin:.6rem 0 .3rem}
+.pp-ej{border-left:3px solid var(--acento,#c0392b);padding:.5rem 0 .5rem 1rem;margin:.8rem 0}
+.pp-ej header{font-size:.92rem;color:var(--tenue,#556);margin-bottom:.3rem}
+.pp-ej .pp-enun p{margin:.25rem 0}
+.pp-ej details{margin-top:.4rem}
+.pp-ej summary,.pp-casa>summary{cursor:pointer;font-weight:600}
+.pp-casa{margin-top:.8rem}
+.pp-clase{font-size:.78rem;background:#fde8e4;color:#9b2c1f;border-radius:4px;padding:.05rem .35rem;margin-left:.3rem}
+.arbol svg{max-width:100%;height:auto;font-family:inherit}
+.arbol line{stroke:currentColor;stroke-width:1.3;opacity:.7}
+.arbol text.e{font-weight:700;font-size:15px;fill:currentColor}
+.arbol text.p{font-size:13px;fill:#9b2c1f}
+.tcont td{text-align:center;padding:.2rem .6rem}
+.tcont tr:first-child td,.tcont td:first-child{font-weight:700}
+.pp-filtros{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;margin:1rem 0}
+.pp-filtros label{display:flex;flex-direction:column;font-size:.9rem;gap:.2rem}
+.pp-filtros select{font:inherit;padding:.2rem .3rem;max-width:22rem}
+.pp-n{font-weight:700}
+.pp-t{width:100%;border-collapse:collapse;font-size:.95rem}
+.pp-t th,.pp-t td{border-bottom:1px solid #e3e3e3;padding:.35rem .4rem;text-align:left;vertical-align:top}
+.pp-t button{font:inherit;cursor:pointer}
+.pp-det td{background:#fbfaf6}
