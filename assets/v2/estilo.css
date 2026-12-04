@@ -1074,3 +1074,9 @@ a.tipos-uno:hover{text-decoration:underline}
 .tarjeta-tipo mark,.recuadro mark{background:#fff3a6;color:inherit;border-radius:4px;padding:0 3px}
 .ramas:not(.en-paso){grid-template-columns:fit-content(16em) 2.2em 1fr}
 .ramas:not(.en-paso)>.rama{grid-column:1/-1;grid-template-columns:subgrid}
+/* enunciado entero: apartado de esta página resaltado */
+.tpau-aqui{background:#fff4b8;box-shadow:-.5rem 0 0 #fff4b8,.5rem 0 0 #fff4b8;border-left:4px solid #e0a800;padding-left:.4rem}
+.tpau-otro{color:#8a8a8a}
+.tpau-otro .katex{color:#8a8a8a}
+.tpau-donde{font-size:.85em;font-style:italic;color:#6b6b6b}
+.pau-enun mark,.tpau-enun mark{background:#fff4b8;border-bottom:3px solid #e0a800;color:inherit;padding:0 2px}
