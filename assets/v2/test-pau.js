@@ -68,7 +68,7 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261203v")
+    window.PAU ? null : script("pau/datos.js?v=20261204a")
   ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261203u").catch(() => null));
   return cargando;
 }
@@ -209,7 +209,8 @@ function monta(){
   /* «B.3.» de Madrid es el número del ejercicio, no un apartado, cuando luego vienen a), b)… */
   const cabecera = (e, l) => /^[A-D]\.\d$/.test(l || "") && /<p>\s*(?:<b>)?\s*a\)/.test(e.b || "");
   /* clasificar las discontinuidades de una racional (hueco o A.V.) se hace en Asíntotas, en su tarjeta */
-  const ajustaPg = (e, pg, l) => (e.aqui || []).includes(l) ? ((window.PAU.paginas || {})[e._de || e.a] || "").replace(/\.html$/, "") || pg
+  const ajustaPg = (e, pg, l) => e._termina && e._de !== e.a && [...e._termina.l.matchAll(/([a-z]\d?)\)/g)].some(m => l === m[1] || l.startsWith(m[1])) ? pagina
+    : (e.aqui || []).includes(l) ? ((window.PAU.paginas || {})[e._de || e.a] || "").replace(/\.html$/, "") || pg
     : pg === "continuidad" && e.s === "Discontinuidades de una racional" ? "asintotas" : pg;
   const partes = e => { if(e._partes) return e._partes; const out = [];
     (e.b || "").replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -230,14 +231,21 @@ function monta(){
     const hijos = Object.keys(o).length ? partes({}).length : 0; return false; };
   const ocultaEtq = (e, o, l) => { l = norm(l); if(l in o) return true;
     const ps = partes(e).filter(p => p.l.startsWith(l) && p.l !== l); return ps.length > 0 && ps.every(p => p.l in o); };
-  const enunciado = e => { const o = ocultas(e); if(!Object.keys(o).length) return e.b;
-    let dentro = false;   /* los párrafos que siguen a un apartado oculto (sin etiqueta propia) también se ocultan */
+  const enunciado = e => { const o = ocultas(e); if(!Object.keys(o).length && !e._termina) return e.b;
+    /* «las asíntotas del a)»: del a) solo se resalta esa palabra */
+    const parcial = {}; if(e._termina) [...e._termina.l.matchAll(/(\S+) del ([a-z]\d?)\)/g)].forEach(m => parcial[m[2]] = m[1]);
+    /* enunciado entero: lo que se hace aquí, resaltado; lo de otras páginas, en gris con dónde se hace */
+    let estado = null, pgAct = "";
     return e.b.replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ");
       const k0 = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " "), k = k0 && !cabecera(e, etq(k0)) ? k0 : null;
-      if(!k) return dentro ? "" : m;
-      dentro = norm(etq(k)) in o; if(!dentro) return m;
-      const pg = e._termina && deDespues(e) ? pgDe(e) : o[norm(etq(k))], lab = etq(k) + (k[1] ? "" : ")");
-      return e._sinAcabar ? "" : `<p class="tpau-pend"><b>${esc(lab)}</b> todavía no: lo harás en <a href="${pg}.html#selectividad">${esc(NOMPAG[pg] || pg)}</a>.</p>`; }); };
+      const conCls = (c, extra) => m.replace(/^<p([^>]*)>/, (x, at) => /class="/.test(at) ? `<p${at.replace(/class="/, `class="${c} `)}>` : `<p${at} class="${c}">`).replace(/<\/p>$/, (extra || "") + "</p>");
+      if(k){ const l = norm(etq(k)); estado = l in o ? "otro" : "aqui"; pgAct = e._termina && deDespues(e) && estado === "otro" ? pgDe(e) : o[l]; }
+      if(estado === null) return m;
+      if(estado === "aqui" && k && parcial[norm(etq(k))]) estado = "parcial:" + parcial[norm(etq(k))];
+      if(estado.startsWith("parcial:")){ const w = estado.slice(8); return m.replace(new RegExp(`(${w})`, "gi"), "<mark>$1</mark>"); }
+      if(estado === "aqui") return conCls("tpau-aqui");
+      const donde = k && pgAct ? ` <span class="tpau-donde">(${idx(pgAct) < IPAG2 ? "de" : "lo harás en"} <a href="${pgAct}.html#selectividad">${esc(NOMPAG[pgAct] || pgAct)}</a>)</span>` : "";
+      return conCls("tpau-otro", donde); }); };
   const filtraSol = (e, h) => { const o = ocultas(e); if(!h || !Object.keys(o).length) return h;
     const tp = document.createElement("template"); tp.innerHTML = h; const mano = tp.content.querySelector(".mano") || tp.content;
     let actual = null;
