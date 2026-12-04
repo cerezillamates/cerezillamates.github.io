@@ -47,10 +47,12 @@ function arboles(raiz){
 const P = () => window.PROB;
 const nombreEx = e => `${e.c} ${e.cv} ${e.y}`;
 function tarjetaEx(e, abrir){
+  const enun = e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="Enunciado de ${esc(nombreEx(e))}" loading="lazy">` : conTex(e.b);
+  const sol = e.sol ? `<details${abrir ? " open" : ""}><summary>Solución a mano</summary>${conTex(e.sol)}</details>`
+    : `<details><summary>Resultados</summary><p class="pp-res">${e.res || ""}</p><p class="pp-u">Resuelto paso a paso por Juan Antonio Martínez en <a href="${esc(e.u)}" target="_blank" rel="noopener">ebaumatematicas.com</a> (recopilación de Probabilidad y Estadística).</p></details>`;
   return `<article class="pp-ej" id="ej-${e.n}">
     <header><b>${esc(e.c)}</b> · ${esc(e.cv)} ${e.y}${e.clase ? ' <span class="pp-clase">En clase</span>' : ""}</header>
-    <div class="pp-enun">${conTex(e.b)}</div>
-    <details${abrir ? " open" : ""}><summary>Solución a mano</summary>${conTex(e.sol)}</details>
+    <div class="pp-enun">${enun}</div>${sol}
   </article>`;
 }
 
