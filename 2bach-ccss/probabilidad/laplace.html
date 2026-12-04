@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimentos aleatorios y regla de Laplace · Probabilidad · 2.º Bach CCSS</title>
+<meta name="description" content="Experimentos aleatorios y regla de Laplace para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Probabilidad: Experimentos aleatorios y regla de Laplace">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/laplace.html">
+<meta property="og:title" content="Experimentos aleatorios y regla de Laplace · Probabilidad · 2.º Bach CCSS">
+<meta property="og:description" content="Experimentos aleatorios y regla de Laplace para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261204e">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261204p">
+<script src="../../assets/v2/profe.js?v=20261204a"></script>
+<script src="../../assets/v2/mates.js?v=20261127" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261204p" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261204p" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Experimentos aleatorios y regla de Laplace</span></nav><a class="volver" href="index.html">Probabilidad</a>
+  <div class="acciones"></div>
+</div></header>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Probabilidad, apartado 1</p>
+  <h1>Experimentos aleatorios y regla de Laplace</h1>
+  <p class="entrada">Antes de calcular nada hay que saber qué es un suceso y cuándo vale la regla de Laplace: solo si todos los resultados tienen la misma probabilidad.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Laplace solo con casos <b>equiprobables</b>: una moneda trucada no lo es.</li><li>Las probabilidades de todos los resultados suman 1.</li><li>Con dos dados: tabla de doble entrada de 36 casos.</li></ul>
+  <h3>Truco</h3><ul><li>Moneda trucada: llama $p$ a la cruz y plantea la ecuación.</li><li>«Al menos uno»: calcula el contrario.</li></ul>
+</section>
+</div>
+<section id="metodo">
+  <h2>Pasos</h2>
+  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">Sucesos</span><ol><li>Escribe el espacio muestral $E$.</li><li>Nombra cada suceso con una letra y di qué significa.</li></ol></div><div class="recuadro metodo"><span class="tit">Probabilidad</span><ol><li>¿Todos los casos igual de probables?<div class="ramas en-paso"><div class="rama"><span class="si">Sí</span><span class="fl">→</span><span>Laplace: favorables entre posibles</span></div><div class="rama"><span class="si">No (trucada)</span><span class="fl">→</span><span>Ecuación: las probabilidades suman 1</span></div></div></li><li>Varios experimentos seguidos: árbol o producto.</li></ol></div></div>
+</section>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Moneda o dado trucado</h3>
+  <div class="recuadro def"><span class="tit">Trucada</span><p>Si cara es el doble que cruz: $P(X)=p$, $P(C)=2p$ y</p><div class="formula">$$ p+2p=1\;\Rightarrow\;p=\frac13 $$</div><p>Después, cada lanzamiento es independiente: se multiplica por el camino.</p></div>
+  <div class="ppau" data-a="1" data-s="Moneda o dado trucado"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Laplace: dados, monedas y números</h3>
+  <div class="recuadro def"><span class="tit">Regla de Laplace</span><div class="formula">$$ P(A)=\frac{\text{casos favorables}}{\text{casos posibles}} $$</div><p>Dos dados: tabla de doble entrada con los 36 resultados. La suma más probable es 7.</p></div>
+  <div class="ppau" data-a="1" data-s="Laplace: dados, monedas y números"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Varios experimentos: juegos</h3>
+  <div class="recuadro def"><span class="tit">Juegos con monedas y dados</span><p>Separa cada forma de ganar: cada una es un camino. Dentro del camino se multiplica; entre caminos incompatibles se suma.</p></div>
+  <div class="ppau" data-a="1" data-s="Varios experimentos: juegos"></div>
+</div>
+</section>
+<section id="resumen">
+  <h2>Resumen de fórmulas y conceptos</h2>
+  <div class="res-tarjetas"><div class="res-t c0"><h3>Laplace</h3><p>$P(A)=\dfrac{\text{favorables}}{\text{posibles}}$</p></div><div class="res-t c1"><h3>Contrario</h3><p>$P(\bar A)=1-P(A)$</p></div><div class="res-t c2"><h3>Trucada</h3><p>Ecuación con suma 1</p></div></div>
+  <nav class="siguiente" aria-label="Apartados"><a href="index.html"><small>Anterior</small><b>Mapa de Probabilidad</b></a><a class="sig" href="sucesos.html"><small>Siguiente</small><b>2. Unión, intersección y suceso contrario</b></a></nav>
+</section>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>

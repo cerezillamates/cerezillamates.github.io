@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablas de contingencia · Probabilidad · 2.º Bach CCSS</title>
+<meta name="description" content="Tablas de contingencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Probabilidad: Tablas de contingencia">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/tablas.html">
+<meta property="og:title" content="Tablas de contingencia · Probabilidad · 2.º Bach CCSS">
+<meta property="og:description" content="Tablas de contingencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261204e">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261204p">
+<script src="../../assets/v2/profe.js?v=20261204a"></script>
+<script src="../../assets/v2/mates.js?v=20261127" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261204p" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261204p" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Tablas de contingencia</span></nav><a class="volver" href="index.html">Probabilidad</a>
+  <div class="acciones"></div>
+</div></header>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Probabilidad, apartado 4</p>
+  <h1>Tablas de contingencia</h1>
+  <p class="entrada">Cuando hay dos características (sexo y opinión, fábrica y tipo…) y muchos datos, la tabla de contingencia lo ordena todo: cada casilla es una intersección.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Las casillas de dentro son <b>intersecciones</b>; los totales, probabilidades simples.</li><li>Un dato «de los que…» es una condicionada: multiplícalo antes de ponerlo en la tabla.</li><li>Comprueba que filas y columnas suman bien.</li></ul>
+  <h3>Truco</h3><ul><li>Con números, trabaja con números y divide al final.</li><li>La condicionada se lee en la tabla: casilla entre el total de su fila o columna.</li></ul>
+</section>
+</div>
+<section id="metodo">
+  <h2>Pasos</h2>
+  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">Construye la tabla</span><ol><li>Filas: una característica; columnas: la otra; y totales.</li><li>Coloca los datos y rellena el resto restando.</li></ol></div><div class="recuadro metodo"><span class="tit">Lee la tabla</span><div class="ramas en-paso"><div class="rama"><span class="si">$P(A\cap B)$</span><span class="fl">→</span><span>La casilla</span></div><div class="rama"><span class="si">$P(A)$</span><span class="fl">→</span><span>El total</span></div><div class="rama"><span class="si">$P(A\,|\,B)$</span><span class="fl">→</span><span>Casilla entre el total de $B$</span></div></div></div></div>
+</section>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>El total como dato</h3>
+  <div class="recuadro def"><span class="tit">Falta una rama</span><p>Te dan el porcentaje total (por ejemplo, el 12 % fuma) y falta el de un grupo: el total menos lo conocido da la intersección que falta.</p></div>
+  <div class="ppau" data-a="4" data-s="El total como dato"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Completar dadas intersecciones</h3>
+  <div class="recuadro def"><span class="tit">Rellenar restando</span><p>Con una intersección y los totales se completa toda la tabla de 2 × 2.</p></div>
+  <div class="ppau" data-a="4" data-s="Completar dadas intersecciones"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Datos numéricos (sin %)</h3>
+  <div class="recuadro def"><span class="tit">Con números</span><div class="formula">$$ P(A\,|\,B)=\frac{n(A\cap B)}{n(B)} $$</div></div>
+  <div class="ppau" data-a="4" data-s="Datos numéricos (sin %)"></div>
+</div>
+</section>
+<section id="resumen">
+  <h2>Resumen de fórmulas y conceptos</h2>
+  <div class="res-tarjetas"><div class="res-t c0"><h3>Casilla</h3><p>Intersección</p></div><div class="res-t c1"><h3>Total</h3><p>Probabilidad simple</p></div><div class="res-t c2"><h3>Condicionada</h3><p>Casilla entre su total</p></div></div>
+  <nav class="siguiente" aria-label="Apartados"><a href="condicionada.html"><small>Anterior</small><b>3. Probabilidad condicionada e independencia</b></a><a class="sig" href="arboles.html"><small>Siguiente</small><b>5. Experimentos compuestos: diagramas de árbol</b></a></nav>
+</section>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>

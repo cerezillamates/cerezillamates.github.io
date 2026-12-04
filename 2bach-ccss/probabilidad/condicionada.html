@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilidad condicionada e independencia · Probabilidad · 2.º Bach CCSS</title>
+<meta name="description" content="Probabilidad condicionada e independencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Probabilidad: Probabilidad condicionada e independencia">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/condicionada.html">
+<meta property="og:title" content="Probabilidad condicionada e independencia · Probabilidad · 2.º Bach CCSS">
+<meta property="og:description" content="Probabilidad condicionada e independencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261204e">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261204p">
+<script src="../../assets/v2/profe.js?v=20261204a"></script>
+<script src="../../assets/v2/mates.js?v=20261127" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261204p" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261204p" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Probabilidad condicionada e independencia</span></nav><a class="volver" href="index.html">Probabilidad</a>
+  <div class="acciones"></div>
+</div></header>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Probabilidad, apartado 3</p>
+  <h1>Probabilidad condicionada e independencia</h1>
+  <p class="entrada">«Sabiendo que», «si», «de los que», «entre los que»: son probabilidades condicionadas. Lo que va detrás es la condición y va abajo.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>La condición va <b>abajo</b>: $P(A\,|\,B)=\dfrac{P(A\cap B)}{P(B)}$.</li><li>«De los que tienen A, el 20 % tiene B» es $P(B\,|\,A)$, no $P(A\cap B)$.</li><li>Independientes no es lo mismo que incompatibles.</li></ul>
+  <h3>Truco</h3><ul><li>Condicionada a un contrario: arriba la luna, abajo $1-P$.</li><li>Para justificar la independencia, compara dos números y escribe la conclusión.</li></ul>
+</section>
+</div>
+<section id="metodo">
+  <h2>Pasos</h2>
+  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">Condicionada</span><ol><li>Busca la condición: lo que va tras «sabiendo que», «si», «de los que».</li><li>Arriba la intersección; abajo la probabilidad de la condición.</li></ol></div><div class="recuadro metodo"><span class="tit">Independencia</span><ol><li>Calcula $P(A)\cdot P(B)$ y $P(A\cap B)$.</li><li>Compara:<div class="ramas en-paso"><div class="rama"><span class="si">Iguales</span><span class="fl">→</span><span>Independientes</span></div><div class="rama"><span class="si">Distintos</span><span class="fl">→</span><span>No independientes</span></div><div class="rama"><span class="si">$P(A\cap B)=0$</span><span class="fl">→</span><span>Incompatibles</span></div></div></li></ol></div></div>
+</section>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Condicionada con fórmulas</h3>
+  <div class="recuadro def"><span class="tit">Probabilidad condicionada</span><div class="formula">$$ P(A\,|\,B)=\frac{P(A\cap B)}{P(B)} $$</div><div class="formula">$$ P(A\,|\,\bar B)=\frac{P(A)-P(A\cap B)}{1-P(B)} $$</div><div class="formula">$$ P(\bar A\,|\,B)=1-P(A\,|\,B) $$</div></div>
+  <div class="ppau" data-a="3" data-s="Condicionada con fórmulas"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Dada una condicionada</h3>
+  <div class="recuadro def"><span class="tit">Regla del producto</span><div class="formula">$$ P(A\cap B)=P(B)\cdot P(A\,|\,B) $$</div><p>Si el dato es una condicionada, primero sacas la intersección y luego todo lo demás.</p></div>
+  <div class="ppau" data-a="3" data-s="Dada una condicionada"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>¿Independientes? ¿Incompatibles?</h3>
+  <div class="recuadro def"><span class="tit">Dos conceptos distintos</span><p><b>Independientes</b>: que ocurra uno no cambia la probabilidad del otro.</p><div class="formula">$$ P(A\cap B)=P(A)\cdot P(B)\;\Leftrightarrow\;P(A\,|\,B)=P(A) $$</div><p><b>Incompatibles</b>: no pueden ocurrir a la vez, $P(A\cap B)=0$. Si $A$ y $B$ son independientes, también lo son sus contrarios.</p></div>
+  <div class="ppau" data-a="3" data-s="¿Independientes? ¿Incompatibles?"></div>
+</div>
+</section>
+<section id="resumen">
+  <h2>Resumen de fórmulas y conceptos</h2>
+  <div class="res-tarjetas"><div class="res-t c0"><h3>Condicionada</h3><p>$P(A\,|\,B)=\dfrac{P(A\cap B)}{P(B)}$</p></div><div class="res-t c1"><h3>Producto</h3><p>$P(A\cap B)=P(B)\,P(A\,|\,B)$</p></div><div class="res-t c2"><h3>Independientes</h3><p>$P(A\cap B)=P(A)\,P(B)$</p></div></div>
+  <nav class="siguiente" aria-label="Apartados"><a href="sucesos.html"><small>Anterior</small><b>2. Unión, intersección y suceso contrario</b></a><a class="sig" href="tablas.html"><small>Siguiente</small><b>4. Tablas de contingencia</b></a></nav>
+</section>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>

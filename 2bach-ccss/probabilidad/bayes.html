@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilidad total y teorema de Bayes · Probabilidad · 2.º Bach CCSS</title>
+<meta name="description" content="Probabilidad total y teorema de Bayes para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Probabilidad: Probabilidad total y teorema de Bayes">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/bayes.html">
+<meta property="og:title" content="Probabilidad total y teorema de Bayes · Probabilidad · 2.º Bach CCSS">
+<meta property="og:description" content="Probabilidad total y teorema de Bayes para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261204e">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261204p">
+<script src="../../assets/v2/profe.js?v=20261204a"></script>
+<script src="../../assets/v2/mates.js?v=20261127" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261204p" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261204p" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Probabilidad total y teorema de Bayes</span></nav><a class="volver" href="index.html">Probabilidad</a>
+  <div class="acciones"></div>
+</div></header>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Probabilidad, apartado 6</p>
+  <h1>Probabilidad total y teorema de Bayes</h1>
+  <p class="entrada">Es el ejercicio más frecuente de la PAU de Andalucía: un primer reparto (fábricas, grupos, urnas) y una característica en cada grupo. Árbol, probabilidad total y Bayes.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>En el árbol, las ramas que salen de un mismo punto suman 1.</li><li>Bayes: <b>su camino</b> entre el total, no al revés.</li><li>Si te dan el total, la incógnita va en una rama: plantea la ecuación.</li></ul>
+  <h3>Truco</h3><ul><li>Escribe las intersecciones de cada camino: luego todo sale de ellas.</li><li>«Sabiendo que es defectuosa, ¿de qué fábrica?» es Bayes.</li></ul>
+</section>
+</div>
+<section id="metodo">
+  <h2>Pasos</h2>
+  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">El árbol</span><ol><li>Primer nivel: el reparto ($A_1$, $A_2$, …). Segundo nivel: la característica.</li><li>Completa cada grupo hasta 1.</li></ol></div><div class="recuadro metodo"><span class="tit">Total y Bayes</span><div class="ramas en-paso"><div class="rama"><span class="si">Te preguntan por la característica</span><span class="fl">→</span><span>Probabilidad total: suma de caminos</span></div><div class="rama"><span class="si">Sabiendo la característica, ¿de qué grupo?</span><span class="fl">→</span><span>Bayes: su camino entre el total</span></div></div></div></div>
+</section>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Total y Bayes: el básico</h3>
+  <div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ P(B)=P(A_1)P(B\,|\,A_1)+P(A_2)P(B\,|\,A_2)+P(A_3)P(B\,|\,A_3) $$</div></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\,P(B\,|\,A_i)}{P(B)} $$</div></div>
+  <div class="ppau" data-a="6" data-s="Total y Bayes: el básico"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Pregunta de una rama: unión o intersección</h3>
+  <div class="recuadro def"><span class="tit">Leer el árbol</span><p>$P(A_1\cap B)$ es un solo camino. $P(B\,|\,A_1)$ es un dato del árbol. La unión, $P(A_1\cup B)=P(A_1)+P(B)-P(A_1\cap B)$.</p></div>
+  <div class="ppau" data-a="6" data-s="Pregunta de una rama: unión o intersección"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Deducir un dato del enunciado (ecuación)</h3>
+  <div class="recuadro def"><span class="tit">El total como dato</span><p>Llama $x$ a la probabilidad que falta en una rama y escribe la probabilidad total igualada al dato.</p></div>
+  <div class="ppau" data-a="6" data-s="Deducir un dato del enunciado (ecuación)"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Urnas y extracciones</h3>
+  <div class="recuadro def"><span class="tit">La urna cambia</span><p>Lo que sale en la primera extracción cambia la urna: escribe cómo queda en cada rama antes de la segunda.</p></div>
+  <div class="ppau" data-a="6" data-s="Urnas y extracciones"></div>
+</div>
+</section>
+<section id="resumen">
+  <h2>Resumen de fórmulas y conceptos</h2>
+  <div class="res-tarjetas"><div class="res-t c0"><h3>Total</h3><p>Suma de caminos</p></div><div class="res-t c1"><h3>Bayes</h3><p>Su camino entre el total</p></div><div class="res-t c2"><h3>Ecuación</h3><p>Incógnita en una rama</p></div></div>
+  <nav class="siguiente" aria-label="Apartados"><a href="arboles.html"><small>Anterior</small><b>5. Experimentos compuestos: diagramas de árbol</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Tabla de selectividad</b></a></nav>
+</section>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>
