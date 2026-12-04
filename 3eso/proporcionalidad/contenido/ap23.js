@@ -1,7 +1,7 @@
 /* 3.º ESO · Tema 3 · SITUACIÓN DE APRENDIZAJE «¿Es saludable nuestro desayuno y nuestra merienda?»
    19-nov-2026 (versión de la profesora): sin ejercicios de explicación. El desayuno y la merienda
    de la profe con etiquetas REALES (fotos suyas), los pasos del proyecto explicados uno a uno,
-   todas las tablas que se miran, qué es el %IR y la cartulina terminada.
+   todas las tablas que se miran, qué es el %IR y el trabajo terminado.
    Etiquetas reales (valores por 100 g / 100 ml):
      ColaCao Original (Idilia Foods) · Leche entera UHT COVAP · Galletas María (900 g, 141 galletas,
      columna «por galleta» de 6,4 g) · Tortas de aceite Inés Rosales (180 g, 6 tortas de 30 g) ·
@@ -145,7 +145,7 @@ const pasos = R`${CSS}<table class="sa2-pe">
   <td><div class="ej"><span class="f">$39,8 : 90 = 0,442...$</span><span class="f">$0,44 \to 44\,\%$</span></div></td></tr>
 <tr><td><b class="n">6</b></td><td class="que"><b>Semáforo y terrones</b><br><small>🟢 menos del 25 % · 🟡 del 25 al 50 % · 🔴 más del 50 %</small></td>
   <td><div class="ej"><span class="f">44 % → 🟡</span><span class="f">$39,8 : 4 \approx 10$ terrones</span></div></td></tr>
-<tr><td><b class="n">7</b></td><td class="que"><b>Cartulina</b> y exposición de 2 minutos</td>
+<tr><td><b class="n">7</b></td><td class="que"><b>Entrega en Moodle</b> el lunes</td>
   <td>Tabla, gráfico, conclusiones y un cambio saludable</td></tr>
 </table>`;
 
@@ -241,10 +241,10 @@ TEMA.registrar({
     ]},
 
     { titulo:"🎯 La misión", cuerpo:[
-      {prop:["En <b>grupos de 4</b>, traed las <b>etiquetas</b> de vuestro desayuno y vuestra merienda. Calculad qué <b>% del día</b> os coméis y contadlo en una <b>cartulina</b>."], etq:"La misión"},
+      {prop:["En <b>grupos de 4</b>, traed las <b>etiquetas</b> de vuestro desayuno y vuestra merienda. Calculad qué <b>% del día</b> os coméis y entregadlo en <b>Moodle el lunes</b>."], etq:"La misión"},
       {cols:[
         [{nota:["Os enseño un ejemplo hecho: <b>mi desayuno y mi merienda</b>, con etiquetas de verdad."], etq:"👀 Primero, mirad el mío"}],
-        [{nota:["Presentáis la cartulina en <b>2 minutos</b>. ¡Habla todo el grupo!"], etq:"🎤 Al final"}]
+        [{nota:["Un trabajo por grupo en <b>Moodle</b>, el <b>lunes</b>: tabla, gráfico, conclusiones y un cambio saludable."], etq:"📤 La entrega"}]
       ]}
     ]},
 
@@ -272,21 +272,20 @@ TEMA.registrar({
       {html:totalDia}
     ]},
 
-    { titulo:"🖼 Nuestra cartulina", cuerpo:[
+    { titulo:"📤 Lo que entregáis en Moodle", cuerpo:[
       {html:cartulina}
     ]},
 
     { titulo:"🚀 ¡Ahora vosotros!", cuerpo:[
       {html:`<div class="sa-fases">
         <div class="casa"><b>🏠 Antes</b><span>Cada uno trae la <b>foto de la etiqueta</b> de lo que desayuna y merienda, y apunta <b>cuánto toma</b>.</span></div>
-        <div><b>Sesión 1</b><span>Con la lámina de los pasos proyectada, pasos 3, 4 y 5: <b>de 100 g a vuestra ración</b>, las dos tablas y el % del día.</span></div>
-        <div><b>Sesión 2</b><span>Pasos 6 y 7: semáforo, terrones y la <b>cartulina</b> del grupo.</span></div>
-        <div><b>Sesión 3</b><span><b>Exposiciones</b> de 2 minutos.</span></div></div>`},
+        <div><b>En clase · una sesión</b><span>Con la lámina de los pasos proyectada, pasos 3 a 6: <b>de 100 g a vuestra ración</b>, las dos tablas, el % del día, el semáforo y los terrones.</span></div>
+        <div><b>📤 Lunes · Moodle</b><span>Un trabajo por grupo: tabla, gráfico, conclusiones y un cambio saludable (PDF o fotos).</span></div></div>`},
       {html:`<table class="t"><tr><th>Se evalúa</th><th>Cuenta</th></tr>
         <tr><td>Etiquetas bien copiadas, con la ración</td><td>20 %</td></tr>
         <tr><td>Cálculos con la operación escrita</td><td>40 %</td></tr>
         <tr><td>Tabla, gráfico y conclusiones con números</td><td>30 %</td></tr>
-        <tr><td>Exposición: habla todo el grupo</td><td>10 %</td></tr></table>`},
+        <tr><td>Entrega a tiempo y bien presentada</td><td>10 %</td></tr></table>`},
       {proy:[{html:`<p><a class="sa-btn" href="situacion.html" target="_blank" rel="noopener" style="background:#15803d">🧮 Calculadora de etiquetas</a></p>`}]},
       {estudio:[
         {nota:["<b>Saberes:</b> proporcionalidad directa (de 100 g a la ración), porcentajes (qué % representa una parte y el % como decimal) y lectura e interpretación de tablas.",
