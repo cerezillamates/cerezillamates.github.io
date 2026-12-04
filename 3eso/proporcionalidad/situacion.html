@@ -435,17 +435,16 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
     <div class="vids"><a href="https://www.educaciontrespuntocero.com/familias/leer-etiquetas-nutricionales/" target="_blank" rel="noopener">📖 Claves para leer las etiquetas nutricionales</a></div>
 
     <div class="sa-hero">
-      <div class="node c-y"><h3>🎯 El reto</h3><p>Leed las etiquetas de productos que tomamos a diario y calculad sus <b>porcentajes</b>. ¿Comemos de forma <b>saludable y equilibrada</b>? ¿Qué cambiaríamos?</p></div>
-      <div class="node c-b"><h3>🖼 Producto final</h3><p>Una <b>cartulina por grupo</b> con la tabla de vuestra cesta, un gráfico, el semáforo y vuestras conclusiones. La presentáis en 2 minutos.</p></div>
-      <div class="node c-d"><h3>👥 Cómo</h3><p>Grupos de 3 o 4. Todo se hace <b>en clase</b>: cada grupo elige <b>4 productos</b> de la calculadora: algo del desayuno, algo de la merienda y algo de la comida.</p></div>
+      <div class="node c-y"><h3>🎯 El reto</h3><p>Mirad las etiquetas de los productos que compráis en casa y calculad sus <b>porcentajes</b>. ¿Comemos de forma <b>saludable y equilibrada</b>? ¿Qué cambiaríamos?</p></div>
+      <div class="node c-b"><h3>🖼 Producto final</h3><p>Un trabajo por grupo en <b>Moodle, el lunes</b>: la tabla de vuestra cesta, un gráfico, el semáforo y vuestras conclusiones.</p></div>
+      <div class="node c-d"><h3>👥 Cómo</h3><p>Grupos de 3 o 4. Cada alumno trae de casa <b>3 etiquetas</b> (foto o envase): algo del desayuno, algo de la merienda y algo de la comida. Se trabaja en <b>una sesión</b> de clase.</p></div>
     </div>
 
     <h3 class="sa-h">🗓 Paso a paso</h3>
     <ol class="sa-steps">
-      <li><span class="k">1</span><div><b>Sesión 1 · Leemos una etiqueta</b><p>Vemos qué significa cada fila, hacemos juntos el ejemplo de los cereales y cada grupo elige sus productos.</p></div></li>
-      <li><span class="k">2</span><div><b>Sesión 2 · Calculamos los %</b><p>Con la calculadora proyectada, cada grupo calcula sus productos en el cuaderno y lo comprobamos: % de azúcar, grasa y sal, semáforo y % de lo que puedes tomar al día.</p></div></li>
-      <li><span class="k">3</span><div><b>Sesión 3 · La cesta del grupo</b><p>Juntamos los productos en la tabla de la cesta. ¿Cuántos rojos hay? ¿La energía se reparte como recomiendan?</p></div></li>
-      <li><span class="k">4</span><div><b>Sesión 4 · Cartulina y exposición</b><p>Pasamos la tabla y el gráfico a la cartulina, escribimos las conclusiones y lo contamos a la clase.</p></div></li>
+      <li><span class="k">🏠</span><div><b>Antes · en casa</b><p>Haz una foto (o copia) de la <b>tabla nutricional</b> de 3 productos: la columna <b>«por 100 g»</b> y el tamaño de la <b>ración</b>.</p></div></li>
+      <li><span class="k">1</span><div><b>En clase · una sesión</b><p>Leemos juntos la etiqueta de los cereales. Después cada grupo pasa sus productos por la calculadora proyectada (% de azúcar, grasa y sal, semáforo y % del día) y los junta en la tabla de la cesta.</p></div></li>
+      <li><span class="k">📤</span><div><b>Lunes · Moodle</b><p>Un trabajo por grupo: la tabla (en PDF con el botón de la cesta), un gráfico, las conclusiones y vuestro cambio saludable.</p></div></li>
     </ol>
 
     <h3 class="sa-h">🔎 Cómo se lee una etiqueta</h3>
@@ -503,7 +502,7 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
 
     <h3 class="sa-h">🧮 Calculadora de etiquetas</h3>
     <div class="panel">
-      <p class="muted">Elige un producto o copia los datos «por 100 g» de un envase. Son valores aproximados, parecidos a los de etiquetas reales.</p>
+      <p class="muted">Copia los datos «por 100 g» de tu etiqueta. Si a alguien le falta una, que elija un producto de la lista: son valores aproximados, parecidos a los de etiquetas reales.</p>
       <div class="chips" id="saEx"></div>
       <div class="sa-form">
         <label class="f sa-wide">Producto<input id="saN" autocomplete="off"></label>
@@ -520,14 +519,14 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
       <div class="btns"><button class="btn" id="saAdd">➕ Añadir a nuestra cesta</button></div>
     </div>
 
-    <h3 class="sa-h">🧺 Nuestra cesta (la tabla de la cartulina)</h3>
+    <h3 class="sa-h">🧺 Nuestra cesta (la tabla para Moodle)</h3>
     <div class="panel" id="sa-print">
       <div class="sa-ptitle">¿Es saludable nuestra cesta? · Grupo <input id="saG" class="sa-gin" placeholder="nombre del grupo" autocomplete="off"></div>
       <div id="saCesta"></div>
-      <div class="btns sa-noprint"><button class="btn" id="saPrint">🖨 Imprimir la tabla para la cartulina</button><button class="btn ghost" id="saClear">🗑 Vaciar la cesta</button></div>
+      <div class="btns sa-noprint"><button class="btn" id="saPrint">Guardar la tabla en PDF para Moodle</button><button class="btn ghost" id="saClear">🗑 Vaciar la cesta</button></div>
     </div>
 
-    <h3 class="sa-h">🖼 Así puede ser la cartulina</h3>
+    <h3 class="sa-h">📤 Lo que entregáis en Moodle</h3>
     <div class="sa-card">
       <div class="sa-z sa-z1">🏷 <b>Título</b> · «¿Es saludable nuestra cesta?» · nombres del grupo</div>
       <div class="sa-z sa-z2">📋 <b>La tabla</b><br>producto · ración · % azúcar · % grasa · % sal · semáforo · azúcar y sal en una ración · % del día</div>
@@ -554,14 +553,14 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
       <tr><td><b>Cálculo de %</b> (30 %)</td><td>Todos los % bien, con la operación escrita</td><td>Algún error pequeño</td><td>Varios errores</td><td>No hay operaciones</td></tr>
       <tr><td><b>Tabla y gráfico</b> (20 %)</td><td>Claros, ordenados y con colores del semáforo</td><td>Completos pero poco claros</td><td>Incompletos</td><td>No hay gráfico</td></tr>
       <tr><td><b>Conclusiones y cambio</b> (20 %)</td><td>Responden con números y proponen un cambio calculado</td><td>Responden con números</td><td>Responden sin números</td><td>No hay conclusiones</td></tr>
-      <tr><td><b>Exposición y equipo</b> (10 %)</td><td>Hablan todos, se explican bien</td><td>Hablan casi todos</td><td>Lee uno solo</td><td>No exponen</td></tr>
+      <tr><td><b>Entrega y equipo</b> (10 %)</td><td>A tiempo, clara y con el trabajo de todos</td><td>A tiempo, algo desordenada</td><td>Con retraso o incompleta</td><td>No se entrega</td></tr>
     </table></div>
     <p class="muted">La nota también es un porcentaje: cada criterio pesa lo que dice el paréntesis. Ejemplo: (4 · 0,2 + 3 · 0,3 + 4 · 0,2 + 3 · 0,2 + 4 · 0,1) : 4 = 0,875 → <b>8,75</b>.</p>
 
     <details class="panel sa-prof"><summary><b>👩‍🏫 Para el profesor</b></summary>
       <p><b>Saberes:</b> porcentajes (el % como decimal, el triángulo F = I × P, porcentaje de una cantidad, qué % representa), proporcionalidad directa (de 100 g a la ración), lectura e interpretación de tablas y gráficos.</p>
       <p><b>Conexiones:</b> Biología y Geología (nutrición y dieta), Educación Física (hábitos saludables) y ODS 3 (salud y bienestar).</p>
-      <p><b>Ideas:</b> reservad una cartulina A3 por grupo; podéis colgarlas en el pasillo como «exposición de la cesta saludable». Las bebidas usan otros límites del semáforo: mejor dejarlas fuera o comentarlo. Los valores IR son para un adulto medio: sirven para comparar, no son una dieta.</p>
+      <p><b>Ideas:</b> abrid una tarea en Moodle con entrega el lunes (un archivo por grupo); la tabla de la cesta se guarda en PDF con su botón. Las bebidas usan otros límites del semáforo: mejor dejarlas fuera o comentarlo. Los valores IR son para un adulto medio: sirven para comparar, no son una dieta.</p>
     </details>
   </section>
 </div>
@@ -672,8 +671,8 @@ function saInit(){
     SA_CESTA.push(d); saSave(); saCesta(); $('saCesta').scrollIntoView({behavior:'smooth',block:'start'}); });
   $('saClear').addEventListener('click',()=>{ SA_CESTA=[]; saSave(); saCesta(); });
   $('saG').addEventListener('input',()=>{ try{ localStorage.setItem('saGrupo'+LEVEL,$('saG').value); }catch(e){} });
-  $('saPrint').addEventListener('click',()=>{ saPrintPrep(); window.print(); });
-  window.addEventListener('afterprint',()=>{ document.body.classList.remove('print-sa'); const r=$('sa-printroot'); if(r) r.remove(); });
+  $('saPrint').addEventListener('click',()=>{ saPrintPrep(); document.documentElement.classList.add('imprime-tabla'); window.print(); });
+  window.addEventListener('afterprint',()=>{ document.documentElement.classList.remove('imprime-tabla'); document.body.classList.remove('print-sa'); const r=$('sa-printroot'); if(r) r.remove(); });
   saLoad(SA_PRE[0]); saCesta();
 }
 
