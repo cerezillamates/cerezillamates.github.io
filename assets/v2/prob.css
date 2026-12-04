@@ -25,3 +25,6 @@
 .pp-det td{background:#fbfaf6}
 html.profe .pp-cerrado{display:none}
 .pp-cerrado{margin:2rem 0;font-size:1.1rem}
+.pp-img{max-width:100%;height:auto;display:block;margin:.3rem 0}
+.pp-res{font-family:inherit}
+.pp-u{font-size:.88rem;color:var(--tenue,#556)}
