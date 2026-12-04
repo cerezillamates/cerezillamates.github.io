@@ -267,6 +267,7 @@ document.addEventListener("DOMContentLoaded", ()=>{
   const q = new URLSearchParams(location.search).get("pasos"), dest = location.hash && document.getElementById(location.hash.slice(1));
   if(q && dest && dest._pon){ dest._pon(+q); requestAnimationFrame(()=>dest.scrollIntoView({block:"start"})); }
   pruebas(); indice(); pizarra(); recuerda(); imprimir(); mapa(); puentes();
+  { const m = document.querySelector('script[src*="mates.js"]'); if(m){ const s = document.createElement("script"); s.src = new URL("foco.js?v=20261204a", m.src).href; document.head.appendChild(s); } }
   document.dispatchEvent(new Event("mates:listo"));
 });
 })();
