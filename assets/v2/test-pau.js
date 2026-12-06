@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261206k")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261206k").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261207a")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207a").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -136,7 +136,11 @@ function monta(){
   /* el menor grupo de ejercicios de un subtipo en el que sale todo lo que se pregunta en ese subtipo */
   /* un problema tipo = qué te preguntan + qué función es (racional, irracional, a trozos, con contexto…) */
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
-  const rasgos = e => preguntas(e).concat(funcion(e).map(t => "f:" + t));
+  /* para elegir «En clase» solo cuenta lo que se puede hacer en esta página (o en una anterior) */
+  const PL = {D:"limites", L:"limites", C:"continuidad", V:"derivabilidad", A:"asintotas", T:"tangente", M:"monotonia", E:"extremos-absolutos",
+    K:"curvatura", G:"estudio", R:"estudio", P:"parametros", F:"dada-la-derivada", I:"primitivas", S:"areas"};
+  const letraAqui = l => idx(pagina) < 0 || !PL[l] || idx(PL[l]) <= idx(pagina);
+  const rasgos = e => (e.L || []).filter(l => LET[l] && letraAqui(l)).map(l => LET[l].toLowerCase()).concat(funcion(e).map(t => "f:" + t));
   /* primero con los enunciados bien copiados; los mal copiados solo si traen algo que no sale en ningún otro */
   /* «En clase»: el menor grupo de ejercicios en el que sale todo lo que se pregunta en el subtipo, sin repetir.
      Un ejemplo resuelto solo entra si hace falta; a igualdad, se prefiere el ejemplo (ya está resuelto paso a paso). */
@@ -582,7 +586,10 @@ function monta(){
     /* los que la profesora quiere siempre en clase (campo cl) */
     const fijosCl = t.ex.filter(e => e.cl === 1 && !base.includes(e) && !dificiles.includes(e) && !terminar.includes(e));
     fijosCl.forEach(e => e._prio = 1);
-    const tipos = base.filter(e => e.cl !== -1).concat(fijosCl.filter(e => e.cl !== -1)).sort((x, y) => (x._prio ?? 3) - (y._prio ?? 3)).concat(terminar).concat(dificiles).concat(posibles);
+    /* los que se terminan aquí van a clase solo si traen algo que no sale en los demás; si no, a casa */
+    const cubiertos = new Set(base.concat(fijosCl).filter(e => e.cl !== -1).flatMap(rasgos)), terminarCl = [];
+    terminar.forEach(e => { const nuevos = rasgos(e).filter(k => !cubiertos.has(k)); if(nuevos.length){ terminarCl.push(e); nuevos.forEach(k => cubiertos.add(k)); } });
+    const tipos = base.filter(e => e.cl !== -1).concat(fijosCl.filter(e => e.cl !== -1)).sort((x, y) => (x._prio ?? 3) - (y._prio ?? 3)).concat(terminarCl).concat(dificiles).concat(posibles);
     (window.PAU_ELEGIDOS = window.PAU_ELEGIDOS || {})[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n);
     /* ejemplos de la PAU que no hacen falta en clase (los que no son de la PAU no se muestran) */
     const extras = fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
