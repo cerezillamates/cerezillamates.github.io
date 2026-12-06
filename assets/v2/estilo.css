@@ -1080,3 +1080,29 @@ a.tipos-uno:hover{text-decoration:underline}
 .tpau-otro .katex{color:#8a8a8a}
 .tpau-donde{font-size:.85em;font-style:italic;color:#6b6b6b}
 .pau-enun mark,.tpau-enun mark{background:#fff4b8;border-bottom:3px solid #e0a800;color:inherit;padding:0 2px}
+
+/* ---------- Pizarra de los ejercicios de la PAU (Empezar en clase) ---------- */
+.tpau-pizarra{position:fixed;inset:0;z-index:1000;background:#fff;margin:0;padding:0;display:flex;max-width:none;width:100%;height:100%}
+html.con-pizarra-pau{overflow:hidden}
+.tpau-pizarra .tpau-ej.piz{display:flex;flex-direction:column;width:100%;height:100%;border:0;padding:0;margin:0}
+.piz-arriba{flex:0 0 auto;max-height:42vh;overflow:auto;padding:14px clamp(16px,4vw,56px) 10px;border-bottom:1px solid var(--linea);font-size:clamp(1rem,1.35vw,1.3rem)}
+.piz-arriba .tpau-cab{margin-bottom:4px}
+.piz-arriba .tpau-origen{margin:4px 0}
+.piz-arriba .recuadro.aviso{font-size:.85em;margin:6px 0;padding:6px 12px}
+.piz-enun p{margin:.3em 0}
+.piz-enun .ejemplo .pasos,.piz-enun .ejemplo .respuesta,.piz-enun .ejemplo .escribe,.piz-enun .ejemplo header{display:none}
+.piz-zona{flex:1 1 auto;position:relative;min-height:0;background:#fff}
+.piz-lienzo{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;background-image:radial-gradient(circle,#dfe3ea 1px,transparent 1.2px);background-size:28px 28px}
+.piz-sol{position:absolute;top:0;right:0;bottom:0;width:min(640px,55%);overflow:auto;background:#fff;border-left:1px solid var(--linea);box-shadow:-8px 0 24px rgba(20,30,50,.08);padding:16px 22px}
+.piz-sol[hidden]{display:none}
+.piz-barra{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:8px clamp(12px,3vw,40px);border-top:1px solid var(--linea);background:#fafbfc}
+.piz-utiles,.piz-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.piz-color{width:40px;height:40px;border-radius:50%;border:2px solid transparent;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.piz-color i{width:22px;height:22px;border-radius:50%;display:block}
+.piz-color.activo,.piz-goma.activo{border-color:var(--tinta)}
+.piz-goma,.piz-limpia{height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--linea);background:#fff;cursor:pointer;font:inherit;font-size:.9rem}
+.piz-goma.activo{background:#f1f3f6}
+@media (max-width:700px){.piz-sol{width:100%}.piz-arriba{max-height:45vh}}
+/* recta de la chuleta que empieza o acaba en un número (dominio acotado): raya, no flecha */
+.chuleta tr.recta td.izq.fin::before,.chuleta tr.recta td.der.fin::before{border:none;border-left:2px solid currentColor;width:0;height:14px;top:calc(66% - 6px)}
+.chuleta tr.recta td.izq.fin::before{left:0}.chuleta tr.recta td.der.fin::before{left:auto;right:0}
