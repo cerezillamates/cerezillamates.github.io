@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261206g")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261206f").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261206h")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261206h").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -217,7 +217,6 @@ function monta(){
   const mainPgA = e => (((window.PAU.paginas || {})[e._de || e.a]) || "").replace(/\.html$/, "");
   const ajustaPg = (e, pg, l) => e._termina && e._de !== e.a && [...e._termina.l.matchAll(/([a-z]\d?)\)/g)].some(m => l === m[1] || l.startsWith(m[1])) ? pagina
     : (e.aqui || []).includes(l) ? ((window.PAU.paginas || {})[e._de || e.a] || "").replace(/\.html$/, "") || pg
-    : pg === "continuidad" && e.s === "Discontinuidades de una racional" ? "asintotas"
     : pg === "continuidad" && e.a === 2 && e.s === "Continuidad y derivabilidad" ? "derivabilidad"
     /* derivabilidad y curvatura de un ejercicio de un apartado posterior se hacen en su propio apartado */
     : (pg === "derivabilidad" || pg === "curvatura") && idx(mainPgA(e)) > idx(pg) ? mainPgA(e) : pg;   /* continuidad y derivabilidad: entero en Derivabilidad */
