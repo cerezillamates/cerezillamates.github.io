@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261206j")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261206j").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261206k")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261206k").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -567,7 +567,7 @@ function monta(){
     const frec = {}; t.ex.forEach(e => rasgos(e).forEach(k => frec[k] = (frec[k] || 0) + 1));
     const nota = e => (e.y === 2026 ? 10 : 0) + (e.lv || 0) * 2 + (e.roto ? -6 : 0) + (e.c === "Andalucía" ? 1 : 0) + (e.y >= 2023 ? .3 : 0)
       + rasgos(e).reduce((s, k) => s + frec[k] / t.ex.length, 0) + rasgos(e).length * .3;
-    const candidatos = t.ex.filter(e => !ya.includes(e) && typeof e.n === "number");
+    const candidatos = t.ex.filter(e => !ya.includes(e) && typeof e.n === "number" && e.cl !== -1);
     const explica = noEntra(t.s) || noEsteAno(t.s) || !candidatos.length ? null : candidatos.slice().sort((x, y) => nota(y) - nota(x) || y.y - x.y)[0];
     if(explica) explica._prio = 0;
     const base = (explica ? [explica] : []).concat(prioriza(cubre(t.ex, fijos, explica ? ya.concat([explica]) : ya), t.ex, t.s));
@@ -580,9 +580,9 @@ function monta(){
     const terminar = t.ex.filter(e => e._termina && !base.includes(e) && !dificiles.includes(e));
     terminar.forEach(e => e._prio = e._prio ?? 2);
     /* los que la profesora quiere siempre en clase (campo cl) */
-    const fijosCl = t.ex.filter(e => e.cl && !base.includes(e) && !dificiles.includes(e) && !terminar.includes(e));
+    const fijosCl = t.ex.filter(e => e.cl === 1 && !base.includes(e) && !dificiles.includes(e) && !terminar.includes(e));
     fijosCl.forEach(e => e._prio = 1);
-    const tipos = base.concat(fijosCl).sort((x, y) => (x._prio ?? 3) - (y._prio ?? 3)).concat(terminar).concat(dificiles).concat(posibles);
+    const tipos = base.filter(e => e.cl !== -1).concat(fijosCl.filter(e => e.cl !== -1)).sort((x, y) => (x._prio ?? 3) - (y._prio ?? 3)).concat(terminar).concat(dificiles).concat(posibles);
     (window.PAU_ELEGIDOS = window.PAU_ELEGIDOS || {})[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n);
     /* ejemplos de la PAU que no hacen falta en clase (los que no son de la PAU no se muestran) */
     const extras = fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
