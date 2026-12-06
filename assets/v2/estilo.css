@@ -1106,3 +1106,10 @@ html.con-pizarra-pau{overflow:hidden}
 /* recta de la chuleta que empieza o acaba en un número (dominio acotado): raya, no flecha */
 .chuleta tr.recta td.izq.fin::before,.chuleta tr.recta td.der.fin::before{border:none;border-left:2px solid currentColor;width:0;height:14px;top:calc(66% - 6px)}
 .chuleta tr.recta td.izq.fin::before{left:0}.chuleta tr.recta td.der.fin::before{left:auto;right:0}
+
+/* ---------- Sin el índice «En esta página» del margen (6-dic) ---------- */
+:root{--margen:0px}
+.hoja{grid-template-columns:minmax(0,1fr);padding-left:clamp(28px,4vw,56px)}
+.hoja::before{left:clamp(12px,2vw,26px)}
+.hoja>.margen{display:none}
+.hoja>.cuerpo{grid-column:1}
