@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261206c")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261206c").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261206d")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261206d").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -216,7 +216,8 @@ function monta(){
   /* clasificar las discontinuidades de una racional (hueco o A.V.) se hace en Asíntotas, en su tarjeta */
   const ajustaPg = (e, pg, l) => e._termina && e._de !== e.a && [...e._termina.l.matchAll(/([a-z]\d?)\)/g)].some(m => l === m[1] || l.startsWith(m[1])) ? pagina
     : (e.aqui || []).includes(l) ? ((window.PAU.paginas || {})[e._de || e.a] || "").replace(/\.html$/, "") || pg
-    : pg === "continuidad" && e.s === "Discontinuidades de una racional" ? "asintotas" : pg;
+    : pg === "continuidad" && e.s === "Discontinuidades de una racional" ? "asintotas"
+    : pg === "continuidad" && e.a === 2 && e.s === "Continuidad y derivabilidad" ? "derivabilidad" : pg;   /* continuidad y derivabilidad: entero en Derivabilidad */
   const partes = e => { if(e._partes) return e._partes; const out = [];
     (e.b || "").replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
       const k = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " ");
@@ -334,9 +335,83 @@ function monta(){
     : `<p class="recuadro aviso">Este ejercicio empezó en ${esc(NOMPAG[pgDe(e)] || "otro apartado")}. Aquí lo terminas: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>`;
   const titulo = e => e.pseudoEj ? `Ejemplo resuelto: ${esc(e.c)}` : e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y}`;
 
+  /* ---------- la pizarra: un lienzo para escribir con el dedo, el lápiz o el ratón ---------- */
+  function pizarra(cv, trazos){
+    const cx = cv.getContext("2d"); let col = "#1b2430", goma = false, actual = null;
+    const ajusta = () => { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); cx.setTransform(d, 0, 0, d, 0, 0); redibuja(); };
+    const linea = s => { if(!s.p.length) return; cx.save(); cx.globalCompositeOperation = s.g ? "destination-out" : "source-over";
+      cx.strokeStyle = s.c; cx.lineWidth = s.w; cx.lineCap = cx.lineJoin = "round"; cx.beginPath(); cx.moveTo(s.p[0][0], s.p[0][1]);
+      if(s.p.length === 1) cx.lineTo(s.p[0][0] + .1, s.p[0][1]);
+      for(let k = 1; k < s.p.length; k++) cx.lineTo(s.p[k][0], s.p[k][1]); cx.stroke(); cx.restore(); };
+    const redibuja = () => { cx.clearRect(0, 0, cv.width, cv.height); trazos.forEach(linea); };
+    const pos = ev => { const r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+    const baja = ev => { if(ev.button > 0) return; ev.preventDefault(); cv.setPointerCapture(ev.pointerId);
+      const fina = ev.pointerType === "pen" ? 2.5 : 3;
+      actual = {c: col, w: goma ? 28 : fina, g: goma, p: [pos(ev)]}; trazos.push(actual); linea(actual); };
+    const mueve = ev => { if(!actual) return; ev.preventDefault();
+      (ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev]).forEach(x => actual.p.push(pos(x)));
+      const s = {...actual, p: actual.p.slice(-6)}; linea(s); };
+    const sube = () => { actual = null; };
+    cv.addEventListener("pointerdown", baja); cv.addEventListener("pointermove", mueve);
+    cv.addEventListener("pointerup", sube); cv.addEventListener("pointercancel", sube);
+    const ro = new ResizeObserver(ajusta); ro.observe(cv); ajusta();
+    return { color(c){ col = c; goma = false; }, goma(){ goma = true; }, borra(){ trazos.length = 0; redibuja(); }, ajusta,
+      para(){ ro.disconnect(); cv.removeEventListener("pointerdown", baja); cv.removeEventListener("pointermove", mueve); } };
+  }
+
   /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
   function corredor(caja, alSalir){
-    let cola = [], i = 0, nombre = "";
+    let cola = [], i = 0, nombre = "", piz = false, lienzo = null;
+    const trazos = new Map();   /* lo escrito en la pizarra, por ejercicio, mientras no se recargue la página */
+    function pizarraFuera(){
+      piz = false; if(lienzo){ lienzo.para(); lienzo = null; }
+      caja.classList.remove("tpau-pizarra"); document.documentElement.classList.remove("con-pizarra-pau");
+      if(document.fullscreenElement === caja && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    }
+    function pintaPizarra(e, t, aviso, enlace, sol, art){
+      const k = e.n;
+      caja.innerHTML = `
+        <div class="tpau-ej piz" tabindex="-1">
+          <div class="piz-arriba">
+            <div class="tpau-cab"><p class="tpau-donde"><b>${esc(nombre || nombreTipo(t))}</b></p><p class="tpau-pos">${i+1} / ${cola.length}</p></div>
+            ${aviso}
+            ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span></p>`}
+            <div class="tpau-enun pau-enun piz-enun">${art ? "" : enunciado(e)}</div>
+          </div>
+          <div class="piz-zona">
+            <canvas class="piz-lienzo" aria-label="Pizarra para escribir"></canvas>
+            <div class="piz-sol tpau-sol" hidden>
+              ${sol}
+              <div class="tpau-acc">
+                <button type="button" class="boton tpau-bien" data-acc="bien">Me ha salido</button>
+                <button type="button" class="boton tpau-mal" data-acc="mal">Lo tengo que repasar</button>
+              </div>
+            </div>
+          </div>
+          <div class="piz-barra">
+            <div class="piz-utiles" role="group" aria-label="Rotulador">
+              <button type="button" class="piz-color activo" data-color="#1b2430" aria-label="Negro"><i style="background:#1b2430"></i></button>
+              <button type="button" class="piz-color" data-color="#1f4fd8" aria-label="Azul"><i style="background:#1f4fd8"></i></button>
+              <button type="button" class="piz-color" data-color="#d12b2b" aria-label="Rojo"><i style="background:#d12b2b"></i></button>
+              <button type="button" class="piz-color" data-color="#14833b" aria-label="Verde"><i style="background:#14833b"></i></button>
+              <button type="button" class="piz-goma" data-goma="1">Goma</button>
+              <button type="button" class="piz-limpia" data-acc="limpia">Borrar todo</button>
+            </div>
+            <div class="piz-nav">
+              <button type="button" class="boton azul" data-acc="ver">Ver la solución</button>
+              ${i ? `<button type="button" class="boton fino" data-acc="atras">Anterior</button>` : ""}
+              <button type="button" class="boton fino" data-acc="saltar">${i+1 < cola.length ? "Siguiente" : "Terminar"}</button>
+              <button type="button" class="boton fino" data-acc="salir">Cerrar</button>
+            </div>
+          </div>
+        </div>`;
+      if(art){ $(".piz-enun", caja).appendChild(art); art.hidden = false; }
+      compone(caja); marcado();
+      if(lienzo) lienzo.para();
+      if(!trazos.has(k)) trazos.set(k, []);
+      lienzo = pizarra($(".piz-lienzo", caja), trazos.get(k));
+    }
     function pinta(){
       if(i >= cola.length) return final();
       const e = cola[i], t = tipoDe(e);
@@ -354,6 +429,7 @@ function monta(){
       const enlace = e.suelto ? (e.base ? `<a class="tpau-n" href="selectividad.html?desde=${pagina}&amp;ej=selectividad#e${e.base}">el ejercicio entero: nº ${e.base} en la tabla</a>` : "")
         : `<a class="tpau-n" href="selectividad.html${(() => { const o = ocultas(e), ls = partes(e).map(p => p.l).filter(l => !(l in o)); return Object.keys(o).length && ls.length ? `?n=${e.n}&amp;marca=${ls.join(",")}` : ""; })()}#e${e.n}" target="_blank" rel="noopener">nº ${e.n} en la tabla (enunciado completo)</a>`;
       const art = e.pseudoEj ? e.ejemplo : EJ.get(e.n);
+      if(piz) return pintaPizarra(e, t, aviso, enlace, sol + (otro ? `<p>${otro}</p>` : ""), art);
       if(art){
         caja.innerHTML = `
         <div class="tpau-ej" tabindex="-1">
@@ -398,6 +474,7 @@ function monta(){
       compone(caja); marcado();
     }
     function final(){
+      pizarraFuera();
       const bien = cola.filter(esBien), mal = cola.filter(esMal);
       caja.innerHTML = `
         <div class="tpau-final" tabindex="-1">
@@ -427,20 +504,39 @@ function monta(){
         let tx = $(".tpau-x", o); if(mal && !tx){ tx = document.createElement("span"); tx.className = "tpau-tic tpau-x"; tx.title = "Lo tienes que repasar"; tx.textContent = "✗"; o.prepend(tx); } else if(!mal && tx) tx.remove(); }
       if(bb){ bb.setAttribute("aria-pressed", bien); bb.textContent = bien ? "✓ Me ha salido" : "Me ha salido"; }
       if(bm){ bm.setAttribute("aria-pressed", mal); bm.textContent = mal ? "✓ Lo tengo que repasar" : "Lo tengo que repasar"; }
-      if(bien || mal){ const s = $(".tpau-sol", caja); if(s) s.hidden = false; const v = $('[data-acc="ver"]', caja); if(v) v.hidden = true; }
+      if((bien || mal) && !piz){ const s = $(".tpau-sol", caja); if(s) s.hidden = false; const v = $('[data-acc="ver"]', caja); if(v) v.hidden = true; }
     }
     caja.addEventListener("click", ev => {
       const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
       const acc = b.dataset.acc;
-      if(acc === "ver"){ const s = $(".tpau-sol", caja); s.hidden = false; b.hidden = true; s.scrollIntoView({block:"nearest"}); $(".tpau-bien", caja).focus({preventScroll:true}); }
+      if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
+      else if(acc === "limpia"){ if(lienzo) lienzo.borra(); }
+      else if(acc === "ver"){ const s = $(".tpau-sol", caja); s.hidden = false; b.hidden = true; s.scrollIntoView({block:"nearest"}); $(".tpau-bien", caja).focus({preventScroll:true}); }
       else if(acc === "saltar"){ i++; pinta(); arriba(caja); }
       else if(acc === "atras"){ i = Math.max(0, i-1); pinta(); arriba(caja); }
       else if(acc === "bien") marca(true);
       else if(acc === "mal") marca(false);
       else if(acc === "repetir"){ cola = cola.filter(esMal); i = 0; pinta(); arriba(caja); }
-      else if(acc === "salir"){ cola = []; alSalir(); arriba(caja); }
+      else if(acc === "salir"){ pizarraFuera(); cola = []; alSalir(); arriba(caja); }
     });
-    return { empieza(xs, desde, nom){ cola = xs; i = desde || 0; nombre = nom || ""; pinta(); arriba(caja); const ej = $(".tpau-ej", caja); if(ej) ej.focus({preventScroll:true}); } };
+    caja.addEventListener("click", ev => {
+      const c = ev.target.closest(".piz-color, .piz-goma"); if(!c || !lienzo) return;
+      $$(".piz-color, .piz-goma", caja).forEach(x => x.classList.toggle("activo", x === c));
+      if(c.dataset.goma) lienzo.goma(); else lienzo.color(c.dataset.color);
+    });
+    document.addEventListener("keydown", ev => {
+      if(!piz || ev.target.closest && ev.target.closest("input, textarea")) return;
+      if(ev.key === "Escape" && !document.fullscreenElement){ pizarraFuera(); cola = []; alSalir(); }
+      else if(ev.key === "ArrowRight" || ev.key === "PageDown"){ ev.preventDefault(); i++; pinta(); }
+      else if((ev.key === "ArrowLeft" || ev.key === "PageUp") && i){ ev.preventDefault(); i--; pinta(); }
+    });
+    document.addEventListener("fullscreenchange", () => { if(piz && !document.fullscreenElement && lienzo) lienzo.ajusta(); });
+    return { empieza(xs, desde, nom, conPizarra){ cola = xs; i = desde || 0; nombre = nom || "";
+      if(conPizarra && !piz){ piz = true; caja.classList.add("tpau-pizarra"); document.documentElement.classList.add("con-pizarra-pau");
+        if(caja.requestFullscreen) caja.requestFullscreen().catch(() => {}); }
+      else if(!conPizarra && piz) pizarraFuera();
+      if(piz){ pinta(); return; }
+      pinta(); arriba(caja); const ej = $(".tpau-ej", caja); if(ej) ej.focus({preventScroll:true}); } };
   }
 
   /* ---------- un subapartado de la teoría: sus problemas tipo y todos sus ejercicios ---------- */
@@ -525,13 +621,13 @@ function monta(){
     }
     zona.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
-      if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`);
+      if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`, true);
       else if(b.dataset.ir === "casa") run.empieza(faltan, 0, `${s}: para casa`);
       else if(b.dataset.c !== undefined) run.empieza(faltan, +b.dataset.c, `${s}: para casa`);
       else if(b.dataset.ir === "repasar") run.empieza(t.ex.filter(esMal), 0, `${s}: para repasar`);
       else if(b.dataset.x !== undefined) run.empieza([extras[+b.dataset.x]], 0, `${s}: ejemplo resuelto`);
       else if(b.dataset.y !== undefined) run.empieza(ya, +b.dataset.y, `${s}: ya hechos en otro apartado`);
-      else if(b.classList.contains("tpau-abre")) run.empieza(tipos, +b.dataset.k, `${s}: problemas tipo`);
+      else if(b.classList.contains("tpau-abre")) run.empieza(tipos, +b.dataset.k, `${s}: problemas tipo`, true);
       else if(b.classList.contains("tpau-preg")) run.empieza(faltan.filter(e => !esBien(e) && preguntas(e).includes(b.dataset.q)), 0, `${s}: te preguntan ${b.dataset.q}`);
     });
     portadaSub(); compone(zona);
