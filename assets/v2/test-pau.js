@@ -69,7 +69,7 @@ function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
     window.PAU ? null : script("pau/datos.js?v=20261207a")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207a").catch(() => null));
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207b").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -276,7 +276,8 @@ function monta(){
     if(!ex.length) return;
     /* en Derivabilidad y Curvatura los ejercicios vienen de muchos apartados: un tipo por apartado */
     if(!Array.isArray(REGLA)) return TIPOS.push({a, s:null, ex: ex.sort(porRecientes)});
-    const subs = (ORDEN[a] || [...new Set(ex.map(e => e.s))]).filter(s => ex.some(e => e.s === s));
+    const subs = (ORDEN[a] || [...new Set(ex.map(e => e.s))]).filter(s => ex.some(e => e.s === s))
+      .filter(s => !(pagina === "continuidad" && a === 2 && s === "Continuidad y derivabilidad"));   /* se hace en Derivabilidad */
     subs.forEach(s => TIPOS.push({a, s, ex: ex.filter(e => e.s === s).sort(porRecientes)}));
   });
   /* ejercicios de los apuntes que no están entre los de este apartado: este apartado dentro de otro ejercicio */
@@ -315,7 +316,9 @@ function monta(){
   const est = Object.assign({bien:[], repasar:[]}, lee(CLAVE) || {});
   const guardaEst = () => guarda(CLAVE, {bien:est.bien, repasar:est.repasar});
   const arriba = el => { const r = el.getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .6) el.scrollIntoView({block:"start"}); };
-  const etiquetaPreg = e => (funcion(e).length ? ` <span class="tpau-qp">· ${esc(funcion(e).join(", "))}</span>` : "") + (preguntas(e).length ? ` <span class="tpau-qp">· te preguntan: ${esc(preguntas(e).join(", "))}</span>` : "");
+  /* en las listas, solo lo que se hace en esta página (o en una anterior) */
+  const preguntasAqui = e => (e.L || []).filter(l => LET[l] && letraAqui(l)).map(l => LET[l].toLowerCase());
+  const etiquetaPreg = e => (funcion(e).length ? ` <span class="tpau-qp">· ${esc(funcion(e).join(", "))}</span>` : "") + (preguntasAqui(e).length ? ` <span class="tpau-qp">· te preguntan: ${esc(preguntasAqui(e).join(", "))}</span>` : "");
   /* apartados de un ejercicio que todavía no se pueden hacer en esta página */
   const IPAG = (CL.orden || []).indexOf(pagina);
   const despues = pg => IPAG >= 0 && (CL.orden || []).indexOf(pg) > IPAG;
@@ -598,12 +601,12 @@ function monta(){
     const run = corredor(zona, portadaSub);
     let faltan = [];
     function portadaSub(){
-      const cnt = {}; t.ex.forEach(e => preguntas(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
+      const cnt = {}; t.ex.forEach(e => preguntasAqui(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
       const H = new Set(lee(HECHOS_CLAVE) || []);
       const hechos = t.ex.filter(esBien).length;
       faltan = t.ex.filter(e => !tipos.includes(e) && !ya.includes(e));
       const quedan = faltan.filter(e => !esBien(e));
-      const cntF = {}; quedan.forEach(e => preguntas(e).forEach(q => cntF[q] = (cntF[q] || 0) + 1));
+      const cntF = {}; quedan.forEach(e => preguntasAqui(e).forEach(q => cntF[q] = (cntF[q] || 0) + 1));
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU" : `Ejercicios de la PAU: ${esc(s)}`}</h4>
           <p>${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
