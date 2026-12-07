@@ -1168,3 +1168,4 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
   #pau-imprime .pi-fecha{font-size:8pt;color:#666;margin:0}
 }
 .tarjeta-tipo figure.hoja-graf{max-width:440px;margin:8px auto}
+.piz-forma{min-width:9.5em}
