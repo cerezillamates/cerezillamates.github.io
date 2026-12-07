@@ -600,36 +600,40 @@ function monta(){
     const delEjemplo = new Set(fijos.map(e => e.n).concat(pseudo.map(e => e.n)));
     const run = corredor(zona, portadaSub);
     let faltan = [];
+    /* cada ejercicio de casa va a la fila del de clase al que más se parece (lo que preguntan y el tipo de función) */
+    const jac = (X, Y) => { const A = new Set(X); const i = Y.filter(k => A.has(k)).length; const u = A.size + Y.length - i; return u ? i / u : 1; };
+    /* primero el tipo de función (racional, a trozos, con contexto…), después lo que preguntan */
+    const parecido = (x, y) => 3 * jac(funcion(x), funcion(y)) + jac(preguntasAqui(x), preguntasAqui(y)) + .01;
+    const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
+    const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}`;
     function portadaSub(){
-      const cnt = {}; t.ex.forEach(e => preguntasAqui(e).forEach(q => cnt[q] = (cnt[q] || 0) + 1));
-      const H = new Set(lee(HECHOS_CLAVE) || []);
       const hechos = t.ex.filter(esBien).length;
-      faltan = t.ex.filter(e => !tipos.includes(e) && !ya.includes(e));
-      const quedan = faltan.filter(e => !esBien(e));
-      const cntF = {}; quedan.forEach(e => preguntasAqui(e).forEach(q => cntF[q] = (cntF[q] || 0) + 1));
+      faltan = t.ex.filter(e => !tipos.includes(e) && !ya.includes(e)).sort(porDificultad);
+      const filas = tipos.map(e => ({e, casa: []})), otros = [];
+      faltan.forEach((e, k) => { let mejor = -1, m = 0; filas.forEach((f, j) => { if(typeof f.e.n !== "number") return; const p = parecido(f.e, e); if(p > m){ m = p; mejor = j; } });
+        (mejor >= 0 ? filas[mejor].casa : otros).push(k); });
+      const etiqueta = e => `<b>${esc(funcion(e).join(", ") || "—")}</b>${preguntasAqui(e).length ? `<br>${esc(preguntasAqui(e).join(", "))}` : ""}`;
+      const boton = (e, attr) => `<button type="button" class="tpau-abre tpau-b${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr}>${marcaLista(e)}${corto(e)}</button>`;
+      const celda = (ks, lv) => `<td class="tpau-n${lv}">${ks.filter(k => (faltan[k].lv || 1) === lv).map(k => boton(faltan[k], `data-c="${k}"`)).join("")}</td>`;
+      const PRIO = ["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"];
+      const fila = (f, j) => `<tr><th scope="row"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span><span class="tpau-tipo-et">${etiqueta(f.e)}</span></th>
+          <td class="tpau-clase">${boton(f.e, `data-k="${j}"`)}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</td>
+          ${celda(f.casa, 3)}${celda(f.casa, 2)}${celda(f.casa, 1)}</tr>`;
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU" : `Ejercicios de la PAU: ${esc(s)}`}</h4>
           <p>${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
-        <div class="tpau-dos">
-          <div>
-            ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-            <p class="tpau-col"><b>${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"}</b> <span>(${tipos.length})</span></p>
-            <ol class="tpau-lista">${tipos.map((e, k) => `<li data-n="${e.n}" data-p="${e._prio ?? 3}"${esBien(e) ? ` class="hecho"` : ""}>${marcaLista(e)}<span class="tpau-prio p${e._prio ?? 3}">${["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"][e._prio ?? 3]}</span> <button type="button" class="tpau-abre" data-k="${k}">${titulo(e)}</button>${textoLista(e)}${etiquetaPreg(e)}${e.av ? ` <span class="tpau-aviso">· ${esc(e.av)}</span>` : ""}${delEjemplo.has(e.n) && !e.pseudoEj ? ` <span class="tpau-yaej">· resuelto paso a paso</span>` : ""}${e._otraVez ? ` <span class="tpau-qp">· otra vez: ya salió en ${esc(NOMPAG[e._otraVez] || e._otraVez)}</span>` : ""}${e._termina ? ` <span class="tpau-qp">· ${deDespues(e) ? "aquí solo" : "termínalo"}: ${esc(e._termina.l)}</span>` : ""}${trampaAqui(e) ? `<span class="tpau-trampa">${esc(trampa(e))}</span>` : ""}</li>`).join("")}</ol>
-            ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
-            ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-            ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}
-          </div>
-          <div>
-            <p class="tpau-col"><b>En casa</b></p>
-            <div class="tpau-acc">
-              ${faltan.length ? `<button type="button" class="boton fino" data-ir="casa">Para casa (${faltan.length})</button>` : `<p class="tpau-ayuda">Todos salen en clase.</p>`}
-              ${t.ex.some(esMal) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
-            </div>
-            ${faltan.length ? `<details class="tpau-casa"><summary>Ver la lista${quedan.length < faltan.length ? ` (te faltan ${quedan.length})` : ""}</summary><ol class="tpau-lista">${faltan.map((e, k) => `<li${esBien(e) ? ` class="hecho"` : ""}>${marcaLista(e)}<button type="button" class="tpau-abre" data-c="${k}">${titulo(e)}</button>${textoLista(e)}${etiquetaPreg(e)}</li>`).join("")}</ol></details>` : ""}
-            ${quedan.length ? `<p class="tpau-o">De los que te faltan, solo los que preguntan…</p>` : ""}
-            ${quedan.length ? `<div class="tpau-pregs">${PREG.map(([q]) => q).filter(q => cntF[q]).map(q => `<button type="button" class="tpau-preg" data-q="${esc(q)}">${esc(q)} <small>${cntF[q]}</small></button>`).join("")}</div>` : ""}
-          </div>
-        </div>`;
+        ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
+        ${tipos.length || faltan.length ? `<div class="desliza"><table class="tpau-tt">
+          <thead><tr><th>Tipo</th><th class="tpau-clase">${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"} <small>(pizarra)</small></th>
+            <th class="tpau-n3">Casa · difícil</th><th class="tpau-n2">Casa · media</th><th class="tpau-n1">Casa · fácil</th></tr></thead>
+          <tbody>${filas.map(fila).join("")}${otros.length ? `<tr><th scope="row"><span class="tpau-tipo-et">Otros</span></th><td class="tpau-clase"></td>${celda(otros, 3)}${celda(otros, 2)}${celda(otros, 1)}</tr>` : ""}</tbody></table></div>` : ""}
+        ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
+        <div class="tpau-acc">
+          ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar en clase (${tipos.length})</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
+          ${faltan.length ? `<button type="button" class="boton fino" data-ir="casa">Para casa (${faltan.length}), del más difícil al más fácil</button>` : ""}
+          ${t.ex.some(esMal) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
+        </div>
+        ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
     }
     zona.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
