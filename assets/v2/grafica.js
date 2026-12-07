@@ -581,6 +581,17 @@ const ESTATICAS = {
     g.curva(m=>(m*m-9*m+30)/10,0,10); g.curva(m=>(m*m-25*m+170)/5,10,15,"b"); g.recta(0,1,15.8,1,"guia");
     [[0,3],[4.5,0.975],[10,4],[12.5,2.75],[15,4],[4,1],[5,1]].forEach(([u,v])=>g.punto(u,v));
     g.texto(4.5,0.975,"mín (4,5; 0,975)","etq","middle",0,22); g.texto(10,4,"(10, 4)","etq","middle",0,-12); g.texto(12.5,2.75,"(12,5; 2,75)","etq","middle",0,22); g.pinta(); },
+  derPico(svg){ const g = Graf(svg,{x:[-1.6,3.2],y:[-0.6,2.8],alto:220}).ejes({px:1,py:1});
+    g.curva(x=>x*x,-1.5,1); g.curva(x=>-x+2,1,3,"b"); g.punto(1,1); g.texto(1,1,"esquina","etq","start",8,-10); g.pinta(); },
+  derSuave(svg){ const g = Graf(svg,{x:[-1.6,3.2],y:[-0.6,4.6],alto:220}).ejes({px:1,py:1});
+    g.curva(x=>x*x,-1.5,1); g.curva(x=>2*x-1,1,2.6,"b"); g.punto(1,1); g.texto(1,1,"sin esquina","etq","start",10,14); g.pinta(); },
+  bal18j(svg){ const g = Graf(svg,{x:[0,8.6],y:[0,33],alto:280}).ejes({px:1,py:5,nx:"x (miles €)",ny:"B"});
+    g.curva(x=>5*x+15,0,3); g.curva(x=>-(x-3)*(x-3)+30,3,8,"b");
+    [[0,15],[3,30],[8,5]].forEach(([u,v])=>g.punto(u,v)); g.texto(3,30,"pico (3, 30)","etq","middle",0,-12); g.texto(8,5,"(8, 5)","etq","end",-8,-6); g.pinta(); },
+  nav17j(svg){ const g = Graf(svg,{x:[-4.2,3.4],y:[-7.5,4.8],alto:320}).ejes({px:1,py:1});
+    g.curva(x=>2*x+5,-4,-2); g.curva(x=>(x+1)*(x+1),-2,1,"b"); g.curva(x=>-x*x+2,1,3);
+    g.punto(-2,1); g.punto(-1,0); g.punto(1,4,true); g.punto(1,1); g.punto(3,-7);
+    g.texto(-2,1,"pico (−2, 1)","etq","end",-8,-8); g.texto(1,4,"○ (1, 4)","etq","start",8,-6); g.texto(1,1,"● (1, 1)","etq","start",8,10); g.pinta(); },
   dron26(svg){ const g = Graf(svg,{x:[0,8.6],y:[0,8],alto:300}).ejes({px:1,py:1,nx:"t (h)",ny:"R"});
     g.curva(t=>2.5*t,0,2); g.curva(t=>-t*t/2+4*t-1,2,6,"b"); g.curva(t=>8-t/2,6,8);
     [[0,0],[2,5],[4,7],[6,5],[8,4]].forEach(([u,v])=>g.punto(u,v)); g.texto(4,7,"máx (4, 7)","etq","middle",0,-12); g.pinta(); },

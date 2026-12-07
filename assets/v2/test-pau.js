@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261207e")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207f").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261207f")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207g").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -137,6 +137,7 @@ function monta(){
   /* un problema tipo = qué te preguntan + qué función es (racional, irracional, a trozos, con contexto…) */
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
   /* para elegir «En clase» solo cuenta lo que se puede hacer en esta página (o en una anterior) */
+  const DERIVAB = ["Continua: pico o derivable", "No continua: no derivable", "Continuidad y derivabilidad"];
   const PL = {D:"limites", L:"limites", C:"continuidad", V:"derivabilidad", A:"asintotas", T:"tangente", M:"monotonia", E:"extremos-absolutos",
     K:"curvatura", G:"estudio", R:"estudio", P:"parametros", F:"dada-la-derivada", I:"primitivas", S:"areas"};
   /* representar: a trozos de rectas y parábolas desde Continuidad; lo demás, en Estudio */
@@ -226,7 +227,7 @@ function monta(){
     pg === "monotonia" && soloPoli(e) && /represent|dibuj|gr[áa]fic/i.test(t || "") && !/deriv/i.test(t || "") ? "continuidad"
     : e._termina && e._de !== e.a && [...e._termina.l.matchAll(/([a-z]\d?)\)/g)].some(m => l === m[1] || l.startsWith(m[1])) ? pagina
     : (e.aqui || []).includes(l) ? ((window.PAU.paginas || {})[e._de || e.a] || "").replace(/\.html$/, "") || pg
-    : pg === "continuidad" && e.a === 2 && e.s === "Continuidad y derivabilidad" ? "derivabilidad"
+    : pg === "continuidad" && e.a === 2 && DERIVAB.includes(e.s) ? "derivabilidad"
     /* derivabilidad y curvatura de un ejercicio de un apartado posterior se hacen en su propio apartado */
     : (pg === "derivabilidad" || pg === "curvatura") && idx(mainPgA(e)) > idx(pg) ? mainPgA(e) : pg;   /* continuidad y derivabilidad: entero en Derivabilidad */
   const partes = e => { if(e._partes) return e._partes; const out = [];
@@ -280,9 +281,13 @@ function monta(){
       .concat(P.ex.flatMap(e => (e.pend || []).filter(q => q.a === a && Array.isArray(REGLA)).map(q => Object.assign({}, e, {a, s:q.s, _termina:q, _de:e.a, _parcial:true}))));
     if(!ex.length) return;
     /* en Derivabilidad y Curvatura los ejercicios vienen de muchos apartados: un tipo por apartado */
-    if(!Array.isArray(REGLA)) return TIPOS.push({a, s:null, ex: ex.sort(porRecientes)});
+    if(!Array.isArray(REGLA)){
+      /* en Derivabilidad, el apartado 2 se parte en sus dos casos */
+      if(pagina === "derivabilidad" && a === 2){ DERIVAB.forEach(s => { const xs = ex.filter(e => e.s === s); if(xs.length) TIPOS.push({a, s, ex: xs.sort(porRecientes)}); });
+        const resto = ex.filter(e => !DERIVAB.includes(e.s)); if(resto.length) TIPOS.push({a, s:null, ex: resto.sort(porRecientes)}); return; }
+      return TIPOS.push({a, s:null, ex: ex.sort(porRecientes)}); }
     const subs = (ORDEN[a] || [...new Set(ex.map(e => e.s))]).filter(s => ex.some(e => e.s === s))
-      .filter(s => !(pagina === "continuidad" && a === 2 && s === "Continuidad y derivabilidad"));   /* se hace en Derivabilidad */
+      .filter(s => !(pagina === "continuidad" && a === 2 && DERIVAB.includes(s)));   /* se hace en Derivabilidad */
     subs.forEach(s => TIPOS.push({a, s, ex: ex.filter(e => e.s === s).sort(porRecientes)}));
   });
   /* ejercicios de los apuntes que no están entre los de este apartado: este apartado dentro de otro ejercicio */
