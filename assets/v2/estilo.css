@@ -1175,3 +1175,18 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .hilo-graf{margin:10px 0;font-size:.97rem;line-height:1.5}
 .hilo-graf b{color:var(--o,#1f4fd8)}
 .parada-subs .hilo{font-size:.78rem;color:#6b7280;margin-left:6px;white-space:nowrap}
+/* Para repasar: todo plegado, un desplegable por cosa */
+#repasar .repaso-d{border:1px solid var(--linea,#dde2ea);border-radius:12px;margin:10px 0;background:#fff}
+#repasar .repaso-d>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:1.05rem;list-style-position:inside}
+#repasar .repaso-d[open]>summary{border-bottom:1px solid var(--linea,#dde2ea)}
+#repasar .repaso-d>*:not(summary){margin-left:16px;margin-right:16px}
+/* fila con las tarjetas de la página */
+.tarjetas-nav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.tarjetas-nav a{padding:6px 12px;border:1px solid var(--linea,#dde2ea);border-radius:18px;background:#fff;text-decoration:none;font-size:.92rem;color:inherit}
+.tarjetas-nav a:hover{border-color:var(--tinta,#1b2430)}
+/* mapa: lo que hay dentro de cada página, plegado */
+.subs-d>summary{cursor:pointer;font-size:.85rem;color:#5b6472;margin:2px 0 0 2px}
+.subs-d[open]>summary{margin-bottom:4px}
+.sobre-pau .repaso-d{border:1px solid var(--linea,#dde2ea);border-radius:12px;margin:10px 0;background:#fff}
+.sobre-pau .repaso-d>summary{cursor:pointer;padding:12px 16px;font-weight:700}
+.sobre-pau .repaso-d>*:not(summary){margin-left:16px;margin-right:16px}
