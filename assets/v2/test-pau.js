@@ -18,7 +18,7 @@ const guarda = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }cat
 const PAGINAS = {
   "limites":[1], "continuidad":[2,3], "asintotas":[4], "derivadas":[5,2], "tangente":[6],
   "monotonia":[7,8], "optimizacion":[9], "estudio":[10,11,12],
-  "parametros-condiciones":[13], "dada-la-derivada":[14], "primitivas":[15], "barrow":[16], "areas":[17,18,19],
+  "parametros-condiciones":[13], "primitivas":[15,14], "barrow":[16], "areas":[17,18,19],
   "curvatura":/curvatura|c[oó]ncav|convex|inflexi/
 };
 const pagina = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
@@ -79,8 +79,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261207l")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207n").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261207m")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207o").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -150,7 +150,7 @@ function monta(){
   /* para elegir «En clase» solo cuenta lo que se puede hacer en esta página (o en una anterior) */
   const DERIVAB = ["Continua: pico o derivable", "No continua: no derivable", "Con parámetros: continua y derivable", "Continuidad y derivabilidad"];
   const PL = {D:"limites", L:"limites", C:"continuidad", V:"derivadas", A:"asintotas", T:"tangente", M:"monotonia", E:"monotonia",
-    K:"curvatura", G:"estudio", R:"estudio", P:"continuidad", F:"dada-la-derivada", I:"primitivas", S:"areas"};
+    K:"curvatura", G:"estudio", R:"estudio", P:"continuidad", F:"primitivas", I:"primitivas", S:"areas"};
   /* representar: a trozos de rectas y parábolas desde Continuidad; lo demás, en Estudio */
   const soloPoli = e => (e.f || []).includes("Trozos") && !(e.f || []).some(t => /Racional|Exponencial|Logar|Irracional/.test(t));
   const pagLetra = (l, e) => l === "G" && e && soloPoli(e) ? "continuidad" : PL[l];
