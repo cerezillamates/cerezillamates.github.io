@@ -1154,3 +1154,15 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .tpau-tt .tpau-clase .tpau-b{font-weight:600;border-color:#9fb4ea}
 .tpau-tt .tpau-trampa{display:block;font-size:.8rem;margin-top:2px}
 .tpau-tt .tpau-qp{display:block;font-size:.8rem}
+
+/* ---------- PDF de lo escrito en la pizarra ---------- */
+#pau-imprime{display:none}
+@media print{
+  html.imprime-pau body>*:not(#pau-imprime){display:none!important}
+  html.imprime-pau #pau-imprime{display:block;font-size:11pt;color:#000}
+  #pau-imprime h1{font-size:16pt;margin:0 0 12pt}
+  #pau-imprime .pi-ej{break-inside:avoid-page;margin:0 0 18pt;padding-bottom:10pt;border-bottom:1px solid #bbb}
+  #pau-imprime h2{font-size:12pt;margin:0 0 4pt}
+  #pau-imprime img{display:block;margin:8pt 0;border:1px solid #ddd}
+  #pau-imprime .pi-fecha{font-size:8pt;color:#666;margin:0}
+}
