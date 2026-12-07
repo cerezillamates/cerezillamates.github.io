@@ -17,7 +17,7 @@ const guarda = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }cat
 /* qué ejercicios van en cada página: por apartado o, si la página no tiene apartado propio, por lo que preguntan */
 const PAGINAS = {
   "limites":[1], "continuidad":[2,3], "asintotas":[4], "derivadas":[5,2], "tangente":[6],
-  "monotonia":[7], "extremos-absolutos":[8], "optimizacion":[9], "estudio":[10,11,12],
+  "monotonia":[7,8], "optimizacion":[9], "estudio":[10,11,12],
   "parametros-condiciones":[13], "dada-la-derivada":[14], "primitivas":[15], "barrow":[16], "areas":[17,18,19],
   "curvatura":/curvatura|c[oó]ncav|convex|inflexi/
 };
@@ -79,8 +79,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261207k")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207m").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261207l")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207n").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -149,7 +149,7 @@ function monta(){
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
   /* para elegir «En clase» solo cuenta lo que se puede hacer en esta página (o en una anterior) */
   const DERIVAB = ["Continua: pico o derivable", "No continua: no derivable", "Con parámetros: continua y derivable", "Continuidad y derivabilidad"];
-  const PL = {D:"limites", L:"limites", C:"continuidad", V:"derivadas", A:"asintotas", T:"tangente", M:"monotonia", E:"extremos-absolutos",
+  const PL = {D:"limites", L:"limites", C:"continuidad", V:"derivadas", A:"asintotas", T:"tangente", M:"monotonia", E:"monotonia",
     K:"curvatura", G:"estudio", R:"estudio", P:"continuidad", F:"dada-la-derivada", I:"primitivas", S:"areas"};
   /* representar: a trozos de rectas y parábolas desde Continuidad; lo demás, en Estudio */
   const soloPoli = e => (e.f || []).includes("Trozos") && !(e.f || []).some(t => /Racional|Exponencial|Logar|Irracional/.test(t));
@@ -209,7 +209,7 @@ function monta(){
     ["derivadas", /derivab/],
     ["tangente", /tangente|recta normal/],
     ["monotonia", /crec|decrec|mon[óo]ton|extremos? (relativ|local)|m[áa]ximos? (y m[íi]nimos? )?(relativ|local)|m[íi]nimos? (relativ|local)/],
-    ["extremos-absolutos", /absolut|m[áa]ximos? y (el |los |sus )?m[íi]nimos?(?!\s*(relativ|local))|(alcanza|alcanzan|obtiene|obtienen) (su |el |sus |los )?(valor(es)? )?(m[áa]xim|m[íi]nim)/],
+    ["monotonia", /absolut|m[áa]ximos? y (el |los |sus )?m[íi]nimos?(?!\s*(relativ|local))|(alcanza|alcanzan|obtiene|obtienen) (su |el |sus |los )?(valor(es)? )?(m[áa]xim|m[íi]nim)/],
     ["curvatura", /c[óo]ncav|convex|inflexi|curvatura/],
     ["primitivas", /primitiva|integral indefinida|\\int(?!_|\\limits)/],
     ["barrow", /integral definida|barrow|\\int_|\\int\\limits_/],
