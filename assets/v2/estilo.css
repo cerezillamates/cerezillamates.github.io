@@ -1191,3 +1191,4 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .sobre-pau .repaso-d>summary{cursor:pointer;padding:12px 16px;font-weight:700}
 .sobre-pau .repaso-d>*:not(summary){margin-left:16px;margin-right:16px}
 .pasos-2{margin-top:22px}.rep-sub{font-size:1rem;margin:14px 0 6px}
+.ex-bloque{margin-top:64px;border-top:3px solid var(--azul);padding-top:18px}.ex-bloque h2{font-size:2.2rem;color:var(--azul)}.ex-bloque~section:not(.ex-bloque)>h2{font-size:1.5rem}.entrada-bloque{color:var(--tinta-2)}.indice li.ib{margin-top:10px}
