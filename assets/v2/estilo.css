@@ -1190,3 +1190,4 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .sobre-pau .repaso-d{border:1px solid var(--linea,#dde2ea);border-radius:12px;margin:10px 0;background:#fff}
 .sobre-pau .repaso-d>summary{cursor:pointer;padding:12px 16px;font-weight:700}
 .sobre-pau .repaso-d>*:not(summary){margin-left:16px;margin-right:16px}
+.pasos-2{margin-top:22px}.rep-sub{font-size:1rem;margin:14px 0 6px}
