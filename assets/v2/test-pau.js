@@ -428,12 +428,27 @@ function monta(){
     const mueve = ev => { if(!actual) return; ev.preventDefault();
       (ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev]).forEach(x => actual.p.push(pos(x)));
       const s = {...actual, p: actual.p.slice(-6)}; linea(s); };
-    const sube = () => { if(actual){ actual.p = actual.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]); cambia(); } actual = null; };
+    /* recta o curva: el trazo se arregla al levantar el lápiz */
+    let forma = null;
+    const cerca = q => { const g = [enRejilla(q[0]), enRejilla(q[1])]; return Math.hypot(g[0] - q[0], g[1] - q[1]) < 9 ? g : q; };
+    const suaviza = p => { if(p.length < 4) return p;
+      const r = [p[0]];                                  /* puntos cada 4 px como mucho */
+      for(let k = 1; k < p.length; k++){ const a = p[k - 1], b = p[k], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4));
+        for(let j = 1; j <= n; j++) r.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]); }
+      let q = r; for(let pase = 0; pase < 6; pase++){ const w = 3;
+        q = q.map((x, k) => { if(k === 0 || k === q.length - 1) return x; let sx = 0, sy = 0, c = 0;
+          for(let j = Math.max(0, k - w); j <= Math.min(q.length - 1, k + w); j++){ sx += q[j][0]; sy += q[j][1]; c++; } return [sx / c, sy / c]; }); }
+      return q.filter((x, k) => k % 2 === 0 || k === q.length - 1); };
+    const arregla = s => { if(s.g || !forma || s.p.length < 2) return;
+      if(forma === "recta") s.p = [cerca(s.p[0]), cerca(s.p[s.p.length - 1])];
+      else s.p = suaviza(s.p); };
+    const sube = () => { if(actual){ arregla(actual); actual.p = actual.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]); if(forma) redibuja(); cambia(); } actual = null; };
     cv.addEventListener("pointerdown", baja); cv.addEventListener("pointermove", mueve);
     cv.addEventListener("pointerup", sube); cv.addEventListener("pointercancel", sube);
     const ro = new ResizeObserver(ajusta); ro.observe(cv); ajusta();
     return { color(c){ col = c; goma = false; }, goma(){ goma = true; }, borra(){ trazos.length = 0; redibuja(); cambia(); }, ajusta, redibuja,
       ejes(fin){ ejes = true; alEjes = fin || (() => {}); },
+      forma(f){ forma = forma === f ? null : f; return forma; },
       deshaz(){ const u = trazos[trazos.length - 1]; if(!u) return; if(u.ej){ while(trazos.length && trazos[trazos.length - 1].ej === u.ej) trazos.pop(); } else trazos.pop(); redibuja(); cambia(); },
       para(){ ro.disconnect(); cv.removeEventListener("pointerdown", baja); cv.removeEventListener("pointermove", mueve); } };
   }
@@ -473,6 +488,8 @@ function monta(){
               <button type="button" class="piz-color" data-color="#d12b2b" aria-label="Rojo"><i style="background:#d12b2b"></i></button>
               <button type="button" class="piz-color" data-color="#14833b" aria-label="Verde"><i style="background:#14833b"></i></button>
               <button type="button" class="piz-goma" data-goma="1">Goma</button>
+              <button type="button" class="piz-ejes piz-forma" data-acc="recta" title="Lo que dibujes sale recto (de donde empiezas a donde acabas)">Recta</button>
+              <button type="button" class="piz-ejes piz-forma" data-acc="curva" title="Lo que dibujes sale suavizado">Curva</button>
               <button type="button" class="piz-ejes" data-acc="ejes" title="Toca la pizarra donde quieres el origen">Ejes</button>
               <button type="button" class="piz-limpia" data-acc="deshaz">Deshacer</button>
               <button type="button" class="piz-limpia" data-acc="limpia">Borrar todo</button>
@@ -592,6 +609,7 @@ function monta(){
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
+      else if(acc === "recta" || acc === "curva"){ if(lienzo){ const f = lienzo.forma(acc); $$(".piz-forma", caja).forEach(x => x.classList.toggle("activo", x.dataset.acc === f)); } }
       else if(acc === "deshaz"){ if(lienzo) lienzo.deshaz(); }
       else if(acc === "limpia"){ if(lienzo && confirm("¿Borrar todo lo escrito en este ejercicio?")) lienzo.borra(); }
       else if(acc === "pdf"){ imprimeEscritos(); }
