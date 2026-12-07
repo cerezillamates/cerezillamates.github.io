@@ -1169,3 +1169,6 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 }
 .tarjeta-tipo figure.hoja-graf{max-width:440px;margin:8px auto}
 .piz-forma{min-width:9.5em}
+.dos-graf{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:8px 0}
+.dos-graf figure.hoja-graf{flex:1 1 260px;max-width:340px;margin:0}
+.dos-graf figcaption{text-align:center;font-size:.9rem;margin-top:4px}
