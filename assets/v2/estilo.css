@@ -1172,3 +1172,6 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .dos-graf{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:8px 0}
 .dos-graf figure.hoja-graf{flex:1 1 260px;max-width:340px;margin:0}
 .dos-graf figcaption{text-align:center;font-size:.9rem;margin-top:4px}
+.hilo-graf{margin:10px 0;font-size:.97rem;line-height:1.5}
+.hilo-graf b{color:var(--o,#1f4fd8)}
+.parada-subs .hilo{font-size:.78rem;color:#6b7280;margin-left:6px;white-space:nowrap}

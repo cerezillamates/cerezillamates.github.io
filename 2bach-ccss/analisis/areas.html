@@ -21,11 +21,11 @@
 <meta property="og:description" content="Cálculo de áreas con integrales para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: área bajo una curva, con cambio de signo, entre dos curvas y en funciones a trozos, con problemas de contexto y ejercicios de selectividad resueltos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261207g">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261207h">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261127" defer></script>
 <script src="../../assets/v2/grafica.js?v=20261207e" defer></script>
-<script src="../../assets/v2/test-pau.js?v=20261207r" defer></script>
+<script src="../../assets/v2/test-pau.js?v=20261207s" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -63,6 +63,13 @@
 
 <section id="teoria">
   <h2>Teoría necesaria</h2>
+<div class="recuadro metodo" id="primero-dibujo"><span class="tit">Primero el dibujo</span>
+    <ul>
+      <li>A trozos, rectas y parábolas: <a href="continuidad.html#tarjeta-representar">Representar a trozos</a>.</li>
+      <li>Cúbica o racional: <a href="estudio.html#grafica-pasos">La gráfica, paso a paso</a>.</li>
+      <li>Dos curvas: corta las dos y mira cuál va arriba entre los cortes.</li>
+    </ul>
+    <p>El signo de una integral se lee en la figura: 16.42 (La Rioja 2024) en <a href="barrow.html#lab-area">Barrow</a>.</p></div>
   <div class="lab" data-lab="area" id="lab-area3">
     <header><h3>Por qué hay que partir</h3><p><span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=x^3-3x^2+2x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span></span></span></span></span></span>. Lleva <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathnormal">b</span></span></span></span></span></span> hasta 2: la integral vale 0, pero el recinto no.</p></header>
     <div class="lienzo"><svg class="graf" role="img" aria-label="Gráfica de f con la región entre 0 y b sombreada: azul por encima del eje y roja por debajo"></svg></div>
