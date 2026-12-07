@@ -363,6 +363,32 @@ function monta(){
   const avisoTermina = e => !e._termina ? "" : deDespues(e)
     ? `<p class="recuadro aviso">Este ejercicio es de ${esc(NOMPAG[pgDe(e)] || "otro apartado")}. Aquí haces solo: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>`
     : `<p class="recuadro aviso">Este ejercicio empezó en ${esc(NOMPAG[pgDe(e)] || "otro apartado")}. Aquí lo terminas: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>`;
+  /* ejercicios con la misma comunidad y año en una misma tabla: se distinguen por convocatoria y, si hace falta, por su número en el examen */
+  const CVC = {"Ordinaria": "ord.", "Extraordinaria": "extr.", "Junio": "junio", "Julio": "julio", "Septiembre": "sept.", "Modelo": "modelo"};
+  const cvCorto = cv => CVC[cv] || String(cv || "").replace(/^Ordinaria/, "ord.").replace(/^Extraordinaria/, "extr.").replace(/[()]/g, "").replace(/Suplente/, "sup.").toLowerCase();
+  const textoEnun = e => String(e.b || "").split(/<\/p>/).map(p => p.replace(/<[^>]+>/g, " ").replace(/\$\$?[^$]*\$\$?/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
+  const numEnExamen = e => {
+    const t = (textoEnun(e)[0] || "").replace(/\s*[(\[][^)\]]*[)\]]/g, "").trim();
+    const opc = (t.match(/\b(?:Opci[oó]n|Propuesta|Grupo|Serie|Model)\s+(?:de examen nº\s*)?([A-Z\d]+|I{1,3})\b/i) || [])[0];
+    let num = (t.match(/\b(?:Ejercicio|Problema|Pregunta|Cuesti[oó]n)\s*[A-Z]?\d+(?:\.\d+)?/i) || [])[0];
+    if(!num){ const m = t.match(/^(?:Sección \d+ Bloque \d+\.?\s*)?([A-Z]{0,2}\.?\s?\d+(?:\.\d+)*)(?=[.\-\s:]|$)/); if(m) num = "ej. " + m[1]; }
+    const apt = (t.match(/Apartado\s+([a-z])\)/) || [])[0];
+    return [opc, num, apt].filter(Boolean).join(", ").replace(/\s+/g, " ").replace(/([A-ZÁÉÍÓÚ])([A-ZÁÉÍÓÚ]{3,})/g, (x, a, b) => a + b.toLowerCase());
+  };
+  const distingue = lista => {
+    const out = new Map(), g = {};
+    lista.forEach(e => { if(e.pseudoEj || e.suelto) return; (g[e.c + "|" + e.y] = g[e.c + "|" + e.y] || []).push(e); });
+    Object.values(g).forEach(L => {
+      if(L.length < 2) return;
+      const h = {}; L.forEach(e => (h[e.cv] = h[e.cv] || []).push(e));
+      Object.entries(h).forEach(([cv, M]) => {
+        if(M.length < 2){ out.set(M[0], cvCorto(cv)); return; }
+        const tg = M.map(numEnExamen), unico = tg.every(Boolean) && new Set(tg).size === tg.length;
+        M.forEach((e, i) => out.set(e, `${cvCorto(cv)}, ${unico ? tg[i] : (i + 1) + ".º"}`));
+      });
+    });
+    return out;
+  };
   const titulo = e => e.pseudoEj ? `Ejemplo resuelto: ${esc(e.c)}` : e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y}`;
 
   /* ---------- lo escrito en la pizarra se guarda en este dispositivo (IndexedDB), por ejercicio ---------- */
@@ -721,7 +747,8 @@ function monta(){
     /* primero el tipo de función (racional, a trozos, con contexto…), después lo que preguntan */
     const parecido = (x, y) => 3 * jac(funcion(x), funcion(y)) + jac(preguntasAqui(x), preguntasAqui(y)) + .01;
     const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
-    const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}`;
+    const etq = distingue(t.ex);
+    const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}${etq.get(e) ? ` <small class="tpau-cv">${esc(etq.get(e))}</small>` : ""}`;
     function portadaSub(){
       const hechos = t.ex.filter(esBien).length;
       faltan = t.ex.filter(e => !tipos.includes(e) && !ya.includes(e)).sort(porDificultad);
