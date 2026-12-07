@@ -592,6 +592,13 @@ const ESTATICAS = {
     g.curva(x=>2*x+5,-4,-2); g.curva(x=>(x+1)*(x+1),-2,1,"b"); g.curva(x=>-x*x+2,1,3);
     g.punto(-2,1); g.punto(-1,0); g.punto(1,4,true); g.punto(1,1); g.punto(3,-7);
     g.texto(-2,1,"pico (−2, 1)","etq","end",-8,-8); g.texto(1,4,"○ (1, 4)","etq","start",8,-6); g.texto(1,1,"● (1, 1)","etq","start",8,10); g.pinta(); },
+  clm23e(svg){ const g = Graf(svg,{x:[-4.4,1.6],y:[-0.5,10],alto:280}).ejes({px:1,py:1});
+    g.curva(x=>(x+2)*(x+2),-4.2,0); g.curva(x=>6*x+3,0,1.1,"b");
+    g.punto(-2,0); g.punto(0,4); g.punto(0,3,true); g.punto(1,9);
+    g.texto(-2,0,"vértice (−2, 0)","etq","middle",0,22); g.texto(0,4,"● (0, 4)","etq","end",-10,-4); g.texto(0,3,"○ (0, 3)","etq","start",10,14); g.pinta(); },
+  ast24e(svg){ const g = Graf(svg,{x:[0,318],y:[0,55],alto:280}).ejes({px:50,py:10,nx:"x (horas)",ny:"minutos"});
+    g.curva(x=>-x*x/2000+50,0,200); g.curva(x=>x*x/1000-0.6*x+110,200,300,"b");
+    [[0,50],[100,45],[200,30],[300,20]].forEach(([u,v])=>g.punto(u,v)); g.texto(0,50,"máx (0, 50)","etq","start",8,-10); g.texto(300,20,"mín (300, 20)","etq","end",-6,-12); g.pinta(); },
   dron26(svg){ const g = Graf(svg,{x:[0,8.6],y:[0,8],alto:300}).ejes({px:1,py:1,nx:"t (h)",ny:"R"});
     g.curva(t=>2.5*t,0,2); g.curva(t=>-t*t/2+4*t-1,2,6,"b"); g.curva(t=>8-t/2,6,8);
     [[0,0],[2,5],[4,7],[6,5],[8,4]].forEach(([u,v])=>g.punto(u,v)); g.texto(4,7,"máx (4, 7)","etq","middle",0,-12); g.pinta(); },
