@@ -1192,3 +1192,5 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .sobre-pau .repaso-d>*:not(summary){margin-left:16px;margin-right:16px}
 .pasos-2{margin-top:22px}.rep-sub{font-size:1rem;margin:14px 0 6px}
 .ex-bloque{margin-top:64px;border-top:3px solid var(--azul);padding-top:18px}.ex-bloque h2{font-size:2.2rem;color:var(--azul)}.ex-bloque~section:not(.ex-bloque)>h2{font-size:1.5rem}.entrada-bloque{color:var(--tinta-2)}.indice li.ib{margin-top:10px}
+.sub-tarjeta{margin-top:26px;padding-top:16px;border-top:1px solid rgba(0,0,0,.12)}.tarjeta-tipo>h3+.sub-tarjeta{margin-top:6px;padding-top:0;border-top:0}.sub-tarjeta>h4{font-size:1.2rem;margin:0 0 8px}
+.tarjetas-nav~.tipos-mapa{display:none}
