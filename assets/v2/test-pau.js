@@ -16,7 +16,7 @@ const guarda = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }cat
 
 /* qué ejercicios van en cada página: por apartado o, si la página no tiene apartado propio, por lo que preguntan */
 const PAGINAS = {
-  "limites":[1], "continuidad":[2], "parametros":[3], "asintotas":[4], "derivadas":[5], "tangente":[6],
+  "limites":[1], "continuidad":[2,3], "asintotas":[4], "derivadas":[5], "tangente":[6],
   "monotonia":[7], "extremos-absolutos":[8], "optimizacion":[9], "estudio":[10,11,12],
   "parametros-condiciones":[13], "dada-la-derivada":[14], "primitivas":[15], "barrow":[16], "areas":[17,18,19],
   "derivabilidad":/derivab/, "curvatura":/curvatura|c[oó]ncav|convex|inflexi/
@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261207i")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207j").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261207j")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207k").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -137,9 +137,9 @@ function monta(){
   /* un problema tipo = qué te preguntan + qué función es (racional, irracional, a trozos, con contexto…) */
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
   /* para elegir «En clase» solo cuenta lo que se puede hacer en esta página (o en una anterior) */
-  const DERIVAB = ["Continua: pico o derivable", "No continua: no derivable", "Continuidad y derivabilidad"];
+  const DERIVAB = ["Continua: pico o derivable", "No continua: no derivable", "Con parámetros: continua y derivable", "Continuidad y derivabilidad"];
   const PL = {D:"limites", L:"limites", C:"continuidad", V:"derivabilidad", A:"asintotas", T:"tangente", M:"monotonia", E:"extremos-absolutos",
-    K:"curvatura", G:"estudio", R:"estudio", P:"parametros", F:"dada-la-derivada", I:"primitivas", S:"areas"};
+    K:"curvatura", G:"estudio", R:"estudio", P:"continuidad", F:"dada-la-derivada", I:"primitivas", S:"areas"};
   /* representar: a trozos de rectas y parábolas desde Continuidad; lo demás, en Estudio */
   const soloPoli = e => (e.f || []).includes("Trozos") && !(e.f || []).some(t => /Racional|Exponencial|Logar|Irracional/.test(t));
   const pagLetra = (l, e) => l === "G" && e && soloPoli(e) ? "continuidad" : PL[l];
@@ -208,7 +208,6 @@ function monta(){
   const idx = pg => ORD.indexOf(pg);
   const paginaDe = txt => { const t = txt.toLowerCase().replace(/^\s*tarea\s+\S+/, ""); let mejor = null;
     REGLAS.forEach(([pg, re]) => { if(re.test(t) && (mejor === null || idx(pg) > idx(mejor))) mejor = pg; });
-    if(mejor === "continuidad" && /valor|determin|hall|para que|par[áa]metro/.test(t)) mejor = "parametros";
     if(mejor === "derivadas" && /derivada/.test(t) && !/calcul|halla|obt[ée]n/.test(t)) mejor = null;
     return mejor; };
   /* la trampa solo donde se hace esa parte: si habla de algo de un apartado posterior, aquí no */
