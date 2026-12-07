@@ -369,7 +369,7 @@ function monta(){
     const x0 = Math.min(...xs) - m, y0 = Math.min(...ys) - m, w = Math.max(...xs) + m - x0, h = Math.max(...ys) + m - y0;
     const cv = document.createElement("canvas"), d = 2; cv.width = Math.ceil(w * d); cv.height = Math.ceil(h * d);
     const cx = cv.getContext("2d"); cx.setTransform(d, 0, 0, d, -x0 * d, -y0 * d);
-    s.forEach(x => { if(!x.p.length) return; cx.save(); cx.globalCompositeOperation = x.g ? "destination-out" : "source-over"; cx.strokeStyle = x.c; cx.lineWidth = x.w;
+    s.forEach(x => { if(!x.p.length) return; cx.save(); cx.globalCompositeOperation = x.g ? "destination-out" : "source-over"; cx.strokeStyle = x.c; cx.lineWidth = x.w; if(x.d) cx.setLineDash([12, 9]);
       cx.lineCap = cx.lineJoin = "round"; cx.beginPath(); cx.moveTo(x.p[0][0], x.p[0][1]); if(x.p.length === 1) cx.lineTo(x.p[0][0] + .1, x.p[0][1]);
       x.p.forEach(q => cx.lineTo(q[0], q[1])); cx.stroke(); cx.restore(); });
     const fondo = document.createElement("canvas"); fondo.width = cv.width; fondo.height = cv.height;
@@ -402,7 +402,7 @@ function monta(){
     const ajusta = () => { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
       cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); cx.setTransform(d, 0, 0, d, 0, 0); redibuja(); };
     const linea = s => { if(!s.p.length) return; cx.save(); cx.globalCompositeOperation = s.g ? "destination-out" : "source-over";
-      cx.strokeStyle = s.c; cx.lineWidth = s.w; cx.lineCap = cx.lineJoin = "round"; cx.beginPath(); cx.moveTo(s.p[0][0], s.p[0][1]);
+      cx.strokeStyle = s.c; cx.lineWidth = s.w; cx.lineCap = cx.lineJoin = "round"; if(s.d) cx.setLineDash([12, 9]); cx.beginPath(); cx.moveTo(s.p[0][0], s.p[0][1]);
       if(s.p.length === 1) cx.lineTo(s.p[0][0] + .1, s.p[0][1]);
       for(let k = 1; k < s.p.length; k++) cx.lineTo(s.p[k][0], s.p[k][1]); cx.stroke(); cx.restore(); };
     const redibuja = () => { cx.clearRect(0, 0, cv.width, cv.height); trazos.forEach(linea); };
@@ -441,6 +441,11 @@ function monta(){
       return q.filter((x, k) => k % 2 === 0 || k === q.length - 1); };
     const arregla = s => { if(s.g || !forma || s.p.length < 2) return;
       if(forma === "recta") s.p = [cerca(s.p[0]), cerca(s.p[s.p.length - 1])];
+      else if(forma === "asintota"){ let a = cerca(s.p[0]), b = cerca(s.p[s.p.length - 1]); const dx = b[0] - a[0], dy = b[1] - a[1];
+        /* casi vertical u horizontal: la pongo recta del todo, en la línea de la cuadrícula más cercana */
+        if(Math.abs(dx) < Math.abs(dy) * .25){ const x = enRejilla((a[0] + b[0]) / 2); a = [x, a[1]]; b = [x, b[1]]; }
+        else if(Math.abs(dy) < Math.abs(dx) * .25){ const y = enRejilla((a[1] + b[1]) / 2); a = [a[0], y]; b = [b[0], y]; }
+        s.p = [a, b]; s.d = 1; s.c = "#d12b2b"; s.w = 2.5; }
       else s.p = suaviza(s.p); };
     const sube = () => { if(actual){ arregla(actual); actual.p = actual.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]); if(forma) redibuja(); cambia(); } actual = null; };
     cv.addEventListener("pointerdown", baja); cv.addEventListener("pointermove", mueve);
@@ -489,6 +494,7 @@ function monta(){
               <button type="button" class="piz-color" data-color="#14833b" aria-label="Verde"><i style="background:#14833b"></i></button>
               <button type="button" class="piz-goma" data-goma="1">Goma</button>
               <button type="button" class="piz-ejes piz-forma" data-acc="recta" title="Lo que dibujes sale recto (de donde empiezas a donde acabas)">Recta</button>
+              <button type="button" class="piz-ejes piz-forma" data-acc="asintota" title="Raya discontinua roja; si es casi vertical u horizontal, sale recta del todo">Asíntota</button>
               <button type="button" class="piz-ejes piz-forma" data-acc="curva" title="Lo que dibujes sale suavizado">Curva</button>
               <button type="button" class="piz-ejes" data-acc="ejes" title="Toca la pizarra donde quieres el origen">Ejes</button>
               <button type="button" class="piz-limpia" data-acc="deshaz">Deshacer</button>
@@ -609,7 +615,7 @@ function monta(){
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
-      else if(acc === "recta" || acc === "curva"){ if(lienzo){ const f = lienzo.forma(acc); $$(".piz-forma", caja).forEach(x => x.classList.toggle("activo", x.dataset.acc === f)); } }
+      else if(acc === "recta" || acc === "curva" || acc === "asintota"){ if(lienzo){ const f = lienzo.forma(acc); $$(".piz-forma", caja).forEach(x => x.classList.toggle("activo", x.dataset.acc === f)); } }
       else if(acc === "deshaz"){ if(lienzo) lienzo.deshaz(); }
       else if(acc === "limpia"){ if(lienzo && confirm("¿Borrar todo lo escrito en este ejercicio?")) lienzo.borra(); }
       else if(acc === "pdf"){ imprimeEscritos(); }
