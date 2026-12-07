@@ -1100,7 +1100,8 @@ html.con-pizarra-pau{overflow:hidden}
 .piz-color{width:40px;height:40px;border-radius:50%;border:2px solid transparent;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .piz-color i{width:22px;height:22px;border-radius:50%;display:block}
 .piz-color.activo,.piz-goma.activo{border-color:var(--tinta)}
-.piz-goma,.piz-limpia{height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--linea);background:#fff;cursor:pointer;font:inherit;font-size:.9rem}
+.piz-goma,.piz-limpia,.piz-ejes{height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--linea);background:#fff;cursor:pointer;font:inherit;font-size:.9rem}
+.piz-ejes.activo{border-color:var(--tinta);background:#fff8d6}
 .piz-goma.activo{background:#f1f3f6}
 @media (max-width:700px){.piz-sol{width:100%}.piz-arriba{max-height:45vh}}
 /* recta de la chuleta que empieza o acaba en un número (dominio acotado): raya, no flecha */
@@ -1166,3 +1167,4 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
   #pau-imprime img{display:block;margin:8pt 0;border:1px solid #ddd}
   #pau-imprime .pi-fecha{font-size:8pt;color:#666;margin:0}
 }
+.tarjeta-tipo figure.hoja-graf{max-width:440px;margin:8px auto}

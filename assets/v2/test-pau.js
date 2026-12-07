@@ -68,8 +68,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261207d")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207e").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261207e")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207f").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -139,8 +139,11 @@ function monta(){
   /* para elegir «En clase» solo cuenta lo que se puede hacer en esta página (o en una anterior) */
   const PL = {D:"limites", L:"limites", C:"continuidad", V:"derivabilidad", A:"asintotas", T:"tangente", M:"monotonia", E:"extremos-absolutos",
     K:"curvatura", G:"estudio", R:"estudio", P:"parametros", F:"dada-la-derivada", I:"primitivas", S:"areas"};
-  const letraAqui = l => idx(pagina) < 0 || !PL[l] || idx(PL[l]) <= idx(pagina);
-  const rasgos = e => (e.L || []).filter(l => LET[l] && letraAqui(l)).map(l => LET[l].toLowerCase()).concat(funcion(e).map(t => "f:" + t));
+  /* representar: a trozos de rectas y parábolas desde Continuidad; lo demás, en Estudio */
+  const soloPoli = e => (e.f || []).includes("Trozos") && !(e.f || []).some(t => /Racional|Exponencial|Logar|Irracional/.test(t));
+  const pagLetra = (l, e) => l === "G" && e && soloPoli(e) ? "continuidad" : PL[l];
+  const letraAqui = (l, e) => { const pg = pagLetra(l, e); return idx(pagina) < 0 || !pg || idx(pg) <= idx(pagina); };
+  const rasgos = e => (e.L || []).filter(l => LET[l] && letraAqui(l, e)).map(l => LET[l].toLowerCase()).concat(funcion(e).map(t => "f:" + t));
   /* primero con los enunciados bien copiados; los mal copiados solo si traen algo que no sale en ningún otro */
   /* «En clase»: el menor grupo de ejercicios en el que sale todo lo que se pregunta en el subtipo, sin repetir.
      Un ejemplo resuelto solo entra si hace falta; a igualdad, se prefiere el ejemplo (ya está resuelto paso a paso). */
@@ -219,7 +222,9 @@ function monta(){
   const cabecera = (e, l) => /^[A-D]\.\d$/.test(l || "") && /<p>\s*(?:<b>)?\s*a\)/.test(e.b || "");
   /* clasificar las discontinuidades de una racional (hueco o A.V.) se hace en Asíntotas, en su tarjeta */
   const mainPgA = e => (((window.PAU.paginas || {})[e._de || e.a]) || "").replace(/\.html$/, "");
-  const ajustaPg = (e, pg, l) => e._termina && e._de !== e.a && [...e._termina.l.matchAll(/([a-z]\d?)\)/g)].some(m => l === m[1] || l.startsWith(m[1])) ? pagina
+  const ajustaPg = (e, pg, l, t) => /* a trozos de rectas y parábolas: si piden la gráfica, el crecimiento se lee en ella */
+    pg === "monotonia" && soloPoli(e) && /represent|dibuj|gr[áa]fic/i.test(t || "") && !/deriv/i.test(t || "") ? "continuidad"
+    : e._termina && e._de !== e.a && [...e._termina.l.matchAll(/([a-z]\d?)\)/g)].some(m => l === m[1] || l.startsWith(m[1])) ? pagina
     : (e.aqui || []).includes(l) ? ((window.PAU.paginas || {})[e._de || e.a] || "").replace(/\.html$/, "") || pg
     : pg === "continuidad" && e.a === 2 && e.s === "Continuidad y derivabilidad" ? "derivabilidad"
     /* derivabilidad y curvatura de un ejercicio de un apartado posterior se hacen en su propio apartado */
@@ -227,7 +232,7 @@ function monta(){
   const partes = e => { if(e._partes) return e._partes; const out = [];
     (e.b || "").replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
       const k = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " ");
-      if(k && !cabecera(e, etq(k))) out.push({l: norm(etq(k)), txt: t, pg: ajustaPg(e, paginaDe(t), norm(etq(k)))}); return m; });
+      if(k && !cabecera(e, etq(k))) out.push({l: norm(etq(k)), txt: t, pg: ajustaPg(e, paginaDe(t), norm(etq(k)), t)}); return m; });
     return e._partes = out; };
   const mainPg = e => (window.PAU.paginas || {})[e._de || e.a] ? (window.PAU.paginas[e._de || e.a]).replace(/\.html$/, "") : null;
   /* qué apartados se ven aquí: en su página, todo menos lo de páginas posteriores; si se termina aquí, solo lo de esta página */
@@ -317,7 +322,7 @@ function monta(){
   const guardaEst = () => guarda(CLAVE, {bien:est.bien, repasar:est.repasar});
   const arriba = el => { const r = el.getBoundingClientRect(); if(r.top < 0 || r.top > innerHeight * .6) el.scrollIntoView({block:"start"}); };
   /* en las listas, solo lo que se hace en esta página (o en una anterior) */
-  const preguntasAqui = e => (e.L || []).filter(l => LET[l] && letraAqui(l)).map(l => LET[l].toLowerCase());
+  const preguntasAqui = e => (e.L || []).filter(l => LET[l] && letraAqui(l, e)).map(l => LET[l].toLowerCase());
   const etiquetaPreg = e => (funcion(e).length ? ` <span class="tpau-qp">· ${esc(funcion(e).join(", "))}</span>` : "") + (preguntasAqui(e).length ? ` <span class="tpau-qp">· te preguntan: ${esc(preguntasAqui(e).join(", "))}</span>` : "");
   /* apartados de un ejercicio que todavía no se pueden hacer en esta página */
   const IPAG = (CL.orden || []).indexOf(pagina);
@@ -402,7 +407,22 @@ function monta(){
       for(let k = 1; k < s.p.length; k++) cx.lineTo(s.p[k][0], s.p[k][1]); cx.stroke(); cx.restore(); };
     const redibuja = () => { cx.clearRect(0, 0, cv.width, cv.height); trazos.forEach(linea); };
     const pos = ev => { const r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
-    const baja = ev => { if(ev.button > 0) return; ev.preventDefault(); cv.setPointerCapture(ev.pointerId);
+    /* ejes: se tocan con el dedo donde va el origen; se pintan como trazos grises (se borran con la goma y salen en el PDF) */
+    let ejes = false, alEjes = () => {};
+    const PASO = 28, enRejilla = v => 14 + PASO * Math.round((v - 14) / PASO);
+    const ponEjes = ([x, y]) => { x = enRejilla(x); y = enRejilla(y); const r = cv.getBoundingClientRect(), W = r.width, H = r.height, id = Date.now(), c = "#6b7280";
+      const t = (p, w = 2) => trazos.push({c, w, g: false, ej: id, p});
+      const x1 = W - 18, y1 = 18;
+      t([[Math.max(4, x - 2 * PASO), y], [x1, y]]); t([[x1 - 11, y - 6], [x1, y], [x1 - 11, y + 6]]);
+      t([[x, Math.min(H - 4, y + 2 * PASO)], [x, y1]]); t([[x - 6, y1 + 11], [x, y1], [x + 6, y1 + 11]]);
+      for(let u = x + PASO; u < x1 - 14; u += PASO) t([[u, y - 5], [u, y + 5]], 1.5);
+      for(let u = x - PASO; u > x - 2 * PASO - 1 && u > 4; u -= PASO) t([[u, y - 5], [u, y + 5]], 1.5);
+      for(let v = y - PASO; v > y1 + 14; v -= PASO) t([[x - 5, v], [x + 5, v]], 1.5);
+      for(let v = y + PASO; v < y + 2 * PASO + 1 && v < H - 4; v += PASO) t([[x - 5, v], [x + 5, v]], 1.5);
+      redibuja(); cambia(); };
+    const baja = ev => { if(ev.button > 0) return; ev.preventDefault();
+      if(ejes){ ejes = false; ponEjes(pos(ev)); alEjes(); return; }
+      cv.setPointerCapture(ev.pointerId);
       const fina = ev.pointerType === "pen" ? 2.5 : 3;
       actual = {c: col, w: goma ? 28 : fina, g: goma, p: [pos(ev)]}; trazos.push(actual); linea(actual); };
     const mueve = ev => { if(!actual) return; ev.preventDefault();
@@ -413,6 +433,8 @@ function monta(){
     cv.addEventListener("pointerup", sube); cv.addEventListener("pointercancel", sube);
     const ro = new ResizeObserver(ajusta); ro.observe(cv); ajusta();
     return { color(c){ col = c; goma = false; }, goma(){ goma = true; }, borra(){ trazos.length = 0; redibuja(); cambia(); }, ajusta, redibuja,
+      ejes(fin){ ejes = true; alEjes = fin || (() => {}); },
+      deshaz(){ const u = trazos[trazos.length - 1]; if(!u) return; if(u.ej){ while(trazos.length && trazos[trazos.length - 1].ej === u.ej) trazos.pop(); } else trazos.pop(); redibuja(); cambia(); },
       para(){ ro.disconnect(); cv.removeEventListener("pointerdown", baja); cv.removeEventListener("pointermove", mueve); } };
   }
 
@@ -451,6 +473,8 @@ function monta(){
               <button type="button" class="piz-color" data-color="#d12b2b" aria-label="Rojo"><i style="background:#d12b2b"></i></button>
               <button type="button" class="piz-color" data-color="#14833b" aria-label="Verde"><i style="background:#14833b"></i></button>
               <button type="button" class="piz-goma" data-goma="1">Goma</button>
+              <button type="button" class="piz-ejes" data-acc="ejes" title="Toca la pizarra donde quieres el origen">Ejes</button>
+              <button type="button" class="piz-limpia" data-acc="deshaz">Deshacer</button>
               <button type="button" class="piz-limpia" data-acc="limpia">Borrar todo</button>
               <button type="button" class="piz-limpia" data-acc="pdf" title="Todo lo que has escrito en esta página, con sus enunciados">PDF de lo escrito</button>
             </div>
@@ -567,6 +591,8 @@ function monta(){
       const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
+      else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
+      else if(acc === "deshaz"){ if(lienzo) lienzo.deshaz(); }
       else if(acc === "limpia"){ if(lienzo && confirm("¿Borrar todo lo escrito en este ejercicio?")) lienzo.borra(); }
       else if(acc === "pdf"){ imprimeEscritos(); }
       else if(acc === "ver"){ const s = $(".tpau-sol", caja); s.hidden = false; b.hidden = true; s.scrollIntoView({block:"nearest"}); $(".tpau-bien", caja).focus({preventScroll:true}); }
@@ -584,6 +610,7 @@ function monta(){
     });
     document.addEventListener("keydown", ev => {
       if(!piz || ev.target.closest && ev.target.closest("input, textarea")) return;
+      if((ev.ctrlKey || ev.metaKey) && ev.key === "z" && lienzo){ ev.preventDefault(); lienzo.deshaz(); return; }
       if(ev.key === "Escape" && !document.fullscreenElement){ pizarraFuera(); cola = []; alSalir(); }
       else if(ev.key === "ArrowRight" || ev.key === "PageDown"){ ev.preventDefault(); i++; pinta(); }
       else if((ev.key === "ArrowLeft" || ev.key === "PageUp") && i){ ev.preventDefault(); i--; pinta(); }
