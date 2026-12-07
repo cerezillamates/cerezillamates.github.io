@@ -599,6 +599,10 @@ const ESTATICAS = {
   ast24e(svg){ const g = Graf(svg,{x:[0,318],y:[0,55],alto:280}).ejes({px:50,py:10,nx:"x (horas)",ny:"minutos"});
     g.curva(x=>-x*x/2000+50,0,200); g.curva(x=>x*x/1000-0.6*x+110,200,300,"b");
     [[0,50],[100,45],[200,30],[300,20]].forEach(([u,v])=>g.punto(u,v)); g.texto(0,50,"máx (0, 50)","etq","start",8,-10); g.texto(300,20,"mín (300, 20)","etq","end",-6,-12); g.pinta(); },
+  leerDer(svg){ const g = Graf(svg,{x:[-2.4,2.4],y:[-3.5,4.5],alto:300}).ejes({px:1,py:1});
+    g.curva(x=>3*x*x-3,-2,2,"b"); g.curva(x=>x*x*x-3*x,-2.2,2.2);
+    g.punto(-1,2); g.punto(1,-2); g.punto(-1,0,false,4); g.punto(1,0,false,4);
+    g.texto(-1,2,"máx","etq","middle",0,-12); g.texto(1,-2,"mín","etq","middle",0,22); g.pinta(); },
   dron26(svg){ const g = Graf(svg,{x:[0,8.6],y:[0,8],alto:300}).ejes({px:1,py:1,nx:"t (h)",ny:"R"});
     g.curva(t=>2.5*t,0,2); g.curva(t=>-t*t/2+4*t-1,2,6,"b"); g.curva(t=>8-t/2,6,8);
     [[0,0],[2,5],[4,7],[6,5],[8,4]].forEach(([u,v])=>g.punto(u,v)); g.texto(4,7,"máx (4, 7)","etq","middle",0,-12); g.pinta(); },
