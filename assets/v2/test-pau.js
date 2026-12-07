@@ -493,9 +493,7 @@ function monta(){
               <button type="button" class="piz-color" data-color="#d12b2b" aria-label="Rojo"><i style="background:#d12b2b"></i></button>
               <button type="button" class="piz-color" data-color="#14833b" aria-label="Verde"><i style="background:#14833b"></i></button>
               <button type="button" class="piz-goma" data-goma="1">Goma</button>
-              <button type="button" class="piz-ejes piz-forma" data-acc="recta" title="Lo que dibujes sale recto (de donde empiezas a donde acabas)">Recta</button>
-              <button type="button" class="piz-ejes piz-forma" data-acc="asintota" title="Raya discontinua roja; si es casi vertical u horizontal, sale recta del todo">Asíntota</button>
-              <button type="button" class="piz-ejes piz-forma" data-acc="curva" title="Lo que dibujes sale suavizado">Curva</button>
+              <button type="button" class="piz-ejes piz-forma" data-acc="forma" title="Pulsa para cambiar: a mano → recta → curva → asíntota (raya discontinua)">Trazo: a mano</button>
               <button type="button" class="piz-ejes" data-acc="ejes" title="Toca la pizarra donde quieres el origen">Ejes</button>
               <button type="button" class="piz-limpia" data-acc="deshaz">Deshacer</button>
               <button type="button" class="piz-limpia" data-acc="limpia">Borrar todo</button>
@@ -615,7 +613,9 @@ function monta(){
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
-      else if(acc === "recta" || acc === "curva" || acc === "asintota"){ if(lienzo){ const f = lienzo.forma(acc); $$(".piz-forma", caja).forEach(x => x.classList.toggle("activo", x.dataset.acc === f)); } }
+      else if(acc === "forma"){ if(lienzo){ const sig = {"": "recta", recta: "curva", curva: "asintota", asintota: ""}[b.dataset.f || ""];
+        lienzo.forma(sig || b.dataset.f); b.dataset.f = sig; b.classList.toggle("activo", !!sig);
+        b.textContent = "Trazo: " + ({"": "a mano", recta: "recta", curva: "curva", asintota: "asíntota"})[sig]; } }
       else if(acc === "deshaz"){ if(lienzo) lienzo.deshaz(); }
       else if(acc === "limpia"){ if(lienzo && confirm("¿Borrar todo lo escrito en este ejercicio?")) lienzo.borra(); }
       else if(acc === "pdf"){ imprimeEscritos(); }
