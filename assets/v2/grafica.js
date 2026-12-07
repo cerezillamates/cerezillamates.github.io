@@ -567,6 +567,20 @@ const ESTATICAS = {
   canarias26(svg){ const g = Graf(svg,{x:[0,60],y:[0,320],alto:300}).ejes({px:10,py:50,nx:"t (horas)",ny:"palabras"});
     g.recta(0,300,60,300,"guia"); g.curva(t=>27*t,0,10); g.curva(t=>300*(1-1/t),10,60,"b");
     g.punto(0,0); g.punto(10,270); g.texto(10,270,"(10, 270)","etq","start",8,14); g.texto(60,300,"V = 300","etq mano","end",-4,-8); g.pinta(); },
+  repTrozos(svg){ const g = Graf(svg,{x:[0,5.6],y:[0,5.2],alto:280}).ejes({px:1,py:1});
+    g.curva(x=>-(x-1)*(x-1)+3,0,2); g.curva(x=>0.5*x+2,2,5,"b");
+    g.punto(0,2); g.punto(1,3); g.punto(2,2); g.punto(2,3,true); g.punto(5,4.5);
+    g.texto(1,3,"vértice (1, 3)","etq","end",-6,-12); g.texto(2,2,"f(2) = 2","etq","start",10,16); g.texto(2,3,"límite por la derecha: 3","etq","start",10,-10); g.pinta(); },
+  rio20e(svg){ const g = Graf(svg,{x:[0,3.4],y:[0,5.8],alto:280}).ejes({px:0.5,py:1,nx:"t (h)",ny:"miles"});
+    g.curva(t=>2*t*t,0,1); g.curva(t=>3*t-1,1,2,"b"); g.curva(t=>-5*t+15,2,3);
+    [[0,0],[0.5,0.5],[1,2],[2,5],[3,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(2,5,"máx (2, 5)","etq","middle",0,-12); g.pinta(); },
+  can18j(svg){ const g = Graf(svg,{x:[0,10.6],y:[0,7],alto:280}).ejes({px:1,py:1,nx:"años",ny:"A"});
+    g.curva(x=>x*x+2,0,2); g.curva(x=>(30-3*x)/4,2,10,"b");
+    [[0,2],[1,3],[2,6],[8,1.5],[10,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(2,6,"máx (2, 6)","etq","middle",0,-12); g.texto(8,1.5,"(8; 1,5)","etq","middle",0,-12); g.pinta(); },
+  can22o(svg){ const g = Graf(svg,{x:[0,15.8],y:[0,4.8],alto:280}).ejes({px:1,py:1,nx:"m (meses)",ny:"c"});
+    g.curva(m=>(m*m-9*m+30)/10,0,10); g.curva(m=>(m*m-25*m+170)/5,10,15,"b"); g.recta(0,1,15.8,1,"guia");
+    [[0,3],[4.5,0.975],[10,4],[12.5,2.75],[15,4],[4,1],[5,1]].forEach(([u,v])=>g.punto(u,v));
+    g.texto(4.5,0.975,"mín (4,5; 0,975)","etq","middle",0,22); g.texto(10,4,"(10, 4)","etq","middle",0,-12); g.texto(12.5,2.75,"(12,5; 2,75)","etq","middle",0,22); g.pinta(); },
   dron26(svg){ const g = Graf(svg,{x:[0,8.6],y:[0,8],alto:300}).ejes({px:1,py:1,nx:"t (h)",ny:"R"});
     g.curva(t=>2.5*t,0,2); g.curva(t=>-t*t/2+4*t-1,2,6,"b"); g.curva(t=>8-t/2,6,8);
     [[0,0],[2,5],[4,7],[6,5],[8,4]].forEach(([u,v])=>g.punto(u,v)); g.texto(4,7,"máx (4, 7)","etq","middle",0,-12); g.pinta(); },
