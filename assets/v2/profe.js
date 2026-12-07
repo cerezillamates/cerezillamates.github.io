@@ -7,7 +7,7 @@
 (function(){
   var H = "f7e6daeb0dae4f1b74c7a526fc04c7e1917ec55a8e7b9343f9b5291f1d3887f3", K = "mates:profe", d = document.documentElement;
   var css = 'html:not(.profe) [data-imprimir],html:not(.profe) .solo-profe,html:not(.profe) button[onclick="print()"],html:not(.profe) a[href$="apuntes.pdf"],html:not(.profe) a[href*="Apuntes_"],html:not(.profe) a[href$=".pdf"]:not([href^="http"]),html:not(.profe) a[href$=".docx"]:not([href^="http"]),html:not(.profe) a[download],html:not(.profe) [data-descarga]{display:none!important}'
-    + '@media print{html:not(.profe):not(.imprime-tabla) body>*{display:none!important}html:not(.profe):not(.imprime-tabla) body::before{content:"Estos materiales no se pueden imprimir desde la web. Puedes estudiarlos en cerezillamates.github.io.";display:block;font:16pt/1.5 sans-serif;padding:2cm;color:#1b2130}}';
+    + '@media print{html:not(.profe):not(.imprime-tabla):not(.imprime-pau) body>*{display:none!important}html:not(.profe):not(.imprime-tabla):not(.imprime-pau) body::before{content:"Estos materiales no se pueden imprimir desde la web. Puedes estudiarlos en cerezillamates.github.io.";display:block;font:16pt/1.5 sans-serif;padding:2cm;color:#1b2130}}';
   var st = document.createElement("style"); st.textContent = css; (document.head || d).appendChild(st);
   function huella(frase){
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode("cerezillamates:" + frase)).then(function(b){

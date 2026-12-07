@@ -344,8 +344,55 @@ function monta(){
     : `<p class="recuadro aviso">Este ejercicio empezó en ${esc(NOMPAG[pgDe(e)] || "otro apartado")}. Aquí lo terminas: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>`;
   const titulo = e => e.pseudoEj ? `Ejemplo resuelto: ${esc(e.c)}` : e.suelto ? esc(e.c) : `${esc(e.c)} · ${esc(e.cv)} ${e.y}`;
 
+  /* ---------- lo escrito en la pizarra se guarda en este dispositivo (IndexedDB), por ejercicio ---------- */
+  const GUARDA = (() => {
+    let db = null;
+    const abre = () => db || (db = new Promise((ok, mal) => { try { const r = indexedDB.open("pau-pizarra", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("t"); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); } catch(err){ mal(err); } }));
+    const op = (modo, f) => abre().then(d => new Promise(ok => { try { const q = f(d.transaction("t", modo).objectStore("t")); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); } catch(err){ ok(null); } })).catch(() => null);
+    return { lee: k => op("readonly", s => s.get(String(k))), pon: (k, v) => op("readwrite", s => s.put(v, String(k))),
+      quita: k => op("readwrite", s => s.delete(String(k))),
+      todos: () => abre().then(d => new Promise(ok => { const out = []; try { const c = d.transaction("t").objectStore("t").openCursor();
+        c.onsuccess = () => { const r = c.result; if(r){ out.push([r.key, r.value]); r.continue(); } else ok(out); }; c.onerror = () => ok(out); } catch(err){ ok(out); } })).catch(() => []) };
+  })();
+  const TRAZOS = new Map();
+  const guardaTrazos = (k, e) => { const s = TRAZOS.get(k) || []; if(!s.length) return GUARDA.quita(k);
+    return GUARDA.pon(k, {s, t: Date.now(), pg: pagina, c: e ? `${e.c} · ${e.cv || ""} ${e.y || ""}`.trim() : ""}); };
+  /* lo escrito, como imagen recortada a lo que hay escrito */
+  const imagenTrazos = s => { const ps = s.filter(x => !x.g).flatMap(x => x.p); if(!ps.length) return null;
+    const xs = ps.map(q => q[0]), ys = ps.map(q => q[1]), m = 16;
+    const x0 = Math.min(...xs) - m, y0 = Math.min(...ys) - m, w = Math.max(...xs) + m - x0, h = Math.max(...ys) + m - y0;
+    const cv = document.createElement("canvas"), d = 2; cv.width = Math.ceil(w * d); cv.height = Math.ceil(h * d);
+    const cx = cv.getContext("2d"); cx.setTransform(d, 0, 0, d, -x0 * d, -y0 * d);
+    s.forEach(x => { if(!x.p.length) return; cx.save(); cx.globalCompositeOperation = x.g ? "destination-out" : "source-over"; cx.strokeStyle = x.c; cx.lineWidth = x.w;
+      cx.lineCap = cx.lineJoin = "round"; cx.beginPath(); cx.moveTo(x.p[0][0], x.p[0][1]); if(x.p.length === 1) cx.lineTo(x.p[0][0] + .1, x.p[0][1]);
+      x.p.forEach(q => cx.lineTo(q[0], q[1])); cx.stroke(); cx.restore(); });
+    const fondo = document.createElement("canvas"); fondo.width = cv.width; fondo.height = cv.height;
+    const fx = fondo.getContext("2d"); fx.fillStyle = "#fff"; fx.fillRect(0, 0, fondo.width, fondo.height); fx.drawImage(cv, 0, 0);
+    return {src: fondo.toDataURL("image/png"), w: Math.round(w)}; };
+  /* PDF cuando tú quieras: todo lo escrito en esta página, con su enunciado (Imprimir → Guardar como PDF) */
+  async function imprimeEscritos(){
+    const todos = (await GUARDA.todos()).filter(([k, v]) => v && v.pg === pagina && v.s && v.s.length);
+    if(!todos.length){ alert("Todavía no has escrito nada en la pizarra en esta página."); return; }
+    const porN = new Map(P.ex.map(e => [String(e.n), e]));
+    let caja = document.getElementById("pau-imprime"); if(caja) caja.remove();
+    caja = document.createElement("div"); caja.id = "pau-imprime";
+    caja.innerHTML = `<h1>${esc(document.title.split("·")[0].trim())}: lo que he escrito</h1>` + todos.sort((a, b) => a[1].t - b[1].t).map(([k, v]) => {
+      const e = porN.get(k), im = imagenTrazos(v.s);
+      return `<section class="pi-ej"><h2>${e ? titulo(e) : esc(v.c || k)}</h2>${e ? `<div class="pau-enun">${enunciado(e)}</div>` : ""}
+        ${im ? `<img src="${im.src}" alt="Lo escrito" style="max-width:100%;width:${Math.min(im.w, 1000)}px">` : ""}
+        <p class="pi-fecha">${new Date(v.t).toLocaleString("es-ES")}</p></section>`; }).join("");
+    document.body.appendChild(caja); compone(caja);
+    if(document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen().catch(() => {});
+    document.documentElement.classList.add("imprime-pau");
+    const fin = () => { document.documentElement.classList.remove("imprime-pau"); caja.remove(); window.removeEventListener("afterprint", fin); };
+    window.addEventListener("afterprint", fin);
+    setTimeout(() => window.print(), 300);
+  }
+
   /* ---------- la pizarra: un lienzo para escribir con el dedo, el lápiz o el ratón ---------- */
-  function pizarra(cv, trazos){
+  function pizarra(cv, trazos, cambia){
+    cambia = cambia || (() => {});
     const cx = cv.getContext("2d"); let col = "#1b2430", goma = false, actual = null;
     const ajusta = () => { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
       cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); cx.setTransform(d, 0, 0, d, 0, 0); redibuja(); };
@@ -361,18 +408,17 @@ function monta(){
     const mueve = ev => { if(!actual) return; ev.preventDefault();
       (ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev]).forEach(x => actual.p.push(pos(x)));
       const s = {...actual, p: actual.p.slice(-6)}; linea(s); };
-    const sube = () => { actual = null; };
+    const sube = () => { if(actual){ actual.p = actual.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]); cambia(); } actual = null; };
     cv.addEventListener("pointerdown", baja); cv.addEventListener("pointermove", mueve);
     cv.addEventListener("pointerup", sube); cv.addEventListener("pointercancel", sube);
     const ro = new ResizeObserver(ajusta); ro.observe(cv); ajusta();
-    return { color(c){ col = c; goma = false; }, goma(){ goma = true; }, borra(){ trazos.length = 0; redibuja(); }, ajusta,
+    return { color(c){ col = c; goma = false; }, goma(){ goma = true; }, borra(){ trazos.length = 0; redibuja(); cambia(); }, ajusta, redibuja,
       para(){ ro.disconnect(); cv.removeEventListener("pointerdown", baja); cv.removeEventListener("pointermove", mueve); } };
   }
 
   /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
   function corredor(caja, alSalir){
     let cola = [], i = 0, nombre = "", piz = false, lienzo = null;
-    const trazos = new Map();   /* lo escrito en la pizarra, por ejercicio, mientras no se recargue la página */
     function pizarraFuera(){
       piz = false; if(lienzo){ lienzo.para(); lienzo = null; }
       caja.classList.remove("tpau-pizarra"); document.documentElement.classList.remove("con-pizarra-pau");
@@ -406,6 +452,7 @@ function monta(){
               <button type="button" class="piz-color" data-color="#14833b" aria-label="Verde"><i style="background:#14833b"></i></button>
               <button type="button" class="piz-goma" data-goma="1">Goma</button>
               <button type="button" class="piz-limpia" data-acc="limpia">Borrar todo</button>
+              <button type="button" class="piz-limpia" data-acc="pdf" title="Todo lo que has escrito en esta página, con sus enunciados">PDF de lo escrito</button>
             </div>
             <div class="piz-nav">
               <button type="button" class="boton azul" data-acc="ver">Ver la solución</button>
@@ -418,8 +465,9 @@ function monta(){
       if(art){ $(".piz-enun", caja).appendChild(art); art.hidden = false; }
       compone(caja); marcado();
       if(lienzo) lienzo.para();
-      if(!trazos.has(k)) trazos.set(k, []);
-      lienzo = pizarra($(".piz-lienzo", caja), trazos.get(k));
+      const nuevo = !TRAZOS.has(k); if(nuevo) TRAZOS.set(k, []);
+      lienzo = pizarra($(".piz-lienzo", caja), TRAZOS.get(k), () => guardaTrazos(k, e));
+      if(nuevo){ const este = lienzo; GUARDA.lee(k).then(v => { const s = TRAZOS.get(k); if(v && v.s && !s.length){ s.push(...v.s); if(lienzo === este) este.redibuja(); } }); }
     }
     function pinta(){
       if(i >= cola.length) return final();
@@ -519,7 +567,8 @@ function monta(){
       const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
-      else if(acc === "limpia"){ if(lienzo) lienzo.borra(); }
+      else if(acc === "limpia"){ if(lienzo && confirm("¿Borrar todo lo escrito en este ejercicio?")) lienzo.borra(); }
+      else if(acc === "pdf"){ imprimeEscritos(); }
       else if(acc === "ver"){ const s = $(".tpau-sol", caja); s.hidden = false; b.hidden = true; s.scrollIntoView({block:"nearest"}); $(".tpau-bien", caja).focus({preventScroll:true}); }
       else if(acc === "saltar"){ i++; pinta(); arriba(caja); }
       else if(acc === "atras"){ i = Math.max(0, i-1); pinta(); arriba(caja); }
@@ -632,17 +681,19 @@ function monta(){
           ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar en clase (${tipos.length})</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
           ${faltan.length ? `<button type="button" class="boton fino" data-ir="casa">Para casa (${faltan.length}), del más difícil al más fácil</button>` : ""}
           ${t.ex.some(esMal) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
+          <button type="button" class="boton fino" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button>
         </div>
         ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
     }
     zona.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`, true);
-      else if(b.dataset.ir === "casa") run.empieza(faltan, 0, `${s}: para casa`);
-      else if(b.dataset.c !== undefined) run.empieza(faltan, +b.dataset.c, `${s}: para casa`);
-      else if(b.dataset.ir === "repasar") run.empieza(t.ex.filter(esMal), 0, `${s}: para repasar`);
+      else if(b.dataset.ir === "casa") run.empieza(faltan, 0, `${s}: para casa`, true);
+      else if(b.dataset.ir === "pdf") imprimeEscritos();
+      else if(b.dataset.c !== undefined) run.empieza(faltan, +b.dataset.c, `${s}: para casa`, true);
+      else if(b.dataset.ir === "repasar") run.empieza(t.ex.filter(esMal), 0, `${s}: para repasar`, true);
       else if(b.dataset.x !== undefined) run.empieza([extras[+b.dataset.x]], 0, `${s}: ejemplo resuelto`);
-      else if(b.dataset.y !== undefined) run.empieza(ya, +b.dataset.y, `${s}: ya hechos en otro apartado`);
+      else if(b.dataset.y !== undefined) run.empieza(ya, +b.dataset.y, `${s}: ya hechos en otro apartado`, true);
       else if(b.classList.contains("tpau-abre")) run.empieza(tipos, +b.dataset.k, `${s}: problemas tipo`, true);
       else if(b.classList.contains("tpau-preg")) run.empieza(faltan.filter(e => !esBien(e) && preguntas(e).includes(b.dataset.q)), 0, `${s}: te preguntan ${b.dataset.q}`);
     });
