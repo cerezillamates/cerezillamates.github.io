@@ -55,6 +55,10 @@ function Graf(svg, o){
   g.area = (f,a,b,n=120) => { let d = `M${g.X(a)} ${g.Y(0)}`;
     for(let k=0;k<=n;k++){ const x=a+(b-a)*k/n; d += `L${g.X(x)} ${g.Y(f(x))}`; }
     return g.add(`<path class="area" d="${d}L${g.X(b)} ${g.Y(0)}Z"/>`); };
+  g.entre = (f,h,a,b,n=120) => { let d = `M${g.X(a)} ${g.Y(f(a))}`;
+    for(let k=1;k<=n;k++){ const x=a+(b-a)*k/n; d += `L${g.X(x)} ${g.Y(f(x))}`; }
+    for(let k=n;k>=0;k--){ const x=a+(b-a)*k/n; d += `L${g.X(x)} ${g.Y(h(x))}`; }
+    return g.add(`<path class="area" d="${d}Z"/>`); };
   g.id = Math.random().toString(36).slice(2,8);
   g.pinta = () => { svg.innerHTML = `<defs><clipPath id="recorte-${g.id}"><rect x="${g.X(g.x0)}" y="${g.Y(g.y1)}" width="${g.X(g.x1)-g.X(g.x0)}" height="${g.Y(g.y0)-g.Y(g.y1)}"/></clipPath></defs>` + g.capas; };
   g.limpia = () => { g.capas = ""; return g; };
@@ -599,6 +603,53 @@ const ESTATICAS = {
   ast24e(svg){ const g = Graf(svg,{x:[0,318],y:[0,55],alto:280}).ejes({px:50,py:10,nx:"x (horas)",ny:"minutos"});
     g.curva(x=>-x*x/2000+50,0,200); g.curva(x=>x*x/1000-0.6*x+110,200,300,"b");
     [[0,50],[100,45],[200,30],[300,20]].forEach(([u,v])=>g.punto(u,v)); g.texto(0,50,"máx (0, 50)","etq","start",8,-10); g.texto(300,20,"mín (300, 20)","etq","end",-6,-12); g.pinta(); },
+  pri15_5(svg){ const g = Graf(svg,{x:[-1.6,4.6],y:[-5.6,4.8],alto:300}).ejes({px:1,py:1});
+    const f=x=>-x*x+4*x; g.area(f,-1,3); g.curva(f,-1.4,4.4);
+    [[0,0],[4,0],[2,4],[-1,-5],[3,3]].forEach(([u,v])=>g.punto(u,v)); g.texto(2,4,"máx (2, 4)","etq","middle",0,-12); g.pinta(); },
+  pri15_25(svg){ const g = Graf(svg,{x:[-3.2,3.2],y:[-2.8,2.8],alto:280}).ejes({px:1,py:1});
+    const f=x=>8*x/(3*x*x+1), r=Math.sqrt(3)/3; g.area(f,-1,1); g.curva(f,-3.2,3.2);
+    g.punto(r,f(r)); g.punto(-r,f(-r)); g.punto(0,0); g.texto(r,f(r),"máx","etq","start",8,-6); g.texto(-r,f(-r),"mín","etq","end",-8,14); g.pinta(); },
+  pri15_22(svg){ const g = Graf(svg,{x:[-3.2,2.4],y:[0,10],alto:300}).ejes({px:1,py:2});
+    const f=x=>Math.exp(x)+2; g.area(f,-1,2); g.curva(f,-3.2,2.2); g.recta(-3.2,2,2.4,2,"salto");
+    g.punto(0,3); g.texto(-3,2,"y = 2","etq","start",4,-8); g.pinta(); },
+  pri15_30(svg){ const g = Graf(svg,{x:[-4,4],y:[0,12],alto:300}).ejes({px:1,py:2});
+    const f=x=>10/((x+1)*(x+1)); g.area(f,1,3); g.curva(f,-4,-1.05); g.curva(f,-0.95,4); g.recta(-1,0,-1,12,"salto");
+    g.punto(0,10); g.texto(-1,11,"x = −1","etq","end",-6,0); g.pinta(); },
+  bar16_35(svg){ const g = Graf(svg,{x:[-2.4,4.4],y:[-1,10.5],alto:300}).ejes({px:1,py:1});
+    const f=x=>x*x, h=x=>2*x+3; let d=`M${g.X(-1)} ${g.Y(1)}`;
+    for(let k=0;k<=80;k++){ const x=-1+4*k/80; d+=`L${g.X(x)} ${g.Y(h(x))}`; } for(let k=80;k>=0;k--){ const x=-1+4*k/80; d+=`L${g.X(x)} ${g.Y(f(x))}`; }
+    g.add(`<path class="area" d="${d}Z"/>`); g.curva(f,-2.4,3.3); g.curva(h,-2.4,4.4,"b");
+    g.punto(-1,1); g.punto(3,9); g.texto(-1,1,"(−1, 1)","etq","end",-8,-4); g.texto(3,9,"(3, 9)","etq","start",8,10); g.pinta(); },
+  ar17_26(svg){ const g = Graf(svg,{x:[-0.6,3.4],y:[-11,9.5],alto:300}).ejes({px:0.5,py:2});
+    const f=x=>-8*x*x+24*x-10; g.entre(f,x=>4,1,2); g.curva(f,-0.6,3.4); g.recta(-0.6,4,3.4,4,"guia"); g.curva(x=>4,-0.6,3.4,"b");
+    [[0.5,0],[2.5,0],[0,-10],[1.5,8]].forEach(([u,v])=>g.punto(u,v)); g.texto(1.5,8,"máx (1,5; 8)","etq","middle",0,-12); g.texto(3.3,4,"y = 4","etq","end",0,-8); g.pinta(); },
+  ar17_11(svg){ const g = Graf(svg,{x:[-2,7],y:[-3,12],alto:300}).ejes({px:1,py:2});
+    const f=x=>(x-1)*(x-4); g.entre(x=>10,f,-1,6); g.curva(f,-1.6,6.6); g.curva(x=>10,-2,7,"b");
+    [[1,0],[4,0],[0,4],[2.5,-2.25],[-1,10],[6,10]].forEach(([u,v])=>g.punto(u,v)); g.texto(2.5,-2.25,"mín (2,5; −2,25)","etq","middle",0,20); g.pinta(); },
+  ar17_48(svg){ const g = Graf(svg,{x:[-3,4.6],y:[-6,22],alto:300}).ejes({px:1,py:4});
+    const f=x=>(x+2)*(x-3)*(x-3); g.area(f,-2,3); g.curva(f,-2.6,4.6);
+    [[-2,0],[3,0],[0,18],[-1/3,500/27]].forEach(([u,v])=>g.punto(u,v)); g.texto(-1/3,500/27,"máx","etq","end",-8,-6); g.texto(3,0,"mín (3, 0)","etq","start",6,-10); g.pinta(); },
+  ar17_67(svg){ const g = Graf(svg,{x:[-5,3],y:[-12,12],alto:300}).ejes({px:1,py:2});
+    const f=x=>10/(x+1); g.area(f,-3,-2); g.curva(f,-5,-1.05); g.curva(f,-0.95,3); g.recta(-1,-12,-1,12,"salto");
+    g.punto(0,10); g.texto(-1,11,"x = −1","etq","start",6,0); g.pinta(); },
+  ar17_70(svg){ const g = Graf(svg,{x:[-3,3],y:[-1.2,1.2],alto:260}).ejes({px:1,py:0.5});
+    const f=x=>x/(x*x+1), h=x=>x/2; g.entre(f,h,-1,1); g.curva(f,-3,3); g.curva(h,-2.4,2.4,"b");
+    [[1,0.5],[-1,-0.5],[0,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(1,0.5,"máx (1, ½)","etq","start",8,-8); g.texto(-1,-0.5,"mín (−1, −½)","etq","end",-8,16); g.pinta(); },
+  ar18_38(svg){ const g = Graf(svg,{x:[-2.8,5],y:[-6.5,8.5],alto:300}).ejes({px:1,py:2});
+    const f=x=>-x*x+3*x+5, h=x=>x-3; g.entre(f,h,-2,4); g.curva(f,-2.6,5); g.curva(h,-2.8,5,"b");
+    [[-2,-5],[4,1],[1.5,7.25],[0,5]].forEach(([u,v])=>g.punto(u,v)); g.texto(1.5,7.25,"máx (1,5; 7,25)","etq","middle",0,-12); g.pinta(); },
+  ar18_45(svg){ const g = Graf(svg,{x:[-1.5,6.5],y:[-2,10],alto:300}).ejes({px:1,py:2});
+    const f=x=>-x*x+6*x, h=x=>x*x-2*x; g.entre(f,h,0,4); g.curva(f,-0.4,6.3); g.curva(h,-1.3,4.6,"b");
+    [[0,0],[6,0],[2,0],[4,8],[3,9],[1,-1]].forEach(([u,v])=>g.punto(u,v)); g.texto(3,9,"máx (3, 9)","etq","middle",0,-12); g.texto(1,-1,"mín (1, −1)","etq","middle",0,20); g.pinta(); },
+  ar18_20(svg){ const g = Graf(svg,{x:[-1,6],y:[-2,22],alto:300}).ejes({px:1,py:4});
+    const f=x=>x*(x-3)*(x-3), h=x=>x*x-x; g.entre(f,h,0,5); g.curva(f,-0.6,5.8); g.curva(h,-1,5.2,"b");
+    [[0,0],[3,0],[1,4],[2,2],[5,20],[1,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(1,4,"máx (1, 4)","etq","end",-6,-8); g.texto(5,20,"(5, 20)","etq","end",-8,0); g.pinta(); },
+  ar18_28(svg){ const g = Graf(svg,{x:[-3,3],y:[-5,14],alto:300}).ejes({px:1,py:2});
+    const f=x=>x**4-4, h=x=>3*x*x; g.entre(h,f,-2,2); g.curva(f,-2.2,2.2); g.curva(h,-2.2,2.2,"b");
+    [[-2,12],[2,12],[0,-4],[0,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(2,12,"(2, 12)","etq","start",8,0); g.pinta(); },
+  ar19_23(svg){ const g = Graf(svg,{x:[-2,4],y:[-2,7.5],alto:280}).ejes({px:1,py:1});
+    g.area(x=>x<2?x-1:3*x-5,1,3); g.curva(x=>-2*x,-2,0); g.curva(x=>x-1,0,2,"b"); g.curva(x=>3*x-5,2,4);
+    g.punto(0,0); g.punto(0,-1,true); g.punto(2,1); g.punto(3,4); g.texto(0,0,"(0, 0)","etq","start",8,-6); g.pinta(); },
   leerDer(svg){ const g = Graf(svg,{x:[-2.4,2.4],y:[-3.5,4.5],alto:300}).ejes({px:1,py:1});
     g.curva(x=>3*x*x-3,-2,2,"b"); g.curva(x=>x*x*x-3*x,-2.2,2.2);
     g.punto(-1,2); g.punto(1,-2); g.punto(-1,0,false,4); g.punto(1,0,false,4);
