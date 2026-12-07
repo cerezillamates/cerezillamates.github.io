@@ -55,12 +55,23 @@ const basicos = [];
 });
 { const h = sec.querySelector("h2"); if(h) h.textContent = "Ejercicios de selectividad";
   const a = document.querySelector('.hilo a[href="#selectividad"]'); if(a) a.textContent = "Ejercicios de selectividad"; }
-if(false && basicos.length){
-  const d = document.createElement("details"); d.className = "niveles tpau-basicos";
-  d.innerHTML = `<summary>Para empezar: ejercicios básicos y medios (${basicos.length}), no son de la PAU</summary><ol class="ejercicios"></ol>`;
+if(basicos.length){
+  /* los básicos y medios, que no son de la PAU, se ven en «Para repasar» */
+  const d = document.createElement("details"); d.className = "repaso-d"; d.id = "aplicacion";
+  d.innerHTML = `<summary>Ejercicios de aplicación (${basicos.length})</summary><ol class="ejercicios"></ol>`;
   basicos.forEach(li => d.querySelector("ol").appendChild(li));
-  sec.appendChild(d);
+  const ent = document.getElementById("entrenamiento"), rep = document.getElementById("repasar");
+  if(ent && ent.parentNode) ent.before(d); else if(rep) rep.appendChild(d); else sec.appendChild(d);
 }
+/* una fila con las tarjetas de la página, para ir directo a cada una */
+{ const teo = document.getElementById("teoria"), ts = $$(".tarjeta-tipo[id]", teo || document);
+  if(teo && ts.length > 1){ const nav = document.createElement("nav"); nav.className = "tarjetas-nav"; nav.setAttribute("aria-label", "Tarjetas de esta página");
+    nav.innerHTML = ts.map(t => { const h = t.querySelector("h3"); if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml").forEach(x => x.remove());
+      return `<a href="#${t.id}">${c.textContent.trim()}</a>`; }).join("");
+    const h2 = teo.querySelector("h2"); (h2 || teo.firstChild).after(nav); } }
+/* un enlace a algo que está dentro de un desplegable lo abre */
+const abreHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if(!id) return; const t = document.getElementById(id); const d = t && (t.tagName === "DETAILS" ? t : t.closest("details")); if(d){ d.open = true; t.scrollIntoView(); } };
+window.addEventListener("hashchange", abreHash); abreHash();
 
 /* ---------- carga perezosa de KaTeX y de los datos ---------- */
 const script = src => new Promise((ok, mal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
