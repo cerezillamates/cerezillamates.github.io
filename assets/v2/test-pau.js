@@ -772,15 +772,13 @@ function monta(){
         <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU" : `Ejercicios de la PAU: ${esc(s)}`}</h4>
           <p>${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${tipos.length || faltan.length ? `<div class="desliza tpau-plegable${casaAbierta || !tipos.length ? " abierto" : ""}"><table class="tpau-tt">
-          <thead><tr><th>Tipo</th><th class="tpau-clase">${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"} <small>(pizarra)</small></th>
-            <th class="tpau-n3">Casa · difícil</th><th class="tpau-n2">Casa · media</th><th class="tpau-n1">Casa · fácil</th></tr></thead>
-          <tbody>${filas.map(fila).join("")}${otros.length ? `<tr class="tpau-otros"><th scope="row"><span class="tpau-tipo-et">Otros</span></th><td class="tpau-clase"></td>${celda(otros, 3)}${celda(otros, 2)}${celda(otros, 1)}</tr>` : ""}</tbody></table></div>` : ""}
+        ${tipos.length ? `<ol class="tpau-lista">${filas.map((f, j) => `<li title="${esc((funcion(f.e).join(", ") || "") + (preguntasAqui(f.e).length ? " · " + preguntasAqui(f.e).join(", ") : ""))}"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span>${boton(f.e, `data-k="${j}"`)}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</li>`).join("")}</ol>` : ""}
+        ${faltan.length ? `<div class="tpau-casa${casaAbierta || !tipos.length ? " abierto" : ""}">${[[3, "Casa · difícil"], [2, "Casa · media"], [1, "Casa · fácil"]].map(([lv, nom]) => { const ks = faltan.map((e, k) => k).filter(k => (faltan[k].lv || 1) === lv);
+            return ks.length ? `<div class="tpau-casa-g tpau-n${lv}"><p>${nom} (${ks.length})</p>${ks.map(k => boton(faltan[k], `data-c="${k}"`)).join("")}</div>` : ""; }).join("")}</div>` : ""}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
         <div class="tpau-acc">
           ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar en clase (${tipos.length})</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-          ${faltan.length && tipos.length ? `<button type="button" class="boton fino" data-ir="vercasa" aria-expanded="${casaAbierta}">${casaAbierta ? "Ocultar los de casa" : `Ver los de casa (${faltan.length})`}</button>` : ""}
-          ${faltan.length ? `<button type="button" class="boton fino" data-ir="casa">Para casa (${faltan.length}), del más difícil al más fácil</button>` : ""}
+          ${faltan.length && tipos.length ? `<button type="button" class="boton fino" data-ir="vercasa" aria-expanded="${casaAbierta}">${casaAbierta ? "Ocultar los de casa" : `Para casa (${faltan.length})`}</button>` : ""}
           ${t.ex.some(esMal) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
           <button type="button" class="boton fino" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button>
         </div>
@@ -788,8 +786,8 @@ function monta(){
     }
     zona.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
-      if(b.dataset.ir === "vercasa"){ casaAbierta = !casaAbierta; const w = zona.querySelector(".tpau-plegable"); if(w) w.classList.toggle("abierto", casaAbierta);
-        b.setAttribute("aria-expanded", casaAbierta); b.textContent = casaAbierta ? "Ocultar los de casa" : `Ver los de casa (${faltan.length})`; return; }
+      if(b.dataset.ir === "vercasa"){ casaAbierta = !casaAbierta; const w = zona.querySelector(".tpau-casa"); if(w) w.classList.toggle("abierto", casaAbierta);
+        b.setAttribute("aria-expanded", casaAbierta); b.textContent = casaAbierta ? "Ocultar los de casa" : `Para casa (${faltan.length})`; return; }
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`, true);
       else if(b.dataset.ir === "casa") run.empieza(faltan, 0, `${s}: para casa`, true);
       else if(b.dataset.ir === "pdf") imprimeEscritos();
