@@ -68,7 +68,12 @@ if(basicos.length){
   if(teo && ts.length > 1){ const nav = document.createElement("nav"); nav.className = "tarjetas-nav"; nav.setAttribute("aria-label", "Tarjetas de esta página");
     nav.innerHTML = ts.map(t => { const h = t.querySelector("h3"); if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml").forEach(x => x.remove());
       return `<a href="#${t.id}">${c.textContent.trim()}</a>`; }).join("");
-    const h2 = teo.querySelector("h2"); (h2 || teo.firstChild).after(nav); } }
+    const h2 = teo.querySelector("h2"); (h2 || teo.firstChild).after(nav);
+    /* la ficha de la tarjeta en la que estás se marca mientras bajas */
+    let pend = false; const marca = () => { pend = false; let act = null; ts.forEach(t => { if(t.getBoundingClientRect().top <= 150) act = t; });
+      if(act && act.getBoundingClientRect().bottom < 150) act = null;
+      $$("a", nav).forEach(a => a.classList.toggle("actual", !!act && a.getAttribute("href") === "#" + act.id)); };
+    window.addEventListener("scroll", () => { if(!pend){ pend = true; requestAnimationFrame(marca); } }, {passive: true}); marca(); } }
 /* un enlace a algo que está dentro de un desplegable lo abre */
 const abreHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if(!id) return; const t = document.getElementById(id); const d = t && (t.tagName === "DETAILS" ? t : t.closest("details")); if(d){ d.open = true; t.scrollIntoView(); } };
 window.addEventListener("hashchange", abreHash); abreHash();
@@ -79,8 +84,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261208c")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261207p").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261208d")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261208a").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -749,6 +754,7 @@ function monta(){
     const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
     const etq = distingue(t.ex);
     const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}${etq.get(e) ? ` <small class="tpau-cv">${esc(etq.get(e))}</small>` : ""}`;
+    let casaAbierta = false;
     function portadaSub(){
       const hechos = t.ex.filter(esBien).length;
       faltan = t.ex.filter(e => !tipos.includes(e) && !ya.includes(e)).sort(porDificultad);
@@ -766,13 +772,14 @@ function monta(){
         <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU" : `Ejercicios de la PAU: ${esc(s)}`}</h4>
           <p>${t.ex.length} ${t.ex.length === 1 ? "ejercicio" : "ejercicios"}${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">verlos en la tabla</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${tipos.length || faltan.length ? `<div class="desliza"><table class="tpau-tt">
+        ${tipos.length || faltan.length ? `<div class="desliza tpau-plegable${casaAbierta || !tipos.length ? " abierto" : ""}"><table class="tpau-tt">
           <thead><tr><th>Tipo</th><th class="tpau-clase">${noEntra(t.s) || noEsteAno(t.s) ? "Para conocerlo" : "En clase"} <small>(pizarra)</small></th>
             <th class="tpau-n3">Casa · difícil</th><th class="tpau-n2">Casa · media</th><th class="tpau-n1">Casa · fácil</th></tr></thead>
-          <tbody>${filas.map(fila).join("")}${otros.length ? `<tr><th scope="row"><span class="tpau-tipo-et">Otros</span></th><td class="tpau-clase"></td>${celda(otros, 3)}${celda(otros, 2)}${celda(otros, 1)}</tr>` : ""}</tbody></table></div>` : ""}
+          <tbody>${filas.map(fila).join("")}${otros.length ? `<tr class="tpau-otros"><th scope="row"><span class="tpau-tipo-et">Otros</span></th><td class="tpau-clase"></td>${celda(otros, 3)}${celda(otros, 2)}${celda(otros, 1)}</tr>` : ""}</tbody></table></div>` : ""}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
         <div class="tpau-acc">
           ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar en clase (${tipos.length})</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
+          ${faltan.length && tipos.length ? `<button type="button" class="boton fino" data-ir="vercasa" aria-expanded="${casaAbierta}">${casaAbierta ? "Ocultar los de casa" : `Ver los de casa (${faltan.length})`}</button>` : ""}
           ${faltan.length ? `<button type="button" class="boton fino" data-ir="casa">Para casa (${faltan.length}), del más difícil al más fácil</button>` : ""}
           ${t.ex.some(esMal) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
           <button type="button" class="boton fino" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button>
@@ -781,6 +788,8 @@ function monta(){
     }
     zona.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
+      if(b.dataset.ir === "vercasa"){ casaAbierta = !casaAbierta; const w = zona.querySelector(".tpau-plegable"); if(w) w.classList.toggle("abierto", casaAbierta);
+        b.setAttribute("aria-expanded", casaAbierta); b.textContent = casaAbierta ? "Ocultar los de casa" : `Ver los de casa (${faltan.length})`; return; }
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`, true);
       else if(b.dataset.ir === "casa") run.empieza(faltan, 0, `${s}: para casa`, true);
       else if(b.dataset.ir === "pdf") imprimeEscritos();
