@@ -574,7 +574,7 @@ const ESTATICAS = {
   repTrozos(svg){ const g = Graf(svg,{x:[0,5.6],y:[0,5.2],alto:280}).ejes({px:1,py:1});
     g.curva(x=>-(x-1)*(x-1)+3,0,2); g.curva(x=>0.5*x+2,2,5,"b");
     g.punto(0,2); g.punto(1,3); g.punto(2,2); g.punto(2,3,true); g.punto(5,4.5);
-    g.texto(1,3,"vértice (1, 3)","etq","end",-6,-12); g.texto(2,2,"f(2) = 2","etq","start",10,16); g.texto(2,3,"límite por la derecha: 3","etq","start",10,-10); g.pinta(); },
+    g.texto(1,3,"vértice (1, 3)","etq","middle",0,-14); g.texto(2,2,"f(2) = 2","etq","start",10,16); g.texto(2,3,"límite por la derecha: 3","etq","start",12,22); g.pinta(); },
   rio20e(svg){ const g = Graf(svg,{x:[0,3.4],y:[0,5.8],alto:280}).ejes({px:0.5,py:1,nx:"t (h)",ny:"miles"});
     g.curva(t=>2*t*t,0,1); g.curva(t=>3*t-1,1,2,"b"); g.curva(t=>-5*t+15,2,3);
     [[0,0],[0.5,0.5],[1,2],[2,5],[3,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(2,5,"máx (2, 5)","etq","middle",0,-12); g.pinta(); },
