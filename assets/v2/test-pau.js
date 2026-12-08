@@ -102,8 +102,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261208h")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261208e").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261208i")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261208f").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -176,7 +176,8 @@ function monta(){
     K:"curvatura", G:"estudio", R:"estudio", P:"continuidad", F:"primitivas", I:"primitivas", S:"barrow"};
   /* representar: a trozos de rectas y parábolas desde Continuidad; lo demás, en Estudio */
   const soloPoli = e => (e.f || []).includes("Trozos") && !(e.f || []).some(t => /Racional|Exponencial|Logar|Irracional/.test(t));
-  const pagLetra = (l, e) => l === "G" && e && soloPoli(e) ? "continuidad" : PL[l];
+  /* la gráfica crece con las páginas: rectas y parábolas a trozos en Continuidad; cúbicas e hipérbolas (lo que está en Monotonía) en Monotonía; el resto en Estudio */
+  const pagLetra = (l, e) => l === "G" && e && soloPoli(e) ? "continuidad" : l === "G" && e && e.a === 7 ? "monotonia" : PL[l];
   const letraAqui = (l, e) => { const pg = pagLetra(l, e); return idx(pagina) < 0 || !pg || idx(pg) <= idx(pagina); };
   const rasgos = e => (e.L || []).filter(l => LET[l] && letraAqui(l, e)).map(l => LET[l].toLowerCase()).concat(funcion(e).map(t => "f:" + t));
   /* primero con los enunciados bien copiados; los mal copiados solo si traen algo que no sale en ningún otro */
