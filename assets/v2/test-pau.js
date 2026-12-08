@@ -74,6 +74,8 @@ if(basicos.length){
       if(act && act.getBoundingClientRect().bottom < 150) act = null;
       $$("a", nav).forEach(a => a.classList.toggle("actual", !!act && a.getAttribute("href") === "#" + act.id)); };
     window.addEventListener("scroll", () => { if(!pend){ pend = true; requestAnimationFrame(marca); } }, {passive: true}); marca(); } }
+/* subapartados que solo tienen ejercicios (y algún ejemplo plegado): de dos en dos */
+$$(".tarjeta-tipo > .sub-tarjeta").forEach(st => { if(st.querySelector(":scope > .tpau-sub") && [...st.children].every(x => x.matches("h4, .tpau-sub, details, span, p.hilo-graf"))){ st.classList.add("solo-ej"); st.parentElement.classList.add("con-solos"); } });
 /* una tarjeta con data-aviso sale también como aviso al entrar en la página (una vez por sesión) */
 { const t = document.querySelector("[data-aviso]");
   let visto = false; try { visto = sessionStorage.getItem("aviso:" + location.pathname) === "1"; } catch(err) {}
