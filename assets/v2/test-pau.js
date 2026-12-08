@@ -79,9 +79,9 @@ if(basicos.length){
   let visto = false; try { visto = sessionStorage.getItem("aviso:" + location.pathname) === "1"; } catch(err) {}
   if(t && !visto && !location.hash && window.HTMLDialogElement && !window.PAU_GENERANDO){
     const d = document.createElement("dialog"); d.className = "aviso-entrada";
-    const h = t.querySelector("h3"), c = t.querySelector(".cmapa");
-    d.innerHTML = `<h2>${h ? h.innerHTML : "Pasos"}</h2>`; if(c) d.appendChild(c.cloneNode(true));
-    const n = t.querySelector(".cm-pie"); if(n) d.appendChild(n.cloneNode(true));
+    const h = t.querySelector("h3");
+    d.innerHTML = `<h2>${h ? h.innerHTML : "Pasos"}</h2>`;
+    [...t.children].filter(x => x.tagName !== "H3" && !x.matches("span:empty")).forEach(x => d.appendChild(x.cloneNode(true)));
     d.insertAdjacentHTML("beforeend", `<p class="aviso-pie"><button type="button" class="boton">Entendido</button> <span>Los tienes también en la tarjeta <a href="#${t.id}">${h ? h.textContent : "Pasos"}</a>.</span></p>`);
     $$("[id]", d).forEach(x => x.removeAttribute("id"));
     const cierra = () => { d.close(); try { sessionStorage.setItem("aviso:" + location.pathname, "1"); } catch(err) {} };
@@ -100,8 +100,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261208f")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261208c").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261208g")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261208d").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };

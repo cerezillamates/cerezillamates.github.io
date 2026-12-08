@@ -1299,3 +1299,22 @@ dialog.aviso-entrada>h2{margin:4px 0 0;color:var(--o);font-size:1.5rem}
 .tpau-tiempo .tpau-b{font-size:.85rem!important;padding:3px 8px!important}
 .tpau-como{font-size:.8rem;color:#777}
 .tpau-nuevo{font-size:.78rem;color:var(--rojo);font-weight:600}
+/* pasos: tarjeta morada propia; filas de pasos con flecha; títulos dentro de la tarjeta */
+.tarjeta-tipo.cpasos{--t:#f2edfc;--o:#5b35a3}
+.cm-h4{margin:16px 0 0;color:var(--o);font-size:1.05rem}
+.tarjeta-tipo.cpasos>h3+.cm-h4{margin-top:4px}
+.cm-fila{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;row-gap:8px;text-align:left}
+.cm-fila>.cm-n{flex:1 1 160px;max-width:290px}
+.cm-fl{align-self:center;color:#8a9cc4;font-size:1.35rem;font-weight:700;padding:0 6px}
+.cmapa>.cm-raiz+.cm-fila{margin-top:26px}
+.cmapa>.cm-raiz:has(+.cm-fila)::after{height:22px}
+.cm-fila+.cm-fin,.cm-fin+.cm-fin{margin-top:24px}
+.cm-fin:has(>.cm-fila),.cm-fin:has(>.cm-dec){max-width:none}
+.cm-fin>.cm-dec{max-width:720px;margin:0 auto}
+.cm-fila+.cm-fin::before,.cm-fin+.cm-fin::before{top:-22px;height:13px}
+.cm-fila+.cm-fin::after,.cm-fin+.cm-fin::after{top:-10px}
+.cm-fila:has(+.cm-ramas)::after,.cm-fin:has(+.cm-ramas)::after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:2px solid var(--l)}
+.cmapa>.cm-ramas:first-child{margin-top:4px}.cmapa>.cm-ramas:first-child::before,.cmapa>.cm-ramas:first-child>.cm-col::before{display:none}
+.cm-col>.cm-op:first-child{margin-top:0}
+dialog.aviso-entrada .cm-h4{margin-top:10px}
+.cm-pie{font-size:1.05rem}.cm-pie .katex{font-size:.95em}
