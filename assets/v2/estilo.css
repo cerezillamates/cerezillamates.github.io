@@ -1233,3 +1233,52 @@ details.plegado[open]>summary{margin-bottom:8px}
   .tarjeta-tipo.rejilla-2>:not(.sub-tarjeta){grid-column:1 / -1}
   .tarjeta-tipo.rejilla-2>.sub-tarjeta{margin-top:10px}
 }
+/* mapa conceptual: raíz, ramas en columnas, nodos con flecha hacia abajo */
+.cmapa{--l:#a9b8d6;--g:22px;margin:14px 0 8px;text-align:center}
+.cm-raiz{position:relative;display:inline-block;background:var(--o,#2f5bb7);color:#fff;font-weight:700;border-radius:999px;padding:8px 22px;line-height:1.5}
+.cm-raiz .katex{color:#fff}
+.cm-ramas{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:var(--g);position:relative;margin-top:28px;text-align:left;align-items:start}
+.cm-ramas::before{content:"";position:absolute;top:-14px;left:calc((100% - (var(--n,2) - 1)*var(--g))/(2*var(--n,2)));right:calc((100% - (var(--n,2) - 1)*var(--g))/(2*var(--n,2)));border-top:2px solid var(--l)}
+.cmapa>.cm-raiz::after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:2px solid var(--l)}
+.cm-lema>.cm-raiz::after,.cm-solo .cm-col::before{display:none}
+.cm-col{position:relative;display:flex;flex-direction:column}
+.cm-col::before{content:"";position:absolute;left:50%;top:-14px;height:14px;border-left:2px solid var(--l)}
+.cm-n{position:relative;background:#fff;border:2px solid var(--l);border-radius:12px;padding:7px 12px;line-height:1.5}
+.cm-n.cm-t{border-color:var(--o,#2f5bb7);color:var(--o,#2f5bb7);font-weight:700;text-align:center}
+.cm-col>*+*{margin-top:24px}
+.cm-col>*+*::before{content:"";position:absolute;left:50%;top:-22px;height:13px;border-left:2px solid var(--l)}
+.cm-col>*+*::after{content:"";position:absolute;left:calc(50% - 5px);top:-10px;border:5px solid transparent;border-top:7px solid var(--l);border-bottom:0}
+.cm-dec{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px}
+.cm-op{background:#fff;border:2px dashed var(--l);border-radius:10px;padding:6px 10px;line-height:1.45}
+.cm-op b{display:block;color:#23407a}
+.cm-op.si{background:#eaf7ef;border:2px solid #9fd3b1}.cm-op.si b{color:#22663a}
+.cm-op.no{background:#fdeeee;border:2px solid #efb4b4}.cm-op.no b{color:#a3262a}
+.cm-junta>.cm-col::after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:2px solid var(--l)}
+.cm-junta{margin-bottom:28px}
+.cm-junta::after{content:"";position:absolute;bottom:-14px;left:calc((100% - (var(--n,2) - 1)*var(--g))/(2*var(--n,2)));right:calc((100% - (var(--n,2) - 1)*var(--g))/(2*var(--n,2)));border-top:2px solid var(--l)}
+.cm-junta .cm-col{height:100%}.cm-junta{align-items:stretch}.cm-junta .cm-col>.cm-n:last-child{flex:1}
+.cm-fin{position:relative;max-width:640px;margin:0 auto;text-align:left}
+.cm-fin::before{content:"";position:absolute;left:50%;top:-14px;height:6px;border-left:2px solid var(--l)}
+.cm-fin::after{content:"";position:absolute;left:calc(50% - 5px);top:-8px;border:5px solid transparent;border-top:7px solid var(--l);border-bottom:0}
+.cm-pie{margin:10px 0 0;text-align:center}
+.cm-lema{margin:6px 0 2px}
+@media (max-width:760px){
+  .cm-ramas{grid-template-columns:minmax(0,1fr)}
+  .cm-ramas::before,.cm-junta::after,.cm-junta>.cm-col::after{display:none}
+  .cm-col+.cm-col{margin-top:6px}
+}
+/* marca de los ejercicios que piden la gráfica */
+.tpau-gr{display:inline-block;margin-left:7px;font-size:.68em;font-weight:700;letter-spacing:.02em;color:#16756f;background:#e3f5f3;border:1.5px solid #8fcfc8;border-radius:6px;padding:0 5px;line-height:1.5;vertical-align:2px}
+/* aviso al entrar: los pasos */
+dialog.aviso-entrada{--o:#6a3fb5;width:min(1000px,94vw);max-height:92vh;border:0;border-radius:18px;padding:16px 26px 20px;background:#f4efff;box-shadow:0 24px 70px rgba(20,20,50,.35)}
+dialog.aviso-entrada::backdrop{background:rgba(20,25,45,.5)}
+dialog.aviso-entrada>h2{margin:4px 0 0;color:var(--o);font-size:1.5rem}
+.aviso-pie{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 0}
+.aviso-pie .boton{background:var(--o);color:#fff;border-color:var(--o)}
+/* con parámetros: cada columna, su teoría arriba y sus ejercicios debajo */
+@media (min-width:1000px){
+  .tarjeta-tipo.rejilla-2>.sub-tarjeta:has(>.tpau-sub){display:block}
+  .tarjeta-tipo.rejilla-2>.sub-tarjeta>.cmapa{margin-top:4px}
+}
+.tarjeta-tipo.rejilla-2>.sub-tarjeta>h4{text-align:center;color:var(--o)}
+@media (max-width:560px){dialog.aviso-entrada{padding:12px 14px 16px}}

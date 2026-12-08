@@ -74,6 +74,22 @@ if(basicos.length){
       if(act && act.getBoundingClientRect().bottom < 150) act = null;
       $$("a", nav).forEach(a => a.classList.toggle("actual", !!act && a.getAttribute("href") === "#" + act.id)); };
     window.addEventListener("scroll", () => { if(!pend){ pend = true; requestAnimationFrame(marca); } }, {passive: true}); marca(); } }
+/* una tarjeta con data-aviso sale también como aviso al entrar en la página (una vez por sesión) */
+{ const t = document.querySelector("[data-aviso]");
+  let visto = false; try { visto = sessionStorage.getItem("aviso:" + location.pathname) === "1"; } catch(err) {}
+  if(t && !visto && !location.hash && window.HTMLDialogElement && !window.PAU_GENERANDO){
+    const d = document.createElement("dialog"); d.className = "aviso-entrada";
+    const h = t.querySelector("h3"), c = t.querySelector(".cmapa");
+    d.innerHTML = `<h2>${h ? h.innerHTML : "Pasos"}</h2>`; if(c) d.appendChild(c.cloneNode(true));
+    const n = t.querySelector(".cm-pie"); if(n) d.appendChild(n.cloneNode(true));
+    d.insertAdjacentHTML("beforeend", `<p class="aviso-pie"><button type="button" class="boton">Entendido</button> <span>Los tienes también en la tarjeta <a href="#${t.id}">${h ? h.textContent : "Pasos"}</a>.</span></p>`);
+    $$("[id]", d).forEach(x => x.removeAttribute("id"));
+    const cierra = () => { d.close(); try { sessionStorage.setItem("aviso:" + location.pathname, "1"); } catch(err) {} };
+    d.querySelector(".aviso-pie button").addEventListener("click", cierra);
+    $$("a", d).forEach(a => a.addEventListener("click", cierra));
+    d.addEventListener("click", ev => { if(ev.target === d) cierra(); });
+    d.addEventListener("cancel", () => { try { sessionStorage.setItem("aviso:" + location.pathname, "1"); } catch(err) {} });
+    document.body.appendChild(d); d.showModal(); d.querySelector(".aviso-pie button").focus({preventScroll: true}); d.scrollTop = 0; } }
 /* un enlace a algo que está dentro de un desplegable lo abre */
 const abreHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if(!id) return; const t = document.getElementById(id); const d = t && (t.tagName === "DETAILS" ? t : t.closest("details")); if(d){ d.open = true; t.scrollIntoView(); } };
 window.addEventListener("hashchange", abreHash); abreHash();
@@ -84,8 +100,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261208d")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261208a").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261208e")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261208b").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -762,7 +778,7 @@ function monta(){
       faltan.forEach((e, k) => { let mejor = -1, m = 0; filas.forEach((f, j) => { if(typeof f.e.n !== "number") return; const p = parecido(f.e, e); if(p > m){ m = p; mejor = j; } });
         (mejor >= 0 ? filas[mejor].casa : otros).push(k); });
       const etiqueta = e => `<b>${esc(funcion(e).join(", ") || "—")}</b>${preguntasAqui(e).length ? `<br>${esc(preguntasAqui(e).join(", "))}` : ""}`;
-      const boton = (e, attr) => `<button type="button" class="tpau-abre tpau-b${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr}>${marcaLista(e)}${corto(e)}</button>`;
+      const boton = (e, attr) => `<button type="button" class="tpau-abre tpau-b${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr}>${marcaLista(e)}${corto(e)}${e.gr ? `<span class="tpau-gr" title="Pide representar la función">Gráfica</span>` : ""}</button>`;
       const celda = (ks, lv) => `<td class="tpau-n${lv}">${ks.filter(k => (faltan[k].lv || 1) === lv).map(k => boton(faltan[k], `data-c="${k}"`)).join("")}</td>`;
       const PRIO = ["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"];
       const fila = (f, j) => `<tr><th scope="row"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span><span class="tpau-tipo-et">${etiqueta(f.e)}</span></th>
