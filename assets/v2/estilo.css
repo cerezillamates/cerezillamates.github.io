@@ -1282,3 +1282,20 @@ dialog.aviso-entrada>h2{margin:4px 0 0;color:var(--o);font-size:1.5rem}
 }
 .tarjeta-tipo.rejilla-2>.sub-tarjeta>h4{text-align:center;color:var(--o)}
 @media (max-width:560px){dialog.aviso-entrada{padding:12px 14px 16px}}
+/* casa: una fila por grupo de parecidos, por orden de prioridad */
+.tpau-casa-ay{margin:0 0 4px;font-size:.85rem;color:#555}
+.tpau-casa-l{margin:0;padding-left:1.8em;display:flex;flex-direction:column;gap:9px}
+.tpau-casa-l>li{padding-left:2px}
+.tpau-casa-l>li::marker{font-weight:700;color:var(--azul)}
+.tpau-casa-q{display:block;font-size:.78rem;color:#666;margin-bottom:2px}
+.tpau-par{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;margin-left:8px;font-size:.78rem;color:#777}
+.tpau-par .tpau-b{font-size:.8rem!important;padding:2px 7px!important;color:#566!important;border-color:#dde!important}
+.tpau-mas{display:inline}.tpau-mas>summary{display:inline;cursor:pointer;color:var(--azul);margin-left:4px}.tpau-mas[open]{display:flex;flex-wrap:wrap;gap:4px;flex-basis:100%;margin-top:4px}
+/* columnas del mapa con los nodos a la misma altura */
+.cm-alinea{grid-template-rows:auto auto 1fr;row-gap:0}
+.cm-alinea>.cm-col{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+@media (max-width:760px){.cm-alinea>.cm-col{grid-row:auto;grid-template-rows:none}}
+.tpau-tiempo-l{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+.tpau-tiempo .tpau-b{font-size:.85rem!important;padding:3px 8px!important}
+.tpau-como{font-size:.8rem;color:#777}
+.tpau-nuevo{font-size:.78rem;color:var(--rojo);font-weight:600}
