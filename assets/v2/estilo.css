@@ -1195,3 +1195,14 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .ex-bloque{margin-top:64px;border-top:3px solid var(--azul);padding-top:18px}.ex-bloque h2{font-size:2.2rem;color:var(--azul)}.ex-bloque~section:not(.ex-bloque)>h2{font-size:1.5rem}.entrada-bloque{color:var(--tinta-2)}.indice li.ib{margin-top:10px}
 .sub-tarjeta{margin-top:26px;padding-top:16px;border-top:1px solid rgba(0,0,0,.12)}.tarjeta-tipo>h3+.sub-tarjeta{margin-top:6px;padding-top:0;border-top:0}.sub-tarjeta>h4{font-size:1.2rem;margin:0 0 8px}
 .tarjetas-nav~.tipos-mapa{display:none}
+
+/* tablas de la PAU: los de casa, plegados hasta que se piden */
+.tpau-plegable:not(.abierto) .tpau-n1,.tpau-plegable:not(.abierto) .tpau-n2,.tpau-plegable:not(.abierto) .tpau-n3,.tpau-plegable:not(.abierto) tr.tpau-otros{display:none}
+/* la fila de tarjetas se queda arriba mientras bajas */
+.tarjetas-nav{position:sticky;top:59px;z-index:30;background:#fdfdfb;padding:8px 0;margin-top:0;box-shadow:0 6px 8px -8px rgba(0,0,0,.25)}
+.tarjetas-nav a.actual{background:var(--tinta,#1b2430);color:#fff;border-color:var(--tinta,#1b2430)}
+.tarjeta-tipo,.sub-tarjeta,.tpau-sub{scroll-margin-top:130px}
+details.plegado{margin:14px 0;border:1px solid var(--linea,#dde2ea);border-radius:10px;padding:8px 14px;background:#fff}
+details.plegado>summary{cursor:pointer;font-weight:600;color:var(--azul)}
+details.plegado[open]>summary{margin-bottom:8px}
+.sub-tarjeta:not(:has(>h4)){border-top:0;padding-top:0;margin-top:14px}
