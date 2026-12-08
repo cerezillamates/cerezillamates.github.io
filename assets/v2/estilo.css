@@ -1318,3 +1318,8 @@ dialog.aviso-entrada>h2{margin:4px 0 0;color:var(--o);font-size:1.5rem}
 .cm-col>.cm-op:first-child{margin-top:0}
 dialog.aviso-entrada .cm-h4{margin-top:10px}
 .cm-pie{font-size:1.05rem}.cm-pie .katex{font-size:.95em}
+.cm-col>.hoja-graf{margin:24px auto 0;max-width:300px;background:#fff;border-radius:12px;padding:4px}
+.cm-alinea{grid-template-rows:auto auto 1fr auto}
+.cm-alinea>.cm-col:has(>:nth-child(4)){grid-row:span 4}
+.cm-dec.cm-1{grid-template-columns:1fr;text-align:left}
+.cmapa>.cm-raiz+.cm-dec{margin-top:16px}
