@@ -1,5 +1,5 @@
 /* 3.º ESO · Estadística · Apartado 3: Gráficos estadísticos
-   Barras y polígono, sectores (el ángulo), histograma, pictograma, rosa de Nightingale y gráficos que engañan.
+   Barras y polígono, sectores (el ángulo), histograma, pictograma, rosa de Nightingale, los gráficos del concurso (dos polígonos que se mueven, dos cajas, mapa con línea de tiempo) y gráficos que engañan.
    Contexto ODS 11. Rehecho el 1-dic-2026: una idea por pantalla, cada gráfico con su ejemplo. */
 (function(){
 const F = EST.F;
@@ -17,6 +17,49 @@ function engana(v, desde, hasta, et, suf){
   [desde, hasta].forEach(t=>{ s += `<text x="40" y="${esc(t)+4}" font-size="11" text-anchor="end" fill="#525b6c">${F(t)}</text>`; });
   v.forEach((y,k)=>{ const x = 76 + k*70; s += `<rect x="${x}" y="${esc(y)}" width="40" height="${base-esc(y)}" fill="${k?"#d2232a":"#1c3dc2"}"/><text x="${x+20}" y="${esc(y)-5}" font-size="12" font-weight="700" text-anchor="middle">${F(y)}${suf||""}</text><text x="${x+20}" y="${base+16}" font-size="12" text-anchor="middle">${et[k]}</text>`; });
   return `<svg viewBox="0 0 230 ${h}" style="width:100%;max-width:13em;display:block;margin:.3em auto" role="img" aria-label="Gráfico de barras">${s}</svg>`;
+}
+
+/* «Más gráficos del concurso»: dos polígonos que avanzan hora a hora, dos cajas en el mismo eje y un mapa con línea de tiempo.
+   Datos de ejemplo de los grupos 2 y 1 (no son datos reales). Se mueven con un deslizador (atributos oninput, sin librerías). */
+const MUEVE = "const g=this.closest('.gc-mueve'),v=+this.value;g.querySelectorAll('[data-t]').forEach(e=>e.style.opacity=(+e.dataset.t<=v?1:0));g.querySelector('.gc-cuando').textContent=g.dataset.pre+(g.dataset.lab?g.dataset.lab.split(',')[v]:v);";
+const PLAY = "const g=this.closest('.gc-mueve'),r=g.querySelector('input'),fin=+r.max;let v=+r.min;clearInterval(g._t);g._t=setInterval(()=>{r.value=v;r.oninput();if(++v>fin)clearInterval(g._t);},650);";
+function dosPol(){
+  const h=[10,11,12,13,14,15,16,17,18], asf=[28,32,37,42,46,48,47,44,39], som=[24,26,28,30,31,32,32,31,29];
+  const W=520, H=250, X=i=>56+i*(W-80)/(h.length-1), Y=t=>H-36-(t-20)/(50-20)*(H-60);
+  let s="";
+  for(let t=20;t<=50;t+=5){ s+=`<line x1="50" x2="${W-14}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--line)"/><text x="44" y="${Y(t)+4}" font-size="11" text-anchor="end" style="fill:var(--muted)">${t}</text>`; }
+  s+=`<line x1="50" x2="${W-14}" y1="${H-36}" y2="${H-36}" style="stroke:var(--ink);stroke-width:2"/><line x1="50" x2="50" y1="12" y2="${H-36}" style="stroke:var(--ink);stroke-width:2"/><text x="14" y="12" font-size="11" style="fill:var(--muted)">°C</text>`;
+  h.forEach((x,i)=>{ s+=`<text x="${X(i)}" y="${H-18}" font-size="11" text-anchor="middle" style="fill:var(--muted)">${x} h</text>`; });
+  [[asf,"#d2232a"],[som,"#15803d"]].forEach(([v,c])=>{ v.forEach((t,i)=>{
+    if(i) s+=`<line data-t="${i}" x1="${X(i-1)}" y1="${Y(v[i-1])}" x2="${X(i)}" y2="${Y(t)}" style="stroke:${c};stroke-width:3.5;transition:opacity .3s"/>`;
+    s+=`<g data-t="${i}" style="transition:opacity .3s"><circle cx="${X(i)}" cy="${Y(t)}" r="5" fill="${c}"/><text x="${X(i)}" y="${Y(t)-9}" font-size="11" font-weight="700" text-anchor="middle" fill="${c}">${t}</text></g>`; }); });
+  s+=`<rect x="${W-170}" y="${H-90}" width="12" height="12" fill="#d2232a"/><text x="${W-152}" y="${H-80}" font-size="12">asfalto</text><rect x="${W-170}" y="${H-70}" width="12" height="12" fill="#15803d"/><text x="${W-152}" y="${H-60}" font-size="12">sombra</text>`;
+  return `<div class="gc-mueve" data-pre="hasta las " data-lab="${h.map(x=>x+' h').join(',')}"><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:32em;display:block;margin:.2em auto;font-family:var(--f-b)" role="img" aria-label="Dos polígonos de temperatura">${s}</svg>
+  <p style="display:flex;gap:.6em;align-items:center;justify-content:center;margin:.2em 0"><button type="button" class="btn" onclick="${PLAY}">Reproducir</button><input type="range" min="0" max="${h.length-1}" value="${h.length-1}" oninput="${MUEVE}" style="width:14em"><b class="gc-cuando">hasta las 18 h</b></p></div>`;
+}
+function dosCajas(){
+  const W=520, H=190, sc=x=>100+x/40*(W-130);
+  const caja=(y,[mn,q1,me,q3,mx],c,et)=>`<text x="${sc(0)-6}" y="${y+5}" font-size="12" font-weight="700" text-anchor="end">${et}</text>`
+    +`<line x1="${sc(mn)}" x2="${sc(q1)}" y1="${y}" y2="${y}" style="stroke:var(--ink);stroke-width:2.5"/><line x1="${sc(q3)}" x2="${sc(mx)}" y1="${y}" y2="${y}" style="stroke:var(--ink);stroke-width:2.5"/>`
+    +`<rect x="${sc(q1)}" y="${y-18}" width="${sc(q3)-sc(q1)}" height="36" rx="4" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.5"/><line x1="${sc(me)}" x2="${sc(me)}" y1="${y-18}" y2="${y+18}" stroke="${c}" stroke-width="4"/>`
+    +[mn,mx].map(v=>`<line x1="${sc(v)}" x2="${sc(v)}" y1="${y-10}" y2="${y+10}" style="stroke:var(--ink);stroke-width:2.5"/>`).join("");
+  let s=caja(48,[5,8,12,15,20],"#15803d","andando")+caja(110,[15,20,25,30,34],"#1c3dc2","en bus");
+  for(let x=0;x<=40;x+=5) s+=`<line x1="${sc(x)}" x2="${sc(x)}" y1="146" y2="152" style="stroke:var(--ink)"/><text x="${sc(x)}" y="168" font-size="11" text-anchor="middle" style="fill:var(--muted)">${x}</text>`;
+  s+=`<line x1="${sc(0)}" x2="${sc(40)}" y1="146" y2="146" style="stroke:var(--ink);stroke-width:2"/><text x="${sc(40)}" y="186" font-size="11" text-anchor="end" style="fill:var(--muted)">minutos hasta el instituto</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:32em;display:block;margin:.2em auto;font-family:var(--f-b)" role="img" aria-label="Dos diagramas de caja">${s}</svg>`;
+}
+function mapaTiempo(){
+  const W=520, H=300, meses=["sep","oct","nov","dic","ene","feb"];
+  const pts=[[120,70,0,"p"],[300,70,0,"a"],[420,150,1,"p"],[200,150,1,"b"],[120,230,2,"a"],[300,230,2,"p"],[420,70,3,"b"],[200,70,4,"a"],[420,230,4,"p"],[300,150,5,"b"]];
+  const tipo={p:["#1c3dc2","papelera"],a:["#15803d","árbol"],b:["#b45309","banco"]};
+  let s=`<rect x="20" y="20" width="${W-40}" height="${H-60}" rx="10" fill="#f3f4f0"/>`;
+  [110,190].forEach(y=>{ s+=`<rect x="20" y="${y-6}" width="${W-40}" height="12" fill="#d9dbd3"/>`; });
+  [160,260,360].forEach(x=>{ s+=`<rect x="${x-6}" y="20" width="12" height="${H-60}" fill="#d9dbd3"/>`; });
+  s+=`<text x="40" y="40" font-size="12" style="fill:var(--muted)">Plano del barrio (esquema)</text>`;
+  pts.forEach(([x,y,m,t])=>{ s+=`<g data-t="${m}" style="transition:opacity .3s"><circle cx="${x}" cy="${y}" r="11" fill="${tipo[t][0]}"/><text x="${x}" y="${y+26}" font-size="10" text-anchor="middle" style="fill:var(--muted)">${meses[m]}</text></g>`; });
+  Object.values(tipo).forEach(([c,n],k)=>{ s+=`<circle cx="${60+k*120}" cy="${H-18}" r="7" fill="${c}"/><text x="${72+k*120}" y="${H-14}" font-size="12">${n}</text>`; });
+  return `<div class="gc-mueve" data-pre="hasta " data-lab="${meses.join(',')}"><svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:32em;display:block;margin:.2em auto;font-family:var(--f-b)" role="img" aria-label="Mapa con línea de tiempo">${s}</svg>
+  <p style="display:flex;gap:.6em;align-items:center;justify-content:center;margin:.2em 0"><button type="button" class="btn" onclick="${PLAY}">Reproducir</button><input type="range" min="0" max="5" value="5" oninput="${MUEVE}" style="width:14em"><b class="gc-cuando">hasta feb</b></p></div>`;
 }
 
 TEMA.registrar({
@@ -116,11 +159,20 @@ TEMA.registrar({
            return `<svg viewBox="0 0 200 205" style="width:100%;max-width:11em;display:block;margin:.2em auto" role="img" aria-label="Rosa de Nightingale">${s}</svg><p style="text-align:center;font-size:.8em;color:var(--muted)">Esquema: turistas por mes, con el pico en verano</p>`; })()}]
       ]}
     ]},
-    { titulo:"Más gráficos del concurso", cuerpo:[
-      {lista:["<b>Gráfico dinámico</b>: se mueve con el tiempo (las emisiones de CO₂ año a año).",
-              "<b>Mapa con línea de tiempo</b>: qué pasó, dónde y cuándo.",
-              "<b>Dos polígonos</b> o <b>dos cajas</b> juntos: para comparar dos grupos o dos años."]},
-      {p:"Se hacen con Datawrapper, Tableau o GeoGebra."}
+    { titulo:"Más gráficos del concurso: dos polígonos que se mueven", cuerpo:[
+      {p:"Grupo 2: temperatura en el asfalto y en la sombra, de 10 a 18 h. Dos polígonos en el mismo gráfico para comparar. Pulsa <b>Reproducir</b>: el gráfico avanza hora a hora, como los <b>gráficos dinámicos</b> del concurso."},
+      {html:dosPol()},
+      {p:"A las 15 h el asfalto está a 48 °C y la sombra a 32 °C: <b>16 grados</b> más. <small>Datos de ejemplo.</small>"}
+    ]},
+    { titulo:"Más gráficos del concurso: dos cajas juntas", cuerpo:[
+      {p:"Grupo 1: minutos hasta el instituto de los que vienen andando y de los que vienen en bus. Las dos cajas, en el <b>mismo eje</b>."},
+      {html:dosCajas()},
+      {p:"La mediana andando es 12 min y en bus 25. La caja del bus está entera a la derecha: <b>tres de cada cuatro</b> que vienen en bus tardan más de 20 minutos. <small>Datos de ejemplo.</small>"}
+    ]},
+    { titulo:"Más gráficos del concurso: mapa con línea de tiempo", cuerpo:[
+      {p:"Grupo 4: qué se ha puesto nuevo en el barrio, <b>dónde</b> y <b>cuándo</b>. Mueve el deslizador y aparecen los puntos mes a mes."},
+      {html:mapaTiempo()},
+      {p:"Se hacen con Datawrapper, Tableau o GeoGebra; los mapas, con Instamaps. <small>Esquema con datos de ejemplo.</small>"}
     ]},
     { titulo:"Leer datos reales: la vivienda en España", cuerpo:[
       {p:"Datos del manual del concurso (INE). Viviendas principales (donde vive alguien todo el año) y no principales (segundas residencias y vacías), en millones."},
