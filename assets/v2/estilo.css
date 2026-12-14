@@ -1357,3 +1357,14 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .tpau-mas-sub h4 small{font-weight:400;color:var(--muted,#666)}
 .tpau-mas-sub .tpau-tiempo-l{columns:2 22em;column-gap:2em;margin:0;padding-left:1.2em}
 .tpau-mas-sub .tpau-tiempo-l li{break-inside:avoid;margin:.15em 0}
+/* más compacto: la página no crece */
+.tpau-en-sub .tpau-lista{gap:2px}
+.tpau-en-sub .tpau-lista .tpau-b,.tpau-casa-l .tpau-b{padding:2px 9px;font-size:.88rem}
+.tpau-en-sub .tpau-grupo{margin:.5em 0 .2em;font-size:.95rem}
+.tpau-casa-l{list-style:none;padding:0;margin:4px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5em,1fr));gap:4px 10px;counter-reset:none}
+.tpau-casa-l li{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.tpau-casa-l li::before{content:none!important}
+.tpau-casa-l .tpau-casa-q{order:2;font-size:.74rem;line-height:1.2;color:var(--tinta-2,#555)}
+.tpau-mas-sub{margin:.3em 0;border-bottom:1px solid #e6e8ee;padding:.2em 0}
+.tpau-mas-sub>summary{cursor:pointer;font-weight:700;padding:.25em 0}
+.tpau-mas-sub>summary small{font-weight:400;color:#667}
