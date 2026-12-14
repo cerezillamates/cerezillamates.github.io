@@ -774,7 +774,7 @@ function monta(){
     const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
     const etq = distingue(t.ex);
     const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}${etq.get(e) ? ` <small class="tpau-cv">${esc(etq.get(e))}</small>` : ""}`;
-    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = [];
+    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = []; const sobranClase = [];
     function portadaSub(){
       const hechos = t.ex.filter(esBien).length;
       /* tres listas: clase · casa (uno por cada forma distinta de hacerlo) · si queda tiempo (se hace igual que uno de clase o de casa).
@@ -786,12 +786,29 @@ function monta(){
       const pasosClave = e => { const r = [], tex = ((e.b || "").match(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g) || []).join(" "), sol = (e.sol || "").replace(/<[^>]+>/g, " ");
         const cs = tex.match(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/); if(cs && cs[1].split("\\\\").filter(x => x.trim()).length >= 3) r.push("tres trozos o más");
         if(/\\pm/.test(sol)) r.push("ecuación de 2.º grado"); if(/descart|no vale|no sirve/i.test(sol)) r.push("descartar soluciones"); return r; };
-      const forma = e => [funcion(e).filter(x => x !== "con contexto" && !fcomunes.has(x)).sort().join(" y "), preguntasAqui(e).filter(q => !comunes.has(q)).sort().concat(pasosClave(e)).join(", ")];
+      /* criterios para agrupar en un mismo problema tipo (lo que cambia la forma de resolverlo en esta página):
+         1) la familia de funciones: polinómicas; con racional; con exponencial o logaritmo; con raíz; con valor absoluto;
+         2) lo que se pregunta y es propio de esta página (lo de páginas anteriores ya tiene sus problemas tipo);
+         3) tres trozos o más. El contexto, el año y los números no cuentan. */
+      const familia = e => { const f = e.f || [], r = [];
+        if(f.includes("Racional")) r.push("racional"); if(f.includes("Exponencial") || f.includes("Logarítmica")) r.push("exponencial o logarítmica");
+        if(f.includes("Irracional")) r.push("irracional"); if(f.includes("Valor absoluto")) r.push("valor absoluto"); if(f.includes("Trigonométrica")) r.push("trigonométrica");
+        return r.length ? r : ["polinómica"]; };
+      const fam2 = (() => { const c = {}; t.ex.forEach(e => familia(e).forEach(q => c[q] = (c[q] || 0) + 1)); return new Set(Object.keys(c).filter(q => c[q] >= .8 * t.ex.length)); })();
+      const propias = e => (e.L || []).filter(l => LET[l] && pagLetra(l, e) === pagina).map(l => LET[l].toLowerCase());
+      const forma = e => [familia(e).filter(x => !fam2.has(x)).sort().join(" y "), propias(e).filter(q => !comunes.has(q)).sort().concat(pasosClave(e).filter(x => x === "tres trozos o más")).join(", ")];
       const claveForma = e => forma(e).join(" · ");
       const puntos = e => (e.y === 2026 ? 1000 : 0) + (e.c === "Andalucía" ? 500 : 0) + (e.roto ? -3000 : 0) + (e.y || 0) + (e.lv || 0) * .1;
+      /* en clase, uno por problema tipo: si dos de clase se resuelven igual, el segundo pasa a «Más problemas» (salvo el de explicar, los fijados, los difíciles y los que se terminan aquí) */
+      if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0); const vis = new Map();
+        tipos.slice().forEach(e => { if(typeof e.n !== "number") return; const k = claveForma(e);
+          const fijo = e._prio === 0 || e.cl === 1 || e._prio === 4 || e._termina;
+          if(vis.has(k) && !fijo){ e._como = vis.get(k); tipos.splice(tipos.indexOf(e), 1); sobranClase.push(e); } else if(!vis.has(k)) vis.set(k, e); });
+        window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n); }
       const vistas = new Map(tipos.filter(e => typeof e.n === "number").map(e => [claveForma(e), e]));
       casaL = []; tiempoL = [];
-      resto.slice().sort((x, y) => puntos(y) - puntos(x)).forEach(e => { const k = claveForma(e); if(vistas.has(k)){ e._como = vistas.get(k); tiempoL.push(e); } else { vistas.set(k, e); casaL.push(e); } });
+      tiempoL.push(...sobranClase);
+      resto.filter(e => !sobranClase.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => { const k = claveForma(e); if(vistas.has(k)){ e._como = vistas.get(k); tiempoL.push(e); } else { vistas.set(k, e); casaL.push(e); } });
       faltan = casaL.concat(tiempoL);
       /* lo que trae un ejercicio de casa que no sale en ningún «En clase» de este subapartado (regla: lo que no se ha visto en clase no se puede pedir) */
       /* solo cuenta lo propio de esta página: lo de páginas anteriores ya se ha visto allí */
@@ -862,8 +879,8 @@ function monta(){
       ? `<p class="tpau-o">Además:</p><ul class="tpau-otros">${TIPOS.map((t, k) => subs.some(d => +d.dataset.a === t.a && (d.dataset.s || null) === t.s) ? "" : `<li><button type="button" class="tpau-tipo" data-k="${k}">${esc(nombreTipo(t))}</button> <span class="tpau-cuenta">${t.ex.length}</span></li>`).join("")}</ul>` : "";
     /* «Más problemas de selectividad»: los que se hacen igual que un problema tipo, por subapartados */
     const nTipos = MAS.reduce((n, m) => n + m.tipos.length + m.casa.length, 0);
-    const mas = MAS.filter(m => m.tiempo.length).map((m, i) => `<div class="tpau-mas-sub"><h4>${esc(m.s)} <small>${m.tiempo.length}</small></h4>
-        <ul class="tpau-tiempo-l">${m.tiempo.map((e, k) => `<li><button type="button" class="tpau-abre tpau-b${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-m="${MAS.indexOf(m)}" data-mk="${k}">${marcaLista(e)}${m.corto(e)}</button> <span class="tpau-como">como ${m.corto(e._como)}</span></li>`).join("")}</ul></div>`).join("");
+    const mas = MAS.filter(m => m.tiempo.length).map((m, i) => `<details class="tpau-mas-sub"><summary>${esc(m.s)} <small>${m.tiempo.length}</small></summary>
+        <ul class="tpau-tiempo-l">${m.tiempo.map((e, k) => `<li><button type="button" class="tpau-abre tpau-b${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-m="${MAS.indexOf(m)}" data-mk="${k}">${marcaLista(e)}${m.corto(e)}</button> <span class="tpau-como">como ${m.corto(e._como)}</span></li>`).join("")}</ul></details>`).join("");
     caja.innerHTML = subs.length ? `
       <div class="tpau-portada">
         <p class="tpau-resumen">Del mismo tipo que alguno de los problemas tipo de cada subapartado. Para practicar más.</p>
