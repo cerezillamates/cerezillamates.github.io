@@ -575,6 +575,17 @@ const ESTATICAS = {
     g.curva(x=>-(x-1)*(x-1)+3,0,2); g.curva(x=>0.5*x+2,2,5,"b");
     g.punto(0,2); g.punto(1,3); g.punto(2,2); g.punto(2,3,true); g.punto(5,4.5);
     g.texto(1,3,"vértice (1, 3)","etq","middle",0,-14); g.texto(2,2,"f(2) = 2","etq","start",10,16); g.texto(2,3,"límite por la derecha: 3","etq","start",12,22); g.pinta(); },
+  clm24e(svg){ const g = Graf(svg,{x:[0,11.6],y:[0,26],alto:300}).ejes({px:1,py:5,nx:"x (años)",ny:"R"});
+    g.curva(x=>2*x+4,0,2); g.curva(x=>5*x-1,2,5,"b"); g.curva(x=>-x*x+14*x-30,5,11);
+    g.punto(0,4); g.punto(2,8); g.punto(2,9,true); g.punto(5,24); g.punto(5,15,true); g.punto(7,19); g.punto(11,3);
+    g.texto(7,19,"vértice (7, 19)","etq","middle",0,-12); g.texto(5,24,"(5, 24)","etq","end",-8,-6); g.pinta(); },
+  clm24o(svg){ const g = Graf(svg,{x:[0,7.6],y:[0,12],alto:300}).ejes({px:1,py:1,nx:"x (horas)",ny:"A (m)"});
+    g.curva(x=>-4*x*x+4*x+9,0,2); g.curva(x=>x*x-8*x+18,2,7,"b");
+    g.punto(0,9); g.punto(0.5,10); g.punto(2,1,true); g.punto(2,6); g.punto(4,2); g.punto(7,11);
+    g.texto(0.5,10,"(0,5; 10)","etq","start",8,-6); g.texto(4,2,"(4, 2)","etq","middle",0,22); g.pinta(); },
+  ast20e(svg){ const g = Graf(svg,{x:[0,10.6],y:[0,110],alto:280}).ejes({px:1,py:10,nx:"x (GB)",ny:"céntimos"});
+    g.curva(x=>25,0,2); g.curva(x=>10*x+5,2,10.4,"b");
+    g.punto(0,25,true); g.punto(2,25); g.punto(4,45); g.texto(2,25,"(2, 25)","etq","start",6,-8); g.pinta(); },
   rio20e(svg){ const g = Graf(svg,{x:[0,3.4],y:[0,5.8],alto:280}).ejes({px:0.5,py:1,nx:"t (h)",ny:"miles"});
     g.curva(t=>2*t*t,0,1); g.curva(t=>3*t-1,1,2,"b"); g.curva(t=>-5*t+15,2,3);
     [[0,0],[0.5,0.5],[1,2],[2,5],[3,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(2,5,"máx (2, 5)","etq","middle",0,-12); g.pinta(); },
