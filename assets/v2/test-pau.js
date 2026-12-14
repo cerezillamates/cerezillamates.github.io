@@ -830,21 +830,16 @@ function monta(){
       const fila = (f, j) => `<tr><th scope="row"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span><span class="tpau-tipo-et">${etiqueta(f.e)}</span></th>
           <td class="tpau-clase">${boton(f.e, `data-k="${j}"`)}${f.e.dt ? ` <span class="tpau-qp">${esc(f.e.dt.join(" y "))}</span>` : ""}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</td>
           ${celda(f.casa, 3)}${celda(f.casa, 2)}${celda(f.casa, 1)}</tr>`;
+      const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : ""].filter(Boolean).join(" · "));
+      const chip = (e, attr, clase) => boton(e, `${attr} title="${clase}"`).replace('class="tpau-abre tpau-b', `class="tpau-abre tpau-b p${e._prio ?? 3}`);
       zona.innerHTML = `
-        <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU" : `Ejercicios de la PAU: ${esc(s)}`}</h4>
-          <p class="tpau-meta"><b>${tipos.length + casaL.length} problemas tipo</b>: hazlos todos y habrás visto todos los tipos de este subapartado.${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">los ${t.ex.length} en la tabla</a></p></div>
+        <div class="tpau-cabsub"><h4>Ejercicios de la PAU</h4>
+          <p class="tpau-meta">${hechos ? `<b class="tpau-ok">${hechos} te han salido</b> · ` : ""}<a href="${enlaceTabla(t)}">todos (${t.ex.length})</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${tipos.length ? `<p class="tpau-grupo">En clase (${tipos.length})</p><ol class="tpau-lista">${filas.map((f, j) => `<li title="${esc((funcion(f.e).join(", ") || "") + (preguntasAqui(f.e).length ? " · " + preguntasAqui(f.e).join(", ") : ""))}"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span>${boton(f.e, `data-k="${j}"`)}${f.e.dt ? ` <span class="tpau-qp">${esc(f.e.dt.join(" y "))}</span>` : ""}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</li>`).join("")}</ol>` : ""}
-        ${casaL.length ? `<div class="tpau-casa abierto"><p class="tpau-grupo">En casa (${casaL.length}). Cada uno es un tipo que no sale en clase${casaL.some(e => e._repe) ? "; y los de Andalucía 2026, aunque se parezcan a otro" : ""}.</p><ol class="tpau-casa-l">${casaL.map(e => { const [fu, pr] = forma(e);
-            return `<li><span class="tpau-casa-q">${e._repe ? "Andalucía 2026, como " + esc(corto(e._repe).replace(/<[^>]+>/g, "")) : esc([fu, pr].filter(Boolean).join(" · ") || "lo básico")}</span>${boton(e, `data-c="${faltan.indexOf(e)}"`)}</li>`; }).join("")}</ol></div>` : ""}
-        <!-- los de «si queda tiempo» van a «Más problemas de selectividad», al final de la página -->
-        ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}">${titulo(e)}</button> <span class="tpau-qp">(${esc(NOMPAG[yaHecho(e)] || yaHecho(e))})</span>`).join("; ")}.</p>` : ""}
-        <div class="tpau-acc">
-          ${tipos.length ? `<button type="button" class="boton azul" data-ir="clase">Empezar en clase (${tipos.length})</button>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-          ${casaL.length ? `<button type="button" class="boton fino" data-ir="casa">Empezar los de casa (${casaL.length})</button>` : ""}
-          ${t.ex.some(esMal) ? `<button type="button" class="boton fino" data-ir="repasar">Los que tengo que repasar</button>` : ""}
-          <button type="button" class="boton fino" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button>
-        </div>
+        ${tipos.length ? `<div class="tpau-fila tpau-f-clase"><span class="tpau-et">En clase</span><button type="button" class="boton azul tpau-emp" data-ir="clase">Empezar</button>${filas.map((f, j) => chip(f.e, `data-k="${j}"`, info(f.e))).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
+        ${casaL.length ? `<div class="tpau-fila"><span class="tpau-et">En casa</span><button type="button" class="boton fino tpau-emp" data-ir="casa">Empezar</button>${casaL.map(e => { const [fu, pr] = forma(e); return chip(e, `data-c="${faltan.indexOf(e)}"`, esc(e._repe ? "Andalucía 2026, como " + corto(e._repe).replace(/<[^>]+>/g, "") : [fu, pr].filter(Boolean).join(" · ") || "lo básico")); }).join("")}</div>` : ""}
+        ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}" title="${esc(NOMPAG[yaHecho(e)] || yaHecho(e))}">${titulo(e)}</button>`).join(" ")}</p>` : ""}
+        <p class="tpau-mini">${t.ex.some(esMal) ? `<button type="button" class="tpau-link" data-ir="repasar">Los que tengo que repasar</button> · ` : ""}<button type="button" class="tpau-link" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button></p>
         ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
     }
     zona.addEventListener("click", ev => {
