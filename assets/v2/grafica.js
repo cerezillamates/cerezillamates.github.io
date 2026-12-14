@@ -586,6 +586,11 @@ const ESTATICAS = {
   ast20e(svg){ const g = Graf(svg,{x:[0,10.6],y:[0,110],alto:280}).ejes({px:1,py:10,nx:"x (GB)",ny:"céntimos"});
     g.curva(x=>25,0,2); g.curva(x=>10*x+5,2,10.4,"b");
     g.punto(0,25,true); g.punto(2,25); g.punto(4,45); g.texto(2,25,"(2, 25)","etq","start",6,-8); g.pinta(); },
+  can24e(svg){ const g = Graf(svg,{x:[-7,9],y:[-6,8],alto:320}).ejes({px:2,py:2});
+    const f=x=>(x-3)/(x-1); g.recta(1,-6,1,8,"prohibida"); g.recta(-7,1,9,1,"guia");
+    g.curva(f,-7,0.71,"",300); g.curva(f,1.29,9,"",300); g.punto(0,3); g.punto(3,0); g.punto(-1,2,true);
+    g.texto(-1,2,"hueco (−1, 2)","etq","end",-8,-8); g.texto(0,3,"(0, 3)","etq","start",8,-6); g.texto(3,0,"(3, 0)","etq","middle",0,-12);
+    g.texto(1,8,"x = 1","etq mano","start",6,16); g.texto(9,1,"y = 1","etq mano","end",-4,18); g.pinta(); },
   rio20e(svg){ const g = Graf(svg,{x:[0,3.4],y:[0,5.8],alto:280}).ejes({px:0.5,py:1,nx:"t (h)",ny:"miles"});
     g.curva(t=>2*t*t,0,1); g.curva(t=>3*t-1,1,2,"b"); g.curva(t=>-5*t+15,2,3);
     [[0,0],[0.5,0.5],[1,2],[2,5],[3,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(2,5,"máx (2, 5)","etq","middle",0,-12); g.pinta(); },
