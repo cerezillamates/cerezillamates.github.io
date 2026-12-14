@@ -102,8 +102,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261214f")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261214f").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261214h")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261214h").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -796,7 +796,7 @@ function monta(){
         return (r.length ? r : ["polinómica"]).concat(trozos); };
       const fam2 = (() => { const c = {}; t.ex.forEach(e => familia(e).forEach(q => c[q] = (c[q] || 0) + 1)); return new Set(Object.keys(c).filter(q => c[q] >= .8 * t.ex.length)); })();
       const propias = e => (e.L || []).filter(l => LET[l] && pagLetra(l, e) === pagina).map(l => LET[l].toLowerCase());
-      const forma = e => [familia(e).filter(x => !fam2.has(x)).sort().join(" y "), propias(e).filter(q => !comunes.has(q)).sort().concat(pasosClave(e).filter(x => x === "tres trozos o más")).join(", ")];
+      const forma = e => [familia(e).filter(x => !fam2.has(x)).sort().join(" y "), propias(e).filter(q => !comunes.has(q)).sort().concat(e.dt || [], pasosClave(e).filter(x => x === "tres trozos o más")).join(", ")];
       const claveForma = e => forma(e).join(" · ");
       /* los de Andalucía 2026 siempre en clase o en casa, aunque repitan tipo */
       const and26 = e => e.c === "Andalucía" && e.y === 2026;
@@ -826,13 +826,13 @@ function monta(){
       const celda = (ks, lv) => `<td class="tpau-n${lv}">${ks.filter(k => (faltan[k].lv || 1) === lv).map(k => boton(faltan[k], `data-c="${k}"`)).join("")}</td>`;
       const PRIO = ["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"];
       const fila = (f, j) => `<tr><th scope="row"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span><span class="tpau-tipo-et">${etiqueta(f.e)}</span></th>
-          <td class="tpau-clase">${boton(f.e, `data-k="${j}"`)}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</td>
+          <td class="tpau-clase">${boton(f.e, `data-k="${j}"`)}${f.e.dt ? ` <span class="tpau-qp">${esc(f.e.dt.join(" y "))}</span>` : ""}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</td>
           ${celda(f.casa, 3)}${celda(f.casa, 2)}${celda(f.casa, 1)}</tr>`;
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>${conTitulo ? "Ejercicios de la PAU" : `Ejercicios de la PAU: ${esc(s)}`}</h4>
           <p class="tpau-meta"><b>${tipos.length + casaL.length} problemas tipo</b>: hazlos todos y habrás visto todos los tipos de este subapartado.${hechos ? ` · <b class="tpau-ok">${hechos} te han salido</b>` : ""} · <a href="${enlaceTabla(t)}">los ${t.ex.length} en la tabla</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${tipos.length ? `<p class="tpau-grupo">En clase (${tipos.length})</p><ol class="tpau-lista">${filas.map((f, j) => `<li title="${esc((funcion(f.e).join(", ") || "") + (preguntasAqui(f.e).length ? " · " + preguntasAqui(f.e).join(", ") : ""))}"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span>${boton(f.e, `data-k="${j}"`)}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</li>`).join("")}</ol>` : ""}
+        ${tipos.length ? `<p class="tpau-grupo">En clase (${tipos.length})</p><ol class="tpau-lista">${filas.map((f, j) => `<li title="${esc((funcion(f.e).join(", ") || "") + (preguntasAqui(f.e).length ? " · " + preguntasAqui(f.e).join(", ") : ""))}"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span>${boton(f.e, `data-k="${j}"`)}${f.e.dt ? ` <span class="tpau-qp">${esc(f.e.dt.join(" y "))}</span>` : ""}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</li>`).join("")}</ol>` : ""}
         ${casaL.length ? `<div class="tpau-casa abierto"><p class="tpau-grupo">En casa (${casaL.length}). Cada uno es un tipo que no sale en clase${casaL.some(e => e._repe) ? "; y los de Andalucía 2026, aunque se parezcan a otro" : ""}.</p><ol class="tpau-casa-l">${casaL.map(e => { const [fu, pr] = forma(e);
             return `<li><span class="tpau-casa-q">${e._repe ? "Andalucía 2026, como " + esc(corto(e._repe).replace(/<[^>]+>/g, "")) : esc([fu, pr].filter(Boolean).join(" · ") || "lo básico")}</span>${boton(e, `data-c="${faltan.indexOf(e)}"`)}</li>`; }).join("")}</ol></div>` : ""}
         <!-- los de «si queda tiempo» van a «Más problemas de selectividad», al final de la página -->
