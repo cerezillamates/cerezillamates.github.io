@@ -103,7 +103,7 @@ function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
     window.PAU ? null : script("pau/datos.js?v=20261213a")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261208f").catch(() => null));
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261214d").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -789,11 +789,11 @@ function monta(){
       /* criterios para agrupar en un mismo problema tipo (lo que cambia la forma de resolverlo en esta página):
          1) la familia de funciones: polinómicas; con racional; con exponencial o logaritmo; con raíz; con valor absoluto;
          2) lo que se pregunta y es propio de esta página (lo de páginas anteriores ya tiene sus problemas tipo);
-         3) tres trozos o más. El contexto, el año y los números no cuentan. */
+         3) a trozos, y tres trozos o más. El contexto, el año y los números no cuentan. */
       const familia = e => { const f = e.f || [], r = [];
         if(f.includes("Racional")) r.push("racional"); if(f.includes("Exponencial") || f.includes("Logarítmica")) r.push("exponencial o logarítmica");
-        if(f.includes("Irracional")) r.push("irracional"); if(f.includes("Valor absoluto")) r.push("valor absoluto"); if(f.includes("Trigonométrica")) r.push("trigonométrica");
-        return r.length ? r : ["polinómica"]; };
+        if(f.includes("Irracional")) r.push("irracional"); if(f.includes("Valor absoluto")) r.push("valor absoluto"); if(f.includes("Trigonométrica")) r.push("trigonométrica"); const trozos = f.includes("Trozos") ? ["a trozos"] : [];
+        return (r.length ? r : ["polinómica"]).concat(trozos); };
       const fam2 = (() => { const c = {}; t.ex.forEach(e => familia(e).forEach(q => c[q] = (c[q] || 0) + 1)); return new Set(Object.keys(c).filter(q => c[q] >= .8 * t.ex.length)); })();
       const propias = e => (e.L || []).filter(l => LET[l] && pagLetra(l, e) === pagina).map(l => LET[l].toLowerCase());
       const forma = e => [familia(e).filter(x => !fam2.has(x)).sort().join(" y "), propias(e).filter(q => !comunes.has(q)).sort().concat(pasosClave(e).filter(x => x === "tres trozos o más")).join(", ")];
@@ -802,7 +802,7 @@ function monta(){
       /* en clase, uno por problema tipo: si dos de clase se resuelven igual, el segundo pasa a «Más problemas» (salvo el de explicar, los fijados, los difíciles y los que se terminan aquí) */
       if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0); const vis = new Map();
         tipos.slice().forEach(e => { if(typeof e.n !== "number") return; const k = claveForma(e);
-          const fijo = e._prio === 0 || e.cl === 1 || e._prio === 4 || e._termina;
+          const fijo = e._prio === 0 || e._prio === 4 || e._termina;
           if(vis.has(k) && !fijo){ e._como = vis.get(k); tipos.splice(tipos.indexOf(e), 1); sobranClase.push(e); } else if(!vis.has(k)) vis.set(k, e); });
         window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n); }
       const vistas = new Map(tipos.filter(e => typeof e.n === "number").map(e => [claveForma(e), e]));
