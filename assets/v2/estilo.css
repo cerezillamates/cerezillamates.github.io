@@ -1368,3 +1368,5 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .tpau-mas-sub{margin:.3em 0;border-bottom:1px solid #e6e8ee;padding:.2em 0}
 .tpau-mas-sub>summary{cursor:pointer;font-weight:700;padding:.25em 0}
 .tpau-mas-sub>summary small{font-weight:400;color:#667}
+/* mapa ancho: la teoría ocupa todo el ancho y los ejercicios de la PAU van debajo */
+@media (min-width:1000px){.sub-tarjeta.pau-abajo{display:block!important}.sub-tarjeta.pau-abajo>.tpau-sub{margin-top:14px}}
