@@ -1349,3 +1349,11 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
   .tarjeta-tipo.con-solos>*{grid-column:1/-1}
   .tarjeta-tipo.con-solos>.sub-tarjeta.solo-ej{grid-column:auto;display:block;margin-top:10px}
 }
+/* problemas tipo: clase y casa; los demás al final */
+.tpau-grupo{font-weight:700;margin:.8em 0 .3em}
+.tpau-casa.abierto{display:block}
+.tpau-mas-sub{margin:1em 0}
+.tpau-mas-sub h4{margin:.2em 0 .4em}
+.tpau-mas-sub h4 small{font-weight:400;color:var(--muted,#666)}
+.tpau-mas-sub .tpau-tiempo-l{columns:2 22em;column-gap:2em;margin:0;padding-left:1.2em}
+.tpau-mas-sub .tpau-tiempo-l li{break-inside:avoid;margin:.15em 0}
