@@ -1376,3 +1376,9 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .cm-col>.cm-ramas.cm-anida{margin-top:28px}
 .cm-col>.cm-ramas.cm-anida::before{top:-14px;height:0;border-left:0;left:calc((100% - var(--g))/4);right:calc((100% - var(--g))/4)}
 .cm-col>.cm-ramas.cm-anida::after{content:"";position:absolute;left:50%;top:-28px;height:14px;border:0;border-left:2px solid var(--l)}
+/* número del ejercicio (el de la tabla) delante de su nombre */
+.tpau-num{font:600 .78em/1 var(--f-mono,ui-monospace,monospace);color:#667;margin-right:.45em}
+/* solución a pantalla completa en la pizarra */
+.piz-sol-barra{position:sticky;top:-16px;z-index:2;display:flex;justify-content:flex-end;background:#fff;margin:-16px -22px 8px;padding:8px 22px;border-bottom:1px solid var(--linea)}
+.piz-sol.grande{position:fixed;inset:0;width:auto;z-index:10000;padding:16px max(22px,calc((100vw - 1100px)/2));font-size:1.25rem;border:0}
+.piz-sol.grande .piz-sol-barra{margin:-16px calc(-1*max(22px,calc((100vw - 1100px)/2))) 12px;padding:8px max(22px,calc((100vw - 1100px)/2))}
