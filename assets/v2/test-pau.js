@@ -545,6 +545,7 @@ function monta(){
           <div class="piz-zona">
             <canvas class="piz-lienzo" aria-label="Pizarra para escribir"></canvas>
             <div class="piz-sol tpau-sol" hidden>
+              <div class="piz-sol-barra"><button type="button" class="boton fino" data-acc="solgrande">Pantalla completa</button></div>
               ${sol}
               <div class="tpau-acc">
                 <button type="button" class="boton tpau-bien" data-acc="bien">Me ha salido</button>
@@ -678,6 +679,7 @@ function monta(){
       const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
+      else if(acc === "solgrande"){ const s = $(".piz-sol", caja); const g = s.classList.toggle("grande"); b.textContent = g ? "Volver al lado de la pizarra" : "Pantalla completa"; s.scrollTop = 0; }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
       else if(acc === "forma"){ if(lienzo){ const sig = {"": "recta", recta: "curva", curva: "asintota", asintota: ""}[b.dataset.f || ""];
         lienzo.forma(sig || b.dataset.f); b.dataset.f = sig; b.classList.toggle("activo", !!sig);
@@ -822,7 +824,7 @@ function monta(){
       faltan.forEach((e, k) => { let mejor = -1, m = 0; filas.forEach((f, j) => { if(typeof f.e.n !== "number") return; const p = parecido(f.e, e); if(p > m){ m = p; mejor = j; } });
         (mejor >= 0 ? filas[mejor].casa : otros).push(k); });
       const etiqueta = e => `<b>${esc(funcion(e).join(", ") || "—")}</b>${preguntasAqui(e).length ? `<br>${esc(preguntasAqui(e).join(", "))}` : ""}`;
-      const boton = (e, attr) => `<button type="button" class="tpau-abre tpau-b${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr}>${marcaLista(e)}${corto(e)}${e.gr ? `<span class="tpau-gr" title="Pide representar la función">Gráfica</span>` : ""}</button>`;
+      const boton = (e, attr) => `<button type="button" class="tpau-abre tpau-b${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr}>${typeof e.n === "number" ? `<span class="tpau-num">${e.n}</span>` : ""}${marcaLista(e)}${corto(e)}${e.gr ? `<span class="tpau-gr" title="Pide representar la función">Gráfica</span>` : ""}</button>`;
       const celda = (ks, lv) => `<td class="tpau-n${lv}">${ks.filter(k => (faltan[k].lv || 1) === lv).map(k => boton(faltan[k], `data-c="${k}"`)).join("")}</td>`;
       const PRIO = ["Para explicar", "Imprescindible", "Importante", "Si da tiempo", "Difícil"];
       const fila = (f, j) => `<tr><th scope="row"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span><span class="tpau-tipo-et">${etiqueta(f.e)}</span></th>
