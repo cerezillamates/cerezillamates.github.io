@@ -83,8 +83,7 @@ TEMA.registrar({
       {def:["<b>Parámetro</b>: un número que resume a toda la población.", "<b>Estadístico</b>: el mismo número calculado con la muestra. Sirve para estimar el parámetro."], etq:"Definición"},
       {ej:{enun:"Población: las ciudades europeas de más de 50 000 habitantes. Muestra: 100 de ellas elegidas al azar.",
         pasos:["Parámetro: el porcentaje de <b>todas</b> esas ciudades que tienen zona de bajas emisiones (ZBE).", "Estadístico: el porcentaje de las <b>100</b> de la muestra que la tienen. Si 38 la tienen, el estadístico es 38 %."],
-        res:"Con el 38 % de la muestra estimamos el porcentaje de toda la población.", lineal:true}},
-      {p:"Una <b>subpoblación</b> es una parte de la población con algo en común: por ejemplo, las ciudades españolas de más de 50 000 habitantes."}
+        res:"Con el 38 % de la muestra estimamos el porcentaje de toda la población.", lineal:true}}
     ]},
     { titulo:"Variables dependientes e independientes", cuerpo:[
       {def:["Dos variables son <b>dependientes</b> si están relacionadas: cuando cambia una, suele cambiar la otra. Si no tienen relación, son <b>independientes</b>."], etq:"Definición"},

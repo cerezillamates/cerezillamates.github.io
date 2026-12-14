@@ -44,7 +44,7 @@ TEMA.registrar({
              "Límites: $2 - 4,5 = -2,5$ y $5 + 4,5 = 9,5$. El 14 pasa de 9,5."],
       res:"$Q_1 = 2$, $Me = 3$, $Q_3 = 5$ y $RI = 3$. El <b>14</b> es atípico." },
     { nivel:"Problema", min:5,
-      enun:"Este diagrama de caja resume los minutos que tardan en llegar los alumnos de un instituto."+EST.caja(5,15,22,35,60,{titulo:"minutos hasta el instituto"})+"<b>a)</b> ¿Qué porcentaje tarda menos de 15 minutos? <b>b)</b> ¿Entre qué valores está el 50 % central? <b>c)</b> ¿Tarda la mitad más de 20 minutos?",
+      enun:"Este diagrama de caja resume los minutos que tardan en llegar los alumnos de un instituto."+EST.caja(5,15,22,35,60,{titulo:"minutos hasta el instituto"})+" <b>a)</b> ¿Qué porcentaje tarda menos de 15 minutos? <b>b)</b> ¿Entre qué valores está el 50 % central? <b>c)</b> ¿Tarda la mitad más de 20 minutos?",
       pasos:["<b>a)</b> Por debajo de $Q_1 = 15$ está el 25 %.", "<b>b)</b> Entre $Q_1 = 15$ y $Q_3 = 35$ (la caja).", "<b>c)</b> La mediana es 22: la mitad tarda más de 22 minutos, así que sí."],
       res:"a) El 25 %. b) Entre 15 y 35 minutos. c) Sí." },
     { min:6, nivel:"Problema", enun:"Minutos de retraso de dos líneas de autobús durante un mes. Dibuja las dos cajas. ¿Con qué línea sabes mejor lo que vas a esperar?"+EST.datos([["Línea","mín","$Q_1$","$Me$","$Q_3$","máx"],["A",2,5,6,7,9],["B",1,3,6,8,10]]),

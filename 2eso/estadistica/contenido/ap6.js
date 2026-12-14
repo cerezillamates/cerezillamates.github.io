@@ -9,7 +9,7 @@ const formulas = EST.tabla(["Quiero…","Escribo…"],[
   ["la mediana","<code>=MEDIANA(A2:A21)</code>"],
   ["la moda","<code>=MODA(A2:A21)</code>"],
   ["el rango","<code>=MAX(A2:A21)-MIN(A2:A21)</code>"],
-  ["cuántas veces sale lo que hay en C2","<code>=CONTAR.SI($A$2:$A$21;C2)</code>"]], null, "tw");
+  ["cuántas veces sale lo que hay en C2","<code>=CONTAR.SI(&#36;A&#36;2:&#36;A&#36;21;C2)</code>"]], null, "tw");
 
 TEMA.registrar({
   num: 6,
@@ -43,8 +43,8 @@ TEMA.registrar({
       enun:"Pablo escribe en D2 <code>=CONTAR.SI(A2:A21;C2)</code> y la arrastra hacia abajo. En D3 sale <code>=CONTAR.SI(A3:A22;C3)</code> y las cuentas salen mal. ¿Qué ha pasado? ¿Cómo se arregla?",
       pasos:["Al arrastrar, la hoja mueve <b>todas</b> las celdas una fila: los datos pasan a ser A3:A22 y se pierde A2.",
              "Los datos tienen que quedarse quietos: se fijan con el signo $.",
-             "<code>=CONTAR.SI($A$2:$A$21;C2)</code>: al arrastrar, solo cambia C2 → C3 → C4…"],
-      res:"Hay que fijar los datos: <code>=CONTAR.SI($A$2:$A$21;C2)</code>." },
+             "<code>=CONTAR.SI(&#36;A&#36;2:&#36;A&#36;21;C2)</code>: al arrastrar, solo cambia C2 → C3 → C4…"],
+      res:"Hay que fijar los datos: <code>=CONTAR.SI(&#36;A&#36;2:&#36;A&#36;21;C2)</code>." },
     { nivel:"Problema", min:4,
       enun:"Marta escribe los minutos 12.5 y 7.5 con punto. La media que le sale no tiene sentido. ¿Por qué?",
       pasos:["En una hoja en español los decimales van con <b>coma</b>: 12,5.",
@@ -55,7 +55,7 @@ TEMA.registrar({
       enun:"En el ordenador: escribe los minutos que tardáis en llegar los de tu clase. Calcula $N$, la media, la mediana, la moda y el rango con fórmulas. Haz la tabla de frecuencias con CONTAR.SI y un diagrama de barras.",
       pasos:["Columna A: un dato en cada fila. Arriba, en A1, el nombre de la variable.",
              "Las cinco fórmulas de la tabla de la teoría.",
-             "Columna C: los valores sin repetir. Columna D: <code>=CONTAR.SI($A$2:$A$31;C2)</code> y arrastrar.",
+             "Columna C: los valores sin repetir. Columna D: <code>=CONTAR.SI(&#36;A&#36;2:&#36;A&#36;31;C2)</code> y arrastrar.",
              "Selecciono C y D → Insertar → Gráfico → Gráfico de columnas.",
              "Compruebo a mano la media y la mediana."],
       res:"Es la primera parte del trabajo final: así vais a tratar vuestros datos." },
@@ -84,7 +84,7 @@ TEMA.registrar({
     { titulo:"La tabla de frecuencias", cuerpo:[
       {cols:[
         [{p:"En la columna C escribo los valores sin repetir. En D2:"},
-         {html:`<p style="text-align:center"><code>=CONTAR.SI($A$2:$A$21;C2)</code></p>`},
+         {html:`<p style="text-align:center"><code>=CONTAR.SI(&#36;A&#36;2:&#36;A&#36;21;C2)</code></p>`},
          {p:"y la arrastro hacia abajo. Los <b>$</b> dejan quietos los datos."},
          {p:"Porcentaje en E2: <code>=D2/20</code> con formato %."}],
         [{html:hoja([["árboles","","valor","nᵢ"],["1","","0","3"],["2","","1","6"],["0","","2","7"],["2","","3","3"],["…","","4","1"]])}]

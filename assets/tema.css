@@ -244,7 +244,12 @@ body.sin-cursor,body.sin-cursor *{cursor:none!important}
 .todos.grande .t-ej:last-child{border-bottom:0}
 .todos.grande.cuatro{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4em;row-gap:.7em}
 .todos.grande.cuatro .t-ej{border-bottom:2px solid var(--line)}
-.todos.grande.cuatro .est-g{max-width:9.5em!important;margin:.15em auto!important}
+.todos.grande.cuatro .t-ej{display:block}
+.todos.grande.cuatro .t-cab{float:left;display:flex;flex-direction:column;align-items:center;gap:.15em;margin:.08em .45em .1em 0}
+.todos.grande.cuatro .est-g{float:right;width:50%!important;max-width:50%!important;margin:.1em 0 .25em .5em!important}
+.todos.grande.cuatro .tdat{margin:.25em auto!important;font-size:.85em}
+.todos.grande.cuatro .tdat td,.todos.grande.cuatro .tdat th{padding:.12em .35em!important}
+.tdat td,.tdat th{white-space:nowrap}
 .todos.grande.cuatro .t-ej:nth-last-child(-n+2){border-bottom:0}
 @media (max-aspect-ratio:1/1){.todos.grande.cuatro{grid-template-columns:1fr}.todos.grande.cuatro .t-ej:nth-last-child(2){border-bottom:2px solid var(--line)}}
 .todos.grande .t-cab{flex-direction:column;align-items:flex-start;gap:.2em;margin:0}
@@ -576,3 +581,5 @@ html.compacto .lamina .b-def b{color:#14297f}
 html.compacto .lamina .b-resumen{border:3px solid var(--vio,#6d28d9);border-left-width:10px}
 html.compacto .lamina .b-resumen>.etq{font-size:.62em}
 html.compacto .lamina .b-formula{background:transparent!important;box-shadow:none!important;border:0!important;padding:.15em 0;margin:.2em 0}
+
+.pasos code,.t-enun code{overflow-wrap:anywhere}
