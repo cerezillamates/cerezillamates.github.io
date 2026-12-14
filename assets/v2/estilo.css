@@ -1395,3 +1395,20 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .tpau-f-clase .tpau-b{background:#e8eefc;font-weight:700}
 .tpau-fila .tpau-b.p0{border:2px solid #9fb4ea}
 .tpau-fila .tpau-b.p4{border-color:#e3a3a3}
+/* ejercicios numerados 1, 2, 3… (clase y luego casa): pulsas uno y se abre la pizarra en ese */
+.tpau-nb{display:inline-flex;align-items:center;gap:6px;margin:0;padding:3px 10px 3px 3px;border-radius:999px;border:1px solid #c9d6f6;background:#fff;font:inherit;font-size:.88rem;color:var(--azul);cursor:pointer;line-height:1.2}
+.tpau-nb>b{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:999px;background:#e8eefc;color:#1f3f8f;font-size:.85rem}
+.tpau-f-clase .tpau-nb{font-weight:600}
+.tpau-f-clase .tpau-nb>b{background:var(--azul,#2347c5);color:#fff}
+.tpau-nb.p0{border:2px solid #9fb4ea}
+.tpau-nb.p4{border-color:#e3a3a3}
+.tpau-nb.hecho{background:#eef9f1;border-color:#7cc58f}.tpau-nb.hecho>b{background:#2e8b4f;color:#fff}
+.tpau-nb.mal{border-color:#e08a8a}.tpau-nb.mal>b{background:#c93a3a;color:#fff}
+.tpau-nb:hover{border-color:var(--azul)}
+.tpau-nb .tpau-gr{margin-left:5px}
+/* en la pizarra: saltar a cualquier ejercicio */
+.piz-saltos{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+.piz-saltos button{min-width:2em;height:2em;border-radius:999px;border:1px solid #c9d6f6;background:#fff;font:inherit;font-size:.85rem;font-weight:700;color:#1f3f8f;cursor:pointer}
+.piz-saltos button.activo{background:var(--azul,#2347c5);color:#fff;border-color:var(--azul,#2347c5)}
+.piz-saltos button.hecho{border-color:#7cc58f;background:#eef9f1}
+.piz-saltos button.mal{border-color:#e08a8a}

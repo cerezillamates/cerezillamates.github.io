@@ -537,7 +537,7 @@ function monta(){
       caja.innerHTML = `
         <div class="tpau-ej piz" tabindex="-1">
           <div class="piz-arriba">
-            <div class="tpau-cab"><p class="tpau-donde"><b>${esc(nombre || nombreTipo(t))}</b></p><p class="tpau-pos">${i+1} / ${cola.length}</p></div>
+            <div class="tpau-cab"><p class="tpau-donde"><b>${esc(nombre || nombreTipo(t))}</b></p>${cola.length > 1 ? `<p class="tpau-pos piz-saltos" aria-label="Ir al ejercicio">${cola.map((x, k) => `<button type="button" data-acc="ir" data-i="${k}" class="${k === i ? "activo" : ""}${esBien(x) ? " hecho" : esMal(x) ? " mal" : ""}" title="${esc(String(x.c || ""))} ${x.y || ""}">${k + 1}</button>`).join("")}</p>` : ""}</div>
             ${aviso}
             ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span></p>`}
             <div class="tpau-enun pau-enun piz-enun">${art ? "" : enunciado(e)}</div>
@@ -689,6 +689,7 @@ function monta(){
       else if(acc === "pdf"){ imprimeEscritos(); }
       else if(acc === "ver"){ const s = $(".tpau-sol", caja); s.hidden = false; b.hidden = true; s.scrollIntoView({block:"nearest"}); $(".tpau-bien", caja).focus({preventScroll:true}); }
       else if(acc === "saltar"){ i++; pinta(); arriba(caja); }
+      else if(acc === "ir"){ i = +b.dataset.i; pinta(); arriba(caja); }
       else if(acc === "atras"){ i = Math.max(0, i-1); pinta(); arriba(caja); }
       else if(acc === "bien") marca(true);
       else if(acc === "mal") marca(false);
@@ -776,7 +777,7 @@ function monta(){
     const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
     const etq = distingue(t.ex);
     const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}${etq.get(e) ? ` <small class="tpau-cv">${esc(etq.get(e))}</small>` : ""}`;
-    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = []; const sobranClase = [];
+    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = [], lista = []; const sobranClase = [];
     function portadaSub(){
       const hechos = t.ex.filter(esBien).length;
       /* tres listas: clase · casa (uno por cada forma distinta de hacerlo) · si queda tiempo (se hace igual que uno de clase o de casa).
@@ -831,13 +832,14 @@ function monta(){
           <td class="tpau-clase">${boton(f.e, `data-k="${j}"`)}${f.e.dt ? ` <span class="tpau-qp">${esc(f.e.dt.join(" y "))}</span>` : ""}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</td>
           ${celda(f.casa, 3)}${celda(f.casa, 2)}${celda(f.casa, 1)}</tr>`;
       const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : ""].filter(Boolean).join(" · "));
-      const chip = (e, attr, clase) => boton(e, `${attr} title="${clase}"`).replace('class="tpau-abre tpau-b', `class="tpau-abre tpau-b p${e._prio ?? 3}`);
+      lista = tipos.concat(casaL);
+      const chip = (e, k, info) => `<button type="button" class="tpau-abre tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-l="${k}" title="${typeof e.n === "number" ? "nº " + e.n + " · " : ""}${info}"><b>${k + 1}</b><span>${corto(e)}${e.gr ? `<span class="tpau-gr">Gráfica</span>` : ""}</span></button>`;
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>Ejercicios de la PAU</h4>
           <p class="tpau-meta">${hechos ? `<b class="tpau-ok">${hechos} te han salido</b> · ` : ""}<a href="${enlaceTabla(t)}">todos (${t.ex.length})</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${tipos.length ? `<div class="tpau-fila tpau-f-clase"><span class="tpau-et">En clase</span><button type="button" class="boton azul tpau-emp" data-ir="clase">Empezar</button>${filas.map((f, j) => chip(f.e, `data-k="${j}"`, info(f.e))).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-        ${casaL.length ? `<div class="tpau-fila"><span class="tpau-et">En casa</span><button type="button" class="boton fino tpau-emp" data-ir="casa">Empezar</button>${casaL.map(e => { const [fu, pr] = forma(e); return chip(e, `data-c="${faltan.indexOf(e)}"`, esc(e._repe ? "Andalucía 2026, como " + corto(e._repe).replace(/<[^>]+>/g, "") : [fu, pr].filter(Boolean).join(" · ") || "lo básico")); }).join("")}</div>` : ""}
+        ${tipos.length ? `<div class="tpau-fila tpau-f-clase"><span class="tpau-et">En clase</span>${tipos.map(e => chip(e, lista.indexOf(e), info(e))).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
+        ${casaL.length ? `<div class="tpau-fila"><span class="tpau-et">En casa</span>${casaL.map(e => { const [fu, pr] = forma(e); return chip(e, lista.indexOf(e), esc(e._repe ? "Andalucía 2026, como " + corto(e._repe).replace(/<[^>]+>/g, "") : [fu, pr].filter(Boolean).join(" · ") || "lo básico")); }).join("")}</div>` : ""}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}" title="${esc(NOMPAG[yaHecho(e)] || yaHecho(e))}">${titulo(e)}</button>`).join(" ")}</p>` : ""}
         <p class="tpau-mini">${t.ex.some(esMal) ? `<button type="button" class="tpau-link" data-ir="repasar">Los que tengo que repasar</button> · ` : ""}<button type="button" class="tpau-link" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button></p>
         ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
@@ -855,6 +857,7 @@ function monta(){
       else if(b.dataset.ir === "repasar") run.empieza(t.ex.filter(esMal), 0, `${s}: para repasar`, true);
       else if(b.dataset.x !== undefined) run.empieza([extras[+b.dataset.x]], 0, `${s}: ejemplo resuelto`);
       else if(b.dataset.y !== undefined) run.empieza(ya, +b.dataset.y, `${s}: ya hechos en otro apartado`, true);
+      else if(b.dataset.l !== undefined) run.empieza(lista, +b.dataset.l, `${s}: ejercicios de la PAU`, true);
       else if(b.classList.contains("tpau-abre")) run.empieza(tipos, +b.dataset.k, `${s}: problemas tipo`, true);
       else if(b.classList.contains("tpau-preg")) run.empieza(faltan.filter(e => !esBien(e) && preguntas(e).includes(b.dataset.q)), 0, `${s}: te preguntan ${b.dataset.q}`);
     });
