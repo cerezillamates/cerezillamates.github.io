@@ -1382,3 +1382,16 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .piz-sol-barra{position:sticky;top:-16px;z-index:2;display:flex;justify-content:flex-end;background:#fff;margin:-16px -22px 8px;padding:8px 22px;border-bottom:1px solid var(--linea)}
 .piz-sol.grande{position:fixed;inset:0;width:auto;z-index:10000;padding:16px max(22px,calc((100vw - 1100px)/2));font-size:1.25rem;border:0}
 .piz-sol.grande .piz-sol-barra{margin:-16px calc(-1*max(22px,calc((100vw - 1100px)/2))) 12px;padding:8px max(22px,calc((100vw - 1100px)/2))}
+/* ejercicios de la PAU: dos filas, clase y casa, sin más texto */
+.tpau-fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.tpau-fila .tpau-et{font-weight:700;min-width:4.6em}
+.tpau-fila .tpau-emp{padding:4px 12px;font-size:.88rem}
+.tpau-fila .tpau-b{padding:2px 9px;font-size:.88rem}
+.tpau-fila .tpau-b.p0{border-width:2px;font-weight:700}
+.tpau-fila .tpau-b.p4{border-color:#e3a3a3}
+.tpau-mini{margin:4px 0 0;font-size:.85rem;color:var(--tinta-2,#555)}
+.tpau-link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+.tpau-fila .tpau-b{display:inline-block;margin:0;border-radius:8px;border:1px solid #c9d6f6;background:#fff;font:inherit;font-size:.88rem;color:var(--azul);cursor:pointer;padding:3px 9px}
+.tpau-f-clase .tpau-b{background:#e8eefc;font-weight:700}
+.tpau-fila .tpau-b.p0{border:2px solid #9fb4ea}
+.tpau-fila .tpau-b.p4{border-color:#e3a3a3}
