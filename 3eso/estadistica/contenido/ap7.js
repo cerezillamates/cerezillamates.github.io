@@ -114,10 +114,9 @@ TEMA.registrar({
       {formula:"CV = \\dfrac{\\sigma}{\\bar{x}} \\qquad \\text{(por 100, en \\%)}"},
       {ej:{enun:"Paradas A y B: las dos con media 14 minutos. $\\sigma_A \\approx 1,29$ y $\\sigma_B \\approx 6,22$.",
         pasos:["A: $CV = \\dfrac{1,29}{14} \\approx 0,09$ → 9 %, dispersión pequeña", "B: $CV = \\dfrac{6,22}{14} \\approx 0,44$ → 44 %, dispersión grande"],
-        res:"En la parada A se sabe mejor lo que se va a esperar.", lineal:true}},
-      {p:"Otro del manual: el ruido de una calle con mucho tráfico tiene media 70 dB y $\\sigma = 2$ dB → $CV = \\dfrac{2}{70} \\cdot 100 \\approx 2,86\\,\\%$: casi siempre hay el mismo ruido."}
+        res:"En la parada A se sabe mejor lo que se va a esperar.", lineal:true}}
     ]},
-    { titulo:"La desviación media", cuerpo:[
+    { titulo:"Ampliación (para casa): la desviación media", cuerpo:[
       {def:["La <b>desviación media</b> es la media de lo que se separa cada dato de la media, sin tener en cuenta el signo (en valor absoluto)."], etq:"Definición"},
       {formula:"DM = \\dfrac{|x_1 - \\bar{x}| + |x_2 - \\bar{x}| + \\dots + |x_N - \\bar{x}|}{N}"},
       {ej:{enun:"Minutos de retraso de un autobús en cinco trayectos: 5, 7, 9, 10, 12.",
@@ -125,7 +124,7 @@ TEMA.registrar({
         res:"De media, los retrasos se separan 2,08 min de la media.", lineal:true}},
       {p:"En el manual del concurso se llama MAD. Es más fácil de entender que $\\sigma$, pero en clase usamos sobre todo $\\sigma$."}
     ]},
-    { titulo:"La forma de los datos", cuerpo:[
+    { titulo:"Ampliación (para casa): la forma de los datos", cuerpo:[
       {def:["<b>Simétricos</b>: el histograma es igual a los dos lados del centro; media y mediana casi iguales.", "<b>Asimetría positiva</b> (cola a la derecha): unos pocos datos muy grandes; la media es mayor que la mediana.", "<b>Asimetría negativa</b> (cola a la izquierda): unos pocos datos muy pequeños; la media es menor que la mediana."], etq:"Definición"},
       {cols:[
         [{ej:{enun:"Minutos esperando el autobús: 0,5; 0,7; 1; 1,2; 1,5; 2; 5; 10.", pasos:["Media ≈ 2,74 y mediana 1,35: la media es mayor.", "La mayoría espera menos de 2 minutos, y el 5 y el 10 alargan la cola derecha."], res:"Asimetría positiva.", lineal:true}}],

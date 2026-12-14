@@ -53,7 +53,7 @@ TEMA.registrar({
     { sec:G, q:"Basura de clase en una semana."+EST.datos([["Residuo","Orgánico","Papel","Envases","Resto"],["Gramos",900,600,300,200]])+"¿Cuántos grados tiene el sector del papel?", sol:108, unidad:"°",
       pista:"Primero el total de gramos. El papel es una parte del total; esa parte de 360°.", pista2:"Total 2000 g. $\\dfrac{600}{2000} = 0,3$ y $0,3 \\cdot 360°$.",
       explic:"$\\dfrac{600}{2000} = 0,3$ → $0,3 \\cdot 360° = 108°$"+EST.sectores(["Orgánico","Papel","Envases","Resto"],[900,600,300,200]) },
-    { sec:G, q:"Temperaturas al sol a las 12 durante 20 días, agrupadas:"+EST.histo(["20","25","30","35","40"],[2,5,9,4],{titulo:"temperatura (°C)"})+"¿Cuántos días hubo 30 °C o más?", sol:13,
+    { sec:G, q:"Temperaturas al sol a las 12 durante 20 días, agrupadas:"+EST.histo(["20","25","30","35","40"],[2,5,9,4],{titulo:"temperatura (°C)"})+" ¿Cuántos días hubo 30 °C o más?", sol:13,
       pista:"30 °C o más son las dos últimas barras: [30, 35) y [35, 40).",
       explic:"$9 + 4 = 13$ días" },
     { sec:G, q:"Un grupo quiere enseñar cómo cambia la temperatura del patio cada hora del día. ¿Qué gráfico usa?",

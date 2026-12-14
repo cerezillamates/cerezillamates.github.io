@@ -76,7 +76,7 @@ TEMA.registrar({
       pasos:[EST.tablaFrec({valores:["Andando","Autobús","Coche","Bici"], ns:[15,12,6,3], cols:["n","ang"], xi:"Transporte", X:"medio de transporte", nombre:"alumnos", lado:EST.sectores(["Andando","Autobús","Coche","Bici"],[15,12,6,3])})],
       res:"150°, 120°, 60° y 30°." },
     { nivel:"Aplicación", min:5,
-      enun:"Kilos de vidrio que ha reciclado el instituto cada mes."+EST.barras(["ene","feb","mar","abr","may"],[30,25,35,40,20],{eje:"kg", titulo:"vidrio reciclado"})+"<b>a)</b> ¿Qué mes se recicló más? <b>b)</b> ¿Cuántos kilos en total? <b>c)</b> ¿Qué porcentaje se recicló en ese mes?",
+      enun:"Kilos de vidrio que ha reciclado el instituto cada mes."+EST.barras(["ene","feb","mar","abr","may"],[30,25,35,40,20],{eje:"kg", titulo:"vidrio reciclado"})+" <b>a)</b> ¿Qué mes se recicló más? <b>b)</b> ¿Cuántos kilos en total? <b>c)</b> ¿Qué porcentaje se recicló en ese mes?",
       pasos:["<b>a)</b> La barra más alta es abril: 40 kg.", "<b>b)</b> $30 + 25 + 35 + 40 + 20 = 150$ kg", "<b>c)</b> $\\dfrac{40}{150} \\cdot 100 \\approx 26,67\\,\\%$"],
       res:"a) Abril. b) 150 kg. c) El 26,67 %." },
     { nivel:"Práctica", min:6,
@@ -86,7 +86,7 @@ TEMA.registrar({
         fin:"Menos de 30 años: la $F_i$ de [20, 30), el <b>50 %</b>.", lado:EST.histo(["10","20","30","40","50","60"],[8,12,10,6,4],{poligono:true, titulo:"edad (años)"})})],
       res:"El <b>50 %</b> tiene menos de 30 años." },
     { nivel:"Práctica", min:6,
-      enun:"Minutos de espera en una parada."+EST.histo(["0","4","8","12","16"],[5,9,7,3],{titulo:"minutos de espera"})+"<b>a)</b> ¿Cuántas personas hay? <b>b)</b> ¿Qué % espera menos de 8 minutos? <b>c)</b> ¿Por dónde pasa el polígono de frecuencias?",
+      enun:"Minutos de espera en una parada."+EST.histo(["0","4","8","12","16"],[5,9,7,3],{titulo:"minutos de espera"})+" <b>a)</b> ¿Cuántas personas hay? <b>b)</b> ¿Qué % espera menos de 8 minutos? <b>c)</b> ¿Por dónde pasa el polígono de frecuencias?",
       pasos:["<b>a)</b> $5 + 9 + 7 + 3 = 24$ personas",
              "<b>b)</b> Menos de 8: $5 + 9 = 14$. $\\dfrac{14}{24} \\approx 0,5833$ → 58,33 %",
              "<b>c)</b> Por las marcas de clase, a la altura de cada barra: (2, 5), (6, 9), (10, 7) y (14, 3)."],
@@ -100,7 +100,7 @@ TEMA.registrar({
       pasos:["Qué parte del círculo es: $\\dfrac{54}{360} = 0,15$", "Vecinos: $0,15 \\cdot 80 = 12$", "Porcentaje: $0,15 \\cdot 100 = 15\\,\\%$"],
       res:"<b>12 vecinos</b>, el <b>15 %</b>." },
     { nivel:"Reto", min:5,
-      enun:"El Ayuntamiento publica los viajeros del autobús urbano en dos meses con el eje vertical desde 9000:"+engana([9200,9800],9000,10000,["mayo","junio"])+"Dice: «¡Los viajeros se han triplicado!». ¿Es verdad? ¿Cuánto han subido en %?",
+      enun:"El Ayuntamiento publica los viajeros del autobús urbano en dos meses con el eje vertical desde 9000:"+engana([9200,9800],9000,10000,["mayo","junio"])+" Dice: «¡Los viajeros se han triplicado!». ¿Es verdad? ¿Cuánto han subido en %?",
       pasos:["La barra roja parece el triple porque el eje empieza en 9000, no en 0.", "Han subido $9800 - 9200 = 600$ viajeros.", "$\\dfrac{600}{9200} \\cdot 100 \\approx 6,52\\,\\%$"],
       res:"<b>No</b>: han subido un <b>6,52 %</b>. El eje engaña." },
     { nivel:"Problema", min:7,
@@ -148,7 +148,7 @@ TEMA.registrar({
         [{html:EST.barras(["L","M","X","J","V"],[20,25,15,30,10],{titulo:"bicis prestadas"})}]
       ]}
     ]},
-    { titulo:"Otros gráficos", cuerpo:[
+    { titulo:"Ampliación (para casa): otros gráficos", cuerpo:[
       {cols:[
         [{def:["<b>Pictograma</b>: cada dibujo vale una cantidad. Se entiende de un vistazo."], etq:"Pictograma"},
          {html:EST.picto(["Norte","Sur","Este","Oeste"],[450,300,150,250],50,{leyenda:"cada árbol = 50 árboles plantados"})}],
@@ -184,7 +184,7 @@ TEMA.registrar({
       ]},
       {aviso:["Un porcentaje que baja no quiere decir que el número baje. Mira siempre los dos."], etq:"Cuidado"}
     ]},
-    { titulo:"Leer datos reales: índices y porcentajes", cuerpo:[
+    { titulo:"Ampliación (para casa): leer datos reales: índices y porcentajes", cuerpo:[
       {def:["Un <b>índice base 100</b> compara cada año con uno de partida: un índice 138 quiere decir un 38 % más que el año base."], etq:"Definición"},
       {ej:{enun:"Viviendas principales en España, índice con base 2001 = 100: en 2011 vale 128 y en 2025, 138.",
         pasos:["De 2001 a 2011 sube 28 puntos; de 2011 a 2025, solo 10.", "La mayor parte del aumento de estos 25 años fue en la primera década."], res:"Crecimiento rápido hasta 2011 y lento después.", lineal:true}},

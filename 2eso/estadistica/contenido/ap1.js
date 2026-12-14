@@ -86,7 +86,7 @@ TEMA.registrar({
     { titulo:"¿Es representativa la muestra?", cuerpo:[
       {p:"La muestra tiene que parecerse a la población: elegida <b>al azar</b> y con gente de <b>todos los grupos</b>."},
       {cols:[
-        [{aviso:["Preguntar en la parada del autobús si la gente usa el autobús."], etq:"No es representativa"}],
+        [{def:["Preguntar en la parada del autobús si la gente usa el autobús."], etq:"No es representativa"}],
         [{def:["Sortear 3 alumnos de cada clase para saber cuánto tardan en llegar."], etq:"Sí es representativa"}]
       ]},
       {p:"Si la población es pequeña (los árboles de tu calle), se estudia entera: es un <b>censo</b>."}

@@ -89,7 +89,7 @@ TEMA.registrar({
     ]},
     { titulo:"Excel: la tabla y el gráfico", cuerpo:[
       {html:pasos([["La columna de los valores","Escribe los valores distintos y al lado "+X("=CONTAR.SI(…)")+": esa es la $n_i$."],
-        ["Las demás columnas","$f_i$: "+X("=B2/$B$10")+". El % con formato de porcentaje. $N_i$: "+X("=C1+B2")+" y arrastrar."],
+        ["Las demás columnas","$f_i$: "+X("=B2/&#36;B&#36;10")+". El % con formato de porcentaje. $N_i$: "+X("=C1+B2")+" y arrastrar."],
         ["El gráfico","Selecciona los valores y las $n_i$ → Insertar → Columnas (cuantitativa) o Sectores (cualitativa)."],
         ["Dejarlo bien","Título y nombre de los dos ejes."]])}
     ]},
