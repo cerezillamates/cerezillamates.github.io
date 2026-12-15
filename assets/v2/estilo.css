@@ -1479,3 +1479,20 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .mini-graf{margin:0}
 .mini-graf svg{width:100%;height:auto}
 @media (max-width:800px){.con-figura{grid-template-columns:1fr}}
+
+/* cada tarjeta, una pantalla */
+.oculta-pant,.sub-tarjeta.oculta-pant,.tarjeta-tipo.oculta-pant,.sub-tarjeta.con-volteo.oculta-pant{display:none!important}
+.pantalla-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 8px}
+.pantalla-pie .pantalla-n{font-size:.85rem;color:var(--tinta-2)}
+body.por-pantallas .portada-pag{padding:14px 0 6px}
+body.por-pantallas .portada-pag h1{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+body.por-pantallas .portada-pag .curso{font-size:1.15rem;margin-bottom:4px}
+body.por-pantallas .portada-pag .entrada{font-size:1rem;margin-top:6px}
+body.por-pantallas #teoria>h2{display:none}
+body.por-pantallas .cabeza-postit>.pinchado{margin-top:10px;padding:12px 16px 8px}
+body.por-pantallas .tarjetas-nav{margin-bottom:8px;gap:6px;padding:6px 0}
+body.por-pantallas .tarjetas-nav a{padding:4px 11px;font-size:.86rem}
+body.por-pantallas .cabeza-postit{align-items:center}
+body.por-pantallas #teoria{padding-top:0;margin-top:0}
+body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
+@media print{.oculta-pant,.sub-tarjeta.oculta-pant,.tarjeta-tipo.oculta-pant,.sub-tarjeta.con-volteo.oculta-pant{display:block!important}.pantalla-pie{display:none}}
