@@ -296,7 +296,7 @@ EST.tablaFrec = function(o){
 .dz-t td.dz-luz{background:#e0f2fe!important;box-shadow:inset 0 0 0 2px #38bdf8}
 .dz-t td.dz-ahora,.dz-t th.dz-ahora{background:#fde68a!important;box-shadow:inset 0 0 0 2px #f59e0b}
 .dz-msgs{display:grid;width:13em;max-width:100%}
-.dz-lado{max-width:14em}.dz-lado.dz-off{visibility:hidden}.dz-lado .est-g{margin:0 auto!important}
+.dz-lado{flex:0 1 15em;min-width:11em}.dz-lado.dz-off{visibility:hidden}.dz-lado .est-g{width:100%!important;max-width:15em!important;margin:0 auto!important}
 .enun-act .est-g{max-width:11em!important}
 .dz-msg{grid-area:1/1;align-self:center;max-width:none!important;font-size:.95em!important;padding:.45em .65em!important;text-align:left}
 .dz-msg.dz-off{visibility:hidden}
