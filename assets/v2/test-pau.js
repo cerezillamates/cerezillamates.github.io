@@ -76,6 +76,27 @@ if(basicos.length){
     window.addEventListener("scroll", () => { if(!pend){ pend = true; requestAnimationFrame(marca); } }, {passive: true}); marca(); } }
 /* subapartados que solo tienen ejercicios (y algún ejemplo plegado): de dos en dos */
 $$(".tarjeta-tipo > .sub-tarjeta").forEach(st => { if(st.querySelector(":scope > .tpau-sub") && [...st.children].every(x => x.matches("h4, .tpau-sub, details, span, p.hilo-graf"))){ st.classList.add("solo-ej"); st.parentElement.classList.add("con-solos"); } });
+/* tarjetas que se voltean: delante la teoría, detrás sus ejercicios de la PAU (la página queda más corta y se ve su estructura) */
+if(!window.PAU_GENERANDO) $$(".sub-tarjeta, .tarjeta-tipo").forEach(st => {
+  const sub = st.querySelector(":scope > .tpau-sub");
+  if(!sub || st.classList.contains("solo-ej")) return;
+  const tit = st.querySelector(":scope > h4, :scope > h3");
+  const resto = [...st.children].filter(x => x !== sub && x !== tit && !(st.matches(".tarjeta-tipo") && x.matches(".sub-tarjeta")));
+  if(!resto.length) return;
+  const v = document.createElement("div"); v.className = "volteo";
+  const fr = document.createElement("div"); fr.className = "cara frente";
+  const dr = document.createElement("div"); dr.className = "cara dorso";
+  (resto[0]).before(v); resto.forEach(x => fr.append(x)); dr.append(sub); v.append(fr, dr);
+  st.classList.add("con-volteo");
+  const b = document.createElement("button"); b.type = "button"; b.className = "voltea"; b.textContent = "Ejercicios de la PAU";
+  const pon = () => { const n = sub.querySelectorAll(".tpau-nb").length; b.textContent = v.classList.contains("vuelta") ? "Volver a la teoría" : "Ejercicios de la PAU" + (n ? " (" + n + ")" : ""); };
+  new MutationObserver(pon).observe(sub, {childList: true, subtree: true});
+  b.addEventListener("click", () => { v.classList.toggle("vuelta"); pon(); fr.inert = v.classList.contains("vuelta"); dr.inert = !v.classList.contains("vuelta"); });
+  dr.inert = true;
+  const fila = document.createElement("div"); fila.className = "titulo-volteo"; if(tit) fila.append(tit); fila.append(b); v.before(fila);
+});
+/* si se llega a un ejercicio por un enlace, se ve el dorso */
+if(location.hash) { const el = document.getElementById(location.hash.slice(1)); const v = el && el.closest(".volteo"); if(v && el.closest(".dorso")) v.classList.add("vuelta"); }
 /* una tarjeta con data-aviso sale también como aviso al entrar en la página (una vez por sesión) */
 { const t = document.querySelector("[data-aviso]");
   let visto = false; try { visto = sessionStorage.getItem("aviso:" + location.pathname) === "1"; } catch(err) {}
