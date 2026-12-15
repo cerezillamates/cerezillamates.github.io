@@ -102,8 +102,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261214q")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261214q").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261215a")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261215a").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -777,7 +777,7 @@ function monta(){
     const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
     const etq = distingue(t.ex);
     const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}${etq.get(e) ? ` <small class="tpau-cv">${esc(etq.get(e))}</small>` : ""}`;
-    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = [], lista = []; const sobranClase = [];
+    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = [], lista = []; const sobranClase = [], difCasa = [];
     function portadaSub(){
       const hechos = t.ex.filter(esBien).length;
       /* tres listas: clase · casa (uno por cada forma distinta de hacerlo) · si queda tiempo (se hace igual que uno de clase o de casa).
@@ -806,14 +806,17 @@ function monta(){
       const puntos = e => (e.y === 2026 ? 1000 : 0) + (e.c === "Andalucía" ? 500 : 0) + (e.roto ? -3000 : 0) + (e.y || 0) + (e.lv || 0) * .1;
       /* en clase, uno por problema tipo: si dos de clase se resuelven igual, el segundo pasa a «Más problemas» (salvo el de explicar, los fijados, los difíciles y los que se terminan aquí) */
       if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0); const vis = new Map();
+        /* los difíciles (Repaso para el 10) van a casa: en clase, solo los problemas tipo */
+        tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
         tipos.slice().forEach(e => { if(typeof e.n !== "number") return; const k = claveForma(e);
-          const fijo = e._prio === 0 || e._prio === 4 || e._termina || and26(e);
+          const fijo = e._prio === 0 || e._termina || and26(e);
           if(vis.has(k) && !fijo){ e._como = vis.get(k); tipos.splice(tipos.indexOf(e), 1); sobranClase.push(e); } else if(!vis.has(k)) vis.set(k, e); });
         window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n); }
       const vistas = new Map(tipos.filter(e => typeof e.n === "number").map(e => [claveForma(e), e]));
       casaL = []; tiempoL = [];
       tiempoL.push(...sobranClase);
-      resto.filter(e => !sobranClase.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => { const k = claveForma(e); if(vistas.has(k) && !and26(e)){ e._como = vistas.get(k); tiempoL.push(e); } else if(vistas.has(k)){ e._repe = vistas.get(k); casaL.push(e); } else { vistas.set(k, e); casaL.push(e); } });
+      resto.filter(e => !sobranClase.includes(e) && !difCasa.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => { const k = claveForma(e); if(vistas.has(k) && !and26(e)){ e._como = vistas.get(k); tiempoL.push(e); } else if(vistas.has(k)){ e._repe = vistas.get(k); casaL.push(e); } else { vistas.set(k, e); casaL.push(e); } });
+      casaL.push(...difCasa.filter(e => !casaL.includes(e)));
       faltan = casaL.concat(tiempoL);
       /* lo que trae un ejercicio de casa que no sale en ningún «En clase» de este subapartado (regla: lo que no se ha visto en clase no se puede pedir) */
       /* solo cuenta lo propio de esta página: lo de páginas anteriores ya se ha visto allí */
