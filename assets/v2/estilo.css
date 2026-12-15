@@ -1436,3 +1436,21 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .volteo>.dorso>.tpau-sub{margin-top:0}
 @media (prefers-reduced-motion:reduce){.volteo>.cara{transition:none}}
 @media print{.volteo{display:block}.volteo>.cara{transform:none!important;backface-visibility:visible}.voltea{display:none}}
+/* pizarra: enunciado y fórmula de la función grandes, para verlos proyectados */
+.piz-arriba{font-size:clamp(1.2rem,1.85vw,1.7rem);max-height:52vh;line-height:1.45}
+.piz-enun .katex{font-size:1.12em}
+.piz-enun .katex-display{margin:.45em 0}
+.piz-enun .katex-display>.katex{font-size:1.5em}
+.piz-arriba .tpau-cab{font-size:.85em}
+/* pizarra: herramientas de abajo más pequeñas, para dejar sitio al enunciado y a la zona de escribir */
+.piz-barra{padding:4px clamp(10px,2vw,28px);gap:6px}
+.piz-utiles,.piz-nav{gap:5px}
+.piz-color{width:28px;height:28px}
+.piz-color i{width:16px;height:16px}
+.piz-goma,.piz-limpia,.piz-ejes,.piz-barra .piz-forma{height:28px;padding:0 10px;font-size:.78rem;border-width:1.5px;border-radius:14px;min-width:0}
+.piz-barra .boton,.piz-nav button{padding:4px 10px;font-size:.8rem;min-height:0;line-height:1.2}
+.piz-arriba{max-height:58vh}
+.piz-enun .katex-display>.katex{font-size:1.38em}
+.piz-lienzo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-ms-touch-action:none}
+.tpau-pizarra{overscroll-behavior:contain;touch-action:none}
+.tpau-pizarra .piz-arriba,.tpau-pizarra .piz-sol{touch-action:pan-y}
