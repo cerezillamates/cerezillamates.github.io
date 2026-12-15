@@ -1412,3 +1412,9 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .piz-saltos button.activo{background:var(--azul,#2347c5);color:#fff;border-color:var(--azul,#2347c5)}
 .piz-saltos button.hecho{border-color:#7cc58f;background:#eef9f1}
 .piz-saltos button.mal{border-color:#e08a8a}
+/* chuleta: las fórmulas encima de la recta y un esbozo de cada trozo */
+.chuleta tr.sobre td{border:none!important;background:none!important;font-size:.92em;padding:2px 4px 0;text-align:center;vertical-align:bottom}
+.chuleta tr.esbozo td{text-align:center;line-height:1.1}
+.chuleta tr.esbozo small,.chuleta small{font-size:.78em}
+.mini-esbozo{width:60px;height:30px;overflow:visible}
+.mini-esbozo path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
