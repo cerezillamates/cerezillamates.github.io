@@ -7,16 +7,7 @@
    Corregido: la propuesta del vídeo decía «los 4 del coche que viven cerca», pero cerca viven 2 de los 4 → 45 % a 55 %. */
 (function(){
 const F = EST.F;
-const min = [5,7,8,10,10,12,12,12,15,15,18,20,20,22,25,25,28,30,32,34];
-const tgr = EST.tabla(["Intervalo","$x_i$","$n_i$","$N_i$","$f_i$","%","$x_i \\cdot n_i$","$x_i^2 \\cdot n_i$"],
-  [["[0, 10)",5,3,3,"0,15","15 %",15,75],["[10, 20)",15,8,11,"0,40","40 %",120,1800],["[20, 30)",25,6,17,"0,30","30 %",150,3750],["[30, 40)",35,3,20,"0,15","15 %",105,3675]],
-  ["Total","",20,"","1","100 %",390,9300]);
-const tdi = EST.tabla(["$x_i$","$n_i$","$N_i$","$f_i$","%","$x_i \\cdot n_i$","$x_i^2 \\cdot n_i$"],
-  [[0,3,3,"0,15","15 %",0,0],[1,2,5,"0,10","10 %",2,2],[2,4,9,"0,20","20 %",8,16],[3,3,12,"0,15","15 %",9,27],[4,2,14,"0,10","10 %",8,32],[5,6,20,"0,30","30 %",30,150]],
-  ["Total",20,"","1","100 %",57,227]);
-const ttr = EST.tabla(["Transporte","$n_i$","$f_i$","%","ángulo"],
-  [["A pie",9,"0,45","45 %","162°"],["Bus",5,"0,25","25 %","90°"],["Coche",4,"0,20","20 %","72°"],["Bici",2,"0,10","10 %","36°"]],
-  ["Total",20,"1","100 %","360°"]);
+const min = [5,7,8,10,10,12,12,12,15,15,18,20,20,22,25,25,28,30,32,34], MIN = min;
 const grupos = EST.tabla(["Grupo","Pregunta","Qué medís","Meta del ODS 11"],[
   ["1","¿Se puede ir al instituto andando?","Minutos de trayecto, días andando y medio de transporte","11.2: transporte accesible"],
   ["2","¿Cuánto más calienta el asfalto que la sombra?","Temperatura a la misma hora en 8–10 puntos, varios días","11.6 y 11.7: aire y zonas verdes"],
@@ -70,30 +61,59 @@ TEMA.registrar({
         pasos:["Una ponía <s>150</s> minutos: imposible. Le pregunté: eran 15.", "Otra no tenía los días: la quito entera.", "Me quedan 20 respuestas: $N = 20$. Las ordeno."],
         res:"Datos limpios: $N = 20$."}}
     ]},
-    { titulo:"Los minutos: datos agrupados", cuerpo:[
-      {ej:{etq:"Mis cálculos", enun:"Son muchos valores distintos: los agrupo de 10 en 10.",
-        pasos:[tgr, "Media: $\\bar{x} = \\dfrac{390}{20} = 19,5$ min", "Varianza: $\\sigma^2 = \\dfrac{9300}{20} - 19,5^2 = 465 - 380,25 = 84,75$", "$\\sigma = \\sqrt{84,75} \\approx 9,21$ min y $CV = \\dfrac{9,21}{19,5} \\approx 0,47$",
-               "Intervalo modal y mediano: [10, 20).", "Tardan menos de 20 minutos $3 + 8 = 11$ de 20: $\\dfrac{11}{20} \\cdot 100 = 55\\,\\%$"],
-        res:"De media, 19,5 minutos; el 55 % tarda menos de 20."}},
+    { titulo:"Los minutos: tabla e histograma", cuerpo:[
+      {p:"Son muchos valores distintos: los agrupo de 10 en 10."},
+      {html:EST.tablaFrec({datos:MIN, intervalos:[[0,10],[10,20],[20,30],[30,40]], cols:["n","N","%"], xi:"Minutos", X:"minutos hasta el instituto (continua)", nombre:"compañeros",
+        lado:EST.histo(["0","10","20","30","40"],[3,8,6,3],{poligono:true, titulo:"minutos hasta el instituto"}),
+        fin:"Intervalo modal: [10, 20). Intervalo mediano: también [10, 20), porque $N_i$ pasa de 10 en esa fila. Las barras van pegadas; el polígono une las marcas de clase."})}
+    ]},
+    { titulo:"Los minutos: la tabla para la media y la desviación", cuerpo:[
+      {html:EST.tablaFrec({intervalos:[[0,10],[10,20],[20,30],[30,40]], ns:[3,8,6,3], cols:["n","m","xn","x2n"], xi:"Minutos", X:"minutos hasta el instituto", nombre:"compañeros",
+        fin:"Con los totales, 390 y 9300, calculo las medidas en la pantalla siguiente."})}
+    ]},
+    { titulo:"Los minutos: las medidas", cuerpo:[
+      {html:EST.desliza({cab:["Medida","Cuenta","Resultado"],
+        filas:[[["Media",1],["$\\bar{x} = \\dfrac{390}{20}$",1],["19,5 min",1]],
+               [["Varianza",2],["$\\sigma^2 = \\dfrac{9300}{20} - 19,5^2 = 465 - 380,25$",2],["84,75",2]],
+               [["Desviación típica",3],["$\\sigma = \\sqrt{84,75}$",3],["9,21 min",3]],
+               [["CV",4],["$\\dfrac{9,21}{19,5}$",4],["0,47",4]],
+               [["Menos de 20 min",5],["$\\dfrac{3 + 8}{20} = 0,55$",5],["55 %",5]]],
+        pasos:["Los totales de la tabla: $N = 20$, $\\sum x_i n_i = 390$ y $\\sum x_i^2 n_i = 9300$.",
+               "Media: la suma de $x_i \\cdot n_i$ entre $N$.",
+               "Varianza: la suma de $x_i^2 \\cdot n_i$ entre $N$, menos la media al cuadrado.",
+               "Desviación típica: la raíz de la varianza.",
+               "Coeficiente de variación: $\\sigma$ entre la media.",
+               "Tardan menos de 20 minutos los de [0, 10) y [10, 20)."]})},
       {p:"Sin agrupar, la media sale $\\dfrac{360}{20} = 18$ min: al agrupar hacemos como si todos valieran la marca de clase."}
     ]},
-    { titulo:"Los minutos: el histograma", cuerpo:[
-      {html:EST.histo(["0","10","20","30","40"],[3,8,6,3],{poligono:true, titulo:"minutos hasta el instituto"})},
-      {p:"Las barras van pegadas. El polígono une las marcas de clase. El pico está en [10, 20)."}
+    { titulo:"Los días andando: la tabla", cuerpo:[
+      {html:EST.tablaFrec({valores:[0,1,2,3,4,5], ns:[3,2,4,3,2,6], cols:["n","N","xn","x2n"], X:"días a la semana andando o en bici (discreta)", nombre:"compañeros",
+        fin:"Totales: $N = 20$, $\\sum x_i n_i = 57$ y $\\sum x_i^2 n_i = 227$."})}
     ]},
-    { titulo:"Los días andando: datos sin agrupar", cuerpo:[
-      {ej:{etq:"Mis cálculos", enun:"Días a la semana que vienen andando o en bici.",
-        pasos:[tdi, "$\\bar{x} = \\dfrac{57}{20} = 2,85$ días. $Mo = 5$.", "$Me$: lugares 10.º y 11.º → 3. $Q_1 = \\dfrac{1 + 2}{2} = 1,5$ y $Q_3 = 5$", "$\\sigma^2 = \\dfrac{227}{20} - 2,85^2 = 3,2275$ → $\\sigma \\approx 1,80$", "$CV = \\dfrac{1,80}{2,85} \\approx 0,63$: o vienen andando siempre o nunca."],
-        res:"Media 2,85 días, mediana 3 y mucha dispersión."}}
+    { titulo:"Los días andando: las medidas", cuerpo:[
+      {html:EST.desliza({cab:["Medida","Cuenta","Resultado"],
+        filas:[[["Media",1],["$\\bar{x} = \\dfrac{57}{20}$",1],["2,85 días",1]],
+               [["Moda",2],["el 5 tiene la $n_i$ más alta (6)",2],["$Mo = 5$",2]],
+               [["Mediana",3],["lugares 10.º y 11.º: los dos son 3",3],["$Me = 3$",3]],
+               [["Cuartiles",4],["$Q_1$: lugares 5.º y 6.º, $\\dfrac{1 + 2}{2}$. $Q_3$: lugares 15.º y 16.º",4],["$Q_1 = 1,5$; $Q_3 = 5$",4]],
+               [["Desviación típica",5],["$\\sigma^2 = \\dfrac{227}{20} - 2,85^2 = 3,2275$",5],["$\\sigma \\approx 1,80$",5]],
+               [["CV",6],["$\\dfrac{1,80}{2,85}$",6],["0,63",6]]],
+        pasos:["Las medidas salen de la tabla anterior.",
+               "Media: la suma de $x_i \\cdot n_i$ entre $N$.",
+               "Moda: el valor que más se repite.",
+               "Mediana: $N = 20$; busco los lugares 10.º y 11.º en la columna $N_i$: el 3 llega hasta el 12.º.",
+               "Cuartiles: $\\frac{20}{4} = 5$; $Q_1$ entre los lugares 5.º (1) y 6.º (2). $Q_3$ entre el 15.º y el 16.º, los dos 5.",
+               "Varianza y su raíz.",
+               "CV 0,63: mucha dispersión. O vienen andando siempre o nunca."]})}
     ]},
     { titulo:"Los días andando: barras y caja", cuerpo:[
       {cols:[[{html:EST.barras(["0","1","2","3","4","5"],[3,2,4,3,2,6],{titulo:"días andando"})}],[{html:EST.caja(0,1.5,3,5,5,{titulo:"días andando"})}]]},
       {p:"La caja llega hasta el máximo: la cuarta parte de arriba viene andando los 5 días."}
     ]},
-    { titulo:"El transporte: cualitativa", cuerpo:[
-      {ej:{etq:"Mis cálculos", enun:"Medio de transporte de los 20 compañeros.",
-        pasos:[ttr, "Ángulo: $f_i \\cdot 360°$ → $0,45 \\cdot 360° = 162°$", EST.sectores(["A pie","Bus","Coche","Bici"],[9,5,4,2]), "Moda: a pie. No hay media ni mediana."],
-        res:"Casi la mitad viene andando (45 %)."}}
+    { titulo:"El transporte: tabla y sectores", cuerpo:[
+      {html:EST.tablaFrec({valores:["A pie","Bus","Coche","Bici"], ns:[9,5,4,2], cols:["n","f","%","ang"], xi:"Transporte", X:"medio de transporte (cualitativa nominal)", nombre:"compañeros",
+        lado:EST.sectores(["A pie","Bus","Coche","Bici"],[9,5,4,2]),
+        fin:"Moda: a pie, casi la mitad (45 %). No hay media ni mediana: es cualitativa."})}
     ]},
     { titulo:"Mis conclusiones y mi propuesta", cuerpo:[
       {def:[{lista:["Más de la mitad (<b>55 %</b>) tarda menos de 20 minutos: el instituto está bien colocado.", "El <b>20 %</b> viene en coche, y la mitad de esos (2) vive a menos de 15 minutos.", "El CV de los días es <b>0,63</b>: o se viene andando siempre o nunca."]}], etq:"Conclusiones"},
@@ -104,12 +124,13 @@ TEMA.registrar({
       {html:sesiones},
       {aviso:["Todo se hace en clase. Lo que vuestro grupo no termine, lo termina en casa para la sesión siguiente."], etq:"En clase"}
     ]},
+    { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
     { titulo:"Las herramientas", cuerpo:[
       {cols:[
         [{p:"<b>La calculadora de los grupos</b>: escribís los datos y salen la tabla, las medidas, los cuartiles y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora</a></p>`}],
         [{p:"<b>La plantilla de Excel</b>: una hoja por grupo con las fórmulas puestas. Se escribe solo en las casillas amarillas."}, {html:`<p><a class="btn" href="Plantilla_datos_ODS11.xlsx" download>Descargar la plantilla</a></p>`}]
       ]},
-      {p:"En las dos pantallas siguientes tenéis los programas y las bases de datos oficiales del concurso."}
+      {p:"Los programas y las bases de datos oficiales del concurso están al final, para consultar en casa."}
     ]},
     { titulo:"Para qué sirven los datos en un pueblo", cuerpo:[
       {html:EST.tabla(["Tema del ODS 11","Qué datos","Para decidir…"],[
@@ -125,19 +146,19 @@ TEMA.registrar({
             "<b>Privacidad</b>: la encuesta es anónima; no se publican nombres ni direcciones.", "<b>Pensar en todos</b>: mayores, niños, personas con discapacidad, los que no tienen móvil…"], etq:"Cuatro reglas"},
       {p:"Las aplicaciones de mapas y de transporte saben por dónde nos movemos. Esos datos ayudan a mejorar la ciudad, pero hay que usarlos bien."}
     ]},
-    { titulo:"Descargar datos oficiales: un ejemplo", cuerpo:[
+    { titulo:"Para consultar en casa: descargar datos oficiales", cuerpo:[
       {cols:[
         [{def:[`<ol class="lista"><li>Entra en el <a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table" target="_blank" rel="noopener">indicador de reciclaje de Eurostat</a>.</li><li><b>Customise your dataset</b>: elige países (España, Francia, Italia…) y años (2015 a 2023).</li><li><b>Save and go to data view</b>.</li><li><b>Download</b> → Spreadsheet (.xlsx).</li><li>Ábrelo en Excel y trabaja como con tus datos.</li></ol>`], etq:"Eurostat: % de reciclaje"}],
         [{def:[`<ol class="lista"><li>Entra en los <a href="https://www.ine.es/dyngs/ODS/es/objetivo.htm?id=4907" target="_blank" rel="noopener">indicadores del ODS 11 del INE</a>.</li><li>Meta 11.1 → indicador 11.1.1 (vivienda en malas condiciones).</li><li>Pestaña <b>CCAA</b> → icono de tabla.</li><li>Icono de descarga → Excel.</li></ol>`], etq:"INE: vivienda por comunidades"}]
       ]},
       {p:"Con estos datos: comparar países o comunidades, ver cómo cambian con los años y hacer un gráfico de barras o de líneas."}
     ]},
-    { titulo:"Mapas con vuestros datos", cuerpo:[
+    { titulo:"Para consultar en casa: mapas con vuestros datos", cuerpo:[
       {def:["<b><a href=\"http://mapinseconds.com/\" target=\"_blank\" rel=\"noopener\">MapInSeconds</a></b>: pegas una tabla de Excel (provincias o países y un número) y sale el mapa coloreado. Sin registrarse.",
             "<b><a href=\"https://www.instamaps.cat/\" target=\"_blank\" rel=\"noopener\">Instamaps</a></b>: mapas con puntos (parques, contenedores, paradas) a partir de un Excel. Está en catalán: arriba, Idioma → Español."], etq:"Dos programas"},
       {p:"Vídeo del manual: <a href=\"https://www.youtube.com/watch?v=K8aEUtG36Vw\" target=\"_blank\" rel=\"noopener\">Instamaps: un mapa a partir de un archivo Excel</a> (con subtítulos en español)."}
     ]},
-    { titulo:"Programas del concurso", cuerpo:[
+    { titulo:"Para consultar en casa: programas del concurso", cuerpo:[
       {p:"El manual del concurso explica estos programas. Podéis usar el que queráis para los gráficos."},
       {html:EST.tabla(["Programa","Para qué"],[
   [`<a href="https://www.geogebra.org" target="_blank" rel="noopener">GeoGebra</a>`,"hoja de cálculo, medidas y gráficos estadísticos"],
@@ -149,7 +170,7 @@ TEMA.registrar({
   [`<a href="http://mapinseconds.com/" target="_blank" rel="noopener">MapInSeconds</a>`,"mapas coloreados pegando una tabla"],
   ["R Commander","estadística con R, para quien quiera ir más allá"]], null, "tw")}
     ]},
-    { titulo:"Bases de datos oficiales", cuerpo:[
+    { titulo:"Para consultar en casa: bases de datos oficiales", cuerpo:[
       {p:"Si un grupo no puede recoger sus datos, o quiere compararlos con los de España o Europa. Todas se descargan en Excel."},
       {html:EST.tabla(["Base de datos","Qué tiene"],[
   [`<a href="https://www.ine.es/dyngs/ODS/es/objetivo.htm?id=4907" target="_blank" rel="noopener">INE</a>`,"indicadores del ODS 11 en España por comunidades (vivienda, población)"],
@@ -158,8 +179,7 @@ TEMA.registrar({
   [`<a href="https://ourworldindata.org/grapher/average-exposure-pm25-pollution" target="_blank" rel="noopener">Banco Mundial (en Our World in Data)</a>`,"contaminación del aire por partículas PM2,5 por países"],
   [`<a href="https://unstats.un.org/sdgs/dataportal" target="_blank" rel="noopener">Naciones Unidas (SDG Data Portal)</a>`,"espacio público abierto en ciudades de todo el mundo (meta 11.7)"]], null, "tw")}
     ]},
-    { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
-    { titulo:"Para el profesor", cuerpo:[
+    { titulo:"Para el profesor", soloEstudio:true, cuerpo:[
       {prop:[{lista:["<b>Saberes:</b> población y muestra, tipos de variable, tablas (datos sueltos y agrupados), gráficos, centralización, cuartiles y caja, dispersión (rango, σ y CV) y porcentajes.",
         "<b>Idea:</b> el ejemplo está resuelto entero como modelo; cada grupo repite los pasos con sus datos. Los grupos 2 y 3 necesitan termómetro y báscula de cocina, y permiso para salir o pesar en el centro.",
         "<b>Cuartiles:</b> método de clase, el de esta web, la calculadora de los grupos y la plantilla. El manual del concurso usa otro método (lugar $\\frac{k}{4}(n + 1)$); los valores salen parecidos.",
