@@ -604,9 +604,9 @@ const ESTATICAS = {
     const pad2 = (hi - lo) * .03; const g = Graf(svg, {x:[lo - pad2, hi + pad2], y:[y0, y1], alto:340}).ejes({});
     T.p.forEach((q, k) => { const a = q.a == null ? lo - pad2 : q.a, b = q.b == null ? hi + pad2 : q.b, cortes = [a, ...q.av.filter(r => r > a && r < b), b];
       for(let j = 0; j < cortes.length - 1; j++){ const e = (cortes[j + 1] - cortes[j]) * 1e-4; g.curva(fs[k], cortes[j] + (j ? e : 0), cortes[j + 1] - (j < cortes.length - 2 ? e : 0), k % 2 ? "b" : "", 500); }
-      q.av.forEach(r => g.recta(r, y0, r, y1, "prohibida")); });
+      q.av.forEach(r => g.recta(r, y0, r, y1, "prohibida")); (q.ah || []).forEach(h => g.recta(a, h, b, h, "prohibida")); });
     /* primero los ○ y después los ●: si coinciden, se ve el ● (no levantas el lápiz) */
-    [false, true].forEach(lleno => T.p.forEach((q, k) => { [[q.a, q.ai], [q.b, q.bi]].forEach(([x, cerrado]) => { if(x == null || cerrado !== lleno) return; const y = fs[k](x); if(isFinite(y)) g.punto(x, y, !cerrado); }); }));
+    [false, true].forEach(lleno => T.p.forEach((q, k) => { [[q.a, q.ai], [q.b, q.bi]].forEach(([x, cerrado]) => { if(x == null || q.sin || cerrado !== lleno) return; const y = fs[k](x); if(isFinite(y)) g.punto(x, y, !cerrado); }); }));
     g.pinta(); },
   rio20e(svg){ const g = Graf(svg,{x:[0,3.4],y:[0,5.8],alto:280}).ejes({px:0.5,py:1,nx:"t (h)",ny:"miles"});
     g.curva(t=>2*t*t,0,1); g.curva(t=>3*t-1,1,2,"b"); g.curva(t=>-5*t+15,2,3);
