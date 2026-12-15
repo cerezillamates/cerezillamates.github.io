@@ -1418,3 +1418,6 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .chuleta tr.esbozo small,.chuleta small{font-size:.78em}
 .mini-esbozo{width:60px;height:30px;overflow:visible}
 .mini-esbozo path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.mini-esbozo path.asin{stroke:#c93a3a;stroke-width:1.4;stroke-dasharray:3 3}
+.chuleta tr.dominio td{font-size:.95em;line-height:1.25}
+.chuleta tr.dominio td:first-child,.chuleta tr.esbozo td:first-child{font-size:.9em}
