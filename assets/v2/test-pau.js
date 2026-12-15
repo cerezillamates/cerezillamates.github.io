@@ -16,7 +16,7 @@ const guarda = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }cat
 
 /* qué ejercicios van en cada página: por apartado o, si la página no tiene apartado propio, por lo que preguntan */
 const PAGINAS = {
-  "limites":[1], "continuidad":[2,3], "asintotas":[4], "derivadas":[5,2], "tangente":[6],
+  "limites":[1], "graficas":[2], "continuidad":[2,3], "asintotas":[4], "derivadas":[5,2], "tangente":[6],
   "monotonia":[7,8], "optimizacion":[9], "estudio":[10,11,12],
   "parametros-condiciones":[13], "primitivas":[15,14], "barrow":[16,17,18,19],
   "curvatura":/curvatura|c[oó]ncav|convex|inflexi/
@@ -124,7 +124,7 @@ function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
     window.PAU ? null : script("pau/datos.js?v=20261215w")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261215w").catch(() => null));
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261215y").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -181,7 +181,10 @@ function monta(){
   const P = window.PAU; if(!P) throw new Error("sin datos");
   const APT = P.apartados, ORDEN = P.subtipos || {};
   const palabras = b => b.replace(/<[^>]+>/g, " ").replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, " ").toLowerCase();
-  const entra = e => !e.ne && (Array.isArray(REGLA) ? REGLA.includes(e.a) : REGLA.test(palabras(e.b)));
+  /* «Representar a trozos» va en Gráficas, antes de Continuidad */
+  const GRAF = "Representar a trozos", enGraf = e => e.a === 2 && e.s === GRAF;
+  const entra = e => !e.ne && (pagina === "graficas" ? enGraf(e) : pagina === "continuidad" && enGraf(e) ? false
+    : Array.isArray(REGLA) ? REGLA.includes(e.a) : REGLA.test(palabras(e.b)));
   const aps = Array.isArray(REGLA) ? REGLA : [...new Set(P.ex.filter(entra).map(e => e.a))].sort((a,b) => a-b);
   /* segunda clasificación dentro de cada subtipo: qué te preguntan */
   /* qué te preguntan: las letras de la profesora (campo L), las mismas que en la tabla con filtros */
