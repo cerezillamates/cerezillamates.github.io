@@ -555,6 +555,24 @@ function monta(){
       para(){ ro.disconnect(); cv.removeEventListener("pointerdown", baja); cv.removeEventListener("pointermove", mueve); } };
   }
 
+  /* el enunciado flota sobre la pizarra: se mueve arrastrando su barra y se oculta; la posición se recuerda entre ejercicios */
+  const FLOTA = {x: null, y: null, w: null, plegada: false};
+  function flotante(caja){
+    const f = $(".piz-flota", caja), asa = f && $(".piz-asa", f), zona = $(".piz-zona", caja); if(!f) return;
+    let d = null;
+    asa.addEventListener("pointerdown", ev => { if(ev.target.closest("button")) return; ev.preventDefault();
+      const r = f.getBoundingClientRect(), z = zona.getBoundingClientRect();
+      d = {id: ev.pointerId, dx: ev.clientX - r.left, dy: ev.clientY - r.top, z}; try { asa.setPointerCapture(ev.pointerId); } catch(err) {} });
+    asa.addEventListener("pointermove", ev => { if(!d || ev.pointerId !== d.id) return;
+      const x = Math.max(0, Math.min(d.z.width - f.offsetWidth, ev.clientX - d.z.left - d.dx)), y = Math.max(0, Math.min(d.z.height - 34, ev.clientY - d.z.top - d.dy));
+      f.style.left = x + "px"; f.style.top = y + "px"; FLOTA.x = x; FLOTA.y = y; });
+    const suelta = () => { d = null; };
+    asa.addEventListener("pointerup", suelta); asa.addEventListener("pointercancel", suelta);
+    new ResizeObserver(() => { if(f.offsetWidth) FLOTA.w = f.offsetWidth; }).observe(f);
+    /* que no se quede fuera al cambiar de ejercicio */
+    requestAnimationFrame(() => { const z = zona.getBoundingClientRect(); const x = Math.max(0, Math.min(z.width - f.offsetWidth, f.offsetLeft)); if(x !== f.offsetLeft){ f.style.left = x + "px"; FLOTA.x = x; } });
+  }
+
   /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
   function corredor(caja, alSalir){
     let cola = [], i = 0, nombre = "", piz = false, lienzo = null;
@@ -567,14 +585,19 @@ function monta(){
       const k = e.n;
       caja.innerHTML = `
         <div class="tpau-ej piz" tabindex="-1">
-          <div class="piz-arriba">
+          <div class="piz-arriba piz-tira">
             <div class="tpau-cab"><p class="tpau-donde"><b>${esc(nombre || nombreTipo(t))}</b></p>${cola.length > 1 ? `<p class="tpau-pos piz-saltos" aria-label="Ir al ejercicio">${cola.map((x, k) => `<button type="button" data-acc="ir" data-i="${k}" class="${k === i ? "activo" : ""}${esBien(x) ? " hecho" : esMal(x) ? " mal" : ""}" title="${esc(String(x.c || ""))} ${x.y || ""}">${k + 1}</button>`).join("")}</p>` : ""}</div>
-            ${aviso}
-            ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span></p>`}
-            <div class="tpau-enun pau-enun piz-enun">${art ? "" : enunciado(e)}</div>
           </div>
           <div class="piz-zona">
             <canvas class="piz-lienzo" aria-label="Pizarra para escribir"></canvas>
+            <div class="piz-flota" style="${FLOTA.x != null ? `left:${FLOTA.x}px;top:${FLOTA.y}px;` : ""}${FLOTA.w ? `width:${FLOTA.w}px;` : ""}">
+              <div class="piz-asa" title="Arrastra para moverlo"><span>Enunciado</span><button type="button" class="piz-plegar" data-acc="plegar">Ocultar</button></div>
+              <div class="piz-flota-cuerpo">
+            ${aviso}
+            ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span></p>`}
+            <div class="tpau-enun pau-enun piz-enun">${art ? "" : enunciado(e)}</div>
+              </div>
+            </div>
             <div class="piz-sol tpau-sol" hidden>
               <div class="piz-sol-barra"><button type="button" class="boton fino" data-acc="solgrande">Pantalla completa</button></div>
               ${sol}
@@ -606,7 +629,7 @@ function monta(){
           </div>
         </div>`;
       if(art){ $(".piz-enun", caja).appendChild(art); art.hidden = false; }
-      compone(caja); marcado();
+      compone(caja); marcado(); flotante(caja);
       if(lienzo) lienzo.para();
       const nuevo = !TRAZOS.has(k); if(nuevo) TRAZOS.set(k, []);
       lienzo = pizarra($(".piz-lienzo", caja), TRAZOS.get(k), () => guardaTrazos(k, e));
@@ -710,6 +733,7 @@ function monta(){
       const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
+      else if(acc === "plegar"){ const f = $(".piz-flota", caja); FLOTA.plegada = f.classList.toggle("plegada"); b.textContent = FLOTA.plegada ? "Ver" : "Ocultar"; }
       else if(acc === "solgrande"){ const s = $(".piz-sol", caja); const g = s.classList.toggle("grande"); b.textContent = g ? "Volver al lado de la pizarra" : "Pantalla completa"; s.scrollTop = 0; }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
       else if(acc === "forma"){ if(lienzo){ const sig = {"": "recta", recta: "curva", curva: "asintota", asintota: ""}[b.dataset.f || ""];
