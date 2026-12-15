@@ -123,8 +123,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261215j")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261215j").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261215l")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261215l").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -507,13 +507,19 @@ function monta(){
       for(let v = y - PASO; v > y1 + 14; v -= PASO) t([[x - 5, v], [x + 5, v]], 1.5);
       for(let v = y + PASO; v < y + 2 * PASO + 1 && v < H - 4; v += PASO) t([[x - 5, v], [x + 5, v]], 1.5);
       redibuja(); cambia(); };
+    /* pizarra digital: un solo trazo a la vez; la mano apoyada (contacto grande) y los toques mientras se escribe no cuentan */
+    let activo = null, hayLapiz = false;
+    const palma = ev => ev.pointerType === "touch" && (hayLapiz || (ev.width || 0) > 45 || (ev.height || 0) > 45);
     const baja = ev => { if(ev.button > 0) return; ev.preventDefault();
-      if(ejes){ ejes = false; ponEjes(pos(ev)); alEjes(); return; }
-      cv.setPointerCapture(ev.pointerId);
+      if(ev.pointerType === "pen") hayLapiz = true;
+      if(palma(ev) || (activo !== null && activo !== ev.pointerId)) return;
+      activo = ev.pointerId;
+      if(ejes){ ejes = false; activo = null; ponEjes(pos(ev)); alEjes(); return; }
+      try { cv.setPointerCapture(ev.pointerId); } catch(err) {}
       const fina = ev.pointerType === "pen" ? 2.5 : 3;
       actual = {c: col, w: goma ? 28 : fina, g: goma, p: [pos(ev)]}; trazos.push(actual); linea(actual); };
-    const mueve = ev => { if(!actual) return; ev.preventDefault();
-      (ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev]).forEach(x => actual.p.push(pos(x)));
+    const mueve = ev => { if(!actual || ev.pointerId !== activo) return; ev.preventDefault();
+      { const co = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; (co.length ? co : [ev]).forEach(x => actual.p.push(pos(x))); }
       const s = {...actual, p: actual.p.slice(-6)}; linea(s); };
     /* recta o curva: el trazo se arregla al levantar el lápiz */
     let forma = null;
@@ -534,9 +540,13 @@ function monta(){
         else if(Math.abs(dy) < Math.abs(dx) * .25){ const y = enRejilla((a[1] + b[1]) / 2); a = [a[0], y]; b = [b[0], y]; }
         s.p = [a, b]; s.d = 1; s.c = "#d12b2b"; s.w = 2.5; }
       else s.p = suaviza(s.p); };
-    const sube = () => { if(actual){ arregla(actual); actual.p = actual.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]); if(forma) redibuja(); cambia(); } actual = null; };
+    const sube = ev => { if(ev && activo !== null && ev.pointerId !== activo) return; activo = null; if(actual){ arregla(actual); actual.p = actual.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]); if(forma) redibuja(); cambia(); } actual = null; };
     cv.addEventListener("pointerdown", baja); cv.addEventListener("pointermove", mueve);
     cv.addEventListener("pointerup", sube); cv.addEventListener("pointercancel", sube);
+    /* que la pizarra no haga gestos del táctil (desplazar, zoom, menú al mantener pulsado) mientras escribes */
+    const quieto = e => e.preventDefault();
+    cv.addEventListener("touchstart", quieto, {passive: false}); cv.addEventListener("touchmove", quieto, {passive: false});
+    cv.addEventListener("contextmenu", quieto); cv.addEventListener("selectstart", quieto); cv.addEventListener("dragstart", quieto);
     const ro = new ResizeObserver(ajusta); ro.observe(cv); ajusta();
     return { color(c){ col = c; goma = false; }, goma(){ goma = true; }, borra(){ trazos.length = 0; redibuja(); cambia(); }, ajusta, redibuja,
       ejes(fin){ ejes = true; alEjes = fin || (() => {}); },
