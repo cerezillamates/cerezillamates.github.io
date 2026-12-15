@@ -97,7 +97,7 @@ if(!window.PAU_GENERANDO) $$(".sub-tarjeta, .tarjeta-tipo").forEach(st => {
 });
 /* si se llega a un ejercicio por un enlace, se ve el dorso */
 if(location.hash) { const el = document.getElementById(location.hash.slice(1)); const v = el && el.closest(".volteo"); if(v && el.closest(".dorso")) v.classList.add("vuelta"); }
-/* cada tarjeta, una pantalla: se ve una tarjeta (o un subapartado de una tarjeta grande) cada vez;
+/* cada tarjeta, una pantalla: se ve una tarjeta entera cada vez, y «Más problemas de selectividad» en la última;
    las fichas de arriba y los botones de abajo pasan de una a otra */
 if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = teo && teo.querySelector(":scope > .tarjetas-nav");
   const hijos = teo ? [...teo.children].filter(x => x !== nav && !x.matches("h2")) : [], grupos = [];
@@ -105,30 +105,19 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
   const txt = h => { if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml").forEach(x => x.remove()); return c.textContent.trim(); };
   const nomG = g => { const h = g.t.querySelector(":scope > h3, :scope > summary, :scope > .titulo-volteo > h3"), n = txt(h), k = h && h.querySelector(".katex") ? n.indexOf(":") : -1;
     return (k > 0 ? n.slice(0, k) : n) || "Siguiente"; };
-  /* una tarjeta grande se parte en pantallas: un subapartado por pantalla (de dos en dos si van en rejilla),
-     o por sus títulos h4; el título de la tarjeta se ve siempre */
-  const PAGS = [], fijo = x => x.matches("h3, .titulo-volteo");
-  grupos.forEach(g => { const t = g.t, kids = t.matches(".tarjeta-tipo:not(.con-volteo)") ? [...t.children] : [];
-    const subs = kids.filter(x => x.matches(".sub-tarjeta")), h4s = kids.filter(x => x.matches("h4"));
-    const trozos = [];
-    if(subs.length > 1){ const par = t.matches(".rejilla-2, .con-solos") ? 2 : 1, intro = [];
-      kids.forEach(x => { if(fijo(x)) return; if(x.matches(".sub-tarjeta")){ const u = trozos[trozos.length - 1];
-          if(u && u.sub && u.els.filter(e => e.matches(".sub-tarjeta")).length < par && !u.cerrado) u.els.push(x); else trozos.push({sub: true, els: [x]}); }
-        else if(!trozos.length) intro.push(x); else trozos[trozos.length - 1].els.push(x); });
-      if(intro.length){ if(par === 2 && intro.some(x => !x.matches("p, span"))) trozos.unshift({els: intro}); else trozos[0].els.unshift(...intro); } }
-    else if(h4s.length > 1 && !subs.length){ kids.forEach(x => { if(fijo(x)) return; if(x.matches("h4") || !trozos.length) trozos.push({els: [x]}); else trozos[trozos.length - 1].els.push(x); }); }
-    const nom0 = nomG(g);
-    if(trozos.length > 1) trozos.forEach((tr, k) => { const h = tr.els.map(e => e.matches("h4") ? e : e.querySelector(":scope > h4, :scope > .titulo-volteo > h4")).find(Boolean);
-      PAGS.push({g, show: new Set(tr.els), kids, nom: k && h ? txt(h) : nom0}); });
-    else PAGS.push({g, nom: nom0}); });
+  /* una tarjeta entera por pantalla, aunque sea larga: no se parte */
+  const PAGS = grupos.map(g => ({g, nom: nomG(g)})), fijo = x => x.matches("h3, .titulo-volteo");
+  /* «Más problemas de selectividad», en su propia pantalla, la última */
+  const selec = document.getElementById("selectividad");
+  if(selec && grupos.length){ const g = {t: selec, els: [selec], selec: true}; grupos.push(g); PAGS.push({g, nom: "Más problemas de selectividad"}); }
   if(nav && grupos.length > 1){
     document.body.classList.add("por-pantallas");
-    grupos.forEach(g => { if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
+    grupos.forEach(g => { if(g.selec) nav.insertAdjacentHTML("beforeend", `<a href="#selectividad" class="ficha-selec">Más problemas de selectividad</a>`);
+      else if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
     const pie = document.createElement("div"); pie.className = "pantalla-pie";
     let act = 0;
     const muestra = (i, sube) => { act = i; const P = PAGS[i];
       grupos.forEach(g => g.els.forEach(e => e.classList.toggle("oculta-pant", g !== P.g)));
-      [...P.g.t.children].forEach(x => { if(!fijo(x)) x.classList.toggle("oculta-pant", !!P.show && !P.show.has(x)); });
       if(P.g.t.tagName === "DETAILS") P.g.t.open = true;
       $$("a", nav).forEach(a => a.classList.toggle("actual", a.getAttribute("href") === "#" + P.g.t.id));
       const ant = PAGS[i - 1], sig = PAGS[i + 1];
@@ -141,7 +130,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     const altoCab = () => { const c = document.querySelector("header.barra"); return (c ? c.getBoundingClientRect().height : 59) + nav.getBoundingClientRect().height + 12; };
     const visibles = () => PAGS[act].g.els.filter(e => !e.classList.contains("oculta-pant")).concat(pie);
     let alEntrar = true;
-    const ajusta = (entra) => { const vs = visibles(); vs.forEach(e => e.style.zoom = ""); if(entra === false) alEntrar = false;
+    const ajusta = (entra) => { const vs = visibles(); vs.forEach(e => e.style.zoom = ""); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
       /* al entrar en la página, la primera tarjeta tiene que caber debajo del título */
       const arriba = alEntrar && scrollY < 40 ? Math.max(altoCab(), vs[0].getBoundingClientRect().top + 6) : altoCab();
       const h = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 44, cabe = innerHeight - arriba;
@@ -151,15 +140,14 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => ajusta()); });
     window.addEventListener("load", () => { ajusta(); setTimeout(() => ajusta(), 700); });
     document.addEventListener("toggle", ev => { if(teo.contains(ev.target)) ajusta(); }, true);
-    const deId = id => { const el = id && document.getElementById(id); if(!el || !teo.contains(el) || el === teo) return -1;
+    const deId = id => { const el = id && document.getElementById(id); if(!el || el === teo) return -1;
       const dentro = e => e === el || e.contains(el);
-      const k = PAGS.findIndex(P => P.show && [...P.show].some(dentro)); if(k >= 0) return k;
       return PAGS.findIndex(P => P.g.els.some(dentro)); };
     const desdeHash = () => { const id = decodeURIComponent(location.hash.slice(1)), i = deId(id); if(i >= 0){ muestra(i, false); const el = document.getElementById(id); if(el !== PAGS[i].g.t) requestAnimationFrame(() => el.scrollIntoView()); else coloca(PAGS[i]); } };
     nav.addEventListener("click", ev => { const a = ev.target.closest("a[href^='#']"); if(!a) return; const id = a.getAttribute("href").slice(1), i = PAGS.findIndex(P => P.g.t.id === id); if(i < 0) return;
       ev.preventDefault(); history.replaceState(null, "", "#" + id); muestra(i, true); });
-    teo.addEventListener("click", ev => { const b = ev.target.closest(".pantalla-pie button[data-p]"); if(!b) return; const i = +b.dataset.p, P = PAGS[i];
-      const ida = P.show && [...P.show].find(e => e.id); history.replaceState(null, "", "#" + ((ida && ida.id) || P.g.t.id)); muestra(i, true); });
+    document.addEventListener("click", ev => { const b = ev.target.closest(".pantalla-pie button[data-p]"); if(!b) return; const i = +b.dataset.p, P = PAGS[i];
+      history.replaceState(null, "", "#" + P.g.t.id); muestra(i, true); });
     window.addEventListener("hashchange", desdeHash);
     muestra(Math.max(0, deId(decodeURIComponent(location.hash.slice(1)))), false); } }
 /* una tarjeta con data-aviso sale también como aviso al entrar en la página (una vez por sesión) */
