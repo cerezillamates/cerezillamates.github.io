@@ -591,6 +591,23 @@ const ESTATICAS = {
     g.curva(f,-7,0.71,"",300); g.curva(f,1.29,9,"",300); g.punto(0,3); g.punto(3,0); g.punto(-1,2,true);
     g.texto(-1,2,"hueco (−1, 2)","etq","end",-8,-8); g.texto(0,3,"(0, 3)","etq","start",8,-6); g.texto(3,0,"(3, 0)","etq","middle",0,-12);
     g.texto(1,8,"x = 1","etq mano","start",6,16); g.texto(9,1,"y = 1","etq mano","end",-4,18); g.pinta(); },
+  /* gráfica de una función a trozos descrita en data-t (la usa el botón «Ver la gráfica» de la pizarra) */
+  trozos(svg){ let T; try { T = JSON.parse(svg.dataset.t); } catch(err) { return; }
+    const v = T.v || "x", fs = T.p.map(q => { try { return new Function(v, "return " + q.f); } catch(err) { return () => NaN; } });
+    let lo = Infinity, hi = -Infinity; T.p.forEach(q => { if(q.a != null){ lo = Math.min(lo, q.a); hi = Math.max(hi, q.a); } if(q.b != null){ lo = Math.min(lo, q.b); hi = Math.max(hi, q.b); } });
+    if(!isFinite(lo)){ lo = -5; hi = 5; } const span = Math.max(2, hi - lo), ext = Math.max(4, span * .6);
+    if(T.p.some(q => q.a == null)) lo -= ext; if(T.p.some(q => q.b == null)) hi += ext;
+    const dom = (q, x) => (q.a == null || x >= q.a) && (q.b == null || x <= q.b);
+    const ys = []; T.p.forEach((q, k) => { const a = q.a == null ? lo : q.a, b = q.b == null ? hi : q.b; for(let j = 0; j <= 200; j++){ const x = a + (b - a) * j / 200; if(q.av.some(r => Math.abs(x - r) < (hi - lo) / 60)) continue; const y = fs[k](x); if(isFinite(y)) ys.push(y); } });
+    ys.sort((p, q) => p - q); let y0 = ys[Math.floor(ys.length * .03)] ?? -5, y1 = ys[Math.ceil(ys.length * .97) - 1] ?? 5;
+    y0 = Math.min(0, y0); y1 = Math.max(0, y1); const pad = (y1 - y0) * .12 || 1; y0 -= pad; y1 += pad;
+    const pad2 = (hi - lo) * .03; const g = Graf(svg, {x:[lo - pad2, hi + pad2], y:[y0, y1], alto:340}).ejes({});
+    T.p.forEach((q, k) => { const a = q.a == null ? lo - pad2 : q.a, b = q.b == null ? hi + pad2 : q.b, cortes = [a, ...q.av.filter(r => r > a && r < b), b];
+      for(let j = 0; j < cortes.length - 1; j++){ const e = (cortes[j + 1] - cortes[j]) * 1e-4; g.curva(fs[k], cortes[j] + (j ? e : 0), cortes[j + 1] - (j < cortes.length - 2 ? e : 0), k % 2 ? "b" : "", 500); }
+      q.av.forEach(r => g.recta(r, y0, r, y1, "prohibida")); });
+    /* primero los ○ y después los ●: si coinciden, se ve el ● (no levantas el lápiz) */
+    [false, true].forEach(lleno => T.p.forEach((q, k) => { [[q.a, q.ai], [q.b, q.bi]].forEach(([x, cerrado]) => { if(x == null || cerrado !== lleno) return; const y = fs[k](x); if(isFinite(y)) g.punto(x, y, !cerrado); }); }));
+    g.pinta(); },
   rio20e(svg){ const g = Graf(svg,{x:[0,3.4],y:[0,5.8],alto:280}).ejes({px:0.5,py:1,nx:"t (h)",ny:"miles"});
     g.curva(t=>2*t*t,0,1); g.curva(t=>3*t-1,1,2,"b"); g.curva(t=>-5*t+15,2,3);
     [[0,0],[0.5,0.5],[1,2],[2,5],[3,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(2,5,"máx (2, 5)","etq","middle",0,-12); g.pinta(); },

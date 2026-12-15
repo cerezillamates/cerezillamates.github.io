@@ -123,8 +123,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261215q")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261215q").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261215w")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261215w").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -598,6 +598,7 @@ function monta(){
             <div class="tpau-enun pau-enun piz-enun">${art ? "" : enunciado(e)}</div>
               </div>
             </div>
+            ${e.gt ? `<div class="piz-graf" hidden><div class="piz-asa"><span>Gráfica${e.gt.c ? " con " + e.gt.c : ""}</span><button type="button" class="piz-plegar" data-acc="grafica">Cerrar</button></div><svg class="graf mano-graf" data-graf="trozos" data-t="${esc(JSON.stringify(e.gt))}" role="img" aria-label="Gráfica de la función"></svg></div>` : ""}
             <div class="piz-sol tpau-sol" hidden>
               <div class="piz-sol-barra"><button type="button" class="boton fino" data-acc="solgrande">Pantalla completa</button></div>
               ${sol}
@@ -621,6 +622,7 @@ function monta(){
               <button type="button" class="piz-limpia" data-acc="pdf" title="Todo lo que has escrito en esta página, con sus enunciados">PDF de lo escrito</button>
             </div>
             <div class="piz-nav">
+              ${e.gt ? `<button type="button" class="boton fino" data-acc="grafica">Ver la gráfica</button>` : ""}
               <button type="button" class="boton azul" data-acc="ver">Ver la solución</button>
               ${i ? `<button type="button" class="boton fino" data-acc="atras">Anterior</button>` : ""}
               <button type="button" class="boton fino" data-acc="saltar">${i+1 < cola.length ? "Siguiente" : "Terminar"}</button>
@@ -733,6 +735,7 @@ function monta(){
       const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
+      else if(acc === "grafica"){ const gr = $(".piz-graf", caja); gr.hidden = !gr.hidden; if(!gr.hidden){ compone(gr); if(window.pintaGrafs) window.pintaGrafs(gr); } }
       else if(acc === "plegar"){ const f = $(".piz-flota", caja); FLOTA.plegada = f.classList.toggle("plegada"); b.textContent = FLOTA.plegada ? "Ver" : "Ocultar"; }
       else if(acc === "solgrande"){ const s = $(".piz-sol", caja); const g = s.classList.toggle("grande"); b.textContent = g ? "Volver al lado de la pizarra" : "Pantalla completa"; s.scrollTop = 0; }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
