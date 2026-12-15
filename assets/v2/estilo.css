@@ -1454,3 +1454,18 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .piz-lienzo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-ms-touch-action:none}
 .tpau-pizarra{overscroll-behavior:contain;touch-action:none}
 .tpau-pizarra .piz-arriba,.tpau-pizarra .piz-sol{touch-action:pan-y}
+/* pizarra: arriba solo una tira con el nombre y los números; el enunciado flota encima, se mueve y se oculta */
+.piz-arriba.piz-tira{max-height:none;overflow:visible;padding:6px clamp(12px,2.5vw,32px);font-size:.95rem}
+.piz-tira .tpau-cab{margin:0}
+.piz-flota{position:absolute;left:16px;top:12px;z-index:4;width:min(62%,820px);min-width:260px;max-width:calc(100% - 24px);background:rgba(255,255,255,.96);border:1px solid #cfd6e4;border-radius:10px;box-shadow:0 6px 22px rgba(20,30,50,.14);display:flex;flex-direction:column;resize:horizontal;overflow:hidden}
+.piz-asa{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 6px 3px 12px;background:#eef2fb;border-bottom:1px solid #dfe5f1;cursor:move;touch-action:none;user-select:none;font-size:.8rem;font-weight:700;color:#1f3f8f}
+.piz-asa span::before{content:"";display:inline-block;width:12px;height:8px;margin-right:8px;background:radial-gradient(circle,#8a99bd 1.2px,transparent 1.4px) 0 0/4px 4px}
+.piz-plegar{font:inherit;font-size:.78rem;font-weight:600;border:1px solid #c9d6f6;background:#fff;border-radius:999px;padding:1px 10px;cursor:pointer;color:inherit}
+.piz-flota-cuerpo{padding:6px 14px 8px;max-height:34vh;overflow:auto;font-size:clamp(1.05rem,1.45vw,1.45rem);line-height:1.4;touch-action:pan-y}
+.piz-flota-cuerpo .tpau-origen{margin:0 0 2px;font-size:.8em}
+.piz-flota-cuerpo .recuadro.aviso{font-size:.75em;margin:2px 0 4px;padding:3px 10px}
+.piz-flota-cuerpo .piz-enun .katex-display{margin:.25em 0}
+.piz-flota-cuerpo .piz-enun .katex-display>.katex{font-size:1.3em}
+.piz-flota.plegada{width:auto!important;min-width:0;resize:none}
+.piz-flota.plegada .piz-flota-cuerpo{display:none}
+.piz-flota.plegada .piz-asa{border-bottom:0}
