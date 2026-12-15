@@ -150,7 +150,7 @@ TEMA.registrar({
          {p:"Getafe está junto a carreteras y fábricas; el Puerto de Cotos, en la sierra."}]
       ]}
     ]},
-    { titulo:"El % baja, pero el número sube", cuerpo:[
+    { titulo:"Ampliación (para casa): el % baja, pero el número sube", cuerpo:[
       {p:"Viviendas de España que no son de residencia habitual:"},
       {html:EST.tabla(["Año","Millones","% del total"],[["2001","6,84","32,6 %"],["2025","7,52","27,8 %"]])},
       {cols:[

@@ -4,7 +4,7 @@
    Del manual: las etapas de la ciencia de datos, Marta González, los tipos de datos, limpiar los datos y las bases de datos. */
 (function(){
 const F = EST.F;
-const min = [5,7,8,10,10,12,12,12,15,15,18,20,20,22,25,25,28,30,32,34];
+const min = [5,7,8,10,10,12,12,12,15,15,18,20,20,22,25,25,28,30,32,34], MIN = min;
 const flujo = `<div class="sa-flujo">${[
   ["1","Pregunta y datos","encuesta, medir, contar o descargar"],
   ["2","Ordenar y limpiar","quitar los datos imposibles"],
@@ -67,29 +67,31 @@ TEMA.registrar({
         res:"Datos limpios: $N = 20$."}}
     ]},
     { titulo:"El transporte: tabla y sectores", cuerpo:[
-      {ej:{etq:"Mis cálculos", enun:"Cómo vienen 20 compañeros: a pie 9, autobús 5, coche 4, bici 2.",
-        pasos:[EST.tabla(["Transporte","$n_i$","$f_i$","%","ángulo"],[["A pie",9,"0,45","45 %","162°"],["Autobús",5,"0,25","25 %","90°"],["Coche",4,"0,20","20 %","72°"],["Bici",2,"0,10","10 %","36°"]],["Total",20,"1","100 %","360°"]),
-               "$f_i = \\dfrac{9}{20} = 0,45$ → 45 %",
-               "Cada compañero: $360° : 20 = 18°$. A pie: $9 \\cdot 18° = 162°$",
-               EST.sectores(["A pie","Autobús","Coche","Bici"],[9,5,4,2]),
-               "Moda: a pie. No hay media: es cualitativa."],
-        res:"Casi la mitad viene andando (45 %)."}}
+      {p:"Cómo vienen mis 20 compañeros."},
+      {html:EST.tablaFrec({valores:["A pie","Autobús","Coche","Bici"], ns:[9,5,4,2], cols:["n","f","%","ang"], xi:"Transporte", X:"cómo vienes al instituto (cualitativa)", nombre:"compañeros",
+        lado:EST.sectores(["A pie","Autobús","Coche","Bici"],[9,5,4,2]),
+        fin:"Moda: a pie, casi la mitad (45 %). No hay media: es cualitativa."})}
     ]},
     { titulo:"Los minutos: las medidas", cuerpo:[
-      {ej:{etq:"Mis cálculos", enun:"Minutos ordenados: "+min.join(", ")+".",
-        pasos:["Media: sumo todos, 360. $\\bar{x} = \\dfrac{360}{20} = 18$ min",
-               "Mediana: $N = 20$ es par → lugares 10.º y 11.º: 15 y 18 → $Me = \\dfrac{15 + 18}{2} = 16,5$ min",
-               "Moda: el 12 sale 3 veces → $Mo = 12$ min",
-               "Rango: $34 - 5 = 29$ min",
-               "Tardan menos de 20 minutos 11 de 20: $\\dfrac{11}{20} = 0,55$ → 55 %"],
-        res:"De media 18 min; la mitad tarda 16,5 min o menos."}}
+      {html:EST.desliza({datos:MIN, cab:["Medida","Cuenta","Resultado"],
+        filas:[[["Media",1],["$\\frac{360}{20}$",1],["18 min",1]],
+               [["Mediana",2],["lugares 10.º y 11.º: $\\frac{15 + 18}{2}$",2],["16,5 min",2]],
+               [["Moda",3],["el 12 sale 3 veces",3],["12 min",3]],
+               [["Rango",4],["$34 - 5$",4],["29 min",4]],
+               [["Menos de 20 min",5],["$\\frac{11}{20} = 0,55$",5],["55 %",5]]],
+        marcas:{3:12},
+        pasos:["Mis 20 datos, ya ordenados (minutos hasta el instituto).",
+               "Media: sumo todos, 360, y divido entre 20.",
+               "Mediana: $N = 20$ es par; en el centro están el 10.º (15) y el 11.º (18).",
+               "Moda: el 12 es el que más se repite.",
+               "Rango: el mayor menos el menor.",
+               "Tardan menos de 20 minutos 11 compañeros de 20."]})}
     ]},
     { titulo:"Los minutos: el histograma", cuerpo:[
-      {ej:{etq:"Mis cálculos", enun:"Hay muchos valores distintos: los agrupo de 10 en 10.",
-        pasos:[EST.tabla(["Minutos","$n_i$","%"],[["[0, 10)",3,"15 %"],["[10, 20)",8,"40 %"],["[20, 30)",6,"30 %"],["[30, 40)",3,"15 %"]],["Total",20,"100 %"]),
-               EST.histo(["0","10","20","30","40"],[3,8,6,3],{titulo:"minutos hasta el instituto"}),
-               "Cuento: menos de 10 → 5, 7, 8 → 3 compañeros. Las barras van pegadas."],
-        res:"El intervalo con más compañeros es [10, 20)."}}
+      {p:"Los minutos tienen muchos valores distintos: para el gráfico los agrupo de 10 en 10."},
+      {html:EST.tablaFrec({datos:MIN, intervalos:[[0,10],[10,20],[20,30],[30,40]], cols:["n","%"], xi:"Minutos", nombre:"compañeros",
+        lado:EST.histo(["0","10","20","30","40"],[3,8,6,3],{titulo:"minutos hasta el instituto"}),
+        fin:"El intervalo con más compañeros es [10, 20). Las barras van pegadas porque los minutos siguen sin saltos."})}
     ]},
     { titulo:"Mis conclusiones y mi propuesta", cuerpo:[
       {def:[{lista:["El <b>55 %</b> tarda menos de 20 minutos: el instituto está cerca para la mayoría.",
@@ -105,6 +107,7 @@ TEMA.registrar({
       {html:sesiones},
       {aviso:["Todo se hace en clase. Lo que vuestro grupo no termine, lo termina en casa para la sesión siguiente."], etq:"En clase"}
     ]},
+    { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
     { titulo:"Las herramientas", cuerpo:[
       {cols:[
         [{p:"<b>La calculadora de la web</b>: escribís los datos y salen la tabla, las medidas y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora</a></p>`}],
@@ -126,19 +129,19 @@ TEMA.registrar({
             "<b>Privacidad</b>: la encuesta es anónima; no se publican nombres ni direcciones.", "<b>Pensar en todos</b>: mayores, niños, personas con discapacidad, los que no tienen móvil…"], etq:"Cuatro reglas"},
       {p:"Las aplicaciones de mapas y de transporte saben por dónde nos movemos. Esos datos ayudan a mejorar la ciudad, pero hay que usarlos bien."}
     ]},
-    { titulo:"Descargar datos oficiales: un ejemplo", cuerpo:[
+    { titulo:"Para consultar en casa: descargar datos oficiales", cuerpo:[
       {cols:[
         [{def:[`<ol class="lista"><li>Entra en el <a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table" target="_blank" rel="noopener">indicador de reciclaje de Eurostat</a>.</li><li><b>Customise your dataset</b>: elige países (España, Francia, Italia…) y años (2015 a 2023).</li><li><b>Save and go to data view</b>.</li><li><b>Download</b> → Spreadsheet (.xlsx).</li><li>Ábrelo en Excel y trabaja como con tus datos.</li></ol>`], etq:"Eurostat: % de reciclaje"}],
         [{def:[`<ol class="lista"><li>Entra en los <a href="https://www.ine.es/dyngs/ODS/es/objetivo.htm?id=4907" target="_blank" rel="noopener">indicadores del ODS 11 del INE</a>.</li><li>Meta 11.1 → indicador 11.1.1 (vivienda en malas condiciones).</li><li>Pestaña <b>CCAA</b> → icono de tabla.</li><li>Icono de descarga → Excel.</li></ol>`], etq:"INE: vivienda por comunidades"}]
       ]},
       {p:"Con estos datos: comparar países o comunidades, ver cómo cambian con los años y hacer un gráfico de barras o de líneas."}
     ]},
-    { titulo:"Mapas con vuestros datos", cuerpo:[
+    { titulo:"Para consultar en casa: mapas con vuestros datos", cuerpo:[
       {def:["<b><a href=\"http://mapinseconds.com/\" target=\"_blank\" rel=\"noopener\">MapInSeconds</a></b>: pegas una tabla de Excel (provincias o países y un número) y sale el mapa coloreado. Sin registrarse.",
             "<b><a href=\"https://www.instamaps.cat/\" target=\"_blank\" rel=\"noopener\">Instamaps</a></b>: mapas con puntos (parques, contenedores, paradas) a partir de un Excel. Está en catalán: arriba, Idioma → Español."], etq:"Dos programas"},
       {p:"Vídeo del manual: <a href=\"https://www.youtube.com/watch?v=K8aEUtG36Vw\" target=\"_blank\" rel=\"noopener\">Instamaps: un mapa a partir de un archivo Excel</a> (con subtítulos en español)."}
     ]},
-    { titulo:"Programas del concurso", cuerpo:[
+    { titulo:"Para consultar en casa: programas del concurso", cuerpo:[
       {p:"El manual del concurso explica estos programas. Podéis usar el que queráis para los gráficos."},
       {html:EST.tabla(["Programa","Para qué"],[
   [`<a href="https://www.geogebra.org" target="_blank" rel="noopener">GeoGebra</a>`,"hoja de cálculo, medidas y gráficos estadísticos"],
@@ -150,7 +153,7 @@ TEMA.registrar({
   [`<a href="http://mapinseconds.com/" target="_blank" rel="noopener">MapInSeconds</a>`,"mapas coloreados pegando una tabla"],
   ["R Commander","estadística con R, para quien quiera ir más allá"]], null, "tw")}
     ]},
-    { titulo:"Bases de datos oficiales", cuerpo:[
+    { titulo:"Para consultar en casa: bases de datos oficiales", cuerpo:[
       {p:"Si un grupo no puede recoger sus datos, o quiere compararlos con los de España o Europa. Todas se descargan en Excel."},
       {html:EST.tabla(["Base de datos","Qué tiene"],[
   [`<a href="https://www.ine.es/dyngs/ODS/es/objetivo.htm?id=4907" target="_blank" rel="noopener">INE</a>`,"indicadores del ODS 11 en España por comunidades (vivienda, población)"],
@@ -159,8 +162,7 @@ TEMA.registrar({
   [`<a href="https://ourworldindata.org/grapher/average-exposure-pm25-pollution" target="_blank" rel="noopener">Banco Mundial (en Our World in Data)</a>`,"contaminación del aire por partículas PM2,5 por países"],
   [`<a href="https://unstats.un.org/sdgs/dataportal" target="_blank" rel="noopener">Naciones Unidas (SDG Data Portal)</a>`,"espacio público abierto en ciudades de todo el mundo (meta 11.7)"]], null, "tw")}
     ]},
-    { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
-    { titulo:"Para el profesor", cuerpo:[
+    { titulo:"Para el profesor", soloEstudio:true, cuerpo:[
       {prop:[{lista:["Saberes: población y muestra, tipos de variables, tablas, gráficos, media, mediana, moda, rango, hoja de cálculo y porcentajes.",
         "El grupo 2 necesita un termómetro y el 3 una báscula de cocina y permiso para pesar la basura de clase.",
         "Conexiones: Geografía (la ciudad sostenible), Biología (residuos), Tecnología (hoja de cálculo y presentación) y tutoría."]}], etq:"Notas"}

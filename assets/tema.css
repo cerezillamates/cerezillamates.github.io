@@ -247,7 +247,7 @@ body.sin-cursor,body.sin-cursor *{cursor:none!important}
 .todos.grande.cuatro .t-ej{display:block}
 .todos.grande.cuatro .t-cab{float:left;display:flex;flex-direction:column;align-items:center;gap:.15em;margin:.08em .45em .1em 0}
 .todos.grande.cuatro .est-g{float:right;width:50%!important;max-width:50%!important;margin:.1em 0 .25em .5em!important}
-.todos.grande.cuatro .tdat{margin:.25em auto!important;font-size:.85em}
+.todos.grande.cuatro .tdat{margin:.25em auto!important;font-size:.95em}
 .todos.grande.cuatro .tdat td,.todos.grande.cuatro .tdat th{padding:.12em .35em!important}
 .tdat td,.tdat th{white-space:nowrap}
 .todos.grande.cuatro .t-ej:nth-last-child(-n+2){border-bottom:0}
