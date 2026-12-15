@@ -1473,3 +1473,9 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .piz-graf{position:absolute;right:16px;top:12px;z-index:5;width:min(46%,620px);background:#fff;border:1px solid #cfd6e4;border-radius:10px;box-shadow:0 6px 22px rgba(20,30,50,.16);overflow:hidden}
 .piz-graf[hidden]{display:none}
 .piz-graf svg{display:block;width:100%;height:auto;padding:4px 6px 6px}
+/* Gráficas elementales: la explicación a la izquierda y el dibujo a la derecha */
+.con-figura{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,42%);gap:18px;align-items:center;margin-top:12px}
+.con-figura p{margin:.3em 0}
+.mini-graf{margin:0}
+.mini-graf svg{width:100%;height:auto}
+@media (max-width:800px){.con-figura{grid-template-columns:1fr}}
