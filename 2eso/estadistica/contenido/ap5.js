@@ -1,5 +1,5 @@
 /* 2.º ESO · Estadística · Apartado 5: Rango, desviación típica y qué medida elegir
-   Rango; varianza y desviación típica con tabla (versión fácil, 17-dic-2026); misma media y distinto reparto; datos atípicos (mueven la media, no la mediana); comparar dos grupos.
+   Rango; varianza y desviación típica como en la pizarra: suma de cuadrados entre N menos la media al cuadrado (17-dic-2026); misma media y distinto reparto; datos atípicos (mueven la media, no la mediana); comparar dos grupos.
    Ejemplos del manual de la Gymkana: días con mala calidad del aire, espera en la parada, alquileres (ODS 11). */
 (function(){
 TEMA.registrar({
@@ -35,23 +35,21 @@ TEMA.registrar({
       res:"Las dos tienen media 66 dB; la calle <b>Mayor</b> es más regular (rango 8 frente a 25)." },
     { nivel:"Aplicación", min:7,
       enun:"Goles de un equipo en 8 partidos: 2, 4, 4, 4, 5, 5, 7, 9. Calcula la media, la varianza y la desviación típica.",
-      pasos:["Media: $\\bar{x} = \\dfrac{40}{8} = 5$ goles",
-             "Resto la media a cada dato: $-3,\\ -1,\\ -1,\\ -1,\\ 0,\\ 0,\\ 2,\\ 4$",
-             "Al cuadrado: $9,\\ 1,\\ 1,\\ 1,\\ 0,\\ 0,\\ 4,\\ 16$. Suman $32$",
-             "Varianza: $\\sigma^2 = \\dfrac{32}{8} = 4$",
-             "Desviación típica: $\\sigma = \\sqrt{4} = 2$ goles"],
-      res:"Media 5 goles, varianza 4 y desviación típica <b>2 goles</b>: de media, cada partido se aleja 2 goles de la media." },
+      pasos:["$\\bar{x} = \\dfrac{2 + 4 + 4 + 4 + 5 + 5 + 7 + 9}{8} = \\dfrac{40}{8} = 5$ goles",
+             "$\\sigma^2 = \\dfrac{2^2 + 4^2 + 4^2 + 4^2 + 5^2 + 5^2 + 7^2 + 9^2}{8} - 5^2 = \\dfrac{232}{8} - 25 = 29 - 25 = 4$",
+             "$\\sigma = \\sqrt{4} = 2$ goles"],
+      res:"Media 5, varianza 4 y desviación típica <b>2 goles</b>. $\\bar{x} \\pm \\sigma$: casi todos los partidos, entre 3 y 7 goles." },
     { nivel:"Práctica", min:8,
       enun:"Vuelve a las dos calles del ruido (media 66 dB en las dos). Calcula la desviación típica de cada una. ¿Confirma lo que decía el rango?"+EST.datos([["Hora","1.ª","2.ª","3.ª","4.ª","5.ª"],["Calle Mayor",62,65,70,68,65],["Calle Olmo",50,72,64,75,69]]),
-      pasos:["Mayor: restas $-4,\\ -1,\\ 4,\\ 2,\\ -1$ → cuadrados $16,\\ 1,\\ 16,\\ 4,\\ 1$ → suman $38$",
-             "$\\sigma^2 = \\dfrac{38}{5} = 7,6$ → $\\sigma = \\sqrt{7,6} \\approx 2,76$ dB",
-             "Olmo: restas $-16,\\ 6,\\ -2,\\ 9,\\ 3$ → cuadrados $256,\\ 36,\\ 4,\\ 81,\\ 9$ → suman $386$",
-             "$\\sigma^2 = \\dfrac{386}{5} = 77,2$ → $\\sigma = \\sqrt{77,2} \\approx 8,79$ dB"],
+      pasos:["Mayor: $\\sigma^2 = \\dfrac{62^2 + 65^2 + 70^2 + 68^2 + 65^2}{5} - 66^2 = \\dfrac{21818}{5} - 4356 = 4363,6 - 4356 = 7,6$",
+             "$\\sigma = \\sqrt{7,6} \\approx 2,76$ dB",
+             "Olmo: $\\sigma^2 = \\dfrac{50^2 + 72^2 + 64^2 + 75^2 + 69^2}{5} - 66^2 = \\dfrac{22166}{5} - 4356 = 4433,2 - 4356 = 77,2$",
+             "$\\sigma = \\sqrt{77,2} \\approx 8,79$ dB"],
       res:"Mayor: $\\sigma \\approx 2,76$ dB. Olmo: $\\sigma \\approx 8,79$ dB. Sí: la calle <b>Mayor</b> es más regular." },
     { nivel:"Reto", min:5,
       enun:"Datos: 1, 3, 5. Después se suma 3 a cada dato: 4, 6, 8. ¿Cambia la media? ¿Y la desviación típica? Compruébalo.",
-      pasos:["Media de 1, 3, 5: $3$. Restas: $-2,\\ 0,\\ 2$ → cuadrados $4,\\ 0,\\ 4$ → $\\sigma^2 = \\dfrac{8}{3} \\approx 2,67$ → $\\sigma \\approx 1,63$",
-             "Media de 4, 6, 8: $6$. Restas: $-2,\\ 0,\\ 2$ → las mismas → $\\sigma \\approx 1,63$",
+      pasos:["1, 3, 5: $\\bar{x} = 3$. $\\sigma^2 = \\dfrac{1^2 + 3^2 + 5^2}{3} - 3^2 = \\dfrac{35}{3} - 9 \\approx 2,67$ → $\\sigma \\approx 1,63$",
+             "4, 6, 8: $\\bar{x} = 6$. $\\sigma^2 = \\dfrac{4^2 + 6^2 + 8^2}{3} - 6^2 = \\dfrac{116}{3} - 36 \\approx 2,67$ → $\\sigma \\approx 1,63$",
              "Todos los datos se mueven 3 a la vez: el centro se mueve, pero siguen igual de separados."],
       res:"La media sube 3 (de 3 a 6). La desviación típica <b>no cambia</b> (≈ 1,63)." },
     { nivel:"Problema", min:6,
@@ -96,19 +94,24 @@ TEMA.registrar({
       {def:["Con la misma media, es más <b>regular</b> el grupo con <b>menos rango</b>: en A la temperatura casi no cambia; en B, mucho."], etq:"Para comparar"}
     ]},
     { titulo:"La desviación típica", cuerpo:[
-      {p:"El rango solo mira el mayor y el menor. La desviación típica usa todos los datos: dice cuánto se separan, de media, los datos de la media."},
-      {def:["<b>1.</b> Calcula la media $\\bar{x}$.","<b>2.</b> Resta la media a cada dato.","<b>3.</b> Eleva cada resta al cuadrado.","<b>4.</b> Haz la media de los cuadrados: es la <b>varianza</b> $\\sigma^2$.","<b>5.</b> Haz la raíz: es la <b>desviación típica</b> $\\sigma$."], etq:"Método"},
-      {formula:"\\sigma^2 = \\dfrac{\\text{suma de los cuadrados}}{N} \\qquad \\sigma = \\sqrt{\\sigma^2}"},
-      {p:"¿Por qué al cuadrado? Las restas negativas y positivas se anulan: sin cuadrado, la suma sale siempre 0."}
+      {p:"Dice cuánto se separan los datos de la media. Usa todos los datos, no solo el mayor y el menor."},
+      {def:["<b>1.</b> Calcula la media $\\bar{x}$.","<b>2.</b> Varianza $\\sigma^2$: eleva cada dato al cuadrado, súmalos, divide entre $N$ y resta la media al cuadrado.","<b>3.</b> Desviación típica $\\sigma$: la raíz de la varianza."], etq:"Método"},
+      {formula:"\\sigma^2 = \\dfrac{x_1^2 + x_2^2 + \\dots + x_N^2}{N} - \\bar{x}^2"},
+      {formula:"\\sigma = \\sqrt{\\sigma^2}"}
     ]},
-    { titulo:"Desviación típica con una tabla", cuerpo:[
-      {ej:{enun:"Pueblo A, temperaturas de 5 días: 20, 21, 22, 21, 21 °C. Media 21 °C.",
-        pasos:[EST.tabla(["$x_i$","$x_i - \\bar{x}$","$(x_i - \\bar{x})^2$"],[["20","$-1$","1"],["21","0","0"],["22","1","1"],["21","0","0"],["21","0","0"],["<b>Suma</b>","0","<b>2</b>"]], null, "tw"),
-               "$\\sigma^2 = \\dfrac{2}{5} = 0,4$",
-               "$\\sigma = \\sqrt{0,4} \\approx 0,63$ °C"],
-        res:"Desviación típica: unos 0,63 °C. Los datos están muy juntos."}},
-      {p:"En el pueblo B (12, 30, 21, 25, 17) los cuadrados suman 194: $\\sigma^2 = 38,8$ y $\\sigma \\approx 6,23$ °C. Misma media, mucho más separados."},
-      {aviso:["Olvidar la raíz: la varianza no es la desviación típica.","La desviación típica va en las unidades de los datos (°C); la varianza, no."], etq:"Error típico"}
+    { titulo:"Calculamos la desviación típica", cuerpo:[
+      {ej:{enun:"Notas de 10 alumnos: 5, 6, 5, 4, 2, 3, 8, 9, 2, 5.",
+        pasos:["$\\bar{x} = \\dfrac{5 + 6 + 5 + 4 + 2 + 3 + 8 + 9 + 2 + 5}{10} = \\dfrac{49}{10} = 4,9$",
+               "$\\sigma^2 = \\dfrac{5^2 + 6^2 + 5^2 + 4^2 + 2^2 + 3^2 + 8^2 + 9^2 + 2^2 + 5^2}{10} - 4,9^2$",
+               "$\\sigma^2 = \\dfrac{289}{10} - 24,01 = 28,9 - 24,01 = 4,89$",
+               "$\\sigma = \\sqrt{4,89} \\approx 2,21$"],
+        res:"$\\bar{x} \\pm \\sigma = 4,9 \\pm 2,21$: la mayoría de las notas están entre 2,69 y 7,11 (6 de las 10)."}},
+      {aviso:["Se eleva al cuadrado cada dato, no la suma.","No olvides restar la media al cuadrado.","$\\sigma$ es la raíz. Lo de dentro, $\\sigma^2$, es la varianza."], etq:"Error típico"}
+    ]},
+    { titulo:"Comparar con la desviación típica", cuerpo:[
+      {p:"Los dos pueblos del principio tienen media 21 °C."},
+      {html:EST.tabla(["","Pueblo A","Pueblo B"],[["Datos (°C)","20, 21, 22, 21, 21","12, 30, 21, 25, 17"],["Suma de cuadrados","2207","2399"],["$\\sigma^2$","$\\dfrac{2207}{5} - 21^2 = 0,4$","$\\dfrac{2399}{5} - 21^2 = 38,8$"],["$\\sigma$","$\\approx 0,63$ °C","$\\approx 6,23$ °C"]], null, "tw")},
+      {def:["Menos desviación típica: datos más juntos, más <b>regulares</b>."], etq:"Para comparar"}
     ]},
     { titulo:"Datos atípicos", cuerpo:[
       {def:["Un <b>dato atípico</b> es un dato muy alejado de los demás."], etq:"Definición"},
@@ -125,12 +128,12 @@ TEMA.registrar({
       {resumen:[{lista:["Rango = mayor − menor: cuánto se separan los datos.",
         "Un dato atípico mueve la media, pero casi no mueve la mediana.",
         "Cualitativa → moda. Con atípicos → mediana. Sin datos raros → media.",
-        "Desviación típica: media, restas, cuadrados, media de los cuadrados (varianza) y raíz.",
+        "Varianza: datos al cuadrado, sumo, divido entre $N$ y resto $\\bar{x}^2$. Desviación típica: la raíz.",
         "Misma media: es más regular el de menos rango y menos desviación típica."]}]},
       {estudio:[
         {comp:{q:"Datos: 12, 5, 20, 8. Rango =", sol:15, explic:"$20 - 5 = 15$", pista:"Mayor menos menor."}},
         {comp:{q:"Datos: 2, 3, 3, 4, 38. ¿Qué representa mejor a la mayoría?", opciones:["la media","la mediana"], ok:1, explic:"La media es 10 por el 38; la mediana es 3.", pista:"¿Hay algún dato muy lejos de los demás?"}},
-        {comp:{q:"Datos: 3, 5, 7, 9 (media 6). Varianza =", sol:5, explic:"Restas $-3, -1, 1, 3$; cuadrados $9, 1, 1, 9$; suman 20; $\dfrac{20}{4} = 5$.", pista:"Resta 6, eleva al cuadrado y haz la media."}},
+        {comp:{q:"Datos: 3, 5, 7, 9 (media 6). Varianza =", sol:5, explic:"$\\dfrac{9 + 25 + 49 + 81}{4} - 6^2 = 41 - 36 = 5$", pista:"Cada dato al cuadrado, súmalos, divide entre 4 y resta $6^2$."}},
         {comp:{q:"Dos grupos con media 6: rango 2 y rango 7. ¿Cuál es más regular?", opciones:["el de rango 2","el de rango 7"], ok:0, explic:"Menos rango: datos más juntos.", pista:"¿Cuál tiene los datos más juntos?"}}
       ]}
     ]}
