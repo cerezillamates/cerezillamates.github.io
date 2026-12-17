@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba del lápiz de la pizarra</title>
+<style>
+  html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#fdfdfb;color:#1b2430}
+  body{display:flex;flex-direction:column}
+  header{padding:10px 18px;border-bottom:1px solid #dfe5f1}
+  h1{font-size:1.3rem;margin:0 0 4px}
+  p{margin:2px 0;font-size:1.05rem}
+  main{flex:1;display:flex;min-height:0}
+  #zona{flex:1;position:relative;touch-action:none;background:#fff;border-right:1px solid #dfe5f1}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  aside{width:min(460px,40%);padding:12px 16px;overflow:auto;font-size:1.05rem}
+  .cuenta{display:grid;grid-template-columns:auto auto;gap:4px 14px;margin:8px 0 14px}
+  .cuenta b{font-variant-numeric:tabular-nums}
+  #ultimo{font-family:ui-monospace,monospace;font-size:.95rem;white-space:pre-wrap;background:#f3f5fa;border-radius:8px;padding:8px 10px}
+  #veredicto{font-size:1.15rem;font-weight:700;margin:10px 0;padding:10px 12px;border-radius:8px;background:#fff6d6}
+  button{font-size:1rem;padding:6px 14px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Prueba del lápiz</h1>
+  <p>Escribe con el lápiz en el recuadro blanco. Después toca con el dedo. Dime qué pone a la derecha.</p>
+</header>
+<main>
+  <div id="zona"><canvas id="cv"></canvas></div>
+  <aside>
+    <div id="veredicto">Todavía no ha llegado nada a la web.</div>
+    <div class="cuenta">
+      <span>Lápiz (pen)</span><b id="n-pen">0</b>
+      <span>Dedo (touch)</span><b id="n-touch">0</b>
+      <span>Ratón (mouse)</span><b id="n-mouse">0</b>
+      <span>Eventos táctiles antiguos</span><b id="n-te">0</b>
+      <span>Cancelados por el sistema</span><b id="n-cancel">0</b>
+    </div>
+    <p>Último toque:</p>
+    <div id="ultimo">—</div>
+    <button type="button" id="borrar">Borrar</button>
+    <p style="margin-top:14px;font-size:.9rem;color:#5a6477" id="nav"></p>
+  </aside>
+</main>
+<script>
+(() => {
+  const cv = document.getElementById("cv"), cx = cv.getContext("2d"), zona = document.getElementById("zona");
+  const n = {pen: 0, touch: 0, mouse: 0, te: 0, cancel: 0}, $ = id => document.getElementById(id);
+  const tam = () => { const r = zona.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); cx.lineCap = cx.lineJoin = "round"; };
+  tam(); addEventListener("resize", tam);
+  $("nav").textContent = navigator.userAgent + " · puntos táctiles: " + (navigator.maxTouchPoints || 0);
+  const pinta = () => { for(const k in n) $("n-" + k).textContent = n[k];
+    let v;
+    if(!n.pen && !n.touch && !n.mouse) v = "Todavía no ha llegado nada a la web.";
+    else if(n.pen) v = "El lápiz llega a la web como lápiz. Bien.";
+    else if(n.touch && !n.mouse) v = "Todo llega como dedo: la web no distingue el lápiz del dedo.";
+    else if(n.mouse && !n.touch) v = "Todo llega como ratón.";
+    else v = "Llegan dedo y ratón, pero nada como lápiz.";
+    $("veredicto").textContent = v; };
+  const colores = {pen: "#1d4ed8", touch: "#c2410c", mouse: "#15803d"};
+  let ultimo = {};
+  const baja = ev => { ev.preventDefault(); n[ev.pointerType] = (n[ev.pointerType] || 0) + 1; ultimo[ev.pointerId] = [ev.offsetX, ev.offsetY];
+    try { cv.setPointerCapture(ev.pointerId); } catch(e) {}
+    $("ultimo").textContent = `tipo: ${ev.pointerType}\npresión: ${ev.pressure.toFixed(2)}\nancho × alto: ${Math.round(ev.width)} × ${Math.round(ev.height)}\nbotones: ${ev.buttons}\nprincipal: ${ev.isPrimary}\ninclinación: ${ev.tiltX}, ${ev.tiltY}`;
+    pinta(); };
+  const mueve = ev => { const u = ultimo[ev.pointerId]; if(!u) return; ev.preventDefault();
+    cx.strokeStyle = colores[ev.pointerType] || "#000"; cx.lineWidth = ev.pointerType === "pen" ? 2 + 3 * (ev.pressure || .5) : 4;
+    cx.beginPath(); cx.moveTo(u[0], u[1]); cx.lineTo(ev.offsetX, ev.offsetY); cx.stroke(); ultimo[ev.pointerId] = [ev.offsetX, ev.offsetY]; };
+  const sube = ev => { delete ultimo[ev.pointerId]; };
+  cv.addEventListener("pointerdown", baja); cv.addEventListener("pointermove", mueve);
+  cv.addEventListener("pointerup", sube); cv.addEventListener("pointercancel", ev => { n.cancel++; sube(ev); pinta(); });
+  cv.addEventListener("touchstart", ev => { n.te++; ev.preventDefault(); pinta(); }, {passive: false});
+  cv.addEventListener("touchmove", ev => ev.preventDefault(), {passive: false});
+  ["contextmenu", "selectstart", "dragstart"].forEach(t => cv.addEventListener(t, ev => ev.preventDefault()));
+  $("borrar").addEventListener("click", () => { cx.clearRect(0, 0, cv.width, cv.height); for(const k in n) n[k] = 0; $("ultimo").textContent = "—"; pinta(); });
+})();
+</script>
+</body>
+</html>

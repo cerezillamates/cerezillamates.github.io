@@ -613,8 +613,12 @@ function monta(){
 
   /* el enunciado flota sobre la pizarra: se mueve arrastrando su barra y se oculta; la posición se recuerda entre ejercicios */
   const FLOTA = {x: null, y: null, w: null, plegada: false};
+  /* tamaño de la letra del enunciado en la pizarra: se recuerda en este ordenador */
+  const LETRAS = [1, 1.2, 1.45, 1.75, 2.1, 2.5];
+  const letraPiz = () => { let k = 1; try { const v = +localStorage.getItem("piz-letra"); if(v >= 0 && v < LETRAS.length && localStorage.getItem("piz-letra") !== null) k = v; } catch(err) {} return LETRAS[k]; };
   function flotante(caja){
     const f = $(".piz-flota", caja), asa = f && $(".piz-asa", f), zona = $(".piz-zona", caja); if(!f) return;
+    f.style.setProperty("--piz-letra", letraPiz());
     let d = null;
     asa.addEventListener("pointerdown", ev => { if(ev.target.closest("button")) return; ev.preventDefault();
       const r = f.getBoundingClientRect(), z = zona.getBoundingClientRect();
@@ -647,7 +651,7 @@ function monta(){
           <div class="piz-zona">
             <canvas class="piz-lienzo" aria-label="Pizarra para escribir"></canvas>
             <div class="piz-flota" style="${FLOTA.x != null ? `left:${FLOTA.x}px;top:${FLOTA.y}px;` : ""}${FLOTA.w ? `width:${FLOTA.w}px;` : ""}">
-              <div class="piz-asa" title="Arrastra para moverlo"><span>Enunciado</span><button type="button" class="piz-plegar" data-acc="plegar">Ocultar</button></div>
+              <div class="piz-asa" title="Arrastra para moverlo"><span>Enunciado</span><button type="button" class="piz-letra" data-acc="letra" data-d="-1" aria-label="Letra más pequeña">A−</button><button type="button" class="piz-letra" data-acc="letra" data-d="1" aria-label="Letra más grande">A+</button><button type="button" class="piz-plegar" data-acc="plegar">Ocultar</button></div>
               <div class="piz-flota-cuerpo">
             ${aviso}
             ${e.pseudoEj ? "" : `<p class="tpau-origen">${titulo(e)} <span class="pau-nivel n${e.lv}" title="Dificultad">${PUNTOS[e.lv]} ${NIVEL[e.lv]}</span></p>`}
@@ -792,6 +796,8 @@ function monta(){
       const acc = b.dataset.acc;
       if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
       else if(acc === "grafica"){ const gr = $(".piz-graf", caja); gr.hidden = !gr.hidden; if(!gr.hidden){ compone(gr); if(window.pintaGrafs) window.pintaGrafs(gr); } }
+      else if(acc === "letra"){ const f = $(".piz-flota", caja), k0 = LETRAS.indexOf(letraPiz()), k = Math.max(0, Math.min(LETRAS.length - 1, k0 + (+b.dataset.d)));
+        try { localStorage.setItem("piz-letra", k); } catch(err) {} f.style.setProperty("--piz-letra", LETRAS[k]); }
       else if(acc === "plegar"){ const f = $(".piz-flota", caja); FLOTA.plegada = f.classList.toggle("plegada"); b.textContent = FLOTA.plegada ? "Ver" : "Ocultar"; }
       else if(acc === "solgrande"){ const s = $(".piz-sol", caja); const g = s.classList.toggle("grande"); b.textContent = g ? "Volver al lado de la pizarra" : "Pantalla completa"; s.scrollTop = 0; }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
