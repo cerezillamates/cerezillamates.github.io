@@ -120,7 +120,7 @@ TEMA.registrar({
       {p:"¿Cuántas calles tienen 2 árboles <b>o menos</b>? Para eso se acumula: voy sumando."},
       {html:EST.tablaFrec({valores:[0,1,2,3,4], ns:[3,6,7,3,1], cols:["n","N","f","%","F%"], nombre:"calles",
         fin:"Fila del 2: 16 calles, el 80 %, tienen 2 árboles o menos. Las otras 4 tienen más."})},
-      {def:["<b>Frecuencia absoluta acumulada</b> $N_i$: datos con valor menor o igual que $x_i$. <b>Relativa acumulada</b> $F_i$: la parte de los datos con valor menor o igual que $x_i$; en %, voy sumando los %. Zigzag: de la $n_i$ saco la $N_i$ y del % saco la $F_i$."], etq:"Definición"}
+      {def:["<b>Absoluta acumulada</b> $N_i$: voy sumando las $n_i$. Cuenta los datos que valen $x_i$ <b>o menos</b>.","<b>Relativa acumulada</b> $F_i$: voy sumando los %.","La última fila da siempre $N$ y el 100 %."], etq:"Definición"}
     ]},
     { titulo:"Acumular con palabras", cuerpo:[
       {p:"Opinión de 20 vecinos sobre el parque. Las palabras tienen orden, de peor a mejor: se puede acumular."},
