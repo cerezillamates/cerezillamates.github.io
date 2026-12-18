@@ -26,6 +26,7 @@ function arranca(){
   if(!window.PAU) return;
   const {apartados:APT, paginas:PAG, letras:LET, ex:EX} = window.PAU;
   const POR = new Map(EX.map(e => [e.n, e]));
+  { const t = document.getElementById("pau-total"); if(t) t.textContent = EX.length; }
   const FUN = a => a <= 14;
   const SUP = e => ["R1","R2","R3","R4"].includes(e.v) || e.x;
   const convCorta = e => ({ORD:"O",EXT:"E",MOD:"M",R1:"S1",R2:"S2",R3:"S3",R4:"S4"}[e.v] || "·") + (e.x && !String(e.v).startsWith("R") ? "*" : "");

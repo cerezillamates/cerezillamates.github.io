@@ -176,8 +176,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261218n")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261218d").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261218t")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261218g").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -864,7 +864,7 @@ function monta(){
       art.remove(); art.hidden = true;
       const n = +art.dataset.n, ex = t.ex.find(e => e.n === n);
       if(ex){ EJ.set(n, art); fijos.push(ex); }
-      else { const h = art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
+      else { const h = art.querySelector("header h3, header h4") || art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
     });
     const posibles = POSIBLES.filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${k}`, suelto:true, posible:true, _t:t,
       c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:"", f:[], L:[], ap:{origen:"apuntes de clase", b:x.b, sol:x.sol}}));
@@ -907,7 +907,7 @@ function monta(){
     const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
     const etq = distingue(t.ex);
     const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}${etq.get(e) ? ` <small class="tpau-cv">${esc(etq.get(e))}</small>` : ""}`;
-    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = [], lista = []; const sobranClase = [], difCasa = [];
+    let casaL = [], tiempoL = [], lista = []; const sobranClase = [], difCasa = [], casaBase = [];
     function portadaSub(){
       const hechos = t.ex.filter(esBien).length;
       /* tres listas: clase · casa (uno por cada forma distinta de hacerlo) · si queda tiempo (se hace igual que uno de clase o de casa).
@@ -934,19 +934,45 @@ function monta(){
       /* los de Andalucía 2026 siempre en clase o en casa, aunque repitan tipo */
       const and26 = e => e.c === "Andalucía" && e.y === 2026;
       const puntos = e => (e.y === 2026 ? 1000 : 0) + (e.c === "Andalucía" ? 500 : 0) + (e.roto ? -3000 : 0) + (e.y || 0) + (e.lv || 0) * .1;
-      /* en clase, uno por problema tipo: si dos de clase se resuelven igual, el segundo pasa a «Más problemas» (salvo el de explicar, los fijados, los difíciles y los que se terminan aquí) */
-      if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0); const vis = new Map();
-        /* los difíciles (Repaso para el 10) van a casa: en clase, solo los problemas tipo */
+      /* en la tarjeta, lo mínimo para que no quede nada sin explicar: el menor grupo de ejercicios que entre todos traen
+         todo lo que se puede preguntar aquí (ver rasgo). Un mismo ejercicio puede cubrir varias cosas a la vez.
+         Los demás se hacen igual que alguno de la tarjeta y pasan a «Más problemas de selectividad».
+         Siempre se queda el de explicar. A igualdad: resuelto, bien copiado, Andalucía 2026, Andalucía, el más reciente. */
+      if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
+        const fijo = e => e._prio === 0;
+        /* lo que hay que haber visto: cada tipo de función, cada pregunta propia de esta página, el contexto, lo que pide el dato,
+           descartar soluciones, pedir la gráfica, cada trampa (Repaso para el 10), un ejercicio de Andalucía
+           y cada paso distinto en la solución (campo ps del banco, por página: se ha comparado solución a solución).
+           Tres trozos, la ecuación de 2.º grado y lo de páginas anteriores no cambian el método: no cuentan. */
+        const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(propias(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e).filter(x => x === "descartar soluciones"), e.gr ? ["pide la gráfica"] : [], trampaAqui(e) ? ["trampa " + e.n] : [], e.c === "Andalucía" ? ["Andalucía"] : [], e.ps && e.ps[pagina] ? ["paso: " + e.ps[pagina]] : []))];
         tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
-        tipos.slice().forEach(e => { if(typeof e.n !== "number") return; const k = claveForma(e);
-          const fijo = e._prio === 0 || e._termina || and26(e);
-          if(vis.has(k) && !fijo){ e._como = vis.get(k); tipos.splice(tipos.indexOf(e), 1); sobranClase.push(e); } else if(!vis.has(k)) vis.set(k, e); });
-        window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n); }
-      const vistas = new Map(tipos.filter(e => typeof e.n === "number").map(e => [claveForma(e), e]));
-      casaL = []; tiempoL = [];
-      tiempoL.push(...sobranClase);
-      resto.filter(e => !sobranClase.includes(e) && !difCasa.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => { const k = claveForma(e); if(vistas.has(k) && !and26(e)){ e._como = vistas.get(k); tiempoL.push(e); } else if(vistas.has(k)){ e._repe = vistas.get(k); casaL.push(e); } else { vistas.set(k, e); casaL.push(e); } });
-      casaL.push(...difCasa.filter(e => !casaL.includes(e)));
+        /* lo ya hecho en otro apartado no se repite en la tarjeta */
+        const nYa = new Set(ya.map(e => e.n)); tipos.filter(e => nYa.has(e.n)).forEach(e => tipos.splice(tipos.indexOf(e), 1));
+        const num = tipos.filter(e => typeof e.n === "number"), cand = num.concat(resto, difCasa.filter(e => !num.includes(e))).filter(e => !nYa.has(e.n));
+        const vistos = new Set(), quedan = [];
+        const toma = e => rasgo(e).forEach(k => vistos.add(k));
+        cand.filter(fijo).forEach(e => { toma(e); quedan.push(e); });
+        let libres = cand.filter(e => !fijo(e));
+        const calidad = e => (e.roto ? -100 : 0) + (e.sol || AP.has(e.n) ? 4 : 0) + (and26(e) ? 2 : 0) + (e.c === "Andalucía" ? 1 : 0) + (puntos(e) % 1000) / 1e4;
+        /* voraz: el que más cosas nuevas trae; a igualdad, el de más calidad */
+        while(true){ let mejor = null, m = 0;
+          libres.forEach(e => { const g = rasgo(e).filter(k => !vistos.has(k)).length; if(g > 0 && (g > m || (g === m && calidad(e) > calidad(mejor)))){ m = g; mejor = e; } });
+          if(!mejor){ if(!quedan.length && libres.length) mejor = libres.slice().sort((x, y) => calidad(y) - calidad(x))[0]; else break; }
+          toma(mejor); quedan.push(mejor); libres = libres.filter(e => e !== mejor); }
+        /* quitar los que sobran: si todo lo que trae ya lo traen los demás (primero los de menos calidad) */
+        quedan.filter(e => !fijo(e)).sort((x, y) => calidad(x) - calidad(y)).forEach(e => { const otros = new Set(quedan.filter(q => q !== e).flatMap(rasgo));
+          if(rasgo(e).every(k => otros.has(k))){ quedan.splice(quedan.indexOf(e), 1); libres.push(e); } });
+        /* cambiar uno sin resolver o mal copiado por uno mejor que traiga lo que solo traía él */
+        quedan.slice().forEach(e => { if(fijo(e)) return; const otros = new Set(quedan.filter(q => q !== e).flatMap(rasgo)), solo = rasgo(e).filter(k => !otros.has(k));
+          const mejor = libres.filter(x => calidad(x) > calidad(e) && solo.every(k => rasgo(x).includes(k))).sort((x, y) => calidad(y) - calidad(x))[0];
+          if(mejor){ quedan.splice(quedan.indexOf(e), 1, mejor); libres.splice(libres.indexOf(mejor), 1, e); } });
+        libres.forEach(e => { let r = null, m = -1; quedan.forEach(q => { const p = parecido(q, e); if(p > m){ m = p; r = q; } }); e._como = r; sobranClase.push(e);
+          if(tipos.includes(e)) tipos.splice(tipos.indexOf(e), 1); });
+        quedan.filter(e => !tipos.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => casaBase.push(e));
+        sobranClase.sort((x, y) => puntos(y) - puntos(x));
+        /* lo que está en la tarjeta (una sola fila) cuenta como hecho en las páginas siguientes */
+        window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.concat(casaBase).filter(e => typeof e.n === "number").map(e => e.n); }
+      casaL = casaBase.slice(); tiempoL = sobranClase.slice();
       faltan = casaL.concat(tiempoL);
       /* lo que trae un ejercicio de casa que no sale en ningún «En clase» de este subapartado (regla: lo que no se ha visto en clase no se puede pedir) */
       /* solo cuenta lo propio de esta página: lo de páginas anteriores ya se ha visto allí */
@@ -964,25 +990,20 @@ function monta(){
       const fila = (f, j) => `<tr><th scope="row"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span><span class="tpau-tipo-et">${etiqueta(f.e)}</span></th>
           <td class="tpau-clase">${boton(f.e, `data-k="${j}"`)}${f.e.dt ? ` <span class="tpau-qp">${esc(f.e.dt.join(" y "))}</span>` : ""}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</td>
           ${celda(f.casa, 3)}${celda(f.casa, 2)}${celda(f.casa, 1)}</tr>`;
-      const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : ""].filter(Boolean).join(" · "));
+      const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : "", e.ps && e.ps[pagina] ? "Paso distinto: " + e.ps[pagina] : ""].filter(Boolean).join(" · "));
       lista = tipos.concat(casaL);
       const chip = (e, k, info) => `<button type="button" class="tpau-abre tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-l="${k}" title="${typeof e.n === "number" ? "nº " + e.n + " · " : ""}${info}"><b>${k + 1}</b><span>${corto(e)}${e.gr ? `<span class="tpau-gr">Gráfica</span>` : ""}</span></button>`;
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>Ejercicios de la PAU</h4>
           <p class="tpau-meta">${hechos ? `<b class="tpau-ok">${hechos} te han salido</b> · ` : ""}<a href="${enlaceTabla(t)}">todos (${t.ex.length})</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${tipos.length ? `<div class="tpau-fila tpau-f-clase"><span class="tpau-et">En clase</span>${tipos.map(e => chip(e, lista.indexOf(e), info(e))).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-        ${casaL.length ? `<div class="tpau-fila"><span class="tpau-et">En casa</span>${casaL.map(e => { const [fu, pr] = forma(e); return chip(e, lista.indexOf(e), esc(e._repe ? "Andalucía 2026, como " + corto(e._repe).replace(/<[^>]+>/g, "") : [fu, pr].filter(Boolean).join(" · ") || "lo básico")); }).join("")}</div>` : ""}
+        ${lista.length ? `<div class="tpau-fila tpau-f-clase">${lista.map((e, k) => chip(e, k, e._prio !== undefined && tipos.includes(e) ? info(e) : (() => { const [fu, pr] = forma(e); return esc([fu, pr].filter(Boolean).join(" · ") || "lo básico"); })())).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}" title="${esc(NOMPAG[yaHecho(e)] || yaHecho(e))}">${titulo(e)}</button>`).join(" ")}</p>` : ""}
         <p class="tpau-mini">${t.ex.some(esMal) ? `<button type="button" class="tpau-link" data-ir="repasar">Los que tengo que repasar</button> · ` : ""}<button type="button" class="tpau-link" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button></p>
         ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
     }
     zona.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
-      if(b.dataset.ir === "vercasa"){ casaAbierta = !casaAbierta; const w = zona.querySelector(".tpau-casa:not(.tpau-tiempo)"); if(w) w.classList.toggle("abierto", casaAbierta);
-        b.setAttribute("aria-expanded", casaAbierta); b.textContent = casaAbierta ? "Ocultar los de casa" : `Para casa (${casaL.length})`; return; }
-      if(b.dataset.ir === "vertiempo"){ tiempoAbierto = !tiempoAbierto; const w = zona.querySelector(".tpau-tiempo"); if(w) w.classList.toggle("abierto", tiempoAbierto);
-        b.setAttribute("aria-expanded", tiempoAbierto); b.textContent = tiempoAbierto ? "Ocultar los de si queda tiempo" : `Si queda tiempo (${tiempoL.length})`; return; }
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`, true);
       else if(b.dataset.ir === "casa") run.empieza(casaL, 0, `${s}: para casa`, true);
       else if(b.dataset.ir === "pdf") imprimeEscritos();
