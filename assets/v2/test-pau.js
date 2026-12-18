@@ -177,7 +177,7 @@ function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
     window.PAU ? null : script("pau/datos.js?v=20261218s")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261218d").catch(() => null));
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261218f").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -907,7 +907,7 @@ function monta(){
     const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
     const etq = distingue(t.ex);
     const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}${etq.get(e) ? ` <small class="tpau-cv">${esc(etq.get(e))}</small>` : ""}`;
-    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = [], lista = []; const sobranClase = [], difCasa = [], casaBase = [];
+    let casaL = [], tiempoL = [], lista = []; const sobranClase = [], difCasa = [], casaBase = [];
     function portadaSub(){
       const hechos = t.ex.filter(esBien).length;
       /* tres listas: clase · casa (uno por cada forma distinta de hacerlo) · si queda tiempo (se hace igual que uno de clase o de casa).
@@ -934,30 +934,37 @@ function monta(){
       /* los de Andalucía 2026 siempre en clase o en casa, aunque repitan tipo */
       const and26 = e => e.c === "Andalucía" && e.y === 2026;
       const puntos = e => (e.y === 2026 ? 1000 : 0) + (e.c === "Andalucía" ? 500 : 0) + (e.roto ? -3000 : 0) + (e.y || 0) + (e.lv || 0) * .1;
-      /* en la tarjeta, solo los tipos distintos: un ejercicio entra si trae algo que no sale en los que ya están
-         (un tipo de función o algo que se pregunta en esta página). Dos o tres trozos no cambian la forma de hacerlo.
-         Los demás se hacen igual que alguno de la tarjeta y pasan a «Más problemas de selectividad».
-         Siempre se queda el de explicar. A igualdad, primero los fijados por la profesora (cl = 1), luego los de clase, luego Andalucía 2026, 2026, Andalucía y el más reciente. */
+      /* en la tarjeta, solo los tipos distintos, sin que quede nada sin explicar: un ejercicio entra si trae algo que no sale
+         en los que ya están (ver rasgo). Ante la duda, se queda. Los demás se hacen igual que alguno de la tarjeta y pasan a
+         «Más problemas de selectividad». Siempre se quedan el de explicar y los de Andalucía 2026, y al menos uno de Andalucía.
+         Primero los resueltos; a igualdad, ver pref. */
       if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
-        const fijo = e => e._prio === 0;
-        /* todo lo que se puede preguntar aquí: cada tipo de función, cada pregunta de esta página, el contexto, lo que pide el dato y descartar soluciones */
-        const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(propias(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e).filter(x => x === "descartar soluciones")))];
+        const fijo = e => e._prio === 0 || and26(e);
+        /* todo lo que se puede preguntar aquí: cada tipo de función, cada pregunta que se hace en esta página (también las de páginas anteriores), la ecuación de 2.º grado y los tres trozos, el contexto, lo que pide el dato, descartar soluciones, pedir la gráfica y cada trampa (Repaso para el 10) */
+        const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(preguntasAqui(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e), e.gr ? ["pide la gráfica"] : [], trampaAqui(e) ? ["trampa " + e.n] : []))];
         tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
-        const num = tipos.filter(e => typeof e.n === "number"), cand = num.concat(resto, difCasa.filter(e => !num.includes(e)));
-        const ya = new Set(), quedan = [];
-        const toma = e => rasgo(e).forEach(k => ya.add(k));
+        /* lo ya hecho en otro apartado no se repite en la tarjeta */
+        const nYa = new Set(ya.map(e => e.n)); tipos.filter(e => nYa.has(e.n)).forEach(e => tipos.splice(tipos.indexOf(e), 1));
+        const num = tipos.filter(e => typeof e.n === "number"), cand = num.concat(resto, difCasa.filter(e => !num.includes(e))).filter(e => !nYa.has(e.n));
+        const vistos = new Set(), quedan = [];
+        const toma = e => rasgo(e).forEach(k => vistos.add(k));
         cand.filter(fijo).forEach(e => { toma(e); quedan.push(e); });
         let libres = cand.filter(e => !fijo(e));
-        const pref = e => (e.cl === 1 ? 10000 : 0) + (tipos.includes(e) ? 5000 : 0) + puntos(e);
+        /* a igualdad: bien copiado, resuelto, fijado por la profesora, Andalucía 2026, Andalucía, de clase, el más reciente */
+        const pref = e => (e.roto ? -1e6 : 0) + (e.sol || AP.has(e.n) ? 1e5 : 0) + (and26(e) ? 2e4 : 0) + (e.c === "Andalucía" ? 1e4 : 0) + (tipos.includes(e) ? 5000 : 0) + puntos(e);
         while(true){ let mejor = null, m = 0;
-          libres.forEach(e => { const g = rasgo(e).filter(k => !ya.has(k)).length; if(g > m || (g === m && g > 0 && pref(e) > pref(mejor))){ m = g; mejor = e; } });
+          const nivel = e => e.roto ? 0 : e.sol || AP.has(e.n) ? 2 : 1;   /* primero los resueltos; los mal copiados, solo si traen algo que no trae ningún otro */
+          libres.forEach(e => { const g = rasgo(e).filter(k => !vistos.has(k)).length; if(g > 0 && (!mejor || nivel(e) > nivel(mejor) || (nivel(e) === nivel(mejor) && (g > m || (g === m && pref(e) > pref(mejor)))))){ m = g; mejor = e; } });
           if(!mejor){ if(!quedan.length && libres.length){ mejor = libres.slice().sort((x, y) => pref(y) - pref(x))[0]; } else break; }
           toma(mejor); quedan.push(mejor); libres = libres.filter(e => e !== mejor); }
+        /* al menos uno de Andalucía en cada tarjeta, si lo hay */
+        if(!quedan.some(e => e.c === "Andalucía")){ const an = libres.filter(e => e.c === "Andalucía" && !e.roto).sort((x, y) => pref(y) - pref(x))[0]; if(an){ quedan.push(an); libres = libres.filter(e => e !== an); } }
         libres.forEach(e => { let r = null, m = -1; quedan.forEach(q => { const p = parecido(q, e); if(p > m){ m = p; r = q; } }); e._como = r; sobranClase.push(e);
           if(tipos.includes(e)) tipos.splice(tipos.indexOf(e), 1); });
         quedan.filter(e => !tipos.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => casaBase.push(e));
         sobranClase.sort((x, y) => puntos(y) - puntos(x));
-        window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n); }
+        /* lo que está en la tarjeta (una sola fila) cuenta como hecho en las páginas siguientes */
+        window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.concat(casaBase).filter(e => typeof e.n === "number").map(e => e.n); }
       casaL = casaBase.slice(); tiempoL = sobranClase.slice();
       faltan = casaL.concat(tiempoL);
       /* lo que trae un ejercicio de casa que no sale en ningún «En clase» de este subapartado (regla: lo que no se ha visto en clase no se puede pedir) */
@@ -990,10 +997,6 @@ function monta(){
     }
     zona.addEventListener("click", ev => {
       const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
-      if(b.dataset.ir === "vercasa"){ casaAbierta = !casaAbierta; const w = zona.querySelector(".tpau-casa:not(.tpau-tiempo)"); if(w) w.classList.toggle("abierto", casaAbierta);
-        b.setAttribute("aria-expanded", casaAbierta); b.textContent = casaAbierta ? "Ocultar los de casa" : `Para casa (${casaL.length})`; return; }
-      if(b.dataset.ir === "vertiempo"){ tiempoAbierto = !tiempoAbierto; const w = zona.querySelector(".tpau-tiempo"); if(w) w.classList.toggle("abierto", tiempoAbierto);
-        b.setAttribute("aria-expanded", tiempoAbierto); b.textContent = tiempoAbierto ? "Ocultar los de si queda tiempo" : `Si queda tiempo (${tiempoL.length})`; return; }
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`, true);
       else if(b.dataset.ir === "casa") run.empieza(casaL, 0, `${s}: para casa`, true);
       else if(b.dataset.ir === "pdf") imprimeEscritos();
