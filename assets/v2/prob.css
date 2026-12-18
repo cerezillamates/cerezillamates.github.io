@@ -41,3 +41,5 @@ html.profe .pp-cerrado{display:none}
 .escalones .barra.on{fill:var(--o,#1f4fd8);fill-opacity:.25}
 .escalones .corte{stroke:#c0392b;stroke-width:1.4;stroke-dasharray:4 3}
 .escalones text{font-size:10px}
+.campana .linea.fina{stroke:var(--o,#1f4fd8);stroke-width:1.8}
+.tarjeta-tipo .campana.hoja-graf{max-width:420px}
