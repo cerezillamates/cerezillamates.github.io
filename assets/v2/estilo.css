@@ -1457,7 +1457,7 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 /* pizarra: arriba solo una tira con el nombre y los números; el enunciado flota encima, se mueve y se oculta */
 .piz-arriba.piz-tira{max-height:none;overflow:visible;padding:6px clamp(12px,2.5vw,32px);font-size:.95rem}
 .piz-tira .tpau-cab{margin:0}
-.piz-flota{position:absolute;left:16px;top:12px;z-index:4;width:min(70%,1000px);min-width:260px;max-width:calc(100% - 24px);background:rgba(255,255,255,.96);border:1px solid #cfd6e4;border-radius:10px;box-shadow:0 6px 22px rgba(20,30,50,.14);display:flex;flex-direction:column;resize:both;overflow:hidden;max-height:calc(100% - 24px)}
+.piz-flota{position:absolute;left:16px;top:12px;z-index:4;width:min(70%,1000px);min-width:260px;max-width:calc(100% - 24px);background:rgba(255,255,255,.96);border:1px solid #cfd6e4;border-radius:10px;box-shadow:0 6px 22px rgba(20,30,50,.14);display:flex;flex-direction:column;overflow:hidden;max-height:calc(100% - 24px)}
 .piz-asa{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 6px 3px 12px;background:#eef2fb;border-bottom:1px solid #dfe5f1;cursor:move;touch-action:none;user-select:none;font-size:.8rem;font-weight:700;color:#1f3f8f}
 .piz-asa>span::before{content:"";display:inline-block;width:12px;height:8px;margin-right:8px;background:radial-gradient(circle,#8a99bd 1.2px,transparent 1.4px) 0 0/4px 4px}
 .piz-plegar{font:inherit;font-size:.78rem;font-weight:600;border:1px solid #c9d6f6;background:#fff;border-radius:999px;padding:1px 10px;cursor:pointer;color:inherit}
@@ -1467,7 +1467,10 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .piz-flota-cuerpo .piz-enun .katex-display{margin:.25em 0}
 .piz-flota-cuerpo .piz-enun .katex-display>.katex{font-size:1.6em}
 .piz-flota-cuerpo .piz-enun .katex{font-size:1.18em}
-.piz-flota.plegada{width:auto!important;min-width:0;resize:none}
+.piz-flota.plegada{width:auto!important;height:auto!important;min-width:0}
+.piz-flota.con-alto .piz-flota-cuerpo{max-height:none}
+.piz-tirador{position:absolute;right:0;bottom:0;width:32px;height:32px;cursor:nwse-resize;touch-action:none;z-index:2;background:linear-gradient(135deg,transparent 0 50%,#8a99bd 50% 56%,transparent 56% 66%,#8a99bd 66% 72%,transparent 72% 82%,#8a99bd 82% 88%,transparent 88%)}
+.piz-flota.plegada .piz-tirador{display:none}
 .piz-flota.plegada .piz-flota-cuerpo{display:none}
 .piz-flota.plegada .piz-asa{border-bottom:0}
 /* pizarra: la gráfica de la función, en un recuadro aparte que se abre con «Ver la gráfica» */

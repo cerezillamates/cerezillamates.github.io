@@ -612,7 +612,7 @@ function monta(){
   }
 
   /* el enunciado flota sobre la pizarra: se mueve arrastrando su barra y se oculta; la posición se recuerda entre ejercicios */
-  const FLOTA = {x: null, y: null, w: null, plegada: false};
+  const FLOTA = {x: null, y: null, w: null, h: null, plegada: false};
   /* tamaño de la letra del enunciado en la pizarra: se recuerda en este ordenador */
   const LETRAS = [1, 1.2, 1.45, 1.75, 2.1, 2.5];
   const letraPiz = () => { let k = 1; try { const v = +localStorage.getItem("piz-letra"); if(v >= 0 && v < LETRAS.length && localStorage.getItem("piz-letra") !== null) k = v; } catch(err) {} return LETRAS[k]; };
@@ -629,6 +629,16 @@ function monta(){
     const suelta = () => { d = null; };
     asa.addEventListener("pointerup", suelta); asa.addEventListener("pointercancel", suelta);
     new ResizeObserver(() => { if(f.offsetWidth) FLOTA.w = f.offsetWidth; }).observe(f);
+    /* la esquina de abajo a la derecha cambia el tamaño: con el dedo, el lápiz o el ratón (el resize de CSS no va en las tabletas) */
+    const tir = document.createElement("div"); tir.className = "piz-tirador"; tir.title = "Arrastra para cambiar el tamaño"; f.appendChild(tir);
+    let r0 = null;
+    tir.addEventListener("pointerdown", ev => { ev.preventDefault(); ev.stopPropagation();
+      const r = f.getBoundingClientRect(), z = zona.getBoundingClientRect();
+      r0 = {id: ev.pointerId, x: ev.clientX, y: ev.clientY, w: r.width, h: r.height, l: r.left - z.left, t: r.top - z.top, z}; try { tir.setPointerCapture(ev.pointerId); } catch(err) {} });
+    tir.addEventListener("pointermove", ev => { if(!r0 || ev.pointerId !== r0.id) return;
+      const w = Math.max(260, Math.min(r0.z.width - r0.l - 4, r0.w + ev.clientX - r0.x)), h = Math.max(90, Math.min(r0.z.height - r0.t - 4, r0.h + ev.clientY - r0.y));
+      f.style.width = w + "px"; f.style.height = h + "px"; f.classList.add("con-alto"); FLOTA.w = w; FLOTA.h = h; });
+    const fin = () => { r0 = null; }; tir.addEventListener("pointerup", fin); tir.addEventListener("pointercancel", fin);
     /* que no se quede fuera al cambiar de ejercicio */
     requestAnimationFrame(() => { const z = zona.getBoundingClientRect(); const x = Math.max(0, Math.min(z.width - f.offsetWidth, f.offsetLeft)); if(x !== f.offsetLeft){ f.style.left = x + "px"; FLOTA.x = x; } });
   }
@@ -650,7 +660,7 @@ function monta(){
           </div>
           <div class="piz-zona">
             <canvas class="piz-lienzo" aria-label="Pizarra para escribir"></canvas>
-            <div class="piz-flota" style="${FLOTA.x != null ? `left:${FLOTA.x}px;top:${FLOTA.y}px;` : ""}${FLOTA.w ? `width:${FLOTA.w}px;` : ""}">
+            <div class="piz-flota${FLOTA.h ? " con-alto" : ""}" style="${FLOTA.x != null ? `left:${FLOTA.x}px;top:${FLOTA.y}px;` : ""}${FLOTA.w ? `width:${FLOTA.w}px;` : ""}${FLOTA.h ? `height:${FLOTA.h}px;` : ""}">
               <div class="piz-asa" title="Arrastra para moverlo"><span>Enunciado</span><button type="button" class="piz-letra" data-acc="letra" data-d="-1" aria-label="Letra más pequeña">A−</button><button type="button" class="piz-letra" data-acc="letra" data-d="1" aria-label="Letra más grande">A+</button><button type="button" class="piz-plegar" data-acc="plegar">Ocultar</button></div>
               <div class="piz-flota-cuerpo">
             ${aviso}
