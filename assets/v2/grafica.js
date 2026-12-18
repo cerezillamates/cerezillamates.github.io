@@ -645,6 +645,13 @@ const ESTATICAS = {
   pri15_22(svg){ const g = Graf(svg,{x:[-3.2,2.4],y:[0,10],alto:300}).ejes({px:1,py:2});
     const f=x=>Math.exp(x)+2; g.area(f,-1,2); g.curva(f,-3.2,2.2); g.recta(-3.2,2,2.4,2,"salto");
     g.punto(0,3); g.texto(-3,2,"y = 2","etq","start",4,-8); g.pinta(); },
+  /* Asíntota en el punto frontera (Castilla y León): el área cae en el otro trozo */
+  cyl23eArea(svg){ const g = Graf(svg,{x:[-1,10.8],y:[-4.2,3],alto:280}).ejes({px:1,py:1});
+    const f=x=>1/x; g.area(f,1,10); g.curva(x=>6*x-1,-0.5,0); g.curva(f,0.34,10.6,"b"); g.recta(0,-4.2,0,3,"salto");
+    g.punto(0,-1); g.punto(1,1); g.punto(10,0.1); g.texto(0,2.6,"x = 0","etq","start",6,0); g.texto(0,-1,"(0, −1)","etq","start",8,10); g.pinta(); },
+  cyl17sArea(svg){ const g = Graf(svg,{x:[-0.3,4.3],y:[0,9],alto:280}).ejes({px:1,py:1});
+    const f=x=>2*x; g.area(f,2,3); g.curva(x=>1/(4-x*x),0,1.97); g.curva(f,2,4,"b"); g.recta(2,0,2,9,"salto");
+    g.punto(0,0.25,true); g.punto(2,4); g.punto(4,8,true); g.texto(2,8.6,"x = 2","etq","end",-6,0); g.texto(2,4,"(2, 4)","etq","start",8,10); g.pinta(); },
   pri15_30(svg){ const g = Graf(svg,{x:[-4,4],y:[0,12],alto:300}).ejes({px:1,py:2});
     const f=x=>10/((x+1)*(x+1)); g.area(f,1,3); g.curva(f,-4,-1.05); g.curva(f,-0.95,4); g.recta(-1,0,-1,12,"salto");
     g.punto(0,10); g.texto(-1,11,"x = −1","etq","end",-6,0); g.pinta(); },
