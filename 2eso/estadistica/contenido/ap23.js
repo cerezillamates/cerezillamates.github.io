@@ -13,7 +13,7 @@ const flujo = `<div class="sa-flujo">${[
   ["5","Concluir y proponer","con números y una mejora para el pueblo"]].map(([n,t,d])=>`<div><b>${n}</b><span>${t}</span><i>${d}</i></div>`).join("<em>→</em>")}</div>`;
 const grupos = EST.tabla(["Grupo","Pregunta","Qué recogéis","ODS 11"],[
   ["1","¿Se puede venir andando al instituto?","Minutos que tardáis y cómo venís","11.2 transporte"],
-  ["2","¿Cuánto calienta el sol en el patio?","Temperatura al sol y a la sombra, a la misma hora","11.7 zonas verdes"],
+  ["2","¿Cuánto tráfico pasa por la puerta del instituto?","Coches que pasan en 5 minutos (20 recuentos) y cuántas personas van en cada coche","11.6 aire"],
   ["3","¿Cuánta basura tiramos en clase?","Gramos de cada tipo de basura al día","11.6 residuos"],
   ["4","¿Cómo es nuestra calle?","Papeleras, árboles, bancos y farolas de 15 calles o más","11.3 y 11.7 barrio"]], null, "tw");
 const diapos = `<div class="sa-diapos">${[
@@ -30,7 +30,7 @@ const rubrica = EST.tabla(["Se evalúa","Cuenta"],[
   ["Las medidas, bien calculadas y explicadas en el contexto","25 %"],["Conclusiones con números y una propuesta","15 %"],
   ["La presentación: clara, 5 minutos y habla todo el grupo","15 %"]], null, "tw");
 const sesiones = EST.tabla(["Sesión","En clase"],[
-  ["1","La pregunta y la encuesta (o cómo vais a medir). Recogéis los datos: mínimo 20 por variable. El grupo 2 llega a 20 midiendo varios días; el grupo 4, con todas las calles que podáis (mínimo 15)."],
+  ["1","La pregunta y la encuesta (o cómo vais a medir). Recogéis los datos: mínimo 20 por variable. El grupo 2 hace 20 recuentos de 5 minutos; el grupo 4, con todas las calles que podáis (mínimo 15)."],
   ["2","La tabla y el gráfico (pasos 2 y 3), con la hoja de cálculo."],
   ["3","Las medidas y las conclusiones (pasos 4 y 5). Comprobad las cuentas con la calculadora del trabajo (web)."],
   ["4","Montar la presentación: 8 diapositivas."],
@@ -41,17 +41,28 @@ TEMA.registrar({
   titulo: "Datos de nuestro pueblo (ODS 11)",
   laminas: [
     { portada:true, cuerpo:[] },
-    { titulo:"El concurso", cuerpo:[
-      {p:"Participamos en la <b>VII Gymkana «La Ciencia de los Datos»</b> de la Universidad Carlos III. El tema es el <b>ODS 11: ciudades y comunidades sostenibles</b>: que en el pueblo se pueda vivir bien, moverse sin contaminar, tener zonas verdes y menos basura."},
+    { titulo:"De dónde sale el trabajo", cuerpo:[
+      {p:"El trabajo sale de la <b>VII Gymkana «La Ciencia de los Datos»</b> de la Universidad Carlos III. El tema es el <b>ODS 11: ciudades y comunidades sostenibles</b>: que en el pueblo se pueda vivir bien, moverse sin contaminar, tener zonas verdes y menos basura. En 2.º <b>no nos presentamos al concurso</b>: es un trabajo de clase."},
       {p:"Este año está dedicada a <b>Marta González</b>, investigadora de la Universidad de Berkeley. Estudia con datos cómo nos movemos por las ciudades, para decidir dónde poner una parada de autobús o un carril bici."},
-      {def:["En grupos, recogéis <b>datos reales del pueblo</b>, los estudiáis y los contáis en una <b>presentación de 5 minutos</b> en clase."], etq:"Nuestro trabajo"},
-      {html:`<p><a class="btn" href="https://www.uc3m.es/ss/Satellite/Secundaria/es/TextoDosColumnas/1371489591262/" target="_blank" rel="noopener">Bases del concurso (UC3M)</a></p>`}
+      {def:["En grupos, recogéis <b>datos reales del pueblo</b>, los estudiáis y los contáis en una <b>presentación de 5 minutos</b> en clase."], etq:"Nuestro trabajo"}
     ]},
     { titulo:"Cómo trabaja un científico de datos", cuerpo:[
       {p:"Siempre los mismos pasos. Son los que vais a seguir vosotros."},
       {html:flujo},
     ]},
     { titulo:"Los grupos", cuerpo:[ {html:grupos} ]},
+    { titulo:"Otras preguntas para elegir", cuerpo:[
+      {p:"Como en 2.º no vamos a concurso, un grupo puede cambiar su pregunta por una de estas. Todas se miden con un cronómetro, una cinta métrica, el móvil o una encuesta."},
+      {lista:["¿Cuántas horas dormimos entre semana y cuántas el fin de semana?",
+        "¿Cuánto tardamos en llegar al instituto según cómo venimos?",
+        "¿Cuántos minutos al día pasamos con el móvil? Se mira en el tiempo de pantalla.",
+        "¿Cuánto mide la cuarta de la mano comparada con la altura?",
+        "¿Cuántos segundos aguantamos sin parpadear? ¿Cuál es nuestro tiempo de reacción atrapando una regla al vuelo?",
+        "¿Cuántos pasos damos en el recreo? Lo cuenta el móvil.",
+        "¿Cuántos libros leemos al año? ¿Cuántos mensajes recibimos en una hora?",
+        "¿Cuánto pesa la mochila cada día de la semana?"]},
+      {p:"Los pasos son los mismos: la pregunta y los datos, la tabla, el gráfico, las medidas y las conclusiones."}
+    ]},
     { titulo:"Mi trabajo: la pregunta y los datos", cuerpo:[
       {p:"Os enseño el mío entero. Pregunté a <b>20 compañeros de 2.º</b>: ¿cuántos minutos tardas en llegar al instituto? ¿Cómo vienes?"},
       {html:EST.tabla(["Variable","Tipo","Respuestas"],[
@@ -158,7 +169,7 @@ TEMA.registrar({
     ]},
     { titulo:"Para el profesor", soloEstudio:true, cuerpo:[
       {prop:[{lista:["Saberes: población y muestra, tipos de variables, tablas, gráficos, media, mediana, moda, rango, hoja de cálculo y porcentajes.",
-        "El grupo 2 necesita un termómetro y el 3 una báscula de cocina y permiso para pesar la basura de clase.",
+        "El grupo 2 necesita un cronómetro (vale el del móvil) y permiso para contar coches desde un sitio seguro de la puerta; el 3, una báscula de cocina y permiso para pesar la basura de clase.",
         "Conexiones: Geografía (la ciudad sostenible), Biología (residuos), Tecnología (hoja de cálculo y presentación) y tutoría."]}], etq:"Notas"}
     ]}
   ]

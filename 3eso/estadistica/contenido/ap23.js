@@ -10,7 +10,7 @@ const F = EST.F;
 const min = [5,7,8,10,10,12,12,12,15,15,18,20,20,22,25,25,28,30,32,34], MIN = min;
 const grupos = EST.tabla(["Grupo","Pregunta","Qué medís","Meta del ODS 11"],[
   ["1","¿Se puede ir al instituto andando?","Minutos de trayecto, días andando y medio de transporte","11.2: transporte accesible"],
-  ["2","¿Cuánto más calienta el asfalto que la sombra?","Temperatura a la misma hora en 8–10 puntos, varios días","11.6 y 11.7: aire y zonas verdes"],
+  ["2","¿Cuánto tráfico pasa por la puerta del instituto?","Coches que pasan en 5 minutos, 4 veces al día durante una semana (20 recuentos); cuántas personas van en cada coche y qué tipo de vehículo es","11.2 y 11.6: transporte y aire"],
   ["3","¿Cuánta basura genera una clase en una semana?","Gramos al día de envases, papel, orgánico y resto","11.6: residuos"],
   ["4","¿Tenemos lo necesario a 10 minutos?","Bancos, papeleras, árboles, farolas fundidas y rampas en 15 calles o más","11.3 y 11.7: barrio accesible"]], null, "tw");
 const rubrica = EST.tabla(["Se evalúa","Cuenta"],[
@@ -24,7 +24,7 @@ const flujo = `<div class="sa-flujo">${[
   ["5","Las medidas","centralización, cuartiles (y la caja) y dispersión"],
   ["6","Concluir y proponer","con números y una mejora para el pueblo"]].map(([n,t,d])=>`<div><b>${n}</b><span>${t}</span><i>${d}</i></div>`).join("<em>→</em>")}</div>`;
 const sesiones = EST.tabla(["Sesión","En clase"],[
-  ["1","La pregunta y cómo vais a recoger los datos. Los recogéis: mínimo 20 por variable. El grupo 2 llega a 20 midiendo varios días en los mismos puntos; el grupo 4, con todas las calles que podáis (mínimo 15)."],
+  ["1","La pregunta y cómo vais a recoger los datos. Los recogéis: mínimo 20 por variable. El grupo 2 hace 20 recuentos de 5 minutos; el grupo 4, con todas las calles que podáis (mínimo 15)."],
   ["2","Ordenar y limpiar, la tabla y el gráfico (pasos 2 a 4), con la plantilla de Excel."],
   ["3","Las medidas y las conclusiones (pasos 5 y 6). Comprobad las cuentas con la calculadora del trabajo (web)."],
   ["4","El guion del vídeo: qué se ve y qué se dice en cada minuto."],
@@ -185,9 +185,9 @@ TEMA.registrar({
     ]},
     { titulo:"Para el profesor", soloEstudio:true, cuerpo:[
       {prop:[{lista:["<b>Saberes:</b> población y muestra, tipos de variable, tablas (datos sueltos y agrupados), gráficos, centralización, cuartiles y caja, dispersión (rango, σ y CV) y porcentajes.",
-        "<b>Idea:</b> el ejemplo está resuelto entero como modelo; cada grupo repite los pasos con sus datos. Los grupos 2 y 3 necesitan termómetro y báscula de cocina, y permiso para salir o pesar en el centro.",
+        "<b>Idea:</b> el ejemplo está resuelto entero como modelo; cada grupo repite los pasos con sus datos. El grupo 2 cuenta desde un sitio seguro de la puerta, con un cronómetro (vale el del móvil) y permiso para salir; el grupo 3 necesita una báscula de cocina y permiso para pesar la basura.",
         "<b>Cuartiles:</b> método de clase, el de esta web, la calculadora del trabajo y la plantilla. El manual del concurso usa otro método (lugar $\\frac{k}{4}(n + 1)$); los valores salen parecidos.",
-        "<b>Conexiones:</b> Geografía (ciudad sostenible), Biología (residuos e islas de calor), Tecnología (edición de vídeo) y tutoría."]}], etq:"Notas"}
+        "<b>Conexiones:</b> Geografía (ciudad sostenible), Biología (residuos y calidad del aire), Tecnología (edición de vídeo) y tutoría."]}], etq:"Notas"}
     ]}
   ]
 });
