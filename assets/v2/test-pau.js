@@ -934,14 +934,16 @@ function monta(){
       /* los de Andalucía 2026 siempre en clase o en casa, aunque repitan tipo */
       const and26 = e => e.c === "Andalucía" && e.y === 2026;
       const puntos = e => (e.y === 2026 ? 1000 : 0) + (e.c === "Andalucía" ? 500 : 0) + (e.roto ? -3000 : 0) + (e.y || 0) + (e.lv || 0) * .1;
-      /* en la tarjeta, solo los tipos distintos, sin que quede nada sin explicar: un ejercicio entra si trae algo que no sale
-         en los que ya están (ver rasgo). Ante la duda, se queda. Los demás se hacen igual que alguno de la tarjeta y pasan a
-         «Más problemas de selectividad». Siempre se quedan el de explicar y los de Andalucía 2026, y al menos uno de Andalucía.
-         Primero los resueltos; a igualdad, ver pref. */
+      /* en la tarjeta, lo mínimo para que no quede nada sin explicar: el menor grupo de ejercicios que entre todos traen
+         todo lo que se puede preguntar aquí (ver rasgo). Un mismo ejercicio puede cubrir varias cosas a la vez.
+         Los demás se hacen igual que alguno de la tarjeta y pasan a «Más problemas de selectividad».
+         Siempre se queda el de explicar. A igualdad: resuelto, bien copiado, Andalucía 2026, Andalucía, el más reciente. */
       if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
-        const fijo = e => e._prio === 0 || and26(e);
-        /* todo lo que se puede preguntar aquí: cada tipo de función, cada pregunta que se hace en esta página (también las de páginas anteriores), la ecuación de 2.º grado y los tres trozos, el contexto, lo que pide el dato, descartar soluciones, pedir la gráfica y cada trampa (Repaso para el 10) */
-        const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(preguntasAqui(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e), e.gr ? ["pide la gráfica"] : [], trampaAqui(e) ? ["trampa " + e.n] : []))];
+        const fijo = e => e._prio === 0;
+        /* lo que hay que haber visto: cada tipo de función, cada pregunta propia de esta página, el contexto, lo que pide el dato,
+           descartar soluciones, pedir la gráfica, cada trampa (Repaso para el 10) y un ejercicio de Andalucía.
+           Tres trozos, la ecuación de 2.º grado y lo de páginas anteriores no cambian el método: no cuentan. */
+        const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(propias(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e).filter(x => x === "descartar soluciones"), e.gr ? ["pide la gráfica"] : [], trampaAqui(e) ? ["trampa " + e.n] : [], e.c === "Andalucía" ? ["Andalucía"] : []))];
         tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
         /* lo ya hecho en otro apartado no se repite en la tarjeta */
         const nYa = new Set(ya.map(e => e.n)); tipos.filter(e => nYa.has(e.n)).forEach(e => tipos.splice(tipos.indexOf(e), 1));
@@ -950,15 +952,19 @@ function monta(){
         const toma = e => rasgo(e).forEach(k => vistos.add(k));
         cand.filter(fijo).forEach(e => { toma(e); quedan.push(e); });
         let libres = cand.filter(e => !fijo(e));
-        /* a igualdad: bien copiado, resuelto, fijado por la profesora, Andalucía 2026, Andalucía, de clase, el más reciente */
-        const pref = e => (e.roto ? -1e6 : 0) + (e.sol || AP.has(e.n) ? 1e5 : 0) + (and26(e) ? 2e4 : 0) + (e.c === "Andalucía" ? 1e4 : 0) + (tipos.includes(e) ? 5000 : 0) + puntos(e);
+        const calidad = e => (e.roto ? -100 : 0) + (e.sol || AP.has(e.n) ? 4 : 0) + (and26(e) ? 2 : 0) + (e.c === "Andalucía" ? 1 : 0) + (puntos(e) % 1000) / 1e4;
+        /* voraz: el que más cosas nuevas trae; a igualdad, el de más calidad */
         while(true){ let mejor = null, m = 0;
-          const nivel = e => e.roto ? 0 : e.sol || AP.has(e.n) ? 2 : 1;   /* primero los resueltos; los mal copiados, solo si traen algo que no trae ningún otro */
-          libres.forEach(e => { const g = rasgo(e).filter(k => !vistos.has(k)).length; if(g > 0 && (!mejor || nivel(e) > nivel(mejor) || (nivel(e) === nivel(mejor) && (g > m || (g === m && pref(e) > pref(mejor)))))){ m = g; mejor = e; } });
-          if(!mejor){ if(!quedan.length && libres.length){ mejor = libres.slice().sort((x, y) => pref(y) - pref(x))[0]; } else break; }
+          libres.forEach(e => { const g = rasgo(e).filter(k => !vistos.has(k)).length; if(g > 0 && (g > m || (g === m && calidad(e) > calidad(mejor)))){ m = g; mejor = e; } });
+          if(!mejor){ if(!quedan.length && libres.length) mejor = libres.slice().sort((x, y) => calidad(y) - calidad(x))[0]; else break; }
           toma(mejor); quedan.push(mejor); libres = libres.filter(e => e !== mejor); }
-        /* al menos uno de Andalucía en cada tarjeta, si lo hay */
-        if(!quedan.some(e => e.c === "Andalucía")){ const an = libres.filter(e => e.c === "Andalucía" && !e.roto).sort((x, y) => pref(y) - pref(x))[0]; if(an){ quedan.push(an); libres = libres.filter(e => e !== an); } }
+        /* quitar los que sobran: si todo lo que trae ya lo traen los demás (primero los de menos calidad) */
+        quedan.filter(e => !fijo(e)).sort((x, y) => calidad(x) - calidad(y)).forEach(e => { const otros = new Set(quedan.filter(q => q !== e).flatMap(rasgo));
+          if(rasgo(e).every(k => otros.has(k))){ quedan.splice(quedan.indexOf(e), 1); libres.push(e); } });
+        /* cambiar uno sin resolver o mal copiado por uno mejor que traiga lo que solo traía él */
+        quedan.slice().forEach(e => { if(fijo(e)) return; const otros = new Set(quedan.filter(q => q !== e).flatMap(rasgo)), solo = rasgo(e).filter(k => !otros.has(k));
+          const mejor = libres.filter(x => calidad(x) > calidad(e) && solo.every(k => rasgo(x).includes(k))).sort((x, y) => calidad(y) - calidad(x))[0];
+          if(mejor){ quedan.splice(quedan.indexOf(e), 1, mejor); libres.splice(libres.indexOf(mejor), 1, e); } });
         libres.forEach(e => { let r = null, m = -1; quedan.forEach(q => { const p = parecido(q, e); if(p > m){ m = p; r = q; } }); e._como = r; sobranClase.push(e);
           if(tipos.includes(e)) tipos.splice(tipos.indexOf(e), 1); });
         quedan.filter(e => !tipos.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => casaBase.push(e));
