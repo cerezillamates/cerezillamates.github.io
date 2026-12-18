@@ -176,7 +176,7 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261218m")
+    window.PAU ? null : script("pau/datos.js?v=20261218n")
   ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261218d").catch(() => null));
   return cargando;
 }
