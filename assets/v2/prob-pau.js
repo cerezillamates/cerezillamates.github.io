@@ -63,7 +63,7 @@ function tarjetaEx(e, abrir, clase = e.clase){
 function tipos(){
   $$(".ppau[data-a][data-s]").forEach(div => {
     const a = +div.dataset.a, s = div.dataset.s;
-    const enClase = e => e.clase && e.a === a;
+    const enClase = e => e.clase && e.a === a && e.s === s;
     const ex = P().ex.filter(e => esta(e, a, s))
       .sort((x, y) => (enClase(y) - enClase(x)) || (prio(y) - prio(x)) || (y.y - x.y));
     if(!ex.length){ div.innerHTML = ""; return; }

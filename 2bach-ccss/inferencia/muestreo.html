@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestreo · Inferencia · 2.º Bach CCSS</title>
+<meta name="description" content="Muestreo para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: tipos de muestreo, afijación proporcional y medias muestrales, con ejercicios de selectividad.">
+<meta name="mates:pagina" content="Inferencia: Muestreo">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/inferencia/muestreo.html">
+<meta property="og:title" content="Muestreo · Inferencia · 2.º Bach CCSS">
+<meta property="og:description" content="Muestreo para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: tipos de muestreo, afijación proporcional y medias muestrales, con ejercicios de selectividad.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261217a">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261218e">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261127" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261218e" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Inferencia</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Muestreo</span></nav><a class="volver" href="index.html">Inferencia</a>
+  <div class="acciones"></div>
+</div></header>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<p class="pp-cerrado recuadro aviso">Este tema todavía no está abierto. Si quieres usarlo, pide acceso a Mercedes.</p>
+<div class="solo-profe">
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Inferencia, apartado 1</p>
+  <h1>Muestreo</h1>
+  <p class="entrada">Para estudiar una población se toma una muestra, y hay que elegirla bien para que la represente.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Una muestra elegida «a dedo» está <b>sesgada</b>: el muestreo tiene que ser aleatorio.</li><li>Afijación proporcional: la misma fracción $\dfrac nN$ en todos los estratos.</li><li>Medias de todas las muestras: el muestreo aleatorio simple es con reemplazamiento (las muestras pueden repetir elementos).</li></ul>
+  <h3>Truco</h3><ul><li>Estratificado: regla de tres con el total, $\;n_i=n\cdot\dfrac{N_i}{N}$.</li><li>Si salen decimales, redondea y comprueba que la suma es $n$.</li><li>Media de las medias $=\mu$; varianza de las medias $=\dfrac{\sigma^2}{n}$.</li></ul>
+</section>
+</div><section id="metodo">
+  <h2>Pasos</h2>
+  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">Estratificado con afijación proporcional</span><ol><li>Fracción de muestreo: $k=\dfrac nN$.</li><li>En cada estrato: $n_i=k\cdot N_i$.</li><li>Comprueba que $n_1+n_2+\dots=n$.</li></ol></div><div class="recuadro metodo"><span class="tit">Qué piden</span><div class="ramas en-paso"><div class="rama"><span class="si">Tipo de muestreo o ficha técnica</span><span class="fl">→</span><span>Población, diseño, tamaño y parámetro</span></div><div class="rama"><span class="si">Repartir una muestra</span><span class="fl">→</span><span>Afijación proporcional</span></div><div class="rama"><span class="si">Media o varianza de las medias</span><span class="fl">→</span><span>$\mu$ y $\sigma^2/n$</span></div></div></div></div>
+</section><section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Tipos de muestreo</h3>
+  <div class="recuadro def"><span class="tit">Muestreos probabilísticos</span><p><b>Aleatorio simple:</b> todos los individuos tienen la misma probabilidad de salir. <b>Sistemático:</b> se elige uno al azar y los demás a intervalos fijos. <b>Estratificado:</b> se divide la población en estratos y se elige al azar en cada uno, proporcionalmente a su tamaño. <b>Por conglomerados:</b> se eligen al azar grupos enteros.</p><p>Un estrato es homogéneo; un conglomerado es heterogéneo, como la población.</p></div><div class="recuadro def"><span class="tit">Ficha técnica</span><p>Población (a quién se estudia), diseño muestral (tipo de muestreo), tamaño muestral ($n$) y parámetro estimado (la media o la proporción que se quiere conocer).</p></div>
+  <div class="ppau" data-a="1" data-s="Tipos de muestreo"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Estratificado con afijación proporcional</h3>
+  <div class="recuadro def"><span class="tit">Afijación proporcional</span><div class="formula">$$ \frac{n_1}{N_1}=\frac{n_2}{N_2}=\dots=\frac{n}{N} $$</div><p>Si hay subgrupos dentro de cada estrato (hombres y mujeres), se reparte igual dentro del estrato.</p></div>
+  <div class="ppau" data-a="1" data-s="Estratificado con afijación proporcional"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Medias de todas las muestras de una población</h3>
+  <div class="recuadro def"><span class="tit">Media y varianza de las medias muestrales</span><p>Población $\{x_1,\dots,x_N\}$: $\;\mu=\dfrac{\sum x_i}{N}$, $\;\sigma^2=\dfrac{\sum x_i^2}{N}-\mu^2$.</p><div class="formula">$$ \mu_{\bar X}=\mu\qquad\sigma^2_{\bar X}=\frac{\sigma^2}{n}\qquad\sigma_{\bar X}=\frac{\sigma}{\sqrt n} $$</div><p>Con $N$ elementos hay $N^n$ muestras de tamaño $n$.</p></div>
+  <div class="ppau" data-a="1" data-s="Medias de todas las muestras de una población"></div>
+</div>
+</section><section id="resumen">
+  <h2>Resumen de fórmulas y conceptos</h2>
+  <div class="res-tarjetas"><div class="res-t c0"><h3>Afijación</h3><p>$n_i=n\,N_i/N$</p></div><div class="res-t c1"><h3>Medias</h3><p>$\mu_{\bar X}=\mu$, $\;\sigma^2_{\bar X}=\sigma^2/n$</p></div><div class="res-t c2"><h3>Sesgo</h3><p>Muestra no aleatoria</p></div></div>
+  <nav class="siguiente" aria-label="Apartados"><a href="index.html"><small>Anterior</small><b>Mapa de Inferencia</b></a><a class="sig" href="distribuciones.html"><small>Siguiente</small><b>2. Distribución de la media y de la proporción muestral</b></a></nav>
+</section>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>

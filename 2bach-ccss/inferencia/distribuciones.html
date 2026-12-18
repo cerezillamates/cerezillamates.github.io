@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribución de la media y de la proporción muestral · Inferencia · 2.º Bach CCSS</title>
+<meta name="description" content="Distribución de la media y de la proporción muestral para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía, con ejercicios de selectividad.">
+<meta name="mates:pagina" content="Inferencia: Distribución de la media y de la proporción muestral">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/inferencia/distribuciones.html">
+<meta property="og:title" content="Distribución de la media y de la proporción muestral · Inferencia · 2.º Bach CCSS">
+<meta property="og:description" content="Distribución de la media y de la proporción muestral para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía, con ejercicios de selectividad.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261217a">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261218e">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261127" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261218e" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Inferencia</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Distribución de la media y de la proporción muestral</span></nav><a class="volver" href="index.html">Inferencia</a>
+  <div class="acciones"></div>
+</div></header>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<p class="pp-cerrado recuadro aviso">Este tema todavía no está abierto. Si quieres usarlo, pide acceso a Mercedes.</p>
+<div class="solo-profe">
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Inferencia, apartado 2</p>
+  <h1>Distribución de la media y de la proporción muestral</h1>
+  <p class="entrada">Las medias o las proporciones de las muestras de tamaño $n$ también se reparten como una normal, más estrecha cuanto mayor es $n$.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Un individuo usa $\sigma$; la media de $n$ individuos usa $\dfrac{\sigma}{\sqrt n}$.</li><li>Si dan la varianza, $\sigma$ es su raíz.</li><li>La distribución de la suma de los $n$ valores no entra en 2026.</li></ul>
+  <h3>Truco</h3><ul><li>Escribe siempre la distribución: $\bar X\sim N\big(\mu;\,\sigma/\sqrt n\big)$.</li><li>«Porcentaje de muestras» es una probabilidad de $\bar X$.</li><li>Con muchos datos, los extremos se compensan: la media se mueve poco.</li></ul>
+</section>
+</div><section id="metodo">
+  <h2>Pasos</h2>
+  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">Media muestral</span><ol><li>$\bar X\sim N\Big(\mu;\,\dfrac{\sigma}{\sqrt n}\Big)$.</li><li>Tipifica: $Z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}$.</li><li>Lee la tabla como en la normal.</li></ol></div><div class="recuadro metodo"><span class="tit">Qué piden</span><div class="ramas en-paso"><div class="rama"><span class="si">Una probabilidad</span><span class="fl">→</span><span>Tipificar y tabla</span></div><div class="rama"><span class="si">Dan la probabilidad; falta $\mu$ o $n$</span><span class="fl">→</span><span>Busca $z$ y despeja</span></div><div class="rama"><span class="si">Una proporción</span><span class="fl">→</span><span>$\hat P\sim N\big(p;\sqrt{pq/n}\big)$</span></div></div></div></div>
+</section><section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Distribución de la media muestral</h3>
+  <div class="recuadro def"><span class="tit">Teorema central del límite</span><p>Si la población es normal (cualquier $n$) o si $n\ge30$:</p><div class="formula">$$ \bar X\sim N\Big(\mu;\;\frac{\sigma}{\sqrt n}\Big) $$</div><figure class="campana hoja-graf"><svg viewBox="0 0 300 120" role="img" aria-label="Campana de Gauss"><path class="linea" d="M10.0,95.9 L11.2,95.9 L12.3,95.9 L13.5,95.9 L14.7,95.8 L15.8,95.8 L17.0,95.8 L18.2,95.8 L19.3,95.8 L20.5,95.7 L21.7,95.7 L22.8,95.7 L24.0,95.6 L25.2,95.6 L26.3,95.6 L27.5,95.5 L28.7,95.5 L29.8,95.4 L31.0,95.4 L32.2,95.3 L33.3,95.2 L34.5,95.1 L35.7,95.1 L36.8,95.0 L38.0,94.9 L39.2,94.8 L40.3,94.7 L41.5,94.6 L42.7,94.4 L43.8,94.3 L45.0,94.2 L46.2,94.0 L47.3,93.9 L48.5,93.7 L49.7,93.5 L50.8,93.3 L52.0,93.1 L53.2,92.8 L54.3,92.6 L55.5,92.3 L56.7,92.1 L57.8,91.8 L59.0,91.5 L60.2,91.1 L61.3,90.8 L62.5,90.4 L63.7,90.0 L64.8,89.6 L66.0,89.2 L67.2,88.8 L68.3,88.3 L69.5,87.8 L70.7,87.3 L71.8,86.7 L73.0,86.1 L74.2,85.5 L75.3,84.9 L76.5,84.3 L77.7,83.6 L78.8,82.9 L80.0,82.1 L81.2,81.4 L82.3,80.6 L83.5,79.8 L84.7,78.9 L85.8,78.1 L87.0,77.2 L88.2,76.2 L89.3,75.3 L90.5,74.3 L91.7,73.3 L92.8,72.2 L94.0,71.2 L95.2,70.1 L96.3,69.0 L97.5,67.9 L98.7,66.7 L99.8,65.5 L101.0,64.4 L102.2,63.1 L103.3,61.9 L104.5,60.7 L105.7,59.4 L106.8,58.2 L108.0,56.9 L109.2,55.7 L110.3,54.4 L111.5,53.1 L112.7,51.8 L113.8,50.6 L115.0,49.3 L116.2,48.1 L117.3,46.8 L118.5,45.6 L119.7,44.4 L120.8,43.2 L122.0,42.0 L123.2,40.8 L124.3,39.7 L125.5,38.6 L126.7,37.5 L127.8,36.5 L129.0,35.5 L130.2,34.5 L131.3,33.6 L132.5,32.7 L133.7,31.9 L134.8,31.1 L136.0,30.4 L137.2,29.7 L138.3,29.1 L139.5,28.5 L140.7,28.0 L141.8,27.5 L143.0,27.1 L144.2,26.8 L145.3,26.5 L146.5,26.3 L147.7,26.1 L148.8,26.0 L150.0,26.0 L151.2,26.0 L152.3,26.1 L153.5,26.3 L154.7,26.5 L155.8,26.8 L157.0,27.1 L158.2,27.5 L159.3,28.0 L160.5,28.5 L161.7,29.1 L162.8,29.7 L164.0,30.4 L165.2,31.1 L166.3,31.9 L167.5,32.7 L168.7,33.6 L169.8,34.5 L171.0,35.5 L172.2,36.5 L173.3,37.5 L174.5,38.6 L175.7,39.7 L176.8,40.8 L178.0,42.0 L179.2,43.2 L180.3,44.4 L181.5,45.6 L182.7,46.8 L183.8,48.1 L185.0,49.3 L186.2,50.6 L187.3,51.8 L188.5,53.1 L189.7,54.4 L190.8,55.7 L192.0,56.9 L193.2,58.2 L194.3,59.4 L195.5,60.7 L196.7,61.9 L197.8,63.1 L199.0,64.4 L200.2,65.5 L201.3,66.7 L202.5,67.9 L203.7,69.0 L204.8,70.1 L206.0,71.2 L207.2,72.2 L208.3,73.3 L209.5,74.3 L210.7,75.3 L211.8,76.2 L213.0,77.2 L214.2,78.1 L215.3,78.9 L216.5,79.8 L217.7,80.6 L218.8,81.4 L220.0,82.1 L221.2,82.9 L222.3,83.6 L223.5,84.3 L224.7,84.9 L225.8,85.5 L227.0,86.1 L228.2,86.7 L229.3,87.3 L230.5,87.8 L231.7,88.3 L232.8,88.8 L234.0,89.2 L235.2,89.6 L236.3,90.0 L237.5,90.4 L238.7,90.8 L239.8,91.1 L241.0,91.5 L242.2,91.8 L243.3,92.1 L244.5,92.3 L245.7,92.6 L246.8,92.8 L248.0,93.1 L249.2,93.3 L250.3,93.5 L251.5,93.7 L252.7,93.9 L253.8,94.0 L255.0,94.2 L256.2,94.3 L257.3,94.4 L258.5,94.6 L259.7,94.7 L260.8,94.8 L262.0,94.9 L263.2,95.0 L264.3,95.1 L265.5,95.1 L266.7,95.2 L267.8,95.3 L269.0,95.4 L270.2,95.4 L271.3,95.5 L272.5,95.5 L273.7,95.6 L274.8,95.6 L276.0,95.6 L277.2,95.7 L278.3,95.7 L279.5,95.7 L280.7,95.8 L281.8,95.8 L283.0,95.8 L284.2,95.8 L285.3,95.8 L286.5,95.9 L287.7,95.9 L288.8,95.9 L290.0,95.9"/><path class="linea fina" d="M10.0,96.0 L11.2,96.0 L12.3,96.0 L13.5,96.0 L14.7,96.0 L15.8,96.0 L17.0,96.0 L18.2,96.0 L19.3,96.0 L20.5,96.0 L21.7,96.0 L22.8,96.0 L24.0,96.0 L25.2,96.0 L26.3,96.0 L27.5,96.0 L28.7,96.0 L29.8,96.0 L31.0,96.0 L32.2,96.0 L33.3,96.0 L34.5,96.0 L35.7,96.0 L36.8,96.0 L38.0,96.0 L39.2,96.0 L40.3,96.0 L41.5,96.0 L42.7,96.0 L43.8,96.0 L45.0,96.0 L46.2,96.0 L47.3,96.0 L48.5,96.0 L49.7,96.0 L50.8,96.0 L52.0,96.0 L53.2,96.0 L54.3,96.0 L55.5,96.0 L56.7,96.0 L57.8,96.0 L59.0,96.0 L60.2,96.0 L61.3,96.0 L62.5,96.0 L63.7,96.0 L64.8,96.0 L66.0,96.0 L67.2,96.0 L68.3,96.0 L69.5,96.0 L70.7,96.0 L71.8,96.0 L73.0,96.0 L74.2,96.0 L75.3,96.0 L76.5,96.0 L77.7,96.0 L78.8,96.0 L80.0,95.9 L81.2,95.9 L82.3,95.9 L83.5,95.9 L84.7,95.9 L85.8,95.8 L87.0,95.8 L88.2,95.7 L89.3,95.6 L90.5,95.5 L91.7,95.4 L92.8,95.3 L94.0,95.1 L95.2,94.9 L96.3,94.6 L97.5,94.3 L98.7,93.9 L99.8,93.4 L101.0,92.9 L102.2,92.3 L103.3,91.6 L104.5,90.7 L105.7,89.7 L106.8,88.6 L108.0,87.3 L109.2,85.8 L110.3,84.1 L111.5,82.2 L112.7,80.0 L113.8,77.6 L115.0,74.9 L116.2,72.0 L117.3,68.8 L118.5,65.2 L119.7,61.4 L120.8,57.2 L122.0,52.7 L123.2,48.0 L124.3,42.9 L125.5,37.6 L126.7,32.0 L127.8,26.3 L129.0,20.3 L130.2,14.2 L131.3,7.9 L132.5,1.7 L133.7,-4.6 L134.8,-10.9 L136.0,-17.0 L137.2,-22.9 L138.3,-28.6 L139.5,-33.9 L140.7,-38.9 L141.8,-43.5 L143.0,-47.6 L144.2,-51.1 L145.3,-54.1 L146.5,-56.5 L147.7,-58.2 L148.8,-59.2 L150.0,-59.6 L151.2,-59.2 L152.3,-58.2 L153.5,-56.5 L154.7,-54.1 L155.8,-51.1 L157.0,-47.6 L158.2,-43.5 L159.3,-38.9 L160.5,-33.9 L161.7,-28.6 L162.8,-22.9 L164.0,-17.0 L165.2,-10.9 L166.3,-4.6 L167.5,1.7 L168.7,7.9 L169.8,14.2 L171.0,20.3 L172.2,26.3 L173.3,32.0 L174.5,37.6 L175.7,42.9 L176.8,48.0 L178.0,52.7 L179.2,57.2 L180.3,61.4 L181.5,65.2 L182.7,68.8 L183.8,72.0 L185.0,74.9 L186.2,77.6 L187.3,80.0 L188.5,82.2 L189.7,84.1 L190.8,85.8 L192.0,87.3 L193.2,88.6 L194.3,89.7 L195.5,90.7 L196.7,91.6 L197.8,92.3 L199.0,92.9 L200.2,93.4 L201.3,93.9 L202.5,94.3 L203.7,94.6 L204.8,94.9 L206.0,95.1 L207.2,95.3 L208.3,95.4 L209.5,95.5 L210.7,95.6 L211.8,95.7 L213.0,95.8 L214.2,95.8 L215.3,95.9 L216.5,95.9 L217.7,95.9 L218.8,95.9 L220.0,95.9 L221.2,96.0 L222.3,96.0 L223.5,96.0 L224.7,96.0 L225.8,96.0 L227.0,96.0 L228.2,96.0 L229.3,96.0 L230.5,96.0 L231.7,96.0 L232.8,96.0 L234.0,96.0 L235.2,96.0 L236.3,96.0 L237.5,96.0 L238.7,96.0 L239.8,96.0 L241.0,96.0 L242.2,96.0 L243.3,96.0 L244.5,96.0 L245.7,96.0 L246.8,96.0 L248.0,96.0 L249.2,96.0 L250.3,96.0 L251.5,96.0 L252.7,96.0 L253.8,96.0 L255.0,96.0 L256.2,96.0 L257.3,96.0 L258.5,96.0 L259.7,96.0 L260.8,96.0 L262.0,96.0 L263.2,96.0 L264.3,96.0 L265.5,96.0 L266.7,96.0 L267.8,96.0 L269.0,96.0 L270.2,96.0 L271.3,96.0 L272.5,96.0 L273.7,96.0 L274.8,96.0 L276.0,96.0 L277.2,96.0 L278.3,96.0 L279.5,96.0 L280.7,96.0 L281.8,96.0 L283.0,96.0 L284.2,96.0 L285.3,96.0 L286.5,96.0 L287.7,96.0 L288.8,96.0 L290.0,96.0"/><line x1="8" y1="96" x2="292" y2="96" class="eje"/><line x1="150.0" y1="96" x2="150.0" y2="100" class="eje"/><text x="150.0" y="112" text-anchor="middle">μ</text></svg><figcaption>Un individuo: $N(\mu;\,\sigma)$. La media de $n$ individuos: $N(\mu;\,\sigma/\sqrt n)$, misma media y campana más estrecha.</figcaption></figure></div>
+  <div class="ppau" data-a="2" data-s="Distribución de la media muestral"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Hallar μ, σ o n a partir de una probabilidad</h3>
+  <div class="recuadro def"><span class="tit">Despejar de la tipificación</span><p>$P(\bar X&lt;210)=0{,}9772$ con $\mu=200$, $\sigma=50$: la tabla da $z=2$, así que</p><div class="formula">$$ \frac{210-200}{50/\sqrt n}=2\;\Rightarrow\;\sqrt n=10\;\Rightarrow\;n=100 $$</div></div>
+  <div class="ppau" data-a="2" data-s="Hallar μ, σ o n a partir de una probabilidad"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Distribución de la proporción muestral</h3>
+  <div class="recuadro def"><span class="tit">Proporción muestral</span><p>Si la proporción en la población es $p$ y $n\ge30$:</p><div class="formula">$$ \hat P\sim N\Big(p;\;\sqrt{\frac{p\,q}{n}}\Big) $$</div></div>
+  <div class="ppau" data-a="2" data-s="Distribución de la proporción muestral"></div>
+</div>
+</section><section id="resumen">
+  <h2>Resumen de fórmulas y conceptos</h2>
+  <div class="res-tarjetas"><div class="res-t c0"><h3>Media</h3><p>$N(\mu;\sigma/\sqrt n)$</p></div><div class="res-t c1"><h3>Proporción</h3><p>$N(p;\sqrt{pq/n})$</p></div><div class="res-t c2"><h3>Tipificar</h3><p>$Z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}$</p></div></div>
+  <nav class="siguiente" aria-label="Apartados"><a href="muestreo.html"><small>Anterior</small><b>1. Muestreo</b></a><a class="sig" href="ic-media.html"><small>Siguiente</small><b>3. Intervalo de confianza para la media</b></a></nav>
+</section>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>
