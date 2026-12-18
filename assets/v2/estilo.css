@@ -1505,3 +1505,13 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 .piz-asa .piz-letra{margin-left:6px;min-width:44px;padding:4px 8px;font-weight:700;border:1px solid #cfd6e4;border-radius:6px;background:#fff;cursor:pointer}
 .piz-asa .piz-letra+.piz-plegar{margin-left:6px}
 .piz-asa>span{margin-right:auto}
+/* pasos en el móvil: cada paso en vertical (título arriba, texto debajo), sin cajas altas y vacías */
+@container (max-width:560px){
+  :is(.cpasos,.aviso-entrada) .cm-ramas>.cm-col{display:flex;flex-direction:column}
+  :is(.cpasos,.aviso-entrada) .cm-ramas>.cm-col>*+*{margin-top:12px}
+  :is(.cpasos,.aviso-entrada) .cm-ramas>.cm-col>*:nth-child(n+2)::before{display:block;top:-11px;left:50%;height:5px;width:0;border-top:0;border-left:2px solid var(--l)}
+  :is(.cpasos,.aviso-entrada) .cm-ramas>.cm-col>*:nth-child(n+2)::after{display:block;top:-8px;left:calc(50% - 5px);border:5px solid transparent;border-top:7px solid var(--l);border-bottom:0}
+  :is(.cpasos,.aviso-entrada) .cm-n.cm-t{display:block}
+}
+/* fórmulas y tablas anchas en el móvil: se deslizan dentro de su caja, la página no se mueve de lado */
+@media (max-width:600px){.esquema,.mano .r>p,.mano .r>table.signos{max-width:100%;overflow-x:auto;overflow-y:hidden}.mano .r>table.signos{display:block}}
