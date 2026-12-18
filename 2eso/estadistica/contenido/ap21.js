@@ -3,7 +3,7 @@
    0,5 a la primera, 0,25 a la segunda, 0 después. Al final, nota y código para Moodle.
    Contextos de los cuatro grupos (ODS 11). No repite los ejercicios de la explicación ni los de clase. */
 (function(){
-const P = "1. Preparar la encuesta", T = "2. La tabla", G = "3. Los gráficos", M = "4. Las medidas", C = "5. Concluir";
+const P = "1. Pregunta y datos", T = "2. La tabla", G = "3. Los gráficos", M = "4. Las medidas", C = "5. Concluir y proponer";
 const far = "Farolas fundidas en 15 calles: 0, 1, 0, 2, 0, 1, 3, 0, 1, 0, 2, 1, 0, 0, 1.";
 const farT = EST.tabla(["$x_i$","$n_i$","$N_i$"],[[0,7,7],[1,5,12],[2,2,14],[3,1,15]],["Total",15,""]);
 
@@ -94,7 +94,7 @@ TEMA.registrar({
     { portada:true, cuerpo:[] },
     { titulo:"La batería", cuerpo:[
       {p:"En este tema no hay examen: se evalúa el trabajo final. La batería son 20 preguntas en el orden del trabajo."},
-      {html:EST.tabla(["Pasos del trabajo","Preguntas"],[["1. Preparar la encuesta","1 a 3"],["2. La tabla","4 a 9"],["3. Los gráficos","10 a 12"],["4. Las medidas","13 a 18"],["5. Concluir","19 y 20"]], null, "tw")},
+      {html:EST.tabla(["Pasos del trabajo","Preguntas"],[["1. Pregunta y datos","1 a 3"],["2. La tabla","4 a 9"],["3. Los gráficos","10 a 12"],["4. Las medidas","13 a 18"],["5. Concluir y proponer","19 y 20"]], null, "tw")},
       {def:["No se pasa a la siguiente hasta acertar. 0,5 puntos a la primera, 0,25 a la segunda y 0 después. Al terminar sale la nota y un código: se pega en la tarea de Moodle."], etq:"Cómo funciona"},
       {html:`<p><a class="btn main" href="bateria.html">Abrir la batería</a></p>`}
     ]}

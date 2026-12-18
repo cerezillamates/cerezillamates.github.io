@@ -7,14 +7,15 @@ const F = EST.F;
 const min = [5,7,8,10,10,12,12,12,15,15,18,20,20,22,25,25,28,30,32,34], MIN = min;
 const flujo = `<div class="sa-flujo">${[
   ["1","Pregunta y datos","encuesta, medir, contar o descargar"],
-  ["2","Calcular","tabla, media, mediana, moda y rango"],
-  ["3","Representar","el gráfico que toca"],
-  ["4","Concluir y proponer","con números y una mejora para el pueblo"]].map(([n,t,d])=>`<div><b>${n}</b><span>${t}</span><i>${d}</i></div>`).join("<em>→</em>")}</div>`;
+  ["2","La tabla","nᵢ, fᵢ y %"],
+  ["3","El gráfico","el que toca, con título y ejes"],
+  ["4","Las medidas","media, mediana, moda y rango"],
+  ["5","Concluir y proponer","con números y una mejora para el pueblo"]].map(([n,t,d])=>`<div><b>${n}</b><span>${t}</span><i>${d}</i></div>`).join("<em>→</em>")}</div>`;
 const grupos = EST.tabla(["Grupo","Pregunta","Qué recogéis","ODS 11"],[
   ["1","¿Se puede venir andando al instituto?","Minutos que tardáis y cómo venís","11.2 transporte"],
   ["2","¿Cuánto calienta el sol en el patio?","Temperatura al sol y a la sombra, a la misma hora","11.7 zonas verdes"],
   ["3","¿Cuánta basura tiramos en clase?","Gramos de cada tipo de basura al día","11.6 residuos"],
-  ["4","¿Cómo es nuestra calle?","Papeleras, árboles, bancos y farolas de 15 calles","11.3 y 11.7 barrio"]], null, "tw");
+  ["4","¿Cómo es nuestra calle?","Papeleras, árboles, bancos y farolas de 15 calles o más","11.3 y 11.7 barrio"]], null, "tw");
 const diapos = `<div class="sa-diapos">${[
   ["1. Título","la pregunta, el grupo y el pueblo"],
   ["2. Por qué","qué tiene que ver con el ODS 11"],
@@ -29,9 +30,9 @@ const rubrica = EST.tabla(["Se evalúa","Cuenta"],[
   ["Las medidas, bien calculadas y explicadas en el contexto","25 %"],["Conclusiones con números y una propuesta","15 %"],
   ["La presentación: clara, 5 minutos y habla todo el grupo","15 %"]], null, "tw");
 const sesiones = EST.tabla(["Sesión","En clase"],[
-  ["1","La pregunta y la encuesta (o cómo vais a medir). Recogéis los datos: mínimo 30 por variable."],
-  ["2","La tabla y las medidas, con la calculadora de la web o con la hoja de cálculo."],
-  ["3","Los gráficos y las conclusiones."],
+  ["1","La pregunta y la encuesta (o cómo vais a medir). Recogéis los datos: mínimo 20 por variable. El grupo 2 llega a 20 midiendo varios días; el grupo 4, con todas las calles que podáis (mínimo 15)."],
+  ["2","La tabla y el gráfico (pasos 2 y 3), con la hoja de cálculo."],
+  ["3","Las medidas y las conclusiones (pasos 4 y 5). Comprobad las cuentas con la calculadora del trabajo (web)."],
   ["4","Montar la presentación: 8 diapositivas."],
   ["5","Presentamos: 5 minutos por grupo."]], null, "tw");
 
@@ -55,13 +56,20 @@ TEMA.registrar({
       {p:"Os enseño el mío entero. Pregunté a <b>20 compañeros de 2.º</b>: ¿cuántos minutos tardas en llegar al instituto? ¿Cómo vienes?"},
       {html:EST.tabla(["Variable","Tipo","Respuestas"],[
         ["Minutos hasta el instituto","cuantitativa continua",min.join(", ")],
-        ["Cómo vienes","cualitativa nominal","a pie 9, autobús 5, coche 4, bici 2"]], null, "tw")}
+        ["Cómo vienes","cualitativa nominal","a pie 9, autobús 5, coche 4, bici 2"]], null, "tw")},
+      {p:"Los 4 que vienen en coche tardan 8, 12, 20 y 28 minutos."}
     ]},
     { titulo:"El transporte: tabla y sectores", cuerpo:[
       {p:"Cómo vienen mis 20 compañeros."},
       {html:EST.tablaFrec({valores:["A pie","Autobús","Coche","Bici"], ns:[9,5,4,2], cols:["n","f","%","ang"], xi:"Transporte", X:"cómo vienes al instituto (cualitativa)", nombre:"compañeros",
         lado:EST.sectores(["A pie","Autobús","Coche","Bici"],[9,5,4,2]),
         fin:"Moda: a pie, casi la mitad (45 %). No hay media: es cualitativa."})}
+    ]},
+    { titulo:"Los minutos: el histograma", cuerpo:[
+      {p:"Los minutos tienen muchos valores distintos: para el gráfico los agrupo de 10 en 10."},
+      {html:EST.tablaFrec({datos:MIN, intervalos:[[0,10],[10,20],[20,30],[30,40]], cols:["n","%"], xi:"Minutos", nombre:"compañeros",
+        lado:EST.histo(["0","10","20","30","40"],[3,8,6,3],{titulo:"minutos hasta el instituto"}),
+        fin:"El intervalo con más compañeros es [10, 20). Las barras van pegadas porque los minutos siguen sin saltos."})}
     ]},
     { titulo:"Los minutos: las medidas", cuerpo:[
       {html:EST.desliza({datos:MIN, cab:["Medida","Cuenta","Resultado"],
@@ -77,12 +85,6 @@ TEMA.registrar({
                "Moda: el 12 es el que más se repite.",
                "Rango: el mayor menos el menor.",
                "Tardan menos de 20 minutos 11 compañeros de 20."]})}
-    ]},
-    { titulo:"Los minutos: el histograma", cuerpo:[
-      {p:"Los minutos tienen muchos valores distintos: para el gráfico los agrupo de 10 en 10."},
-      {html:EST.tablaFrec({datos:MIN, intervalos:[[0,10],[10,20],[20,30],[30,40]], cols:["n","%"], xi:"Minutos", nombre:"compañeros",
-        lado:EST.histo(["0","10","20","30","40"],[3,8,6,3],{titulo:"minutos hasta el instituto"}),
-        fin:"El intervalo con más compañeros es [10, 20). Las barras van pegadas porque los minutos siguen sin saltos."})}
     ]},
     { titulo:"Mis conclusiones y mi propuesta", cuerpo:[
       {def:[{lista:["El <b>55 %</b> tarda menos de 20 minutos: el instituto está cerca para la mayoría.",
@@ -101,9 +103,10 @@ TEMA.registrar({
     { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
     { titulo:"Las herramientas", cuerpo:[
       {cols:[
-        [{p:"<b>La calculadora de la web</b>: escribís los datos y salen la tabla, las medidas y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora</a></p>`}],
+        [{p:"<b>La calculadora del trabajo (web)</b>: escribís los datos y salen la tabla, las medidas y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora del trabajo</a></p>`}],
         [{p:"<b>La hoja de cálculo</b> (Google o Excel), como en el apartado 6. Los gráficos se copian en la presentación."}, {html:`<p><a class="btn" href="apuntes.html?ap=6">Apartado 6</a></p>`}]
       ]},
+      {p:"La calculadora del trabajo sirve para comprobar las cuentas y ver los gráficos. Los gráficos que van en la presentación se hacen con la hoja de cálculo."},
       {p:"Si un grupo no puede recoger datos, puede usar datos oficiales (INE, Eurostat, datos abiertos de Madrid). Están en el apartado 6."}
     ]},
     { titulo:"Para qué sirven los datos en un pueblo", cuerpo:[
