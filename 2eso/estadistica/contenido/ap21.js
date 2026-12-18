@@ -3,7 +3,7 @@
    0,5 a la primera, 0,25 a la segunda, 0 después. Al final, nota y código para Moodle.
    Contextos de los cuatro grupos (ODS 11). No repite los ejercicios de la explicación ni los de clase. */
 (function(){
-const P = "1. Preparar la encuesta", L = "2. Ordenar y limpiar", T = "3. La tabla", G = "4. Los gráficos", M = "5. Las medidas", C = "6. Concluir";
+const P = "1. Preparar la encuesta", T = "2. La tabla", G = "3. Los gráficos", M = "4. Las medidas", C = "5. Concluir";
 const far = "Farolas fundidas en 15 calles: 0, 1, 0, 2, 0, 1, 3, 0, 1, 0, 2, 1, 0, 0, 1.";
 const farT = EST.tabla(["$x_i$","$n_i$","$N_i$"],[[0,7,7],[1,5,12],[2,2,14],[3,1,15]],["Total",15,""]);
 
@@ -27,21 +27,18 @@ TEMA.registrar({
       retro:["Todos son de la misma edad y quizá de la misma zona.","Los que llegan antes no están elegidos al azar: quizá viven más cerca.",null],
       pista:"Tiene que estar elegida al azar y tener alumnos de todos los grupos.",
       explic:"Sorteando 5 de cada curso hay alumnos de todo el instituto, elegidos al azar: es representativa." },
-    { sec:L, q:"Temperaturas al sol (°C): 24, 25, 23, 250, 26, (vacío), 24. Arregla lo que está mal. ¿Cuántos datos quedan para calcular?", sol:6,
-      pista:"250 °C es imposible: se olvidó la coma, era 25. El hueco vacío no se inventa.",
-      explic:"El 250 era 25 y se corrige. El vacío se quita. Quedan 24, 25, 23, 25, 26, 24: $N = 6$." },
-    { sec:L, q:"Respuestas a «¿Cómo vienes?»: andando, bus, a pie, coche, autobús, andando, Bus, bici, a pie, coche. ¿Cuántos vienen andando?", sol:4,
-      pista:"«Andando» y «a pie» son lo mismo: júntalas.",
-      explic:"andando (2) + a pie (2) = 4. Autobús 3 (bus, autobús, Bus), coche 2 y bici 1." },
-    { sec:L, q:"El grupo 3 apunta: 350 g, 0,4 kg, 500 g, 0,25 kg. ¿Cuál es la media en gramos?", sol:375, unidad:"g",
-      pista:"Primero, todo en gramos: 0,4 kg = 400 g.", pista2:"Datos: 350, 400, 500 y 250 g. Súmalos y divide entre 4.",
-      explic:"$\\dfrac{350 + 400 + 500 + 250}{4} = \\dfrac{1500}{4} = 375$ g" },
     { sec:T, q:far+" ¿Cuál es la frecuencia absoluta $n_i$ del 0?", sol:7,
       pista:"Cuenta cuántas veces sale el 0. Tacha cada uno al contarlo.",
       explic:"El 0 sale 7 veces."+farT },
     { sec:T, q:far+" ¿Qué porcentaje de calles no tiene ninguna farola fundida? (con dos decimales)", sol:46.67, tol:0.011, unidad:"%",
       pista:"7 de las 15 calles tienen 0 farolas fundidas. $f_i = \\dfrac{n_i}{N}$ y después por 100.",
       explic:"$\\dfrac{7}{15} \\approx 0,4667$ → 46,67 %" },
+    { sec:T, q:"Árboles en 20 calles del pueblo."+EST.datos([["Árboles $x_i$",0,1,2,3,4],["Calles $n_i$",5,6,4,3,2]])+"¿Cuántas calles tienen 2 árboles o menos?", sol:15,
+      pista:"2 o menos son las calles con 0, 1 o 2 árboles. Es la frecuencia absoluta acumulada $N_i$ del 2.",
+      explic:"$N_i$ del 2: $5 + 6 + 4 = 15$ calles."+EST.tabla(["$x_i$","$n_i$","$N_i$"],[[0,5,5],[1,6,11],[2,4,15],[3,3,18],[4,2,20]],["Total",20,""]) },
+    { sec:T, q:"De 25 alumnos de 2.º B, 8 vienen en bici. ¿Cuál es la frecuencia relativa $f_i$ de la bici?", sol:0.32, tol:0.001,
+      pista:"$f_i = \\dfrac{n_i}{N}$: los que vienen en bici entre el total.",
+      explic:"$f_i = \\dfrac{8}{25} = 0,32$, es decir, el 32 %." },
     { sec:T, q:"Opinión de 30 vecinos sobre el parque."+EST.datos([["Opinión","Mal","Regular","Bien","Muy bien"],["$n_i$",4,9,12,5]])+"¿Qué porcentaje opina «bien» o «muy bien»? (con dos decimales)", sol:56.67, tol:0.011, unidad:"%",
       pista:"Suma los de «bien» y «muy bien» y divide entre 30.", pista2:"$12 + 5 = 17$ vecinos. Ahora $\\dfrac{17}{30} \\cdot 100$.",
       explic:"$12 + 5 = 17$ → $\\dfrac{17}{30} \\cdot 100 \\approx 56,67\\,\\%$" },
@@ -67,6 +64,9 @@ TEMA.registrar({
     { sec:M, q:far+" ¿Cuál es la mediana?", sol:1,
       pista:"$N = 15$ es impar: la mediana está en el lugar 8. Mira la columna $N_i$.",
       explic:"Lugar 8. En la $N_i$: los lugares 1 al 7 son 0 y del 8 al 12 son 1 → $Me = 1$. (La moda es 0, no la mediana.)" },
+    { sec:M, q:"Papeleras en 8 calles."+EST.datos([["Calle","1","2","3","4","5","6","7","8"],["Papeleras",3,1,4,1,2,5,1,3]])+"¿Cuál es el rango?", sol:4,
+      pista:"Rango = dato mayor − dato menor.",
+      explic:"El mayor es 5 y el menor 1: $5 - 1 = 4$ papeleras." },
     { sec:M, q:"Temperatura a las 12 durante 10 días. Al sol: 31, 33, 30, 34, 32, 35, 31, 33, 32, 29. A la sombra de los árboles: 25, 26, 24, 26, 25, 27, 25, 26, 24, 22. ¿Cuántos grados más hace de media al sol?", sol:7, unidad:"°C",
       pista:"Calcula la media de cada lista y réstalas.", pista2:"Al sol suman 320 y a la sombra 250.",
       explic:"Sol: $\\dfrac{320}{10} = 32$ °C. Sombra: $\\dfrac{250}{10} = 25$ °C. $32 - 25 = 7$ °C" },
@@ -94,7 +94,7 @@ TEMA.registrar({
     { portada:true, cuerpo:[] },
     { titulo:"La batería", cuerpo:[
       {p:"En este tema no hay examen: se evalúa el trabajo final. La batería son 20 preguntas en el orden del trabajo."},
-      {html:EST.tabla(["Pasos del trabajo","Preguntas"],[["1. Preparar la encuesta","1 a 3"],["2. Ordenar y limpiar","4 a 6"],["3. La tabla","7 a 10"],["4. Los gráficos","11 a 13"],["5. Las medidas","14 a 18"],["6. Concluir","19 y 20"]], null, "tw")},
+      {html:EST.tabla(["Pasos del trabajo","Preguntas"],[["1. Preparar la encuesta","1 a 3"],["2. La tabla","4 a 9"],["3. Los gráficos","10 a 12"],["4. Las medidas","13 a 18"],["5. Concluir","19 y 20"]], null, "tw")},
       {def:["No se pasa a la siguiente hasta acertar. 0,5 puntos a la primera, 0,25 a la segunda y 0 después. Al terminar sale la nota y un código: se pega en la tarea de Moodle."], etq:"Cómo funciona"},
       {html:`<p><a class="btn main" href="bateria.html">Abrir la batería</a></p>`}
     ]}
