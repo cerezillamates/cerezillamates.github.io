@@ -46,12 +46,14 @@ function arboles(raiz){
 
 const P = () => window.PROB;
 const nombreEx = e => `${e.c} ${e.cv} ${e.y}`;
-function tarjetaEx(e, abrir){
+/* un ejercicio puede estar en su apartado (a, s) y además en otros (x: [[a, s], …]) */
+const esta = (e, a, s) => (e.a == a && (s == null || e.s === s)) || (e.x || []).some(v => v[0] == a && (s == null || v[1] === s));
+function tarjetaEx(e, abrir, clase = e.clase){
   const enun = e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="Enunciado de ${esc(nombreEx(e))}" loading="lazy">` : conTex(e.b);
   const sol = e.sol ? `<details${abrir ? " open" : ""}><summary>Solución a mano</summary>${conTex(e.sol)}</details>`
     : `<details><summary>Resultados</summary><p class="pp-res">${e.res || ""}</p><p class="pp-u">Resuelto paso a paso por Juan Antonio Martínez en <a href="${esc(e.u)}" target="_blank" rel="noopener">ebaumatematicas.com</a> (recopilación de Probabilidad y Estadística).</p></details>`;
   return `<article class="pp-ej" id="ej-${e.n}">
-    <header><b>${esc(e.c)}</b> · ${esc(e.cv)} ${e.y}${e.clase ? ' <span class="pp-clase">En clase</span>' : ""}</header>
+    <header><b>${esc(e.c)}</b> · ${esc(e.cv)} ${e.y}${clase ? ' <span class="pp-clase">En clase</span>' : ""}</header>
     <div class="pp-enun">${enun}</div>${sol}
   </article>`;
 }
@@ -60,13 +62,14 @@ function tarjetaEx(e, abrir){
 function tipos(){
   $$(".ppau[data-a][data-s]").forEach(div => {
     const a = +div.dataset.a, s = div.dataset.s;
-    const ex = P().ex.filter(e => e.a === a && e.s === s)
-      .sort((x, y) => (y.clase - x.clase) || ((y.c === "Andalucía") - (x.c === "Andalucía")) || (y.y - x.y));
+    const enClase = e => e.clase && e.a === a;
+    const ex = P().ex.filter(e => esta(e, a, s))
+      .sort((x, y) => (enClase(y) - enClase(x)) || ((y.c === "Andalucía") - (x.c === "Andalucía")) || (y.y - x.y));
     if(!ex.length){ div.innerHTML = ""; return; }
-    const cl = ex.filter(e => e.clase), ca = ex.filter(e => !e.clase);
+    const cl = ex.filter(enClase), ca = ex.filter(e => !enClase(e));
     div.innerHTML = `<h4 class="pp-h">Ejercicios de la PAU <small>${ex.length}</small></h4>`
       + (cl.length ? `<div class="pp-grupo"><p class="pp-g">En clase</p>${cl.map(e => tarjetaEx(e)).join("")}</div>` : "")
-      + (ca.length ? `<details class="pp-casa"><summary>En casa: ${ca.length} más</summary>${ca.map(e => tarjetaEx(e)).join("")}</details>` : "");
+      + (ca.length ? `<details class="pp-casa"><summary>En casa: ${ca.length} más</summary>${ca.map(e => tarjetaEx(e, false, false)).join("")}</details>` : "");
   });
 }
 
@@ -84,12 +87,12 @@ function tabla(){
     <label>Año <select id="f-y">${opts(anos)}</select></label>
     <span id="f-n" class="pp-n"></span></div><div id="lista"></div>`;
   const fa = $("#f-a"), fs = $("#f-s"), fc = $("#f-c"), fy = $("#f-y");
-  const llenaS = () => { const a = fa.value; fs.innerHTML = opts(a ? D.subtipos[a] : [...new Set(D.ex.map(e => e.s))]); };
+  const llenaS = () => { const a = fa.value; fs.innerHTML = opts(a ? D.subtipos[a] : [...new Set(Object.values(D.subtipos).flat())]); };
   if(q.get("a")) fa.value = q.get("a");
   llenaS();
   const pinta = () => {
-    const L = D.ex.filter(e => (!fa.value || e.a == fa.value) && (!fs.value || e.s === fs.value) && (!fc.value || e.c === fc.value) && (!fy.value || e.y == fy.value))
-      .sort((x, y) => x.a - y.a || D.subtipos[x.a].indexOf(x.s) - D.subtipos[y.a].indexOf(y.s) || y.y - x.y);
+    const L = D.ex.filter(e => (!fa.value ? (!fs.value || esta(e, e.a, fs.value) || (e.x || []).some(v => v[1] === fs.value)) : esta(e, fa.value, fs.value || null)) && (!fc.value || e.c === fc.value) && (!fy.value || e.y == fy.value))
+      .sort((x, y) => (fa.value ? (x.a != fa.value) - (y.a != fa.value) : 0) || x.a - y.a || D.subtipos[x.a].indexOf(x.s) - D.subtipos[y.a].indexOf(y.s) || y.y - x.y);
     $("#f-n").textContent = L.length + (L.length === 1 ? " ejercicio" : " ejercicios");
     $("#lista").innerHTML = `<table class="pp-t"><thead><tr><th>Año</th><th>Comunidad</th><th>Apartado</th><th>Tipo</th><th></th></tr></thead><tbody>${
       L.map(e => `<tr data-n="${e.n}"><td>${e.y}</td><td>${esc(e.c)} <small>${esc(e.cv)}</small></td><td><a href="${AP[e.a][1]}">${e.a}. ${esc(AP[e.a][0])}</a></td><td>${esc(e.s)}</td><td><button type="button" class="pp-ver">Ver</button></td></tr>`).join("")}</tbody></table>`;
