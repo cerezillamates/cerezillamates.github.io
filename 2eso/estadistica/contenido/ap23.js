@@ -1,16 +1,15 @@
 /* 2.º ESO · Estadística · SITUACIÓN DE APRENDIZAJE «Datos de nuestro pueblo (ODS 11)»
    Concurso: VII Gymkana «La Ciencia de los Datos» (UC3M), ODS 11. En 2.º el producto final es una PRESENTACIÓN
    en clase (sin vídeo). Todo se hace en clase; lo que no se termine, en casa.
-   Del manual: las etapas de la ciencia de datos, Marta González, los tipos de datos, limpiar los datos y las bases de datos. */
+   Del manual: las etapas de la ciencia de datos, Marta González, los tipos de datos y las bases de datos. */
 (function(){
 const F = EST.F;
 const min = [5,7,8,10,10,12,12,12,15,15,18,20,20,22,25,25,28,30,32,34], MIN = min;
 const flujo = `<div class="sa-flujo">${[
   ["1","Pregunta y datos","encuesta, medir, contar o descargar"],
-  ["2","Ordenar y limpiar","quitar los datos imposibles"],
-  ["3","Calcular","tabla, media, mediana, moda y rango"],
-  ["4","Representar","el gráfico que toca"],
-  ["5","Concluir y proponer","con números y una mejora para el pueblo"]].map(([n,t,d])=>`<div><b>${n}</b><span>${t}</span><i>${d}</i></div>`).join("<em>→</em>")}</div>`;
+  ["2","Calcular","tabla, media, mediana, moda y rango"],
+  ["3","Representar","el gráfico que toca"],
+  ["4","Concluir y proponer","con números y una mejora para el pueblo"]].map(([n,t,d])=>`<div><b>${n}</b><span>${t}</span><i>${d}</i></div>`).join("<em>→</em>")}</div>`;
 const grupos = EST.tabla(["Grupo","Pregunta","Qué recogéis","ODS 11"],[
   ["1","¿Se puede venir andando al instituto?","Minutos que tardáis y cómo venís","11.2 transporte"],
   ["2","¿Cuánto calienta el sol en el patio?","Temperatura al sol y a la sombra, a la misma hora","11.7 zonas verdes"],
@@ -26,12 +25,12 @@ const diapos = `<div class="sa-diapos">${[
   ["7. Conclusiones","tres frases con números"],
   ["8. Propuesta","una mejora para el pueblo"]].map(([t,d])=>`<div class="sa-d"><b>${t}</b><small>${d}</small></div>`).join("")}</div>`;
 const rubrica = EST.tabla(["Se evalúa","Cuenta"],[
-  ["Los datos: cuántos, cómo y cuándo; limpiados","20 %"],["La tabla y el gráfico, bien hechos","25 %"],
+  ["Los datos: cuántos, cómo y cuándo","20 %"],["La tabla y el gráfico, bien hechos","25 %"],
   ["Las medidas, bien calculadas y explicadas en el contexto","25 %"],["Conclusiones con números y una propuesta","15 %"],
   ["La presentación: clara, 5 minutos y habla todo el grupo","15 %"]], null, "tw");
 const sesiones = EST.tabla(["Sesión","En clase"],[
   ["1","La pregunta y la encuesta (o cómo vais a medir). Recogéis los datos: mínimo 30 por variable."],
-  ["2","Ordenar y limpiar los datos. La tabla y las medidas, con la calculadora de la web o con la hoja de cálculo."],
+  ["2","La tabla y las medidas, con la calculadora de la web o con la hoja de cálculo."],
   ["3","Los gráficos y las conclusiones."],
   ["4","Montar la presentación: 8 diapositivas."],
   ["5","Presentamos: 5 minutos por grupo."]], null, "tw");
@@ -50,7 +49,6 @@ TEMA.registrar({
     { titulo:"Cómo trabaja un científico de datos", cuerpo:[
       {p:"Siempre los mismos pasos. Son los que vais a seguir vosotros."},
       {html:flujo},
-      {p:"Ordenar y limpiar parece fácil, pero es lo que más tiempo lleva: un dato mal escrito estropea la media."}
     ]},
     { titulo:"Los grupos", cuerpo:[ {html:grupos} ]},
     { titulo:"Mi trabajo: la pregunta y los datos", cuerpo:[
@@ -58,13 +56,6 @@ TEMA.registrar({
       {html:EST.tabla(["Variable","Tipo","Respuestas"],[
         ["Minutos hasta el instituto","cuantitativa continua",min.join(", ")],
         ["Cómo vienes","cualitativa nominal","a pie 9, autobús 5, coche 4, bici 2"]], null, "tw")}
-    ]},
-    { titulo:"Ordeno y limpio los datos", cuerpo:[
-      {ej:{etq:"Antes de calcular", enun:"En las hojas de la encuesta había 22 respuestas. Dos estaban mal.",
-        pasos:["Una ponía <s>150</s> minutos: imposible, nadie tarda dos horas y media. Le pregunté: eran 15.",
-               "Otra no tenía los minutos: la quito.",
-               "Me quedan 20 respuestas: $N = 20$. Las ordeno de menor a mayor."],
-        res:"Datos limpios: $N = 20$."}}
     ]},
     { titulo:"El transporte: tabla y sectores", cuerpo:[
       {p:"Cómo vienen mis 20 compañeros."},
