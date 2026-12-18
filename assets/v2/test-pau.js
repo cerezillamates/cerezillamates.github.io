@@ -940,7 +940,8 @@ function monta(){
          Siempre se queda el de explicar. A igualdad, primero los fijados por la profesora (cl = 1), luego los de clase, luego Andalucía 2026, 2026, Andalucía y el más reciente. */
       if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
         const fijo = e => e._prio === 0;
-        const rasgo = e => [...new Set(familia(e).filter(x => !fam2.has(x)).concat(propias(e).filter(q => !comunes.has(q)), e.dt || []))];
+        /* todo lo que se puede preguntar aquí: cada tipo de función, cada pregunta de esta página, el contexto, lo que pide el dato y descartar soluciones */
+        const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(propias(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e).filter(x => x === "descartar soluciones")))];
         tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
         const num = tipos.filter(e => typeof e.n === "number"), cand = num.concat(resto, difCasa.filter(e => !num.includes(e)));
         const ya = new Set(), quedan = [];
@@ -982,8 +983,7 @@ function monta(){
         <div class="tpau-cabsub"><h4>Ejercicios de la PAU</h4>
           <p class="tpau-meta">${hechos ? `<b class="tpau-ok">${hechos} te han salido</b> · ` : ""}<a href="${enlaceTabla(t)}">todos (${t.ex.length})</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${tipos.length ? `<div class="tpau-fila tpau-f-clase"><span class="tpau-et">En clase</span>${tipos.map(e => chip(e, lista.indexOf(e), info(e))).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-        ${casaL.length ? `<div class="tpau-fila"><span class="tpau-et">En casa</span>${casaL.map(e => { const [fu, pr] = forma(e); return chip(e, lista.indexOf(e), esc([fu, pr].filter(Boolean).join(" · ") || "lo básico")); }).join("")}</div>` : ""}
+        ${lista.length ? `<div class="tpau-fila tpau-f-clase">${lista.map((e, k) => chip(e, k, e._prio !== undefined && tipos.includes(e) ? info(e) : (() => { const [fu, pr] = forma(e); return esc([fu, pr].filter(Boolean).join(" · ") || "lo básico"); })())).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}" title="${esc(NOMPAG[yaHecho(e)] || yaHecho(e))}">${titulo(e)}</button>`).join(" ")}</p>` : ""}
         <p class="tpau-mini">${t.ex.some(esMal) ? `<button type="button" class="tpau-link" data-ir="repasar">Los que tengo que repasar</button> · ` : ""}<button type="button" class="tpau-link" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button></p>
         ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
