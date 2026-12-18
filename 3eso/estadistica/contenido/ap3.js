@@ -160,7 +160,7 @@ TEMA.registrar({
       ]}
     ]},
     { titulo:"Más gráficos del concurso: dos polígonos que se mueven", cuerpo:[
-      {p:"Grupo 2: temperatura en el asfalto y en la sombra, de 10 a 18 h. Dos polígonos en el mismo gráfico para comparar. Pulsa <b>Reproducir</b>: el gráfico avanza hora a hora, como los <b>gráficos dinámicos</b> del concurso."},
+      {p:"Un ejemplo: temperatura en el asfalto y en la sombra, de 10 a 18 h. Dos polígonos en el mismo gráfico para comparar. Pulsa <b>Reproducir</b>: el gráfico avanza hora a hora, como los <b>gráficos dinámicos</b> del concurso."},
       {html:dosPol()},
       {p:"A las 15 h el asfalto está a 48 °C y la sombra a 32 °C: <b>16 grados</b> más. <small>Datos de ejemplo.</small>"}
     ]},
