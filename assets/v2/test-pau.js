@@ -176,8 +176,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261218s")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261218f").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261218t")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261218g").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -941,9 +941,10 @@ function monta(){
       if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
         const fijo = e => e._prio === 0;
         /* lo que hay que haber visto: cada tipo de función, cada pregunta propia de esta página, el contexto, lo que pide el dato,
-           descartar soluciones, pedir la gráfica, cada trampa (Repaso para el 10) y un ejercicio de Andalucía.
+           descartar soluciones, pedir la gráfica, cada trampa (Repaso para el 10), un ejercicio de Andalucía
+           y cada paso distinto en la solución (campo ps del banco, por página: se ha comparado solución a solución).
            Tres trozos, la ecuación de 2.º grado y lo de páginas anteriores no cambian el método: no cuentan. */
-        const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(propias(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e).filter(x => x === "descartar soluciones"), e.gr ? ["pide la gráfica"] : [], trampaAqui(e) ? ["trampa " + e.n] : [], e.c === "Andalucía" ? ["Andalucía"] : []))];
+        const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(propias(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e).filter(x => x === "descartar soluciones"), e.gr ? ["pide la gráfica"] : [], trampaAqui(e) ? ["trampa " + e.n] : [], e.c === "Andalucía" ? ["Andalucía"] : [], e.ps && e.ps[pagina] ? ["paso: " + e.ps[pagina]] : []))];
         tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
         /* lo ya hecho en otro apartado no se repite en la tarjeta */
         const nYa = new Set(ya.map(e => e.n)); tipos.filter(e => nYa.has(e.n)).forEach(e => tipos.splice(tipos.indexOf(e), 1));
@@ -989,7 +990,7 @@ function monta(){
       const fila = (f, j) => `<tr><th scope="row"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span><span class="tpau-tipo-et">${etiqueta(f.e)}</span></th>
           <td class="tpau-clase">${boton(f.e, `data-k="${j}"`)}${f.e.dt ? ` <span class="tpau-qp">${esc(f.e.dt.join(" y "))}</span>` : ""}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</td>
           ${celda(f.casa, 3)}${celda(f.casa, 2)}${celda(f.casa, 1)}</tr>`;
-      const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : ""].filter(Boolean).join(" · "));
+      const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : "", e.ps && e.ps[pagina] ? "Paso distinto: " + e.ps[pagina] : ""].filter(Boolean).join(" · "));
       lista = tipos.concat(casaL);
       const chip = (e, k, info) => `<button type="button" class="tpau-abre tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-l="${k}" title="${typeof e.n === "number" ? "nº " + e.n + " · " : ""}${info}"><b>${k + 1}</b><span>${corto(e)}${e.gr ? `<span class="tpau-gr">Gráfica</span>` : ""}</span></button>`;
       zona.innerHTML = `
