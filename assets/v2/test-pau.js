@@ -907,7 +907,7 @@ function monta(){
     const porDificultad = (x, y) => (y.lv || 0) - (x.lv || 0) || (y.y || 0) - (x.y || 0);
     const etq = distingue(t.ex);
     const corto = e => e.pseudoEj ? esc(e.c) : e.suelto ? esc(e.c) : `${esc(e.c)} ${e.y}${etq.get(e) ? ` <small class="tpau-cv">${esc(etq.get(e))}</small>` : ""}`;
-    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = [], lista = []; const sobranClase = [], difCasa = [];
+    let casaAbierta = false, tiempoAbierto = false, casaL = [], tiempoL = [], lista = []; const sobranClase = [], difCasa = [], casaBase = [];
     function portadaSub(){
       const hechos = t.ex.filter(esBien).length;
       /* tres listas: clase · casa (uno por cada forma distinta de hacerlo) · si queda tiempo (se hace igual que uno de clase o de casa).
@@ -934,19 +934,30 @@ function monta(){
       /* los de Andalucía 2026 siempre en clase o en casa, aunque repitan tipo */
       const and26 = e => e.c === "Andalucía" && e.y === 2026;
       const puntos = e => (e.y === 2026 ? 1000 : 0) + (e.c === "Andalucía" ? 500 : 0) + (e.roto ? -3000 : 0) + (e.y || 0) + (e.lv || 0) * .1;
-      /* en clase, uno por problema tipo: si dos de clase se resuelven igual, el segundo pasa a «Más problemas» (salvo el de explicar, los fijados, los difíciles y los que se terminan aquí) */
-      if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0); const vis = new Map();
-        /* los difíciles (Repaso para el 10) van a casa: en clase, solo los problemas tipo */
+      /* en la tarjeta, solo los tipos distintos: un ejercicio entra si trae algo que no sale en los que ya están
+         (un tipo de función o algo que se pregunta en esta página). Dos o tres trozos no cambian la forma de hacerlo.
+         Los demás se hacen igual que alguno de la tarjeta y pasan a «Más problemas de selectividad».
+         Siempre se queda el de explicar. A igualdad, primero los fijados por la profesora (cl = 1), luego los de clase, luego Andalucía 2026, 2026, Andalucía y el más reciente. */
+      if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
+        const fijo = e => e._prio === 0;
+        const rasgo = e => [...new Set(familia(e).filter(x => !fam2.has(x)).concat(propias(e).filter(q => !comunes.has(q)), e.dt || []))];
         tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
-        tipos.slice().forEach(e => { if(typeof e.n !== "number") return; const k = claveForma(e);
-          const fijo = e._prio === 0 || e._termina || and26(e);
-          if(vis.has(k) && !fijo){ e._como = vis.get(k); tipos.splice(tipos.indexOf(e), 1); sobranClase.push(e); } else if(!vis.has(k)) vis.set(k, e); });
+        const num = tipos.filter(e => typeof e.n === "number"), cand = num.concat(resto, difCasa.filter(e => !num.includes(e)));
+        const ya = new Set(), quedan = [];
+        const toma = e => rasgo(e).forEach(k => ya.add(k));
+        cand.filter(fijo).forEach(e => { toma(e); quedan.push(e); });
+        let libres = cand.filter(e => !fijo(e));
+        const pref = e => (e.cl === 1 ? 10000 : 0) + (tipos.includes(e) ? 5000 : 0) + puntos(e);
+        while(true){ let mejor = null, m = 0;
+          libres.forEach(e => { const g = rasgo(e).filter(k => !ya.has(k)).length; if(g > m || (g === m && g > 0 && pref(e) > pref(mejor))){ m = g; mejor = e; } });
+          if(!mejor){ if(!quedan.length && libres.length){ mejor = libres.slice().sort((x, y) => pref(y) - pref(x))[0]; } else break; }
+          toma(mejor); quedan.push(mejor); libres = libres.filter(e => e !== mejor); }
+        libres.forEach(e => { let r = null, m = -1; quedan.forEach(q => { const p = parecido(q, e); if(p > m){ m = p; r = q; } }); e._como = r; sobranClase.push(e);
+          if(tipos.includes(e)) tipos.splice(tipos.indexOf(e), 1); });
+        quedan.filter(e => !tipos.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => casaBase.push(e));
+        sobranClase.sort((x, y) => puntos(y) - puntos(x));
         window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n); }
-      const vistas = new Map(tipos.filter(e => typeof e.n === "number").map(e => [claveForma(e), e]));
-      casaL = []; tiempoL = [];
-      tiempoL.push(...sobranClase);
-      resto.filter(e => !sobranClase.includes(e) && !difCasa.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => { const k = claveForma(e); if(vistas.has(k) && !and26(e)){ e._como = vistas.get(k); tiempoL.push(e); } else if(vistas.has(k)){ e._repe = vistas.get(k); casaL.push(e); } else { vistas.set(k, e); casaL.push(e); } });
-      casaL.push(...difCasa.filter(e => !casaL.includes(e)));
+      casaL = casaBase.slice(); tiempoL = sobranClase.slice();
       faltan = casaL.concat(tiempoL);
       /* lo que trae un ejercicio de casa que no sale en ningún «En clase» de este subapartado (regla: lo que no se ha visto en clase no se puede pedir) */
       /* solo cuenta lo propio de esta página: lo de páginas anteriores ya se ha visto allí */
@@ -972,7 +983,7 @@ function monta(){
           <p class="tpau-meta">${hechos ? `<b class="tpau-ok">${hechos} te han salido</b> · ` : ""}<a href="${enlaceTabla(t)}">todos (${t.ex.length})</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
         ${tipos.length ? `<div class="tpau-fila tpau-f-clase"><span class="tpau-et">En clase</span>${tipos.map(e => chip(e, lista.indexOf(e), info(e))).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-        ${casaL.length ? `<div class="tpau-fila"><span class="tpau-et">En casa</span>${casaL.map(e => { const [fu, pr] = forma(e); return chip(e, lista.indexOf(e), esc(e._repe ? "Andalucía 2026, como " + corto(e._repe).replace(/<[^>]+>/g, "") : [fu, pr].filter(Boolean).join(" · ") || "lo básico")); }).join("")}</div>` : ""}
+        ${casaL.length ? `<div class="tpau-fila"><span class="tpau-et">En casa</span>${casaL.map(e => { const [fu, pr] = forma(e); return chip(e, lista.indexOf(e), esc([fu, pr].filter(Boolean).join(" · ") || "lo básico")); }).join("")}</div>` : ""}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}" title="${esc(NOMPAG[yaHecho(e)] || yaHecho(e))}">${titulo(e)}</button>`).join(" ")}</p>` : ""}
         <p class="tpau-mini">${t.ex.some(esMal) ? `<button type="button" class="tpau-link" data-ir="repasar">Los que tengo que repasar</button> · ` : ""}<button type="button" class="tpau-link" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button></p>
         ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
