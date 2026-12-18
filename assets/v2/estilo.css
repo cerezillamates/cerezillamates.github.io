@@ -1133,7 +1133,7 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .cabeza-postit>.pinchado h3{break-before:column;margin-top:0}
 .cabeza-postit>.pinchado li{break-inside:avoid}
 #metodo{padding-top:8px}
-@media (max-width:900px){.cabeza-postit{grid-template-columns:minmax(0,1fr)}.cabeza-postit>.pinchado{column-count:1;margin:0 0 24px;max-width:520px}}
+@media (max-width:900px){.cabeza-postit{grid-template-columns:minmax(0,1fr)}.cabeza-postit>.pinchado{column-count:1;margin:0 0 24px;max-width:520px}.cabeza-postit>.pinchado h3{break-before:auto;margin-top:12px}}
 
 /* ---------- Tabla de tipos de cada subapartado: clase y casa por dificultad (semáforo) ---------- */
 .tpau-tt{border-collapse:separate;border-spacing:4px;width:100%;min-width:760px;font-size:.92rem;margin:8px 0 12px}
