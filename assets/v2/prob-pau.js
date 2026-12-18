@@ -46,14 +46,15 @@ function arboles(raiz){
 
 const P = () => window.PROB;
 const nombreEx = e => `${e.c} ${e.cv} ${e.y}`;
+const prio = e => e.c === "Andalucía" ? 2 : e.pon ? 1 : 0;
 /* un ejercicio puede estar en su apartado (a, s) y además en otros (x: [[a, s], …]) */
 const esta = (e, a, s) => (e.a == a && (s == null || e.s === s)) || (e.x || []).some(v => v[0] == a && (s == null || v[1] === s));
 function tarjetaEx(e, abrir, clase = e.clase){
   const enun = e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="Enunciado de ${esc(nombreEx(e))}" loading="lazy">` : conTex(e.b);
   const sol = e.sol ? `<details${abrir ? " open" : ""}><summary>Solución a mano</summary>${conTex(e.sol)}</details>`
-    : `<details><summary>Resultados</summary><p class="pp-res">${e.res || ""}</p><p class="pp-u">Resuelto paso a paso por Juan Antonio Martínez en <a href="${esc(e.u)}" target="_blank" rel="noopener">ebaumatematicas.com</a> (recopilación de Probabilidad y Estadística).</p></details>`;
+    : `<details><summary>Resultados</summary><p class="pp-res">${e.res || ""}</p>${e.u ? `<p class="pp-u">Resuelto paso a paso por Juan Antonio Martínez en <a href="${esc(e.u)}" target="_blank" rel="noopener">ebaumatematicas.com</a> (recopilación de Probabilidad y Estadística).</p>` : `<p class="pp-u">${esc(e.nota || "")}</p>`}</details>`;
   return `<article class="pp-ej" id="ej-${e.n}">
-    <header><b>${esc(e.c)}</b> · ${esc(e.cv)} ${e.y}${clase ? ' <span class="pp-clase">En clase</span>' : ""}</header>
+    <header><b>${esc(e.c)}</b> · ${esc(e.cv)}${e.pon ? "" : " " + e.y}${clase ? ' <span class="pp-clase">En clase</span>' : ""}</header>
     <div class="pp-enun">${enun}</div>${sol}
   </article>`;
 }
@@ -64,10 +65,10 @@ function tipos(){
     const a = +div.dataset.a, s = div.dataset.s;
     const enClase = e => e.clase && e.a === a;
     const ex = P().ex.filter(e => esta(e, a, s))
-      .sort((x, y) => (enClase(y) - enClase(x)) || ((y.c === "Andalucía") - (x.c === "Andalucía")) || (y.y - x.y));
+      .sort((x, y) => (enClase(y) - enClase(x)) || (prio(y) - prio(x)) || (y.y - x.y));
     if(!ex.length){ div.innerHTML = ""; return; }
     const cl = ex.filter(enClase), ca = ex.filter(e => !enClase(e));
-    div.innerHTML = `<h4 class="pp-h">Ejercicios de la PAU <small>${ex.length}</small></h4>`
+    div.innerHTML = `<h4 class="pp-h">Ejercicios de la PAU${ex.some(e => e.pon) ? " y de la ponencia" : ""} <small>${ex.length}</small></h4>`
       + (cl.length ? `<div class="pp-grupo"><p class="pp-g">En clase</p>${cl.map(e => tarjetaEx(e)).join("")}</div>` : "")
       + (ca.length ? `<details class="pp-casa"><summary>En casa: ${ca.length} más</summary>${ca.map(e => tarjetaEx(e, false, false)).join("")}</details>` : "");
   });
@@ -78,7 +79,8 @@ function tabla(){
   const caja = $("#pp-tabla"); if(!caja) return;
   const D = P(), AP = D.apartados, q = new URLSearchParams(location.search);
   const opts = (vals, f = v => v) => '<option value="">Todos</option>' + vals.map(v => `<option value="${esc(v)}">${esc(f(v))}</option>`).join("");
-  const coms = [...new Set(D.ex.map(e => e.c))].sort((a, b) => (b === "Andalucía") - (a === "Andalucía") || a.localeCompare(b, "es"));
+  const rc = c => c === "Andalucía" ? 2 : c.startsWith("Ponencia") ? 1 : 0;
+  const coms = [...new Set(D.ex.map(e => e.c))].sort((a, b) => rc(b) - rc(a) || a.localeCompare(b, "es"));
   const anos = [...new Set(D.ex.map(e => e.y))].sort((a, b) => b - a);
   caja.innerHTML = `<div class="pp-filtros">
     <label>Apartado <select id="f-a">${opts(Object.keys(AP), k => k + ". " + AP[k][0])}</select></label>
