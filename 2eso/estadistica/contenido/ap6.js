@@ -2,6 +2,7 @@
    Hojas de cálculo de Google o Excel (en español, con «;»): PROMEDIO, MEDIANA, MODA, MAX, MIN, CONTAR y CONTAR.SI;
    la tabla de frecuencias, el gráfico y dónde descargar datos reales (manual de la Gymkana, apartado 4). */
 (function(){
+const SIM = (f, o) => EST[f] ? EST[f](o) : "";
 const hoja = (filas) => `<table class="t est-hoja"><tr><th></th>${["A","B","C","D"].slice(0, filas[0].length).map(c=>`<th>${c}</th>`).join("")}</tr>${filas.map((f,k)=>`<tr><th>${k+1}</th>${f.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 const formulas = EST.tabla(["Quiero…","Escribo…"],[
   ["el número de datos $N$","<code>=CONTAR(A2:A21)</code>"],
@@ -13,7 +14,7 @@ const formulas = EST.tabla(["Quiero…","Escribo…"],[
 
 TEMA.registrar({
   num: 6,
-  titulo: "Con la hoja de cálculo",
+  titulo: "Con la calculadora y la hoja de cálculo",
   videos: [],
 
   clase: [
@@ -56,7 +57,7 @@ TEMA.registrar({
       pasos:["Columna A: un dato en cada fila. Arriba, en A1, el nombre de la variable.",
              "Las cinco fórmulas de la tabla de la teoría.",
              "Columna C: los valores sin repetir. Columna D: <code>=CONTAR.SI(&#36;A&#36;2:&#36;A&#36;31;C2)</code> y arrastrar.",
-             "Selecciono C y D → Insertar → Gráfico → Gráfico de columnas.",
+             "Selecciono C y D → Insertar → Gráfico → Columnas. Si salen dos series de barras, borro el título de C1 (la celda vacía) y lo vuelvo a insertar.",
              "Compruebo a mano la media y la mediana."],
       res:"Es la primera parte del trabajo final: así vais a tratar vuestros datos." },
     { nivel:"Problema", min:6,
@@ -69,6 +70,8 @@ TEMA.registrar({
 
   laminas: [
     { portada:true, cuerpo:[] },
+    { titulo:"La hoja de cálculo, paso a paso: las medidas", cuerpo:[ {html:SIM("simExcel",{parte:"medidas", curso:2})} ]},
+    { titulo:"La hoja de cálculo, paso a paso: la tabla y el gráfico", cuerpo:[ {html:SIM("simExcel",{parte:"tabla", curso:2})} ]},
     { titulo:"Los datos en una columna", cuerpo:[
       {cols:[
         [{p:"Cada dato va en una fila. Arriba, el nombre de la variable."},
@@ -86,7 +89,7 @@ TEMA.registrar({
         [{p:"En la columna C escribo los valores sin repetir. En D2:"},
          {html:`<p style="text-align:center"><code>=CONTAR.SI(&#36;A&#36;2:&#36;A&#36;21;C2)</code></p>`},
          {p:"y la arrastro hacia abajo. Los <b>$</b> dejan quietos los datos."},
-         {p:"Porcentaje en E2: <code>=D2/20</code> con formato %."}],
+         {p:"Porcentaje en E2: <code>=D2/CONTAR(&#36;A&#36;2:&#36;A&#36;21)</code> con formato %. Así vale aunque tengáis otro número de datos."}],
         [{html:hoja([["árboles","","valor","nᵢ"],["1","","0","3"],["2","","1","6"],["0","","2","7"],["2","","3","3"],["…","","4","1"]])}]
       ], cols2:true}
     ]},
@@ -112,6 +115,8 @@ TEMA.registrar({
         [`<a href="https://ourworldindata.org/grapher/average-exposure-pm25-pollution" target="_blank" rel="noopener">Banco Mundial (en Our World in Data)</a>`,"Contaminación del aire (partículas PM2,5) por países"],
         [`<a href="https://unstats.un.org/sdgs/dataportal" target="_blank" rel="noopener">Naciones Unidas</a>`,"Espacio público abierto en ciudades de todo el mundo"]], null, "tw")}
     ]},
+    { titulo:"La calculadora nueva, paso a paso", cuerpo:[ {p:"¿Cuál tengo? La nueva (fx-991 SP CW) tiene la tecla HOME y una pantalla con iconos. La antigua (fx-570 / 991 SP X II) tiene la tecla MENU con los modos numerados."}, {html:SIM("simCasio",{modelo:"nueva", datos:"sueltos", curso:2})} ]},
+    { titulo:"La calculadora antigua, paso a paso", cuerpo:[ {html:SIM("simCasio",{modelo:"antigua", datos:"sueltos", curso:2})} ]},
     { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Un dato en cada fila. Fórmulas con =.",
         "PROMEDIO, MEDIANA, MODA, MAX − MIN y CONTAR.",
@@ -119,7 +124,7 @@ TEMA.registrar({
         "Insertar → Gráfico, con títulos y el eje desde 0."]}]},
       {estudio:[
         {comp:{q:"¿Qué función calcula la media?", opciones:["MEDIA","PROMEDIO","MEDIANA"], ok:1, explic:"En la hoja en español es PROMEDIO.", pista:"No es MEDIANA."}},
-        {comp:{q:"Datos 2, 4, 4, 10 en A1:A4. ¿Qué da =MAX(A1:A4)-MIN(A1:A4)?", sol:8, explic:"$10 - 2 = 8$: el rango.", pista:"Mayor menos menor."}}
+        {comp:{q:"Datos 2, 4, 4, 10 en A2:A5. ¿Qué da =MAX(A2:A5)-MIN(A2:A5)?", sol:8, explic:"$10 - 2 = 8$: el rango.", pista:"Mayor menos menor."}}
       ]}
     ]}
   ]

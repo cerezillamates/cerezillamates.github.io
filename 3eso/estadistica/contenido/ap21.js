@@ -3,7 +3,7 @@
    0,5 a la primera, 0,25 a la segunda, 0 después. Al final, nota y código para Moodle.
    Cuartiles con el método de clase. No repite los ejercicios de la explicación ni los de clase. */
 (function(){
-const P = "1. Preparar la encuesta", L = "2. Ordenar y limpiar", T = "3. La tabla", G = "4. Los gráficos", M = "5. Las medidas", C = "6. Concluir";
+const P = "1. Pregunta y datos", L = "2. Ordenar y limpiar", T = "3. La tabla", G = "4. Los gráficos", M = "5. Las medidas", C = "6. Concluir y proponer";
 const min10 = "Minutos que tardan 10 alumnos: 8, 10, 12, 12, 14, 15, 15, 18, 20, 55 (el de 55 vive en una aldea).";
 const temp = EST.tabla(["°C","$x_i$","$n_i$","$N_i$","$x_i \\cdot n_i$","$x_i^2 \\cdot n_i$"],[
   ["[20, 24)",22,2,2,44,968],["[24, 28)",26,5,7,130,3380],["[28, 32)",30,9,16,270,8100],["[32, 36)",34,6,22,204,6936],["[36, 40)",38,2,24,76,2888]],["Total","",24,"",724,22272]);
@@ -36,7 +36,7 @@ TEMA.registrar({
       opciones:["Lo quitamos","Lo dejamos, lo explicamos y damos la mediana","Lo cambiamos por la media"], ok:1,
       retro:["Es un dato real: si lo quitas, escondes que hay alumnos que viven lejos.",null,"Inventar un dato nunca vale."],
       pista:"¿Es un error al apuntarlo o es un dato verdadero?",
-      explic:"Es real: se deja. Como sube mucho la media, se da también la mediana: $Me = \\dfrac{14 + 15}{2} = 14,5$ min." },
+      explic:"Es real: se deja. Un dato atípico no es un error: al limpiar solo se quitan los datos imposibles. Como sube mucho la media, se da también la mediana: $Me = \\dfrac{14 + 15}{2} = 14,5$ min." },
     { sec:T, q:"Bancos en 16 calles."+EST.datos([["Bancos $x_i$",0,1,2,3,4],["Calles $n_i$",3,6,4,2,1]])+"¿Qué porcentaje de calles tiene 2 bancos o menos?", sol:81.25, tol:0.011, unidad:"%",
       pista:"«2 o menos» es la frecuencia acumulada $N_i$ del 2.", pista2:"$3 + 6 + 4 = 13$ calles de 16.",
       explic:"$N_i = 13$ → $\\dfrac{13}{16} = 0,8125$ → 81,25 %" },
@@ -69,11 +69,11 @@ TEMA.registrar({
     { sec:M, q:bas+" $Q_1 = 330$ g y $Q_3 = 430$ g. ¿Qué dato es atípico?", sol:600, unidad:"g",
       pista:"$RI = 100$. Calcula $Q_1 - 1,5 \\cdot RI$ y $Q_3 + 1,5 \\cdot RI$.",
       explic:"Límites: $330 - 150 = 180$ y $430 + 150 = 580$. Solo el <b>600</b> se sale." },
-    { sec:M, q:"Vuestros minutos están en B2:B31 de la plantilla de Excel. ¿Qué fórmula da nuestra desviación típica σ?",
-      opciones:["<code>=DESVEST(B2:B31)</code>","<code>=DESVEST.P(B2:B31)</code>","<code>=VAR.P(B2:B31)</code>"], ok:1,
+    { sec:M, q:"Vuestros 30 minutos están en A5:A34 de la plantilla de Excel. ¿Qué fórmula da nuestra desviación típica σ?",
+      opciones:["<code>=DESVEST(A5:A34)</code>","<code>=DESVESTP(A5:A34)</code>","<code>=VAR.P(A5:A34)</code>"], ok:1,
       retro:["DESVEST divide entre $N - 1$: es la $s_x$ de la calculadora.",null,"VAR.P es la varianza $\\sigma^2$, no la σ."],
       pista:"Es la de toda la población (P).",
-      explic:"<code>=DESVEST.P</code> divide entre $N$: es nuestra σ (la $\\sigma_x$ de la calculadora)." },
+      explic:"<code>=DESVESTP</code> divide entre $N$: es nuestra σ (la $\\sigma_x$ de la calculadora)." },
     { sec:M, q:"Con la calculadora, datos 2, 4, 6, 8. Salen $\\sigma_x \\approx 2,24$ y $s_x \\approx 2,58$. ¿Cuál ponéis en el trabajo?",
       opciones:["$\\sigma_x \\approx 2,24$","$s_x \\approx 2,58$"], ok:0,
       retro:[null,"La $s_x$ divide entre $N - 1$; en clase usamos la σ de la población."],
@@ -93,7 +93,7 @@ TEMA.registrar({
     { portada:true, cuerpo:[] },
     { titulo:"La batería", cuerpo:[
       {p:"En este tema no hay examen: se evalúa el trabajo final. La batería son 20 preguntas en el orden del trabajo."},
-      {html:EST.tabla(["Pasos del trabajo","Preguntas"],[["1. Preparar la encuesta","1 y 2"],["2. Ordenar y limpiar","3 a 6"],["3. La tabla","7 a 9"],["4. Los gráficos","10 y 11"],["5. Las medidas","12 a 18"],["6. Concluir","19 y 20"]], null, "tw")},
+      {html:EST.tabla(["Pasos del trabajo","Preguntas"],[["1. Pregunta y datos","1 y 2"],["2. Ordenar y limpiar","3 a 6"],["3. La tabla","7 a 9"],["4. Los gráficos","10 y 11"],["5. Las medidas","12 a 18"],["6. Concluir y proponer","19 y 20"]], null, "tw")},
       {def:["No se pasa a la siguiente hasta acertar. 0,5 puntos a la primera, 0,25 a la segunda y 0 después. Al terminar sale la nota y un código: se pega en la tarea de Moodle."], etq:"Cómo funciona"},
       {html:`<p><a class="btn main" href="bateria.html">Abrir la batería</a></p>`}
     ]}

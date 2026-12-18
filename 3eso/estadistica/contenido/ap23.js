@@ -12,20 +12,21 @@ const grupos = EST.tabla(["Grupo","Pregunta","Qué medís","Meta del ODS 11"],[
   ["1","¿Se puede ir al instituto andando?","Minutos de trayecto, días andando y medio de transporte","11.2: transporte accesible"],
   ["2","¿Cuánto más calienta el asfalto que la sombra?","Temperatura a la misma hora en 8–10 puntos, varios días","11.6 y 11.7: aire y zonas verdes"],
   ["3","¿Cuánta basura genera una clase en una semana?","Gramos al día de envases, papel, orgánico y resto","11.6: residuos"],
-  ["4","¿Tenemos lo necesario a 10 minutos?","Bancos, papeleras, árboles, farolas fundidas y rampas en 10–15 calles","11.3 y 11.7: barrio accesible"]], null, "tw");
+  ["4","¿Tenemos lo necesario a 10 minutos?","Bancos, papeleras, árboles, farolas fundidas y rampas en 15 calles o más","11.3 y 11.7: barrio accesible"]], null, "tw");
 const rubrica = EST.tabla(["Se evalúa","Cuenta"],[
-  ["Datos bien recogidos y explicados (cuántos, cómo y cuándo)","20 %"],["Tabla y gráficos, con la operación escrita","30 %"],
+  ["Datos bien recogidos y explicados (cuántos, cómo y cuándo)","20 %"],["Tabla y gráficos, con la cuenta escrita (por ejemplo, el ángulo de cada sector)","30 %"],
   ["Medidas bien calculadas <b>y</b> explicadas en el contexto","30 %"],["Conclusiones con números, propuesta y ODS 11","10 %"],["Vídeo: menos de 5 minutos y habla todo el grupo","10 %"]], null, "tw");
 const flujo = `<div class="sa-flujo">${[
   ["1","Pregunta y datos","encuesta, medir, contar o descargar"],
-  ["2","Ordenar y limpiar","quitar los datos imposibles"],
-  ["3","Calcular","tabla, centralización, cuartiles y dispersión"],
-  ["4","Representar","el gráfico que toca"],
-  ["5","Concluir y proponer","con números y una mejora para el pueblo"]].map(([n,t,d])=>`<div><b>${n}</b><span>${t}</span><i>${d}</i></div>`).join("<em>→</em>")}</div>`;
+  ["2","Ordenar y limpiar","quitar los datos imposibles y los vacíos"],
+  ["3","La tabla","nᵢ, Nᵢ, fᵢ y %"],
+  ["4","El gráfico","el que toca, con título y ejes"],
+  ["5","Las medidas","centralización, cuartiles (y la caja) y dispersión"],
+  ["6","Concluir y proponer","con números y una mejora para el pueblo"]].map(([n,t,d])=>`<div><b>${n}</b><span>${t}</span><i>${d}</i></div>`).join("<em>→</em>")}</div>`;
 const sesiones = EST.tabla(["Sesión","En clase"],[
-  ["1","La pregunta y cómo vais a recoger los datos. Los recogéis: mínimo 30 por variable."],
-  ["2","Ordenar y limpiar. La tabla y las medidas, con la calculadora de la web o con la plantilla de Excel."],
-  ["3","Los gráficos y las conclusiones."],
+  ["1","La pregunta y cómo vais a recoger los datos. Los recogéis: mínimo 20 por variable. El grupo 2 llega a 20 midiendo varios días en los mismos puntos; el grupo 4, con todas las calles que podáis (mínimo 15)."],
+  ["2","Ordenar y limpiar, la tabla y el gráfico (pasos 2 a 4), con la plantilla de Excel."],
+  ["3","Las medidas y las conclusiones (pasos 5 y 6). Comprobad las cuentas con la calculadora del trabajo (web)."],
   ["4","El guion del vídeo: qué se ve y qué se dice en cada minuto."],
   ["5","Grabamos y montamos."]], null, "tw");
 const guion = EST.tabla(["Minuto","Qué se ve y se dice"],[
@@ -50,15 +51,16 @@ TEMA.registrar({
     ]},
     { titulo:"Los grupos", cuerpo:[ {html:grupos} ]},
     { titulo:"Mis datos", cuerpo:[
-      {p:"Os enseño mi trabajo entero. Pregunté a <b>20 compañeros de 3.º</b> tres cosas:"},
+      {p:"Os enseño mi trabajo entero. Pregunté a <b>22 compañeros de 3.º</b> tres cosas. Aquí están las 20 respuestas que valen (en la lámina siguiente, por qué):"},
       {html:EST.tabla(["Pregunta","Tipo","Respuestas (ordenadas)"],[
         ["Minutos hasta el instituto","continua",min.join(", ")],
         ["Días a la semana andando o en bici","discreta","0, 0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5"],
-        ["Medio de transporte","cualitativa nominal","a pie 9, bus 5, coche 4, bici 2"]], null, "tw")}
+        ["Medio de transporte","cualitativa nominal","a pie 9, bus 5, coche 4, bici 2"]], null, "tw")},
+      {p:"Los 4 que vienen en coche tardan 8, 12, 20 y 28 minutos."}
     ]},
     { titulo:"Ordeno y limpio los datos", cuerpo:[
-      {ej:{etq:"Antes de calcular", enun:"En las hojas había 22 respuestas. Dos estaban mal.",
-        pasos:["Una ponía <s>150</s> minutos: imposible. Le pregunté: eran 15.", "Otra no tenía los días: la quito entera.", "Me quedan 20 respuestas: $N = 20$. Las ordeno."],
+      {ej:{etq:"Antes de calcular", enun:"En las hojas había 22 respuestas. Dos no se pueden usar.",
+        pasos:["Una ponía <s>150</s> minutos: imposible, nadie tarda dos horas y media. La encuesta es anónima y no puedo preguntar, así que no me invento el dato: la quito.", "Otra no tenía los días: la quito entera.", "Me quedan $22 - 2 = 20$ respuestas: $N = 20$. Las ordeno."],
         res:"Datos limpios: $N = 20$."}}
     ]},
     { titulo:"Los minutos: tabla e histograma", cuerpo:[
@@ -84,7 +86,8 @@ TEMA.registrar({
                "Desviación típica: la raíz de la varianza.",
                "Coeficiente de variación: $\\sigma$ entre la media.",
                "Tardan menos de 20 minutos los de [0, 10) y [10, 20)."]})},
-      {p:"Sin agrupar, la media sale $\\dfrac{360}{20} = 18$ min: al agrupar hacemos como si todos valieran la marca de clase."}
+      {p:"Sin agrupar, la media sale $\\dfrac{360}{20} = 18$ min: al agrupar hacemos como si todos valieran la marca de clase."},
+      {aviso:["Si metes estos datos en la calculadora del trabajo, sale media 18 y $\\sigma \\approx 8,55$: calcula con los datos sueltos. Las dos cuentas están bien. En vuestro trabajo, si tenéis los datos sueltos, usad los de la calculadora; la tabla agrupada es para el histograma."], etq:"Cuidado"}
     ]},
     { titulo:"Los días andando: la tabla", cuerpo:[
       {html:EST.tablaFrec({valores:[0,1,2,3,4,5], ns:[3,2,4,3,2,6], cols:["n","N","xn","x2n"], X:"días a la semana andando o en bici (discreta)", nombre:"compañeros",
@@ -104,7 +107,7 @@ TEMA.registrar({
                "Mediana: $N = 20$; busco los lugares 10.º y 11.º en la columna $N_i$: el 3 llega hasta el 12.º.",
                "Cuartiles: $\\frac{20}{4} = 5$; $Q_1$ entre los lugares 5.º (1) y 6.º (2). $Q_3$ entre el 15.º y el 16.º, los dos 5.",
                "Varianza y su raíz.",
-               "CV 0,63: mucha dispersión. O vienen andando siempre o nunca."]})}
+               "CV 0,63: dispersión grande. Hay mucha diferencia entre unos y otros: 6 vienen andando los 5 días y 3 ninguno."]})}
     ]},
     { titulo:"Los días andando: barras y caja", cuerpo:[
       {cols:[[{html:EST.barras(["0","1","2","3","4","5"],[3,2,4,3,2,6],{titulo:"días andando"})}],[{html:EST.caja(0,1.5,3,5,5,{titulo:"días andando"})}]]},
@@ -116,7 +119,7 @@ TEMA.registrar({
         fin:"Moda: a pie, casi la mitad (45 %). No hay media ni mediana: es cualitativa."})}
     ]},
     { titulo:"Mis conclusiones y mi propuesta", cuerpo:[
-      {def:[{lista:["Más de la mitad (<b>55 %</b>) tarda menos de 20 minutos: el instituto está bien colocado.", "El <b>20 %</b> viene en coche, y la mitad de esos (2) vive a menos de 15 minutos.", "El CV de los días es <b>0,63</b>: o se viene andando siempre o nunca."]}], etq:"Conclusiones"},
+      {def:[{lista:["Más de la mitad (<b>55 %</b>) tarda menos de 20 minutos: el instituto está bien colocado.", "El <b>20 %</b> viene en coche, y la mitad de esos (2) vive a menos de 15 minutos.", "El CV de los días es <b>0,63</b>, dispersión grande: hay mucha diferencia entre unos y otros. 6 vienen andando los 5 días y 3 no vienen ninguno."]}], etq:"Conclusiones"},
       {prop:["Un paso de peatones en la calle del polideportivo y aparcabicis en la puerta.", "Si esos 2 que vienen en coche y viven cerca vinieran andando, «a pie» pasaría del <b>45 %</b> al <b>55 %</b>."], etq:"Propuesta"}
     ]},
     { titulo:"Mi vídeo: el guion", cuerpo:[ {html:guion} ]},
@@ -127,9 +130,10 @@ TEMA.registrar({
     { titulo:"Cómo se evalúa", cuerpo:[ {html:rubrica} ]},
     { titulo:"Las herramientas", cuerpo:[
       {cols:[
-        [{p:"<b>La calculadora de los grupos</b>: escribís los datos y salen la tabla, las medidas, los cuartiles y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora</a></p>`}],
+        [{p:"<b>La calculadora del trabajo (web)</b>: escribís los datos y salen la tabla, las medidas, los cuartiles y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora del trabajo</a></p>`}],
         [{p:"<b>La plantilla de Excel</b>: una hoja por grupo con las fórmulas puestas. Se escribe solo en las casillas amarillas."}, {html:`<p><a class="btn" href="Plantilla_datos_ODS11.xlsx" download>Descargar la plantilla</a></p>`}]
       ]},
+      {p:"La calculadora del trabajo sirve para comprobar las cuentas y ver los gráficos. Los gráficos que van en el vídeo se hacen con la plantilla de Excel."},
       {p:"Los programas y las bases de datos oficiales del concurso están al final, para consultar en casa."}
     ]},
     { titulo:"Para qué sirven los datos en un pueblo", cuerpo:[
@@ -182,7 +186,7 @@ TEMA.registrar({
     { titulo:"Para el profesor", soloEstudio:true, cuerpo:[
       {prop:[{lista:["<b>Saberes:</b> población y muestra, tipos de variable, tablas (datos sueltos y agrupados), gráficos, centralización, cuartiles y caja, dispersión (rango, σ y CV) y porcentajes.",
         "<b>Idea:</b> el ejemplo está resuelto entero como modelo; cada grupo repite los pasos con sus datos. Los grupos 2 y 3 necesitan termómetro y báscula de cocina, y permiso para salir o pesar en el centro.",
-        "<b>Cuartiles:</b> método de clase, el de esta web, la calculadora de los grupos y la plantilla. El manual del concurso usa otro método (lugar $\\frac{k}{4}(n + 1)$); los valores salen parecidos.",
+        "<b>Cuartiles:</b> método de clase, el de esta web, la calculadora del trabajo y la plantilla. El manual del concurso usa otro método (lugar $\\frac{k}{4}(n + 1)$); los valores salen parecidos.",
         "<b>Conexiones:</b> Geografía (ciudad sostenible), Biología (residuos e islas de calor), Tecnología (edición de vídeo) y tutoría."]}], etq:"Notas"}
     ]}
   ]

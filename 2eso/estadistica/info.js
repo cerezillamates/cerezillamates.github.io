@@ -13,7 +13,7 @@ TEMA.info = {
     {num:3, corto:"Gráficos", titulo:"Gráficos estadísticos", desc:"Barras, polígono de frecuencias, sectores, pictogramas e histogramas. Cuál elegir y cómo leerlos.", listo:true},
     {num:4, corto:"Centralización", titulo:"Media, mediana y moda", desc:"Datos sueltos y en tabla. Mediana con N par e impar. El dato que falta para una media.", listo:true},
     {num:5, corto:"Dispersión", titulo:"Rango, desviación típica y qué medida elegir", desc:"Rango. Varianza y desviación típica. Datos raros (atípicos): por qué mueven la media y no la mediana. Comparar dos grupos.", listo:true},
-    {num:6, corto:"Hoja de cálculo", titulo:"Con la hoja de cálculo", desc:"PROMEDIO, MEDIANA, MODA, MAX, MIN y CONTAR.SI. Hacer la tabla y el gráfico en Hojas de cálculo de Google o en Excel.", listo:true}
+    {num:6, corto:"Calculadora y hoja", titulo:"Con la calculadora y la hoja de cálculo", desc:"La CASIO (la nueva y la antigua) y la hoja de cálculo paso a paso, desde cero. PROMEDIO, MEDIANA, MODA, MAX, MIN y CONTAR.SI. Hacer la tabla y el gráfico en Hojas de cálculo de Google o en Excel.", listo:true}
   ]
 };
 document.documentElement.classList.add("compacto");
