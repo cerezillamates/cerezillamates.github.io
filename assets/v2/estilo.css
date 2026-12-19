@@ -237,6 +237,7 @@ input[type=range]{accent-color:var(--azul);width:min(320px,60vw);height:28px}
 .graf .etq{font:600 13px var(--f-texto);fill:var(--tinta)}
 .graf .etq.mano{font:700 19px var(--f-mano);fill:var(--rojo)}
 .graf .etq.mano.verde{fill:var(--verde)}
+.graf .etq.pt{paint-order:stroke;stroke:var(--papel);stroke-width:4px;stroke-linejoin:round}
 .graf .area{fill:var(--azul);opacity:.13}
 .graf .salto{stroke:var(--rojo);stroke-width:2;stroke-dasharray:3 4}
 
@@ -835,14 +836,14 @@ details.ej[open]>summary{margin-bottom:4px}
 /* Chuleta de funciones a trozos: recta real arriba */
 .chuleta{table-layout:auto}
 .chuleta td{min-width:5.5em}
-.chuleta tr.recta td,.mano .chuleta tr.recta td,.chuleta tr.recta td:first-child{border:none!important;position:relative;height:2.4em;padding:0}
-.chuleta tr.recta td.izq::after,.chuleta tr.recta td.pto::after,.chuleta tr.recta td.der::after,.chuleta tr.recta td.seg::after{content:"";position:absolute;left:0;right:0;top:66%;border-top:2px solid currentColor}
-.chuleta tr.recta td.izq::before{content:"";position:absolute;left:-3px;top:calc(66% - 5px);border-style:solid;border-width:6px 11px 6px 0;border-color:transparent currentColor transparent transparent}
-.chuleta tr.recta td.der::before{content:"";position:absolute;right:-3px;top:calc(66% - 5px);border-style:solid;border-width:6px 0 6px 11px;border-color:transparent transparent transparent currentColor}
-.chuleta tr.recta td.izq>span{position:absolute;left:2px;top:0;font-size:.9em}
-.chuleta tr.recta td.der>span{position:absolute;right:2px;top:0;font-size:.9em}
-.chuleta tr.recta td.pto>i{position:absolute;left:50%;top:22%;bottom:0;border-left:2px solid currentColor}
-.chuleta tr.recta td.pto>span{position:absolute;left:calc(50% + 7px);top:0}
+.signos tr.recta td,.mano .signos tr.recta td,.signos tr.recta td:first-child{border:none!important;position:relative;height:2.4em;padding:0}
+.signos tr.recta td.izq::after,.signos tr.recta td.pto::after,.signos tr.recta td.der::after,.signos tr.recta td.seg::after{content:"";position:absolute;left:0;right:0;top:66%;border-top:2px solid currentColor}
+.signos tr.recta td.izq::before{content:"";position:absolute;left:-3px;top:calc(66% - 5px);border-style:solid;border-width:6px 11px 6px 0;border-color:transparent currentColor transparent transparent}
+.signos tr.recta td.der::before{content:"";position:absolute;right:-3px;top:calc(66% - 5px);border-style:solid;border-width:6px 0 6px 11px;border-color:transparent transparent transparent currentColor}
+.signos tr.recta td.izq>span{position:absolute;left:2px;top:0;font-size:.9em}
+.signos tr.recta td.der>span{position:absolute;right:2px;top:0;font-size:.9em}
+.signos tr.recta td.pto>i{position:absolute;left:50%;top:22%;bottom:0;border-left:2px solid currentColor}
+.signos tr.recta td.pto>span{position:absolute;left:calc(50% + 7px);top:0}
 .chuleta tr:nth-child(2) td{font-weight:600;border-bottom:1.5px solid currentColor}
 .chuleta td{padding:6px 7px}
 .chuleta{font-size:.88em}
@@ -1105,8 +1106,8 @@ html.con-pizarra-pau{overflow:hidden}
 .piz-goma.activo{background:#f1f3f6}
 @media (max-width:700px){.piz-sol{width:100%}.piz-arriba{max-height:45vh}}
 /* recta de la chuleta que empieza o acaba en un número (dominio acotado): raya, no flecha */
-.chuleta tr.recta td.izq.fin::before,.chuleta tr.recta td.der.fin::before{border:none;border-left:2px solid currentColor;width:0;height:14px;top:calc(66% - 6px)}
-.chuleta tr.recta td.izq.fin::before{left:0}.chuleta tr.recta td.der.fin::before{left:auto;right:0}
+.signos tr.recta td.izq.fin::before,.signos tr.recta td.der.fin::before{border:none;border-left:2px solid currentColor;width:0;height:14px;top:calc(66% - 6px)}
+.signos tr.recta td.izq.fin::before{left:0}.signos tr.recta td.der.fin::before{left:auto;right:0}
 
 /* ---------- Sin el índice «En esta página» del margen (6-dic) ---------- */
 :root{--margen:0px}
@@ -1515,3 +1516,25 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 }
 /* fórmulas y tablas anchas en el móvil: se deslizan dentro de su caja, la página no se mueve de lado */
 @media (max-width:600px){.esquema,.mano .r>p,.mano .r>table.signos{max-width:100%;overflow-x:auto;overflow-y:hidden}.mano .r>table.signos{display:block}}
+/* chuleta de dos trozos: el punto frontera es una raya en el borde, sin celda propia */
+.signos tr.recta td>b.pc{position:absolute;right:0;top:0;bottom:0;width:0;font-weight:inherit}
+.signos tr.recta td>b.pc>i{position:absolute;left:-1px;top:22%;bottom:0;border-left:2px solid currentColor}
+.signos tr.recta td>b.pc>span{position:absolute;left:7px;top:0;white-space:nowrap}
+.chuleta small.pfa{display:inline-block;margin-top:3px;font-weight:600}
+.chuleta tr.pfa td{border:none!important;background:none!important;text-align:center}
+/* recta real encima de las tablas de signos */
+.signos tr.recta td>b.pc.fin2>span{left:auto;right:2px}
+.signos tr.recta+tr td{border-top:1.4px solid var(--tinta-boli)}
+/* área: el intervalo que piden, entre corchetes sobre la recta */
+.signos.area tr.recta td.izq.fin::before,.signos.area tr.recta td.der.fin::before{width:5px;height:16px;top:calc(66% - 8px);border:2px solid currentColor}
+.signos.area tr.recta td.izq.fin::before{border-right:none;left:0}
+.signos.area tr.recta td.der.fin::before{border-left:none;right:0;left:auto}
+.signos.area tr.recta td>b.pc.fin2::after{content:"";position:absolute;right:0;top:calc(66% - 8px);width:5px;height:16px;border:2px solid currentColor;border-left:none}
+/* chuleta: fila de cálculos (2.ª) y asíntotas verticales con raya discontinua en la recta */
+.chuleta tr.cond td{text-align:center;line-height:1.3}
+.chuleta tr.cond td:first-child{font-size:.9em}
+.chuleta tr.cond small{font-size:.85em}
+.signos tr.recta td>b.avi{position:absolute;left:50%;top:0;bottom:0;width:0;font-weight:inherit}
+.signos tr.recta td>b.avi>i{position:absolute;left:-1px;top:22%;bottom:0;border-left:2px dashed var(--rojo)}
+.signos tr.recta td>b.avi>span{position:absolute;left:7px;top:0;white-space:nowrap;color:var(--rojo)}
+.signos tr.recta td.pto.av>i,.signos tr.recta td>b.pc.av>i{border-left-style:dashed;border-left-color:var(--rojo)}
