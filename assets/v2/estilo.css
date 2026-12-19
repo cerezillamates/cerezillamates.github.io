@@ -1553,3 +1553,8 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 .mano .aparte>b:first-child{display:block;color:#7a2ea0;font-weight:400;font-size:.95em}
 .piz-graf .piz-calc{padding:4px 12px 8px 14px;max-height:34vh;overflow:auto;font-size:.95rem;border-top:1px solid #e3e8f2;background:none}
 .piz-graf .piz-calc p{margin:0 0 .2rem}
+.piz-calc .tablas{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start}
+.piz-calc .tv-c>p{margin:.2rem 0 0;font-size:.92em}
+.mano .signos.tv td{padding:0 8px;line-height:1.5rem}
+.mano .signos.tv td:nth-child(3){border:0;text-align:left;color:var(--rojo);padding-left:4px}
+.mano .signos.tv tr:first-child td:nth-child(-n+2){font-weight:700}
