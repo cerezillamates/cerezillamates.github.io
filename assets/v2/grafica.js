@@ -606,13 +606,17 @@ const ESTATICAS = {
     /* área pedida: T.ar = [{a, b, f?, g?}] (f, g: índice del trozo; sin f, la función a trozos; sin g, el eje X) */
     const fval = x => { for(let k = 0; k < T.p.length; k++) if(dom(T.p[k], x)) return fs[k](x); return NaN; };
     (T.ar || []).forEach(r => { const F = r.f != null ? fs[r.f] : fval, G = r.g != null ? fs[r.g] : () => 0; g.entre(F, G, r.a, r.b, 160); });
+    /* T.disc: cada trozo se prolonga en discontinua por donde no se ve (así se ve de dónde sale cada trozo) */
+    if(T.disc) T.p.forEach((q, k) => { const A = lo - pad2, B = hi + pad2, avs = (q.avd || q.av).filter(r => r > A && r < B), cortes = [A, ...avs, B];
+      for(let j = 0; j < cortes.length - 1; j++){ const u = cortes[j], w = cortes[j + 1], e = (w - u) * 1e-4;
+        [[u, q.a == null ? u : Math.min(q.a, w)], [q.b == null ? w : Math.max(q.b, u), w]].forEach(([p0, p1]) => { if(p1 - p0 > 1e-9) g.curva(fs[k], p0 + (j && p0 === u ? e : 0), p1 - (j < cortes.length - 2 && p1 === w ? e : 0), "oculta" + (k % 2 ? " b" : ""), 300); }); } });
     T.p.forEach((q, k) => { const a = q.a == null ? lo - pad2 : q.a, b = q.b == null ? hi + pad2 : q.b, cortes = [a, ...q.av.filter(r => r > a && r < b), b];
       for(let j = 0; j < cortes.length - 1; j++){ const e = (cortes[j + 1] - cortes[j]) * 1e-4; g.curva(fs[k], cortes[j] + (j ? e : 0), cortes[j + 1] - (j < cortes.length - 2 ? e : 0), k % 2 ? "b" : "", 500); }
       q.av.forEach(r => g.recta(r, y0, r, y1, "prohibida")); (q.ah || []).forEach(h => g.recta(a, h, b, h, "prohibida")); });
     /* primero los ○ y después los ●: si coinciden, se ve el ● (no levantas el lápiz) */
     [false, true].forEach(lleno => T.p.forEach((q, k) => { [[q.a, q.ai], [q.b, q.bi]].forEach(([x, cerrado]) => { if(x == null || q.sin || (x === q.a && q.sinA) || (x === q.b && q.sinB) || cerrado !== lleno) return; const y = fs[k](x); if(isFinite(y)) g.punto(x, y, !cerrado); }); }));
     /* puntos de corte con nombre: T.pt = [[x, y, "texto"]] */
-    (T.pt || []).forEach(([x, y, t]) => { g.punto(x, y, false, 4.5); if(t) g.texto(x, y, t, "etq pt", "middle", 0, y > y0 + (y1 - y0) * .8 ? 22 : -11); });
+    (T.pt || []).forEach(([x, y, t, dx, dy]) => { g.punto(x, y, false, 4.5); if(t) g.texto(x, y, t, "etq pt", dx ? (dx > 0 ? "start" : "end") : "middle", dx || 0, dy != null ? dy : (y > y0 + (y1 - y0) * .8 ? 22 : -11)); });
     g.pinta(); },
   rio20e(svg){ const g = Graf(svg,{x:[0,3.4],y:[0,5.8],alto:280}).ejes({px:0.5,py:1,nx:"t (h)",ny:"miles"});
     g.curva(t=>2*t*t,0,1); g.curva(t=>3*t-1,1,2,"b"); g.curva(t=>-5*t+15,2,3);

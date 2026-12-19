@@ -176,7 +176,7 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261219g")
+    window.PAU ? null : script("pau/datos.js?v=20261219h")
   ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261218g").catch(() => null));
   return cargando;
 }
@@ -248,7 +248,7 @@ function monta(){
   /* un problema tipo = qué te preguntan + qué función es (racional, irracional, a trozos, con contexto…) */
   const funcion = e => (e.f || []).filter(t => t !== "Sin contexto").map(t => t === "Trozos" ? "a trozos" : t.toLowerCase());
   /* para elegir «En clase» solo cuenta lo que se puede hacer en esta página (o en una anterior) */
-  const DERIVAB = ["Continua: pico o derivable", "No continua: no derivable", "Con parámetros: continua y derivable", "Continuidad y derivabilidad"];
+  const DERIVAB = ["Continua: pico o derivable", "No continua: no derivable", "Con parámetros: continuidad y derivabilidad", "Continuidad y derivabilidad"];
   const PL = {D:"limites", L:"limites", C:"continuidad", V:"derivadas", A:"asintotas", T:"tangente", M:"monotonia", E:"monotonia",
     K:"curvatura", G:"estudio", R:"estudio", P:"continuidad", F:"primitivas", I:"primitivas", S:"barrow"};
   /* representar: a trozos de rectas y parábolas desde Continuidad; lo demás, en Estudio */
@@ -668,7 +668,7 @@ function monta(){
             <div class="tpau-enun pau-enun piz-enun">${art ? "" : enunciado(e)}</div>
               </div>
             </div>
-            ${e.gt ? `<div class="piz-graf" hidden><div class="piz-asa"><span>Gráfica${e.gt.c ? " con " + e.gt.c : ""}</span><button type="button" class="piz-plegar" data-acc="grafica">Cerrar</button></div><svg class="graf mano-graf" data-graf="trozos" data-t="${esc(JSON.stringify(e.gt))}" role="img" aria-label="Gráfica de la función"></svg></div>` : ""}
+            ${e.gt ? `<div class="piz-graf" hidden><div class="piz-asa"><span>Gráfica${e.gt.c ? " con " + e.gt.c : ""}</span><button type="button" class="piz-plegar" data-acc="grafica">Cerrar</button></div><svg class="graf mano-graf" data-graf="trozos" data-t="${esc(JSON.stringify(e.gt))}" role="img" aria-label="Gráfica de la función"></svg>${e.gt.calc ? `<div class="mano piz-calc"><p><b>Cálculos para la gráfica</b></p>${e.gt.calc}</div>` : ""}</div>` : ""}
             <div class="piz-sol tpau-sol" hidden>
               <div class="piz-sol-barra"><button type="button" class="boton fino" data-acc="solgrande">Pantalla completa</button></div>
               ${sol}
