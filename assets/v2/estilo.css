@@ -1530,3 +1530,11 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 .signos.area tr.recta td.izq.fin::before{border-right:none;left:0}
 .signos.area tr.recta td.der.fin::before{border-left:none;right:0;left:auto}
 .signos.area tr.recta td>b.pc.fin2::after{content:"";position:absolute;right:0;top:calc(66% - 8px);width:5px;height:16px;border:2px solid currentColor;border-left:none}
+/* chuleta: fila de cálculos (2.ª) y asíntotas verticales con raya discontinua en la recta */
+.chuleta tr.cond td{text-align:center;line-height:1.3}
+.chuleta tr.cond td:first-child{font-size:.9em}
+.chuleta tr.cond small{font-size:.85em}
+.signos tr.recta td>b.avi{position:absolute;left:50%;top:0;bottom:0;width:0;font-weight:inherit}
+.signos tr.recta td>b.avi>i{position:absolute;left:-1px;top:22%;bottom:0;border-left:2px dashed var(--rojo)}
+.signos tr.recta td>b.avi>span{position:absolute;left:7px;top:0;white-space:nowrap;color:var(--rojo)}
+.signos tr.recta td.pto.av>i,.signos tr.recta td>b.pc.av>i{border-left-style:dashed;border-left-color:var(--rojo)}
