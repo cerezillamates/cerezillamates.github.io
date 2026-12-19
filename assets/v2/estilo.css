@@ -1515,3 +1515,9 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 }
 /* fórmulas y tablas anchas en el móvil: se deslizan dentro de su caja, la página no se mueve de lado */
 @media (max-width:600px){.esquema,.mano .r>p,.mano .r>table.signos{max-width:100%;overflow-x:auto;overflow-y:hidden}.mano .r>table.signos{display:block}}
+/* chuleta de dos trozos: el punto frontera es una raya en el borde, sin celda propia */
+.chuleta tr.recta td>b.pc{position:absolute;right:0;top:0;bottom:0;width:0;font-weight:inherit}
+.chuleta tr.recta td>b.pc>i{position:absolute;left:-1px;top:22%;bottom:0;border-left:2px solid currentColor}
+.chuleta tr.recta td>b.pc>span{position:absolute;left:7px;top:0;white-space:nowrap}
+.chuleta small.pfa{display:inline-block;margin-top:3px;font-weight:600}
+.chuleta tr.pfa td{border:none!important;background:none!important;text-align:center}
