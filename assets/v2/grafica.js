@@ -595,6 +595,7 @@ const ESTATICAS = {
   trozos(svg){ let T; try { T = JSON.parse(svg.dataset.t); } catch(err) { return; }
     const v = T.v || "x", fs = T.p.map(q => { try { return new Function(v, "return " + q.f); } catch(err) { return () => NaN; } });
     let lo = Infinity, hi = -Infinity; T.p.forEach(q => { if(q.a != null){ lo = Math.min(lo, q.a); hi = Math.max(hi, q.a); } if(q.b != null){ lo = Math.min(lo, q.b); hi = Math.max(hi, q.b); } });
+    (T.ar || []).forEach(r => { lo = Math.min(lo, r.a); hi = Math.max(hi, r.b); }); (T.pt || []).forEach(([x]) => { lo = Math.min(lo, x); hi = Math.max(hi, x); });
     if(!isFinite(lo)){ lo = -5; hi = 5; } const span = Math.max(2, hi - lo), ext = Math.max(4, span * .6);
     if(T.p.some(q => q.a == null)) lo -= ext; if(T.p.some(q => q.b == null)) hi += ext;
     const dom = (q, x) => (q.a == null || x >= q.a) && (q.b == null || x <= q.b);
@@ -602,11 +603,16 @@ const ESTATICAS = {
     ys.sort((p, q) => p - q); let y0 = ys[Math.floor(ys.length * .03)] ?? -5, y1 = ys[Math.ceil(ys.length * .97) - 1] ?? 5;
     y0 = Math.min(0, y0); y1 = Math.max(0, y1); const pad = (y1 - y0) * .12 || 1; y0 -= pad; y1 += pad; if(T.y){ y0 = T.y[0]; y1 = T.y[1]; }
     const pad2 = (hi - lo) * .03; const g = Graf(svg, {x:[lo - pad2, hi + pad2], y:[y0, y1], alto:340}).ejes({});
+    /* área pedida: T.ar = [{a, b, f?, g?}] (f, g: índice del trozo; sin f, la función a trozos; sin g, el eje X) */
+    const fval = x => { for(let k = 0; k < T.p.length; k++) if(dom(T.p[k], x)) return fs[k](x); return NaN; };
+    (T.ar || []).forEach(r => { const F = r.f != null ? fs[r.f] : fval, G = r.g != null ? fs[r.g] : () => 0; g.entre(F, G, r.a, r.b, 160); });
     T.p.forEach((q, k) => { const a = q.a == null ? lo - pad2 : q.a, b = q.b == null ? hi + pad2 : q.b, cortes = [a, ...q.av.filter(r => r > a && r < b), b];
       for(let j = 0; j < cortes.length - 1; j++){ const e = (cortes[j + 1] - cortes[j]) * 1e-4; g.curva(fs[k], cortes[j] + (j ? e : 0), cortes[j + 1] - (j < cortes.length - 2 ? e : 0), k % 2 ? "b" : "", 500); }
       q.av.forEach(r => g.recta(r, y0, r, y1, "prohibida")); (q.ah || []).forEach(h => g.recta(a, h, b, h, "prohibida")); });
     /* primero los ○ y después los ●: si coinciden, se ve el ● (no levantas el lápiz) */
     [false, true].forEach(lleno => T.p.forEach((q, k) => { [[q.a, q.ai], [q.b, q.bi]].forEach(([x, cerrado]) => { if(x == null || q.sin || (x === q.a && q.sinA) || (x === q.b && q.sinB) || cerrado !== lleno) return; const y = fs[k](x); if(isFinite(y)) g.punto(x, y, !cerrado); }); }));
+    /* puntos de corte con nombre: T.pt = [[x, y, "texto"]] */
+    (T.pt || []).forEach(([x, y, t]) => { g.punto(x, y, false, 4.5); if(t) g.texto(x, y, t, "etq pt", "middle", 0, y > y0 + (y1 - y0) * .8 ? 22 : -11); });
     g.pinta(); },
   rio20e(svg){ const g = Graf(svg,{x:[0,3.4],y:[0,5.8],alto:280}).ejes({px:0.5,py:1,nx:"t (h)",ny:"miles"});
     g.curva(t=>2*t*t,0,1); g.curva(t=>3*t-1,1,2,"b"); g.curva(t=>-5*t+15,2,3);
