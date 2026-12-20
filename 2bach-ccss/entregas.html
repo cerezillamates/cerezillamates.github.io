@@ -58,6 +58,7 @@ button.sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .d.v{background:transparent}
 .d.fin{color:#a0a4b8;background:transparent}
 .d.t-an{background:#dbeafe}.d.t-in{background:#d1fae5}.d.t-pr{background:#fef3c7}.d.t-if{background:#ede9fe}.d.t-ma{background:#e0f2fe}
+.d.t-re{background:#fce7f3}
 .d.t-ctl{background:#e5e7eb}
 .d.exam{background:#fecdd3;color:#9f1239;font-weight:900}
 .d.fest{background:repeating-linear-gradient(135deg,#fff1f2 0 4px,#ffe4e6 4px 8px);color:#be123c}
@@ -117,6 +118,7 @@ td a{color:inherit}
       <span><i style="background:#d1fae5"></i>Integrales y áreas</span>
       <span><i style="background:#fef3c7"></i>Probabilidad</span>
       <span><i style="background:#ede9fe"></i>Inferencia</span>
+      <span><i style="background:#fce7f3"></i>Repaso PAU</span>
       <span><i style="background:#e5e7eb"></i>Semana de control</span>
       <span><i style="background:#fecdd3"></i>Examen global</span>
       <span><i style="background:repeating-linear-gradient(135deg,#fff1f2 0 4px,#ffe4e6 4px 8px)"></i>Sin clase</span>
@@ -158,26 +160,26 @@ var SEM=[
  {ev:'2.ª evaluación',nota:'la numeración vuelve a empezar'},
  {c:'S1',i:'2026-12-14',tema:'Continuidad con parámetros',ej:'4 de continuidad con parámetros, intentando también la gráfica',t:'an',a:'analisis/selectividad.html?a=3#lista',teo:'analisis/continuidad.html#tarjeta-parametros'},
  {c:'S2',i:'2026-12-21',f:'2027-01-10',tema:'Derivadas y recta tangente (incluye Navidad)',ej:'4 de derivadas y recta tangente + 2 de continuidad con parámetros + 1 de PL',t:'an',a:'analisis/selectividad.html?a=6#lista',teo:'analisis/tangente.html'},
- {c:'S3',i:'2027-01-11',tema:'Monotonía, extremos y curvatura',ej:'4 de monotonía, extremos y curvatura + 2 de recta tangente + 1 de continuidad',t:'an',a:'analisis/selectividad.html?a=7#lista',teo:'analisis/monotonia.html'},
- {c:'S4',i:'2027-01-18',tema:'Problemas de optimización',ej:'4 de optimización (cuadráticas, cúbicas, extremos en un intervalo) + 2 de monotonía + 1 de continuidad',t:'an',a:'analisis/selectividad.html?a=9#lista',teo:'analisis/optimizacion.html'},
- {c:'S5',i:'2027-01-25',tema:'Problemas con racionales y exponenciales. Cálculo de parámetros',ej:'4 de racionales, exponenciales o parámetros + 2 de optimización + 1 de PL',t:'an',a:'analisis/selectividad.html?a=13#lista',teo:'analisis/parametros-condiciones.html'},
- {c:'S6',i:'2027-02-01',tema:'Estudio y gráfica de una función. Dada la derivada',ej:'4 de estudio y gráfica o dada la derivada + 2 de parámetros + 1 de continuidad',t:'an',a:'analisis/selectividad.html?a=14#lista',teo:'analisis/estudio.html'},
- {c:'C1',i:'2027-02-08',tema:'Control de derivadas y aplicaciones',ctl:1},
- {c:'S7',i:'2027-02-15',tema:'Primitivas',ej:'4 de primitivas + 2 de optimización + 1 de continuidad',t:'in',a:'analisis/selectividad.html?a=15#lista',teo:'analisis/primitivas.html'},
- {c:'S8',i:'2027-02-22',tema:'Integral definida. Regla de Barrow',ej:'4 de integral definida + 2 de primitivas + 1 de derivadas',t:'in',a:'analisis/selectividad.html?a=16#lista',teo:'analisis/barrow.html'},
- {c:'S9',i:'2027-03-01',tema:'Áreas',ej:'4 de áreas (bajo una curva y entre dos curvas) + 2 de Barrow + 1 de optimización',t:'in',a:'analisis/selectividad.html?a=18#lista',teo:'analisis/areas.html'},
- {c:'C2',i:'2027-03-08',tema:'Control de integrales y áreas',ctl:1},
- {c:'C3',i:'2027-03-15',tema:'Examen global (análisis e integrales)',ctl:1,ex:1},
+ {c:'S3',i:'2027-01-11',tema:'Monotonía, extremos, curvatura y estudio de una función',ej:'4 de monotonía, curvatura o estudio de una función + 2 de recta tangente + 1 de continuidad',t:'an',a:'analisis/selectividad.html?a=7#lista',teo:'analisis/monotonia.html'},
+ {c:'S4',i:'2027-01-18',tema:'Optimización y cálculo de parámetros',ej:'4 de optimización o parámetros + 2 de monotonía + 1 de continuidad',t:'an',a:'analisis/selectividad.html?a=9#lista',teo:'analisis/optimizacion.html'},
+ {c:'S5',i:'2027-01-25',tema:'Primitivas e integral definida (Barrow)',ej:'4 de primitivas e integral definida + 2 de optimización + 1 de continuidad',t:'in',a:'analisis/selectividad.html?a=16#lista',teo:'analisis/primitivas.html'},
+ {c:'S6',i:'2027-02-01',tema:'Áreas',ej:'4 de áreas (bajo una curva y entre dos curvas) + 2 de Barrow + 1 de optimización',t:'in',a:'analisis/selectividad.html?a=18#lista',teo:'analisis/areas.html'},
+ {c:'C1',i:'2027-02-08',tema:'Control de análisis (derivadas, aplicaciones e integrales)',ctl:1},
+ {c:'S7',i:'2027-02-15',tema:'Probabilidad: Laplace, sucesos y tablas de contingencia',ej:'4 de probabilidad + 2 de áreas + 1 de optimización',t:'pr',a:'probabilidad/selectividad.html?a=4#lista',teo:'probabilidad/tablas.html'},
+ {c:'S8',i:'2027-02-22',tema:'Condicionada, árboles, probabilidad total y Bayes',ej:'4 de árboles y Bayes + 2 de tablas + 1 de áreas',t:'pr',a:'probabilidad/selectividad.html?a=6#lista',teo:'probabilidad/bayes.html'},
+ {c:'S9',i:'2027-03-01',tema:'Distribución binomial y normal',ej:'4 de binomial y normal + 2 de Bayes + 1 de derivadas',t:'pr',a:'probabilidad/selectividad.html?a=8#lista',teo:'probabilidad/normal.html'},
+ {c:'C2',i:'2027-03-08',tema:'Control de probabilidad',ctl:1},
+ {c:'C3',i:'2027-03-15',tema:'Examen global (análisis y probabilidad)',ctl:1,ex:1},
  {fest:'Semana Santa',i:'2027-03-22'},
  {ev:'3.ª evaluación',nota:'la numeración vuelve a empezar'},
- {c:'S1',i:'2027-03-29',tema:'Probabilidad: Laplace, sucesos y tablas de contingencia',ej:'4 de probabilidad + 2 de áreas + 1 de optimización',t:'pr',a:'probabilidad/selectividad.html?a=4#lista',teo:'probabilidad/tablas.html'},
- {c:'S2',i:'2027-04-05',tema:'Condicionada, árboles, probabilidad total y Bayes',ej:'4 de árboles y Bayes + 2 de tablas + 1 de áreas',t:'pr',a:'probabilidad/selectividad.html?a=6#lista',teo:'probabilidad/bayes.html'},
- {c:'S3',i:'2027-04-12',tema:'Distribución binomial y normal',ej:'4 de binomial y normal + 2 de Bayes + 1 de derivadas',t:'pr',a:'probabilidad/selectividad.html?a=8#lista',teo:'probabilidad/normal.html'},
- {c:'C1',i:'2027-04-19',tema:'Control de probabilidad',ctl:1},
- {c:'S4',i:'2027-04-26',tema:'Muestreo y distribuciones muestrales',ej:'4 de muestreo y distribuciones muestrales + 2 de probabilidad + 1 de áreas',t:'if',a:'inferencia/selectividad.html?a=2#lista',teo:'inferencia/distribuciones.html'},
- {c:'S5',i:'2027-05-03',tema:'Intervalos de confianza (media y proporción)',ej:'4 de intervalos de confianza + 2 de distribuciones muestrales + 1 de Bayes',t:'if',a:'inferencia/selectividad.html?a=3#lista',teo:'inferencia/ic-media.html'},
- {c:'C2',i:'2027-05-10',tema:'Control de inferencia',ctl:1},
- {c:'C3',i:'2027-05-17',tema:'Examen global final y repaso para la PAU',ctl:1,ex:1}
+ {c:'S1',i:'2027-03-29',tema:'Muestreo y distribuciones muestrales',ej:'4 de muestreo y distribuciones muestrales + 2 de probabilidad + 1 de áreas',t:'if',a:'inferencia/selectividad.html?a=2#lista',teo:'inferencia/distribuciones.html'},
+ {c:'S2',i:'2027-04-05',tema:'Intervalo de confianza para la media',ej:'4 de intervalos para la media + 2 de distribuciones muestrales + 1 de Bayes',t:'if',a:'inferencia/selectividad.html?a=3#lista',teo:'inferencia/ic-media.html'},
+ {c:'S3',i:'2027-04-12',tema:'Intervalo de confianza para la proporción',ej:'4 de intervalos para la proporción + 2 para la media + 1 de binomial o normal',t:'if',a:'inferencia/selectividad.html?a=4#lista',teo:'inferencia/ic-proporcion.html'},
+ {c:'C1',i:'2027-04-19',tema:'Control de inferencia',ctl:1},
+ {c:'S4',i:'2027-04-26',tema:'Repaso: matrices, sistemas, programación lineal y análisis',ej:'1 de matrices + 1 de sistemas + 1 de PL + 2 de análisis',t:'re',a:'analisis/selectividad.html#lista',teo:'analisis/index.html'},
+ {c:'C2',i:'2027-05-03',tema:'Examen global final (todo el curso)',ctl:1,ex:1},
+ {c:'S5',i:'2027-05-10',tema:'Simulacros PAU (curso terminado)',ej:'Un examen PAU completo',t:'re',a:'analisis/selectividad.html#lista',teo:'analisis/index.html'},
+ {c:'S6',i:'2027-05-17',tema:'Simulacros PAU y dudas',ej:'Un examen PAU completo',t:'re',a:'probabilidad/selectividad.html#lista',teo:'probabilidad/index.html'}
 ];
 /* Días sin clase (Andalucía 2026-27). */
 var FEST=[['2026-10-12','2026-10-12'],['2026-11-02','2026-11-02'],['2026-12-07','2026-12-08'],['2026-12-23','2027-01-06'],['2027-02-26','2027-03-01'],['2027-03-22','2027-03-28']];
@@ -208,7 +210,7 @@ function semDe(d){for(var k=0;k<SEM.length;k++){var w=SEM[k];if(w.I&&!w.fest&&d>
 })();
 /* Bloques con progreso */
 (function(){
-  var B=[['an','Derivadas y aplicaciones','#3b82f6'],['in','Integrales y áreas','#10b981'],['pr','Probabilidad','#f59e0b'],['if','Inferencia','#8b5cf6']],h='';
+  var B=[['an','Derivadas y aplicaciones','#3b82f6'],['in','Integrales y áreas','#10b981'],['pr','Probabilidad','#f59e0b'],['if','Inferencia','#8b5cf6'],['re','Repaso PAU','#ec4899']],h='';
   B.forEach(function(b){
     var ws=SEM.filter(function(w){return w.t===b[0]&&w.i>='2026-12-21'});
     if(!ws.length)return;
