@@ -1429,6 +1429,10 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .tarjeta-tipo.rejilla-2>.sub-tarjeta>.titulo-volteo{justify-content:center}
 .voltea{font:inherit;font-size:.9rem;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid #c9d6f6;background:#fff;color:var(--azul,#2347c5);cursor:pointer;white-space:nowrap}
 .voltea:hover{background:#eef2fc}
+.voltea:not(.al-dorso){font-size:1.15rem;font-weight:800;letter-spacing:.04em;padding:7px 20px;background:var(--azul,#2347c5);border-color:var(--azul,#2347c5);color:#fff;animation:pau-late 1.6s ease-in-out infinite}
+.voltea:not(.al-dorso):hover{background:#1a37a0;animation:none}
+@keyframes pau-late{0%,100%{box-shadow:0 0 0 0 rgba(35,71,197,.55);transform:scale(1)}50%{box-shadow:0 0 0 9px rgba(35,71,197,0);transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.voltea:not(.al-dorso){animation:none}}
 .volteo{display:grid;perspective:1800px}
 .volteo>.cara{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s ease;transform-style:preserve-3d;min-width:0}
 .volteo>.dorso{transform:rotateY(180deg)}

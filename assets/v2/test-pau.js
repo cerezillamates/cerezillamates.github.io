@@ -88,8 +88,8 @@ if(!window.PAU_GENERANDO) $$(".sub-tarjeta, .tarjeta-tipo").forEach(st => {
   const dr = document.createElement("div"); dr.className = "cara dorso";
   (resto[0]).before(v); resto.forEach(x => fr.append(x)); dr.append(sub); v.append(fr, dr);
   st.classList.add("con-volteo");
-  const b = document.createElement("button"); b.type = "button"; b.className = "voltea"; b.textContent = "Ejercicios de la PAU";
-  const pon = () => { const n = sub.querySelectorAll(".tpau-nb").length; b.textContent = v.classList.contains("vuelta") ? "Volver a la teoría" : "Ejercicios de la PAU" + (n ? " (" + n + ")" : ""); };
+  const b = document.createElement("button"); b.type = "button"; b.className = "voltea"; b.textContent = "PAU";
+  const pon = () => { const n = sub.querySelectorAll(".tpau-nb").length; b.textContent = v.classList.contains("vuelta") ? "Volver a la teoría" : "PAU" + (n ? " (" + n + ")" : ""); b.classList.toggle("al-dorso", v.classList.contains("vuelta")); };
   new MutationObserver(pon).observe(sub, {childList: true, subtree: true});
   b.addEventListener("click", () => { v.classList.toggle("vuelta"); pon(); fr.inert = v.classList.contains("vuelta"); dr.inert = !v.classList.contains("vuelta"); });
   dr.inert = true;
@@ -176,8 +176,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261220y")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261220y").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261220z")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261220z").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -351,6 +351,9 @@ function monta(){
   const IPAG2 = idx(pagina);
   const ocultas = e => { if(IPAG2 < 0 || e.suelto || e.pseudoEj) return {}; const o = {};
     partes(e).forEach(p => { if(e._sinAcabar ? p.pg !== pagina : (p.pg && idx(p.pg) > IPAG2)) o[p.l] = p.pg || ""; });
+    /* ejercicio de una página posterior que aquí se hace solo en parte: lo demás, en gris (todavía no se puede hacer) */
+    if(e._termina && e._de !== e.a && idx(mainPg(e)) > IPAG2){ const ls = [...e._termina.l.matchAll(/([a-z]\d?)\)/g)].map(m => m[1]);
+      partes(e).forEach(p => { if(!ls.some(l => p.l === l || p.l.startsWith(l))) o[p.l] = o[p.l] || mainPg(e) || ""; }); }
     /* lo que la solución deja para otra página (bloques .pend) también se oculta en el enunciado */
     if(!e._sinAcabar && e.sol && /class="pend"/.test(e.sol)){ const tp = document.createElement("template"); tp.innerHTML = e.sol;
       tp.content.querySelectorAll(".pend").forEach(b => { if(idx(b.dataset.p) <= IPAG2) return;
