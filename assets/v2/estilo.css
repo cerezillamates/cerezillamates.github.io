@@ -1505,6 +1505,15 @@ body.por-pantallas .hoja{max-width:none}
 body.por-pantallas .cuerpo>#teoria{max-width:min(96vw,1500px)}
 .vista-boton{margin-left:auto;font:600 .86rem var(--f-titulo);padding:4px 12px;border-radius:999px;border:1px dashed #9aa6c8;background:#fff;color:#2347c5;cursor:pointer}
 .vista-boton:hover{background:#eef2fc}
+/* fichas de cartulina: blanca, línea roja bajo el título y rayas azules; la pestaña de color dice de qué grupo es */
+body.por-pantallas #teoria>.tarjeta-tipo{position:relative;background-color:#fffefa;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1.72rem,rgba(80,130,200,.22) 1.72rem,rgba(80,130,200,.22) 1.8rem);
+  background-position:0 .9rem;
+  border:1px solid #e6e1d3;border-top:10px solid var(--o);border-radius:6px 6px 10px 10px;
+  box-shadow:0 1px 0 #fff inset,0 10px 26px -12px rgba(40,40,60,.35),0 2px 4px rgba(40,40,60,.08)}
+body.por-pantallas #teoria>.tarjeta-tipo>h3,body.por-pantallas #teoria>.tarjeta-tipo>.titulo-volteo{border-bottom:2px solid rgba(214,60,60,.7);margin-left:-22px;margin-right:-22px;padding:0 22px 8px;margin-bottom:12px;background:#fffefa}
+body.por-pantallas #teoria>.tarjeta-tipo .recuadro,body.por-pantallas #teoria>.tarjeta-tipo .dt,body.por-pantallas #teoria>.tarjeta-tipo .dfl>span{box-shadow:0 1px 3px rgba(0,0,0,.06)}
+
 @media (max-width:760px){body.por-pantallas .tarjetas-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.por-pantallas .tarjetas-nav a,.vista-boton{flex:none;white-space:nowrap}}
 body.por-pantallas .tarjetas-nav a{padding:4px 11px;font-size:.86rem}
 body.por-pantallas .cabeza-postit{align-items:center}
