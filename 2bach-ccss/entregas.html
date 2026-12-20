@@ -46,6 +46,31 @@ button.sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .barra i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e)}
 .com{font-size:.9rem;color:var(--ink);margin-top:3px}
 .nota{font-size:.85rem;color:var(--muted)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px;font-size:.88rem;font-weight:700}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:16px;height:16px;border-radius:5px;display:inline-block}
+.meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mes{background:#fff;border-radius:16px;padding:12px 12px 10px;box-shadow:var(--sombra)}
+.mes h3{margin:0 0 8px;font:800 1.05rem var(--f-d);text-transform:capitalize}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dias b{font:800 .7rem var(--f-b);color:var(--muted);text-align:center;padding-bottom:2px}
+.d{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 .82rem var(--f-b);position:relative;color:var(--ink);background:#f6f7fb}
+.d.v{background:transparent}
+.d.fin{color:#a0a4b8;background:transparent}
+.d.t-an{background:#dbeafe}.d.t-in{background:#d1fae5}.d.t-pr{background:#fef3c7}.d.t-if{background:#ede9fe}.d.t-ma{background:#e0f2fe}
+.d.t-ctl{background:#e5e7eb}
+.d.exam{background:#fecdd3;color:#9f1239;font-weight:900}
+.d.fest{background:repeating-linear-gradient(135deg,#fff1f2 0 4px,#ffe4e6 4px 8px);color:#be123c}
+.d.hoy{outline:3px solid var(--ink);outline-offset:-1px}
+.d.entrega::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.mes .pie{margin-top:8px;font-size:.78rem;color:var(--muted);line-height:1.35}
+.bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
+.bloque{border-radius:14px;padding:12px 14px;background:#fff;box-shadow:var(--sombra);border-top:6px solid var(--c)}
+.bloque b{font:800 1rem var(--f-d);display:block}
+.bloque span{color:var(--muted);font-size:.86rem;font-weight:700}
+.bloque .bar{height:8px;background:#eef0f6;border-radius:999px;margin-top:8px;overflow:hidden}
+.bloque .bar i{display:block;height:100%;background:var(--c)}
+td a{color:inherit}
 </style>
 <link rel="stylesheet" href="../assets/v2/puente.css?v=20261120">
 <script src="../assets/v2/profe.js?v=20261207a"></script>
@@ -56,7 +81,7 @@ button.sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
   <header>
     <div style="font:600 .85rem var(--f-b);letter-spacing:.08em;text-transform:uppercase">Matemáticas CCSS II · curso 2026-27</div>
     <h1>Entregas <span>semanales</span></h1>
-    <p class="lead">Ejercicios de la PAU para ir repasando los temas anteriores. Aquí tienes el calendario hasta Navidad y, con tu código, cómo vas.</p>
+    <p class="lead">Ejercicios de la PAU para ir repasando los temas anteriores. Aquí tienes el calendario del curso hasta mayo y, con tu código, cómo vas.</p>
   </header>
 
   <section>
@@ -85,33 +110,135 @@ button.sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
   </section>
 
   <section>
-    <h2>Calendario hasta Navidad</h2>
+    <h2>📅 Calendario hasta mayo</h2>
+    <div class="bloques" id="bloques"></div>
+    <div class="leyenda">
+      <span><i style="background:#dbeafe"></i>Derivadas y aplicaciones</span>
+      <span><i style="background:#d1fae5"></i>Integrales y áreas</span>
+      <span><i style="background:#fef3c7"></i>Probabilidad</span>
+      <span><i style="background:#ede9fe"></i>Inferencia</span>
+      <span><i style="background:#e5e7eb"></i>Semana de control</span>
+      <span><i style="background:#fecdd3"></i>Examen global</span>
+      <span><i style="background:repeating-linear-gradient(135deg,#fff1f2 0 4px,#ffe4e6 4px 8px)"></i>Sin clase</span>
+      <span><i style="background:#fff;box-shadow:inset 0 0 0 3px var(--ink)"></i>Hoy</span>
+    </div>
+    <div class="meses" id="meses"></div>
+    <p class="nota" style="margin-top:10px">El punto verde marca el domingo de entrega. Navidad y Semana Santa según el calendario escolar de Andalucía; la vuelta de Navidad cambia según la provincia (del 7 al 11 de enero). 2.º de Bachillerato termina el 21 o el 24 de mayo, según la provincia.</p>
+  </section>
+
+  <section>
+    <h2>Semana a semana</h2>
     <div class="caja tabla">
       <table>
         <thead><tr><th>Semana</th><th>Fechas</th><th>Tema</th><th>Ejercicios</th><th>Se entrega</th></tr></thead>
-        <tbody>
-<tr class="pasada"><td><b>S1</b></td><td>21/09 – 27/09</td><td>Matrices</td><td>4 de matrices</td><td>Domingo 27/09 · 23:59</td></tr>
-<tr class="pasada"><td><b>S2</b></td><td>28/09 – 04/10</td><td>Matrices</td><td>4 de matrices</td><td>Domingo 04/10 · 23:59</td></tr>
-<tr class="pasada"><td><b>S3</b></td><td>05/10 – 11/10</td><td>Matrices</td><td>4 de matrices</td><td>Domingo 11/10 · 23:59</td></tr>
-<tr class="ctl pasada"><td><b>C1</b></td><td>12/10 – 18/10</td><td>Control de matrices</td><td>No se entrega</td><td>—</td></tr>
-<tr class="pasada"><td><b>S4</b></td><td>19/10 – 25/10</td><td>Sistemas</td><td>4 sistemas planteados (1 resuelto por Cramer) + 2 de matrices</td><td>Domingo 25/10 · 23:59</td></tr>
-<tr class="pasada"><td><b>S5</b></td><td>26/10 – 01/11</td><td>Sistemas</td><td>4 sistemas planteados (1 resuelto por Cramer) + 2 de matrices</td><td>Domingo 01/11 · 23:59</td></tr>
-<tr class="pasada"><td><b>S6</b></td><td>02/11 – 08/11</td><td>Sistemas</td><td>4 sistemas planteados (1 resuelto por Cramer) + 2 de matrices</td><td>Domingo 08/11 · 23:59</td></tr>
-<tr class="pasada"><td><b>S7</b></td><td>09/11 – 15/11</td><td>Programación lineal</td><td>4 de PL + 2 de sistemas (solo planteados) + 1 de matrices</td><td>Domingo 15/11 · 23:59</td></tr>
-<tr class="pasada"><td><b>S8</b></td><td>16/11 – 22/11</td><td>Programación lineal</td><td>4 de PL + 2 de sistemas (solo planteados) + 1 de matrices</td><td>Domingo 22/11 · 23:59</td></tr>
-<tr class="pasada"><td><b>S9</b></td><td>23/11 – 29/11</td><td>Programación lineal</td><td>4 de PL + 2 de sistemas (solo planteados) + 1 de matrices</td><td>Domingo 29/11 · 23:59</td></tr>
-<tr class="ctl pasada"><td><b>C2</b></td><td>30/11 – 06/12</td><td>Control de sistemas y PL</td><td>No se entrega</td><td>—</td></tr>
-<tr class="ctl pasada"><td><b>C3</b></td><td>07/12 – 13/12</td><td>Examen global</td><td>No se entrega</td><td>—</td></tr>
-<tr class="eval"><td colspan="5"><b>2.ª evaluación</b> · la numeración vuelve a empezar</td></tr><tr class="ahora"><td><b>S1</b></td><td>14/12 – 20/12</td><td>Continuidad con parámetros</td><td>4 de continuidad con parámetros, intentando también la gráfica</td><td>Domingo 20/12 · 23:59</td></tr>
-        </tbody>
+        <tbody id="semanas"></tbody>
       </table>
-      <p class="nota">En cada tema nuevo se añaden ejercicios de los anteriores para no olvidarlos: matrices → 4 · sistemas → 4 planteados (uno resuelto por Cramer) + 2 de matrices · programación lineal → 4 + 2 de sistemas (solo planteados) + 1 de matrices.</p>
+      <p class="nota">En cada tema nuevo se añaden ejercicios de los anteriores para no olvidarlos: 4 del tema de la semana, 2 del tema anterior y 1 de un tema más antiguo. La semana del control y la del global no se entrega nada.</p>
     </div>
-    <div class="links"><a class="main" href="analisis/selectividad.html?a=3#lista">Ejercicios PAU de continuidad con parámetros</a><a href="analisis/continuidad.html#tarjeta-parametros">Continuidad: teoría y problemas tipo</a><a href="programacion-lineal/selectividad.html#lista">Buscador de ejercicios PAU (temas anteriores)</a><a href="../sistemas.html">Sistemas</a><a href="../programacion-lineal.html">Programación lineal</a></div>
+    <div class="links" id="enlaces"></div>
   </section>
 
   <footer><p>Materiales elaborados por <b>Mercedes Cerezo</b>.</p></footer>
 </div>
+<script>
+/* Calendario del curso: una fila por semana (lunes de inicio). t: bloque de color. */
+var SEM=[
+ {c:'S1',i:'2026-09-21',tema:'Matrices',ej:'4 de matrices',t:'ma'},
+ {c:'S2',i:'2026-09-28',tema:'Matrices',ej:'4 de matrices',t:'ma'},
+ {c:'S3',i:'2026-10-05',tema:'Matrices',ej:'4 de matrices',t:'ma'},
+ {c:'C1',i:'2026-10-12',tema:'Control de matrices',ctl:1},
+ {c:'S4',i:'2026-10-19',tema:'Sistemas',ej:'4 sistemas planteados (1 resuelto por Cramer) + 2 de matrices',t:'ma'},
+ {c:'S5',i:'2026-10-26',tema:'Sistemas',ej:'4 sistemas planteados (1 resuelto por Cramer) + 2 de matrices',t:'ma'},
+ {c:'S6',i:'2026-11-02',tema:'Sistemas',ej:'4 sistemas planteados (1 resuelto por Cramer) + 2 de matrices',t:'ma'},
+ {c:'S7',i:'2026-11-09',tema:'Programación lineal',ej:'4 de PL + 2 de sistemas (solo planteados) + 1 de matrices',t:'ma'},
+ {c:'S8',i:'2026-11-16',tema:'Programación lineal',ej:'4 de PL + 2 de sistemas (solo planteados) + 1 de matrices',t:'ma'},
+ {c:'S9',i:'2026-11-23',tema:'Programación lineal',ej:'4 de PL + 2 de sistemas (solo planteados) + 1 de matrices',t:'ma'},
+ {c:'C2',i:'2026-11-30',tema:'Control de sistemas y PL',ctl:1},
+ {c:'C3',i:'2026-12-07',tema:'Examen global',ctl:1,ex:1},
+ {ev:'2.ª evaluación',nota:'la numeración vuelve a empezar'},
+ {c:'S1',i:'2026-12-14',tema:'Continuidad con parámetros',ej:'4 de continuidad con parámetros, intentando también la gráfica',t:'an',a:'analisis/selectividad.html?a=3#lista',teo:'analisis/continuidad.html#tarjeta-parametros'},
+ {c:'S2',i:'2026-12-21',f:'2027-01-10',tema:'Derivadas y recta tangente (incluye Navidad)',ej:'4 de derivadas y recta tangente + 2 de continuidad con parámetros + 1 de PL',t:'an',a:'analisis/selectividad.html?a=6#lista',teo:'analisis/tangente.html'},
+ {c:'S3',i:'2027-01-11',tema:'Monotonía, extremos y curvatura',ej:'4 de monotonía, extremos y curvatura + 2 de recta tangente + 1 de continuidad',t:'an',a:'analisis/selectividad.html?a=7#lista',teo:'analisis/monotonia.html'},
+ {c:'S4',i:'2027-01-18',tema:'Problemas de optimización',ej:'4 de optimización (cuadráticas, cúbicas, extremos en un intervalo) + 2 de monotonía + 1 de continuidad',t:'an',a:'analisis/selectividad.html?a=9#lista',teo:'analisis/optimizacion.html'},
+ {c:'S5',i:'2027-01-25',tema:'Problemas con racionales y exponenciales. Cálculo de parámetros',ej:'4 de racionales, exponenciales o parámetros + 2 de optimización + 1 de PL',t:'an',a:'analisis/selectividad.html?a=13#lista',teo:'analisis/parametros-condiciones.html'},
+ {c:'S6',i:'2027-02-01',tema:'Estudio y gráfica de una función. Dada la derivada',ej:'4 de estudio y gráfica o dada la derivada + 2 de parámetros + 1 de continuidad',t:'an',a:'analisis/selectividad.html?a=14#lista',teo:'analisis/estudio.html'},
+ {c:'C1',i:'2027-02-08',tema:'Control de derivadas y aplicaciones',ctl:1},
+ {c:'S7',i:'2027-02-15',tema:'Primitivas',ej:'4 de primitivas + 2 de optimización + 1 de continuidad',t:'in',a:'analisis/selectividad.html?a=15#lista',teo:'analisis/primitivas.html'},
+ {c:'S8',i:'2027-02-22',tema:'Integral definida. Regla de Barrow',ej:'4 de integral definida + 2 de primitivas + 1 de derivadas',t:'in',a:'analisis/selectividad.html?a=16#lista',teo:'analisis/barrow.html'},
+ {c:'S9',i:'2027-03-01',tema:'Áreas',ej:'4 de áreas (bajo una curva y entre dos curvas) + 2 de Barrow + 1 de optimización',t:'in',a:'analisis/selectividad.html?a=18#lista',teo:'analisis/areas.html'},
+ {c:'C2',i:'2027-03-08',tema:'Control de integrales y áreas',ctl:1},
+ {c:'C3',i:'2027-03-15',tema:'Examen global (análisis e integrales)',ctl:1,ex:1},
+ {fest:'Semana Santa',i:'2027-03-22'},
+ {ev:'3.ª evaluación',nota:'la numeración vuelve a empezar'},
+ {c:'S1',i:'2027-03-29',tema:'Probabilidad: Laplace, sucesos y tablas de contingencia',ej:'4 de probabilidad + 2 de áreas + 1 de optimización',t:'pr',a:'probabilidad/selectividad.html?a=4#lista',teo:'probabilidad/tablas.html'},
+ {c:'S2',i:'2027-04-05',tema:'Condicionada, árboles, probabilidad total y Bayes',ej:'4 de árboles y Bayes + 2 de tablas + 1 de áreas',t:'pr',a:'probabilidad/selectividad.html?a=6#lista',teo:'probabilidad/bayes.html'},
+ {c:'S3',i:'2027-04-12',tema:'Distribución binomial y normal',ej:'4 de binomial y normal + 2 de Bayes + 1 de derivadas',t:'pr',a:'probabilidad/selectividad.html?a=8#lista',teo:'probabilidad/normal.html'},
+ {c:'C1',i:'2027-04-19',tema:'Control de probabilidad',ctl:1},
+ {c:'S4',i:'2027-04-26',tema:'Muestreo y distribuciones muestrales',ej:'4 de muestreo y distribuciones muestrales + 2 de probabilidad + 1 de áreas',t:'if',a:'inferencia/selectividad.html?a=2#lista',teo:'inferencia/distribuciones.html'},
+ {c:'S5',i:'2027-05-03',tema:'Intervalos de confianza (media y proporción)',ej:'4 de intervalos de confianza + 2 de distribuciones muestrales + 1 de Bayes',t:'if',a:'inferencia/selectividad.html?a=3#lista',teo:'inferencia/ic-media.html'},
+ {c:'C2',i:'2027-05-10',tema:'Control de inferencia',ctl:1},
+ {c:'C3',i:'2027-05-17',tema:'Examen global final y repaso para la PAU',ctl:1,ex:1}
+];
+/* Días sin clase (Andalucía 2026-27). */
+var FEST=[['2026-10-12','2026-10-12'],['2026-11-02','2026-11-02'],['2026-12-07','2026-12-08'],['2026-12-23','2027-01-06'],['2027-02-26','2027-03-01'],['2027-03-22','2027-03-28']];
+var FIN='2027-05-24';
+function D(x){var p=x.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function mas(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dm(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
+var HOY=new Date();HOY.setHours(0,0,0,0);
+SEM.forEach(function(w){if(w.i){w.I=D(w.i);w.F=w.f?D(w.f):mas(w.I,6)}});
+function esFest(d){var x=iso(d);return FEST.some(function(r){return x>=r[0]&&x<=r[1]})}
+function semDe(d){for(var k=0;k<SEM.length;k++){var w=SEM[k];if(w.I&&!w.fest&&d>=w.I&&d<=w.F)return w}return null}
+/* Tabla */
+(function(){
+  var h='',act=null;
+  SEM.forEach(function(w){
+    if(w.ev){h+='<tr class="eval"><td colspan="5"><b>'+w.ev+'</b> · '+w.nota+'</td></tr>';return}
+    var cl=[];
+    if(w.F<HOY)cl.push('pasada');else if(w.I<=HOY&&HOY<=w.F){cl.push('ahora');act=w}
+    if(w.fest){h+='<tr class="ctl '+cl.join(' ')+'"><td>🌴</td><td>'+dm(w.I)+' – '+dm(w.F)+'</td><td>'+w.fest+'</td><td>Sin clase</td><td>—</td></tr>';return}
+    if(w.ctl)cl.push('ctl');
+    var tema=w.a?'<a href="'+w.a+'">'+w.tema+'</a>':w.tema;
+    h+='<tr class="'+cl.join(' ')+'"><td><b>'+w.c+'</b></td><td>'+dm(w.I)+' – '+dm(w.F)+'</td><td>'+tema+'</td><td>'+(w.ctl?'No se entrega':w.ej)+'</td><td>'+(w.ctl?'—':'Domingo '+dm(w.F)+' · 23:59')+'</td></tr>';
+  });
+  document.getElementById('semanas').innerHTML=h;
+  if(!act||!act.a){for(var k=0;k<SEM.length;k++){if(SEM[k].I&&SEM[k].a&&SEM[k].I>=HOY){act=SEM[k];break}}}
+  if(act&&act.a)document.getElementById('enlaces').innerHTML='<a class="main" href="'+act.a+'">Ejercicios PAU: '+act.tema.replace(/ \(.*\)/,'')+'</a><a href="'+act.teo+'">Teoría y problemas tipo</a><a href="analisis/selectividad.html#lista">Buscador de análisis</a><a href="programacion-lineal/selectividad.html#lista">Temas anteriores</a>';
+})();
+/* Bloques con progreso */
+(function(){
+  var B=[['an','Derivadas y aplicaciones','#3b82f6'],['in','Integrales y áreas','#10b981'],['pr','Probabilidad','#f59e0b'],['if','Inferencia','#8b5cf6']],h='';
+  B.forEach(function(b){
+    var ws=SEM.filter(function(w){return w.t===b[0]&&w.i>='2026-12-21'});
+    if(!ws.length)return;
+    var a=ws[0].I,z=ws[ws.length-1].F,tot=ws.length,hech=ws.filter(function(w){return w.F<HOY}).length;
+    h+='<div class="bloque" style="--c:'+b[2]+'"><b>'+b[1]+'</b><span>'+dm(a)+' – '+dm(z)+' · '+tot+' semana'+(tot>1?'s':'')+'</span><div class="bar"><i style="width:'+Math.round(100*hech/tot)+'%"></i></div></div>';
+  });
+  document.getElementById('bloques').innerHTML=h;
+})();
+/* Meses de diciembre a mayo */
+(function(){
+  var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],h='';
+  for(var m=0;m<6;m++){
+    var y=m===0?2026:2027,mo=m===0?11:m-1,pri=new Date(y,mo,1),ult=new Date(y,mo+1,0);
+    h+='<div class="mes"><h3>'+MES[mo]+' '+y+'</h3><div class="dias"><b>L</b><b>M</b><b>X</b><b>J</b><b>V</b><b>S</b><b>D</b>';
+    var off=(pri.getDay()+6)%7;for(var k=0;k<off;k++)h+='<div class="d v"></div>';
+    var temas=[];
+    for(var d=1;d<=ult.getDate();d++){
+      var dd=new Date(y,mo,d),dw=(dd.getDay()+6)%7,w=semDe(dd),c='d',tt='';
+      if(dw>=5){c+=' fin';if(dw===6&&w&&!w.ctl&&+w.F===+dd)c+=' entrega'}
+      else if(esFest(dd)||iso(dd)>FIN)c+=' fest';
+      else if(w){c+=w.ex?' exam':w.ctl?' t-ctl':' t-'+w.t;tt=w.c+' · '+w.tema}
+      if(+dd===+HOY)c+=' hoy';
+      if(w&&dw<5&&temas.indexOf(w.tema)<0&&!(esFest(dd)))temas.push(w.tema);
+      h+='<div class="'+c+'" title="'+tt.replace(/"/g,'')+'">'+d+'</div>';
+    }
+    h+='</div><div class="pie">'+temas.join(' · ')+'</div></div>';
+  }
+  document.getElementById('meses').innerHTML=h;
+})();
+</script>
 <script>
 var DATOS=null;
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
