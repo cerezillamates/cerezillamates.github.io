@@ -1514,6 +1514,16 @@ body.por-pantallas #teoria>.tarjeta-tipo{position:relative;background-color:#fff
 body.por-pantallas #teoria>.tarjeta-tipo>h3,body.por-pantallas #teoria>.tarjeta-tipo>.titulo-volteo{border-bottom:2px solid rgba(214,60,60,.7);margin-left:-22px;margin-right:-22px;padding:0 22px 8px;margin-bottom:12px;background:#fffefa}
 body.por-pantallas #teoria>.tarjeta-tipo .recuadro,body.por-pantallas #teoria>.tarjeta-tipo .dt,body.por-pantallas #teoria>.tarjeta-tipo .dfl>span{box-shadow:0 1px 3px rgba(0,0,0,.06)}
 
+/* en las fichas, todo escrito a mano (como si lo hubieran escrito ellos); los ejercicios de la PAU, detrás, con letra de imprenta */
+body.por-pantallas #teoria>.tarjeta-tipo{font-family:"ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
+body.por-pantallas #teoria>.tarjeta-tipo :is(h3,h4,h5,p,li,b,strong,em,summary,td,th,dt,dd,figcaption,.tit,.formula,.cm-raiz,.cm-hijo,.drot,.gira,.dej,.tarjeta-grupo):not(.katex *):not(.dorso *):not(.voltea){font-family:"ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
+body.por-pantallas #teoria>.tarjeta-tipo :is(h3,h4,b,strong,.tit,summary):not(.katex *):not(.dorso *){font-weight:700}
+body.por-pantallas #teoria>.tarjeta-tipo .katex :is(.mathnormal,.mord,.mbin,.mpunct,.mopen,.mclose,.mop,.mathrm,.text,.textrm):not(.dorso *){font-family:"ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive;font-style:normal}
+body.por-pantallas #teoria>.tarjeta-tipo .katex .mop.op-symbol.small-op:not(.dorso *){font-family:KaTeX_Size1}
+body.por-pantallas #teoria>.tarjeta-tipo .katex .mop.op-symbol.large-op:not(.dorso *){font-family:KaTeX_Size2}
+body.por-pantallas #teoria>.tarjeta-tipo .katex .frac-line{border-bottom-width:1.3px!important}
+body.por-pantallas #teoria>.tarjeta-tipo .dorso{font-family:var(--f-texto)}
+body.por-pantallas #teoria>.tarjeta-tipo .voltea,body.por-pantallas #teoria>.tarjeta-tipo .boton{font-family:var(--f-titulo)}
 @media (max-width:760px){body.por-pantallas .tarjetas-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.por-pantallas .tarjetas-nav a,.vista-boton{flex:none;white-space:nowrap}}
 body.por-pantallas .tarjetas-nav a{padding:4px 11px;font-size:.86rem}
 body.por-pantallas .cabeza-postit{align-items:center}
