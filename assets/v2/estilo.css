@@ -1008,6 +1008,7 @@ li[data-k].repasar>.pau-n::after{content:" ✗ repasar";color:#c62828;font-weigh
 /* tarjetas de los problemas tipo (pedido de la profesora, dic-2026) */
 .tarjeta-tipo{--t:#eef4ff;--o:#2f5bb7;background:var(--t);border-radius:16px;padding:6px 22px 18px;margin:26px 0;scroll-margin-top:80px}
 .tarjeta-tipo.c1{--t:#ecf8ef;--o:#2b7a46}.tarjeta-tipo.c2{--t:#fff5e5;--o:#a85d00}.tarjeta-tipo.c3{--t:#f4efff;--o:#6a3fb5}.tarjeta-tipo.c4{--t:#ffeff3;--o:#b3305a}.tarjeta-tipo.c5{--t:#e9f8f7;--o:#16756f}
+.tarjeta-grupo{margin:10px 0 -6px;font:700 .78rem var(--f-titulo);letter-spacing:.06em;text-transform:uppercase;color:var(--o);opacity:.8}
 .tarjeta-tipo>h3.tpau-h3{margin:14px 0 2px;color:var(--o)}
 .tarjeta-tipo>.tpau-sub{border-top:0;margin:8px 0 0;padding-top:4px}
 .tarjeta-tipo .tpau-cabsub h4{color:var(--o)}
