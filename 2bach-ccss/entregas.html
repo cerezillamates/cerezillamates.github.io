@@ -161,15 +161,15 @@ var SEM=[
  {c:'S1',i:'2026-12-14',tema:'Continuidad con parámetros',ej:'4 de continuidad con parámetros, intentando también la gráfica',t:'an',a:'analisis/selectividad.html?a=3#lista',teo:'analisis/continuidad.html#tarjeta-parametros'},
  {c:'S2',i:'2026-12-21',f:'2027-01-10',tema:'Derivabilidad (incluye Navidad)',ej:'4 de continuidad y derivabilidad + 1 de cada tema anterior: matrices, sistemas y PL',t:'an',a:'analisis/selectividad.html?a=3#lista',teo:'analisis/derivabilidad.html'},
  {c:'S3',i:'2027-01-11',tema:'Derivadas y recta tangente',ej:'4 de derivadas y recta tangente + 1 de cada tema anterior: matrices, sistemas y PL',t:'an',a:'analisis/selectividad.html?a=6#lista',teo:'analisis/tangente.html'},
- {c:'S4',i:'2027-01-18',tema:'Monotonía, extremos, curvatura y optimización',ej:'4 de monotonía, curvatura u optimización + 1 de cada tema anterior: matrices, sistemas y PL',t:'an',a:'analisis/selectividad.html?a=9#lista',teo:'analisis/optimizacion.html'},
- {c:'S5',i:'2027-01-25',tema:'Primitivas e integral definida (Barrow)',ej:'4 de primitivas e integral definida + 1 de cada tema anterior: matrices, sistemas y PL',t:'in',a:'analisis/selectividad.html?a=16#lista',teo:'analisis/primitivas.html'},
- {c:'S6',i:'2027-02-01',tema:'Áreas',ej:'4 de áreas + 1 de cada tema anterior: matrices, sistemas y PL',t:'in',a:'analisis/selectividad.html?a=18#lista',teo:'analisis/areas.html'},
- {c:'C1',i:'2027-02-08',tema:'Control de análisis (derivadas, aplicaciones e integrales)',ctl:1},
- {c:'S7',i:'2027-02-15',tema:'Probabilidad: Laplace, sucesos y tablas de contingencia',ej:'4 de probabilidad (Laplace, sucesos y tablas) + 1 de cada tema anterior: matrices, sistemas, PL y análisis',t:'pr',a:'probabilidad/selectividad.html?a=4#lista',teo:'probabilidad/tablas.html'},
- {c:'S8',i:'2027-02-22',tema:'Condicionada, árboles, probabilidad total y Bayes',ej:'4 de árboles y Bayes + 1 de cada tema anterior: matrices, sistemas, PL y análisis',t:'pr',a:'probabilidad/selectividad.html?a=6#lista',teo:'probabilidad/bayes.html'},
- {c:'S9',i:'2027-03-01',tema:'Distribución binomial y normal',ej:'4 de binomial y normal + 1 de cada tema anterior: matrices, sistemas, PL y análisis',t:'pr',a:'probabilidad/selectividad.html?a=8#lista',teo:'probabilidad/normal.html'},
- {c:'C2',i:'2027-03-08',tema:'Control de probabilidad',ctl:1},
- {c:'C3',i:'2027-03-15',tema:'Examen global (análisis y probabilidad)',ctl:1,ex:1},
+ {c:'S4',i:'2027-01-18',tema:'Monotonía, extremos, curvatura y estudio de una función',ej:'4 de monotonía, curvatura o estudio de una función + 1 de cada tema anterior: matrices, sistemas y PL',t:'an',a:'analisis/selectividad.html?a=7#lista',teo:'analisis/monotonia.html'},
+ {c:'S5',i:'2027-01-25',tema:'Optimización y cálculo de parámetros',ej:'4 de optimización o parámetros + 1 de cada tema anterior: matrices, sistemas y PL',t:'an',a:'analisis/selectividad.html?a=9#lista',teo:'analisis/optimizacion.html'},
+ {c:'S6',i:'2027-02-01',tema:'Primitivas e integral definida (Barrow)',ej:'4 de primitivas e integral definida + 1 de cada tema anterior: matrices, sistemas y PL',t:'in',a:'analisis/selectividad.html?a=16#lista',teo:'analisis/primitivas.html'},
+ {c:'S7',i:'2027-02-08',tema:'Áreas',ej:'4 de áreas (bajo una curva y entre dos curvas) + 1 de cada tema anterior: matrices, sistemas y PL',t:'in',a:'analisis/selectividad.html?a=18#lista',teo:'analisis/areas.html'},
+ {c:'C1',i:'2027-02-15',tema:'Control de análisis el lunes 15/02 · empieza probabilidad',ctl:1,dia:'2027-02-15',t:'pr'},
+ {c:'S8',i:'2027-02-22',tema:'Probabilidad: Laplace, sucesos, tablas y condicionada',ej:'4 de probabilidad (Laplace, tablas, condicionada) + 1 de cada tema anterior: matrices, sistemas, PL y análisis',t:'pr',a:'probabilidad/selectividad.html?a=4#lista',teo:'probabilidad/tablas.html'},
+ {c:'S9',i:'2027-03-01',tema:'Árboles, probabilidad total y Bayes',ej:'4 de árboles y Bayes + 1 de cada tema anterior: matrices, sistemas, PL y análisis',t:'pr',a:'probabilidad/selectividad.html?a=6#lista',teo:'probabilidad/bayes.html'},
+ {c:'S10',i:'2027-03-08',tema:'Distribución binomial y normal',ej:'4 de binomial y normal + 1 de cada tema anterior: matrices, sistemas, PL y análisis',t:'pr',a:'probabilidad/selectividad.html?a=8#lista',teo:'probabilidad/normal.html'},
+ {c:'C2',i:'2027-03-15',tema:'Examen global de la 2.ª evaluación (análisis y probabilidad)',ctl:1,ex:1},
  {fest:'Semana Santa',i:'2027-03-22'},
  {ev:'3.ª evaluación',nota:'la numeración vuelve a empezar'},
  {c:'S1',i:'2027-03-29',tema:'Muestreo y distribuciones muestrales',ej:'4 de muestreo y distribuciones muestrales + 1 de cada tema anterior: matrices, sistemas, PL, análisis y probabilidad',t:'if',a:'inferencia/selectividad.html?a=2#lista',teo:'inferencia/distribuciones.html'},
@@ -231,7 +231,7 @@ function semDe(d){for(var k=0;k<SEM.length;k++){var w=SEM[k];if(w.I&&!w.fest&&d>
       var dd=new Date(y,mo,d),dw=(dd.getDay()+6)%7,w=semDe(dd),c='d',tt='';
       if(dw>=5){c+=' fin';if(dw===6&&w&&!w.ctl&&+w.F===+dd)c+=' entrega'}
       else if(esFest(dd)||iso(dd)>FIN)c+=' fest';
-      else if(w){c+=w.ex?' exam':w.ctl?' t-ctl':' t-'+w.t;tt=w.c+' · '+w.tema}
+      else if(w){c+=w.ex?' exam':w.dia?(iso(dd)===w.dia?' exam':' t-'+w.t):w.ctl?' t-ctl':' t-'+w.t;tt=w.c+' · '+w.tema}
       if(+dd===+HOY)c+=' hoy';
       if(w&&dw<5&&temas.indexOf(w.tema)<0&&!(esFest(dd)))temas.push(w.tema);
       h+='<div class="'+c+'" title="'+tt.replace(/"/g,'')+'">'+d+'</div>';
