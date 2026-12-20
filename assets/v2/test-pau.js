@@ -110,10 +110,16 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
   /* «Más problemas de selectividad», en su propia pantalla, la última */
   const selec = document.getElementById("selectividad");
   if(selec && grupos.length){ const g = {t: selec, els: [selec], selec: true}; grupos.push(g); PAGS.push({g, nom: "Más problemas de selectividad"}); }
-  if(nav && grupos.length > 1){
+  /* vista: fichas (por defecto) o todo seguido; se recuerda */
+  let seguido = false; try { seguido = localStorage.getItem("mates:vista") === "seguido"; } catch(err) {}
+  const botonVista = txt => { const b = document.createElement("button"); b.type = "button"; b.className = "vista-boton"; b.textContent = txt;
+    b.addEventListener("click", () => { try { localStorage.setItem("mates:vista", seguido ? "fichas" : "seguido"); } catch(err) {} location.reload(); }); return b; };
+  if(nav && grupos.length > 1 && seguido) nav.append(botonVista("🗂 Ver en fichas"));
+  if(nav && grupos.length > 1 && !seguido){
     document.body.classList.add("por-pantallas");
     grupos.forEach(g => { if(g.selec) nav.insertAdjacentHTML("beforeend", `<a href="#selectividad" class="ficha-selec">Más problemas de selectividad</a>`);
       else if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
+    nav.append(botonVista("Ver todo seguido"));
     const pie = document.createElement("div"); pie.className = "pantalla-pie";
     let act = 0;
     const muestra = (i, sube) => { act = i; const P = PAGS[i];
@@ -134,7 +140,9 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       /* al entrar en la página, la primera tarjeta tiene que caber debajo del título */
       const arriba = alEntrar && scrollY < 40 ? Math.max(altoCab(), vs[0].getBoundingClientRect().top + 6) : altoCab();
       const h = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 44, cabe = innerHeight - arriba;
-      if(h > cabe){ const z = Math.max(.62, cabe / h); vs.forEach(e => e.style.zoom = z.toFixed(3)); } };
+      /* si no cabe, se reduce (hasta el 62 %); si sobra sitio, se agranda (hasta el 130 %) para llenar la pantalla */
+      const z = h > cabe ? Math.max(.62, cabe / h) : Math.min(1.3, cabe / h);
+      if(Math.abs(z - 1) > .03) vs.forEach(e => e.style.zoom = z.toFixed(3)); };
     /* al pulsar, la tarjeta se coloca justo debajo de las fichas */
     const coloca = P => { const y = P.g.t.getBoundingClientRect().top + scrollY - altoCab(); window.scrollTo({top: Math.max(0, y)}); };
     let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => ajusta()); });
@@ -149,6 +157,15 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     document.addEventListener("click", ev => { const b = ev.target.closest(".pantalla-pie button[data-p]"); if(!b) return; const i = +b.dataset.p, P = PAGS[i];
       history.replaceState(null, "", "#" + P.g.t.id); muestra(i, true); });
     window.addEventListener("hashchange", desdeHash);
+    /* pasar las fichas: flechas del teclado y deslizar el dedo */
+    const pasa = d => { const i = act + d; if(i < 0 || i >= PAGS.length) return false; history.replaceState(null, "", "#" + PAGS[i].g.t.id); muestra(i, true); return true; };
+    document.addEventListener("keydown", ev => { if(ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || document.body.classList.contains("pizarra")) return;
+      if(ev.target.closest && ev.target.closest("input, textarea, select, [contenteditable], dialog, .lab, canvas")) return; if(document.querySelector("dialog[open]")) return;
+      if(ev.key === "ArrowRight" && pasa(1)) ev.preventDefault(); if(ev.key === "ArrowLeft" && pasa(-1)) ev.preventDefault(); });
+    let tx = null, ty = 0;
+    teo.addEventListener("touchstart", ev => { if(ev.touches.length !== 1 || ev.target.closest(".lab, canvas, svg, .desliza, input, .dgrid")) { tx = null; return; } tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, {passive: true});
+    teo.addEventListener("touchend", ev => { if(tx === null) return; const t = ev.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
+      if(Math.abs(dx) > 70 && Math.abs(dy) < 50) pasa(dx < 0 ? 1 : -1); }, {passive: true});
     muestra(Math.max(0, deId(decodeURIComponent(location.hash.slice(1)))), false); } }
 /* una tarjeta con data-aviso sale también como aviso al entrar en la página (una vez por sesión) */
 { const t = document.querySelector("[data-aviso]");

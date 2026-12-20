@@ -1501,6 +1501,11 @@ body.por-pantallas .portada-pag .entrada{font-size:1rem;margin-top:6px}
 body.por-pantallas #teoria>h2{display:none}
 body.por-pantallas .cabeza-postit>.pinchado{margin-top:10px;padding:12px 16px 8px}
 body.por-pantallas .tarjetas-nav{margin-bottom:8px;gap:6px;padding:6px 0}
+body.por-pantallas .hoja{max-width:none}
+body.por-pantallas .cuerpo>#teoria{max-width:min(96vw,1500px)}
+.vista-boton{margin-left:auto;font:600 .86rem var(--f-titulo);padding:4px 12px;border-radius:999px;border:1px dashed #9aa6c8;background:#fff;color:#2347c5;cursor:pointer}
+.vista-boton:hover{background:#eef2fc}
+@media (max-width:760px){body.por-pantallas .tarjetas-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.por-pantallas .tarjetas-nav a,.vista-boton{flex:none;white-space:nowrap}}
 body.por-pantallas .tarjetas-nav a{padding:4px 11px;font-size:.86rem}
 body.por-pantallas .cabeza-postit{align-items:center}
 body.por-pantallas #teoria{padding-top:0;margin-top:0}
