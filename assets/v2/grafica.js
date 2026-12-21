@@ -143,37 +143,42 @@ function labCoser(el){
 }
 
 /* ==========================================================================
-   LAB 3 · La lupa: si al acercarte ves una recta, es derivable
+   LAB 3 · Las tangentes a cada lado: cómo cambian sus pendientes al acercarse a x = a
    ========================================================================== */
 function labLupa(el){
   const L = lab(el);
   const casos = {
-    almazara:{t:"La almazara en $t=40$", x0:40, f:t=> t<40 ? -0.04*t*t+2.4*t : (40*t-320)/t, dI:-0.8, dD:0.2,
-      nota:"Andalucía, PEvAU septiembre 2018"},
-    taller:{t:"$a=5$, $b=-4$ en $x=1$", x0:1, f:x=> x<=1 ? 6*x-3 : 5*x*x-4*x+2, dI:6, dD:6,
-      nota:"Andalucía, PEvAU ordinaria 2022"}
+    taller:{t:"Suave", a:1, x:[-0.2,2.2], y:[-4,12], fI:x=>6*x-3, dI:x=>6, fD:x=>5*x*x-4*x+2, dD:x=>10*x-4, H:0.9,
+      fin:"$f'(1^-)=f'(1^+)=6\\Rightarrow\\exists\\,f'(1)=6$", ok:true, nota:"Andalucía, PEvAU ordinaria 2022"},
+    almazara:{t:"Pico", a:40, x:[18,62], y:[0,48], fI:t=>-0.04*t*t+2.4*t, dI:t=>-0.08*t+2.4, fD:t=>40-320/t, dD:t=>320/(t*t), H:18,
+      fin:"$f'(40^-)=-0{,}8\\ne f'(40^+)=0{,}2\\Rightarrow\\nexists\\,f'(40)$", ok:false, nota:"Andalucía, PEvAU septiembre 2018"},
+    vertical:{t:"Tangente vertical", a:0, x:[-1.4,2.2], y:[-0.6,2], fI:x=>x*x, dI:x=>2*x, fD:x=>Math.sqrt(Math.max(x,0)), dD:x=>x>0?1/(2*Math.sqrt(x)):Infinity, H:1.2,
+      fin:"$f'(0^-)=0,\\ f'(0^+)=+\\infty\\Rightarrow\\nexists\\,f'(0)$", ok:false, nota:"$f(x)=x^2$ si $x\\le0$; $\\sqrt{x}$ si $x>0$"}
   };
   L.mandos.innerHTML = `<div class="segmentado" role="group" aria-label="Función">${Object.entries(casos).map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="false">${c.t}</button>`).join("")}</div>
-    <label class="campo"><span>Aumento</span> <input type="range" data-p="z" min="0" max="7" step="0.05" value="0"><output>×1</output></label>`;
+    <label class="campo"><span>Acerca a $x=a$</span> <input type="range" data-p="h" min="0" max="1" step="0.01" value="0"><output></output></label>`;
   window.Mates && Mates.formulas(L.mandos);
   const r = L.mandos.querySelector("input"), out = L.mandos.querySelector("output");
-  let k = "almazara";
+  let k = "taller";
+  const n = (v,d=2) => isFinite(v) ? fmt(v,d).replace(",","{,}") : "+\\infty";
   const pon = () => {
-    const c = casos[k], z = Math.pow(2, +r.value);
-    out.textContent = "×" + (z<10 ? fmt(z,1) : Math.round(z));
-    const y0 = c.f(c.x0), base = k==="almazara" ? 12 : 1.2, hx = base/z;
-    const hy = hx * Math.max(Math.abs(c.dI), Math.abs(c.dD), 0.6) * 1.25 + 1e-12;
-    const g = Graf(L.svg, {x:[c.x0-hx, c.x0+hx], y:[y0-hy, y0+hy], alto:360, margen:{i:54,d:16,a:16,b:34}});
-    g.ejes({px:pasoBonito(2*hx), py:pasoBonito(2*hy)});
-    g.curva(c.f, c.x0-hx, c.x0, "", 300); g.curva(c.f, c.x0, c.x0+hx, "b", 300);
-    g.punto(c.x0, y0, false, 6);
+    const c = casos[k], v = +r.value, h = c.H*Math.pow(1-v,2), a = c.a;
+    out.innerHTML = tx(`$h=${n(h)}$`);
+    const g = Graf(L.svg, {x:c.x, y:c.y, alto:340}).ejes({px:pasoBonito(c.x[1]-c.x[0]), py:pasoBonito(c.y[1]-c.y[0])});
+    g.curva(c.fI, c.x[0], a, "", 300); g.curva(c.fD, a, c.x[1], "b", 300);
+    g.recta(a, c.y[0], a, c.y[1], "guia");
+    const tg = (x, y, m, cls) => { if(!isFinite(m)){ g.recta(x, c.y[0], x, c.y[1], cls); return; }
+      g.recta(c.x[0], y + m*(c.x[0]-x), c.x[1], y + m*(c.x[1]-x), cls); };
+    const xI = a-h, xD = a+h, yI = c.fI(xI), yD = c.fD(xD), mI = c.dI(xI), mD = c.dD(xD);
+    tg(xI, yI, mI, "tangente"); tg(xD, yD, mD, "tangente d");
+    g.punto(xI, yI); g.punto(xD, yD);
+    g.texto(c.x[0], c.y[1], `m₁ = ${isFinite(mI)?fmt(mI,2):"∞"}`, "etq mano", "start", 8, 22);
+    g.texto(c.x[1], c.y[1], `m₂ = ${isFinite(mD)?fmt(mD,2):"+∞"}`, "etq mano verde", "end", -8, 22);
     g.pinta();
-    const recta = Math.abs(c.dI - c.dD) < 1e-9;
-    L.lectura.innerHTML = tx(`Pendiente por la izquierda: $${fmt(c.dI).replace(",","{,}")}$. Pendiente por la derecha: $${fmt(c.dD).replace(",","{,}")}$. `) +
-      (z < 8 ? "Sube el aumento y mira qué forma toma la gráfica junto al punto."
-        : (recta ? tx(`<span class="ok">Cuanto más te acercas, más se parece a una sola recta: derivable, $f'(${c.x0})=${fmt(c.dI)}$.</span>`)
-                 : `<span class="mal">Por mucho que te acerques, sigue habiendo una esquina: no es derivable en ese punto.</span>`)) +
-      ` <span class="tenue">(${c.nota})</span>`;
+    const lI = h > 1e-9 ? n(xI) : n(a)+"^-", lD = h > 1e-9 ? n(xD) : n(a)+"^+";
+    L.lectura.innerHTML = tx(`$m_1=f'(${lI})=${n(mI)}$; $\\ m_2=f'(${lD})=${n(mD)}$. `) +
+      (h > 1e-9 ? "Acerca los dos puntos a $x=a$ y mira las pendientes.".replace("$x=a$", tx("$x=a$"))
+        : tx(`<span class="${c.ok?"ok":"mal"}">${c.fin}</span>`)) + ` <span class="tenue">(${tx(c.nota)})</span>`;
     L.mandos.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.k===k));
   };
   L.mandos.addEventListener("click", e=>{ const b=e.target.closest("button[data-k]"); if(b){ k=b.dataset.k; pon(); }});
@@ -632,6 +637,10 @@ const ESTATICAS = {
     g.curva(x=>x*x,-1.5,1); g.curva(x=>-x+2,1,3,"b"); g.punto(1,1); g.texto(1,1,"esquina","etq","start",8,-10); g.pinta(); },
   derSuave(svg){ const g = Graf(svg,{x:[-1.6,3.2],y:[-0.6,4.6],alto:220}).ejes({px:1,py:1});
     g.curva(x=>x*x,-1.5,1); g.curva(x=>2*x-1,1,2.6,"b"); g.punto(1,1); g.texto(1,1,"sin esquina","etq","start",10,14); g.pinta(); },
+  derVertical(svg){ const g = Graf(svg,{x:[-1.6,3.2],y:[-0.6,2.8],alto:220}).ejes({px:1,py:1});
+    g.curva(x=>x*x,-1.5,0); g.curva(x=>Math.sqrt(x),0.0001,3,"b"); g.recta(0,-0.5,0,2.6,"guia"); g.punto(0,0); g.texto(0,1.6,"tangente vertical","etq","start",6,0); g.pinta(); },
+  derSalto(svg){ const g = Graf(svg,{x:[-1.6,3.2],y:[-0.6,2.8],alto:220}).ejes({px:1,py:1});
+    g.curva(x=>0.5*x*x,-1.5,1); g.curva(x=>x+1,1,1.75,"b"); g.recta(1,0.5,1,2,"salto"); g.punto(1,0.5); g.punto(1,2,true); g.texto(1,1.25,"salto","etq","start",8,0); g.pinta(); },
   bal18j(svg){ const g = Graf(svg,{x:[0,8.6],y:[0,33],alto:280}).ejes({px:1,py:5,nx:"x (miles €)",ny:"B"});
     g.curva(x=>5*x+15,0,3); g.curva(x=>-(x-3)*(x-3)+30,3,8,"b");
     [[0,15],[3,30],[8,5]].forEach(([u,v])=>g.punto(u,v)); g.texto(3,30,"pico (3, 30)","etq","middle",0,-12); g.texto(8,5,"(8, 5)","etq","end",-8,-6); g.pinta(); },
