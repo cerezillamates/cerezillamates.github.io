@@ -66,7 +66,8 @@ if(basicos.length){
 /* una fila con las tarjetas de la página, para ir directo a cada una */
 { const teo = document.getElementById("teoria"), ts = $$(".tarjeta-tipo[id]", teo || document);
   if(teo && ts.length > 1){ const nav = document.createElement("nav"); nav.className = "tarjetas-nav"; nav.setAttribute("aria-label", "Tarjetas de esta página");
-    nav.innerHTML = ts.map(t => { const h = t.querySelector("h3"); if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml").forEach(x => x.remove());
+    /* data-con: la tarjeta va dentro del subapartado de otra (una sola ficha arriba; se pasa con las flechas) */
+    nav.innerHTML = ts.map(t => { if(t.dataset.con) return ""; if(t.dataset.nav) return `<a href="#${t.id}">${esc(t.dataset.nav)}</a>`; const h = t.querySelector("h3"); if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml").forEach(x => x.remove());
       const n = c.textContent.trim(), k = h.querySelector(".katex") && n.indexOf(":"); return `<a href="#${t.id}">${k > 0 ? n.slice(0, k) : n}</a>`; }).join("");
     const h2 = teo.querySelector("h2"); (h2 || teo.firstChild).after(nav);
     /* la ficha de la tarjeta en la que estás se marca mientras bajas */
@@ -125,7 +126,8 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     const muestra = (i, sube) => { act = i; const P = PAGS[i];
       grupos.forEach(g => g.els.forEach(e => e.classList.toggle("oculta-pant", g !== P.g)));
       if(P.g.t.tagName === "DETAILS") P.g.t.open = true;
-      $$("a", nav).forEach(a => a.classList.toggle("actual", a.getAttribute("href") === "#" + P.g.t.id));
+      const idNav = P.g.t.dataset && P.g.t.dataset.con || P.g.t.id;
+      $$("a", nav).forEach(a => a.classList.toggle("actual", a.getAttribute("href") === "#" + idNav));
       const ant = PAGS[i - 1], sig = PAGS[i + 1];
       pie.innerHTML = (ant ? `<button type="button" class="boton fino" data-p="${i - 1}">← ${esc(ant.nom)}</button>` : "<span></span>")
         + `<span class="pantalla-n">${i + 1} / ${PAGS.length}</span>`
