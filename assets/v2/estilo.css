@@ -1335,7 +1335,7 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
   .cm-col>*+*{margin-top:12px}
   .cm-col::before{display:none}
   .cm-col>*+*::before{top:-11px;height:5px}.cm-col>*+*::after{top:-8px}
-  .cm-fila{flex-direction:column}.cm-fila>.cm-n{max-width:none}.cm-fl{transform:rotate(90deg);padding:0}
+  .cm-fila{flex-direction:column}.cm-fila>.cm-n{max-width:none;flex:0 0 auto}.cm-fl{transform:rotate(90deg);padding:0}
 }
 @container (max-width:560px){
   .cm-ramas{row-gap:8px}
@@ -1588,3 +1588,11 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 .mano .signos.tv td{padding:0 8px;line-height:1.5rem}
 .mano .signos.tv td:nth-child(3){border:0;text-align:left;color:var(--rojo);padding-left:4px}
 .mano .signos.tv tr:first-child td:nth-child(-n+2){font-weight:700}
+/* una ficha partida en cuatro: cada caso en su recuadro, con su PAU detrás */
+.tarjeta-tipo.cuatro{row-gap:14px}
+.tarjeta-tipo.cuatro .cuatro-cols>.sub-tarjeta{border:2px solid #d6deec;border-radius:14px;padding:6px 14px 12px;background:rgba(255,255,255,.55)}
+.tarjeta-tipo.cuatro .cuatro-cols>.sub-tarjeta .titulo-volteo h4{font-size:1.25em;color:var(--o,#2f5bb7)}
+.tarjeta-tipo.cuatro .cmapa .cm-n{padding-top:4px;padding-bottom:4px}
+.tarjeta-tipo.cuatro .cm-col>.cm-n+.cm-n,.tarjeta-tipo.cuatro .cm-col>*+*{margin-top:14px}
+.cuatro-cols>.sub-tarjeta{break-inside:avoid;margin:0 0 14px}
+@media (min-width:1000px){.cuatro-cols{column-count:2;column-gap:18px}}
