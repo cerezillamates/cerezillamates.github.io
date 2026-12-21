@@ -1596,3 +1596,13 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 .tarjeta-tipo.cuatro .cm-col>.cm-n+.cm-n,.tarjeta-tipo.cuatro .cm-col>*+*{margin-top:14px}
 .cuatro-cols>.sub-tarjeta{break-inside:avoid;margin:0 0 14px}
 @media (min-width:1000px){.cuatro-cols{column-count:2;column-gap:18px}}
+/* pósit plegado: solo se ve su título; al pulsarlo se despliega */
+.pinchado>.posit-abre{display:block;width:100%;margin:0 0 6px;padding:0;border:0;background:none;cursor:pointer;text-align:left;font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1.1;color:#b3261e}
+.pinchado>.posit-abre::after{content:" ▴";font-size:.8em;color:#8a6d00}
+.pinchado.cerrado>.posit-abre{margin:0}
+.pinchado.cerrado>.posit-abre::after{content:" ▾ pulsa para verlo"}
+.pinchado.cerrado>:not(.posit-abre){display:none}
+.pinchado.cerrado{padding-top:18px;padding-bottom:10px;column-count:1!important}
+.pinchado:not(.cerrado)>.posit-abre{font-size:1rem;font-family:var(--f-texto);font-weight:600;color:#8a6d00}
+.pinchado:not(.cerrado)>.posit-abre::after{content:" ▴ plegar"}
+.pinchado:not(.cerrado)>.posit-abre{column-span:all}

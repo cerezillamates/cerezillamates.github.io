@@ -266,6 +266,16 @@ document.addEventListener("DOMContentLoaded", ()=>{
     document.addEventListener("lab:listo", ancla, true); addEventListener("load", ()=>setTimeout(ancla, 50)); }
   const q = new URLSearchParams(location.search).get("pasos"), dest = location.hash && document.getElementById(location.hash.slice(1));
   if(q && dest && dest._pon){ dest._pon(+q); requestAnimationFrame(()=>dest.scrollIntoView({block:"start"})); }
+  /* el pósit de «Ojo» y «Truco», plegado: se abre al pulsarlo */
+  document.querySelectorAll("section.pinchado").forEach(sec => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "posit-abre";
+    const tits = [...sec.querySelectorAll(":scope > h2, :scope > h3")].map(h => h.textContent.trim()).filter(Boolean);
+    b.textContent = tits.length ? tits.join(" y ") : "Ojo y trucos";
+    const pon = abierto => { sec.classList.toggle("cerrado", !abierto); b.setAttribute("aria-expanded", abierto ? "true" : "false"); };
+    b.addEventListener("click", () => pon(sec.classList.contains("cerrado")));
+    sec.prepend(b); pon(location.hash === "#" + sec.id);
+    window.addEventListener("hashchange", () => { if(location.hash === "#" + sec.id) pon(true); });
+  });
   pruebas(); indice(); pizarra(); recuerda(); imprimir(); mapa(); puentes();
   document.dispatchEvent(new Event("mates:listo"));
 });
