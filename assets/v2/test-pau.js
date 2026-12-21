@@ -75,23 +75,40 @@ if(basicos.length){
       if(act && act.getBoundingClientRect().bottom < 150) act = null;
       $$("a", nav).forEach(a => a.classList.toggle("actual", !!act && a.getAttribute("href") === "#" + act.id)); };
     window.addEventListener("scroll", () => { if(!pend){ pend = true; requestAnimationFrame(marca); } }, {passive: true}); marca(); } }
+/* un solo botón de la PAU por apartado: los ejercicios de sus subapartados (sub-tarjeta) y de las tarjetas que siguen (data-con)
+   van todos detrás de la primera tarjeta, cada grupo con su título */
+if(!window.PAU_GENERANDO){
+  const nombre = el => { const h = el.querySelector(":scope > h3, :scope > h4"); if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml").forEach(x => x.remove()); return c.textContent.trim(); };
+  const titula = (sub, nom) => { const p = sub.previousElementSibling; if(p && p.matches("h4.tpau-h4")) return p; const h = document.createElement("h4"); h.className = "tpau-h4"; h.textContent = nom; return h; };
+  $$(".tarjeta-tipo").forEach(t => {
+    const dest = (t.dataset.con && document.getElementById(t.dataset.con)) || t;
+    const grupos = [];
+    const propio = t.querySelector(":scope > .tpau-sub"); if(propio) grupos.push([propio, nombre(t)]);
+    $$(".sub-tarjeta", t).forEach(st => { if(st.parentElement.closest(".tarjeta-tipo, .sub-tarjeta") !== t) return; const x = st.querySelector(":scope > .tpau-sub"); if(x) grupos.push([x, nombre(st), st]); });
+    if(dest === t && (!grupos.length || (grupos.length === 1 && !grupos[0][2]))) return;
+    if(dest !== t){ const d0 = dest.querySelector(":scope > .tpau-sub"); if(d0){ const h0 = titula(d0, nombre(dest)); dest.append(h0, d0); } }
+    grupos.forEach(([x, nom, st]) => { const h = titula(x, nom); dest.append(h, x);
+      /* un subapartado que solo tenía ejercicios se queda vacío: fuera */
+      if(st && [...st.children].every(c => c.matches("h4, span, p.hilo-graf"))) st.hidden = true; });
+  });
+}
 /* subapartados que solo tienen ejercicios (y algún ejemplo plegado): de dos en dos */
 $$(".tarjeta-tipo > .sub-tarjeta").forEach(st => { if(st.querySelector(":scope > .tpau-sub") && [...st.children].every(x => x.matches("h4, .tpau-sub, details, span, p.hilo-graf"))){ st.classList.add("solo-ej"); st.parentElement.classList.add("con-solos"); } });
 /* tarjetas que se voltean: delante la teoría, detrás sus ejercicios de la PAU (la página queda más corta y se ve su estructura) */
 if(!window.PAU_GENERANDO) $$(".sub-tarjeta, .tarjeta-tipo").forEach(st => {
-  const sub = st.querySelector(":scope > .tpau-sub");
+  const subs = [...st.querySelectorAll(":scope > .tpau-sub, :scope > h4.tpau-h4")], sub = subs.find(x => x.matches(".tpau-sub"));
   if(!sub || st.classList.contains("solo-ej")) return;
-  const tit = st.querySelector(":scope > h4, :scope > h3");
-  const resto = [...st.children].filter(x => x !== sub && x !== tit && !(st.matches(".tarjeta-tipo") && x.matches(".sub-tarjeta")));
+  const tit = st.querySelector(":scope > h4:not(.tpau-h4), :scope > h3");
+  const resto = [...st.children].filter(x => !subs.includes(x) && x !== tit && !(st.matches(".tarjeta-tipo") && x.matches(".sub-tarjeta")));
   if(!resto.length) return;
   const v = document.createElement("div"); v.className = "volteo";
   const fr = document.createElement("div"); fr.className = "cara frente";
   const dr = document.createElement("div"); dr.className = "cara dorso";
-  (resto[0]).before(v); resto.forEach(x => fr.append(x)); dr.append(sub); v.append(fr, dr);
+  (resto[0]).before(v); resto.forEach(x => fr.append(x)); dr.append(...subs); v.append(fr, dr);
   st.classList.add("con-volteo");
   const b = document.createElement("button"); b.type = "button"; b.className = "voltea"; b.textContent = "PAU";
-  const pon = () => { const n = sub.querySelectorAll(".tpau-nb").length; b.textContent = v.classList.contains("vuelta") ? "Volver a la teoría" : "PAU" + (n ? " (" + n + ")" : ""); b.classList.toggle("al-dorso", v.classList.contains("vuelta")); };
-  new MutationObserver(pon).observe(sub, {childList: true, subtree: true});
+  const pon = () => { const n = dr.querySelectorAll(".tpau-nb").length; b.textContent = v.classList.contains("vuelta") ? "Volver a la teoría" : "PAU" + (n ? " (" + n + ")" : ""); b.classList.toggle("al-dorso", v.classList.contains("vuelta")); };
+  new MutationObserver(pon).observe(dr, {childList: true, subtree: true});
   b.addEventListener("click", () => { v.classList.toggle("vuelta"); pon(); fr.inert = v.classList.contains("vuelta"); dr.inert = !v.classList.contains("vuelta"); });
   dr.inert = true;
   const fila = document.createElement("div"); fila.className = "titulo-volteo"; if(tit) fila.append(tit); fila.append(b); v.before(fila);
