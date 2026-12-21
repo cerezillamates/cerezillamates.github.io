@@ -962,6 +962,8 @@ details.niveles>summary{cursor:pointer;font:600 1rem var(--f-titulo);color:var(-
 .tpau-yaej{color:var(--verde);font-weight:700;font-size:.85rem}
 .tpau-intro{color:var(--tinta-2)}
 h3.tpau-h3{margin:42px 0 4px;font-size:1.35rem}
+h4.tpau-h4{margin:22px 0 4px;font-size:1.15rem;color:var(--o)}
+h4.tpau-h4:first-child{margin-top:4px}
 h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 /* los ejemplos resueltos de cada tipo se abren desde «En clase», no se ven sueltos */
 .js .tpau-sub>.ejemplo,.js .tpau-sub>.tpau-ejtit{display:none}
