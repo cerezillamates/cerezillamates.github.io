@@ -193,7 +193,7 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261220z")
+    window.PAU ? null : script("pau/datos.js?v=20261221a")
   ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261220z").catch(() => null));
   return cargando;
 }
@@ -894,7 +894,7 @@ function monta(){
     const frec = {}; t.ex.forEach(e => rasgos(e).forEach(k => frec[k] = (frec[k] || 0) + 1));
     const nota = e => (e.y === 2026 ? 10 : 0) + (e.lv || 0) * 2 + (e.roto ? -6 : 0) + (e.c === "Andalucía" ? 1 : 0) + (e.y >= 2023 ? .3 : 0)
       + rasgos(e).reduce((s, k) => s + frec[k] / t.ex.length, 0) + rasgos(e).length * .3;
-    const candidatos = t.ex.filter(e => !ya.includes(e) && typeof e.n === "number" && e.cl !== -1);
+    const candidatos = t.ex.filter(e => !ya.includes(e) && typeof e.n === "number" && e.cl !== -1 && !e._termina);
     const explica = noEntra(t.s) || noEsteAno(t.s) || !candidatos.length ? null : candidatos.slice().sort((x, y) => nota(y) - nota(x) || y.y - x.y)[0];
     if(explica) explica._prio = 0;
     const base = (explica ? [explica] : []).concat(prioriza(cubre(t.ex, fijos, explica ? ya.concat([explica]) : ya), t.ex, t.s));
