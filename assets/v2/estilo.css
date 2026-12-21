@@ -1349,7 +1349,7 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
   .cm-ramas>.cm-col>*:nth-child(2)::before{top:50%;left:-17px;height:0;width:12px;border-left:0;border-top:2px solid var(--l)}
   .cm-ramas>.cm-col>*:nth-child(2)::after{top:calc(50% - 5px);left:-8px;border:5px solid transparent;border-left:7px solid var(--l);border-right:0}
   .cm-ramas>.cm-col>*:nth-child(n+3)::before,.cm-ramas>.cm-col>*:nth-child(n+3)::after{display:none}
-  .cm-n.cm-t{display:flex;align-items:center;justify-content:center}
+  .cm-n.cm-t{display:block;align-content:center;text-align:center}
 }
 @media (min-width:1000px){
   .tarjeta-tipo.con-solos{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:start}
