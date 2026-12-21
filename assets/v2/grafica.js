@@ -143,7 +143,7 @@ function labCoser(el){
 }
 
 /* ==========================================================================
-   LAB 3 · Las tangentes a cada lado: cómo cambian sus pendientes al acercarse a x = a
+   LAB 3 · La tangente que pasa de un trozo al otro: cómo cambia su pendiente en x = a
    ========================================================================== */
 function labLupa(el){
   const L = lab(el);
@@ -156,29 +156,31 @@ function labLupa(el){
       fin:"$f'(0^-)=0,\\ f'(0^+)=+\\infty\\Rightarrow\\nexists\\,f'(0)$", ok:false, nota:"$f(x)=x^2$ si $x\\le0$; $\\sqrt{x}$ si $x>0$"}
   };
   L.mandos.innerHTML = `<div class="segmentado" role="group" aria-label="Función">${Object.entries(casos).map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="false">${c.t}</button>`).join("")}</div>
-    <label class="campo"><span>Acerca a $x=a$</span> <input type="range" data-p="h" min="0" max="1" step="0.01" value="0"><output></output></label>`;
+    <label class="campo"><span>Mueve el punto</span> <input type="range" data-p="x" min="-1" max="1" step="0.01" value="-1"><output></output></label>`;
   window.Mates && Mates.formulas(L.mandos);
   const r = L.mandos.querySelector("input"), out = L.mandos.querySelector("output");
   let k = "taller";
   const n = (v,d=2) => isFinite(v) ? fmt(v,d).replace(",","{,}") : "+\\infty";
   const pon = () => {
-    const c = casos[k], v = +r.value, h = c.H*Math.pow(1-v,2), a = c.a;
-    out.innerHTML = tx(`$h=${n(h)}$`);
+    const c = casos[k], v = +r.value, a = c.a, x = a + c.H*Math.sign(v)*v*v, en = Math.abs(v) < 0.005;
+    out.innerHTML = tx(`$x=${n(x)}$`);
     const g = Graf(L.svg, {x:c.x, y:c.y, alto:340}).ejes({px:pasoBonito(c.x[1]-c.x[0]), py:pasoBonito(c.y[1]-c.y[0])});
     g.curva(c.fI, c.x[0], a, "", 300); g.curva(c.fD, a, c.x[1], "b", 300);
     g.recta(a, c.y[0], a, c.y[1], "guia");
-    const tg = (x, y, m, cls) => { if(!isFinite(m)){ g.recta(x, c.y[0], x, c.y[1], cls); return; }
-      g.recta(c.x[0], y + m*(c.x[0]-x), c.x[1], y + m*(c.x[1]-x), cls); };
-    const xI = a-h, xD = a+h, yI = c.fI(xI), yD = c.fD(xD), mI = c.dI(xI), mD = c.dD(xD);
-    tg(xI, yI, mI, "tangente"); tg(xD, yD, mD, "tangente d");
-    g.punto(xI, yI); g.punto(xD, yD);
-    g.texto(c.x[0], c.y[1], `m₁ = ${isFinite(mI)?fmt(mI,2):"∞"}`, "etq mano", "start", 8, 22);
-    g.texto(c.x[1], c.y[1], `m₂ = ${isFinite(mD)?fmt(mD,2):"+∞"}`, "etq mano verde", "end", -8, 22);
-    g.pinta();
-    const lI = h > 1e-9 ? n(xI) : n(a)+"^-", lD = h > 1e-9 ? n(xD) : n(a)+"^+";
-    L.lectura.innerHTML = tx(`$m_1=f'(${lI})=${n(mI)}$; $\\ m_2=f'(${lD})=${n(mD)}$. `) +
-      (h > 1e-9 ? "Acerca los dos puntos a $x=a$ y mira las pendientes.".replace("$x=a$", tx("$x=a$"))
-        : tx(`<span class="${c.ok?"ok":"mal"}">${c.fin}</span>`)) + ` <span class="tenue">(${tx(c.nota)})</span>`;
+    const tg = (x0, y0, m, cls) => { if(!isFinite(m)){ g.recta(x0, c.y[0], x0, c.y[1], cls); return; }
+      g.recta(c.x[0], y0 + m*(c.x[0]-x0), c.x[1], y0 + m*(c.x[1]-x0), cls); };
+    if(!en){
+      const izq = x < a, y = izq ? c.fI(x) : c.fD(x), m = izq ? c.dI(x) : c.dD(x);
+      tg(x, y, m, "tangente"); g.punto(x, y);
+      g.texto(c.x[0], c.y[1], `m = ${isFinite(m)?fmt(m,2):"+∞"}`, "etq mano", "start", 8, 22);
+      g.pinta();
+      L.lectura.innerHTML = tx(`$m=f'(${n(x)})=${n(m)}$. `) + "Pasa el punto de un trozo al otro y mira qué hace la tangente." + ` <span class="tenue">(${tx(c.nota)})</span>`;
+    } else {
+      const y = c.fI(a), mI = c.dI(a), mD = c.dD(a);
+      tg(a, y, mI, "tangente"); if(!(Math.abs(mI - mD) < 1e-9)) tg(a, y, mD, "tangente"); g.punto(a, y);
+      g.pinta();
+      L.lectura.innerHTML = tx(`<span class="${c.ok?"ok":"mal"}">${c.fin}</span>`) + ` <span class="tenue">(${tx(c.nota)})</span>`;
+    }
     L.mandos.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.k===k));
   };
   L.mandos.addEventListener("click", e=>{ const b=e.target.closest("button[data-k]"); if(b){ k=b.dataset.k; pon(); }});
