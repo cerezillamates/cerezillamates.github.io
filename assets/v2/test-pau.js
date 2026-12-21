@@ -84,7 +84,7 @@ if(!window.PAU_GENERANDO){
     const dest = (t.dataset.con && document.getElementById(t.dataset.con)) || t;
     const grupos = [];
     const propio = t.querySelector(":scope > .tpau-sub"); if(propio) grupos.push([propio, nombre(t)]);
-    $$(".sub-tarjeta", t).forEach(st => { if(st.parentElement.closest(".tarjeta-tipo, .sub-tarjeta") !== t) return; const x = st.querySelector(":scope > .tpau-sub"); if(x) grupos.push([x, nombre(st), st]); });
+    $$(".sub-tarjeta", t).forEach(st => { if(st.parentElement.closest(".tarjeta-tipo, .sub-tarjeta") !== t) return; const x = st.querySelector(":scope > .tpau-sub"); if(x) grupos.push([x, nombre(st) || nombre(t), st]); });
     if(dest === t && (!grupos.length || (grupos.length === 1 && !grupos[0][2]))) return;
     if(dest !== t){ const d0 = dest.querySelector(":scope > .tpau-sub"); if(d0){ const h0 = titula(d0, nombre(dest)); dest.append(h0, d0); } }
     grupos.forEach(([x, nom, st]) => { const h = titula(x, nom); dest.append(h, x);

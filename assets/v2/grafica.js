@@ -643,6 +643,12 @@ const ESTATICAS = {
     g.curva(x=>x*x,-1.5,0); g.curva(x=>Math.sqrt(x),0.0001,3,"b"); g.recta(0,-0.5,0,2.6,"guia"); g.punto(0,0); g.texto(0,1.6,"tangente vertical","etq","start",6,0); g.pinta(); },
   derSalto(svg){ const g = Graf(svg,{x:[-1.6,3.2],y:[-0.6,2.8],alto:220}).ejes({px:1,py:1});
     g.curva(x=>0.5*x*x,-1.5,1); g.curva(x=>x+1,1,1.75,"b"); g.recta(1,0.5,1,2,"salto"); g.punto(1,0.5); g.punto(1,2,true); g.texto(1,1.25,"salto","etq","start",8,0); g.pinta(); },
+  discEvitable(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
+    const f=x=>0.5*x*x-x+1; g.curva(f,-0.5,2); g.curva(x=>0.5*x,2,4.2,"b"); g.punto(2,1,true); g.punto(2,2.5); g.pinta(); },
+  discSalto(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
+    g.curva(x=>0.5*x*x-x+1,-0.5,2); g.curva(x=>0.5*x+1.5,2,3.6,"b"); g.recta(2,1,2,2.5,"salto"); g.punto(2,1); g.punto(2,2.5,true); g.pinta(); },
+  discInfinito(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
+    g.curva(x=>0.5*x*x-x+1,-0.5,2); g.curva(x=>0.7/(x-2)+0.4,2.0001,4.2,"b"); g.recta(2,-0.6,2,3.4,"salto"); g.punto(2,1); g.pinta(); },
   bal18j(svg){ const g = Graf(svg,{x:[0,8.6],y:[0,33],alto:280}).ejes({px:1,py:5,nx:"x (miles €)",ny:"B"});
     g.curva(x=>5*x+15,0,3); g.curva(x=>-(x-3)*(x-3)+30,3,8,"b");
     [[0,15],[3,30],[8,5]].forEach(([u,v])=>g.punto(u,v)); g.texto(3,30,"pico (3, 30)","etq","middle",0,-12); g.texto(8,5,"(8, 5)","etq","end",-8,-6); g.pinta(); },
