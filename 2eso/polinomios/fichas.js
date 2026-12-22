@@ -18,7 +18,7 @@ window.FICHAS = {
 4: [{t:"Identidades notables", ini:"¿Qué tengo?",
   r:[["Suma al cuadrado", R`$(a + b)^2 = a^2 + 2ab + b^2$`], ["Resta al cuadrado", R`$(a - b)^2 = a^2 - 2ab + b^2$`], ["Suma por diferencia", R`$(a + b)(a - b) = a^2 - b^2$`]],
   ojo:R`$(x + 3)^2$ no es $x^2 + 9$: falta el doble, $6x$`},
-  {t:"Descomponer en factores", p:[R`¿Hay algo que se repite en todos? <b>Factor común</b>:<br>$3x^2 + 6x = 3x(x + 2)$`, R`¿Lo que queda es una <b>identidad</b>?<br>$x^2 - 9 = (x + 3)(x - 3)$`, R`Si es una fracción, <b>simplifico</b> lo que multiplica a todo.`],
+  {t:"Descomponer en factores", p:[R`¿Hay algo que se repite en todos? <b>Factor común</b>:<br>$3x^2 + 6x = 3x(x + 2)$`, R`¿Lo que queda es una <b>identidad</b>?<br><small>$x^2 - 9 = (x + 3)(x - 3)$</small>`, R`Si es una fracción, <b>simplifico</b> lo que multiplica a todo.`],
   ojo:"Los sumandos no se tachan"}]
 };
 })();
