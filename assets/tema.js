@@ -376,17 +376,35 @@ window.curvas = function(vals, steps, o){
 };
 function siguienteAp(){ const L = TEMA.info.apartados||[], i = L.findIndex(a=>String(a.num)===AP); const s = i>=0 ? L[i+1] : null; return s && s.listo ? s : null; }
 
-/* Encaja el contenido en la pantalla sin scroll: ajusta el tamaño de letra */
-function encajar(z, lam){
+/* Mayor tamaño de letra con el que la pantalla cabe sin scroll. Si los pasos en una sola columna
+   obligan a una letra pequeña, se reparten en dos: la figura o la tabla a la derecha, o la segunda mitad. */
+function tamLetra(z, lam, max){
   const alto = z.clientHeight - parseFloat(getComputedStyle(z).paddingTop) - 12;
   const cabe = f => { lam.style.fontSize = f+"px"; return lam.offsetHeight <= alto && z.scrollWidth <= z.clientWidth + 1; };
-  const grande = lam.querySelector(".todos.grande");
-  const max = grande ? Math.min(66, Math.max(20, z.clientHeight/12, z.clientWidth/26)) : Math.min(56, Math.max(18, z.clientHeight/17, z.clientWidth/40));
-  if(!cabe(max)){
+  const mejor = () => {
+    if(cabe(max)) return max;
     let lo = 8, hi = max;
     for(let k=0;k<14;k++){ const m=(lo+hi)/2; cabe(m) ? lo=m : hi=m; }
-    cabe(lo);
+    return lo;
+  };
+  const ol = lam.querySelector(".pasos.lineal"), li = ol ? [...ol.children] : [];
+  if(ol){ ol.classList.remove("en-dos","con-fig","fig-izq"); li.forEach(x=>x.classList.remove("p-fig")); }
+  let f = mejor();
+  if(li.length > 2 && z.clientWidth >= 900 && f < max*.7){
+    const svg = li.filter(x=>[...x.querySelectorAll("svg")].some(s=>!s.closest(".katex"))), fig = svg.length ? svg : li.filter(x=>x.querySelector("table"));
+    const poner = q => { ol.classList.toggle("en-dos",q); ol.classList.toggle("con-fig",q && fig.length===1); if(fig.length===1){ fig[0].classList.toggle("p-fig",q); ol.classList.toggle("fig-izq",q && fig[0]===li[0]); } };
+    ol.style.setProperty("--filas", li.length);
+    poner(true);
+    const g = mejor();
+    if(g > f*1.1) f = g; else poner(false);
   }
+  cabe(f);
+}
+/* Encaja el contenido en la pantalla sin scroll: ajusta el tamaño de letra */
+function encajar(z, lam){
+  const grande = lam.querySelector(".todos.grande");
+  const max = grande ? Math.min(66, Math.max(20, z.clientHeight/12, z.clientWidth/26)) : Math.min(56, Math.max(18, z.clientHeight/17, z.clientWidth/40));
+  tamLetra(z, lam, max);
   dibujaArcos(lam);
 }
 
@@ -512,14 +530,8 @@ function proyectar(ap){
   // (los pasos ocultos ya ocupan su sitio, así que no salta al mostrarlos).
   function ajustar(){
     const lam = $("lam"), z = $("zona");
-    const alto = z.clientHeight - parseFloat(getComputedStyle(z).paddingTop) - 12;
-    const cabe = f => { lam.style.fontSize = f+"px"; return lam.offsetHeight <= alto && z.scrollWidth <= z.clientWidth + 1; };
     const max = Math.min(54, Math.max(18, z.clientHeight/19, z.clientWidth/42));
-    if(!cabe(max)){
-      let lo = 8, hi = max;
-      for(let k=0;k<14;k++){ const m=(lo+hi)/2; cabe(m) ? lo=m : hi=m; }
-      cabe(lo);
-    }
+    tamLetra(z, lam, max);
     dibujaArcos(lam);
   }
   if(window.ResizeObserver) new ResizeObserver(()=>ajustar()).observe(document.getElementById("zona")); else addEventListener("resize", ajustar);

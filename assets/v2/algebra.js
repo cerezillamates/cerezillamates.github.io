@@ -84,7 +84,7 @@ function division(P, d){
 function moviles(izq, der, pie, alcance){
   const f = (x1,x2,y,c) => { const s = x2>x1?1:-1; return `<path d="M${x1} ${y}H${x2-s*4}" style="stroke:${c};stroke-width:4"/><path d="M${x2} ${y}l${-s*13} -8v16z" style="fill:${c}"/>`; };
   return svg(520, 150, alcance
-    ? t(60,24,izq,{a:"start",z:18,c:AZ}) + f(60,455,40,AZ) + t(60,76,der,{a:"start",z:18,c:RO}) + f(60,455,92,RO) + `<path d="M60 30v74M460 30v74" style="stroke:${TI};stroke-width:2.5"/>` + t(260,132,pie,{z:18})
+    ? t(68,24,izq,{a:"start",z:18,c:AZ}) + f(60,455,40,AZ) + t(68,76,der,{a:"start",z:18,c:RO}) + f(60,455,92,RO) + `<path d="M60 30v74M460 30v74" style="stroke:${TI};stroke-width:2.5"/>` + t(260,132,pie,{z:18})
     : t(40,40,izq,{a:"start",z:18,c:AZ}) + f(40,240,62,AZ) + t(480,40,der,{a:"end",z:18,c:RO}) + f(480,250,62,RO) + `<path d="M40 88H480M40 78v20M480 78v20" style="stroke:${TI};stroke-width:2.5;fill:none"/>` + t(260,122,pie,{z:18}), "Esquema de los dos móviles", 27);
 }
 /* Sistema con llave, en TeX: sis("x+y=5", "x-y=1") */

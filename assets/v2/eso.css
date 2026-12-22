@@ -322,3 +322,14 @@ body.ix{background:#fff}
 
 .lamina .ficha,html.compacto .lamina .ficha{font-size:.94em;border:1px solid var(--line);border-top:.42em solid var(--ind)!important}
 .ficha .katex-html>.base{margin-top:.14em;margin-bottom:.14em} /* aire entre renglones con fracciones */
+
+/* pasos en dos columnas cuando en una la letra quedaría pequeña */
+.lamina .pasos.lineal.en-dos{display:block;columns:2;column-gap:2.2em}
+.lamina .pasos.lineal.en-dos>li{break-inside:avoid;margin-bottom:.25em}
+.lamina .pasos.lineal.en-dos.con-fig{display:grid;columns:auto;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:repeat(var(--filas),auto);align-content:start;align-items:start}
+.lamina .pasos.lineal.en-dos.con-fig.fig-izq{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.lamina .pasos.en-dos.con-fig>li{grid-column:1;margin:0}
+.lamina .pasos.en-dos.con-fig>li.p-fig,.lamina .pasos.en-dos.con-fig.fig-izq>li{grid-column:2}
+.lamina .pasos.en-dos.con-fig.fig-izq>li.p-fig{grid-column:1}
+.lamina .pasos.en-dos.con-fig>li.p-fig{grid-row:1/span var(--filas)}
+.lamina .pasos.lineal>li:has(svg:not(.katex svg)){align-items:start}

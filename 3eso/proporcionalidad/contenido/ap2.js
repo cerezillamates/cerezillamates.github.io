@@ -29,7 +29,6 @@ TEMA.registrar({
     { nivel:"Aplicación", min:5,
       enun:`El ticket de una gasolinera muestra estos datos. ¿Son directamente proporcionales? Calcula la constante y explica qué significa.`+tabla([["Litros","10","","20","","35"],["Precio (€)","15,50","","31","","54,25"]]),
       pasos:[
-        "Si es directa, el <b>cociente</b> precio : litros tiene que ser siempre el mismo.",
         R`$\dfrac{15,50}{10} = 1,55 \qquad \dfrac{31}{20} = 1,55 \qquad \dfrac{54,25}{35} = 1,55$`,
         "Siempre sale lo mismo → son <b>D</b>.",
         "La constante <b>1,55 €/L</b> es el precio de un litro de gasolina."
