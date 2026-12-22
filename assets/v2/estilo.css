@@ -1610,3 +1610,30 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 .pinchado:not(.cerrado)>.posit-abre{font-size:1rem;font-family:var(--f-texto);font-weight:600;color:#8a6d00}
 .pinchado:not(.cerrado)>.posit-abre::after{content:" ▴ plegar"}
 .pinchado:not(.cerrado)>.posit-abre{column-span:all}
+/* fichas en el ordenador: cabecera pequeña para que la ficha entera quepa en la pantalla */
+@media (min-width:1000px){
+  body.por-pantallas .barra-in{min-height:42px;padding-top:3px;padding-bottom:3px}
+  body.por-pantallas .barra .acciones .boton,body.por-pantallas .barra .acciones button{padding-top:4px;padding-bottom:4px;font-size:.85rem}
+  body.por-pantallas .tarjetas-nav{top:var(--alto-barra,43px);padding:4px 0;gap:4px;margin-bottom:6px}
+  body.por-pantallas .tarjetas-nav a{padding:2px 9px;font-size:.78rem}
+  body.por-pantallas .vista-boton{padding:2px 9px;font-size:.78rem}
+  body.por-pantallas .cabeza-postit{align-items:center;gap:20px}
+  body.por-pantallas .portada-pag{padding:6px 0 2px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  body.por-pantallas .portada-pag .curso{font-size:.95rem;margin:0}
+  body.por-pantallas .portada-pag h1{font-size:1.45rem;margin:0}
+  body.por-pantallas .portada-pag .entrada{display:none}
+  body.por-pantallas .cabeza-postit>.pinchado{margin-top:4px;padding:6px 14px 4px}
+}
+/* índice del bloque en una sola pantalla del ordenador: cabecera pequeña y las cinco líneas en fila */
+@media (min-width:1100px){
+  .portada-pag.compacta{padding:10px 0 0;display:flex;align-items:baseline;gap:14px}
+  .portada-pag.compacta .curso{margin:0;font-size:1rem}
+  .portada-pag.compacta h1{font-size:1.9rem;margin:0}
+  #mapa.una-pantalla{max-width:min(96vw,1400px)}
+  #mapa.una-pantalla .mapa{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:6px}
+  #mapa.una-pantalla .parada{padding:6px 6px 7px 24px}
+  #mapa.una-pantalla .linea h3{margin-bottom:8px}
+  .sobre-pau-fila{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;max-width:min(96vw,1400px)}
+  .sobre-pau-fila>.sobre-pau{margin:0;max-width:none}
+  #mapa.una-pantalla{margin-bottom:0}
+}

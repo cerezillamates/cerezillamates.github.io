@@ -135,6 +135,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
   if(nav && grupos.length > 1 && seguido) nav.append(botonVista("🗂 Ver en fichas"));
   if(nav && grupos.length > 1 && !seguido){
     document.body.classList.add("por-pantallas");
+    { const bar = document.querySelector("header.barra"), fija = () => { if(bar) document.documentElement.style.setProperty("--alto-barra", bar.getBoundingClientRect().height + "px"); }; fija(); window.addEventListener("resize", fija); }
     grupos.forEach(g => { if(g.selec) nav.insertAdjacentHTML("beforeend", `<a href="#selectividad" class="ficha-selec">Más problemas de selectividad</a>`);
       else if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
     nav.append(botonVista("Ver todo seguido"));
@@ -150,7 +151,9 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
         + `<span class="pantalla-n">${i + 1} / ${PAGS.length}</span>`
         + (sig ? `<button type="button" class="boton azul" data-p="${i + 1}">${esc(sig.nom)} →</button>` : "<span></span>");
       const ult = P.g.els[P.g.els.length - 1]; ult.after(pie);
-      ajusta(!sube); if(sube) coloca(P); };
+      ajusta(!sube); if(sube) coloca(P);
+      /* las gráficas se dibujan al aparecer: se vuelve a ajustar cuando ya están */
+      clearTimeout(muestra.t); muestra.t = setTimeout(() => { ajusta(); if(sube) coloca(P); }, 350); };
     /* si no cabe en la pantalla, se reduce un poco (hasta el 62 %) para verla entera */
     const altoCab = () => { const c = document.querySelector("header.barra"); return (c ? c.getBoundingClientRect().height : 59) + nav.getBoundingClientRect().height + 12; };
     const visibles = () => PAGS[act].g.els.filter(e => !e.classList.contains("oculta-pant")).concat(pie);
@@ -158,10 +161,14 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     const ajusta = (entra) => { const vs = visibles(); vs.forEach(e => e.style.zoom = ""); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
       /* al entrar en la página, la primera tarjeta tiene que caber debajo del título */
       const arriba = alEntrar && scrollY < 40 ? Math.max(altoCab(), vs[0].getBoundingClientRect().top + 6) : altoCab();
-      const h = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 44, cabe = innerHeight - arriba;
+      const h = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52, cabe = innerHeight - arriba;
       /* si no cabe, se reduce (hasta el 62 %); si sobra sitio, se agranda (hasta el 130 %) para llenar la pantalla */
       const z = h > cabe ? Math.max(.62, cabe / h) : Math.min(1.3, cabe / h);
-      if(Math.abs(z - 1) > .03) vs.forEach(e => e.style.zoom = z.toFixed(3)); };
+      if(Math.abs(z - 1) > .03) vs.forEach(e => e.style.zoom = z.toFixed(3));
+      /* con el zoom cambia el ancho y la altura de cada caja: se vuelve a medir y se corrige */
+      for(let k = 0; k < 2; k++){ const z0 = parseFloat(vs[0].style.zoom) || 1, h2 = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52;
+        if(h2 <= cabe + 2 && (z0 >= 1.3 || h2 > cabe - 30)) break;
+        const z2 = Math.min(1.3, Math.max(.6, z0 * cabe / h2)); if(Math.abs(z2 - z0) < .01) break; vs.forEach(e => e.style.zoom = z2.toFixed(3)); } };
     /* al pulsar, la tarjeta se coloca justo debajo de las fichas */
     const coloca = P => { const y = P.g.t.getBoundingClientRect().top + scrollY - altoCab(); window.scrollTo({top: Math.max(0, y)}); };
     let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => ajusta()); });
