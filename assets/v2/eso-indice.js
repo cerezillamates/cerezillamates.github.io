@@ -1,13 +1,12 @@
-/* indice-tema.js — portada de un tema en una sola pantalla, con un dibujo por apartado.
-   Cada apartado: Explicar (proyectar) · Ejercicios (clase) · Apuntes (estudiar).
-   Debajo, el trabajo, el repaso, la autoevaluación, los retos y los vídeos.
-   La página define antes:
-     window.INDICE = { dib:{1:"muestra",…}, extra:[{t, d, dib, b:[[texto, href, clase]]}], nota:"…" }
+/* Portada de un tema de ESO: cada apartado con su signo o dibujo y sus enlaces.
+   La página define antes window.INDICE = {
+     entrada:"…", signo:{num:"TeX" | {dib:"…"}}, extra:[{t, d, b:[[texto, enlace]]}], pie:"…" }
    y carga info.js (TEMA.info). Los vídeos se leen de contenido/apN.js. */
 (function(){
   const I = window.INDICE || {}, info = TEMA.info, L = info.apartados.filter(a=>a.listo);
+  /* dibujos de Estadística: signo:{1:{dib:"tabla"}} */
   const A = "var(--ind)", R = "var(--rose)", G = "var(--ok)", T = "var(--ink)";
-  const svg = (c) => `<svg viewBox="0 0 120 72" aria-hidden="true" class="ix-dib">${c}</svg>`;
+  const svg = (c) => `<svg viewBox="0 0 120 72" aria-hidden="true">${c}</svg>`;
   const DIB = {
     muestra: svg(`${[0,1,2,3,4,5,6,7].map(k=>{const x=14+(k%4)*16,y=16+Math.floor(k/4)*26;return `<circle cx="${x}" cy="${y}" r="5" fill="${k%3===0?R:A}"/><path d="M${x-7} ${y+15}q7-10 14 0" fill="none" stroke="${k%3===0?R:A}" stroke-width="3"/>`;}).join("")}
       <ellipse cx="94" cy="36" rx="20" ry="24" fill="none" stroke="${R}" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="90" cy="30" r="5" fill="${R}"/><circle cx="100" cy="44" r="5" fill="${R}"/>`),
@@ -28,32 +27,32 @@
       ${[14,34,60,88,106].map(x=>`<circle cx="${x}" cy="56" r="4.5" fill="${R}"/>`).join("")}<path d="M60 6v58" stroke="${T}" stroke-dasharray="3 3"/>`),
     calculadora: svg(`<rect x="38" y="4" width="44" height="64" rx="6" fill="#fff" stroke="${T}" stroke-width="2.5"/><rect x="44" y="10" width="32" height="14" rx="2" fill="${A}"/>
       <text x="73" y="21" font-size="9" fill="#fff" text-anchor="end">σx</text>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${45+c*11}" y="${30+r*11}" width="8" height="7" rx="2" fill="${r===2&&c===2?R:T}" opacity="${r===2&&c===2?1:.55}"/>`).join("")).join("")}`),
-    trabajo: svg(`<rect x="8" y="6" width="104" height="50" rx="4" fill="#fff" stroke="${T}" stroke-width="2.5"/><path d="M60 56v10M44 68h32" stroke="${T}" stroke-width="2.5"/>
-      ${[[22,18],[34,30],[46,12]].map(([x,h])=>`<rect x="${x}" y="${48-h}" width="9" height="${h}" fill="${A}"/>`).join("")}<circle cx="84" cy="31" r="14" fill="${R}"/><path d="M84 31V17A14 14 0 0 1 97 36z" fill="${G}"/>`),
-    repaso: svg(`<rect x="28" y="4" width="64" height="64" rx="5" fill="#fff" stroke="${T}" stroke-width="2.5"/>${[0,1,2].map(k=>`<path d="M37 ${20+k*17}l5 5 9-10" fill="none" stroke="${G}" stroke-width="3"/><path d="M58 ${21+k*17}h24" stroke="${T}" stroke-width="3" opacity=".5"/>`).join("")}`),
-    autoeval: svg(`<circle cx="60" cy="36" r="28" fill="none" stroke="${G}" stroke-width="5"/><path d="M45 37l10 10 21-22" fill="none" stroke="${G}" stroke-width="6" stroke-linecap="round"/>`),
-    retos: svg(`<path d="M60 6l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z" fill="${R}"/><text x="60" y="44" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">?</text>`),
-    videos: svg(`<rect x="14" y="10" width="92" height="52" rx="8" fill="${T}"/><path d="M52 24v24l22-12z" fill="#fff"/>`)
   };
-  const dib = k => DIB[k] || "";
-  const btn = b => `<a class="ix-b ${b[2]||""}" href="${b[1]}"${/\.xlsx$/.test(b[1])?" download":""}>${b[0]}</a>`;
-
-  let h = `<header class="ix-cab"><nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${info.cursoUrl}">${info.curso}</a></nav>
-    <h1>${info.tema}<small>${info.curso}</small></h1>${I.nota?`<p class="ix-nota">${I.nota}</p>`:""}<details class="ix-vid"><summary class="ix-b">Vídeos</summary><div id="ix-vlist">Cargando…</div></details></header>
-  <section class="ix-aps">${L.map(a=>`<article class="ix-ap">
-      <a class="ix-top" href="apuntes.html?ap=${a.num}&modo=proyectar">${dib((I.dib||{})[a.num])}<span class="ix-n">${a.num}</span><h2>${a.titulo}</h2></a>
-      <div class="ix-bs">${btn(["Explicar",`apuntes.html?ap=${a.num}&modo=proyectar`,"main"])}${btn(["Ejercicios",`clase.html?ap=${a.num}`,"verde"])}${btn(["Apuntes",`apuntes.html?ap=${a.num}`])}</div>
-    </article>`).join("")}</section>
-  <section class="ix-extra">${(I.extra||[]).map(x=>`<article class="ix-ap ix-x${x.ancho?" ancho":""}">
-      <div class="ix-top">${dib(x.dib)}<h2>${x.t}</h2></div><p>${x.d}</p><div class="ix-bs">${x.b.map(btn).join("")}</div></article>`).join("")}
-  </section>`;
-  const raiz = document.getElementById("indice"); raiz.innerHTML = h;
+  const signo = a => { const s = (I.signo||{})[a.num]; if(!s) return a.num;
+    if(s.dib) return DIB[s.dib] || a.num;
+    try{ return katex.renderToString(s, {throwOnError:false, strict:false}); }catch(e){ return a.num; } };
+  // los subapartados llevan delante el nombre de su grupo («Porcentajes: calcular el total»)
+  const titulo = a => { const g = a.grupo ? a.grupo.replace(/^\S+\s/,"") : ""; return !g || a.titulo.startsWith(g) ? a.titulo : g+": "+a.titulo.replace(/^./,c=>c.toLowerCase()); };
+  const casa = info.sinCasa ? "" : 1;
+  const raiz = document.getElementById("indice");
+  raiz.innerHTML = `<header class="ex-cab"><nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span>/</span><a href="../../${info.cursoUrl}">${info.curso}</a></nav>
+      <div><h1>${info.tema.replace(/^Tema \d+ · /,"")}</h1>${I.entrada?`<p>${I.entrada}</p>`:""}</div>
+      <details class="ex-vid" hidden><summary class="btn">Vídeos</summary><div></div></details></header>
+    <section class="ex-aps" aria-label="Apartados">${L.map(a=>{ const ex = `apuntes.html?ap=${a.num}&modo=proyectar`; return `<article class="ex-ap">
+      <a class="ex-sig" href="${ex}" tabindex="-1" aria-hidden="true">${signo(a)}</a>
+      <h2><i>${a.num}</i><a href="${ex}">${titulo(a)}</a></h2>
+      <div class="ex-ac"><a href="${ex}">Explicar</a><a href="clase.html?ap=${a.num}">Ejercicios</a><a href="apuntes.html?ap=${a.num}">Apuntes</a>${casa?`<a href="tareas.html?ap=${a.num}">Tareas</a>`:""}</div>
+    </article>`; }).join("")}</section>
+    ${(I.extra||[]).length ? `<section class="ex-otros">${I.extra.map(x=>`<article><h2>${x.t}</h2><p>${x.d}</p><div class="ex-ac">${x.b.map(b=>`<a href="${b[1]}"${/\.xlsx$/.test(b[1])?" download":""}>${b[0]}</a>`).join("")}</div></article>`).join("")}</section>` : ""}
+    ${I.pie?`<p class="ex-pie">${I.pie}</p>`:""}`;
 
   /* vídeos de cada apartado */
-  const vids = {}; let n = 0;
-  const reg0 = TEMA.registrar; TEMA.registrar = ap => { vids[ap.num] = ap.videos || []; };
+  const vids = {}, pon = f => { if(!window[f]) window[f] = () => ""; }; let n = 0;
+  ["curvas","despeje"].forEach(pon);
+  TEMA.registrar = ap => { vids[ap.num] = ap.videos || []; };
   L.forEach(a=>{ const sc = document.createElement("script"); sc.src = `contenido/ap${a.num}.js`;
-    sc.onload = sc.onerror = () => { if(++n === L.length){ TEMA.registrar = reg0;
-      document.getElementById("ix-vlist").innerHTML = L.filter(a=>(vids[a.num]||[]).length).map(a=>`<p><b>${a.num}. ${a.corto||a.titulo}</b> ${vids[a.num].map(v=>`<a href="${v.url}" target="_blank" rel="noopener">${v.t}</a>`).join(" · ")}</p>`).join("") || "Sin vídeos todavía."; } };
+    sc.onload = sc.onerror = () => { if(++n < L.length) return;
+      const h = L.filter(a=>(vids[a.num]||[]).length).map(a=>`<p><b>${a.num}. ${a.corto||a.titulo}</b><br>${vids[a.num].map(v=>`<a href="${v.url}" target="_blank" rel="noopener">${v.t}</a>`).join(" · ")}</p>`).join("");
+      if(h){ const d = raiz.querySelector(".ex-vid"); d.hidden = false; d.querySelector("div").innerHTML = h; } };
     document.head.appendChild(sc); });
 })();

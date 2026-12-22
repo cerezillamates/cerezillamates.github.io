@@ -16,16 +16,25 @@ function tex(src, display){
 }
 // un número y su unidad nunca se separan de línea (8 €, 25 %, 3 km…)
 const NBSP = /(\d) (?=(€|%|km\/h|km|kg|cm|min|m²|m³|L\b|h\b|m\b|g\b|°|años|días|horas|meses))/g;
+// los temas se escribieron con emojis de adorno: aquí se quitan (se quedan ✓ ✗ ★, los números en círculo y los que son un dato: 🧊 🟢 🟡 🔴)
+const EMOJI = /(?!🧊|🟢|🟡|🔴)(?:[\u{1F000}-\u{1FAFF}]|[\u2600-\u2604\u2607-\u26FF\u2702-\u2712\u2728\u2753-\u2757\u2795-\u2797\u274C\u274E\u2B50])[\uFE0F\u{1F3FB}-\u{1F3FF}]*(?:\u200D[\u2600-\u27BF\u{1F000}-\u{1FAFF}][\uFE0F\u{1F3FB}-\u{1F3FF}]*)*[ \u00a0]?/gu;
+const sinEmoji = t => String(t).replace(EMOJI, "");
+TEMA.sinEmoji = sinEmoji;
 function tx(html){
   if(html == null) return "";
-  return String(html).split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/).map((t,k)=>k%2 ? t : t.replace(NBSP,"$1\u00a0")).join("")
+  return sinEmoji(html).split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/).map((t,k)=>k%2 ? t : t.replace(NBSP,"$1\u00a0")).join("")
     .replace(/\$\$([\s\S]+?)\$\$/g, (_,m)=>tex(m,true))
     .replace(/\$([^$\n]+?)\$/g, (_,m)=>tex(m,false));
 }
 TEMA.tx = tx;
 
 /* ---------- Bloques ---------- */
-const CAJAS = {def:"Definición", prop:"Propiedad", aviso:"⚠️ Cuidado", nota:"💡 Fíjate", resumen:"📝 Resumen", truco:"🪄 Truco"};
+const CAJAS = {def:"Definición", prop:"Propiedad", aviso:"Cuidado", nota:"Fíjate", resumen:"Resumen", truco:"Truco"};
+/* Iconos de línea (heredan el color del botón) */
+const ICO = {ant:"M15 5l-7 7 7 7", sig:"M9 5l7 7-7 7", x:"M6 6l12 12M18 6L6 18", full:"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", menu:"M4 7h16M4 12h16M4 17h10",
+  lapiz:"M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3", voz:"M4 10v4h4l5 4V6L8 10H4zM16 9.5a3.5 3.5 0 010 5M18.5 7a7 7 0 010 10", play:"M8 5l11 7-11 7z", pausa:"M8 5v14M16 5v14", otra:"M5 12a7 7 0 107-7H7M10 2L7 5l3 3",
+  arriba:"M12 19V5M6 11l6-6 6 6", menos:"M6 12h12", mas:"M6 12h12M12 6v12"};
+const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 function bloque(b, modo){
   if(typeof b === "string") return `<p>${tx(b)}</p>`;
   if(b.estudio) return modo==="estudiar" ? b.estudio.map(x=>bloque(x,modo)).join("") : "";
@@ -40,68 +49,41 @@ function bloque(b, modo){
   for(const k in CAJAS){
     if(b[k] !== undefined){
       const cuerpo = [].concat(b[k]).map(x=>bloque(x,modo)).join("");
-      return `<div class="b-${k}"><span class="etq">${b.etq||CAJAS[k]}</span>${cuerpo}</div>`;
+      return `<div class="b-${k}"><span class="etq">${tx(b.etq||CAJAS[k])}</span><div class="b-c">${cuerpo}</div></div>`;
     }
   }
   return "";
 }
 function ejemplo(e, modo){
-  const proy = modo==="proyectar";
   const pasos = pasosHTML(e.pasos, false);
-  const enun = e.enun ? (proy && !e.sinMarca ? `<div class="enun paso marca" data-g="${esc(GUIA_LEER)}">${tx(marcar(e.enun))}</div>` : `<div class="enun">${tx(e.enun)}</div>`) : "";
-  return `<div class="b-ej"><span class="etq">${e.etq?tx(e.etq):"✍️ Ejemplo resuelto"}</span>
-    ${enun}
-    ${pasos?`<ol class="pasos${e.lineal?" lineal":""}">${pasos}</ol>`:""}
-    ${e.res?`<div class="res paso" data-g="${esc(GUIA_RES)}">${tx(cortarFlechas(e.res))}</div>`:""}</div>`;
+  return `<div class="b-ej"><span class="etq">${e.etq?tx(e.etq):"Ejemplo"}</span><div class="b-c">
+    ${e.enun ? enunciado(e.enun, modo==="proyectar" && !e.sinMarca, "enun", "") : ""}
+    ${pasos?`<ol class="pasos${lineal(e)}">${pasos}</ol>`:""}
+    ${resultado(e, "")}
+    ${modo==="estudiar" && e.clave ? claveHTML(tx(e.clave), false) : ""}</div></div>`;
 }
-
-/* ---------- Pasos: texto o {t:"…", g:"lo que dice la profe antes de este paso"} ---------- */
-const GUIA_LEER = "Leemos el enunciado. ¿Qué datos nos dan y qué nos preguntan?";
-const GUIA_RES  = "Respondemos con una frase.";
-const GUIA_ARCO = "Comparamos cada magnitud con la de la x. ¿Directa o inversa?";
+// el resultado; si es solo la fórmula con la que acaba el último paso, no se repite
+function resultado(e, oculto){
+  if(!e.res) return "";
+  const u = String(pT((e.pasos||[]).slice(-1)[0]) || ""), f = e.res.match(/^\$([^$]+)\$$/);
+  if(f && u.endsWith(f[1]+"$")) return "";
+  return `<div class="res paso${oculto}">${tx(cortarFlechas(e.res))}</div>`;
+}
+const lineal = e => (e.lineal !== undefined ? e.lineal : TEMA.info.lineal) ? " lineal" : "";
 const esc = t => String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const pT = p => (p && typeof p==="object") ? p.t : p;
-// verbos en primera persona → lo que dice la profe en plural («Divido…» → «Dividimos…»)
-const VERBOS = {divido:"Dividimos",multiplico:"Multiplicamos",sumo:"Sumamos",resto:"Restamos",paso:"Pasamos",simplifico:"Simplificamos",
-  escribo:"Escribimos",compruebo:"Comprobamos",calculo:"Calculamos",hago:"Hacemos",tapo:"Tapamos",busco:"Buscamos",pongo:"Ponemos",
-  comparo:"Comparamos",despejo:"Despejamos",reparto:"Repartimos",cuento:"Contamos",miro:"Miramos",igualo:"Igualamos",quito:"Quitamos",
-  redondeo:"Redondeamos",reduzco:"Reducimos",doy:"Damos",le:"",lo:"",elijo:"Elegimos",sustituyo:"Sustituimos",aplico:"Aplicamos",uso:"Usamos",
-  coloco:"Colocamos",ordeno:"Ordenamos",convierto:"Convertimos",averiguo:"Averiguamos",completo:"Completamos",planteo:"Planteamos",
-  "le doy":"Le damos","lo paso":"Lo pasamos"};
-function guiaVerbo(t){
-  const plano = t.replace(/<[^>]+>/g,"").replace(/\$[^$]*\$/g," ").replace(/^\s*[a-e]\)\s*/i,"").replace(/^[➊➋➌➍➎\s]+/,"").trim();
-  const m = plano.match(/^(le doy|lo paso|[A-Za-zÁÉÍÓÚáéíóúñ]+)\b([^:→.]*)/i);
-  if(!m) return "";
-  const v = VERBOS[m[1].toLowerCase()]; if(!v) return "";
-  const resto = m[2].replace(/\s+/g," ").trim().replace(/[,;]$/,"");
-  return (v + (resto ? " " + resto : "")).replace(/\bmi\b/g,"nuestro").trim() + ".";
+// El enunciado: si tiene datos o pregunta que señalar, el primer paso los marca
+function enunciado(t, marcado, cls, oculto){
+  const m = marcado ? marcar(t) : t;
+  return m !== t ? `<div class="${cls} paso marca${oculto}">${tx(m)}</div>` : `<div class="${cls}">${tx(t)}</div>`;
 }
-function guiaAuto(t){
-  t = String(t||"");
-  if(/<table/.test(t)) return "Colocamos los datos en una tabla.";
-  if(/tiene sentido|Comprueba|Compruebo/i.test(t)) return "Comprobamos si el resultado tiene sentido.";
-  const v = guiaVerbo(t); if(v) return v;
-  if(/<b>[DIN]<\/b>|DIRECTA|INVERSA|\(D\)|\(I\)/.test(t)) return "¿Directa o inversa? Pensamos qué pasa si una magnitud se duplica.";
-  if(/^\s*Significa/i.test(t)) return "¿Qué significa el número que nos ha salido?";
-  if(/^\s*Extremos/i.test(t)) return "Multiplicamos los extremos y los medios.";
-  if(/I_V\s*=/.test(t)) return "Calculamos el índice de variación.";
-  if(/C_F\s*=|C_I\s*=/.test(t)) return "Aplicamos la fórmula.";
-  if(/x\s*=/.test(t) && !/\{x\}/.test(t)) return "Despejamos la x.";
-  if(/\{x\}/.test(t)) return "Planteamos la proporción y despejamos la x.";
-  if(/^\s*(Total|En total)/i.test(t)) return "Calculamos el total.";
-  const plano = t.replace(/<[^>]+>/g,"").replace(/^\s*[a-e]\)\s*/i,"").replace(/^[➊➋➌➍➎\s]+/,"").trim();
-  if(/datos nuevos/i.test(plano)) return "Primero calculamos los datos nuevos.";
-  if(/^Otra forma/i.test(plano)) return "Lo resolvemos de otra forma.";
-  if(/^¡Ojo!/.test(plano)) return "¡Cuidado con este detalle!";
-  if(/^Ahora\b/i.test(plano)) return "Vemos qué cambia ahora.";
-  if(/^\d[\d\s.,]*:\s*\d+[\d\s.,]*=.*(cada parte|por cada)/i.test(plano)) return "Calculamos cuánto vale cada parte.";
-  if(/·.*=.*·.*=/.test(plano) && /€|partes|caramelos|balones/.test(plano)) return "Multiplicamos cada uno por sus partes.";
-  const et = plano.match(/^([A-Za-zÁÉÍÓÚáéíóúñ][^:$→=]{2,32}):\s/);
-  if(et) return "Ahora: " + et[1].trim().replace(/^./, c=>c.toLowerCase()).replace(/^(banco|tienda) (\w)$/i,(m,x,y)=>x+" "+y.toUpperCase()) + ".";
-  if(/\$/.test(t)) return "Hacemos las operaciones.";
-  return "";
+
+/* ---------- La profe: una sola vez por ejercicio, al terminar, y solo dice lo importante.
+   En los ejercicios es el campo «clave»; en la explicación, la clave de la pantalla o sus «Fíjate», trucos y avisos. ---------- */
+function claveHTML(html, paso){
+  return `<div class="clave${paso?" paso":""}"><img src="${AVATAR}" alt="" width="44" height="44"><div><b>Lo importante</b><div class="clave-t">${html}</div></div>${"speechSynthesis" in window ? `<button class="clave-voz" type="button" aria-label="Escuchar" title="Escuchar">${ic("voz")}</button>` : ""}</div>`;
 }
-const pG = p => (p && typeof p==="object" && p.g!==undefined) ? p.g : guiaAuto(pT(p));
+
 // Una fórmula no se parte nunca en dos filas: las cadenas «… ⇒ … ⇒ …» se escriben una debajo de otra, empezando por ⇒.
 function cortarFlechas(t){
   const FLECHA = /(?:\s|\\[;,!:]|\\q?quad)*\\(?:Rightarrow|Longrightarrow|to|rightarrow|longrightarrow)(?:\s|\\[;,!:]|\\q?quad)*/;
@@ -120,7 +102,7 @@ function cortarFlechas(t){
 }
 TEMA.cortarFlechas = cortarFlechas;
 function pasosHTML(pasos, ocultar){
-  return (pasos||[]).map(p=>{ const g = pG(p); return `<li class="paso${ocultar?" oculto":""}"${g?` data-g="${esc(g)}"`:""}><span>${tx(cortarFlechas(pT(p)))}</span></li>`; }).join("");
+  return (pasos||[]).map(p=>`<li class="paso${ocultar?" oculto":""}"><span>${tx(cortarFlechas(pT(p)))}</span></li>`).join("");
 }
 TEMA.pasosHTML = pasosHTML;
 // Enunciado: datos en azul, datos de la pregunta en verde y la pregunta subrayada (se ve al pulsar el primer paso)
@@ -159,7 +141,7 @@ function prepArcos(root, comoPaso){
     w.style.paddingTop = (1.25 + 0.9*(rel.length-1)) + "em";
     t.parentNode.insertBefore(w, t); w.appendChild(t);
     const sv = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    sv.setAttribute("class", "arcos" + (comoPaso ? " paso" : "")); if(comoPaso) sv.setAttribute("data-g", GUIA_ARCO);
+    sv.setAttribute("class", "arcos" + (comoPaso ? " paso" : ""));
     w.insertBefore(sv, t);
   });
   dibujaArcos(root);
@@ -178,7 +160,7 @@ function dibujaArcos(root){
       const alto = em*(0.75 + 0.9*(d-1)), c = r==="I" ? "#e11d48" : "#16a34a", my = y0 - alto, mx = (s+e)/2;
       h += `<path d="M${s},${y0} C${s},${y0-alto*1.33} ${e},${y0-alto*1.33} ${e},${y0-3}" fill="none" stroke="${c}" stroke-width="${em*0.13}" stroke-linecap="round"/>
         <path d="M${e-em*0.28},${y0-em*0.42} L${e},${y0-2} L${e+em*0.28},${y0-em*0.42}" fill="none" stroke="${c}" stroke-width="${em*0.13}" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="${mx}" cy="${my}" r="${em*0.48}" fill="${c}"/><text x="${mx}" y="${my+em*0.2}" text-anchor="middle" font-size="${em*0.62}" font-weight="900" fill="#fff" font-family="Nunito,system-ui,sans-serif">${r}</text>`;
+        <circle cx="${mx}" cy="${my}" r="${em*0.48}" fill="${c}"/><text x="${mx}" y="${my+em*0.2}" text-anchor="middle" font-size="${em*0.62}" font-weight="900" fill="#fff" font-family="Atkinson Hyperlegible Next,system-ui,sans-serif">${r}</text>`;
     });
     sv.innerHTML = h;
   });
@@ -194,7 +176,7 @@ function comprueba(c){
     ? `<div class="fila opc">${c.opciones.map((o,i)=>`<button type="button" data-c="${id}" data-i="${i}">${tx(o)}</button>`).join("")}</div>`
     : `<div class="fila"><input inputmode="decimal" id="${id}-in" aria-label="Tu respuesta" placeholder="Tu respuesta">${c.unidad?`<span>${tx(c.unidad)}</span>`:""}
         <button class="btn" type="button" data-c="${id}">Comprobar</button></div>`;
-  return `<div class="comp"><div class="q">🎯 Compruébalo · ${tx(c.q)}</div>${entrada}<div class="fb" id="${id}-fb"></div></div>`;
+  return `<div class="comp"><div class="q">Compruébalo · ${tx(c.q)}</div>${entrada}<div class="fb" id="${id}-fb"></div></div>`;
 }
 function num(s){ return parseFloat(String(s).replace(/\s/g,"").replace(",", ".")); }
 document.addEventListener("click", ev=>{
@@ -210,12 +192,11 @@ document.addEventListener("click", ev=>{
   TEMA._res = TEMA._res || {};
   if(TEMA._res[b.dataset.c] === undefined){ TEMA._res[b.dataset.c] = ok; if(TEMA.marcador) TEMA.marcador(); }
   fb.className = "fb " + (ok ? "ok" : "mal");
-  fb.innerHTML = (ok ? "✅ <b>¡Bien!</b> " : "❌ <b>Todavía no.</b> ") + tx(ok ? c.explic : (c.pista || c.explic));
+  fb.innerHTML = (ok ? "<b>Bien.</b> " : "<b>Todavía no.</b> ") + tx(ok ? c.explic : (c.pista || c.explic));
 });
 
 
-/* ---------- Asistente (la profe): en PROYECTAR los «Fíjate», trucos y avisos salen de la pantalla
-   y los dice el asistente (bocadillo + voz). Así cada pantalla queda solo con el enunciado y la solución. ---------- */
+/* ---------- Al proyectar, los «Fíjate», trucos y avisos salen de la pantalla y los dice la profe al terminar ---------- */
 const NOTAS = ["nota","truco","aviso"];
 function esNota(b){ return b && typeof b === "object" && NOTAS.some(k=>b[k]!==undefined) && !b.formula; }
 function separar(cuerpo){
@@ -243,17 +224,8 @@ function aVoz(t){
       .replace(/\\text\{([^}]*)\}/g,"$1").replace(/\\overline\{([^}]*)\}/g,"$1 periódico")
       .replace(/\\%/g," por ciento").replace(/[{}\\]/g," ")
       .replace(/:/g," entre ").replace(/=/g," igual a ").replace(/−|-(?=\s*\d)/g," menos ")+" ")
-    .replace(/(\d)\s*%/g,"$1 por ciento").replace(/×/g," por ").replace(/→/g,", ").replace(/[⚠️💡🪄🛒🍕🚌⚽📈📉👟🔧🛴👕📱🎮🚲🎒🧾📺🫒🏷✓]/gu," ")
+    .replace(/(\d)\s*%/g,"$1 por ciento").replace(/×/g," por ").replace(/→/g,", ").replace(/✓/g," ")
     .replace(/&[a-z]+;/g," ").replace(/\s+/g," ").trim();
-}
-function textoBloque(b){
-  if(b==null) return "";
-  if(typeof b === "string") return b;
-  if(b.lista) return b.lista.map(textoBloque).join(". ");
-  if(b.html) return b.html;
-  if(b.formula) return "$"+b.formula+"$";
-  for(const k of NOTAS) if(b[k]!==undefined) return [].concat(b[k]).map(textoBloque).join(". ");
-  return "";
 }
 let VOZ = null;
 function hablar(t){
@@ -267,60 +239,22 @@ function hablar(t){
   speechSynthesis.speak(u);
 }
 if("speechSynthesis" in window && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", ()=>{ VOZ = null; });
-let VOZ_ON = true; try{ VOZ_ON = localStorage.getItem("voz") !== "no"; }catch(e){}
-function asistenteHTML(){
-  return `<button class="asis" id="asis" hidden aria-label="La profe te dice algo"><img src="${AVATAR}" alt=""><span class="asis-n" id="asisN"></span></button>
-    <div class="bocadillo" id="boca" hidden role="status" aria-label="La profe dice"><div class="boca-cab"><b>💬 La profe dice</b><span class="sp"></span><button class="pb" id="bocaVoz" aria-label="Voz encendida o apagada" title="Voz encendida / apagada">${VOZ_ON?"🔊":"🔇"}</button><button class="pb" id="bocaX" aria-label="Cerrar">✕</button></div><div id="bocaC"></div></div>`;
+// Junta la clave de una pantalla: la suya, la de su ejemplo o sus notas
+function claveDe(l, notas){
+  const ej = l.cuerpo.map(b=>b.ej && b.ej.clave).filter(Boolean);
+  const T = l.clave ? [].concat(l.clave) : ej.length ? ej : null;
+  if(T) return T.map(t=>`<p>${tx(t)}</p>`).join("");
+  return notas.map(b=>{ for(const k of NOTAS) if(b[k]!==undefined) return [].concat(b[k]).map(x=>bloque(x,"proyectar")).join(""); return ""; }).join("");
 }
-// La profe: antes de cada paso dice lo que hay que hacer; al terminar la pantalla dice el «Fíjate».
-function asistente($){
-  // La profe HABLA en cada paso, pero el bocadillo solo se abre si se pincha en ella (no tapa la pizarra).
-  let notas = [], guia = "", hubo = false, ultimo = "";
-  const decir = t => { ultimo = t; if(VOZ_ON) hablar(t); };
-  const txtNotas = () => notas.map(textoBloque).join(". ");
-  function pintarBoca(){
-    const html = (guia ? `<p class="guia">👉 ${tx(guia)}</p>` : "") + notas.map(b=>bloque(b,"proyectar")).join("");
-    $("bocaC").innerHTML = html;
-    $("boca").classList.toggle("es-guia", !notas.length);
-  }
-  function abrir(){ pintarBoca(); $("boca").hidden = false; }
-  function cerrar(){ $("boca").hidden = true; }
-  function callar(){ if("speechSynthesis" in window) speechSynthesis.cancel(); }
-  function visible(){
-    $("asis").hidden = !(guia || notas.length);
-    $("asisN").textContent = notas.length > 1 ? notas.length : "";
-    $("asis").classList.toggle("habla", !!guia);
-    if(!$("boca").hidden) pintarBoca();
-  }
-  $("asis").onclick = ()=>{
-    if(!$("boca").hidden){ cerrar(); return; }
-    abrir();
-    decir(aVoz([guia, txtNotas()].filter(Boolean).join(". ")));
-  };
-  $("bocaX").onclick = cerrar;
-  $("bocaVoz").onclick = ()=>{
-    VOZ_ON = !VOZ_ON; try{ localStorage.setItem("voz", VOZ_ON ? "si" : "no"); }catch(e){}
-    $("bocaVoz").textContent = VOZ_ON ? "🔊" : "🔇";
-    if(!VOZ_ON) callar(); else if(ultimo) hablar(ultimo);
-  };
-  return {
-    pantalla(n, sigEl){
-      notas = n || []; hubo = !!sigEl; cerrar(); callar();
-      guia = sigEl && sigEl.dataset.g ? sigEl.dataset.g : "";
-      visible();
-      $("asis").classList.remove("salta"); void $("asis").offsetWidth; if(!$("asis").hidden) $("asis").classList.add("salta");
-      if(guia) decir(aVoz(guia));
-    },
-    paso(sigEl){
-      guia = sigEl && sigEl.dataset.g ? sigEl.dataset.g : "";
-      visible();
-      if(guia) decir(aVoz(guia));
-      else if(!sigEl && hubo && notas.length){ decir(aVoz(txtNotas())); $("asis").classList.remove("salta"); void $("asis").offsetWidth; $("asis").classList.add("salta"); }
-      else callar();
-    },
-    cerrar(){ cerrar(); callar(); }
-  };
-}
+// El altavoz lee la frase solo si se pulsa
+document.addEventListener("click", ev=>{
+  const b = ev.target.closest(".clave-voz"); if(!b) return;
+  if(speechSynthesis.speaking){ speechSynthesis.cancel(); return; }
+  const c = b.parentNode.querySelector(".clave-t").cloneNode(true);
+  c.querySelectorAll(".katex").forEach(k=>{ const a = k.querySelector("annotation"); k.textContent = a ? "$"+a.textContent+"$" : ""; });
+  hablar(aVoz(c.textContent));
+});
+const callar = () => { if("speechSynthesis" in window) speechSynthesis.cancel(); };
 const AVATAR = (window.TEMA_AVATAR || (document.querySelector('script[src*="tema.js"]')||{src:""}).src.replace(/tema\.js.*$/,"avatar.svg"));
 
 /* ---------- Carga de un apartado ---------- */
@@ -445,7 +379,7 @@ function arrancar(){
   ap._ap = esNum ? `Apartado ${ap.num}` : (ap.seccion || ap.titulo);
   ap._del = esNum ? `del apartado ${ap.num}` : `de «${ap.titulo}»`;
   ap._pre = esNum ? `${ap.num}.` : (ap.pref ? `${ap.pref}.` : "");
-  ap._numSpan = esNum ? `<span class="num">${ap.num}.</span> ` : "";
+  ap._numSpan = esNum ? `<span class="num">${ap.num}</span> ` : "";
   document.title = `${ap._nt} · ${TEMA.info.curso}`;
   if(MODO === "proyectar") proyectar(ap);
   else if(MODO === "clase") clase(ap);
@@ -462,7 +396,7 @@ function estudiar(ap){
     <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${TEMA.info.tema}</a></nav>
     <div class="kicker">Apuntes · ${ap._ap}</div>
     <h1>${ap._nt}</h1>
-    <div class="est-cab"><a class="btn main" href="${url("proyectar")}">🖥 Proyectar en clase</a><button class="btn" onclick="print()">🖨 Imprimir</button>
+    <div class="est-cab"><a class="btn main" href="${url("proyectar")}">Proyectar en clase</a><button class="btn" onclick="print()">Imprimir</button>
       <details class="ind" ${innerWidth>700?"open":""}><summary>Índice del apartado</summary><div class="indice">${secs.map((l,i)=>`<a href="#s${i+1}">${tx(l.titulo)}</a>`).join("")}</div></details></div>
   </div></header><div class="wrap">`;
   if(portada) h += `<section class="est-sec">${portada.cuerpo.map(b=>bloque(b,"estudiar")).join("")}</section>`;
@@ -470,10 +404,10 @@ function estudiar(ap){
     h += `<section class="est-sec" id="s${i+1}"><h2><small>${ap._pre}${i+1}</small>${tx(l.titulo)}</h2>${l.cuerpo.map(b=>bloque(b,"estudiar")).join("")}</section>`;
   });
   if(ap.videos && ap.videos.length){
-    h += `<section class="est-sec"><h2>▶ Vídeos explicativos</h2><div class="video">${ap.videos.map(v=>`<a class="btn" href="${v.url}" target="_blank" rel="noopener">▶ ${v.t}</a>`).join("")}</div></section>`;
+    h += `<section class="est-sec"><h2>Vídeos</h2><div class="video">${ap.videos.map(v=>`<a class="btn" href="${v.url}" target="_blank" rel="noopener">${v.t}</a>`).join("")}</div></section>`;
   }
   h += camino(ap, "estudiar") + `</div>`;
-  h += `<a class="arriba" href="#" aria-label="Volver arriba">↑</a>`;
+  h += `<a class="arriba" href="#" aria-label="Volver arriba">${ic("arriba")}</a>`;
   if(ap.autoeval) h += `<div class="marcador" id="marc"></div>`;
   document.body.innerHTML = h; prepArcos(document.body, false);
   if(ap.autoeval){
@@ -481,9 +415,9 @@ function estudiar(ap){
     TEMA.marcador = ()=>{
       const r = Object.values(TEMA._res||{}), hechas = r.length, bien = r.filter(Boolean).length;
       const fin = hechas === N;
-      document.getElementById("marc").innerHTML = `<b>${fin?"🏁 Resultado final":"📊 Tu marcador"}</b><span>Respondidas: ${hechas} / ${N}</span><span>Bien a la primera: <b>${bien}</b></span>` +
+      document.getElementById("marc").innerHTML = `<b>${fin?"Resultado final":"Tu marcador"}</b><span>Respondidas: ${hechas} / ${N}</span><span>Bien a la primera: <b>${bien}</b></span>` +
         (fin ? `<span class="nota">Nota: <b>${(bien/N*10).toFixed(1).replace(".",",")}</b> / 10</span>` : "") +
-        `<button class="btn" onclick="location.reload()">🔄 Repetir</button>`;
+        `<button class="btn" onclick="location.reload()">Repetir</button>`;
     };
     TEMA.marcador();
   }
@@ -496,26 +430,26 @@ function proyectar(ap){
   const L = ap.laminas.filter(l=>!l.soloEstudio);
   let i = Math.min(Math.max(parseInt(location.hash.slice(1)||"1",10)-1,0), L.length-1);
   document.body.innerHTML = `<div class="proy-app">
-    <header class="proy-cab"><div class="linea"><a href="${url("estudiar")}" title="Salir del modo proyectar">✕</a>
-      <span>${TEMA.info.curso} · ${ap._nt}</span><span class="sp"></span><span id="cont" class="cont" style="color:#fff"></span></div>
+    <header class="proy-cab"><div class="linea"><a href="${url("estudiar")}" title="Salir del modo proyectar">${ic("x")}</a>
+      <span>${TEMA.info.curso} · ${ap._nt}</span><span class="sp"></span><span id="cont" class="cont"></span></div>
       <h2 id="tit"></h2><div class="barra"><i id="bar"></i></div></header>
     <div class="lamina-zona" id="zona"><div class="lamina" id="lam"></div></div>
     <div class="proy-bot">
-      <button class="pb" id="ant" aria-label="Pantalla anterior">◀</button>
-      <button class="pb paso-b" id="paso" aria-label="Mostrar el siguiente paso">👣 Siguiente paso</button>
-      <button class="pb prim" id="sig" aria-label="Pantalla siguiente">▶</button>
-      <button class="pb" id="fs" aria-label="Pantalla completa" title="Pantalla completa (F)">⛶</button>
-      <button class="pb" id="menu" aria-label="Índice de pantallas" title="Índice de pantallas">☰</button>
+      <button class="pb ico" id="ant" aria-label="Pantalla anterior">${ic("ant")}</button>
+      <button class="pb paso-b" id="paso">Siguiente paso</button>
+      <button class="pb ico" id="sig" aria-label="Pantalla siguiente">${ic("sig")}</button>
+      <span class="sep"></span>
+      <button class="pb" id="piz" title="Pizarra en blanco con el enunciado (W)">${ic("lapiz")}Pizarra</button>
+      <button class="pb ico" id="menu" aria-label="Índice de pantallas" title="Índice de pantallas">${ic("menu")}</button>
+      <button class="pb ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa (F)">${ic("full")}</button>
     </div></div>
-    ${asistenteHTML()}
     <div class="velo" id="velo" hidden></div>
-    <div class="menu-p" id="menuP" hidden><div class="menu-c"><div class="menu-h"><b>Pantallas del apartado</b><button class="pb" id="cerrar" aria-label="Cerrar">✕</button></div>
+    <div class="menu-p" id="menuP" hidden><div class="menu-c"><div class="menu-h"><b>Pantallas del apartado</b><button class="pb" id="cerrar" aria-label="Cerrar">${ic("x")}</button></div>
       <ol>${L.map((l,k)=>`<li><button data-k="${k}">${l.portada?"Portada":tx(l.titulo)}</button></li>`).join("")}</ol>
-      <p class="atajos">⌨️ <b>→</b> o <b>espacio</b>: siguiente paso / pantalla · <b>←</b>: atrás · <b>Inicio/Fin</b>: primera / última · <b>F</b>: pantalla completa · <b>B</b>: pantalla en blanco · <b>P</b>: la profe te dice algo (💬)</p></div></div>`;
+      <p class="atajos">Teclado: <b>→</b> o <b>espacio</b>: siguiente paso / pantalla · <b>←</b>: atrás · <b>Inicio/Fin</b>: primera / última · <b>F</b>: pantalla completa · <b>B</b>: pantalla en blanco · <b>W</b>: pizarra con el enunciado</p></div></div>`;
   const $ = id=>document.getElementById(id);
   // orden de aparición: data-o (texto y capas de una gráfica sincronizados) o, si no hay, el orden del documento
   function pasosOcultos(){ return [...$("lam").querySelectorAll(".paso.oculto")].map((e,k)=>[e, e.dataset.o!==undefined ? +e.dataset.o : 1000+k]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]); }
-  const A = asistente($);
   function pintar(){
     const l = L[i];
     $("tit").innerHTML = l.portada ? TEMA.info.tema : tx(l.titulo);
@@ -523,9 +457,10 @@ function proyectar(ap){
     $("lam").innerHTML = l.portada
       ? `<div class="portada"><h2>${ap._numSpan}${ap.titulo}</h2>${sep.main.map(b=>bloque(b,"proyectar")).join("")}</div>`
       : sep.main.map(b=>bloque(b,"proyectar")).join("");
-    prepArcos($("lam"), true);
+    const cl = l.portada ? "" : claveDe(l, sep.notas);
+    if(cl) $("lam").insertAdjacentHTML("beforeend", claveHTML(cl, true));
+    prepArcos($("lam"), true); callar();
     $("lam").querySelectorAll(".paso").forEach(p=>p.classList.add("oculto"));
-    A.pantalla(sep.notas, pasosOcultos()[0]);
     $("zona").scrollTop = 0;
     ajustar();
     $("cont").textContent = `${i+1} / ${L.length}`;
@@ -551,14 +486,14 @@ function proyectar(ap){
   if(window.ResizeObserver) new ResizeObserver(()=>ajustar()).observe(document.getElementById("zona")); else addEventListener("resize", ajustar);
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(ajustar); if(document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", ajustar); } setTimeout(ajustar, 800);
   // al terminar: ejercicios de clase o, si el tema no los tiene, el destino que indique info.final (p. ej. un buscador)
-  const fin = ap.clase ? {t:"✏️ Ejercicios de clase ▶", u:url("clase")} : (TEMA.info.final ? {t:TEMA.info.final.t+" ▶", u:TEMA.info.final.url} : null);
+  const fin = ap.clase ? {t:"Ejercicios de clase", u:url("clase")} : (TEMA.info.final ? {t:TEMA.info.final.t, u:TEMA.info.final.url} : null);
   function actualizar(){
     const n = pasosOcultos().length;
     $("paso").style.display = $("lam").querySelector(".paso") ? "" : "none";
     $("paso").disabled = n===0;
-    $("paso").textContent = n ? `👣 Siguiente paso (${n})` : "✓ Todo a la vista";
+    $("paso").textContent = n ? "Siguiente paso" : "Todo a la vista";
     const ult = i===L.length-1;
-    $("sig").textContent = ult && fin ? fin.t : "▶";
+    $("sig").innerHTML = ult && fin ? fin.t : ic("sig");
     $("sig").classList.toggle("ir-clase", ult && !!fin);
   }
   function verPaso(){
@@ -567,15 +502,20 @@ function proyectar(ap){
     // los elementos con el mismo número de orden salen a la vez (el paso escrito y su dibujo)
     const grupo = p.dataset.o!==undefined ? pasosOcultos().filter(q=>q.dataset.o===p.dataset.o) : [p];
     grupo.forEach(q=>{ q.classList.remove("oculto"); q.classList.add("nuevo"); if(q.tagName==="LI") q.classList.add("actual"); });
-    actualizar(); A.paso(pasosOcultos()[0]); return true;
+    actualizar(); return true;
   }
   function sig(){ if(i<L.length-1){ i++; pintar(); } else if(fin) location.href = fin.u; }
   function ant(){ if(i>0){ i--; pintar(); } }
   function avanzar(){ if(window.EST && EST.avanza && EST.avanza($("lam"))) return; if(!verPaso()) sig(); }
   $("sig").onclick = sig; $("ant").onclick = ant; $("paso").onclick = verPaso;
   $("fs").onclick = pantallaCompleta;
+  // pizarra: el enunciado del ejemplo de la pantalla; si no hay, el título
+  const abrirPizarra = () => { const l = L[i], es = []; const busca = b => { if(b.ej && b.ej.enun) es.push(b.ej.enun); if(b.cols) b.cols.forEach(c=>[].concat(c).forEach(busca)); }; l.cuerpo.forEach(busca);
+    TEMA.pizarra.abrir({id:`${AP}-l${i}`, tit:`${TEMA.info.curso} · ${ap._nt}`, enun: es.length ? es.map(tx).join("<hr>") : `<b>${l.portada ? ap.titulo : tx(l.titulo)}</b>`}); };
+  $("piz").onclick = abrirPizarra;
   document.addEventListener("keydown", e=>{
-    if(e.target.closest("input,textarea")) return;
+    if(TEMA.pizarra.abierta || e.target.closest("input,textarea")) return;
+    if(e.key==="w"||e.key==="W"){ abrirPizarra(); return; }
     if(!$("velo").hidden){ $("velo").hidden = true; return; }
     if(e.key==="Escape" && !menuP.hidden){ menuP.hidden = true; return; }
     if(e.key==="b"||e.key==="B"){ $("velo").hidden = false; return; }
@@ -585,10 +525,9 @@ function proyectar(ap){
     else if(["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); ant(); }
     else if(e.key==="ArrowDown"){ e.preventDefault(); verPaso(); }
     else if(e.key==="f"||e.key==="F"){ $("fs").click(); }
-    else if(e.key==="p"||e.key==="P"){ $("asis").click(); }
   });
   // deslizar el dedo en tablet o pizarra táctil
-  let x0=null; document.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  let x0=null; document.addEventListener("touchstart",e=>{ if(TEMA.pizarra.abierta) return; x0=e.touches[0].clientX},{passive:true});
   document.addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>70){ dx<0?sig():ant(); } x0=null; });
   // índice de pantallas
   const menuP = $("menuP");
@@ -606,14 +545,14 @@ function proyectar(ap){
 /* ---------- Camino de cada sesión: explicación → clase → casa ---------- */
 function camino(ap, aqui){
   const sig = siguienteAp();
-  const paso = (k, ico, t, href, d) => `<a class="cam-p ${aqui===k?"aqui":""}" href="${href}"><span class="cam-i">${ico}</span><b>${t}</b><small>${d}</small></a>`;
+  const paso = (k, t, href, d) => `<a class="cam-p ${aqui===k?"aqui":""}" href="${href}"><b>${t}</b><small>${d}</small></a>`;
   return `<nav class="camino" aria-label="Pasos de la sesión">
-    ${paso("estudiar","📘","1. Explicación",url("estudiar"),"Apuntes del apartado")}
-    ${ap.clase?paso("clase","✏️","2. Ejercicios de clase",url("clase"),`${ap.clase.length} ejercicios: todos juntos y corrección uno a uno`):""}
-    ${ap.casa?(ap.bateria?paso("casa","📋","2. Batería",url("casa"),`${ap.casa.length} ejercicios con soluciones para preparar el trabajo`):ap.num==="R"?paso("casa","📋","2. Ejercicios de repaso",url("casa"),`${ap.casa.length} ejercicios con soluciones: de aquí sale el control`):paso("casa","🏠","3. Tareas para casa",url("casa"),`${ap.casa.length} ejercicios con soluciones`)):""}
-    ${!ap.clase && TEMA.info.final ? paso("fin","🔎","2. "+TEMA.info.final.t,TEMA.info.final.url,TEMA.info.final.d||"") : ""}
+    ${paso("estudiar","1. Explicación",url("estudiar"),"Apuntes del apartado")}
+    ${ap.clase?paso("clase","2. Ejercicios de clase",url("clase"),`${ap.clase.length} ejercicios: todos juntos y corrección uno a uno`):""}
+    ${ap.casa?(ap.bateria?paso("casa","2. Batería",url("casa"),`${ap.casa.length} ejercicios con soluciones para preparar el trabajo`):ap.num==="R"?paso("casa","2. Ejercicios de repaso",url("casa"),`${ap.casa.length} ejercicios con soluciones: de aquí sale el control`):paso("casa","3. Tareas para casa",url("casa"),`${ap.casa.length} ejercicios con soluciones`)):""}
+    ${!ap.clase && TEMA.info.final ? paso("fin","2. "+TEMA.info.final.t,TEMA.info.final.url,TEMA.info.final.d||"") : ""}
   </nav>
-  <div class="cam-pie"><a class="btn" href="./">← Volver al tema</a>${sig?`<a class="btn main" href="apuntes.html?ap=${sig.num}">Apartado ${sig.num}: ${sig.titulo} →</a>`:""}</div>`;
+  <div class="cam-pie"><a class="btn" href="./">Volver al tema</a>${sig?`<a class="btn main" href="apuntes.html?ap=${sig.num}">Apartado ${sig.num}: ${sig.titulo}</a>`:""}</div>`;
 }
 
 /* ===================== EJERCICIOS DE CLASE =====================
@@ -632,30 +571,31 @@ function clase(ap){
   const PP = TEMA.info.porPantalla || 2, POR = () => juntos ? E.length : PP, NP = () => Math.ceil(E.length/POR());
   let pg = /^todos-(\d+)$/.test(h0) ? Math.min(parseInt(h0.slice(6),10)-1, NP()-1) : 0;
   document.body.innerHTML = `<div class="proy-app">
-    <header class="proy-cab"><div class="linea"><a href="./" title="Volver al tema">✕</a>
-      <span>✏️ Ejercicios de clase · ${ap._nt}</span><span class="sp"></span><span id="cont" class="cont" style="color:#fff"></span></div>
+    <header class="proy-cab"><div class="linea"><a href="./" title="Volver al tema">${ic("x")}</a>
+      <span>Ejercicios de clase · ${ap._nt}</span><span class="sp"></span><span id="cont" class="cont"></span></div>
       <div class="cab-fila"><h2 id="tit"></h2>
         <div class="crono" id="crono" title="Cronómetro: una ayuda para organizarse, no un límite">
-          <button id="cMenos" aria-label="Un minuto menos">−</button><span id="cT">00:00</span><button id="cMas" aria-label="Un minuto más">+</button>
-          <button id="cPlay" class="c-play" aria-label="Iniciar o pausar">▶</button><button id="cReset" aria-label="Reiniciar">↺</button></div></div>
+          <button id="cMenos" aria-label="Un minuto menos">${ic("menos")}</button><span id="cT">00:00</span><button id="cMas" aria-label="Un minuto más">${ic("mas")}</button>
+          <button id="cPlay" class="c-play" aria-label="Iniciar o pausar">${ic("play")}</button><button id="cReset" aria-label="Reiniciar">${ic("otra")}</button></div></div>
       <div class="barra"><i id="bar"></i></div></header>
     <div class="lamina-zona" id="zona"><div class="lamina" id="lam"></div></div>
     <div class="proy-bot">
-      <button class="pb" id="ant" aria-label="Anterior">◀</button>
-      <button class="pb" id="todos">📋 Enunciados</button>
-      <button class="pb" id="tam" title="Enunciados por pantallas (grandes) o todos juntos">🔍 Todos juntos</button>
-      <button class="pb paso-b" id="paso">👣 Siguiente paso</button>
-      <button class="pb ver-sol" id="verTodo">👁 Ver toda la solución</button>
-      <button class="pb prim" id="sig" aria-label="Siguiente">▶</button>
-      <button class="pb" id="fs" aria-label="Pantalla completa" title="Pantalla completa (F)">⛶</button>
-    </div></div>${asistenteHTML()}`;
+      <button class="pb ico" id="ant" aria-label="Anterior">${ic("ant")}</button>
+      <button class="pb" id="todos">Enunciados</button>
+      <button class="pb" id="tam" title="Enunciados por pantallas (grandes) o todos juntos">Todos juntos</button>
+      <button class="pb" id="verTodo">Ver toda la solución</button>
+      <button class="pb paso-b" id="paso">Siguiente paso</button>
+      <button class="pb ico" id="sig" aria-label="Siguiente">${ic("sig")}</button>
+      <span class="sep"></span>
+      <button class="pb" id="piz" title="Pizarra en blanco con el enunciado (W)">${ic("lapiz")}Pizarra</button>
+      <button class="pb ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa (F)">${ic("full")}</button>
+    </div></div>`;
   const $ = id=>document.getElementById(id), z=$("zona"), lam=$("lam");
-  const A = asistente($);
 
   /* --- cronómetro (uno para toda la sesión): cuenta atrás orientativa; al llegar a 0 sigue sumando --- */
   const T = {total:0, quedan:0, va:false, iv:null};
   const mmss = s => { const a=Math.abs(s); return (s<0?"+":"") + String(Math.floor(a/60)).padStart(2,"0")+":"+String(a%60).padStart(2,"0"); };
-  function pintaT(){ $("cT").textContent = mmss(T.quedan); $("crono").classList.toggle("fin", T.quedan<=0 && T.total>0); $("crono").classList.toggle("va", T.va); $("cPlay").textContent = T.va ? "⏸" : "▶"; }
+  function pintaT(){ $("cT").textContent = mmss(T.quedan); $("crono").classList.toggle("fin", T.quedan<=0 && T.total>0); $("crono").classList.toggle("va", T.va); $("cPlay").innerHTML = ic(T.va ? "pausa" : "play"); }
   function ponT(min){ clearInterval(T.iv); T.va=false; T.total=Math.round(min*60); T.quedan=T.total; pintaT(); }
   function playT(){ if(T.va){ clearInterval(T.iv); T.va=false; } else { T.va=true; T.iv=setInterval(()=>{ T.quedan--; pintaT(); },1000); } pintaT(); }
   $("cPlay").onclick = playT;
@@ -675,28 +615,29 @@ function clase(ap){
       const rango = juntos || E.length<=PP ? `${E.length} ejercicios` : `${ap._pre}${a+1}${b-a>1?(b-a>2?"–":" y ")+ap._pre+b:""} de ${E.length}`;
       $("tit").innerHTML = `Ejercicios <span class="de">· ${rango} · unos ${minTotal} min</span>`;
       const pags = NP()>1 ? `<div class="t-pags">${Array.from({length:NP()},(_,k)=>`<button data-p="${k}" class="${k===pg?"on":""}">${ap._pre}${k*POR()+1}${Math.min((k+1)*POR(),E.length)>k*POR()+1?"–"+Math.min((k+1)*POR(),E.length):""}</button>`).join("")}</div>` : "";
-      lam.innerHTML = `<div class="todos ${juntos?"":"grande"+(PP>2&&b-a>2?" cuatro":"")}">${E.slice(a,b).map((e,k)=>`<div class="t-ej"><div class="t-cab"><span class="t-n">${ap._pre}${a+k+1}</span>${nivel(e)}</div><div>${tx(e.enun)}</div></div>`).join("")}</div>${pags}`;
+      lam.innerHTML = `<div class="todos ${juntos?"":"grande"+(PP>2&&b-a>2?" cuatro":"")}">${E.slice(a,b).map((e,k)=>`<div class="t-ej"><div class="t-cab"><span class="t-n">${ap._pre}${a+k+1}</span>${nivel(e)}</div><div>${tx(e.enun)}</div><button class="t-piz" type="button" data-e="${a+k}" aria-label="Pizarra del ejercicio ${ap._pre}${a+k+1}" title="Pizarra en blanco con este enunciado">${ic("lapiz")}</button></div>`).join("")}</div>${pags}`;
+      lam.querySelectorAll(".t-piz").forEach(x=>x.onclick=()=>pizarraDe(+x.dataset.e));
       lam.querySelectorAll(".t-pags button").forEach(x=>x.onclick=()=>{ pg=+x.dataset.p; pintar(); });
     } else if(i===E.length){
-      $("tit").innerHTML = "¡Corrección terminada!";
+      $("tit").innerHTML = "Corrección terminada";
       const sig = siguienteAp();
-      lam.innerHTML = `<div class="final-act"><div class="gran">🎉</div><p>Habéis hecho y corregido los <b>${E.length} ejercicios de clase</b> ${ap._del}.</p>
+      lam.innerHTML = `<div class="final-act"><p>Habéis hecho y corregido los <b>${E.length} ejercicios de clase</b> ${ap._del}.</p>
         ${TEMA.info.notaClase?`<p class="nota-clase">${TEMA.info.notaClase}</p>`:""}
-        <div class="final-bot">${ap.casa?`<a class="pb paso-b" href="${url("casa")}">🏠 Tareas para casa</a>`:""}
-        <a class="pb" href="${url("proyectar")}">📘 Repasar la explicación</a>
-        ${sig?`<a class="pb prim" href="apuntes.html?ap=${sig.num}&modo=proyectar">Apartado ${sig.num} ▶</a>`:""}</div></div>`;
+        <div class="final-bot">${ap.casa?`<a class="pb paso-b" href="${url("casa")}">Tareas para casa</a>`:""}
+        <a class="pb" href="${url("proyectar")}">Repasar la explicación</a>
+        ${sig?`<a class="pb prim" href="apuntes.html?ap=${sig.num}&modo=proyectar">Apartado ${sig.num}</a>`:""}</div></div>`;
     } else {
       const e = E[i];
       $("tit").innerHTML = `Corrección · Ejercicio ${ap._pre}${i+1} ${nivel(e)}`;
-      lam.innerHTML = `<div class="enun-act paso oculto marca" data-g="${esc(GUIA_LEER)}">${tx(marcar(e.enun))}</div>
-        <div class="sol-act"><span class="etq">✅ Solución</span>
-          <ol class="pasos${e.lineal?" lineal":""}">${pasosHTML(e.pasos, true)}</ol>
-          ${e.res?`<div class="res paso oculto" data-g="${esc(GUIA_RES)}">${tx(e.res)}</div>`:""}</div>`;
+      lam.innerHTML = `${enunciado(e.enun, true, "enun-act", " oculto")}
+        <div class="sol-act"><ol class="pasos${lineal(e)}">${pasosHTML(e.pasos, true)}</ol>
+          ${resultado(e, " oculto")}</div>
+        ${e.clave ? claveHTML(tx(e.clave), true).replace('class="clave paso"','class="clave paso oculto"') : ""}`;
       prepArcos(lam, true);
       lam.querySelectorAll("svg.arcos").forEach(x=>x.classList.add("oculto"));
     }
     actualizar(); encajar(z, lam);
-    if(i>=0 && i<E.length) A.pantalla([], ocultos()[0]); else A.pantalla([], null);
+    callar();
   }
   function actualizar(){
     const corr = i>=0 && i<E.length, n = ocultos().length;
@@ -704,15 +645,16 @@ function clase(ap){
     $("sig").disabled = i===E.length;
     $("ant").disabled = i<0 && pg===0;
     const masPags = i<0 && pg<NP()-1;
-    $("sig").textContent = masPags ? "Siguientes ▶" : i<0 ? "✅ Empezar a corregir ▶" : i===E.length-1 ? "Terminar ▶" : "▶";
+    $("sig").innerHTML = masPags ? "Siguientes" : i<0 ? "Corregir" : i===E.length-1 ? "Terminar" : ic("sig");
+    $("piz").style.display = i===E.length ? "none" : "";
     $("sig").classList.toggle("ir-clase", i<0 && !masPags);
     $("todos").style.display = i<0 ? "none" : "";
     $("tam").style.display = i<0 && E.length>2 ? "" : "none";
-    $("tam").textContent = juntos ? "🔍 Más grandes" : "🔍 Todos juntos";
+    $("tam").textContent = juntos ? "Más grandes" : "Todos juntos";
     $("paso").style.display = corr ? "" : "none";
     $("verTodo").style.display = (corr && n) ? "" : "none";
     $("paso").disabled = n===0;
-    $("paso").textContent = n ? "👣 Siguiente paso" : "✓ Corregido";
+    $("paso").textContent = n ? "Siguiente paso" : "Corregido";
   }
   function verPaso(){
     const p = ocultos()[0]; if(!p) return false;
@@ -720,24 +662,32 @@ function clase(ap){
     // los elementos con el mismo número de orden salen a la vez (el paso escrito y su dibujo)
     const grupo = p.dataset.o!==undefined ? ocultos().filter(q=>q.dataset.o===p.dataset.o) : [p];
     grupo.forEach(q=>{ q.classList.remove("oculto"); q.classList.add("nuevo"); if(q.tagName==="LI") q.classList.add("actual"); });
-    actualizar(); A.paso(ocultos()[0]); return true;
+    actualizar(); return true;
   }
-  function verTodo(){ lam.querySelectorAll(".actual").forEach(x=>x.classList.remove("actual")); ocultos().forEach(p=>p.classList.remove("oculto")); actualizar(); A.cerrar(); }
+  function verTodo(){ lam.querySelectorAll(".actual").forEach(x=>x.classList.remove("actual")); ocultos().forEach(p=>p.classList.remove("oculto")); actualizar(); }
   const sig = ()=>{ if(i<0 && pg<NP()-1){ pg++; pintar(); } else if(i<E.length){ i++; pintar(); } },
         ant = ()=>{ if(i<0){ if(pg>0){ pg--; pintar(); } } else { i--; if(i<0) pg=NP()-1; pintar(); } };
   $("sig").onclick = sig; $("ant").onclick = ant; $("paso").onclick = verPaso; $("verTodo").onclick = verTodo;
   $("todos").onclick = ()=>{ i=-1; pg=0; pintar(); };
   $("tam").onclick = ()=>{ juntos=!juntos; pg=0; try{ localStorage.setItem("clase-juntos", juntos?"1":"0"); }catch(err){} pintar(); };
   $("fs").onclick = pantallaCompleta;
+  // pizarra en blanco con el enunciado: se pasa de un ejercicio a otro sin salir y cada uno guarda lo escrito
+  function pizarraDe(k){
+    TEMA.pizarra.abrir({id:`${AP}-c${k}`, tit:`Ejercicio ${ap._pre}${k+1} de ${E.length}`, enun:tx(E[k].enun),
+      ant: k>0 ? ()=>pizarraDe(k-1) : null, sig: k<E.length-1 ? ()=>pizarraDe(k+1) : null,
+      corregir: ()=>{ if(i!==k){ i = k; pintar(); } }});
+  }
+  const abrirPizarra = ()=>pizarraDe(i<0 ? pg*POR() : Math.min(i, E.length-1));
+  $("piz").onclick = abrirPizarra;
   document.addEventListener("keydown", e=>{
-    if(e.target.closest("input,textarea")) return;
+    if(TEMA.pizarra.abierta || e.target.closest("input,textarea")) return;
+    if(e.key==="w"||e.key==="W"){ abrirPizarra(); return; }
     if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); sig(); }
     else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); ant(); }
     else if(e.key===" "||e.key==="Enter"||e.key==="ArrowDown"){ e.preventDefault(); if(i<0||!verPaso()) sig(); }
     else if(e.key==="s"||e.key==="S"){ verTodo(); }
     else if(e.key==="t"||e.key==="T"){ playT(); }
     else if(e.key==="f"||e.key==="F"){ $("fs").click(); }
-    else if(e.key==="p"||e.key==="P"){ $("asis").click(); }
   });
   if(window.ResizeObserver) new ResizeObserver(()=>encajar(z, lam)).observe(z); else addEventListener("resize", ()=>encajar(z, lam));
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=>encajar(z, lam)); if(document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", ()=>encajar(z, lam)); } setTimeout(()=>encajar(z, lam), 800);
@@ -750,37 +700,40 @@ function casa(ap){
   document.body.className = "estudio casa";
   const rep = ap.num === "R";   // repaso para el control: una sola lista agrupada por apartados
   const bat = !!ap.bateria;     // batería para preparar el trabajo final (sin examen): por pasos del trabajo
-  const NIV = [["Básico","🟢 Ejercicios básicos"],["Consolidación","🔵 Para consolidar"],["Problema","🟠 Problemas"],["Para pensar","🔴 Para pensar más"]];
+  const NIV = [["Básico","Ejercicios básicos"],["Consolidación","Para consolidar"],["Problema","Problemas"],["Para pensar","Para pensar más"]];
   let h = `<header class="hero"><div class="wrap">
     <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${TEMA.info.tema}</a></nav>
-    <div class="kicker">${bat ? "Trabajo final" : rep ? "📋 Repaso para el control" : "🏠 Tareas para casa · "+ap._ap}</div>
+    <div class="kicker">${bat ? "Trabajo final" : rep ? "Repaso para el control" : "Tareas para casa · "+ap._ap}</div>
     <h1>${bat ? `Batería: ${E.length} ejercicios para preparar el trabajo` : rep ? `Los ${E.length} ejercicios de repaso` : ap._nt}</h1>
     <p class="lead">${bat ? "Van en el orden del trabajo: preparar, limpiar, tabla, gráficos, medidas y conclusiones. " : rep ? "De aquí salen los ejercicios del control: hazlos todos. " : ""}Hazlos en tu cuaderno y después comprueba. Si te atascas, abre la solución <b>paso a paso</b>: mira solo el primer paso e intenta seguir tú.</p>
-    <div class="est-cab"><a class="btn main" href="${url("estudiar")}">📘 Repasar la explicación</a><button class="btn" onclick="print()">🖨 Imprimir</button></div>
+    <div class="est-cab"><a class="btn main" href="${url("estudiar")}">Repasar la explicación</a><button class="btn" onclick="print()">Imprimir</button></div>
   </div></header><div class="wrap">`;
   let n = 0;
   // niveles propios (Reto, N1, 1 punto…) después de los habituales, en el orden en que aparecen
-  const propios = [...new Set(E.map(e=>e.nivel||"Básico"))].filter(k=>!NIV.some(x=>x[0]===k)).map(k=>[k,(rep||bat?"":"⭐ ")+k]);
+  const propios = [...new Set(E.map(e=>e.nivel||"Básico"))].filter(k=>!NIV.some(x=>x[0]===k)).map(k=>[k,k]);
   const unico = !E.some(e=>NIV.some(x=>x[0]===(e.nivel||"Básico"))) && ap.casa === undefined;
-  (unico ? [["*", "📝 Ejercicios"]] : NIV.concat(propios)).forEach(([k,t])=>{
+  (unico ? [["*", "Ejercicios"]] : NIV.concat(propios)).forEach(([k,t])=>{
     const L = k==="*" ? E : E.filter(e=>(e.nivel||"Básico")===k); if(!L.length) return;
     h += `<section class="est-sec"><h2>${t}</h2>` + L.map(e=>{ n++; return `<div class="tarea" id="t${n}">
       <div class="t-enun"><span class="t-num">${ap._pre}${n}</span><div>${tx(e.enun)}</div></div>
-      <div class="t-bot"><button class="btn t-paso" data-t="${n}">👣 Ver el primer paso</button><button class="btn t-todo" data-t="${n}">Ver toda la solución</button></div>
+      <div class="t-bot"><button class="btn t-paso" data-t="${n}">Ver el primer paso</button><button class="btn t-todo" data-t="${n}">Ver toda la solución</button><button class="btn t-pizb" data-t="${n}">${ic("lapiz")}Pizarra</button></div>
       <div class="t-sol" hidden><ol class="pasos">${pasosHTML(e.pasos, true)}</ol>${e.res?`<div class="res paso oculto">${tx(e.res)}</div>`:""}</div></div>`; }).join("") + `</section>`;
   });
-  h += camino(ap, "casa") + `</div><a class="arriba" href="#" aria-label="Volver arriba">↑</a>`;
+  h += camino(ap, "casa") + `</div><a class="arriba" href="#" aria-label="Volver arriba">${ic("arriba")}</a>`;
   document.body.innerHTML = h; prepArcos(document.body, false);
   document.addEventListener("click", ev=>{
+    const z = ev.target.closest(".t-pizb");
+    if(z){ TEMA.pizarra.abrir({id:`${AP}-t${z.dataset.t}`, tit:`Tarea ${ap._pre}${z.dataset.t}`, enun:document.querySelector(`#t${z.dataset.t} .t-enun>div`).innerHTML}); return; }
     const b = ev.target.closest(".t-paso,.t-todo"); if(!b) return;
     const t = document.getElementById("t"+b.dataset.t), box = t.querySelector(".t-sol"); box.hidden = false;
     const oc = [...box.querySelectorAll(".paso.oculto")];
     if(b.classList.contains("t-todo")) oc.forEach(p=>p.classList.remove("oculto")); else if(oc[0]) oc[0].classList.remove("oculto");
     const quedan = box.querySelectorAll(".paso.oculto").length;
-    t.querySelector(".t-paso").textContent = quedan ? `👣 Siguiente paso (${quedan})` : "✓ Solución completa";
+    t.querySelector(".t-paso").textContent = quedan ? `Siguiente paso (${quedan})` : "Solución completa";
     t.querySelector(".t-paso").disabled = !quedan; t.querySelector(".t-todo").style.display = quedan ? "" : "none";
   });
 }
 
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", cargar); else cargar();
+TEMA.ic = ic; TEMA.pantallaCompleta = pantallaCompleta;
 })();
