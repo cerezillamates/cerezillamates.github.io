@@ -52,6 +52,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .tc-texto ul,.tc-texto .tc-pasosf{margin:0 0 .7em;padding-left:1.15em}
 .tc-texto li{margin:.28em 0}
 .tc-texto .katex{font-size:1.08em}
+.tc-nw{white-space:nowrap}
 .tc-texto b{font-weight:700}
 .tc-formula{margin:.35em 0 .75em}.tc-formula .katex-display{margin:0;text-align:left}.tc-formula .katex-display>.katex{text-align:left;font-size:1.25em}
 .tc-ojo{border-left:4px solid var(--rojo);padding:.1em 0 .1em .7em;color:var(--tinta)}
@@ -139,3 +140,18 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
   body.tc{display:block;height:auto;overflow:visible}.tc-barra,.tc-indice,.tc-pie,.tc-tizas,.tc-imp{display:none!important}
   .tc-medio,.tc-escena{display:block}.tc-repaso{overflow:visible;padding:0;font-size:10.5pt}.tc-repaso article{break-inside:avoid;padding:10px 0}.tc-repaso .tc-graf{max-height:230px}.tc-repaso .con-graf{display:grid}
 }
+
+/* ---------- ejercicios de clase: cuatro a la vez ---------- */
+.tc-cuatro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:0 40px;min-height:calc(100% - 4px);grid-auto-rows:1fr}
+.tc-cuatro article{display:grid;grid-template-columns:2.3em minmax(0,1fr);grid-gap:0 10px;align-content:start;padding:14px 0;border-top:1px solid var(--linea);font-size:1.02em;line-height:1.42}
+.tc-cuatro article:nth-child(-n+2){border-top:0;padding-top:2px}
+.tc-cuatro article.cg{grid-template-columns:2.3em minmax(0,1fr) minmax(0,1.25fr)}
+.tc-cuatro .tc-num{display:flex;align-items:center;justify-content:center;width:2em;height:2em;border:2px solid var(--azul);border-radius:50%;color:var(--azul);font:700 1em var(--f-titulo);text-decoration:none}
+.tc-cuatro .tc-num:hover{background:var(--azul);color:#fff}
+.tc-cuatro ol{list-style:none;margin:.2em 0 0;padding:0}
+.tc-cuatro .tc-graf{max-height:calc(var(--rh,600px)*.435)}
+.v-cuatro:not(.con-indice) .tc-indice{display:none}
+.tc-cuatro .tc-varias{grid-gap:6px}
+.tc-cuatro .tc-tabla{font-size:.86em;margin:.3em 0 .4em}
+.tc-que .tc-vuelve{margin-left:1.4em}
+@media (max-width:820px){.tc-cuatro{display:block}.tc-cuatro article.cg{grid-template-columns:2.3em minmax(0,1fr)}.tc-cuatro .cg .tc-fig,.tc-cuatro .cg .tc-varias{grid-column:1/-1}.tc-cuatro .tc-graf{max-height:none}}

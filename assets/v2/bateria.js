@@ -7,7 +7,8 @@
    · No se guarda nada fuera del navegador (localStorage, para no perder lo hecho si se recarga).
    Datos: contenido/ap21.js → TEMA.registrar({ test:[ {sec, q, opciones?, ok?, sol?, tol?, unidad?, retro?, pista, pista2?, explic} ] }) */
 (function(){
-const info = TEMA.info, CLAVE = "bateria-" + info.curso;
+const info = TEMA.info, B = info.bateria || null;   // B: batería de otro tema {k, h1, intro, pista}; sin B, la de Estadística de siempre
+const AMBITO = info.curso + (B ? "|" + info.tema : ""), CLAVE = "bateria-" + AMBITO;
 const SAL = "cerezo-mates-2026";
 let T = null;
 TEMA.registrar = ap => { T = ap; };
@@ -21,7 +22,7 @@ const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""
 function fnv(s){ let h = 0x811c9dc5; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
 const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function codigo(nombre, cuartos){
-  let h = fnv(`${SAL}|${info.curso}|${norm(nombre)}|${cuartos}`), c = "";
+  let h = fnv(`${SAL}|${AMBITO}|${norm(nombre)}|${cuartos}`), c = "";
   for(let k=0;k<6;k++){ c += ALF[h % 32]; h = Math.floor(h/32) ^ fnv(c+SAL); h >>>= 0; }
   return c.slice(0,3) + "-" + c.slice(3);
 }
@@ -53,9 +54,9 @@ function inicio(){
   enCurso = false;
   const prev = lee(), salio = !!(prev && (prev.salio || (prev.i>0 && prev.i<T.test.length)));
   pinta(`<section class="bt-card">
-    <p class="bt-k">${info.curso} · ${info.tema} · Trabajo final</p>
-    <h1>Batería: ${T.test.length} preguntas para preparar el trabajo</h1>
-    <p>Van en el orden del trabajo. Si fallas, lee la pista y vuelve a intentarlo. Si no la sabes, pulsa «No la sé, sigo».</p>
+    <p class="bt-k">${info.curso} · ${info.tema} · ${B ? B.k : "Trabajo final"}</p>
+    <h1>Batería: ${T.test.length} preguntas para preparar ${B ? "el control" : "el trabajo"}</h1>
+    <p>Van en el orden del ${B ? "tema. Ten a mano papel, bolígrafo y calculadora" : "trabajo"}. Si fallas, lee la pista y vuelve a intentarlo. Si no la sabes, pulsa «No la sé, sigo».</p>
     <p><b>Puntos:</b> 0,5 si aciertas a la primera, 0,25 a la segunda y 0 si la aciertas después o la saltas. Al final tendrás tu nota sobre 10 y un <b>código</b> para pegar en la tarea de Moodle.</p>
     <p class="bt-regla"><b>No salgas de esta pantalla.</b> Si cambias de pestaña, de ventana o de aplicación, o recargas la página, la batería empieza de nuevo desde la pregunta 1.</p>
     <label class="bt-l">Nombre y apellidos <input id="nom" autocomplete="name" value="${prev&&prev.nombre?esc(prev.nombre):""}"></label>
@@ -70,6 +71,8 @@ function inicio(){
 }
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+/* en los temas nuevos las opciones salen en distinto orden cada vez */
+function orden(p){ const r = p.opciones.map((_,k)=>k); if(B) for(let k=r.length-1;k>0;k--){ const j = Math.floor(Math.random()*(k+1)); [r[k],r[j]] = [r[j],r[k]]; } return r; }
 function pregunta(){
   while(E.i < T.test.length && E.hecho[E.i]) E.i++;   // si recargó después de acertar
   if(E.i >= T.test.length){ guarda(); final(); return; }
@@ -77,7 +80,7 @@ function pregunta(){
   const total = E.cuartos.reduce((a,b)=>a+b,0);
   enCurso = true;
   const campo = p.opciones
-    ? `<div class="bt-ops">${p.opciones.map((o,k)=>`<button class="bt-op" data-k="${k}">${tx(o)}</button>`).join("")}</div>`
+    ? `<div class="bt-ops">${orden(p).map(k=>`<button class="bt-op" data-k="${k}">${tx(p.opciones[k])}</button>`).join("")}</div>`
     : `<div class="bt-num"><input id="r" inputmode="decimal" autocomplete="off" placeholder="tu resultado">${p.unidad?`<span>${p.unidad}</span>`:""}<button class="bt-b main" id="comp">Comprobar</button></div>`;
   pinta(`<section class="bt-card">
     <div class="bt-cab"><span class="bt-sec">${p.sec}</span><span class="bt-cont">Pregunta ${i+1} de ${N} · llevas ${notaTxt(total)} puntos</span></div>
@@ -91,7 +94,7 @@ function pregunta(){
   if(p.opciones) raiz.querySelectorAll(".bt-op").forEach(b=>b.onclick = () => responde(+b.dataset.k === p.ok, +b.dataset.k, b));
   else {
     const r = document.getElementById("r"); r.focus();
-    const comp = () => { const v = parseFloat(r.value.replace(/\s/g,"").replace(",", ".")); if(isNaN(v)){ fb("aviso","Escribe un número (con coma para los decimales)."); return; }
+    const comp = () => { const v = parseFloat(r.value.replace(/\s/g,"").replace(",", ".").replace("−","-")); if(isNaN(v)){ fb("aviso","Escribe un número (con coma para los decimales)."); return; }
       responde(Math.abs(v - p.sol) <= (p.tol!=null ? p.tol : 0.01), null, null); };
     document.getElementById("comp").onclick = comp; r.addEventListener("keydown", e=>{ if(e.key==="Enter") comp(); });
   }
@@ -177,6 +180,11 @@ function activaVerificador(){
 }
 
 /* ---------- arranque ---------- */
+if(TEMA.test){   // batería de un tema nuevo: las preguntas ya están en la página
+  T = {test:TEMA.test};
+  ["copy","cut","contextmenu","dragstart"].forEach(t=>document.addEventListener(t, e=>{ if(enCurso) e.preventDefault(); }));
+  inicio(); return;
+}
 const sc = document.createElement("script"); sc.src = "contenido/ap21.js?v=" + (window.VBAT||"1");
 sc.onload = () => { if(!T || !T.test){ pinta("<p>No se ha podido cargar la batería.</p>"); return; } inicio(); };
 document.head.appendChild(sc);
