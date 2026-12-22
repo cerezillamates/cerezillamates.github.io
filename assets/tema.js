@@ -389,7 +389,8 @@ function tamLetra(z, lam, max){
   };
   const ol = lam.querySelector(".pasos.lineal"), li = ol ? [...ol.children] : [];
   if(ol){ ol.classList.remove("en-dos","con-fig","fig-izq"); li.forEach(x=>x.classList.remove("p-fig")); }
-  lam.querySelectorAll(".pasos.una").forEach(x=>x.classList.remove("una"));
+  const suelta = () => lam.querySelectorAll("[data-enc]").forEach(k=>{ k.style.fontSize = ""; delete k.dataset.enc; });
+  lam.querySelectorAll(".pasos.una").forEach(x=>x.classList.remove("una")); suelta();
   let f = mejor();
   if(li.length > 2 && z.clientWidth >= 900 && f < max*.7){
     const svg = li.filter(x=>[...x.querySelectorAll("svg")].some(s=>!s.closest(".katex"))), fig = svg.length ? svg : li.filter(x=>x.querySelector("table"));
@@ -403,7 +404,7 @@ function tamLetra(z, lam, max){
   encogeFormulas(lam);
   // si en dos columnas una fórmula queda muy pequeña, mejor una sola columna
   const dos = lam.querySelector(".pasos:not(.lineal):not(.una)");
-  if(dos && z.clientWidth >= 900 && [...dos.querySelectorAll("[data-enc]")].some(k=>k.dataset.enc < .7)){ dos.classList.add("una"); cabe(mejor()); encogeFormulas(lam); }
+  if(dos && z.clientWidth >= 900 && [...dos.querySelectorAll("[data-enc]")].some(k=>k.dataset.enc < .7)){ dos.classList.add("una"); suelta(); cabe(mejor()); encogeFormulas(lam); }
 }
 /* Una fórmula más ancha que su hueco (móvil) no se parte ni se corta: se hace un poco más pequeña */
 function encogeFormulas(raiz){
