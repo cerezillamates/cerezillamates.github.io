@@ -34,7 +34,7 @@ const CAJAS = {def:"Definición", prop:"Propiedad", aviso:"Cuidado", nota:"Fíja
 /* Iconos de línea (heredan el color del botón) */
 const ICO = {ant:"M15 5l-7 7 7 7", sig:"M9 5l7 7-7 7", x:"M6 6l12 12M18 6L6 18", full:"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", menu:"M4 7h16M4 12h16M4 17h10",
   lapiz:"M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3", voz:"M4 10v4h4l5 4V6L8 10H4zM16 9.5a3.5 3.5 0 010 5M18.5 7a7 7 0 010 10", play:"M8 5l11 7-11 7z", pausa:"M8 5v14M16 5v14", otra:"M5 12a7 7 0 107-7H7M10 2L7 5l3 3",
-  arriba:"M12 19V5M6 11l6-6 6 6", menos:"M6 12h12", mas:"M6 12h12M12 6v12"};
+  ficha:"M4 6h16v13H4zM4 10h16M8 14h8", arriba:"M12 19V5M6 11l6-6 6 6", menos:"M6 12h12", mas:"M6 12h12M12 6v12"};
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 function bloque(b, modo){
   if(typeof b === "string") return `<p>${tx(b)}</p>`;
@@ -46,6 +46,7 @@ function bloque(b, modo){
   if(b.lista)   return `<ul class="lista">${b.lista.map(l=>`<li>${tx(l)}</li>`).join("")}</ul>`;
   if(b.cols)    return `<div class="cols${b.cols2?" cols-32":""}">${b.cols.map(c=>`<div>${[].concat(c).map(x=>bloque(x,modo)).join("")}</div>`).join("")}</div>`;
   if(b.ej)      return ejemplo(b.ej, modo);
+  if(b.ficha)   return fichaHTML(b.ficha);
   if(b.comp)    return modo==="estudiar" ? comprueba(b.comp) : "";
   for(const k in CAJAS){
     if(b[k] !== undefined){
@@ -69,6 +70,41 @@ function resultado(e, oculto){
   const u = String(pT((e.pasos||[]).slice(-1)[0]) || ""), f = e.res.match(/^\$([^$]+)\$$/);
   if(f && u.endsWith(f[1]+"$")) return "";
   return `<div class="res paso${oculto}">${tx(cortarFlechas(e.res))}</div>`;
+}
+/* ---------- Ficha de resumen (fichas.js de cada tema): mapa con la pregunta, las ramas, los pasos y el aviso.
+   {t:título, ini:pregunta, r:[[cabecera, texto], …], p:[pasos], ojo:aviso, svg:dibujo, dos:ramas en dos filas} ---------- */
+function fichaHTML(f){
+  const r = f.r || [], n = r.length;
+  return `<div class="ficha"><div class="fi-t">${tx(f.t)}</div><div class="fi-c">
+    ${f.ini ? `<div class="fi-ini"><span>${tx(f.ini)}</span></div>` : ""}
+    ${n ? `<div class="fi-r${f.dos?" dos":f.ini?" con":""}">${r.map(x=>`<div class="fi-k"><b>${tx(x[0])}</b><div>${tx(x[1])}</div></div>`).join("")}</div>` : ""}
+    ${f.svg || ""}
+    ${f.p ? `<ol class="fi-p">${f.p.map(x=>`<li><span>${tx(x)}</span></li>`).join("")}</ol>` : ""}
+    ${f.ojo ? `<div class="fi-o">${tx(f.ojo)}</div>` : ""}</div></div>`;
+}
+// Las fichas van al final de la explicación, justo antes de los ejercicios de clase, y sustituyen al antiguo resumen
+function ponerFichas(ap){
+  const F = [].concat((window.FICHAS||{})[ap.num] || []), C = (window.CLAVES||{})[ap.num] || [];
+  (ap.clase||[]).forEach((e,k)=>{ if(C[k]) e.clave = C[k]; });
+  ap.fichas = F;
+  if(!F.length) return;
+  const comp = [];
+  ap.laminas = ap.laminas.filter(l=>{
+    if(l.portada || !/Resumen/.test(l.titulo||"")) return true;
+    l.cuerpo.forEach(b=>{ if(b && (b.estudio || b.comp)) comp.push(b); });
+    return false;
+  });
+  F.forEach((f,k)=>ap.laminas.push({titulo: F.length>1 ? `Ficha de resumen ${k+1} de ${F.length}` : "Ficha de resumen", esFicha:true, cuerpo:[{ficha:f}].concat(k===F.length-1 ? comp : [])}));
+}
+function verFichas(ap){
+  if(document.querySelector(".fi-velo")) return;
+  const v = document.createElement("div"); v.className = "fi-velo"; v.setAttribute("role","dialog"); v.setAttribute("aria-label","Ficha de resumen");
+  v.innerHTML = `<button class="pb ico fi-x" type="button" aria-label="Cerrar la ficha">${ic("x")}</button><div class="fi-l">${ap.fichas.map(fichaHTML).join("")}</div>`;
+  const fuera = ()=>{ v.remove(); document.removeEventListener("keydown", tecla, true); };
+  const tecla = e=>{ e.stopPropagation(); if(e.key==="Escape" || e.key==="r" || e.key==="R"){ e.preventDefault(); fuera(); } };
+  v.addEventListener("click", e=>{ if(e.target===v || e.target.closest(".fi-x") || e.target.classList.contains("fi-l")) fuera(); });
+  document.addEventListener("keydown", tecla, true);
+  document.body.appendChild(v); v.querySelector(".fi-x").focus();
 }
 const lineal = e => (e.lineal !== undefined ? e.lineal : TEMA.info.lineal) ? " lineal" : "";
 const esc = t => String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -265,7 +301,7 @@ let AP = (qs.get("ap") || "1").replace(/[^0-9.]/g, "") || "1";
 (function(){ const L = (TEMA.info && TEMA.info.apartados) || [];
   if(!L.some(a=>String(a.num)===AP) && L.some(a=>String(a.num)===AP+".1")) AP = AP + ".1"; })();
 const MODO = ["proyectar","estudiar","clase","casa"].includes(qs.get("modo")) ? qs.get("modo") : (window.PAGINA || "estudiar");
-TEMA.registrar = function(ap){ TEMA.ap = ap; arrancar(); };
+TEMA.registrar = function(ap){ TEMA.ap = ap; ponerFichas(ap); arrancar(); };
 function cargar(){
   const s = document.createElement("script");
   s.src = `contenido/ap${AP}.js?v=${(document.querySelector('script[src*="tema.js"]')||{src:""}).src.split("v=")[1]||""}`;
@@ -588,6 +624,7 @@ function clase(ap){
       <button class="pb paso-b" id="paso">Siguiente paso</button>
       <button class="pb ico" id="sig" aria-label="Siguiente">${ic("sig")}</button>
       <span class="sep"></span>
+      ${ap.fichas.length?`<button class="pb" id="ficha" title="Ficha de resumen (R)">${ic("ficha")}Ficha</button>`:""}
       <button class="pb" id="piz" title="Pizarra en blanco con el enunciado (W)">${ic("lapiz")}Pizarra</button>
       <button class="pb ico" id="fs" aria-label="Pantalla completa" title="Pantalla completa (F)">${ic("full")}</button>
     </div></div>`;
@@ -680,9 +717,11 @@ function clase(ap){
   }
   const abrirPizarra = ()=>pizarraDe(i<0 ? pg*POR() : Math.min(i, E.length-1));
   $("piz").onclick = abrirPizarra;
+  if($("ficha")) $("ficha").onclick = ()=>verFichas(ap);
   document.addEventListener("keydown", e=>{
     if(TEMA.pizarra.abierta || e.target.closest("input,textarea")) return;
     if(e.key==="w"||e.key==="W"){ abrirPizarra(); return; }
+    if((e.key==="r"||e.key==="R") && ap.fichas.length){ verFichas(ap); return; }
     if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); sig(); }
     else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); ant(); }
     else if(e.key===" "||e.key==="Enter"||e.key==="ArrowDown"){ e.preventDefault(); if(i<0||!verPaso()) sig(); }
@@ -707,7 +746,7 @@ function casa(ap){
     <div class="kicker">${bat ? "Trabajo final" : rep ? "Repaso para el control" : "Tareas para casa · "+ap._ap}</div>
     <h1>${bat ? `Batería: ${E.length} ejercicios para preparar el trabajo` : rep ? `Los ${E.length} ejercicios de repaso` : ap._nt}</h1>
     <p class="lead">${bat ? "Van en el orden del trabajo: preparar, limpiar, tabla, gráficos, medidas y conclusiones. " : rep ? "De aquí salen los ejercicios del control: hazlos todos. " : ""}Hazlos en tu cuaderno y después comprueba. Si te atascas, abre la solución <b>paso a paso</b>: mira solo el primer paso e intenta seguir tú.</p>
-    <div class="est-cab"><a class="btn main" href="${url("estudiar")}">Repasar la explicación</a><button class="btn" onclick="print()">Imprimir</button></div>
+    <div class="est-cab"><a class="btn main" href="${url("estudiar")}">Repasar la explicación</a>${ap.fichas.length?`<button class="btn" id="ficha">Ficha de resumen</button>`:""}<button class="btn" onclick="print()">Imprimir</button></div>
   </div></header><div class="wrap">`;
   let n = 0;
   // niveles propios (Reto, N1, 1 punto…) después de los habituales, en el orden en que aparecen
@@ -722,6 +761,7 @@ function casa(ap){
   });
   h += camino(ap, "casa") + `</div><a class="arriba" href="#" aria-label="Volver arriba">${ic("arriba")}</a>`;
   document.body.innerHTML = h; prepArcos(document.body, false);
+  if(ap.fichas.length) document.getElementById("ficha").onclick = ()=>verFichas(ap);
   document.addEventListener("click", ev=>{
     const z = ev.target.closest(".t-pizb");
     if(z){ TEMA.pizarra.abrir({id:`${AP}-t${z.dataset.t}`, tit:`Tarea ${ap._pre}${z.dataset.t}`, enun:document.querySelector(`#t${z.dataset.t} .t-enun>div`).innerHTML}); return; }

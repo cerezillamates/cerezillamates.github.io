@@ -277,3 +277,48 @@ body.ix{background:#fff}
 .divi .co{vertical-align:top;text-align:left;padding:.1em .6em 0 .5em}
 .nw{white-space:nowrap;padding-right:.1em}
 .pasos .katex:has(.mfrac),.res .katex:has(.mfrac){padding:.14em 0 .16em}
+
+/* ---------- Fichas de resumen: la misma cartulina rayada que en Bachillerato, en azul ---------- */
+.ficha{--fl:#b9c4e8;background:#fffefb;border:1px solid var(--line);border-top:.42em solid var(--ind);border-radius:.5em;padding:.45em .9em .75em;margin:0 auto;font-size:.8em;line-height:1.38;
+  background-image:repeating-linear-gradient(transparent 0 1.72em,#eef2fa 1.72em calc(1.72em + 1px))}
+.fi-t{font-family:var(--f-m);font-weight:700;font-size:1.65em;line-height:1.15;color:var(--ind);border-bottom:2px solid #e35b61;padding-bottom:.08em;margin-bottom:.4em}
+.fi-ini{text-align:center}
+.fi-ini>span{display:inline-block;background:var(--ink);color:#fff;font-family:var(--f-d);font-weight:700;border-radius:2em;padding:.28em 1.1em}
+.fi-ini::after{content:"";display:block;width:2px;height:.7em;margin:0 auto;background:var(--fl)}
+.fi-r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.7em}
+.fi-r:not(.con){margin-top:.2em}
+.fi-r.dos{grid-auto-flow:row;grid-template-columns:1fr 1fr;margin-top:0}
+.fi-k{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--fl);border-radius:.5em;background:#fff;text-align:center}
+.fi-r.con .fi-k{margin-top:.75em}
+.fi-r.con .fi-k::before{content:"";position:absolute;left:50%;top:-.8em;height:.75em;border-left:2px solid var(--fl)}
+.fi-r.con .fi-k::after{content:"";position:absolute;top:-.8em;left:-.4em;right:-.4em;border-top:2px solid var(--fl)}
+.fi-r.con .fi-k:first-child::after{left:50%}
+.fi-r.con .fi-k:last-child::after{right:50%}
+.fi-r.con .fi-k:only-child::after{display:none}
+.fi-k>b{display:block;background:var(--ind-bg);color:var(--ind);font-family:var(--f-d);font-weight:700;line-height:1.25;padding:.32em .5em;border-radius:.42em .42em 0 0}
+.fi-k>div{padding:.42em .55em .5em;margin:auto 0}
+.fi-k .katex{font-size:1.08em}
+.fi-k small{color:var(--muted);font-size:.86em}
+.fi-r+.fi-p,.ficha .fig+.fi-p{margin-top:.7em}
+.fi-p{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.55em 1.5em;counter-reset:fp}
+.fi-p li{counter-increment:fp;position:relative;display:flex;gap:.5em;align-items:center;background:#fff;border:1.5px solid var(--fl);border-radius:.5em;padding:.4em .6em;margin:0}
+.fi-p li::before{content:counter(fp);flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--ind);color:#fff;font:700 .86em/1.5em var(--f-d);text-align:center}
+.fi-p li:not(:last-child)::after{content:"";position:absolute;right:-1.12em;top:50%;width:.5em;height:.5em;border:solid var(--ind);border-width:2.5px 2.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+.fi-o{margin-top:.6em;font-family:var(--f-m);font-weight:700;font-size:1.32em;line-height:1.2;color:var(--rose);text-align:center}
+.fi-o .katex{font-size:.86em}
+.fi-velo{position:fixed;inset:0;z-index:90;background:rgba(18,21,28,.55);overflow:auto;padding:min(5vh,40px) 16px}
+.fi-l{max-width:1080px;margin:0 auto;display:grid;gap:18px;font-size:clamp(17px,1.9vw,26px)}
+.fi-velo .fi-x{position:fixed;top:12px;right:12px;z-index:2}
+.estudio .ficha{font-size:.98rem;margin:14px 0}
+@media (max-width:700px){
+  .ficha{padding:.4em .7em .7em}
+  .fi-r,.fi-r.dos{grid-auto-flow:row;grid-template-columns:none;gap:.5em}
+  .fi-r.con .fi-k{margin-top:0}
+  .fi-r.con .fi-k::before,.fi-r.con .fi-k::after{display:none}
+  .fi-p{grid-auto-flow:row;gap:.9em}
+  .fi-p li:not(:last-child)::after{right:auto;left:1.05em;top:auto;bottom:-.62em;transform:rotate(135deg)}
+}
+@media print{.ficha{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.lamina .ficha,html.compacto .lamina .ficha{font-size:.94em;border:1px solid var(--line);border-top:.42em solid var(--ind)!important}
+.ficha .katex-html>.base{margin-top:.14em;margin-bottom:.14em} /* aire entre renglones con fracciones */

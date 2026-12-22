@@ -1,0 +1,47 @@
+/* Fichas de resumen de cada apartado: salen al final de la explicación, antes de los ejercicios de clase,
+   y con el botón «Ficha» mientras se hacen los ejercicios y las tareas.
+   {t:título, ini:pregunta, r:[[cabecera, texto], …], p:[pasos], ojo:aviso} */
+(function(){
+const R = String.raw;
+window.FICHAS = {
+1: [{t:"Lenguaje algebraico", ini:"¿Qué dice la frase?",
+  r:[["El doble de un número", R`$2x$`], ["Un número más 5", R`$x + 5$`], ["El cuadrado de un número", R`$x^2$`], ["La mitad de un número", R`$\dfrac{x}{2}$`], ["El número siguiente", R`$x + 1$`]],
+  p:["Elijo qué es la <b>x</b>.", "Traduzco en el <b>orden</b> de las operaciones.", "Compruebo con un <b>número</b>."],
+  ojo:R`El doble de $x + 3$ lleva paréntesis: $2(x + 3)$`}],
+2: [{t:"Operar con monomios", ini:"¿Qué operación hago?",
+  r:[["Sumar o restar", R`Solo si son <b>semejantes</b><br>$5x^2 + 3x^2 = 8x^2$`], ["Multiplicar", R`Los exponentes se <b>suman</b><br>$3x^2 \cdot 5x = 15x^3$`], ["Dividir", R`Los exponentes se <b>restan</b><br>$\dfrac{12x^5}{4x^2} = 3x^3$`]],
+  ojo:R`Si no se ve el número, es un 1: $x = 1x^1$`}],
+3: [{t:"Operar con polinomios", ini:"¿Qué operación hago?",
+  r:[["Sumar", "Junto los términos semejantes."], ["Restar", R`Cambio <b>todos</b> los signos del segundo.`], ["Número por polinomio", R`$2(x + 5) = 2x + 10$`], ["Polinomio por polinomio", "Todos por todos y después junto."]],
+  p:["Productos.", "Quito paréntesis.", "Junto semejantes."],
+  ojo:R`El menos cambia todos los signos: $-(x^2 - 3x + 1) = -x^2 + 3x - 1$`}],
+4: [{t:"Identidades notables", ini:"¿Qué tengo?",
+  r:[["Suma al cuadrado", R`$(a + b)^2 = a^2 + 2ab + b^2$`], ["Resta al cuadrado", R`$(a - b)^2 = a^2 - 2ab + b^2$`], ["Suma por diferencia", R`$(a + b)(a - b) = a^2 - b^2$`]],
+  ojo:R`$(x + 3)^2$ no es $x^2 + 9$: falta el doble, $6x$`},
+  {t:"Descomponer en factores", p:[R`¿Hay algo que se repite en todos? <b>Factor común</b>:<br>$3x^2 + 6x = 3x(x + 2)$`, R`¿Lo que queda es una <b>identidad</b>?<br>$x^2 - 9 = (x + 3)(x - 3)$`, R`Si es una fracción, <b>simplifico</b> lo que multiplica a todo.`],
+  ojo:"Los sumandos no se tachan"}],
+5: [{t:"Ecuaciones de primer grado", p:["Quito <b>paréntesis</b>.", R`Las <b>x</b> a un lado y los <b>números</b> al otro.`, "Junto.", "Despejo.", "Compruebo."]},
+  {t:"Pasar de un miembro a otro", ini:"¿Cómo está ese número?",
+  r:[["Sumando", "pasa restando"], ["Restando", "pasa sumando"], ["Multiplicando", "pasa dividiendo, con su signo"], ["Dividiendo", "pasa multiplicando"]],
+  ojo:R`Si se van las x: $0 = 5$, no hay solución. $0 = 0$, valen todos los números.`}],
+6: [{t:"Ecuaciones con denominadores", p:["Calculo el <b>m.c.m.</b>", "Multiplico <b>todos</b> los términos por él.", "Quito paréntesis.", "Junto, despejo y compruebo."],
+  r:[["Un menos delante de la fracción", R`$-\dfrac{x - 6}{7}$ por 35 es $-5(x - 6)$<br>$-5x + 30$`], ["Un término sin denominador", R`También se multiplica:<br>$1$ por 35 es $35$`]],
+  ojo:"El numerador, siempre entre paréntesis"}],
+7: [{t:"Problemas con ecuaciones", p:["<b>Leo</b> y escribo qué es la x.", "Escribo lo demás <b>con la x</b>.", "Planteo la ecuación y la <b>resuelvo</b>.", "<b>Compruebo</b> y contesto con una frase."]},
+  {t:"¿De qué trata el problema?", ini:"¿Qué escribo con la x?",
+  r:[["Números y dinero", "Llamo x al más pequeño. <b>Es</b> se escribe ="], ["Edades", R`Dentro de 5 años: $+5$ a <b>todos</b>`], ["Geometría", "Dibujo la figura y pongo las medidas"], ["Fracciones de un total", "Partes + lo que queda = total"]],
+  ojo:"Hallar la x no siempre es contestar: vuelve a leer la pregunta"}],
+8: [{t:"Ecuaciones de segundo grado", ini:R`$ax^2 + bx + c = 0$. ¿Qué falta?`,
+  r:[[R`Falta la $x$`, R`Despejo y hago la raíz con $\pm$<br>$x^2 = 49 \;$, $\; x = \pm 7$`], ["Falta el número", R`Factor común<br>$x(x - 6) = 0 \;$, $\; x = 0$ o $x = 6$`], ["No falta nada", R`$x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$`]],
+  ojo:"Antes de la fórmula, ordena e iguala a 0"},
+  {t:"¿Cuántas soluciones tiene?", ini:R`Miro $\;b^2 - 4ac$`,
+  r:[["Positivo", "Dos soluciones"], ["Cero", "Una solución"], ["Negativo", "No tiene solución"]]}],
+9: [{t:"Resolver un sistema", ini:"¿Cómo son los coeficientes?",
+  r:[["Una letra con 1 o −1", "<b>Sustitución</b><br>La despejo y la sustituyo en la otra ecuación."], ["La misma letra es fácil de despejar en las dos", "<b>Igualación</b><br>La despejo en las dos e igualo."], ["Una letra con coeficientes iguales u opuestos", "<b>Reducción</b><br>Sumo o resto las ecuaciones."]],
+  ojo:"La solución son dos números, x e y, y cumplen las dos ecuaciones"}],
+10: [{t:"Problemas con sistemas", p:["Escribo qué es la <b>x</b> y qué es la <b>y</b>.", "Una <b>ecuación</b> con cada dato.", "<b>Resuelvo</b> el sistema.", "<b>Compruebo</b> y contesto con una frase."]},
+  {t:"¿De dónde salen las dos ecuaciones?", ini:"¿De qué trata?",
+  r:[["Animales, monedas, vehículos", "Cuántos hay<br>Patas, euros o ruedas"], ["Compras", "Cada compra es una ecuación"], ["Edades", "Ahora<br>Dentro de unos años"], ["Mezclas", "Litros o kilos<br>Dinero"]],
+  ojo:"En la misma ecuación no se mezclan unidades"}]
+};
+})();
