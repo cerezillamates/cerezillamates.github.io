@@ -231,7 +231,7 @@ function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
     window.PAU ? null : script("pau/datos.js?v=20261222d")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261222b").catch(() => null));
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261222c").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -1004,7 +1004,8 @@ function monta(){
            y cada paso distinto en la solución (campo ps del banco, por página: se ha comparado solución a solución).
            Tres trozos, la ecuación de 2.º grado y lo de páginas anteriores no cambian el método: no cuentan. */
         const rasgo = e => [...new Set(familia(e).filter(x => x !== "a trozos" || !fam2.has(x)).concat(propias(e), e.dt || [], funcion(e).includes("con contexto") ? ["con contexto"] : [], pasosClave(e).filter(x => x === "descartar soluciones"), e.gr ? ["pide la gráfica"] : [], trampaAqui(e) ? ["trampa " + e.n] : [], e.c === "Andalucía" ? ["Andalucía"] : [], e.ps && e.ps[pagina] ? ["paso: " + e.ps[pagina]] : []))];
-        tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
+        /* los difíciles (Repaso para el 10) también se hacen en clase: cada trampa es un tipo distinto */
+        if(noEntra(t.s) || noEsteAno(t.s)) tipos.filter(e => e._prio === 4).forEach(e => { tipos.splice(tipos.indexOf(e), 1); difCasa.push(e); });
         /* lo ya hecho en otro apartado no se repite en la tarjeta */
         const nYa = new Set(ya.map(e => e.n)); tipos.filter(e => nYa.has(e.n)).forEach(e => tipos.splice(tipos.indexOf(e), 1));
         const num = tipos.filter(e => typeof e.n === "number"), cand = num.concat(resto, difCasa.filter(e => !num.includes(e))).filter(e => !nYa.has(e.n));
@@ -1027,7 +1028,8 @@ function monta(){
           if(mejor){ quedan.splice(quedan.indexOf(e), 1, mejor); libres.splice(libres.indexOf(mejor), 1, e); } });
         libres.forEach(e => { let r = null, m = -1; quedan.forEach(q => { const p = parecido(q, e); if(p > m){ m = p; r = q; } }); e._como = r; sobranClase.push(e);
           if(tipos.includes(e)) tipos.splice(tipos.indexOf(e), 1); });
-        quedan.filter(e => !tipos.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => casaBase.push(e));
+        /* lo que traía algo distinto y antes iba a casa también se hace en clase: no se puede quedar ningún tipo sin ver */
+        quedan.filter(e => !tipos.includes(e)).sort((x, y) => puntos(y) - puntos(x)).forEach(e => { if(noEntra(t.s) || noEsteAno(t.s)){ casaBase.push(e); return; } if(e._prio === undefined || e._prio === 3) e._prio = 2; tipos.push(e); });
         sobranClase.sort((x, y) => puntos(y) - puntos(x));
         /* lo que está en la tarjeta (una sola fila) cuenta como hecho en las páginas siguientes */
         window.PAU_ELEGIDOS[a + "|" + (s0 || "")] = tipos.concat(casaBase).filter(e => typeof e.n === "number").map(e => e.n); }
