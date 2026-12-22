@@ -11,3 +11,4 @@
 .temas-eso .pie-t{margin-top:auto;padding-top:10px;border-top:1px solid #e9ecf3;color:#1c3dc2;font-weight:700;font-size:.95rem}
 @media (max-width:600px){.temas-eso .signo{height:78px}}
 @media (prefers-reduced-motion:reduce){.temas-eso a{transition:none}}
+.temas-eso .signo svg [fill=none]{fill:none}

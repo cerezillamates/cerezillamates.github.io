@@ -67,7 +67,11 @@ if(location.hash) { const el = document.getElementById(location.hash.slice(1)); 
    las fichas de arriba y los botones de abajo pasan de una a otra */
 if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = teo && teo.querySelector(":scope > .tarjetas-nav");
   const hijos = teo ? [...teo.children].filter(x => x !== nav && !x.matches("h2")) : [], grupos = [];
-  hijos.forEach(x => { if(x.matches(".tarjeta-tipo[id], details[id]") || !grupos.length) grupos.push({t: x, els: [x]}); else grupos[grupos.length - 1].els.push(x); });
+  /* un ancla suelta (span vacío con id) va con la tarjeta que la sigue: así no sale una pantalla vacía y el enlace abre esa tarjeta */
+  let anclas = [];
+  hijos.forEach(x => { if(x.matches("span[id]") && !x.textContent.trim()){ anclas.push(x); return; }
+    if(x.matches(".tarjeta-tipo[id], details[id]") || !grupos.length){ grupos.push({t: x, els: [...anclas, x]}); anclas = []; } else { grupos[grupos.length - 1].els.push(...anclas, x); anclas = []; } });
+  if(anclas.length && grupos.length) grupos[grupos.length - 1].els.push(...anclas);
   const txt = h => { if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml").forEach(x => x.remove()); return c.textContent.trim(); };
   const nomG = g => { const h = g.t.querySelector(":scope > h3, :scope > summary, :scope > .titulo-volteo > h3"), n = txt(h), k = h && h.querySelector(".katex") ? n.indexOf(":") : -1;
     return (k > 0 ? n.slice(0, k) : n) || "Siguiente"; };

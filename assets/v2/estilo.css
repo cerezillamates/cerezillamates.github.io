@@ -1650,3 +1650,6 @@ body.por-pantallas .volteo:not(.vuelta)>.dorso,body.por-pantallas .volteo.vuelta
 @media (min-width:1200px){body.por-pantallas .cuatro-cols:has(>:nth-child(2):last-child){column-count:2}
   body.por-pantallas .cuatro-cols:has(>:nth-child(3):last-child){column-count:3}
   body.por-pantallas .cuatro-cols:has(>:only-child){column-count:1}}
+
+/* una fórmula nunca se parte en dos líneas: tampoco en las tarjetas y los mapas */
+.tarjeta-tipo .katex{white-space:nowrap}

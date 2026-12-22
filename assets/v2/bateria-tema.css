@@ -1,0 +1,19 @@
+/* La batería de los temas nuevos: misma mecánica que bateria.css con los colores y las letras de estilo.css */
+body.btt{--bg:#fff;--ink:var(--tinta);--line:var(--linea);--rose:var(--rojo);--rose-bg:var(--rojo-claro);--ind:var(--azul);--ind-bg:var(--azul-claro);--ok:var(--verde);--ok-bg:var(--verde-claro);--amb-bg:#f6f7fa;--muted:var(--tinta-2);--f-d:var(--f-titulo);--f-b:var(--f-texto)}
+.btt-barra{padding:14px 20px;border-bottom:1px solid var(--linea);font-size:1rem}
+.btt .bt-card{border:0;border-radius:0;padding:14px 0;border-bottom:1px solid var(--linea)}
+.btt .bt-card,.btt .bt-card *{-webkit-user-select:none;user-select:none}
+.btt input,.btt .bt-linea,.btt .bt-cod b{-webkit-user-select:text!important;user-select:text!important}
+.btt .bt-op,.btt .bt-b,.btt .bt-l input,.btt .bt-num input,.btt #vlin,.btt .bt-fb,.btt .bt-cod,.btt .bt-linea{border-radius:4px}
+.btt .bt-op{color:var(--tinta);min-height:48px}
+.btt .bt-op.mal{text-decoration:none}
+.btt .bt-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));grid-gap:10px}
+.btt .bt-q .tc-fig,.btt .bt-ex .tc-fig{max-width:560px;margin:10px 0}
+.btt .bt-q>.tc-varias{max-width:700px}
+.btt .tc-graf{max-height:420px}
+.btt .bt-op .tc-graf{max-height:260px;pointer-events:none}
+.btt .bt-ex{font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--linea);border-radius:4px;padding:12px 16px}
+.btt .bt-ex .katex{font-size:1.08em}
+.btt .bt-pasos{margin:0;padding-left:1.2em}.btt .bt-pasos li{margin:.35em 0}
+.btt .bt-q table{margin:.4em 0}
+.btt .bt-salta{margin-top:1em}
