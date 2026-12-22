@@ -103,7 +103,7 @@ html.compacto .lamina .b-def b{color:inherit}
 .pasos li,.lamina .pasos:not(.lineal) li,html.compacto .lamina .pasos li,html.compacto .lamina .pasos:not(.lineal) li{
   background:none!important;border:0!important;border-radius:0;box-shadow:none!important;padding:.12em 0;grid-template-columns:1.1em 1fr;gap:.4em;align-items:baseline}
 .pasos li::before,.lamina .pasos li::before,html.compacto .lamina .pasos li::before{background:none;color:#8a92a1;font:600 .58em var(--f-d);width:auto;height:auto;border-radius:0;place-items:baseline start;opacity:1}
-.pasos:has(>li:only-child)>li{grid-template-columns:1fr}.pasos:has(>li:only-child)>li::before{display:none}
+.pasos:not(#x)>li:only-child{grid-template-columns:minmax(0,1fr)}.pasos:not(#x)>li:only-child::before{display:none}
 .pasos li>span{font-family:var(--f-m);font-weight:600}
 .lamina .pasos li>span{transition:color .3s}
 .lamina .pasos li.actual>span,.lamina .pasos li.actual>span .katex{color:#0b2bd6}
@@ -334,3 +334,6 @@ body.ix{background:#fff}
 .lamina .pasos.en-dos.con-fig.fig-izq>li.p-fig{grid-column:1}
 .lamina .pasos.en-dos.con-fig>li.p-fig{grid-row:1/span var(--filas)}
 .lamina .pasos.lineal>li:has(svg:not(.katex svg)){align-items:start}
+.lamina .pasos.una:not(.lineal){grid-template-columns:minmax(0,1fr)}
+.junto{display:inline-block;white-space:nowrap;margin-right:2em}
+@media (max-width:700px){.pasos li>span{min-width:0}.pasos li>span:has(table){overflow-x:auto}}

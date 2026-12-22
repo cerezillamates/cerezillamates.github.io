@@ -154,7 +154,7 @@ function marcar(s){
     if(u && /^[  ][a-z]/i.test(u) && NO_UNI.test(u.trim())){ resto = u; u = ""; }
     return `<span class="${enQ?"dato-p":"dato"}">${n}${u||""}</span>${resto}`;
   });
-  return String(s).split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|<[^>]+>)/).map((t,k)=>{
+  return String(s).split(/(<svg[\s\S]*?<\/svg>|\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|<[^>]+>)/).map((t,k)=>{
     if(k%2) return t;
     let out = enQ ? '<span class="preg">' : "";
     t.split(/(¿|\?)/).forEach(part=>{
@@ -383,12 +383,13 @@ function tamLetra(z, lam, max){
   const cabe = f => { lam.style.fontSize = f+"px"; return lam.offsetHeight <= alto && z.scrollWidth <= z.clientWidth + 1; };
   const mejor = () => {
     if(cabe(max)) return max;
-    let lo = Math.min(max, z.clientWidth >= 900 ? 17 : 15), hi = max;   // más pequeña no se lee: entonces se baja con el dedo
+    let lo = Math.min(max, 15), hi = max;   // más pequeña no se lee: entonces se baja con el dedo
     for(let k=0;k<14;k++){ const m=(lo+hi)/2; cabe(m) ? lo=m : hi=m; }
     return lo;
   };
   const ol = lam.querySelector(".pasos.lineal"), li = ol ? [...ol.children] : [];
   if(ol){ ol.classList.remove("en-dos","con-fig","fig-izq"); li.forEach(x=>x.classList.remove("p-fig")); }
+  lam.querySelectorAll(".pasos.una").forEach(x=>x.classList.remove("una"));
   let f = mejor();
   if(li.length > 2 && z.clientWidth >= 900 && f < max*.7){
     const svg = li.filter(x=>[...x.querySelectorAll("svg")].some(s=>!s.closest(".katex"))), fig = svg.length ? svg : li.filter(x=>x.querySelector("table"));
@@ -399,6 +400,19 @@ function tamLetra(z, lam, max){
     if(g > f*1.1) f = g; else poner(false);
   }
   cabe(f);
+  encogeFormulas(lam);
+  // si en dos columnas una fórmula queda muy pequeña, mejor una sola columna
+  const dos = lam.querySelector(".pasos:not(.lineal):not(.una)");
+  if(dos && z.clientWidth >= 900 && [...dos.querySelectorAll("[data-enc]")].some(k=>k.dataset.enc < .7)){ dos.classList.add("una"); cabe(mejor()); encogeFormulas(lam); }
+}
+/* Una fórmula más ancha que su hueco (móvil) no se parte ni se corta: se hace un poco más pequeña */
+function encogeFormulas(raiz){
+  const K = [...raiz.querySelectorAll(".katex")].filter(k=>!k.closest(".ficha,svg"));
+  K.forEach(k=>{ if(k.dataset.enc){ k.style.fontSize = ""; delete k.dataset.enc; } });
+  const tope = Math.min(raiz.getBoundingClientRect().right, document.documentElement.clientWidth) + (raiz === document.body ? -12 : 1);
+  K.map(k=>{ const r = k.getBoundingClientRect(), li = k.closest(".pasos li"), t = li ? Math.min(tope, li.getBoundingClientRect().right + 1) : tope; return [k, r.width, t - r.left, r.right > t]; })
+   .filter(([,w,,sobra])=>w>0 && sobra)
+   .forEach(([k,w,hueco])=>{ const q = Math.max(.5, hueco*.95/w); k.dataset.enc = q; k.style.fontSize = q * parseFloat(getComputedStyle(k).fontSize) + "px"; });
 }
 /* Encaja el contenido en la pantalla sin scroll: ajusta el tamaño de letra */
 function encajar(z, lam){
@@ -435,6 +449,9 @@ function arrancar(){
   ap._nt = esNum ? `${ap.num}. ${ap.titulo}` : ap.titulo;
   ap._ap = esNum ? `Apartado ${ap.num}` : (ap.seccion || ap.titulo);
   ap._del = esNum ? `del apartado ${ap.num}` : `de «${ap.titulo}»`;
+  // «a) fórmula» va siempre junto: en el móvil la letra no se queda sola al final de la línea
+  const junta = t => typeof t !== "string" ? t : t.replace(/\s*\$\\qquad\$\s*(?=<b>[a-h]\))/g, " ").replace(/(<b>[a-h]\)<\/b>)\s*(\$[^$]+\$[.,]?)/g, '<span class="junto">$1 $2</span>');
+  [].concat(ap.clase||[], ap.casa||[]).forEach(e=>{ e.enun = junta(e.enun); });
   ap._pre = esNum ? `${ap.num}.` : (ap.pref ? `${ap.pref}.` : "");
   ap._numSpan = esNum ? `<span class="num">${ap.num}</span> ` : "";
   document.title = `${ap._nt} · ${TEMA.info.curso}`;
@@ -792,6 +809,11 @@ function casa(ap){
   });
 }
 
+// páginas que se leen con el dedo (apuntes y tareas): lo mismo al cargar, al girar el móvil y al abrir una solución
+const repasa = () => { if(!document.getElementById("lam") && innerWidth < 900) encogeFormulas(document.body); };
+addEventListener("load", ()=>{ repasa(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(repasa); setTimeout(repasa, 800); });
+addEventListener("resize", repasa);
+document.addEventListener("click", ()=>setTimeout(repasa, 60));
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", cargar); else cargar();
 TEMA.ic = ic; TEMA.pantallaCompleta = pantallaCompleta;
 })();
