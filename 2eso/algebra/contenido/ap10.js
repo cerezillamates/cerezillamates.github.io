@@ -39,14 +39,14 @@ TEMA.registrar({
   ],
   laminas: [
     { portada:true, cuerpo:[{html:`<p class="gancho">Dos preguntas, dos incógnitas, dos ecuaciones.</p>`}] },
-    { titulo:"Los cuatro pasos", cuerpo:[
-      {html:`<ol class="lista"><li>Escribo <b>qué es la x y qué es la y</b>.</li><li>Busco <b>dos datos</b> y saco una ecuación de cada uno.</li><li><b>Resuelvo</b> el sistema por el método más corto.</li><li>Compruebo y <b>contesto con una frase</b>.</li></ol>`}
-    ], clave:"Si tienes dos incógnitas y una sola ecuación, falta por usar un dato del enunciado." },
     { titulo:"Cantidades y dinero", cuerpo:[
       {ej:{enun:"Para una función se venden 60 entradas, unas de 5 € y otras de 8 €. Se recaudan 390 €. ¿Cuántas se han vendido de cada clase?",
         pasos:[R`De 5 €: $x$. De 8 €: $y$`, R`Entradas y dinero: ${S("x + y = 60","5x + 8y = 390")}`, R`Despejo: $x = 60 - y$. Sustituyo: $5(60 - y) + 8y = 390$`, R`$300 + 3y = 390 \;\Rightarrow\; y = 30$`, R`$x = 60 - 30 = 30$`], res:"Se han vendido <b>30</b> entradas de cada clase.",
         clave:"Una ecuación de cantidades y otra de dinero. No se pueden sumar entradas con euros."}}
     ]},
+    { titulo:"Los cuatro pasos", cuerpo:[
+      {html:`<ol class="lista"><li>Escribo <b>qué es la x y qué es la y</b>.</li><li>Busco <b>dos datos</b> y saco una ecuación de cada uno.</li><li><b>Resuelvo</b> el sistema por el método más corto.</li><li>Compruebo y <b>contesto con una frase</b>.</li></ol>`}
+    ], clave:"Si tienes dos incógnitas y una sola ecuación, falta por usar un dato del enunciado." },
     { titulo:"Precios", cuerpo:[
       {ej:{enun:"2 cuadernos y 3 bolígrafos cuestan 8 €. 4 cuadernos y 1 bolígrafo cuestan 11 €. ¿Cuánto cuesta cada cosa?",
         pasos:[R`Precio del cuaderno: $x$. Precio del bolígrafo: $y$`, S("2x + 3y = 8","4x + y = 11"), R`Primera por $-2$: $-4x - 6y = -16$. Sumo con la segunda: $-5y = -5 \;\Rightarrow\; y = 1$`, R`$4x + 1 = 11 \;\Rightarrow\; x = 2{,}50$`], res:"Un cuaderno cuesta <b>2,50 €</b> y un bolígrafo, <b>1 €</b>.",

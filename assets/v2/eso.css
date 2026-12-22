@@ -267,3 +267,13 @@ body.ix{background:#fff}
 .ruf td:first-child{border-right:2px solid var(--boli)}
 .ruf tr:last-child td{border-top:2px solid var(--boli)}
 .ruf td.rr{font-weight:700;border-left:2px solid var(--boli)}
+
+/* División de polinomios en columnas */
+.divi{border-collapse:collapse;margin:.1em 0 .2em;line-height:1.25;white-space:nowrap}
+.divi td{padding:.02em .22em;text-align:right;border:0;background:none}
+.divi sup{font-size:.62em;line-height:0}
+.divi .re td.d{border-bottom:1.5px solid currentColor}
+.divi .dv{border-left:2px solid currentColor;border-bottom:2px solid currentColor;padding:0 .6em .05em .5em;text-align:left}
+.divi .co{vertical-align:top;text-align:left;padding:.1em .6em 0 .5em}
+.nw{white-space:nowrap;padding-right:.1em}
+.pasos .katex:has(.mfrac),.res .katex:has(.mfrac){padding:.14em 0 .16em}

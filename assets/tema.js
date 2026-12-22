@@ -24,7 +24,8 @@ function tx(html){
   if(html == null) return "";
   return sinEmoji(html).split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/).map((t,k)=>k%2 ? t : t.replace(NBSP,"$1\u00a0")).join("")
     .replace(/\$\$([\s\S]+?)\$\$/g, (_,m)=>tex(m,true))
-    .replace(/\$([^$\n]+?)\$/g, (_,m)=>tex(m,false));
+    // el punto o la coma de después de una fórmula no pasa solo a la línea siguiente
+    .replace(/\$([^$\n]+?)\$([.,;:)?]?)/g, (_,m,p)=> p ? `<span class="nw">${tex(m,false)}${p}</span>` : tex(m,false));
 }
 TEMA.tx = tx;
 
@@ -241,7 +242,7 @@ function hablar(t){
 if("speechSynthesis" in window && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", ()=>{ VOZ = null; });
 // Junta la clave de una pantalla: la suya, la de su ejemplo o sus notas
 function claveDe(l, notas){
-  const ej = l.cuerpo.map(b=>b.ej && b.ej.clave).filter(Boolean);
+  const ej = l.cuerpo.flatMap(b=>b.cols ? b.cols.flat() : [b]).map(b=>b.ej && b.ej.clave).filter(Boolean);
   const T = l.clave ? [].concat(l.clave) : ej.length ? ej : null;
   if(T) return T.map(t=>`<p>${tx(t)}</p>`).join("");
   return notas.map(b=>{ for(const k of NOTAS) if(b[k]!==undefined) return [].concat(b[k]).map(x=>bloque(x,"proyectar")).join(""); return ""; }).join("");

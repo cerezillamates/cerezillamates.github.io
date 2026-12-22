@@ -4,7 +4,7 @@ window.ALG = (function(){
 const AZ = "var(--ind)", TI = "var(--ink)", RO = "var(--rose)", GR = "#8a92a1", CL = "#dfe6fb";
 // texto con las letras x, y, a, b en cursiva y los exponentes con ^
 const t = (x,y,s,o={}) => `<text x="${x}" y="${y}" font-size="${o.z||20}" text-anchor="${o.a||"middle"}" style="fill:${o.c||TI};font-weight:${o.w||400}">${
-  String(s).replace(/-/g,"−").replace(/\^(\d)/g,(m,d)=>({2:"²",3:"³",4:"⁴"})[d]).replace(/(^|[^a-zñáéíóú])(ab|xy|[a-zA-Z])(?![a-zñáéíóú])/g,'$1<tspan class="kt">$2</tspan>')}</text>`;
+  String(s).replace(/-/g,"−").replace(/\^(\d)/g,(m,d)=>({2:"²",3:"³",4:"⁴"})[d]).replace(/(^|[^a-zñáéíóú\/])(ab|xy|[a-zA-Z])(?![a-zñáéíóú])/g,'$1<tspan class="kt">$2</tspan>')}</text>`;
 const svg = (w,h,c,label,max) => `<svg class="fa" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" style="max-width:${max||w/19}em">${c}</svg>`;
 
 /* Balanza en equilibrio: cada plato, una lista de fichas ("x" o números) */
@@ -60,7 +60,34 @@ function ruffini(coef, a){
   const u = coef.length-1;
   return `<table class="ruf"><tr><td></td>${coef.map(v=>`<td>${m(v)}</td>`).join("")}</tr><tr><td>${m(a)}</td>${p.map(v=>`<td>${m(v)}</td>`).join("")}</tr><tr><td></td>${b.map((v,k)=>`<td${k===u?' class="rr"':""}>${m(v)}</td>`).join("")}</tr></table>`;
 }
+/* División de polinomios entera, como en el cuaderno: P y d son listas de coeficientes, de mayor a menor grado */
+function division(P, d){
+  const n = P.length, k = d.length, N = n-1, pot = g => g===0 ? "" : `<i>x</i>${g>1?`<sup>${g}</sup>`:""}`;
+  const mon = (c, g, ini) => c===0 ? (ini==="hueco"?"0":"") : `${c<0?"−":ini===true?"":"+"}${Math.abs(c)===1&&g>0?"":String(Math.abs(c)).replace(".",",")}${pot(g)}`;
+  const pol = L => L.map((c,j)=>[c,L.length-1-j]).filter(q=>q[0]).map((q,j)=>mon(q[0],q[1],j===0)).join(" ") || "0";
+  const fila = (v, desde, hasta, cls) => `<tr class="${cls}">${v.map((c,j)=> j<desde||j>hasta ? "<td></td>" : `<td class="d">${mon(c, N-j, j===desde ? (c===0?"hueco":true) : cls==="re" ? "" : "hueco")}</td>`).join("")}`;
+  let r = P.slice(), filas = [fila(r,0,N,"")+"</tr>"], q = [];
+  for(let s=0; s<=n-k; s++){
+    const f = r[s]/d[0]; q.push(f); if(f===0) continue;
+    const m = r.map((_,j)=> j>=s&&j<s+k ? -f*d[j-s]+0 : 0);
+    filas.push(fila(m,s,s+k-1,"re")+"</tr>");
+    r = r.map((c,j)=>c+m[j]);
+    let t = s+1; while(t<=n-k && r[t]===0) t++;
+    while(t>n-k && t<N && r[t]===0) t++;
+    filas.push(fila(r,t,N,t>n-k?"rs":"")+"</tr>");
+  }
+  filas[0] = filas[0].replace("</tr>", `<td class="dv" rowspan="1">${pol(d)}</td></tr>`);
+  filas[1] = filas[1].replace("</tr>", `<td class="co" rowspan="${filas.length-1}">${pol(q)}</td></tr>`);
+  return `<table class="divi">${filas.join("")}</table>`;
+}
+/* Dos móviles: se encuentran (uno desde cada extremo) o uno alcanza al otro */
+function moviles(izq, der, pie, alcance){
+  const f = (x1,x2,y,c) => { const s = x2>x1?1:-1; return `<path d="M${x1} ${y}H${x2-s*4}" style="stroke:${c};stroke-width:4"/><path d="M${x2} ${y}l${-s*13} -8v16z" style="fill:${c}"/>`; };
+  return svg(520, 150, alcance
+    ? t(60,24,izq,{a:"start",z:18,c:AZ}) + f(60,455,40,AZ) + t(60,76,der,{a:"start",z:18,c:RO}) + f(60,455,92,RO) + `<path d="M60 30v74M460 30v74" style="stroke:${TI};stroke-width:2.5"/>` + t(260,132,pie,{z:18})
+    : t(40,40,izq,{a:"start",z:18,c:AZ}) + f(40,240,62,AZ) + t(480,40,der,{a:"end",z:18,c:RO}) + f(480,250,62,RO) + `<path d="M40 88H480M40 78v20M480 78v20" style="stroke:${TI};stroke-width:2.5;fill:none"/>` + t(260,122,pie,{z:18}), "Esquema de los dos móviles", 27);
+}
 /* Sistema con llave, en TeX: sis("x+y=5", "x-y=1") */
 const sis = (a,b) => `$\\left\\{\\begin{aligned}${[a,b].map(s=>s.replace("=","&=")).join("\\\\")}\\end{aligned}\\right.$`;
-return {balanza, area, rect, rectas, tabla, ruffini, sis};
+return {balanza, area, rect, rectas, tabla, ruffini, sis, division, moviles};
 })();

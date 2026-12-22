@@ -47,14 +47,14 @@ TEMA.registrar({
   ],
   laminas: [
     { portada:true, cuerpo:[{html:`<p class="gancho">Lo difícil no es resolver la ecuación: es escribirla.</p>`}] },
-    { titulo:"Los cuatro pasos", cuerpo:[
-      {html:`<ol class="lista"><li><b>Elijo la x</b> y escribo qué es.</li><li>Escribo <b>los demás datos con la x</b>.</li><li><b>Planteo</b> la ecuación y la resuelvo.</li><li>Compruebo y <b>contesto con una frase</b>.</li></ol>`}
-    ], clave:"Todos los problemas terminan con una oración solución, con sus unidades." },
     { titulo:"De números y de dinero", cuerpo:[
       {ej:{enun:"Marta tiene cierto dinero y su hermano Julián, el doble. Entre los dos tienen 39 €. ¿Cuánto tiene cada uno?",
         pasos:[R`Marta: $x$. Julián: $2x$`, R`Entre los dos: $x + 2x = 39$`, R`$3x = 39 \;\Rightarrow\; x = 13$`, R`Compruebo: $13 + 26 = 39$ ✓`], res:"Marta tiene <b>13 €</b> y Julián, <b>26 €</b>.",
-        clave:"«Entre los dos» se escribe sumando. «El doble», multiplicando por 2."}}
+        clave:"<b>Entre los dos</b> se escribe sumando. <b>El doble</b>, multiplicando por 2."}}
     ]},
+    { titulo:"Los cuatro pasos", cuerpo:[
+      {html:`<ol class="lista"><li><b>Elijo la x</b> y escribo qué es.</li><li>Escribo <b>los demás datos con la x</b>.</li><li><b>Planteo</b> la ecuación y la resuelvo.</li><li>Compruebo y <b>contesto con una frase</b>.</li></ol>`}
+    ], clave:"Todos los problemas terminan con una oración solución, con sus unidades." },
     { titulo:"De edades", cuerpo:[
       {ej:{enun:"Un padre tiene 38 años y su hija, 8. ¿Dentro de cuántos años tendrá el padre el triple de la edad de la hija?",
         pasos:[A.tabla([["","Ahora",R`Dentro de $x$ años`],["Padre","38",R`$38 + x$`],["Hija","8",R`$8 + x$`]]), R`$38 + x = 3(8 + x)$`, R`$38 + x = 24 + 3x \;\Rightarrow\; -2x = -14 \;\Rightarrow\; x = 7$`], res:"Será dentro de <b>7 años</b>.",
