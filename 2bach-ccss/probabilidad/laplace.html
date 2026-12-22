@@ -28,6 +28,7 @@
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261218e" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222a" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -52,33 +53,29 @@
   <h3>Truco</h3><ul><li>Moneda trucada: llama $p$ a la cruz y plantea la ecuación.</li><li>«Al menos uno»: calcula el contrario.</li></ul>
 </section>
 </div>
-<section id="metodo">
-  <h2>Pasos</h2>
-  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">Sucesos</span><ol><li>Escribe el espacio muestral $E$.</li><li>Nombra cada suceso con una letra y di qué significa.</li></ol></div><div class="recuadro metodo"><span class="tit">Probabilidad</span><ol><li>¿Todos los casos igual de probables?<div class="ramas en-paso"><div class="rama"><span class="si">Sí</span><span class="fl">→</span><span>Laplace: favorables entre posibles</span></div><div class="rama"><span class="si">No (trucada)</span><span class="fl">→</span><span>Ecuación: las probabilidades suman 1</span></div></div></li><li>Varios experimentos seguidos: árbol o producto.</li></ol></div></div>
-</section>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos para calcular una probabilidad</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$E=\{\dots\}$ y cada suceso con su letra: $A=$ «…»</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Resultados equiprobables?</div></div></div><div class="cmapa"><div class="cm-raiz">Según el experimento</div><div class="cm-ramas cm-alinea" style="--n:3"><div class="cm-col"><div class="cm-n cm-t">Equiprobables</div><div class="cm-n">$P(A)=\dfrac{\text{casos favorables}}{\text{casos posibles}}$</div></div><div class="cm-col"><div class="cm-n cm-t">Trucado</div><div class="cm-n">$\sum P(\text{resultados})=1\Rightarrow p$</div></div><div class="cm-col"><div class="cm-n cm-t">Varios seguidos</div><div class="cm-n">Árbol: $\times$ en el camino, $+$ entre caminos</div></div></div></div><p class="nota cm-pie">$P(\bar A)=1-P(A)$: al menos uno $=1-P(\text{ninguno})$</p>
+</div>
 <div class="tarjeta-tipo c0" id="tipo-1">
   <h3>Moneda o dado trucado</h3>
-  <div class="recuadro def"><span class="tit">Trucada</span><p>Si cara es el doble que cruz: $P(X)=p$, $P(C)=2p$ y</p><div class="formula">$$ p+2p=1\;\Rightarrow\;p=\frac13 $$</div><p>Después, cada lanzamiento es independiente: se multiplica por el camino.</p></div>
+  <div class="recuadro def"><span class="tit">Trucada</span><p>Cara doble que cruz: $P(X)=p$, $P(C)=2p$</p><div class="formula">$$ p+2p=1\;\Rightarrow\;p=\tfrac13,\quad P(C)=\tfrac23 $$</div><p>Lanzamientos independientes: $P(C\,C\,X)=\tfrac23\cdot\tfrac23\cdot\tfrac13$</p></div>
   <div class="ppau" data-a="1" data-s="Moneda o dado trucado"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Laplace: dados, monedas y números</h3>
-  <div class="recuadro def"><span class="tit">Regla de Laplace</span><div class="formula">$$ P(A)=\frac{\text{casos favorables}}{\text{casos posibles}} $$</div><p>Dos dados: tabla de doble entrada con los 36 resultados. La suma más probable es 7.</p></div>
+  <div class="recuadro def"><span class="tit">Regla de Laplace</span><div class="formula">$$ P(A)=\frac{\text{casos favorables}}{\text{casos posibles}}\qquad P(\bar A)=1-P(A) $$</div><p>Solo si los resultados son equiprobables. Dos dados: tabla de $6\times6=36$ casos; $P(\text{suma }7)=\tfrac{6}{36}$, la mayor.</p></div>
   <div class="ppau" data-a="1" data-s="Laplace: dados, monedas y números"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Varios experimentos: juegos</h3>
-  <div class="recuadro def"><span class="tit">Juegos con monedas y dados</span><p>Separa cada forma de ganar: cada una es un camino. Dentro del camino se multiplica; entre caminos incompatibles se suma.</p></div>
+  <div class="recuadro def"><span class="tit">Juegos con monedas y dados</span><div class="formula">$$ \text{Gana}=G_1\cup G_2\cup\dots\;\Rightarrow\;P(\text{gana})=P(G_1)+P(G_2)+\dots $$</div><p>Cada forma de ganar $G_i$ es un camino: $P(G_i)$ es el producto de sus ramas. Se suman porque son incompatibles.</p></div>
   <div class="ppau" data-a="1" data-s="Varios experimentos: juegos"></div>
 </div>
 </section>
-<section id="resumen">
-  <h2>Resumen de fórmulas y conceptos</h2>
-  <div class="res-tarjetas"><div class="res-t c0"><h3>Laplace</h3><p>$P(A)=\dfrac{\text{favorables}}{\text{posibles}}$</p></div><div class="res-t c1"><h3>Contrario</h3><p>$P(\bar A)=1-P(A)$</p></div><div class="res-t c2"><h3>Trucada</h3><p>Ecuación con suma 1</p></div></div>
-  <nav class="siguiente" aria-label="Apartados"><a href="index.html"><small>Anterior</small><b>Mapa de Probabilidad</b></a><a class="sig" href="sucesos.html"><small>Siguiente</small><b>2. Unión, intersección y suceso contrario</b></a></nav>
-</section>
+<nav class="siguiente" aria-label="Apartados"><a href="index.html"><small>Anterior</small><b>Mapa de Probabilidad</b></a><a class="sig" href="sucesos.html"><small>Siguiente</small><b>2. Unión, intersección y suceso contrario</b></a></nav>
 </div>
   </main>
 </div>

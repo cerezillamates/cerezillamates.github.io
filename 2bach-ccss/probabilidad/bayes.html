@@ -28,6 +28,7 @@
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261218e" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222a" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -52,38 +53,34 @@
   <h3>Truco</h3><ul><li>Escribe las intersecciones de cada camino: luego todo sale de ellas.</li><li>«Sabiendo que es defectuosa, ¿de qué fábrica?» es Bayes.</li></ul>
 </section>
 </div>
-<section id="metodo">
-  <h2>Pasos</h2>
-  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">El árbol</span><ol><li>Primer nivel: el reparto ($A_1$, $A_2$, …). Segundo nivel: la característica.</li><li>Completa cada grupo hasta 1.</li></ol></div><div class="recuadro metodo"><span class="tit">Total y Bayes</span><div class="ramas en-paso"><div class="rama"><span class="si">Te preguntan por la característica</span><span class="fl">→</span><span>Probabilidad total: suma de caminos</span></div><div class="rama"><span class="si">Sabiendo la característica, ¿de qué grupo?</span><span class="fl">→</span><span>Bayes: su camino entre el total</span></div></div></div></div>
-</section>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos para probabilidad total y Bayes</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Nivel 1: el reparto $A_1,A_2,\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Nivel 2: la característica $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Cada nudo suma $1$</div></div></div><div class="cmapa"><div class="cm-raiz">¿Qué piden?</div><div class="cm-ramas cm-alinea" style="--n:2"><div class="cm-col"><div class="cm-n cm-t">$P(B)$</div><div class="cm-n">Total: suma de los caminos que acaban en $B$</div></div><div class="cm-col"><div class="cm-n cm-t">$P(A_i\,|\,B)$: sabiendo $B$, ¿de qué grupo?</div><div class="cm-n">Bayes: su camino entre $P(B)$</div></div></div></div>
+</div>
 <div class="tarjeta-tipo c0" id="tipo-1">
   <h3>Total y Bayes: el básico</h3>
-  <div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ P(B)=P(A_1)P(B\,|\,A_1)+P(A_2)P(B\,|\,A_2)+P(A_3)P(B\,|\,A_3) $$</div></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\,P(B\,|\,A_i)}{P(B)} $$</div></div>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ P(B)=\sum_i P(A_i)\,P(B\,|\,A_i) $$</div></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\,P(B\,|\,A_i)}{P(B)} $$</div></div></div>
   <div class="ppau" data-a="6" data-s="Total y Bayes: el básico"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Pregunta de una rama: unión o intersección</h3>
-  <div class="recuadro def"><span class="tit">Leer el árbol</span><p>$P(A_1\cap B)$ es un solo camino. $P(B\,|\,A_1)$ es un dato del árbol. La unión, $P(A_1\cup B)=P(A_1)+P(B)-P(A_1\cap B)$.</p></div>
+  <div class="recuadro def"><span class="tit">Leer el árbol</span><p>$P(A_1\cap B)=P(A_1)\,P(B\,|\,A_1)$: un camino. $P(B\,|\,A_1)$: una rama, dato del árbol.</p><div class="formula">$$ P(A_1\cup B)=P(A_1)+P(B)-P(A_1\cap B) $$</div></div>
   <div class="ppau" data-a="6" data-s="Pregunta de una rama: unión o intersección"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Deducir un dato del enunciado (ecuación)</h3>
-  <div class="recuadro def"><span class="tit">El total como dato</span><p>Llama $x$ a la probabilidad que falta en una rama y escribe la probabilidad total igualada al dato.</p></div>
+  <div class="recuadro def"><span class="tit">El total como dato</span><p>Dan $P(B)$ y falta una rama, $P(B\,|\,A_2)=x$:</p><div class="formula">$$ P(A_1)\,P(B\,|\,A_1)+P(A_2)\,x=P(B)\;\Rightarrow\;x=\dots $$</div></div>
   <div class="ppau" data-a="6" data-s="Deducir un dato del enunciado (ecuación)"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Urnas y extracciones</h3>
-  <div class="recuadro def"><span class="tit">La urna cambia</span><p>Lo que sale en la primera extracción cambia la urna: escribe cómo queda en cada rama antes de la segunda.</p></div>
+  <div class="recuadro def"><span class="tit">La urna cambia</span><p>Lo que sale en la primera extracción cambia la urna: escribe su composición en cada rama antes de la segunda.</p><div class="formula">$$ P(R_2)=P(R_1)\,P(R_2\,|\,R_1)+P(V_1)\,P(R_2\,|\,V_1) $$</div></div>
   <div class="ppau" data-a="6" data-s="Urnas y extracciones"></div>
 </div>
 </section>
-<section id="resumen">
-  <h2>Resumen de fórmulas y conceptos</h2>
-  <div class="res-tarjetas"><div class="res-t c0"><h3>Total</h3><p>Suma de caminos</p></div><div class="res-t c1"><h3>Bayes</h3><p>Su camino entre el total</p></div><div class="res-t c2"><h3>Ecuación</h3><p>Incógnita en una rama</p></div></div>
-  <nav class="siguiente" aria-label="Apartados"><a href="arboles.html"><small>Anterior</small><b>5. Experimentos compuestos: diagramas de árbol</b></a><a class="sig" href="binomial.html"><small>Siguiente</small><b>7. Distribución binomial</b></a></nav>
-</section>
+<nav class="siguiente" aria-label="Apartados"><a href="arboles.html"><small>Anterior</small><b>5. Experimentos compuestos: diagramas de árbol</b></a><a class="sig" href="binomial.html"><small>Siguiente</small><b>7. Distribución binomial</b></a></nav>
 </div>
   </main>
 </div>

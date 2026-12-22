@@ -28,6 +28,7 @@
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261218e" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222a" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -52,38 +53,29 @@
   <h3>Truco</h3><ul><li>Dibuja el Venn y rellénalo de dentro afuera: primero la intersección.</li><li>Traduce cada frase a sucesos antes de operar.</li></ul>
 </section>
 </div>
-<section id="metodo">
-  <h2>Pasos</h2>
-  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">Traduce</span><ol><li>Nombra los sucesos: $A$, $B$.</li><li>Cada dato con su fórmula:<div class="ramas en-paso"><div class="rama"><span class="si">«o», «alguno», «al menos uno»</span><span class="fl">→</span><span>$P(A\cup B)$</span></div><div class="rama"><span class="si">«y», «ambos»</span><span class="fl">→</span><span>$P(A\cap B)$</span></div><div class="rama"><span class="si">«ni… ni…», «ninguno»</span><span class="fl">→</span><span>$P(\bar A\cap\bar B)$</span></div><div class="rama"><span class="si">«solo A», «A pero no B»</span><span class="fl">→</span><span>$P(A\cap\bar B)$</span></div></div></li></ol></div><div class="recuadro metodo"><span class="tit">Calcula</span><ol><li>Unión: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.</li><li>Morgan: $P(\bar A\cap\bar B)=1-P(A\cup B)$.</li><li>Luna: $P(A\cap\bar B)=P(A)-P(A\cap B)$.</li></ol></div></div>
-</section>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos con sucesos</h3>
+  <div class="cmapa"><div class="cm-raiz">Traduce cada frase</div><div class="cm-ramas cm-alinea" style="--n:4"><div class="cm-col"><div class="cm-n cm-t">o, alguno, al menos uno</div><div class="cm-n">$A\cup B$</div></div><div class="cm-col"><div class="cm-n cm-t">y, ambos</div><div class="cm-n">$A\cap B$</div></div><div class="cm-col"><div class="cm-n cm-t">ni… ni…, ninguno</div><div class="cm-n">$\bar A\cap\bar B$</div></div><div class="cm-col"><div class="cm-n cm-t">solo $A$, $A$ pero no $B$</div><div class="cm-n">$A\cap\bar B$</div></div></div></div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Venn: primero $A\cap B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Después las lunas</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Fuera: $\bar A\cap\bar B$</div></div><div class="cm-fin"><div class="cm-n">Total del rectángulo $=1$</div></div></div>
+</div>
 <div class="tarjeta-tipo c0" id="tipo-1">
   <h3>Ni… ni… (De Morgan)</h3>
-  <div class="recuadro def"><span class="tit">Leyes de De Morgan</span><div class="formula">$$ P(\bar A\cap\bar B)=P(\overline{A\cup B})=1-P(A\cup B) $$</div><div class="formula">$$ P(\bar A\cup\bar B)=P(\overline{A\cap B})=1-P(A\cap B) $$</div><p>«Ni… ni…» es el contrario de la unión; «al menos uno no» es el contrario de la intersección.</p></div>
+  <div class="recuadro def"><span class="tit">Leyes de De Morgan</span><div class="formula">$$ P(\bar A\cap\bar B)=P(\overline{A\cup B})=1-P(A\cup B) $$</div><div class="formula">$$ P(\bar A\cup\bar B)=P(\overline{A\cap B})=1-P(A\cap B) $$</div><p>Ni $A$ ni $B$ $=\overline{A\cup B}$. Al menos uno no ocurre $=\overline{A\cap B}$.</p></div>
   <div class="ppau" data-a="2" data-s="Ni… ni… (De Morgan)"></div>
 </div>
-<div class="tarjeta-tipo c1" id="tipo-2">
-  <h3>Solo A, A pero no B</h3>
-  <div class="recuadro def"><span class="tit">Probabilidad de la diferencia (la luna)</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><p>«Ocurre solamente A», «A pero no B», «se cumple A y no B».</p></div>
-  <div class="ppau" data-a="2" data-s="Solo A, A pero no B"></div>
-</div>
-<div class="tarjeta-tipo c2" id="tipo-3">
-  <h3>Solo uno de los dos</h3>
-  <div class="recuadro def"><span class="tit">Exactamente uno</span><div class="formula">$$ P(\text{solo uno})=P(A)+P(B)-2P(A\cap B) $$</div><p>Las dos lunas, sin el centro. «No más de uno» es el contrario de «los dos».</p></div>
-  <div class="ppau" data-a="2" data-s="Solo uno de los dos"></div>
+<div class="tarjeta-tipo c1" id="tipo-2"><span id="tipo-3"></span>
+  <h3>Solo A y solo uno de los dos</h3>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Solo $A$ (la luna)</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><p>Solo $A$ $=A$ pero no $B$ $=A$ y no $B$.</p></div><div class="recuadro def"><span class="tit">Exactamente uno</span><div class="formula">$$ P(\text{solo uno})=P(A)+P(B)-2P(A\cap B) $$</div><p>Las dos lunas: $(A\cap\bar B)\cup(\bar A\cap B)$.</p><p> No más de uno $=\overline{A\cap B}$.</p></div></div>
+  <h4 class="tpau-h4">Solo A</h4><div class="ppau" data-a="2" data-s="Solo A, A pero no B"></div><h4 class="tpau-h4">Solo uno de los dos</h4><div class="ppau" data-a="2" data-s="Solo uno de los dos"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Sucesos A y B: con fórmulas</h3>
-  <div class="recuadro def"><span class="tit">Sin contexto</span><p>Te dan probabilidades de $A$, $B$ y de alguna operación. Escribe todas las fórmulas del apartado y despeja lo que falte; dibuja el Venn para no perderte.</p></div>
+  <div class="recuadro def"><span class="tit">Unión</span><div class="formula">$$ P(A\cup B)=P(A)+P(B)-P(A\cap B) $$</div><p>$A,B$ incompatibles $\iff P(A\cap B)=0\iff P(A\cup B)=P(A)+P(B)$.</p><p>Escribe las fórmulas con los datos y despeja la incógnita.</p></div>
   <div class="ppau" data-a="2" data-s="Sucesos A y B: con fórmulas"></div>
 </div>
 </section>
-<section id="resumen">
-  <h2>Resumen de fórmulas y conceptos</h2>
-  <div class="res-tarjetas"><div class="res-t c0"><h3>Unión</h3><p>$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</p></div><div class="res-t c1"><h3>Ni… ni…</h3><p>$1-P(A\cup B)$</p></div><div class="res-t c2"><h3>Solo A</h3><p>$P(A)-P(A\cap B)$</p></div></div>
-  <nav class="siguiente" aria-label="Apartados"><a href="laplace.html"><small>Anterior</small><b>1. Experimentos aleatorios y regla de Laplace</b></a><a class="sig" href="condicionada.html"><small>Siguiente</small><b>3. Probabilidad condicionada e independencia</b></a></nav>
-</section>
+<nav class="siguiente" aria-label="Apartados"><a href="laplace.html"><small>Anterior</small><b>1. Experimentos aleatorios y regla de Laplace</b></a><a class="sig" href="condicionada.html"><small>Siguiente</small><b>3. Probabilidad condicionada e independencia</b></a></nav>
 </div>
   </main>
 </div>
