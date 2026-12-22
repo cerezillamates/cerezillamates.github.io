@@ -1655,3 +1655,5 @@ body.por-pantallas .volteo:not(.vuelta)>.dorso,body.por-pantallas .volteo.vuelta
 .tarjeta-tipo .katex{white-space:nowrap}
 .bloque-pau{margin:28px 0 2px;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--azul)}
 .bloque-pie{margin:0 0 10px;color:var(--tinta-2)}
+/* móvil: una fórmula larga se desliza dentro de su caja en vez de salirse de la pantalla */
+@media (max-width:600px){.tarjeta-tipo .m{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}.tarjeta-tipo .formula{overflow-x:auto}#lista{overflow-x:auto}}
