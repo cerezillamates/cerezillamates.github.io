@@ -647,6 +647,10 @@ const ESTATICAS = {
     g.curva(x=>-0.6*(x-2)*(x-2)+2.6,0.2,3.8); g.recta(1,2.6,3,2.6,"salto"); g.punto(2,2.6); g.texto(2,2.6,"f′(a) = 0","etq","middle",0,-12); g.texto(0.7,1.4,"↗","etq","middle",0,0); g.texto(3.3,1.4,"↘","etq","middle",0,0); g.pinta(); },
   extSilla(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
     g.curva(x=>0.45*Math.pow(x-2,3)+1.5,0.4,3.75); g.recta(1,1.5,3,1.5,"salto"); g.punto(2,1.5); g.texto(2,1.5,"f′(a) = 0","etq","start",8,16); g.texto(0.9,1.4,"↗","etq","middle",0,0); g.texto(3.1,2.6,"↗","etq","middle",0,0); g.pinta(); },
+  tanPunto(svg){ const g = Graf(svg,{x:[-0.6,3.4],y:[-13,8],alto:220}).ejes({px:1,py:4});
+    const f=x=>x*x*x-9*x+2; g.curva(f,-0.5,3.25); g.recta(-0.3,1.8,2.15,-12.9,"tangente"); g.recta(1,0,1,-6,"guia"); g.punto(1,-6);
+    g.recta(1,-6,1.5,-6,"guia"); g.recta(1.5,-6,1.5,-9,"guia"); g.texto(1.5,-7.5,"m = f′(1) = −6","etq","start",6,0);
+    g.texto(1,-6,"(1, −6)","etq","end",-10,18); g.texto(1,0,"a = 1","etq","middle",0,-8); g.texto(2.2,-11.5,"y = −6x","etq roja","start",4,0); g.pinta(); },
   curvConvexa(svg){ const g = Graf(svg,{x:[-0.3,4.2],y:[-0.3,3.2],alto:170}).ejes({px:1,py:1});
     const f=x=>0.5*(x-2)*(x-2)+1.1, d=x=>x-2; g.curva(f,0.1,3.9);
     [1,2,3].forEach(t=>{ g.recta(t-0.75,f(t)-0.75*d(t),t+0.75,f(t)+0.75*d(t),"tangente"); g.punto(t,f(t)); });
