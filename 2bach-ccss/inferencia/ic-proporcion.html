@@ -28,6 +28,7 @@
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261218e" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222a" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -51,11 +52,12 @@
   <h2>Ojo</h2><ul><li>$\hat p$ es la proporción de la muestra: casos entre $n$.</li><li>Hace falta $n\ge30$.</li><li>Si no se conoce la proporción, se toma $p=q=0{,}5$ (el caso más desfavorable).</li><li>Lee bien si piden la proporción de los que sí o de los que no.</li></ul>
   <h3>Truco</h3><ul><li>El tamaño mínimo, siempre hacia arriba.</li><li>«¿Se puede admitir el 64 %?»: ¿está $0{,}64$ dentro del intervalo?</li><li>Para dar el número de individuos de la población, multiplica los extremos por el total.</li></ul>
 </section>
-</div><section id="metodo">
-  <h2>Pasos</h2>
-  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">Calcular el intervalo</span><ol><li>$\hat p=\dfrac{\text{casos}}{n}$ y $\hat q=1-\hat p$.</li><li>$z_{\alpha/2}$.</li><li>$E=z_{\alpha/2}\sqrt{\dfrac{\hat p\,\hat q}{n}}$.</li><li>$(\hat p-E,\;\hat p+E)$.</li></ol></div><div class="recuadro metodo"><span class="tit">Qué piden</span><div class="ramas en-paso"><div class="rama"><span class="si">El tamaño $n$</span><span class="fl">→</span><span>Despeja de $E$</span></div><div class="rama"><span class="si">Dan el intervalo</span><span class="fl">→</span><span>Centro $=\hat p$, mitad $=E$</span></div><div class="rama"><span class="si">Razonar</span><span class="fl">→</span><span>Mira la fórmula del error</span></div></div></div></div>
-</section><section id="teoria">
+</div><section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos para el intervalo de la proporción</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$\hat p=\dfrac{\text{casos}}{n}$, $\hat q=1-\hat p$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$z_{\alpha/2}$: busca $1-\frac\alpha2$ en la tabla</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$E=z_{\alpha/2}\sqrt{\dfrac{\hat p\,\hat q}{n}}$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$(\hat p-E,\;\hat p+E)$</div></div><div class="cm-fin"><div class="cm-n">Concluye: con una confianza del $95\,\%$, $p\in(\dots,\dots)$</div></div></div>
+</div>
 <div class="tarjeta-tipo c0" id="tipo-1">
   <h3>Calcular el intervalo</h3>
   <div class="recuadro def"><span class="tit">Intervalo de confianza</span><div class="formula">$$ \Big(\hat p-z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\;,\;\hat p+z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\Big) $$</div><table class="tabla"><tbody><tr><td>$1-\alpha$</td><td>$0{,}90$</td><td>$0{,}95$</td><td>$0{,}97$</td><td>$0{,}99$</td></tr><tr><td>$z_{\alpha/2}$</td><td>$1{,}645$</td><td>$1{,}96$</td><td>$2{,}17$</td><td>$2{,}575$</td></tr></tbody></table></div>
@@ -63,24 +65,20 @@
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Tamaño mínimo de la muestra</h3>
-  <div class="recuadro def"><span class="tit">Tamaño mínimo</span><div class="formula">$$ n\ge\frac{z_{\alpha/2}^2\;\hat p\,\hat q}{E^2} $$</div><p>Sin estimación previa: $\hat p=\hat q=0{,}5$.</p></div>
+  <div class="recuadro def"><span class="tit">Tamaño mínimo</span><div class="formula">$$ n\ge\frac{z_{\alpha/2}^2\;\hat p\,\hat q}{E^2} $$</div><p>Sin estimación previa: $\hat p=\hat q=0{,}5$ (el caso más desfavorable). Redondea hacia arriba.</p></div>
   <div class="ppau" data-a="4" data-s="Tamaño mínimo de la muestra"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Dado el intervalo: proporción, error, n o confianza</h3>
-  <div class="recuadro def"><span class="tit">Del intervalo $(a,\,b)$ a los datos</span><div class="formula">$$ \hat p=\frac{a+b}{2}\qquad E=\frac{b-a}{2} $$</div><p>Con $E=z_{\alpha/2}\sqrt{\hat p\,\hat q/n}$ se despeja $n$ o $z_{\alpha/2}$; el número de casos de la muestra es $\hat p\cdot n$.</p></div>
+  <div class="recuadro def"><span class="tit">Del intervalo $(a,\,b)$ a los datos</span><div class="formula">$$ \hat p=\frac{a+b}{2}\qquad E=\frac{b-a}{2} $$</div><p>De $E=z_{\alpha/2}\sqrt{\dfrac{\hat p\,\hat q}{n}}$ se despeja $n$ o $z_{\alpha/2}$. Casos en la muestra: $\hat p\cdot n$.</p></div>
   <div class="ppau" data-a="4" data-s="Dado el intervalo: proporción, error, n o confianza"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Razonar: amplitud, confianza y «¿se puede afirmar?»</h3>
-  <div class="recuadro def"><span class="tit">Qué le pasa al error</span><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}} $$</div><p>Más tamaño: menos error y menos amplitud. Más confianza: más error.</p></div>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Qué le pasa al error</span><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}} $$</div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$n\uparrow\Rightarrow E\downarrow$</div><div class="cm-n">$1-\alpha\uparrow\Rightarrow z_{\alpha/2}\uparrow\Rightarrow E\uparrow$</div><div class="cm-n">Amplitud $A=2E$</div></div></div><p>Menos error con la misma confianza $\Rightarrow$ aumenta $n$.</p></div><div class="recuadro def"><span class="tit">¿Se puede afirmar que $p=p_0$?</span><p>$p_0\in$ intervalo $\Rightarrow$ sí, con esa confianza.</p><p>$p_0\notin$ intervalo $\Rightarrow$ no.</p></div></div>
   <div class="ppau" data-a="4" data-s="Razonar: amplitud, confianza y «¿se puede afirmar?»"></div>
 </div>
-</section><section id="resumen">
-  <h2>Resumen de fórmulas y conceptos</h2>
-  <div class="res-tarjetas"><div class="res-t c0"><h3>Intervalo</h3><p>$\hat p\pm z_{\alpha/2}\sqrt{\hat p\hat q/n}$</p></div><div class="res-t c1"><h3>Tamaño</h3><p>$n\ge z_{\alpha/2}^2\hat p\hat q/E^2$</p></div><div class="res-t c2"><h3>Sin datos</h3><p>$p=q=0{,}5$</p></div></div>
-  <nav class="siguiente" aria-label="Apartados"><a href="ic-media.html"><small>Anterior</small><b>3. Intervalo de confianza para la media</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Tabla de selectividad</b></a></nav>
-</section>
+</section><nav class="siguiente" aria-label="Apartados"><a href="ic-media.html"><small>Anterior</small><b>3. Intervalo de confianza para la media</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Tabla de selectividad</b></a></nav>
 </div>
   </main>
 </div>
