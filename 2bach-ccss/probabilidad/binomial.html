@@ -28,6 +28,7 @@
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261218e" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222a" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -52,39 +53,34 @@
   <h3>Truco</h3><ul><li>Al menos, como máximo, más de, menos de: piensa primero en el contrario.</li><li>«Al menos uno»: $1-P(X=0)=1-q^n$.</li><li>Calculadora: DIST → BINM → Bpd para $P(X=k)$; Bcd para $P(X\le k)$.</li></ul>
 </section>
 </div>
-<section id="metodo">
-  <h2>Pasos</h2>
-  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">¿Es binomial?</span><ol><li>$X$ = número de … en las $n$ …</li><li>B: dos resultados, éxito con $p$ constante. I: independientes. N: número fijo $n$.</li><li>Escribe $X\sim B(n;\,p)$ y $q=1-p$.</li></ol></div><div class="recuadro metodo"><span class="tit">Calcular</span><div class="ramas en-paso"><div class="rama"><span class="si">Exactamente $k$</span><span class="fl">→</span><span>La fórmula</span></div><div class="rama"><span class="si">Pocos valores</span><span class="fl">→</span><span>Suma de fórmulas</span></div><div class="rama"><span class="si">Muchos valores</span><span class="fl">→</span><span>El contrario</span></div><div class="rama"><span class="si">$n$ grande</span><span class="fl">→</span><span>Aproximar por la normal (apartado 8)</span></div></div></div></div>
-</section>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos con la binomial</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$X=$ n.º de éxitos en las $n$ repeticiones</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Binomial: dos resultados, $p$ constante, independientes, $n$ fijo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$X\sim B(n;\,p)$, $q=1-p$</div></div></div><div class="cmapa"><div class="cm-raiz">Calcula</div><div class="cm-ramas cm-alinea" style="--n:4"><div class="cm-col"><div class="cm-n cm-t">$X=k$</div><div class="cm-n">La fórmula</div></div><div class="cm-col"><div class="cm-n cm-t">Pocos valores</div><div class="cm-n">Suma de fórmulas</div></div><div class="cm-col"><div class="cm-n cm-t">Muchos valores</div><div class="cm-n">El contrario</div></div><div class="cm-col"><div class="cm-n cm-t">$np\ge5$, $nq\ge5$</div><div class="cm-n">Aproxima por la normal</div></div></div></div>
+</div>
 <div class="tarjeta-tipo c0" id="tipo-1">
   <h3>Exactamente k, al menos, como máximo</h3>
-  <div class="recuadro def"><span class="tit">Fórmula de la binomial</span><div class="formula">$$ P(X=k)=\binom nk\,p^k\,q^{\,n-k},\qquad \binom nk=\frac{n!}{k!\,(n-k)!} $$</div><p>Las combinaciones sobre los éxitos son las mismas que sobre los fracasos: $\binom nk=\binom n{n-k}$.</p></div>
-  <div class="recuadro def"><span class="tit">Del enunciado a $X$</span><table class="tabla"><tbody><tr><td>exactamente $k$</td><td>$X=k$</td></tr><tr><td>al menos $k$</td><td>$X\ge k$</td></tr><tr><td>como máximo, a lo sumo $k$</td><td>$X\le k$</td></tr><tr><td>más de $k$</td><td>$X\ge k+1$</td></tr><tr><td>menos de $k$</td><td>$X\le k-1$</td></tr><tr><td>al menos uno</td><td>$1-P(X=0)$</td></tr></tbody></table></div>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Fórmula de la binomial</span><div class="formula">$$ P(X=k)=\binom nk\,p^k\,q^{\,n-k} $$</div><div class="formula">$$ \binom nk=\frac{n!}{k!\,(n-k)!}=\binom n{n-k} $$</div></div><div class="recuadro def"><span class="tit">Del enunciado a $X$</span><table class="tabla"><tbody><tr><td>exactamente $k$</td><td>$X=k$</td></tr><tr><td>al menos $k$</td><td>$X\ge k$</td></tr><tr><td>como máximo $k$</td><td>$X\le k$</td></tr><tr><td>más de $k$</td><td>$X\ge k+1$</td></tr><tr><td>menos de $k$</td><td>$X\le k-1$</td></tr><tr><td>al menos uno</td><td>$1-P(X=0)=1-q^n$</td></tr></tbody></table></div></div>
   <div class="ppau" data-a="7" data-s="Exactamente k, al menos, como máximo"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Media y desviación típica</h3>
-  <div class="recuadro def"><span class="tit">Parámetros</span><div class="formula">$$ \mu=E(X)=n\cdot p\qquad\qquad \sigma=\sqrt{n\cdot p\cdot q} $$</div><p>El «número esperado» de éxitos es la media. Si la incógnita es $n$: $\;n\cdot p\ge$ valor pedido.</p></div>
+  <div class="recuadro def"><span class="tit">Parámetros</span><div class="formula">$$ \mu=E(X)=n\,p\qquad\sigma=\sqrt{n\,p\,q} $$</div><p>Número esperado de éxitos $=\mu$. Si la incógnita es $n$: $n\,p\ge$ valor pedido $\Rightarrow n\ge\dots$</p></div>
   <div class="ppau" data-a="7" data-s="Media y desviación típica"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Con probabilidad condicionada</h3>
-  <div class="recuadro def"><span class="tit">Condicionada con $X$</span><div class="formula">$$ P(X=4\,/\,X\ge2)=\frac{P(X=4\,\cap\,X\ge2)}{P(X\ge2)}=\frac{P(X=4)}{P(X\ge2)} $$</div><p>La intersección se queda con los valores que cumplen las dos condiciones.</p></div>
+  <div class="recuadro def"><span class="tit">Condicionada con $X$</span><div class="formula">$$ P(X=4\,|\,X\ge2)=\frac{P(X=4\,\cap\,X\ge2)}{P(X\ge2)}=\frac{P(X=4)}{P(X\ge2)} $$</div><p>La intersección: los valores que cumplen las dos condiciones.</p></div>
   <div class="ppau" data-a="7" data-s="Con probabilidad condicionada"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Dentro de un problema más largo</h3>
-  <div class="recuadro def"><span class="tit">Primero $p$</span><p>El $p$ de la binomial sale de otro apartado: una condicionada, la probabilidad total, una tabla o la normal. Calcúlalo, escribe $X\sim B(n;\,p)$ y sigue.</p></div>
+  <div class="recuadro def"><span class="tit">Primero $p$</span><p>$p$ sale de otro apartado: una condicionada, la probabilidad total, una tabla o la normal. Después $X\sim B(n;\,p)$.</p></div>
   <div class="ppau" data-a="7" data-s="Dentro de un problema más largo"></div>
 </div>
 </section>
-<section id="resumen">
-  <h2>Resumen de fórmulas y conceptos</h2>
-  <div class="res-tarjetas"><div class="res-t c0"><h3>Binomial</h3><p>$P(X=k)=\binom nk p^kq^{n-k}$</p></div><div class="res-t c1"><h3>Media</h3><p>$\mu=np$, $\;\sigma=\sqrt{npq}$</p></div><div class="res-t c2"><h3>Al menos uno</h3><p>$1-q^n$</p></div></div>
-  <nav class="siguiente" aria-label="Apartados"><a href="bayes.html"><small>Anterior</small><b>6. Probabilidad total y teorema de Bayes</b></a><a class="sig" href="normal.html"><small>Siguiente</small><b>8. Distribución normal y aproximación de la binomial</b></a></nav>
-</section>
+<nav class="siguiente" aria-label="Apartados"><a href="bayes.html"><small>Anterior</small><b>6. Probabilidad total y teorema de Bayes</b></a><a class="sig" href="normal.html"><small>Siguiente</small><b>8. Distribución normal y aproximación de la binomial</b></a></nav>
 </div>
   </main>
 </div>

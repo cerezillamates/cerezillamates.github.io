@@ -28,6 +28,7 @@
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261218e" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222a" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -52,15 +53,15 @@
   <h3>Truco</h3><ul><li>Método de las fracciones sucesivas: cada vez una menos arriba y abajo.</li><li>Independientes: el producto de las probabilidades.</li></ul>
 </section>
 </div>
-<section id="metodo">
-  <h2>Pasos</h2>
-  <div class="mapa-pasos"><div class="recuadro metodo"><span class="tit">El camino</span><ol><li>Dibuja el árbol o escribe el orden de las extracciones.</li><li>Multiplica por el camino.</li></ol></div><div class="recuadro metodo"><span class="tit">Varios caminos</span><ol><li>Suma los caminos que cumplen lo que piden.</li><li>Si son muchos, usa el contrario.</li></ol></div></div>
-</section>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo c0" id="tipo-1">
-  <h3>Sin reemplazamiento</h3>
-  <div class="recuadro def"><span class="tit">Fracciones sucesivas</span><div class="formula">$$ P(MMM)=\frac{12}{20}\cdot\frac{11}{19}\cdot\frac{10}{18} $$</div><p>Con reemplazamiento la urna no cambia y las extracciones son independientes.</p></div>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos con un diagrama de árbol</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Árbol: las ramas de cada nudo suman $1$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Un camino: $\times$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Varios caminos: $+$</div></div><div class="cm-fin"><div class="cm-n">Muchos caminos $\Rightarrow$ $P(\text{al menos uno})=1-P(\text{ninguno})$</div></div></div>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="tipo-3"></span>
+  <h3>Extracciones: sin o con reemplazamiento</h3>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Sin reemplazamiento</span><p>Urna con 12 M y 8 H:</p><div class="formula">$$ P(MMM)=\frac{12}{20}\cdot\frac{11}{19}\cdot\frac{10}{18} $$</div><p>Cada vez, una menos arriba y abajo.</p></div><div class="recuadro def"><span class="tit">Con reemplazamiento</span><p>La urna no cambia: extracciones independientes.</p><div class="formula">$$ P(MMM)=\Big(\frac{12}{20}\Big)^3 $$</div></div></div><p class="nota">Varios órdenes: $P(\text{2 M y 1 H})=3\cdot\frac{12}{20}\cdot\frac{11}{19}\cdot\frac{8}{18}$ (MMH, MHM, HMM).</p>
   <div class="ppau" data-a="5" data-s="Sin reemplazamiento"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
@@ -68,17 +69,8 @@
   <div class="recuadro def"><span class="tit">Sucesos independientes</span><div class="formula">$$ P(A\cap B\cap C)=P(A)\cdot P(B)\cdot P(C) $$</div><div class="formula">$$ P(\text{al menos uno})=1-P(\bar A)\cdot P(\bar B)\cdot P(\bar C) $$</div></div>
   <div class="ppau" data-a="5" data-s="Independientes: al menos uno"></div>
 </div>
-<div class="tarjeta-tipo c2" id="tipo-3">
-  <h3>Con reemplazamiento</h3>
-  <div class="recuadro def"><span class="tit">Se devuelve</span><p>Con reemplazamiento la urna no cambia: cada extracción tiene la misma probabilidad y se multiplica.</p></div>
-  <div class="ppau" data-a="5" data-s="Con reemplazamiento"></div>
-</div>
 </section>
-<section id="resumen">
-  <h2>Resumen de fórmulas y conceptos</h2>
-  <div class="res-tarjetas"><div class="res-t c0"><h3>Camino</h3><p>Se multiplica</p></div><div class="res-t c1"><h3>Varios caminos</h3><p>Se suman</p></div><div class="res-t c2"><h3>Al menos uno</h3><p>$1-P(\text{ninguno})$</p></div></div>
-  <nav class="siguiente" aria-label="Apartados"><a href="tablas.html"><small>Anterior</small><b>4. Tablas de contingencia</b></a><a class="sig" href="bayes.html"><small>Siguiente</small><b>6. Probabilidad total y teorema de Bayes</b></a></nav>
-</section>
+<nav class="siguiente" aria-label="Apartados"><a href="tablas.html"><small>Anterior</small><b>4. Tablas de contingencia</b></a><a class="sig" href="bayes.html"><small>Siguiente</small><b>6. Probabilidad total y teorema de Bayes</b></a></nav>
 </div>
   </main>
 </div>
