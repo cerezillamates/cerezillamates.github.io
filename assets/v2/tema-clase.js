@@ -19,7 +19,7 @@ function mate(t, bloque){
   catch(e){ (window.ERRORES = window.ERRORES || []).push(t + " → " + e.message); return "<code>" + esc(t) + "</code>"; }
 }
 function texto(h){
-  return h.replace(/(\d) (?=(ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ return '<div class="tc-formula">' + mate("\\displaystyle " + t, true) + "</div>"; })
+  return h.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\d) (?=(ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ return '<div class="tc-formula">' + mate("\\displaystyle " + t, true) + "</div>"; })
           .replace(/\$([^$]+?)\$([.,;:?!)»]*)/g, function(_, t, z){ return z ? '<span class="tc-nw">' + mate(t) + z + "</span>" : mate(t); });
 }
 /* ---------- gráficas ----------
@@ -40,6 +40,7 @@ function suave(P){
 }
 var nclip = 0;
 function grafica(g, paso){
+  if(typeof g === "string") return '<div class="tc-fig tc-hecho">' + (g.slice(0, 4) === "<svg" ? g : texto(g)) + "</div>";      /* dibujo ya hecho (calculos.js) */
   if(Array.isArray(g)) return '<div class="tc-varias n' + g.length + '">' + g.map(function(u){ return grafica(u, paso); }).join("") + "</div>";
   var x0 = g.x[0], x1 = g.x[1], dx = g.x[2], y0 = g.y[0], y1 = g.y[1], dy = g.y[2];
   var W = 760, nx = (x1 - x0) / dx, ny = (y1 - y0) / dy;
@@ -136,7 +137,7 @@ function armazon(){
     '<a class="tc-todas" href="#fichas">Todas las fichas para estudiar</a>';
   if(window.innerWidth < 1000) document.body.classList.add("sin-indice");
 }
-function grande(g){ if(Array.isArray(g)) return g.map(function(u){ return grande(u); }); var r = {}; for(var k in g) r[k] = g[k]; r.letra = g.chica ? 40 : 34; return r; }   /* números más grandes en las pantallas de 4 */
+function grande(g){ if(typeof g === "string") return g; if(Array.isArray(g)) return g.map(function(u){ return grande(u); }); var r = {}; for(var k in g) r[k] = g[k]; r.letra = g.chica ? 40 : 34; return r; }   /* números más grandes en las pantallas de 4 */
 function pantallas(A){ var r = [], n = (A.clase || []).length; for(var i = 0; i < n; i += 4) r.push((i + 1) + " a " + Math.min(n, i + 4)); return r; }
 function letraPon(){ document.documentElement.style.setProperty("--tc-k", letra); alto(); try { localStorage.setItem(CLAVE, letra); } catch(e){} }
 
@@ -161,7 +162,7 @@ function pinta(){
   E.innerHTML = '<div class="tc-cab">' + (cua ? '<p class="tc-que">' + (A.profe ? A.t : "Ejercicios de clase") + "<span>" + pantallas(A)[u.i] + " de " + A.clase.length + "</span></p>"
       : es ? '<p class="tc-que">Ejercicio ' + (u.i + 1) + " de " + (u.tipo === "x" ? A.clase : A.ejercicios).length + "<span>" + u.d.t + '</span>' + (u.tipo === "x" ? '<a class="tc-vuelve" href="#' + (u.a + 1) + "-clase-" + (Math.floor(u.i / 4) + 1) + '">Volver a los 4</a>' : "") + '</p><div class="tc-enun tc-texto">' + texto(u.d.en.replace(/([^>])<div class="tc-tabla">/, '$1<br><div class="tc-tabla">')) + "</div>"
       : '<p class="tc-que">Ficha ' + (u.i + 1) + " de " + A.fichas.length + "</p><h1>" + u.d.t + "</h1>") + '</div><div class="tc-rollo"></div><canvas class="tc-lienzo" aria-label="Pizarra para escribir"></canvas>';
-  if(cua) el(".tc-rollo").innerHTML = '<div class="tc-cuatro">' + A.clase.slice(n1, n1 + 4).map(function(x, j){ var g = x[2] && seVe(x[2]) ? grafica(grande(x[2]), 0) : ""; return '<article class="tc-texto' + (g ? " cg" : "") + '"><a class="tc-num" href="#' + (u.a + 1) + "-corregir-" + (n1 + j + 1) + '" title="Corregir este ejercicio">' + (n1 + j + 1) + "</a><div>" + texto(x[0]) + "</div>" + g + "</article>"; }).join("") + "</div>";
+  if(cua) el(".tc-rollo").innerHTML = '<div class="tc-cuatro' + (A.clase.slice(n1, n1 + 4).some(function(x){ return x[2] && seVe(x[2]); }) ? "" : " amplio") + '">' + A.clase.slice(n1, n1 + 4).map(function(x, j){ var g = x[2] && seVe(x[2]) ? grafica(grande(x[2]), 0) : ""; return '<article class="tc-texto' + (g ? " cg" : "") + '"><a class="tc-num" href="#' + (u.a + 1) + "-corregir-" + (n1 + j + 1) + '" title="Corregir este ejercicio">' + (n1 + j + 1) + "</a><div>" + texto(x[0]) + "</div>" + g + "</article>"; }).join("") + "</div>";
   else if(es) pintaPasos(); else { el(".tc-rollo").innerHTML = fichaHTML(u.d, true); if(u.d.lab) lab(u.d); }
   el(".tc-ap").textContent = (u.a + 1) + ". " + A.t;
   els(".tc-indice a").forEach(function(a){ var si = a.getAttribute("href") === "#" + clave(u); if(si) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
@@ -172,12 +173,13 @@ function pinta(){
   P.innerHTML = '<button type="button" data-h="ant"' + (ant ? "" : " disabled") + '>Anterior</button><span class="tc-pasos"></span>' + 
     (es || cua ? '<span class="tc-crono"><button type="button" data-h="tmenos" aria-label="Un minuto menos">−</button><button type="button" data-h="crono" title="Poner en marcha o parar"></button><button type="button" data-h="tmas" aria-label="Un minuto más">+</button></span>' : "") +
     '<button type="button" class="tc-sig" data-h="sig"' + (sig ? "" : " disabled") + ">" + (!sig ? "Fin del tema" : sig.a !== u.a ? (sig.a === NCTL ? "Batería resuelta" : "Apartado " + (sig.a + 1)) : sig.tipo === "c" ? "De clase: " + pantallas(A)[sig.i] : sig.tipo === "x" ? "Corregir el " + (sig.i + 1) : sig.tipo === "e" ? "Ejercicio " + (sig.i + 1) : "Siguiente ficha") + "</button>";
+  if(cua){ var Z = el(".tc-rollo"); if(Z.scrollHeight > Z.clientHeight + 4) el(".tc-cuatro").classList.remove("amplio"); if(Z.scrollHeight > Z.clientHeight + 4) el(".tc-cuatro").classList.add("junto"); }   /* si no cabe, letra normal */
   pie(); var mt = cua ? "c" : "e"; if(mt !== crTipo){ crTipo = mt; if(!reloj){ minutos = cua ? 10 : 3; queda = minutos * 60; } } pinCrono(); alto(); piz.cambia(clave(u)); document.title = (cua ? "Ejercicios de clase" : es ? "Ejercicio " + (u.i + 1) : u.d.t) + " · " + D.tema + " · " + D.curso;
 }
 function alto(){ var R = el(".tc-rollo"); if(R) R.style.setProperty("--rh", Math.max(280, R.clientHeight - 36) + "px"); }
 window.addEventListener("resize", alto);
 /* ¿la gráfica es parte del enunciado o solo de la solución? */
-function seVe(g){ return Array.isArray(g) || (g.e || []).some(function(e){ var o = e[e.length - 1]; return !(o && typeof o === "object" && !Array.isArray(o) && o.k); }); }
+function seVe(g){ return typeof g === "string" || Array.isArray(g) || (g.e || []).some(function(e){ var o = e[e.length - 1]; return !(o && typeof o === "object" && !Array.isArray(o) && o.k); }); }
 function pintaPasos(){
   var u = TODO[S.n], R = el(".tc-rollo"), g = u.d.g ? grafica(u.d.g, S.paso) : "";
   R.innerHTML = '<div class="tc-cuerpo' + (g ? " con-graf" : "") + (Array.isArray(u.d.g) ? " varias" : "") + '">' + (g ? '<div class="tc-izq">' + g + "</div>" : "") + '<ol class="tc-der tc-lista tc-texto">' + u.d.p.slice(0, S.paso).map(function(p, i){ return pasoHTML(p, i, u); }).join("") + "</ol></div>";
@@ -204,7 +206,7 @@ function portada(){
   document.title = D.tema + " · " + D.curso + " · Mercedes Cerezo";
   el(".tc-escena").innerHTML = '<div class="tc-portada"><p class="tc-curso">' + D.curso + "</p><h1>" + D.tema + "</h1><p>" + D.intro + '</p><ol>' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
     return "<li><h2>" + A.t + "</h2><p>" + A.d + '</p><p class="tc-ir"><a href="#' + (a+1) + '-ficha-1">' + A.fichas.length + ' fichas</a><a href="#' + (a+1) + '-ejercicio-1">' + A.ejercicios.length + " ejercicios para explicar</a><a href=\"#" + (a+1) + '-clase-1">' + A.clase.length + " ejercicios de clase</a></p></li>"; }).join("") +
-    '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería de 20 preguntas para el control</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p></div>';
+    '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería de 20 preguntas para el control</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p>' + (D.videos ? "<h2>Vídeos</h2><ul>" + D.videos.map(function(v){ return '<li class="tc-vid"><a href="' + v[1] + '" target="_blank" rel="noopener">' + v[0] + "</a></li>"; }).join("") + "</ul>" : "") + "</div>";
 }
 function repaso(){
   S = null; piz.cierra(); document.body.classList.add("tc-rep"); document.body.classList.remove("tc-ini"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "Fichas para estudiar";
