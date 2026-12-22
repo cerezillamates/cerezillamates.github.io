@@ -160,6 +160,8 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     const visibles = () => PAGS[act].g.els.filter(e => !e.classList.contains("oculta-pant")).concat(pie);
     let alEntrar = true;
     const ajusta = (entra) => { const vs = visibles(); vs.forEach(e => e.style.zoom = ""); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
+      /* en el móvil no se encoge: letra a tamaño normal y la ficha se desplaza hacia abajo */
+      if(innerWidth < 760) return;
       /* al entrar en la página, la primera tarjeta tiene que caber debajo del título */
       const arriba = alEntrar && scrollY < 40 ? Math.max(altoCab(), vs[0].getBoundingClientRect().top + 6) : altoCab();
       const h = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52, cabe = innerHeight - arriba;
