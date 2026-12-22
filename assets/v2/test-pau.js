@@ -153,7 +153,8 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       const ult = P.g.els[P.g.els.length - 1]; ult.after(pie);
       ajusta(!sube); if(sube) coloca(P);
       /* las gráficas se dibujan al aparecer: se vuelve a ajustar cuando ya están */
-      clearTimeout(muestra.t); muestra.t = setTimeout(() => { ajusta(); if(sube) coloca(P); }, 350); };
+      clearTimeout(muestra.t); clearTimeout(muestra.t2); muestra.t = setTimeout(() => { ajusta(); if(sube) coloca(P); }, 350);
+      muestra.t2 = setTimeout(() => { ajusta(); if(sube) coloca(P); }, 1200); };
     /* si no cabe en la pantalla, se reduce un poco (hasta el 62 %) para verla entera */
     const altoCab = () => { const c = document.querySelector("header.barra"); return (c ? c.getBoundingClientRect().height : 59) + nav.getBoundingClientRect().height + 12; };
     const visibles = () => PAGS[act].g.els.filter(e => !e.classList.contains("oculta-pant")).concat(pie);
@@ -166,9 +167,13 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       const z = h > cabe ? Math.max(.62, cabe / h) : Math.min(1.45, cabe / h);
       if(Math.abs(z - 1) > .03) vs.forEach(e => e.style.zoom = z.toFixed(3));
       /* con el zoom cambia el ancho y la altura de cada caja: se vuelve a medir y se corrige */
-      for(let k = 0; k < 2; k++){ const z0 = parseFloat(vs[0].style.zoom) || 1, h2 = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52;
-        if(h2 <= cabe + 2 && (z0 >= 1.45 || h2 > cabe - 30)) break;
-        const z2 = Math.min(1.45, Math.max(.6, z0 * cabe / h2)); if(Math.abs(z2 - z0) < .01) break; vs.forEach(e => e.style.zoom = z2.toFixed(3)); } };
+      /* se guarda el mayor zoom con el que cabe: si al medir oscila, se queda ese */
+      let cabeCon = 0, fin = false;
+      for(let k = 0; k < 5; k++){ const z0 = parseFloat(vs[0].style.zoom) || 1, h2 = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52;
+        if(h2 <= cabe + 2) cabeCon = Math.max(cabeCon, z0);
+        if(h2 <= cabe + 2 && (z0 >= 1.45 || h2 > cabe - 30)){ fin = true; break; }
+        const z2 = Math.min(1.45, Math.max(.6, z0 * cabe / h2)); if(Math.abs(z2 - z0) < .01){ fin = h2 <= cabe + 2; break; } vs.forEach(e => e.style.zoom = z2.toFixed(3)); }
+      if(!fin && cabeCon) vs.forEach(e => e.style.zoom = cabeCon.toFixed(3)); };
     /* al pulsar, la tarjeta se coloca justo debajo de las fichas */
     const coloca = P => { const y = P.g.t.getBoundingClientRect().top + scrollY - altoCab(); window.scrollTo({top: Math.max(0, y)}); };
     let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => ajusta()); });

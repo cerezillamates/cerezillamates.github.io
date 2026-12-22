@@ -1645,3 +1645,8 @@ body.por-pantallas .volteo:not(.vuelta)>.dorso,body.por-pantallas .volteo.vuelta
 /* cajas de decisión en tres o cuatro columnas fijas (en el móvil, las que quepan) */
 @media (min-width:761px){.cm-dec.cm-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cm-dec.cm-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){.cm-dec.cm-3,.cm-dec.cm-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* en las subtarjetas estrechas, la etiqueta de cada rama no reserva ancho fijo */
+.cuatro-cols .rama{grid-template-columns:max-content 1.6em minmax(0,1fr);padding:6px 10px}
+@media (min-width:1200px){body.por-pantallas .cuatro-cols:has(>:nth-child(2):last-child){column-count:2}
+  body.por-pantallas .cuatro-cols:has(>:nth-child(3):last-child){column-count:3}
+  body.por-pantallas .cuatro-cols:has(>:only-child){column-count:1}}
