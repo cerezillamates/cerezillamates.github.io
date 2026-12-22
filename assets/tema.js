@@ -383,7 +383,7 @@ function tamLetra(z, lam, max){
   const cabe = f => { lam.style.fontSize = f+"px"; return lam.offsetHeight <= alto && z.scrollWidth <= z.clientWidth + 1; };
   const mejor = () => {
     if(cabe(max)) return max;
-    let lo = 8, hi = max;
+    let lo = Math.min(max, z.clientWidth >= 900 ? 17 : 15), hi = max;   // más pequeña no se lee: entonces se baja con el dedo
     for(let k=0;k<14;k++){ const m=(lo+hi)/2; cabe(m) ? lo=m : hi=m; }
     return lo;
   };
@@ -553,6 +553,7 @@ function proyectar(ap){
     // los elementos con el mismo número de orden salen a la vez (el paso escrito y su dibujo)
     const grupo = p.dataset.o!==undefined ? pasosOcultos().filter(q=>q.dataset.o===p.dataset.o) : [p];
     grupo.forEach(q=>{ q.classList.remove("oculto"); q.classList.add("nuevo"); if(q.tagName==="LI") q.classList.add("actual"); });
+    if(grupo[0] && $("zona").scrollHeight > $("zona").clientHeight + 2) grupo[grupo.length-1].scrollIntoView({block:"nearest"});
     actualizar(); return true;
   }
   function sig(){ if(i<L.length-1){ i++; pintar(); } else if(fin) location.href = fin.u; }
@@ -659,6 +660,7 @@ function clase(ap){
   const nivel = e => e.nivel ? `<span class="nivel n-${e.nivel.toLowerCase()}">${e.nivel}</span>` : "";
   function ocultos(){ return [...lam.querySelectorAll(".paso.oculto")]; }
   function pintar(){
+    z.scrollTop = 0;
     $("cont").textContent = i<0 ? (NP()>1 ? `Enunciados · pantalla ${pg+1} de ${NP()}` : "Enunciados") : i<E.length ? `Corrección ${ap._pre}${i+1} · ${i+1} de ${E.length}` : "✓";
     $("bar").style.width = (i<0 ? 0 : Math.min(i+1,E.length)/E.length*100)+"%";
     history.replaceState(null,"", i<0 ? (pg ? "#todos-"+(pg+1) : "#todos") : "#"+(i+1));
@@ -714,6 +716,7 @@ function clase(ap){
     // los elementos con el mismo número de orden salen a la vez (el paso escrito y su dibujo)
     const grupo = p.dataset.o!==undefined ? ocultos().filter(q=>q.dataset.o===p.dataset.o) : [p];
     grupo.forEach(q=>{ q.classList.remove("oculto"); q.classList.add("nuevo"); if(q.tagName==="LI") q.classList.add("actual"); });
+    if(grupo[0] && $("zona").scrollHeight > $("zona").clientHeight + 2) grupo[grupo.length-1].scrollIntoView({block:"nearest"});
     actualizar(); return true;
   }
   function verTodo(){ lam.querySelectorAll(".actual").forEach(x=>x.classList.remove("actual")); ocultos().forEach(p=>p.classList.remove("oculto")); actualizar(); }

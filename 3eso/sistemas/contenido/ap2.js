@@ -1,0 +1,73 @@
+/* 3.º ESO · Sistemas de ecuaciones · Apartado 2: Problemas con sistemas */
+(function(){
+const R = String.raw, A = window.ALG || {tabla:()=>"",sis:()=>""}, S = A.sis;
+TEMA.registrar({
+  num: 2, titulo: "Problemas con sistemas",
+  clase: [
+    { nivel:"Aplicación", min:6, enun:"En un garaje hay 44 vehículos entre coches y motos. En total suman 148 ruedas. ¿Cuántos hay de cada clase?",
+      pasos:[R`Coches: $x$. Motos: $y$`, R`Vehículos y ruedas: ${S("x + y = 44","4x + 2y = 148")}`, R`Primera por $-2$: $-2x - 2y = -88$. Sumo con la segunda: $2x = 60 \;\Rightarrow\; x = 30$`, R`$30 + y = 44 \;\Rightarrow\; y = 14$`],
+      res:"Hay <b>30 coches</b> y <b>14 motos</b>.",
+      clave:"Una ecuación cuenta vehículos y la otra cuenta ruedas." },
+    { nivel:"Práctica", min:7, enun:"En un rombo, cada ángulo obtuso mide el cuádruple que cada ángulo agudo. ¿Cuánto miden los ángulos?",
+      pasos:[R`Ángulo agudo: $x$. Ángulo obtuso: $y$`, R`Los cuatro ángulos suman 360°: $2x + 2y = 360 \;\Rightarrow\; x + y = 180$`, S("x + y = 180","y = 4x"), R`Sustituyo: $x + 4x = 180 \;\Rightarrow\; 5x = 180 \;\Rightarrow\; x = 36$`, R`$y = 4 \cdot 36 = 144$`],
+      res:"Los ángulos miden <b>36°</b> y <b>144°</b>, dos de cada uno.",
+      clave:"La segunda ecuación no está en el enunciado, está en la figura: los ángulos de un cuadrilátero suman 360°." },
+    { nivel:"Problema", min:8, enun:"La edad de Alberto es el doble que la de Coral. Hace 7 años, la suma de sus edades era igual a la edad que Alberto tiene ahora. ¿Qué edad tiene cada uno?",
+      pasos:[A.tabla([["","Ahora","Hace 7 años"],["Alberto",R`$x$`,R`$x - 7$`],["Coral",R`$y$`,R`$y - 7$`]]), S("x = 2y","x - 7 + y - 7 = x"), R`En la segunda, la $x$ se va: $y - 14 = 0 \;\Rightarrow\; y = 14$`, R`$x = 2 \cdot 14 = 28$`],
+      res:"Alberto tiene <b>28 años</b> y Coral, <b>14</b>.",
+      clave:"Hace 7 años se restan 7 a cada uno: en total, 14. Y la edad de Alberto en el segundo miembro es la de ahora." },
+    { nivel:"Problema", min:8, enun:"Un tostadero mezcla café de 12 €/kg con otro de 8 €/kg y consigue 60 kg a 9,50 €/kg. ¿Cuántos kilos ha usado de cada uno?",
+      pasos:[A.tabla([["","Kilos","Precio","Dinero"],["Caro",R`$x$`,"12",R`$12x$`],["Barato",R`$y$`,"8",R`$8y$`],["Mezcla","60","9,50","570"]]), S("x + y = 60","12x + 8y = 570"), R`$y = 60 - x \;\Rightarrow\; 12x + 8(60 - x) = 570$`, R`$4x = 90 \;\Rightarrow\; x = 22{,}5$`, R`$y = 60 - 22{,}5 = 37{,}5$`],
+      res:"Ha usado <b>22,5 kg</b> del caro y <b>37,5 kg</b> del barato.",
+      clave:"Comprueba que tiene sentido: 9,50 está más cerca de 8 que de 12, así que tiene que haber más del barato." },
+    { nivel:"Problema", min:9, enun:"Una chaqueta y un pantalón costaban 120 €. En rebajas, la chaqueta baja un 20 % y el pantalón, un 10 %, y pago 100 € por las dos cosas. ¿Cuánto costaba cada prenda antes de las rebajas?",
+      pasos:[R`Precios sin rebaja: chaqueta, $x$; pantalón, $y$`, R`Índices: $1 - 0{,}20 = 0{,}80 \;$ y $\; 1 - 0{,}10 = 0{,}90$`, S("x + y = 120","0{,}80x + 0{,}90y = 100"), R`$y = 120 - x \;\Rightarrow\; 0{,}80x + 108 - 0{,}90x = 100$`, R`$-0{,}10x = -8 \;\Rightarrow\; x = 80$`, R`$y = 120 - 80 = 40$`],
+      res:"La chaqueta costaba <b>80 €</b> y el pantalón, <b>40 €</b>.",
+      clave:"Las dos ecuaciones son de dinero: una antes de las rebajas y otra después. En la segunda van los índices, no los descuentos." },
+    { nivel:"Reto", min:9, enun:"Un barco recorre 36 km río abajo en 2 horas. Para volver, río arriba, tarda 3 horas. ¿Cuál es la velocidad del barco en aguas tranquilas? ¿Y la de la corriente?",
+      pasos:[R`Barco: $x$ km/h. Corriente: $y$ km/h`, R`Río abajo: $x + y = 36 : 2 = 18$`, R`Río arriba: $x - y = 36 : 3 = 12$`, S("x + y = 18","x - y = 12"), R`Sumo: $2x = 30 \;\Rightarrow\; x = 15$. Entonces, $y = 3$`],
+      res:"El barco va a <b>15 km/h</b> y la corriente, a <b>3 km/h</b>.",
+      clave:"A favor de la corriente las velocidades se suman; en contra, se restan." }
+  ],
+  casa: [
+    { nivel:"Básico", enun:"El perímetro de un rectángulo es de 54 cm y la base mide 3 cm menos que el doble de la altura. Halla sus dimensiones.", pasos:[R`Base: $x$. Altura: $y$`, S("2x + 2y = 54","x = 2y - 3"), R`$2(2y - 3) + 2y = 54 \;\Rightarrow\; 6y = 60 \;\Rightarrow\; y = 10$`, R`$x = 2 \cdot 10 - 3 = 17$`], res:"La base mide <b>17 cm</b> y la altura, <b>10 cm</b>." },
+    { nivel:"Básico", enun:"Un test tiene 20 preguntas. Cada acierto suma 0,50 puntos y cada fallo resta 0,25. Elena lo contesta todo y saca un 7. ¿Cuántas ha acertado?", pasos:[R`Aciertos: $x$. Fallos: $y$`, S("x + y = 20","0{,}50x - 0{,}25y = 7"), R`$y = 20 - x \;\Rightarrow\; 0{,}50x - 5 + 0{,}25x = 7$`, R`$0{,}75x = 12 \;\Rightarrow\; x = 16$`, R`$y = 20 - 16 = 4$`], res:"Ha acertado <b>16 preguntas</b> y ha fallado <b>4</b>." },
+    { nivel:"Consolidación", enun:"Hace 5 años, la edad de un padre era 7 veces la de su hijo. Dentro de 5 años será el triple. ¿Qué edad tiene cada uno?", pasos:[R`Padre: $x$. Hijo: $y$`, S("x - 5 = 7(y - 5)","x + 5 = 3(y + 5)"), R`Ordeno: $x = 7y - 30 \;$ y $\; x = 3y + 10$`, R`Igualo: $4y = 40 \;\Rightarrow\; y = 10$`, R`$x = 3 \cdot 10 + 10 = 40$`], res:"El padre tiene <b>40 años</b> y el hijo, <b>10</b>." },
+    { nivel:"Consolidación", enun:"Una persona reparte 6000 € entre dos depósitos, uno al 2 % anual y otro al 3 %. En un año gana 160 € de intereses. ¿Cuánto ha puesto en cada uno?", pasos:[R`Al 2 %: $x$. Al 3 %: $y$`, S("x + y = 6000","0{,}02x + 0{,}03y = 160"), R`$x = 6000 - y \;\Rightarrow\; 120 - 0{,}02y + 0{,}03y = 160$`, R`$0{,}01y = 40 \;\Rightarrow\; y = 4000$`, R`$x = 6000 - 4000 = 2000$`], res:"Ha puesto <b>2000 €</b> al 2 % y <b>4000 €</b> al 3 %." },
+    { nivel:"Problema", enun:"Las cifras de un número de dos cifras suman 12. Si se invierte el orden, sale un número 18 unidades mayor. ¿Cuál es el número?", pasos:[R`Decenas: $x$. Unidades: $y$. El número es $10x + y$`, S("x + y = 12","10y + x = 10x + y + 18"), R`Ordeno la segunda: $-9x + 9y = 18 \;\Rightarrow\; -x + y = 2$`, R`Sumo con la primera: $2y = 14 \;\Rightarrow\; y = 7$`, R`$x = 12 - 7 = 5$`], res:"El número es el <b>57</b>." },
+    { nivel:"Para pensar", enun:"Un coche sale de A hacia B a 90 km/h y, a la vez, un camión sale de B hacia A a 60 km/h. A y B están a 300 km. Con un sistema, halla cuánto tardan en cruzarse y a qué distancia de A.", pasos:[R`Distancia a A: $d$. Tiempo: $t$`, R`Coche y camión: ${S("d = 90t","300 - d = 60t")}`, R`Sustituyo: $300 - 90t = 60t \;\Rightarrow\; 150t = 300 \;\Rightarrow\; t = 2$`, R`$d = 90 \cdot 2 = 180$`], res:"Se cruzan a las <b>2 horas</b>, a <b>180 km</b> de A." }
+  ],
+  laminas: [
+    { portada:true, cuerpo:[{html:`<p class="gancho">Dos incógnitas necesitan dos ecuaciones. A veces una está escondida.</p>`}] },
+    { titulo:"Cantidades y dinero", cuerpo:[
+      {ej:{enun:"Un hotel tiene 50 habitaciones, dobles e individuales, y 87 camas. ¿Cuántas habitaciones hay de cada tipo?",
+        pasos:[R`Dobles: $x$. Individuales: $y$`, R`Habitaciones y camas: ${S("x + y = 50","2x + y = 87")}`, R`Resto la primera a la segunda: $x = 37$`, R`$y = 50 - 37 = 13$`], res:"Hay <b>37 dobles</b> y <b>13 individuales</b>.",
+        clave:"Dato escondido: una habitación doble tiene dos camas y una individual, una."}}
+    ]},
+    { titulo:"Los pasos", cuerpo:[
+      {html:`<ol class="lista"><li>Escribo <b>qué es la x y qué es la y</b>.</li><li>Saco <b>dos ecuaciones</b>, una de cada dato, con las mismas unidades en los dos miembros.</li><li><b>Resuelvo</b> por el método más corto.</li><li>Compruebo <b>en el enunciado</b> y contesto con una frase.</li></ol>`}
+    ], clave:"Comprueba en el enunciado, no en el sistema: si el sistema está mal planteado, la cuenta cuadra igual." },
+    { titulo:"Edades", cuerpo:[
+      {ej:{enun:"Hace 4 años, Lucía tenía el triple de edad que Mario. Dentro de 6 años tendrá el doble. ¿Qué edad tienen?",
+        pasos:[A.tabla([["","Hace 4 años","Ahora","Dentro de 6 años"],["Lucía",R`$x - 4$`,R`$x$`,R`$x + 6$`],["Mario",R`$y - 4$`,R`$y$`,R`$y + 6$`]]), S("x - 4 = 3(y - 4)","x + 6 = 2(y + 6)"), R`Ordeno: $x = 3y - 8 \;$ y $\; x = 2y + 6$`, R`Igualo: $3y - 8 = 2y + 6 \;\Rightarrow\; y = 14$, $\; x = 34$`], res:"Lucía tiene <b>34 años</b> y Mario, <b>14</b>.",
+        clave:"La x y la y son las edades de ahora. Cada ecuación sale de una columna."}}
+    ]},
+    { titulo:"Mezclas", cuerpo:[
+      {ej:{enun:"Se mezcla harina de 0,90 €/kg con otra de 1,40 €/kg para tener 50 kg a 1,10 €/kg. ¿Cuántos kilos de cada una?",
+        pasos:[A.tabla([["","Kilos","Precio","Dinero"],["Barata",R`$x$`,"0,90",R`$0{,}90x$`],["Cara",R`$y$`,"1,40",R`$1{,}40y$`],["Mezcla","50","1,10","55"]]), S("x + y = 50","0{,}90x + 1{,}40y = 55"), R`$x = 50 - y \;\Rightarrow\; 45 + 0{,}50y = 55 \;\Rightarrow\; y = 20$, $\; x = 30$`], res:"Hacen falta <b>30 kg</b> de la barata y <b>20 kg</b> de la cara.",
+        clave:"Una ecuación sale de la columna de los kilos y la otra, de la del dinero."}}
+    ]},
+    { titulo:"Con porcentajes", cuerpo:[
+      {ej:{enun:"Entre dos institutos había 1500 alumnos. Este año el primero sube un 10 % y el segundo baja un 5 %, y son 1560. ¿Cuántos tenía cada uno?",
+        pasos:[R`Alumnos del año pasado: $x$ e $y$`, R`Índices: $1 + 0{,}10 = 1{,}10 \;$ y $\; 1 - 0{,}05 = 0{,}95$`, S("x + y = 1500","1{,}10x + 0{,}95y = 1560"), R`$y = 1500 - x \;\Rightarrow\; 0{,}15x + 1425 = 1560 \;\Rightarrow\; x = 900$`, R`$y = 1500 - 900 = 600$`], res:"Tenían <b>900</b> y <b>600</b> alumnos.",
+        clave:"Llama x e y a las cantidades de antes del cambio. El índice de variación hace el resto."}},
+      {comp:{q:"¿Por qué número se multiplica una cantidad que baja un 5 %?", sol:0.95, explic:R`$1 - 0{,}05 = 0{,}95$`, pista:"Índice de variación: 1 menos el tanto por uno."}}
+    ]},
+    { titulo:"Errores típicos", cuerpo:[
+      {aviso:["<b>Mezclar unidades.</b> En una ecuación, o todo son camas o todo son habitaciones."], etq:"Error 1"},
+      {aviso:["<b>En las edades, sumar los años a uno solo.</b> Pasan para los dos."], etq:"Error 2"},
+      {aviso:["<b>No contestar a la pregunta.</b> Lee otra vez el enunciado y responde con una frase."], etq:"Error 3"}
+    ]}
+  ]
+});
+})();

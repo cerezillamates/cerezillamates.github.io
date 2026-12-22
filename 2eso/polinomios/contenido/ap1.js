@@ -1,0 +1,83 @@
+/* 2.º ESO · Polinomios · Apartado 1: Lenguaje algebraico */
+(function(){
+const R = String.raw, A = window.ALG || {tabla:()=>"", rect:()=>""};
+TEMA.registrar({
+  num: 1, titulo: "Lenguaje algebraico",
+  clase: [
+    { nivel:"Aplicación", min:5, enun:R`Escribe en lenguaje algebraico, llamando $x$ al número:<br><b>a)</b> El doble de un número. $\qquad$ <b>b)</b> El siguiente de un número.<br><b>c)</b> El triple de un número más 4. $\qquad$ <b>d)</b> La mitad de un número menos 3.`,
+      pasos:[R`<b>a)</b> Doble es multiplicar por 2: $2x$`, R`<b>b)</b> El siguiente es uno más: $x + 1$`, R`<b>c)</b> Triplico y después sumo 4: $3x + 4$`, R`<b>d)</b> Divido entre 2 y después resto 3: $\dfrac{x}{2} - 3$`],
+      res:R`a) $2x$ &nbsp; b) $x+1$ &nbsp; c) $3x+4$ &nbsp; d) $\dfrac{x}{2}-3$`,
+      clave:"Traduce en el orden en que se hacen las operaciones: primero el triple, después el más 4." },
+    { nivel:"Aplicación", min:4, enun:R`Escribe con palabras:<br><b>a)</b> $x - 5$ $\qquad$ <b>b)</b> $x^2 + 1$ $\qquad$ <b>c)</b> $2(x + 3)$ $\qquad$ <b>d)</b> $\dfrac{x}{3}$`,
+      pasos:["<b>a)</b> Un número menos 5.", "<b>b)</b> El cuadrado de un número, más 1.", "<b>c)</b> El doble de la suma de un número y 3.", "<b>d)</b> La tercera parte de un número."],
+      clave:R`$2(x+3)$ es el doble de todo. Sin paréntesis, $2x+3$, solo se duplica la $x$.` },
+    { nivel:"Práctica", min:6, enun:R`Calcula el valor numérico:<br><b>a)</b> $7x - 5$ para $x = 2$ $\qquad$ <b>b)</b> $-x + 13$ para $x = -4$<br><b>c)</b> $-3z + 2$ para $z = 5$ $\qquad$ <b>d)</b> $x^2 - 3x$ para $x = -2$`,
+      pasos:[R`<b>a)</b> $7 \cdot 2 - 5 = 14 - 5 = 9$`, R`<b>b)</b> $-(-4) + 13 = 4 + 13 = 17$`, R`<b>c)</b> $-3 \cdot 5 + 2 = -15 + 2 = -13$`, R`<b>d)</b> $(-2)^2 - 3 \cdot (-2) = 4 + 6 = 10$`],
+      res:"a) 9 &nbsp; b) 17 &nbsp; c) −13 &nbsp; d) 10",
+      clave:R`Si el número es negativo, ponlo siempre entre paréntesis al sustituir: $(-2)^2 = 4$, no $-4$.` },
+    { nivel:"Problema", min:5, enun:R`Escribe la expresión de cada situación:<br><b>a)</b> Jorge tiene $x$ años. ¿Cuántos tendrá dentro de 5 años?<br><b>b)</b> Compro $x$ kg de melocotones a 2,5 € el kilo. ¿Cuánto pago?<br><b>c)</b> Verónica tiene $x$ € y Beatriz, la mitad. ¿Cuánto tienen entre las dos?`,
+      pasos:[R`<b>a)</b> Pasan 5 años: $x + 5$`, R`<b>b)</b> Kilos por precio: $2{,}5 \cdot x$`, R`<b>c)</b> Beatriz tiene $\dfrac{x}{2}$. Las dos: $x + \dfrac{x}{2}$`],
+      res:R`a) Tendrá $x+5$ años.<br>b) Pago $2{,}5x$ €.<br>c) Entre las dos tienen $x+\dfrac{x}{2}$ €.`,
+      clave:String.raw`En b), si fueran 2 kg pagaría $2{,}5 \cdot 2$. Con $x$ kg pago $2{,}5 \cdot x$.` },
+    { nivel:"Problema", min:5, enun:R`El lado de un cuadrado mide $x$ metros.<br><b>a)</b> Escribe la expresión de su perímetro y la de su área.<br><b>b)</b> Calcula las dos para $x = 6$.`,
+      pasos:[R`<b>a)</b> Perímetro, sumo los cuatro lados: $P = 4x$`, R`Área, lado por lado: $A = x^2$`, R`<b>b)</b> Perímetro: $4 \cdot 6 = 24$ m`, R`Área: $6^2 = 36$ m²`],
+      res:"El perímetro mide <b>24 m</b> y el área, <b>36 m²</b>.",
+      clave:R`$4x$ es $x + x + x + x$; $x^2$ es $x \cdot x$. No son lo mismo.` },
+    { nivel:"Reto", min:6, enun:"Piensa un número. Súmale 3. Multiplica el resultado por 2. Resta 6. ¿Qué relación hay entre lo que sale y el número que pensaste? Demuéstralo con álgebra.",
+      pasos:[R`Pienso un número: $x$`, R`Le sumo 3: $x + 3$`, R`Multiplico por 2: $2(x + 3) = 2x + 6$`, R`Resto 6: $2x + 6 - 6 = 2x$`],
+      res:"Siempre sale <b>el doble</b> del número que pensaste.",
+      clave:"Con un ejemplo compruebas un caso. Con la x lo demuestras para todos los números a la vez." }
+  ],
+  casa: [
+    { nivel:"Básico", enun:R`Escribe en lenguaje algebraico:<br><b>a)</b> El anterior de un número. $\quad$ <b>b)</b> El cuadrado de un número. $\quad$ <b>c)</b> El cuádruple de un número menos 7.`,
+      pasos:[R`<b>a)</b> $x - 1$`, R`<b>b)</b> $x^2$`, R`<b>c)</b> $4x - 7$`], res:R`a) $x-1$ &nbsp; b) $x^2$ &nbsp; c) $4x-7$` },
+    { nivel:"Básico", enun:R`Calcula el valor numérico:<br><b>a)</b> $5y$ para $y = 7$ $\quad$ <b>b)</b> $4x - 10$ para $x = 3$ $\quad$ <b>c)</b> $x^2 + 2$ para $x = -3$`,
+      pasos:[R`<b>a)</b> $5 \cdot 7 = 35$`, R`<b>b)</b> $4 \cdot 3 - 10 = 12 - 10 = 2$`, R`<b>c)</b> $(-3)^2 + 2 = 9 + 2 = 11$`], res:"a) 35 &nbsp; b) 2 &nbsp; c) 11" },
+    { nivel:"Consolidación", enun:R`Une cada frase con su expresión: $\;2x + 5$, $\;2(x + 5)$, $\;x^2 + 5$, $\;(x + 5)^2$<br><b>a)</b> El doble de la suma de un número y 5. <b>b)</b> El doble de un número, más 5.<br><b>c)</b> El cuadrado de la suma de un número y 5. <b>d)</b> El cuadrado de un número, más 5.`,
+      pasos:[R`<b>a)</b> El doble de toda la suma: $2(x + 5)$`, R`<b>b)</b> $2x + 5$`, R`<b>c)</b> El cuadrado de toda la suma: $(x + 5)^2$`, R`<b>d)</b> $x^2 + 5$`], res:R`a) $2(x+5)$ &nbsp; b) $2x+5$ &nbsp; c) $(x+5)^2$ &nbsp; d) $x^2+5$` },
+    { nivel:"Consolidación", enun:R`Un rectángulo mide $x$ cm de alto y 4 cm más de base. Escribe la expresión de su perímetro y calcúlalo para $x = 3$.`,
+      pasos:[R`Altura: $x$. Base: $x + 4$`, R`Perímetro: $x + x + (x + 4) + (x + 4) = 4x + 8$`, R`Para $x = 3$: $4 \cdot 3 + 8 = 12 + 8 = 20$`], res:R`El perímetro es $4x + 8$. Para $x = 3$ mide <b>20 cm</b>.` },
+    { nivel:"Problema", enun:R`Un taxi cobra 3 € al subir y 1,20 € por cada kilómetro.<br><b>a)</b> Escribe cuánto cuesta un viaje de $x$ km. <b>b)</b> ¿Cuánto cuesta un viaje de 10 km?`,
+      pasos:[R`<b>a)</b> Lo fijo más los kilómetros por su precio: $3 + 1{,}20x$`, R`<b>b)</b> $3 + 1{,}20 \cdot 10 = 3 + 12 = 15$`], res:"Un viaje de 10 km cuesta <b>15 €</b>." },
+    { nivel:"Para pensar", enun:R`Con palillos se forma una fila de cuadrados pegados: 1 cuadrado, 4 palillos; 2 cuadrados, 7; 3 cuadrados, 10. ¿Cuántos palillos hacen falta para $n$ cuadrados? ¿Y para 20?`,
+      pasos:["El primer cuadrado necesita 4 palillos y cada uno de los demás, 3 más.", R`Es 1 palillo del principio y 3 por cada cuadrado: $3n + 1$`, R`Para 20 cuadrados: $3 \cdot 20 + 1 = 61$`], res:R`Para $n$ cuadrados hacen falta $3n + 1$ palillos. Para 20, <b>61 palillos</b>.` }
+  ],
+  laminas: [
+    { portada:true, cuerpo:[{html:`<p class="gancho">¿Cómo se escribe el doble de un número si no sabemos qué número es?</p>`}] },
+    { titulo:"Una letra en lugar de un número", cuerpo:[
+      {def:[R`Una <b>expresión algebraica</b> combina números y letras con operaciones. La letra representa un <b>número que no conocemos</b> o que puede cambiar.`], etq:"Expresión algebraica"},
+      {ej:{enun:"Una entrada de cine cuesta 6 €. ¿Cuánto pagamos por 2 entradas, por 5 y por cualquier número de entradas?",
+        pasos:[R`2 entradas: $6 \cdot 2 = 12$ €`, R`5 entradas: $6 \cdot 5 = 30$ €`, R`$x$ entradas: $6 \cdot x = 6x$ €`], res:R`Por $x$ entradas pagamos $6x$ €.`,
+        clave:R`Entre un número y una letra no se escribe el punto: $6 \cdot x$ es $6x$.`}}
+    ]},
+    { titulo:"Del español al álgebra", cuerpo:[
+      {html:A.tabla([["Con palabras","En álgebra"],["Un número más 5",R`$x + 5$`],["El doble de un número",R`$2x$`],["La mitad de un número",R`$\frac{x}{2}$`],["El cuadrado de un número",R`$x^2$`],["El siguiente y el anterior",R`$x + 1$ y $x - 1$`],["Un número y otro que es 3 veces mayor",R`$x$ y $3x$`]])}
+    ], clave:"Escribe siempre qué es la x antes de empezar: el número, los años, los kilos…" },
+    { titulo:"El orden importa: ¿con paréntesis o sin él?", cuerpo:[
+      {cols:[
+        [{ej:{etq:"El doble de un número, más 3", pasos:[R`Primero el doble: $2x$`, R`Después sumo 3: $2x + 3$`]}}],
+        [{ej:{etq:"El doble de la suma de un número y 3", pasos:[R`Primero la suma: $x + 3$`, R`Después el doble de todo: $2(x + 3)$`]}}]
+      ]}
+    ], clave:R`Para $x = 5$: $2x + 3 = 13$ y $2(x+3) = 16$. No es lo mismo.` },
+    { titulo:"Valor numérico", cuerpo:[
+      {def:["Es el número que sale al <b>cambiar la letra por un número</b> y hacer las operaciones."], etq:"Valor numérico"},
+      {ej:{enun:R`Calcula el valor numérico de $2x^2 - 3x + 1$ para $x = -2$.`,
+        pasos:[R`Cambio cada $x$ por $(-2)$: $2 \cdot (-2)^2 - 3 \cdot (-2) + 1$`, R`Primero la potencia: $2 \cdot 4 - 3 \cdot (-2) + 1$`, R`Multiplico: $8 + 6 + 1$`, R`Sumo: $15$`], res:"El valor numérico es <b>15</b>.",
+        clave:"El orden de siempre: potencias, después productos y al final sumas y restas. El número negativo, entre paréntesis."}},
+      {comp:{q:R`Valor numérico de $3x - 4$ para $x = 5$`, sol:11, explic:R`$3 \cdot 5 - 4 = 11$`, pista:"Cambia la x por 5: 3 · 5 − 4."}}
+    ]},
+    { titulo:"En una figura", cuerpo:[
+      {cols:[
+        [{html:A.rect("x + 4","x")}],
+        [{ej:{enun:R`La base mide 4 m más que la altura. Escribe el perímetro y el área.`, pasos:[R`Perímetro: $x + x + (x+4) + (x+4)$`, R`$P = 4x + 8$`, R`Área, base por altura: $A = x(x+4)$`],
+          clave:R`Si un lado son dos términos, va entre paréntesis: $x(x+4)$, no $x \cdot x + 4$.`}}]
+      ]}
+    ]},
+    { titulo:"Errores típicos", cuerpo:[
+      {aviso:[R`<b>El cuadrado de un número negativo.</b> $(-3)^2 = 9$, no $-9$.`], etq:"Error 1"},
+      {aviso:[R`<b>Olvidar el paréntesis.</b> El triple de $x + 2$ es $3(x + 2)$, no $3x + 2$.`], etq:"Error 2"},
+      {aviso:[R`<b>Confundir $2x$ con $x^2$.</b> $2x = x + x$ y $x^2 = x \cdot x$.`], etq:"Error 3"}
+    ]}
+  ]
+});
+})();

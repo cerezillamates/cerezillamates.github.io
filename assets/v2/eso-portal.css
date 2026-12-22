@@ -1,5 +1,8 @@
 /* Portadas de 2.º y 3.º ESO (2eso.html y 3eso.html): los temas en tarjetas. Lo demás sigue en estilo.css. */
-.cuerpo .temas-eso{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.bloque{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr);gap:0 28px;padding:26px 0;border-top:1px solid #dfe3ec}
+.bloque:first-of-type{border-top:0;padding-top:0}
+.cuerpo .bloque>h2{margin:0;font-size:1.65rem;line-height:1.15;color:#12151c}
+.cuerpo .temas-eso{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .temas-eso li{margin:0;padding:0;display:flex}
 .temas-eso a{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid #dfe3ec;border-radius:14px;padding:18px 20px 16px;color:#12151c;text-decoration:none;transition:border-color .15s,box-shadow .15s}
 .temas-eso a:hover{border-color:#1c3dc2;box-shadow:0 6px 22px rgba(28,61,194,.12)}
@@ -9,6 +12,10 @@
 .temas-eso h3{margin:0 0 6px;font-size:1.3rem;line-height:1.2}
 .temas-eso p{margin:0 0 14px;color:#4b5263;line-height:1.5}
 .temas-eso .pie-t{margin-top:auto;padding-top:10px;border-top:1px solid #e9ecf3;color:#1c3dc2;font-weight:700;font-size:.95rem}
-@media (max-width:600px){.temas-eso .signo{height:78px}}
+/* un solo tema en el bloque: tarjeta apaisada */
+.temas-eso li:only-child a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto 1fr auto;column-gap:24px}
+.temas-eso li:only-child .signo{grid-row:1/4;margin:0;height:auto;min-height:108px}
+@media (max-width:900px){.bloque{grid-template-columns:1fr;gap:14px}}
+@media (max-width:600px){.temas-eso .signo{height:78px}.temas-eso li:only-child a{display:flex}.temas-eso li:only-child .signo{min-height:0;height:78px;margin-bottom:16px}}
 @media (prefers-reduced-motion:reduce){.temas-eso a{transition:none}}
 .temas-eso .signo svg [fill=none]{fill:none}
