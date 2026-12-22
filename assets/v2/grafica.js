@@ -647,15 +647,17 @@ const ESTATICAS = {
     g.curva(x=>-0.6*(x-2)*(x-2)+2.6,0.2,3.8); g.recta(1,2.6,3,2.6,"salto"); g.punto(2,2.6); g.texto(2,2.6,"f′(a) = 0","etq","middle",0,-12); g.texto(0.7,1.4,"↗","etq","middle",0,0); g.texto(3.3,1.4,"↘","etq","middle",0,0); g.pinta(); },
   extSilla(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
     g.curva(x=>0.45*Math.pow(x-2,3)+1.5,0.4,3.75); g.recta(1,1.5,3,1.5,"salto"); g.punto(2,1.5); g.texto(2,1.5,"f′(a) = 0","etq","start",8,16); g.texto(0.9,1.4,"↗","etq","middle",0,0); g.texto(3.1,2.6,"↗","etq","middle",0,0); g.pinta(); },
-  curvConvexa(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
-    const f=x=>0.5*(x-2)*(x-2)+0.6, d=x=>x-2; g.curva(f,0.2,3.8);
-    [1,3].forEach(t=>{ g.recta(t-0.7,f(t)-0.7*d(t),t+0.7,f(t)+0.7*d(t),"tangente"); g.punto(t,f(t)); }); g.texto(2,2.6,"∪","etq","middle",0,0); g.pinta(); },
-  curvConcava(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
-    const f=x=>-0.5*(x-2)*(x-2)+2.6, d=x=>-(x-2); g.curva(f,0.2,3.8);
-    [1,3].forEach(t=>{ g.recta(t-0.7,f(t)-0.7*d(t),t+0.7,f(t)+0.7*d(t),"tangente"); g.punto(t,f(t)); }); g.texto(2,0.9,"∩","etq","middle",0,0); g.pinta(); },
-  curvInflexion(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
+  curvConvexa(svg){ const g = Graf(svg,{x:[-0.3,4.2],y:[-0.3,3.2],alto:170}).ejes({px:1,py:1});
+    const f=x=>0.5*(x-2)*(x-2)+1.1, d=x=>x-2; g.curva(f,0.1,3.9);
+    [1,2,3].forEach(t=>{ g.recta(t-0.75,f(t)-0.75*d(t),t+0.75,f(t)+0.75*d(t),"tangente"); g.punto(t,f(t)); });
+    g.texto(1,f(1),"m = −1","etq","end",-8,26); g.texto(2,f(2),"m = 0","etq","middle",0,22); g.texto(3,f(3),"m = 1","etq","start",8,26); g.pinta(); },
+  curvConcava(svg){ const g = Graf(svg,{x:[-0.3,4.2],y:[-0.3,3.2],alto:170}).ejes({px:1,py:1});
+    const f=x=>-0.5*(x-2)*(x-2)+2.3, d=x=>-(x-2); g.curva(f,0.1,3.9);
+    [1,2,3].forEach(t=>{ g.recta(t-0.75,f(t)-0.75*d(t),t+0.75,f(t)+0.75*d(t),"tangente"); g.punto(t,f(t)); });
+    g.texto(1,f(1),"m = 1","etq","end",-8,-14); g.texto(2,f(2),"m = 0","etq","middle",0,-12); g.texto(3,f(3),"m = −1","etq","start",8,-14); g.pinta(); },
+  curvInflexion(svg){ const g = Graf(svg,{x:[-0.3,4.2],y:[-0.3,3.2],alto:170}).ejes({px:1,py:1});
     const f=x=>0.4*Math.pow(x-2,3)-0.5*(x-2)+1.5; g.curva(f,0.35,3.7); g.recta(1.2,1.9,2.8,1.1,"tangente"); g.punto(2,1.5);
-    g.texto(0.9,2.6,"∩","etq","middle",0,0); g.texto(3.1,0.5,"∪","etq","middle",0,0); g.texto(2,1.5,"inflexión","etq","start",10,-10); g.pinta(); },
+    g.texto(0.9,2.75,"∩  f″ < 0","etq","middle",0,0); g.texto(3.2,0.45,"∪  f″ > 0","etq","middle",0,0); g.texto(2,1.5,"f″(a) = 0","etq","start",10,-12); g.pinta(); },
   discEvitable(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
     const f=x=>0.5*x*x-x+1; g.curva(f,-0.5,2); g.curva(x=>0.5*x,2,4.2,"b"); g.punto(2,1,true); g.punto(2,2.5); g.pinta(); },
   discSalto(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
