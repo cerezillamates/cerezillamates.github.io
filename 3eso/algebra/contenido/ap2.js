@@ -27,7 +27,7 @@ TEMA.registrar({
     { nivel:"Reto", min:7, enun:R`Calcula sin calculadora, usando identidades:<br><b>a)</b> $103^2$ $\qquad$ <b>b)</b> $98 \cdot 102$ $\qquad$ <b>c)</b> $57^2 - 43^2$`,
       pasos:[R`<b>a)</b> $(100 + 3)^2 = 10000 + 600 + 9 = 10609$`, R`<b>b)</b> $(100 - 2)(100 + 2) = 10000 - 4 = 9996$`, R`<b>c)</b> $(57 + 43)(57 - 43) = 100 \cdot 14 = 1400$`],
       res:"a) 10609 &nbsp; b) 9996 &nbsp; c) 1400",
-      clave:"Las identidades se leen en los dos sentidos: de izquierda a derecha desarrollan y de derecha a izquierda factorizan." }
+      clave:String.raw`$103 = 100 + 3$; $98 \cdot 102 = (100 - 2)(100 + 2)$; en c) hago $(57 + 43)(57 - 43)$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Desarrolla: <b>a)</b> $(x + 8)^2$ $\quad$ <b>b)</b> $(5x - 2)^2$ $\quad$ <b>c)</b> $(7 + 3x)(7 - 3x)$`,

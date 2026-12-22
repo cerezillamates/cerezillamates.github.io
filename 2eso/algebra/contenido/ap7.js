@@ -7,7 +7,7 @@ TEMA.registrar({
     { nivel:"Aplicación", min:5, enun:"El triple de la edad de Sofía más 7 años es la edad de su padre, que tiene 49. ¿Qué edad tiene Sofía?",
       pasos:[R`Edad de Sofía: $x$`, R`$3x + 7 = 49$`, R`$3x = 42 \;\Rightarrow\; x = 14$`, R`Compruebo: $3 \cdot 14 + 7 = 49$ ✓`],
       res:"Sofía tiene <b>14 años</b>.",
-      clave:"Es, en álgebra, casi siempre se escribe =. Busca esa palabra y tendrás los dos lados de la ecuación." },
+      clave:String.raw`La frase dice que ese resultado es la edad del padre: ahí va el igual.` },
     { nivel:"Aplicación", min:5, enun:"Dos números suman 42 y uno es el quíntuplo del otro. ¿Cuáles son?",
       pasos:[R`Número menor: $x$. Número mayor: $5x$`, R`$x + 5x = 42$`, R`$6x = 42 \;\Rightarrow\; x = 7$`, R`El mayor: $5 \cdot 7 = 35$`],
       res:"Los números son <b>7</b> y <b>35</b>.",
@@ -19,7 +19,7 @@ TEMA.registrar({
     { nivel:"Práctica", min:6, enun:"La base de un rectángulo mide 9 m más que la altura y su perímetro es de 38 m. ¿Cuáles son sus dimensiones?",
       pasos:[R`Altura: $x$. Base: $x + 9$`, R`Sumo los cuatro lados: $2x + 2(x + 9) = 38$`, R`$2x + 2x + 18 = 38 \;\Rightarrow\; 4x = 20 \;\Rightarrow\; x = 5$`],
       res:"La altura mide <b>5 m</b> y la base, <b>14 m</b>.",
-      clave:"En los problemas de geometría, dibuja la figura y escribe las medidas en ella antes de plantear." },
+      clave:String.raw`El perímetro son los cuatro lados: dos veces la base y dos veces la altura.` },
     { nivel:"Problema", min:7, enun:"Una madre tiene 40 años y su hijo, 10. ¿Cuántos años han de pasar para que la edad de la madre sea el triple de la del hijo?",
       pasos:[R`Años que pasan: $x$. Madre: $40 + x$. Hijo: $10 + x$`, R`$40 + x = 3(10 + x)$`, R`$40 + x = 30 + 3x \;\Rightarrow\; -2x = -10 \;\Rightarrow\; x = 5$`, "Compruebo: 45 y 15 años ✓"],
       res:"Han de pasar <b>5 años</b>.",
@@ -27,7 +27,7 @@ TEMA.registrar({
     { nivel:"Reto", min:8, enun:"Un hortelano planta dos tercios de su huerta de tomates y un quinto de pimientos. Aún le quedan 400 m² sin cultivar. ¿Cuánto mide la huerta?",
       pasos:[R`Superficie de la huerta: $x$`, R`$\dfrac{2x}{3} + \dfrac{x}{5} + 400 = x$`, R`Multiplico todo por 15: $10x + 3x + 6000 = 15x$`, R`$-2x = -6000 \;\Rightarrow\; x = 3000$`],
       res:"La huerta mide <b>3000 m²</b>.",
-      clave:"Las partes más lo que queda es igual al total. Con fracciones de un total, esa es siempre la ecuación." }
+      clave:String.raw`Lo plantado más los 400 m² es toda la huerta.` }
   ],
   casa: [
     { nivel:"Básico", enun:"El doble del número de manzanas de una bolsa menos 12 es igual al número de manzanas más 5. ¿Cuántas manzanas hay?",

@@ -7,7 +7,7 @@ TEMA.registrar({
     { nivel:"Aplicación", min:6, enun:R`Resuelve sin la fórmula:<br><b>a)</b> $4x^2 - 5x = 0$ $\qquad$ <b>b)</b> $9x^2 - 4 = 0$ $\qquad$ <b>c)</b> $2x^2 + 18 = 0$`,
       pasos:[R`<b>a)</b> $x(4x - 5) = 0$: $\;x = 0 \;$ o $\; 4x - 5 = 0 \;\Rightarrow\; x = \dfrac{5}{4}$`, R`<b>b)</b> $x^2 = \dfrac{4}{9} \;\Rightarrow\; x = \pm\sqrt{\dfrac{4}{9}} = \pm\dfrac{2}{3}$`, R`<b>c)</b> $x^2 = -9$: no tiene solución`],
       res:R`a) $x = 0$ y $x = \dfrac{5}{4}$ &nbsp; b) $x = \dfrac{2}{3}$ y $x = -\dfrac{2}{3}$<br>c) No tiene solución.`,
-      clave:R`Si falta el número, factor común. Si falta la $x$, despejo el cuadrado y hago la raíz con $\pm$.` },
+      clave:String.raw`En a) una solución es 0. En c) $x^2 = -9$: no tiene solución.` },
     { nivel:"Práctica", min:7, enun:R`Resuelve:<br><b>a)</b> $2x^2 + 5x - 3 = 0$ $\qquad$ <b>b)</b> $4x^2 - 7x - 2 = 0$`,
       pasos:[R`<b>a)</b> $x = \dfrac{-5 \pm \sqrt{5^2 - 4 \cdot 2 \cdot (-3)}}{2 \cdot 2} = \dfrac{-5 \pm \sqrt{49}}{4} = \dfrac{-5 \pm 7}{4}$`, R`$x_1 = \dfrac{2}{4} = \dfrac{1}{2} \quad$ y $\quad x_2 = \dfrac{-12}{4} = -3$`, R`<b>b)</b> $x = \dfrac{7 \pm \sqrt{(-7)^2 - 4 \cdot 4 \cdot (-2)}}{2 \cdot 4} = \dfrac{7 \pm \sqrt{81}}{8} = \dfrac{7 \pm 9}{8}$`, R`$x_1 = \dfrac{16}{8} = 2 \quad$ y $\quad x_2 = \dfrac{-2}{8} = -\dfrac{1}{4}$`],
       res:R`a) $x_1 = \dfrac{1}{2}$, $x_2 = -3$ &nbsp; b) $x_1 = 2$, $x_2 = -\dfrac{1}{4}$`,
@@ -27,7 +27,7 @@ TEMA.registrar({
     { nivel:"Reto", min:7, enun:R`<b>a)</b> Escribe una ecuación de segundo grado con soluciones $-4$ y $1$.<br><b>b)</b> Halla $k$ para que $x^2 - 6x + k = 0$ tenga una sola solución.`,
       pasos:[R`<b>a)</b> Cada solución da un factor: $(x + 4)(x - 1) = 0$`, R`Multiplico: $x^2 + 3x - 4 = 0$`, R`<b>b)</b> Una sola solución: $\Delta = 0$`, R`$36 - 4k = 0 \;\Rightarrow\; k = 9$`],
       res:R`a) $x^2 + 3x - 4 = 0$ &nbsp; b) $k = 9$`,
-      clave:R`Es factorizar al revés: de las soluciones a los factores, y de los factores a la ecuación.` }
+      clave:String.raw`En a) parto de $(x + 4)(x - 1) = 0$. En b) la raíz tiene que ser 0: $36 - 4k = 0$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve: <b>a)</b> $16x^2 - 25 = 0$ $\quad$ <b>b)</b> $3x^2 + 12x = 0$`,

@@ -53,8 +53,7 @@ TEMA.registrar({
     { nivel:"Reto", min:7,
       enun:"En un instituto de 800 alumnos, el 45 % son chicos. El 30 % de los chicos y el 25 % de las chicas vienen en bici. ¿Cuántos alumnos vienen en bici?",
       pasos:[R`Chicos: $C_F = 0,45 \cdot 800 = 360$`, R`Chicas: $800 - 360 = 440$`,
-             R`Chicos en bici: $0,30 \cdot 360 = 108$`, R`Chicas en bici: $0,25 \cdot 440 = 110$`, R`En total: $108 + 110 = 218$`,
-             "Cada % se calcula sobre su grupo: el 30 % de los chicos, no de todo el instituto."],
+             R`Chicos en bici: $0,30 \cdot 360 = 108$`, R`Chicas en bici: $0,25 \cdot 440 = 110$`, R`En total: $108 + 110 = 218$`],
       res:"Vienen en bici <b>218 alumnos</b>." }
   ],
 

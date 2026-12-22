@@ -27,7 +27,7 @@ TEMA.registrar({
     { nivel:"Reto", min:7, enun:R`¿Para qué valor de $m$ no tiene solución el sistema $\;$ ${S("2x + 3y = 5","4x + my = 1")}?`,
       pasos:[R`Primera por 2: $4x + 6y = 10$`, R`La segunda tiene también $4x$. Las rectas son paralelas si los coeficientes de $y$ coinciden: $m = 6$`, R`Con $m = 6$: $4x + 6y = 10 \;$ y $\; 4x + 6y = 1$. Es imposible`],
       res:R`Para $m = 6$ el sistema no tiene solución.`,
-      clave:"Mismos coeficientes y distinto número después del igual: rectas paralelas." }
+      clave:String.raw`De 2 a 4 es el doble, así que $m$ es el doble de 3. Pero 1 no es el doble de 5.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve por sustitución: $\;$ ${S("x - 2y = 7","3x + y = 0")}`, pasos:[R`Despejo de la segunda: $y = -3x$`, R`$x - 2 \cdot (-3x) = 7 \;\Rightarrow\; 7x = 7 \;\Rightarrow\; x = 1$`, R`$y = -3 \cdot 1 = -3$`], res:R`La solución es $x = 1$, $y = -3$.` },

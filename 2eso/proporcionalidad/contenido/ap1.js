@@ -39,7 +39,6 @@ TEMA.registrar({
     { nivel:"Problema", min:6,
       enun:"Para hacer un batido se ponen 3 plátanos por cada 4 vasos de leche.<br><b>a)</b> ¿Cuántos plátanos necesitas para 12 vasos de leche?<br><b>b)</b> Si tienes 15 plátanos, ¿cuántos vasos de leche necesitas?",
       pasos:[R`<b>a)</b> Plátanos / vasos en el mismo orden: $\dfrac{3}{4} = \dfrac{x}{12}$ → $4x = 36$ → $x = 9$ plátanos`,
-             "Truco: 12 vasos son 3 veces 4 → los plátanos también: 3 · 3 = 9 ✓",
              R`<b>b)</b> $\dfrac{3}{4} = \dfrac{15}{y}$ → $3y = 60$ → $y = 20$ vasos`],
       res:"a) Necesitas <b>9 plátanos</b>.<br>b) Necesitas <b>20 vasos</b> de leche." }
   ],

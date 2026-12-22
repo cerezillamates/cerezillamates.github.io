@@ -26,8 +26,7 @@ TEMA.registrar({
         cuadro(["Cerdos","Pienso (kg)","Días"],["23","2990","50"],["75","6240","x"],["I","D"]),
         R`Más cerdos → el pienso dura menos: <b>I</b> → le damos la vuelta: $\dfrac{75}{23}$. Más pienso → dura más: <b>D</b> → $\dfrac{2990}{6240}$`,
         R`$\dfrac{75}{23} \cdot \dfrac{2990}{6240} = \dfrac{50}{x} \;\Rightarrow\; \dfrac{224\,250}{143\,520} = \dfrac{50}{x}$`,
-        R`$x = \dfrac{50 \cdot 143\,520}{224\,250} = 32$`,
-        "¿Tiene sentido? Hay más del triple de cerdos y solo el doble de pienso: dura menos de 50 días ✓"],
+        R`$x = \dfrac{50 \cdot 143\,520}{224\,250} = 32$`],
       res:"Los 6240 kg de pienso durarán <b>32 días</b> a los 75 cerdos." },
     { nivel:"Aplicación", min:5,
       enun:"Cuatro mineros abren 15 m de galería en 9 días. Si se incorporan 2 mineros más y trabajan 6 días más, ¿cuántos metros abrirán?",
@@ -44,7 +43,7 @@ TEMA.registrar({
         cuadro(["Alumnos","m²","Horas"],["6","18","4"],["8","27","x"],["I","D"]),
         "Alumnos → Horas: más alumnos, menos horas: <b>I</b> → le damos la vuelta: $\\dfrac{8}{6}$. m² → Horas: más m², más horas: <b>D</b> → $\\dfrac{18}{27}$.".replace(/\\\\/g,"\\"),
         R`$\dfrac{8}{6} \cdot \dfrac{18}{27} = \dfrac{4}{x} \;\Rightarrow\; \dfrac{144}{162} = \dfrac{4}{x} \;\Rightarrow\; x = \dfrac{4 \cdot 162}{144} = 4,5$`,
-        "4,5 h = 4 h 30 min. ¿Tiene sentido? Hay más mural y también más alumnos: tardan un poco más ✓"
+        "4,5 h = 4 h 30 min."
       ],
       res:"Los 8 alumnos tardarán <b>4 h 30 min</b> en pintar el mural." },
     { nivel:"Práctica", min:6,

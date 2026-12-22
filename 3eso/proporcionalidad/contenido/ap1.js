@@ -24,7 +24,6 @@ TEMA.registrar({
     { nivel:"Aplicación", min:4,
       enun:R`¿Forman proporción? Justifica tu respuesta.<br><b>a)</b> $\dfrac{2,4}{3,6}$ y $\dfrac{10}{15}$ $\qquad$ <b>b)</b> $\dfrac{1,5}{0,6}$ y $\dfrac{7,5}{3,2}$`,
       pasos:[
-        "Multiplico en cruz: si los productos son iguales, forman proporción.",
         R`<b>a)</b> $2,4 \cdot 15 = 36$ y $3,6 \cdot 10 = 36$ → iguales: <span class="si">Sí</span>`,
         R`<b>b)</b> $1,5 \cdot 3,2 = 4,8$ y $0,6 \cdot 7,5 = 4,5$ → distintos: <span class="no">No</span>`
       ],
@@ -47,8 +46,7 @@ TEMA.registrar({
     { nivel:"Problema", min:6,
       enun:"A las once de la mañana, un palo de 1,5 m da una sombra de 0,9 m. A la misma hora, la sombra del edificio del instituto mide 7,2 m. Como la razón entre la altura y la sombra es la misma, ¿cuánto mide el instituto?",
       pasos:[R`Mismo orden (altura / sombra): $\dfrac{1,5}{0,9} = \dfrac{x}{7,2}$`,
-             R`En cruz: $0,9 \cdot x = 1,5 \cdot 7,2 = 10,8 \;\Rightarrow\; x = \dfrac{10,8}{0,9} = 12$`,
-             "¿Tiene sentido? La sombra del instituto es 8 veces la del palo, y 8 · 1,5 = 12 ✓"],
+             R`En cruz: $0,9 \cdot x = 1,5 \cdot 7,2 = 10,8 \;\Rightarrow\; x = \dfrac{10,8}{0,9} = 12$`],
       res:"El instituto mide <b>12 m</b> de alto." },
     { nivel:"Problema", min:7,
       enun:R`<b>a)</b> Un tren va a 120 km/h y otro a 150 km/h. Calcula la razón entre la velocidad del segundo y la del primero e interprétala.<br><b>b)</b> Dos números están en la razón $4 : 7$ y su diferencia es 45. ¿Cuáles son?`,

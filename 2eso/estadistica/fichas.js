@@ -15,7 +15,7 @@ window.FICHAS = {
   r:[[R`$n_i$`, "Cuántas veces sale.<br>Suman N."], [R`$N_i$`, "Voy sumando las $n_i$.<br>La última es N."], [R`$f_i$`, R`$\dfrac{n_i}{N}$<br>Suman 1.`], ["%", R`$f_i \cdot 100$<br>Suman 100.`]],
   ojo:"Solo se acumula si los valores tienen orden"}],
 3: [{t:"¿Qué gráfico hago?", ini:"¿Cómo son los datos?",
-  r:[["Palabras", "Barras separadas o sectores"], ["Números que se cuentan", "Barras y polígono"], ["Intervalos", "Histograma: barras pegadas"]],
+  r:[["Palabras", "Barras separadas o sectores"], ["Números que se cuentan", "Barras y polígono"], ["Intervalos", "Histograma: barras pegadas"], ["Algo que cambia con el tiempo", "Polígono"]],
   ojo:"Miro siempre dónde empieza el eje vertical"},
   {t:"Diagrama de sectores", p:["Divido <b>360° entre N</b>: grados de cada dato.", R`Multiplico por cada <b>$n_i$</b>.`, "Compruebo que suman <b>360°</b>."],
   ojo:"Si me dan porcentajes, el 1 % son 3,6°"}],

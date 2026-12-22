@@ -36,7 +36,7 @@ TEMA.registrar({
       res:"Juntos tardan <b>2 horas</b> en ordenar la biblioteca." },
     { nivel:"Problema", min:6,
       enun:"Un grifo llena un aljibe en 6 horas, pero tiene una fuga que lo vacía en 12 horas. ¿Cuánto tarda en llenarse?",
-      pasos:[R`El grifo llena $\dfrac16$ cada hora; la fuga vacía $\dfrac{1}{12}$: <b>resta</b>`, R`$\dfrac16 - \dfrac{1}{12} = \dfrac{2}{12} - \dfrac{1}{12} = \dfrac{1}{12}$`, "Le doy la vuelta: 12 horas", "¿Tiene sentido? Con la fuga tarda más que las 6 horas del grifo solo ✓"],
+      pasos:[R`El grifo llena $\dfrac16$ cada hora; la fuga vacía $\dfrac{1}{12}$: <b>resta</b>`, R`$\dfrac16 - \dfrac{1}{12} = \dfrac{2}{12} - \dfrac{1}{12} = \dfrac{1}{12}$`, "Le doy la vuelta: 12 horas"],
       res:"El aljibe tarda <b>12 horas</b> en llenarse." },
     { nivel:"Reto", min:7,
       enun:"Un grifo llena un depósito en 4 horas y otro en 12 horas. Primero se abre solo el primero durante 1 hora y después se abren los dos. ¿Cuánto tarda en llenarse en total?",

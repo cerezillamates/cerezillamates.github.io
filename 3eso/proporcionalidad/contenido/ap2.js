@@ -20,7 +20,6 @@ TEMA.registrar({
     { nivel:"Aplicación", min:4,
       enun:"¿Son D, I o N (no proporcionales)? Explica por qué.<br><b>a)</b> Los litros de gasolina que echas y lo que pagas.<br><b>b)</b> Los amigos que comparten una pizza y las porciones que toca a cada uno.<br><b>c)</b> La edad de una persona y su número de pie.<br><b>d)</b> La velocidad de un autobús y el tiempo que tarda de Sevilla a Madrid.",
       pasos:[
-        "Pregunta clave: si una se hace el <b>doble</b>, ¿la otra se hace el doble, la mitad o ninguna de las dos?",
         "<b>a)</b> Doble de litros → doble de dinero: <b>D</b>",
         "<b>b)</b> Doble de amigos → mitad de porciones para cada uno: <b>I</b>",
         "<b>c)</b> Con el doble de años no tienes el doble de pie: <b>N</b>",

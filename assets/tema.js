@@ -84,7 +84,9 @@ function fichaHTML(f){
 }
 // Las fichas van al final de la explicación, justo antes de los ejercicios de clase, y sustituyen al antiguo resumen
 function ponerFichas(ap){
-  const F = [].concat((window.FICHAS||{})[ap.num] || []), C = (window.CLAVES||{})[ap.num] || [];
+  const T = window.FICHAS || {};
+  // El repaso para el control lleva las fichas de todos los apartados, en orden
+  const F = ap.num==="R" && !T.R ? [].concat(...Object.keys(T).sort((a,b)=>a-b).map(k=>T[k])) : [].concat(T[ap.num] || []), C = (window.CLAVES||{})[ap.num] || [];
   (ap.clase||[]).forEach((e,k)=>{ if(C[k]) e.clave = C[k]; });
   ap.fichas = F;
   if(!F.length) return;
@@ -94,7 +96,7 @@ function ponerFichas(ap){
     l.cuerpo.forEach(b=>{ if(b && (b.estudio || b.comp)) comp.push(b); });
     return false;
   });
-  F.forEach((f,k)=>ap.laminas.push({titulo: F.length>1 ? `Ficha de resumen ${k+1} de ${F.length}` : "Ficha de resumen", esFicha:true, cuerpo:[{ficha:f}].concat(k===F.length-1 ? comp : [])}));
+  F.forEach((f,k)=>ap.laminas.push({titulo: ap.num==="R" ? "Ficha: "+f.t : F.length>1 ? `Ficha de resumen ${k+1} de ${F.length}` : "Ficha de resumen", esFicha:true, cuerpo:[{ficha:f}].concat(k===F.length-1 ? comp : [])}));
 }
 function verFichas(ap){
   if(document.querySelector(".fi-velo")) return;

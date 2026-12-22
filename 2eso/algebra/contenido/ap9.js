@@ -11,15 +11,15 @@ TEMA.registrar({
     { nivel:"Práctica", min:7, enun:R`Resuelve por sustitución: $\;$ ${S("3x - y = 1","5x + 2y = 9")}`,
       pasos:[R`Despejo la $y$ de la primera: $y = 3x - 1$`, R`Sustituyo en la segunda: $5x + 2(3x - 1) = 9$`, R`$5x + 6x - 2 = 9 \;\Rightarrow\; 11x = 11 \;\Rightarrow\; x = 1$`, R`Vuelvo a la despejada: $y = 3 \cdot 1 - 1 = 2$`],
       res:R`La solución es $x = 1$, $y = 2$.`,
-      clave:R`Despeja la letra que tenga coeficiente 1 o −1. Y al sustituir, siempre con paréntesis.` },
+      clave:String.raw`La $y$ de la primera es la más fácil: $y = 3x - 1$.` },
     { nivel:"Práctica", min:6, enun:R`Resuelve por igualación: $\;$ ${S("2y = x + 8","y = 2x + 10")}`,
       pasos:[R`Despejo la $y$ de la primera: $y = \dfrac{x + 8}{2}$. La segunda ya está despejada`, R`Igualo: $\dfrac{x + 8}{2} = 2x + 10$`, R`$x + 8 = 4x + 20 \;\Rightarrow\; -3x = 12 \;\Rightarrow\; x = -4$`, R`$y = 2 \cdot (-4) + 10 = 2$`],
       res:R`La solución es $x = -4$, $y = 2$.`,
-      clave:"Igualación: despejo la misma letra en las dos ecuaciones y pongo un igual entre los dos resultados." },
+      clave:String.raw`La $y$ de la segunda ya está despejada. En la primera, el 2 pasa dividiendo.` },
     { nivel:"Práctica", min:7, enun:R`Resuelve por reducción: $\;$ ${S("7x - 5y = 10","2x - 3y = -5")}`,
       pasos:[R`Primera por 3 y segunda por $-5$: ${S("21x - 15y = 30","-10x + 15y = 25")}`, R`Sumo las dos: $11x = 55 \;\Rightarrow\; x = 5$`, R`Sustituyo en la segunda: $2 \cdot 5 - 3y = -5$`, R`$-3y = -15 \;\Rightarrow\; y = 5$`],
       res:R`La solución es $x = 5$, $y = 5$.`,
-      clave:"Busca que una letra tenga el mismo número con signo contrario. Multiplica toda la ecuación, también lo que está después del igual." },
+      clave:String.raw`Multiplico también el 10 y el $-5$ que están después del igual.` },
     { nivel:"Práctica", min:7, enun:R`Resuelve por el método que prefieras:<br><b>a)</b> ${S("x + y = -4","2x + y = -1")} $\qquad$ <b>b)</b> ${S("x + 2y = -5","x - 3y = 5")}`,
       pasos:[R`<b>a)</b> Resto la primera a la segunda: $x = -1 - (-4) = 3$`, R`$3 + y = -4 \;\Rightarrow\; y = -7$`, R`<b>b)</b> Resto la segunda a la primera: $5y = -10 \;\Rightarrow\; y = -2$`, R`$x + 2 \cdot (-2) = -5 \;\Rightarrow\; x = -1$`],
       res:R`a) $x = 3$, $y = -7$ &nbsp; b) $x = -1$, $y = -2$`,
@@ -27,7 +27,7 @@ TEMA.registrar({
     { nivel:"Problema", min:8, enun:R`Representa las dos rectas y di la solución: $\;$ ${S("x + y = 4","x - y = 2")}`,
       pasos:[R`Despejo la $y$: $y = 4 - x \quad$ e $\quad y = x - 2$`, A.tabla([[R`$x$`,"0","2","4"],[R`$y = 4 - x$`,"4","2","0"],[R`$y = x - 2$`,"−2","0","2"]]), "Se cortan en el punto (3, 1)", A.rectas([{m:-1,n:4,eq:"x + y = 4"},{m:1,n:-2,eq:"x - y = 2"}],{corte:[3,1],lim:5})],
       res:R`La solución es $x = 3$, $y = 1$.`,
-      clave:"Cada ecuación es una recta. La solución del sistema es el punto donde se cortan." }
+      clave:String.raw`Las rectas se cortan en $(3, 1)$: $3 + 1 = 4$ y $3 - 1 = 2$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve por reducción: $\;$ ${S("x + y = 10","x - y = 4")}`, pasos:[R`Sumo: $2x = 14 \;\Rightarrow\; x = 7$`, R`$7 + y = 10 \;\Rightarrow\; y = 3$`], res:R`La solución es $x = 7$, $y = 3$.` },

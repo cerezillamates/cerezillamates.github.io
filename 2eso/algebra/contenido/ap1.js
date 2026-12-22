@@ -18,7 +18,7 @@ TEMA.registrar({
     { nivel:"Problema", min:5, enun:R`Escribe la expresión de cada situación:<br><b>a)</b> Jorge tiene $x$ años. ¿Cuántos tendrá dentro de 5 años?<br><b>b)</b> Compro $x$ kg de melocotones a 2,5 € el kilo. ¿Cuánto pago?<br><b>c)</b> Verónica tiene $x$ € y Beatriz, la mitad. ¿Cuánto tienen entre las dos?`,
       pasos:[R`<b>a)</b> Pasan 5 años: $x + 5$`, R`<b>b)</b> Kilos por precio: $2{,}5 \cdot x$`, R`<b>c)</b> Beatriz tiene $\dfrac{x}{2}$. Las dos: $x + \dfrac{x}{2}$`],
       res:R`a) Tendrá $x+5$ años.<br>b) Pago $2{,}5x$ €.<br>c) Entre las dos tienen $x+\dfrac{x}{2}$ €.`,
-      clave:"Si no te sale con la x, prueba con un número: mira qué operación haces con él y repítela con la x." },
+      clave:String.raw`En b), si fueran 2 kg pagaría $2{,}5 \cdot 2$. Con $x$ kg pago $2{,}5 \cdot x$.` },
     { nivel:"Problema", min:5, enun:R`El lado de un cuadrado mide $x$ metros.<br><b>a)</b> Escribe la expresión de su perímetro y la de su área.<br><b>b)</b> Calcula las dos para $x = 6$.`,
       pasos:[R`<b>a)</b> Perímetro, sumo los cuatro lados: $P = 4x$`, R`Área, lado por lado: $A = x^2$`, R`<b>b)</b> Perímetro: $4 \cdot 6 = 24$ m`, R`Área: $6^2 = 36$ m²`],
       res:"El perímetro mide <b>24 m</b> y el área, <b>36 m²</b>.",
