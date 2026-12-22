@@ -1637,3 +1637,11 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
   .sobre-pau-fila>.sobre-pau{margin:0;max-width:none}
   #mapa.una-pantalla{margin-bottom:0}
 }
+/* fichas en el ordenador: las cuatro subtarjetas, en cuatro columnas, para que la letra no se encoja */
+@media (min-width:1200px){body.por-pantallas .cuatro-cols{column-count:4;column-gap:14px}
+  body.por-pantallas .tarjeta-tipo.cuatro .cuatro-cols>.sub-tarjeta{padding:4px 10px 10px}}
+/* fichas: la cara que no se ve no ocupa sitio (si no, la lista de la PAU agranda la tarjeta y encoge la letra) */
+body.por-pantallas .volteo:not(.vuelta)>.dorso,body.por-pantallas .volteo.vuelta>.frente{max-height:0;overflow:hidden}
+/* cajas de decisión en tres o cuatro columnas fijas (en el móvil, las que quepan) */
+@media (min-width:761px){.cm-dec.cm-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cm-dec.cm-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.cm-dec.cm-3,.cm-dec.cm-4{grid-template-columns:repeat(2,minmax(0,1fr))}}

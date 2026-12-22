@@ -162,13 +162,13 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       /* al entrar en la página, la primera tarjeta tiene que caber debajo del título */
       const arriba = alEntrar && scrollY < 40 ? Math.max(altoCab(), vs[0].getBoundingClientRect().top + 6) : altoCab();
       const h = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52, cabe = innerHeight - arriba;
-      /* si no cabe, se reduce (hasta el 62 %); si sobra sitio, se agranda (hasta el 130 %) para llenar la pantalla */
-      const z = h > cabe ? Math.max(.62, cabe / h) : Math.min(1.3, cabe / h);
+      /* si no cabe, se reduce (hasta el 62 %); si sobra sitio, se agranda (hasta el 145 %) para llenar la pantalla */
+      const z = h > cabe ? Math.max(.62, cabe / h) : Math.min(1.45, cabe / h);
       if(Math.abs(z - 1) > .03) vs.forEach(e => e.style.zoom = z.toFixed(3));
       /* con el zoom cambia el ancho y la altura de cada caja: se vuelve a medir y se corrige */
       for(let k = 0; k < 2; k++){ const z0 = parseFloat(vs[0].style.zoom) || 1, h2 = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52;
-        if(h2 <= cabe + 2 && (z0 >= 1.3 || h2 > cabe - 30)) break;
-        const z2 = Math.min(1.3, Math.max(.6, z0 * cabe / h2)); if(Math.abs(z2 - z0) < .01) break; vs.forEach(e => e.style.zoom = z2.toFixed(3)); } };
+        if(h2 <= cabe + 2 && (z0 >= 1.45 || h2 > cabe - 30)) break;
+        const z2 = Math.min(1.45, Math.max(.6, z0 * cabe / h2)); if(Math.abs(z2 - z0) < .01) break; vs.forEach(e => e.style.zoom = z2.toFixed(3)); } };
     /* al pulsar, la tarjeta se coloca justo debajo de las fichas */
     const coloca = P => { const y = P.g.t.getBoundingClientRect().top + scrollY - altoCab(); window.scrollTo({top: Math.max(0, y)}); };
     let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => ajusta()); });
@@ -271,7 +271,7 @@ const lista = sec.querySelector("ol.pau-sel");
 const empieza = () => carga().then(monta).catch(err => { console.error("test-pau", err); caja.innerHTML = `<p class="tpau-carga">No se han podido cargar los ejercicios. Están en la <a href="selectividad.html#lista">tabla con filtros</a>.</p>`; });
 if(location.hash === "#selectividad" || !("IntersectionObserver" in window)) empieza();
 else { const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); empieza(); } }, {rootMargin:"1500px 0px"});
-  io.observe(sec); $$(".tpau-sub").forEach(d => io.observe(d)); }
+  io.observe(sec); $$(".tpau-sub").forEach(d => io.observe(d.closest(".volteo") || d)); }
 
 function monta(){
   const P = window.PAU; if(!P) throw new Error("sin datos");
