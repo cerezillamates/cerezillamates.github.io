@@ -154,6 +154,11 @@ table.mx td.bar{border-left:2px solid var(--ink)}
 .btn{font:700 .95rem var(--f-body);padding:7px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--card);cursor:pointer}.btn.ghost{background:var(--card);color:var(--ink)}
 .gout{display:grid;gap:8px;min-width:0}.gstep{background:var(--soft);border-radius:8px;padding:8px 10px;overflow-x:auto}
 .gstep .op{font:600 .85rem var(--f-mono);color:var(--r1)}
+
+/* móvil: las fórmulas anchas se deslizan dentro de su tarjeta */
+.card{min-width:0;max-width:100%}
+mjx-container[display="true"],.theo mjx-container{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+@media (max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.card .im,.card .body p{overflow-x:auto}.card table{display:block;overflow-x:auto}}
 </style>
 
 <link rel="stylesheet" href="assets/v2/puente.css?v=20261120">
