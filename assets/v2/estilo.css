@@ -1653,3 +1653,5 @@ body.por-pantallas .volteo:not(.vuelta)>.dorso,body.por-pantallas .volteo.vuelta
 
 /* una fórmula nunca se parte en dos líneas: tampoco en las tarjetas y los mapas */
 .tarjeta-tipo .katex{white-space:nowrap}
+.bloque-pau{margin:28px 0 2px;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--azul)}
+.bloque-pie{margin:0 0 10px;color:var(--tinta-2)}
