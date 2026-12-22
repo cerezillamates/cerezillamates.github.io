@@ -226,8 +226,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261221b")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261220z").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261222a")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261222a").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -904,8 +904,10 @@ function monta(){
   const MAS = [];
   subs.forEach(div => {
     const a = +div.dataset.a, s0 = div.dataset.s || null;
-    const t = TIPOS.find(x => x.a === a && x.s === s0);
-    if(!t){ $$(".tpau-carga", div).forEach(x => x.textContent = "No hay ejercicios de la PAU de este tipo."); return; }
+    const t0 = TIPOS.find(x => x.a === a && x.s === s0);
+    /* data-f: solo los de un tipo de función (p. ej. «Con contexto») */
+    const t = t0 && div.dataset.f ? Object.assign({}, t0, {ex: t0.ex.filter(e => (e.f || []).includes(div.dataset.f))}) : t0;
+    if(!t || !t.ex.length){ $$(".tpau-carga", div).forEach(x => x.textContent = "No hay ejercicios de la PAU de este tipo."); return; }
     const s = s0 || APT[a];
     const conTitulo = div.previousElementSibling && div.previousElementSibling.classList.contains("tpau-h3");
     const viejo = div.querySelector(".pau-enlace"); if(viejo) viejo.hidden = true;
