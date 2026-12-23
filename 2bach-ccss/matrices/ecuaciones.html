@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuaciones matriciales · Matrices · 2.º Bach CCSS</title>
+<meta name="description" content="Ecuaciones matriciales para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Matrices: Ecuaciones matriciales">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/matrices/ecuaciones.html">
+<meta property="og:title" content="Ecuaciones matriciales · Matrices · 2.º Bach CCSS">
+<meta property="og:description" content="Ecuaciones matriciales para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261222k">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261223a">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261221a" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261223a" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261223a" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222b" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Ecuaciones matriciales</span></nav><a class="volver" href="index.html">Matrices</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20261222a"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Matrices, apartado 5</p>
+  <h1>Ecuaciones matriciales</h1>
+  <p class="entrada">La incógnita es una matriz $X$. No se puede dividir entre una matriz: se multiplica por su inversa, siempre por el mismo lado.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$AX=B\Rightarrow X=A^{-1}B$, no $BA^{-1}$.</li><li>$AX+X=(A+I)X$, no $(A+1)X$.</li><li>No olvides el paréntesis: $X=A^{-1}(C-B)$.</li></ul>
+  <h3>Truco</h3><ul><li>Despeja y simplifica con letras. Los números, al final.</li><li>Mira la dimensión de $X$: te dice si vas bien.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos para resolver una ecuación matricial</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Las $X$ a un lado, lo demás al otro</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Si hay dos términos con $X$, saca factor común</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Quién multiplica a $X$ y por qué lado?</div></div><div class="cm-fin"><div class="cm-n">¿Tiene inversa? Multiplica por ella por el mismo lado. ¿No tiene? $X=\begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}$</div></div></div>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>AX = B, XA = B y AXB = C</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Ecuación</th><th>Multiplico por</th><th>Solución</th></tr></thead><tbody><tr><td>$A\,X=B$</td><td>$A^{-1}$ por la izquierda</td><td>$X=A^{-1}B$</td></tr><tr><td>$X\,A=B$</td><td>$A^{-1}$ por la derecha</td><td>$X=B\,A^{-1}$</td></tr><tr><td>$A\,X\,B=C$</td><td>cada una por su lado</td><td>$X=A^{-1}C\,B^{-1}$</td></tr><tr><td>$A^{-1}X\,A=B$</td><td>$A$ por la izquierda y $A^{-1}$ por la derecha</td><td>$X=A\,B\,A^{-1}$</td></tr><tr><td>$X^{t}A=B$</td><td>$A^{-1}$ por la derecha</td><td>$X=(B\,A^{-1})^t$</td></tr></tbody></table></div><div class="formula">$$ \begin{aligned}&amp;\textcolor{#c0392b}{A^{-1}}A\,X=\textcolor{#c0392b}{A^{-1}}B \\ &amp;I\,X=A^{-1}B \\ &amp;X=A^{-1}B\end{aligned} $$</div>
+  <div class="ppau" data-a="5" data-s="AX = B, XA = B y AXB = C"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Primero se aísla: AX + B = C</h3>
+  <div class="recuadro def"><span class="tit">Lo que suma pasa restando</span><div class="formula">$$ \begin{aligned}&amp;A\,X+B=C \\ &amp;A\,X=C-B \\ &amp;X=A^{-1}\textcolor{#c0392b}{(}C-B\textcolor{#c0392b}{)}\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp;X\,A-B=C \\ &amp;X\,A=C+B \\ &amp;X=\textcolor{#c0392b}{(}C+B\textcolor{#c0392b}{)}A^{-1}\end{aligned} $$</div></div><div class="recuadro def"><span class="tit">Simplifica con letras</span><div class="formula">$$ \begin{aligned}&amp;A\,X+B=A^2C \\ &amp;X=A^{-1}(A^2C-B) \\ &amp;X=A\,C-A^{-1}B\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp;A^2+3X=A \\ &amp;3X=A-A^2 \\ &amp;X=\tfrac13(A-A^2)\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp;B\,X+B^2=I \\ &amp;X=B^{-1}(I-B^2) \\ &amp;X=B^{-1}-B\end{aligned} $$</div></div>
+  <div class="ppau" data-a="5" data-s="Primero se aísla: AX + B = C"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Sacar factor común</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Con dos $X$</th><th>Factor común</th><th>Solución</th></tr></thead><tbody><tr><td>$A\,X+X=B$</td><td>$(A+I)\,X=B$</td><td>$X=(A+I)^{-1}B$</td></tr><tr><td>$X\,A+X=B$</td><td>$X\,(A+I)=B$</td><td>$X=B\,(A+I)^{-1}$</td></tr><tr><td>$A\,X=B\,X+C$</td><td>$(A-B)\,X=C$</td><td>$X=(A-B)^{-1}C$</td></tr><tr><td>$X\,A-3X=B$</td><td>$X\,(A-3I)=B$</td><td>$X=B\,(A-3I)^{-1}$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Si aparece $X^2$, desarrolla</span><div class="formula">$$ \begin{aligned}&amp;(X+A)^2=X^2+XA+I \\ &amp;X^2+XA+AX+A^2\\ &amp;\quad=X^2+XA+I \\ &amp;A\,X=I-A^2 \\ &amp;X=A^{-1}(I-A^2)=A^{-1}-A\end{aligned} $$</div></div><p class="nota">$A\,X+X\,B$: la $X$ está a los dos lados, no se puede sacar factor común.</p>
+  <div class="ppau" data-a="5" data-s="Sacar factor común"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>No hay inversa: a, b, c, d</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">La matriz no es cuadrada, o $|A|=0$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Halla la dimensión de $X$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$X=\begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}$</div></div><div class="cm-fin"><div class="cm-n">Multiplica, iguala elemento a elemento y resuelve el sistema</div></div></div><div class="tabla-desliza"><table class="tabla"><thead><tr><th>El sistema es…</th><th>la ecuación…</th></tr></thead><tbody><tr><td>S.C.D.</td><td>tiene una solución</td></tr><tr><td>S.C.I.</td><td>tiene infinitas: queda alguna letra libre</td></tr><tr><td>S.I.</td><td>no tiene solución</td></tr></tbody></table></div><p class="nota">Dos matrices son iguales si coinciden todos sus elementos.</p>
+  <div class="ppau" data-a="5" data-s="No hay inversa: a, b, c, d"></div>
+</div>
+<div class="tarjeta-tipo c4" id="tipo-5">
+  <h3>Sistemas de matrices</h3>
+  <div class="recuadro def"><span class="tit">Por reducción, como un sistema de números</span><div class="mz-fila"><div class="formula">$$ \left\{\begin{aligned}2X-Y&amp;=A\\ X+Y&amp;=B\end{aligned}\right. $$</div><div class="formula">$$ \begin{aligned}&amp;3X=A+B \\ &amp;X=\tfrac13(A+B) \\ &amp;Y=B-X\end{aligned} $$</div></div></div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Multiplica una ecuación para que se vaya una incógnita</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Suma las dos</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Despeja y sustituye</div></div><div class="cm-fin"><div class="cm-n">Si los coeficientes son matrices, saca factor común por su lado</div></div></div><p class="nota">Para dividir entre 3 no hace falta inversa: se multiplica por $\frac13$.</p>
+  <div class="ppau" data-a="5" data-s="Sistemas de matrices"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="inversa.html"><small>Anterior</small><b>4. Matriz inversa</b></a><a class="sig" href="contexto.html"><small>Siguiente</small><b>6. Problemas con matrices</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>
