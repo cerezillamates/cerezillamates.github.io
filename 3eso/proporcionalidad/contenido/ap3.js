@@ -54,8 +54,7 @@ TEMA.registrar({
       enun:"Álex, Bea y Carlos compraron un videojuego de 50 €: Álex puso 10 €, Bea 15 € y Carlos 25 €. Ya lo han terminado y lo venden de segunda mano por 30 €. ¿Cómo deben repartir los 30 € para que sea justo?",
       pasos:["Lo justo es repartir según lo que puso cada uno: <b>directo</b> a 10, 15 y 25.",
              "➊ 10 + 15 + 25 = 50 partes &nbsp;➋ 30 : 50 = 0,60 € cada parte",
-             "➌ Álex 10 · 0,60 = 6 € · Bea 15 · 0,60 = 9 € · Carlos 25 · 0,60 = 15 €",
-             "Atajo: recuperan el 60 % (30 de 50) de lo que puso cada uno."],
+             "➌ Álex 10 · 0,60 = 6 € · Bea 15 · 0,60 = 9 € · Carlos 25 · 0,60 = 15 €"],
       res:"Álex debe recibir <b>6 €</b>, Bea <b>9 €</b> y Carlos <b>15 €</b>." }
   ],
 

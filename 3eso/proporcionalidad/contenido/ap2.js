@@ -20,7 +20,6 @@ TEMA.registrar({
     { nivel:"Aplicación", min:4,
       enun:"¿Son D, I o N (no proporcionales)? Explica por qué.<br><b>a)</b> Los litros de gasolina que echas y lo que pagas.<br><b>b)</b> Los amigos que comparten una pizza y las porciones que toca a cada uno.<br><b>c)</b> La edad de una persona y su número de pie.<br><b>d)</b> La velocidad de un autobús y el tiempo que tarda de Sevilla a Madrid.",
       pasos:[
-        "Pregunta clave: si una se hace el <b>doble</b>, ¿la otra se hace el doble, la mitad o ninguna de las dos?",
         "<b>a)</b> Doble de litros → doble de dinero: <b>D</b>",
         "<b>b)</b> Doble de amigos → mitad de porciones para cada uno: <b>I</b>",
         "<b>c)</b> Con el doble de años no tienes el doble de pie: <b>N</b>",
@@ -30,7 +29,6 @@ TEMA.registrar({
     { nivel:"Aplicación", min:5,
       enun:`El ticket de una gasolinera muestra estos datos. ¿Son directamente proporcionales? Calcula la constante y explica qué significa.`+tabla([["Litros","10","","20","","35"],["Precio (€)","15,50","","31","","54,25"]]),
       pasos:[
-        "Si es directa, el <b>cociente</b> precio : litros tiene que ser siempre el mismo.",
         R`$\dfrac{15,50}{10} = 1,55 \qquad \dfrac{31}{20} = 1,55 \qquad \dfrac{54,25}{35} = 1,55$`,
         "Siempre sale lo mismo → son <b>D</b>.",
         "La constante <b>1,55 €/L</b> es el precio de un litro de gasolina."

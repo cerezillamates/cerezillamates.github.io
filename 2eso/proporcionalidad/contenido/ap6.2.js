@@ -17,7 +17,7 @@ TEMA.registrar({
   clase: [
     { nivel:"Problema", min:5,
       enun:"En una encuesta del instituto, 54 alumnos, que son el 45 % de los encuestados, prefieren el baloncesto. ¿Cuántos alumnos respondieron la encuesta?",
-      pasos:["Busco el <b>total</b>, y el total es siempre el <b>100 %</b>. Más porcentaje → más alumnos: <b>D</b>.",
+      pasos:["Busco el <b>total</b>, el <b>100 %</b>. Más porcentaje → más alumnos: <b>D</b>.",
              pct("Alumnos", "45", "54"),
              R`$\dfrac{45}{100} = \dfrac{54}{x} \;\Rightarrow\; x = \dfrac{100 \cdot 54}{45} = \dfrac{5400}{45} = 120$`,
              R`Compruebo: el 45 % de 120 es $\dfrac{120 \cdot 45}{100} = 54$ ✓`],

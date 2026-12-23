@@ -93,7 +93,7 @@ TEMA.registrar({
       res:"a) 24 personas. b) 58,33 %. c) Por los puntos medios de arriba de cada barra." },
     { nivel:"Práctica", min:4,
       enun:"¿Qué gráfico usarías? <b>a)</b> El tipo de residuo que más tiran 30 familias <b>b)</b> La temperatura de la plaza cada hora del día <b>c)</b> Los m² de zona verde por habitante de 50 barrios, en intervalos <b>d)</b> Las líneas de autobús que pasan por cada calle",
-      pasos:[elige, "<b>a)</b> Sectores o barras. <b>b)</b> Polígono. <b>c)</b> Histograma. <b>d)</b> Barras."],
+      pasos:["<b>a)</b> Cualitativa: sectores o barras.", "<b>b)</b> Cambia con el tiempo: polígono.", "<b>c)</b> En intervalos: histograma.", "<b>d)</b> Cuantitativa discreta: barras."],
       res:"a) sectores o barras, b) polígono, c) histograma y d) barras." },
     { nivel:"Problema", min:4,
       enun:"En una encuesta a 80 vecinos, el sector «voy en bici» mide 54°. ¿Cuántos vecinos van en bici? ¿Qué porcentaje es?",
