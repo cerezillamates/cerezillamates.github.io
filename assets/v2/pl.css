@@ -271,3 +271,28 @@ main .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media (max-width:600px){.pl table.hwt.tv{font-size:.86rem}.pl table.hwt.tv th,.pl table.hwt.tv td{padding:3px 4px}.pl table.hwt.tv .opt{display:block}}
 .pl table.hwt.vs td{white-space:nowrap}
 @media (max-width:600px){.pl table.hwt.vs{font-size:.74rem}.pl table.hwt.vs th,.pl table.hwt.vs td{padding:3px 3px}}
+/* fichas: los ejercicios de la PAU detrás de cada tarjeta */
+.tpau-nb small{font-weight:400;font-size:.92em;opacity:.8}
+.pl-todos{margin:10px 0 0;font-size:.95rem}
+.tarjeta-tipo .pl svg.plot{display:block;max-width:440px;margin:0 auto}
+.tarjeta-tipo .pl .tryit{align-items:center}
+/* la solución y el enunciado dentro de la pizarra: el tamaño lo da la pizarra */
+.pzc-res .pl-piz{display:grid;gap:.9em;max-width:62em;margin:0 auto}
+.pzc-res .pl-piz .solstep{gap:.35em}
+.pzc-res .pl-piz .solstep>h4{font:700 .72em var(--f-titulo);letter-spacing:0;text-transform:none}
+.pzc-res .pl-piz .hw{font-size:1.25em}
+.pzc-res .pl-piz table.hwt{font-size:1.15em}
+.pzc-res .pl-piz .hw table.hwt{font-size:.95em}
+.pzc-res .pl-piz .hwres{font-size:1.3em}
+.pzc-res .pl-piz .solnota{font-size:.85em}
+.pzc-res .pl-piz .tw{overflow-x:auto}
+.pzc-res .pl-piz svg.plot{display:block;width:100%;max-width:25em;margin:0 auto}
+.pzc-enun .pl-enun p{margin:.2em 0}
+.pzc-enun .pl-enun img{max-height:30vh;width:auto!important;max-width:100%}
+.pzc-res .pl-piz.paso{padding:0;border:0;background:none;box-shadow:none}
+/* enunciados largos: letra más pequeña, para que quede sitio para escribir */
+.pzc-enun .pl-enun{font-size:.76em}
+.pzc.toda:has(.pl-piz) .pzc-cab{max-height:26vh}
+.tarjeta-tipo .pl .tryit svg.plot{max-width:360px}
+/* Bachillerato: el ejemplo se destapa entero, no paso a paso */
+.ejemplo[data-entera] .tapa [data-acc="sig"],.ejemplo[data-entera] .tapa .cuenta{display:none}

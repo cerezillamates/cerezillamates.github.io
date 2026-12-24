@@ -7,7 +7,7 @@
      dificultad (•, ••, •••) y número del ejercicio.
    · Lista con filtros, proyectar con cronómetro, «Hecho» y subrayador (se guardan en el navegador,
      en la misma clave que la página antigua: nadie pierde lo que tenía marcado).
-   · Solución paso a paso (la de la página antigua, con su gráfica), paso a paso o entera.
+   · Solución entera, con sus gráficas; «Pizarra» abre el ejercicio en la pizarra (pl-fichas.js).
    · Repaso (data-repaso-pl) y «Ha salido en» de cada problema tipo (data-salido).
    ========================================================================== */
 (function(){
@@ -34,29 +34,21 @@ function arranca(){
 
   const compone = el => { if(window.Mates) Mates.formulas(el); };
 
-  /* ---------- solución paso a paso (la de la página antigua) ---------- */
+  /* ---------- solución (entera, con sus gráficas) ---------- */
+  const VER = "Ver la solución", QUITA = "Quitar la solución";
   const solCaja = n => SOL[n] ? `<div class="pl pl-solx" data-sol="${n}">
-      <div class="pl-sol-bot"><button type="button" class="boton fino" data-solnext>Solución paso a paso</button><button type="button" class="boton fino" data-solall>Verla entera</button><button type="button" class="boton fino" data-solhide hidden>Ocultar</button></div>
+      <div class="pl-sol-bot"><button type="button" class="boton fino" data-solver aria-expanded="false">${VER}</button></div>
       <div class="pl-hoja" hidden></div></div>` : "";
-  function solLlena(h, n, abierta){
+  function solLlena(h, n){
     if(h.dataset.ok) return; h.dataset.ok = 1;
-    h.innerHTML = SOL[n].map(s => `<section class="solstep"${abierta ? "" : " hidden"}><h4>${esc(s.t)}</h4>${s.h}${s.plot ? '<svg class="plot solplot" viewBox="0 0 400 330" role="img" aria-label="Región factible"></svg>' : ""}</section>`).join("");
+    h.innerHTML = SOL[n].map(s => `<section class="solstep"><h4>${esc(s.t)}</h4>${s.h}${s.plot ? '<svg class="plot solplot" viewBox="0 0 400 330" role="img" aria-label="Región factible"></svg>' : ""}</section>`).join("");
     SOL[n].forEach((s, i) => { if(s.plot && window.PLdrawSol) PLdrawSol(h.children[i].querySelector("svg"), s.plot); });
   }
-  function solEstado(x){
-    const st = $$(".solstep", x), quedan = st.filter(s => s.hidden).length, vistos = st.length - quedan, b = $("[data-solnext]", x);
-    b.textContent = !vistos ? "Solución paso a paso" : quedan ? `Siguiente paso (quedan ${quedan})` : "Solución completa ✓";
-    b.disabled = !!vistos && !quedan;
-    $("[data-solall]", x).hidden = !quedan && !!vistos; $("[data-solhide]", x).hidden = !vistos; $(".pl-hoja", x).hidden = !vistos;
-  }
   document.addEventListener("click", ev => {
-    const b = ev.target.closest("[data-solnext],[data-solall],[data-solhide]"); if(!b) return;
-    const x = b.closest(".pl-solx"), h = $(".pl-hoja", x); solLlena(h, x.dataset.sol, false);
-    const st = $$(".solstep", h); let ir = null;
-    if(b.hasAttribute("data-solhide")) st.forEach(s => s.hidden = true);
-    else if(b.hasAttribute("data-solall")){ ir = st.find(s => s.hidden); st.forEach(s => s.hidden = false); }
-    else { ir = st.find(s => s.hidden); if(ir) ir.hidden = false; }
-    solEstado(x); if(ir) ir.scrollIntoView({behavior:"smooth", block: b.hasAttribute("data-solall") ? "start" : "nearest"});
+    const b = ev.target.closest("[data-solver]"); if(!b) return;
+    const x = b.closest(".pl-solx"), h = $(".pl-hoja", x); solLlena(h, x.dataset.sol);
+    h.hidden = !h.hidden; b.textContent = h.hidden ? VER : QUITA; b.setAttribute("aria-expanded", String(!h.hidden));
+    if(!h.hidden) h.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   /* ---------- ficha de un ejercicio ---------- */
@@ -67,7 +59,7 @@ function arranca(){
     return `<div class="pau-cab">
         <a class="pau-n" href="${BASE}#e${e.n}" aria-label="Abrir el ejercicio ${e.n}">nº ${e.n}</a>
         <h3>${esc(titulo(e))} <span class="pau-cod" title="${esc(nombresT(e))} · dificultad ${NIVEL[e.lv].toLowerCase()}">[${codigo(e)}]</span></h3>
-        <span class="pau-botones"><button type="button" class="boton fino pau-proy" data-proy="${e.n}">Proyectar</button>${otro}
+        <span class="pau-botones"><button type="button" class="boton fino pau-proy" data-piz="${e.n}">Pizarra</button>${otro}
         <label class="pau-hecho"><input type="checkbox" data-hecho="${e.n}"${HECHOS.has(e.n)?" checked":""}> Hecho</label></span>
       </div>
       <div class="pau-enun">${e.b}</div>
@@ -102,7 +94,7 @@ function arranca(){
   P.innerHTML = `<div class="pp-top"><b id="pp-n"></b><span id="pp-s"></span>
       <span class="pp-crono"><button type="button" id="pp-menos" title="Quitar 5 minutos">−5</button><span id="pp-cr" aria-live="off">20:00</span><button type="button" id="pp-mas" title="Añadir 5 minutos">+5</button><button type="button" id="pp-play" class="pp-main">Empezar</button><button type="button" id="pp-reset" title="Reiniciar el cronómetro">↺</button></span></div>
     <div class="pp-cuerpo pl" id="pp-b"></div>
-    <div class="pp-pie"><button type="button" id="pp-ant">◀ Anterior</button><button type="button" id="pp-sol" hidden>Solución paso a paso</button><a id="pp-otro" target="_blank" rel="noopener">Solución de otro profe</a><button type="button" id="pp-full">Pantalla completa</button><button type="button" id="pp-sig">Siguiente ▶</button><button type="button" id="pp-cerrar" class="pp-main">Cerrar</button></div>`;
+    <div class="pp-pie"><button type="button" id="pp-ant">◀ Anterior</button><button type="button" id="pp-sol" hidden>${VER}</button><a id="pp-otro" target="_blank" rel="noopener">Solución de otro profe</a><button type="button" id="pp-full">Pantalla completa</button><button type="button" id="pp-sig">Siguiente ▶</button><button type="button" id="pp-cerrar" class="pp-main">Cerrar</button></div>`;
   document.body.appendChild(P);
   let PCUR = null, PMIN = 20, PREST = 1200, PRUN = null, PLISTA = null, PFOCO = null;
   const fmt = t => { const a = Math.abs(t); return (t < 0 ? "+" : "") + String(Math.floor(a/60)).padStart(2,"0") + ":" + String(a%60).padStart(2,"0"); };
@@ -117,7 +109,7 @@ function arranca(){
     if(P.hidden) PFOCO = document.activeElement;
     $("#pp-n").textContent = `nº ${e.n} [${codigo(e)}]`; $("#pp-s").textContent = titulo(e);
     $("#pp-b").innerHTML = `<div class="pau-enun">${e.b}</div>${SOL[e.n] ? `<div class="pl-hoja" id="pp-hoja" hidden></div>` : ""}`;
-    $("#pp-sol").hidden = !SOL[e.n]; $("#pp-sol").textContent = "Solución paso a paso";
+    $("#pp-sol").hidden = !SOL[e.n]; $("#pp-sol").textContent = VER;
     const o = $("#pp-otro"); o.hidden = !e.u; if(e.u) o.href = e.u;
     compone($("#pp-b"));
     P.hidden = false; document.documentElement.classList.add("pau-proyectando"); $("#pp-cerrar").focus();
@@ -125,12 +117,12 @@ function arranca(){
   const listaP = () => PLISTA || EX.map(e => e.n);
   const mueve = d => { const l = listaP(); const i = l.indexOf(PCUR); const m = l[(i + d + l.length) % l.length]; if(m) proyecta(m); };
   $("#pp-ant").onclick = () => mueve(-1); $("#pp-sig").onclick = () => mueve(1);
-  $("#pp-sol").onclick = () => { const h = $("#pp-hoja"); if(!h) return; solLlena(h, PCUR, true); h.hidden = !h.hidden; $("#pp-sol").textContent = h.hidden ? "Solución paso a paso" : "Ocultar solución"; };
+  $("#pp-sol").onclick = () => { const h = $("#pp-hoja"); if(!h) return; solLlena(h, PCUR); h.hidden = !h.hidden; $("#pp-sol").textContent = h.hidden ? VER : QUITA; };
   $("#pp-full").onclick = () => { if(document.fullscreenElement) document.exitFullscreen(); else if(P.requestFullscreen) P.requestFullscreen(); };
   const cierra = () => { para(); P.hidden = true; document.documentElement.classList.remove("pau-proyectando"); if(document.fullscreenElement) document.exitFullscreen(); if(PFOCO && PFOCO.focus) PFOCO.focus(); };
   $("#pp-cerrar").onclick = cierra;
   document.addEventListener("keydown", ev => { if(P.hidden) return; if(ev.key === "Escape") cierra(); if(ev.key === "ArrowRight") mueve(1); if(ev.key === "ArrowLeft") mueve(-1); });
-  document.addEventListener("click", ev => { const b = ev.target.closest("[data-proy]"); if(!b) return; proyecta(+b.dataset.proy, LISTA_ACTUAL || null); });
+  document.addEventListener("click", ev => { const b = ev.target.closest("[data-piz]"); if(!b) return; const n = +b.dataset.piz; if(window.PLPiz) PLPiz.abrir(n, LISTA_ACTUAL || EX.map(e => e.n)); else proyecta(n, LISTA_ACTUAL || null); });
 
   /* ---------- botones de ejercicios (repaso y problemas tipo) ---------- */
   const ordena = xs => xs.slice().sort((a,b) => (b.c === "Andalucía") - (a.c === "Andalucía") || (b.y - a.y) || (a.n - b.n));
@@ -140,7 +132,7 @@ function arranca(){
     const resto = ordena(xs.filter(e => !top.includes(e)));
     const ini = top.length ? top : resto.splice(0, 6);
     return `<details class="pau-grupo"><summary><b>${tit}</b> <small>(${xs.length})</small></summary>
-      <p class="pau-ayuda">Empieza por estos${top.length ? ", elegidos de menos a más difícil" : ""}. Con raya roja abajo: tienen solución paso a paso.</p><p class="pau-chips">${ini.map(chipEnlace).join("")}</p>
+      <p class="pau-ayuda">Empieza por estos${top.length ? ", elegidos de menos a más difícil" : ""}. Con raya roja abajo: están resueltos.</p><p class="pau-chips">${ini.map(chipEnlace).join("")}</p>
       ${resto.length ? `<details class="pau-resto"><summary>Ver los ${resto.length} restantes</summary><p class="pau-chips">${resto.map(chipEnlace).join("")}</p></details>` : ""}</details>`;
   };
 
@@ -150,7 +142,7 @@ function arranca(){
     const A = xs.filter(e => e.c === "Andalucía"), O = xs.filter(e => e.c !== "Andalucía");
     const conSol = xs.filter(e => SOL[e.n]);
     el.innerHTML = `<p class="pl-salido"><b>Ha salido en ${xs.length} ${xs.length === 1 ? "ejercicio" : "ejercicios"} de selectividad</b> (2017-2026): ${A.length} de Andalucía y ${O.length} de otras comunidades. <a href="selectividad.html#t${t}">Verlos en la lista</a>.</p>
-      ${conSol.length ? `<p class="pau-ayuda">Con solución paso a paso: ${conSol.slice(0,8).map(chipEnlace).join("")}</p>` : ""}
+      ${conSol.length ? `<p class="pau-ayuda">Resueltos: ${conSol.slice(0,8).map(chipEnlace).join("")}</p>` : ""}
       <p class="pau-chips">${A.slice(0,10).map(chipEnlace).join("")}${O.slice(0,10).map(chipEnlace).join("")}</p>
       ${xs.length > 20 ? `<p class="pau-ayuda">Y ${xs.length - Math.min(10,A.length) - Math.min(10,O.length)} más en la <a href="selectividad.html#t${t}">lista con filtros</a>.</p>` : ""}`;
   });
@@ -183,7 +175,7 @@ function arranca(){
       <p class="pl-tipos-grupo">El ejercicio</p><ul class="pau-ley">${[1,2,3].map(li).join("")}</ul>
       <p class="pl-tipos-grupo">La solución</p><ul class="pau-ley">${[4,5,6].map(li).join("")}</ul>
       <p class="pl-tipos-grupo">Lo que te preguntan además</p><ul class="pau-ley">${[7,8,9,10,11,12,13,14,15,16,17].map(li).join("")}</ul>
-      <p class="pau-ayuda"><b>Los puntos son la dificultad</b>: • básica, •• media, ••• alta. Debajo va el número del ejercicio (fuera de Andalucía, también la convocatoria). Con raya roja abajo: tiene solución paso a paso.</p>`;
+      <p class="pau-ayuda"><b>Los puntos son la dificultad</b>: • básica, •• media, ••• alta. Debajo va el número del ejercicio (fuera de Andalucía, también la convocatoria). Con raya roja abajo: está resuelto.</p>`;
     $("#pau-resaltar").innerHTML = `<span>Resaltar el tipo de enunciado:</span>` + Object.keys(ENU).map(k => `<button type="button" class="pau-letra-b" data-res="e${k}" aria-pressed="false" title="${esc(ENU[k][1])}">${esc(ENU[k][0])}</button>`).join("");
     const A = EX.filter(e => e.c === "Andalucía");
     const cols = [["MOD","Modelo"],["ORD","Ordinaria"],["R1","Reserva 1 · Ord. supl. 1"],["R2","Reserva 2 · Ord. supl. 2"],["EXT","Extraord."],["R3","Reserva 3 · Ext. supl. 1"],["R4","Reserva 4 · Ext. supl. 2"]];
