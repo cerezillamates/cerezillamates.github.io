@@ -20,7 +20,7 @@ function mate(t, bloque){
   catch(e){ (window.ERRORES = window.ERRORES || []).push(t + " → " + e.message); return "<code>" + esc(t) + "</code>"; }
 }
 function texto(h){
-  return h.replace(/(\d) (?=(ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ return '<div class="tc-formula">' + mate("\\displaystyle " + t, true) + "</div>"; })
+  return h.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\d) (?=(ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ return '<div class="tc-formula">' + mate("\\displaystyle " + t, true) + "</div>"; })
           .replace(/\$([^$]+?)\$([.,;:?!)»]*)/g, function(_, t, z){ return z ? '<span class="tc-nw">' + mate(t) + z + "</span>" : mate(t); });
 }
 /* ---------- gráficas ----------
@@ -41,6 +41,7 @@ function suave(P){
 }
 var nclip = 0;
 function grafica(g, paso){
+  if(typeof g === "string") return '<div class="tc-fig tc-hecho">' + (g.slice(0, 4) === "<svg" ? g : texto(g)) + "</div>";      /* dibujo ya hecho (calculos.js) */
   if(Array.isArray(g)) return '<div class="tc-varias n' + g.length + '">' + g.map(function(u){ return grafica(u, paso); }).join("") + "</div>";
   var x0 = g.x[0], x1 = g.x[1], dx = g.x[2], y0 = g.y[0], y1 = g.y[1], dy = g.y[2];
   var W = 760, nx = (x1 - x0) / dx, ny = (y1 - y0) / dy;
@@ -141,7 +142,7 @@ function armazon(){
 }
 /* la salida de la barra: desde una pantalla, al índice del tema; desde el índice, al curso */
 function salida(curso){ var s = el(".tc-sal"); s.textContent = curso ? "Volver a " + D.curso : "Volver al índice"; s.setAttribute("href", curso ? "../../" + D.pagina : "#"); }
-function grande(g){ if(Array.isArray(g)) return g.map(function(u){ return grande(u); }); var r = {}; for(var k in g) r[k] = g[k]; r.letra = g.chica ? 40 : 34; return r; }   /* números más grandes en las pantallas de 4 */
+function grande(g){ if(typeof g === "string") return g; if(Array.isArray(g)) return g.map(function(u){ return grande(u); }); var r = {}; for(var k in g) r[k] = g[k]; r.letra = g.chica ? 40 : 34; return r; }   /* números más grandes en las pantallas de 4 */
 function pantallas(A){ var r = [], n = (A.clase || []).length; for(var i = 0; i < n; i += 4) r.push((i + 1) + " a " + Math.min(n, i + 4)); return r; }
 function letraPon(){ document.documentElement.style.setProperty("--tc-k", letra); alto(); try { localStorage.setItem(CLAVE, letra); } catch(e){} }
 
@@ -172,7 +173,7 @@ function pinta(){
   E.innerHTML = '<div class="tc-cab">' + (cua ? '<p class="tc-que">' + (A.profe ? A.t : "Ejercicios de clase") + "<span>" + pantallas(A)[u.i] + " de " + A.clase.length + "</span></p>"
       : '<p class="tc-que">Ficha ' + (u.i + 1) + " de " + A.fichas.length + (u.tipo === "r" ? "<span>Ejercicios</span>" : "") + "</p><h1>" + u.d.t + "</h1>") + '</div><div class="tc-rollo"></div><canvas class="tc-lienzo" aria-label="Pizarra para escribir"></canvas>';
   function abrible(j){ return ' role="button" tabindex="0" data-e="' + j + '"'; }
-  if(cua) el(".tc-rollo").innerHTML = '<div class="tc-cuatro">' + L.map(function(x, j){ var g = x.g && seVe(x.g) ? grafica(grande(x.g), 0) : ""; return '<article class="tc-texto' + (g ? " cg" : "") + '"' + abrible(j) + '><span class="tc-num">' + x.n + "</span><div>" + texto(x.en) + "</div>" + g + "</article>"; }).join("") + "</div>";
+  if(cua) el(".tc-rollo").innerHTML = '<div class="tc-cuatro' + (L.some(function(x){ return x.g && seVe(x.g); }) ? "" : " amplio") + '">' + L.map(function(x, j){ var g = x.g && seVe(x.g) ? grafica(grande(x.g), 0) : ""; return '<article class="tc-texto' + (g ? " cg" : "") + '"' + abrible(j) + '><span class="tc-num">' + x.n + "</span><div>" + texto(x.en) + "</div>" + g + "</article>"; }).join("") + "</div>";
   else if(u.tipo === "r") el(".tc-rollo").innerHTML = '<div class="tc-ficha gira"><ol class="tc-detras">' + L.map(function(x, j){ return '<li class="tc-texto tc-enun"' + abrible(j) + "><b>" + x.n + "</b><div>" + texto(x.en) + "</div>" + (x.g && seVe(x.g) ? grafica(x.g, 0) : "") + "</li>"; }).join("") + '</ol></div><button type="button" class="tc-gira" data-h="ant">Ver la ficha</button>';
   else { el(".tc-rollo").innerHTML = '<div class="tc-ficha' + (S.vuelve ? " gira" : "") + '">' + fichaHTML(u.d, true) + "</div>" + (detras(A, u.i).length ? '<button type="button" class="tc-gira" data-h="sig">Ejercicios</button>' : ""); if(u.d.lab) lab(u.d); }
   el(".tc-ap").textContent = (u.a + 1) + ". " + A.t;
@@ -184,12 +185,13 @@ function pinta(){
   P.innerHTML = '<button type="button" data-h="ant"' + (ant ? "" : " disabled") + '>Anterior</button>' +
     (cua ? '<span class="tc-crono"><button type="button" data-h="tmenos" aria-label="Un minuto menos">−</button><button type="button" data-h="crono" title="Poner en marcha o parar"></button><button type="button" data-h="tmas" aria-label="Un minuto más">+</button></span>' : "") +
     '<button type="button" class="tc-sig" data-h="sig"' + (sig ? "" : " disabled") + ">" + (!sig ? "Fin del tema" : sig.a !== u.a ? (sig.a === NCTL ? "Batería resuelta" : "Apartado " + (sig.a + 1)) : sig.tipo === "c" ? "De clase: " + pantallas(A)[sig.i] : sig.tipo === "r" ? "Ejercicios de la ficha" : "Siguiente ficha") + "</button>";
+  if(cua){ var Z = el(".tc-rollo"), C4 = el(".tc-cuatro"); if(Z.scrollHeight > Z.clientHeight + 4) C4.classList.remove("amplio"); if(Z.scrollHeight > Z.clientHeight + 4 && !Z.querySelector(".tc-fig")) C4.classList.add("junto"); }   /* si no cabe, letra normal y opciones seguidas */
   pinCrono(); alto(); piz.cambia(clave(u)); document.title = (cua ? "Ejercicios de clase" : u.d.t) + " · " + D.tema + " · " + D.curso;
 }
 function alto(){ var R = el(".tc-rollo"); if(R) R.style.setProperty("--rh", Math.max(280, R.clientHeight - 36) + "px"); }
 window.addEventListener("resize", alto);
 /* ¿la gráfica es parte del enunciado o solo de la solución? */
-function seVe(g){ return Array.isArray(g) || (g.e || []).some(function(e){ var o = e[e.length - 1]; return !(o && typeof o === "object" && !Array.isArray(o) && o.k); }); }
+function seVe(g){ return typeof g === "string" || Array.isArray(g) || (g.e || []).some(function(e){ var o = e[e.length - 1]; return !(o && typeof o === "object" && !Array.isArray(o) && o.k); }); }
 function ve(d){ var u = TODO[S.n + d]; if(u && (u.a !== NCTL || profe())){ VUELVE = d < 0 && TODO[S.n].tipo === "r"; location.replace("#" + clave(u)); } }   /* pasar de pantalla no llena el historial: la flecha atrás del navegador vuelve al índice */
 var VUELVE = false;   /* se vuelve del reverso a la ficha: gira */
 
@@ -199,7 +201,7 @@ function portada(){
   document.title = D.tema + " · " + D.curso + " · Mercedes Cerezo";
   el(".tc-escena").innerHTML = '<div class="tc-portada"><nav class="tc-curso" aria-label="Estás en"><a href="../../index.html">Inicio</a> / <a href="../../' + D.pagina + '">' + D.curso + "</a></nav><h1>" + D.tema + '</h1><ol>' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
     return "<li><h2>" + A.t + "</h2><p>" + A.d + '</p><p class="tc-ir"><a href="#' + (a+1) + '-ficha-1">' + A.fichas.length + (A.fichas.length === 1 ? " ficha" : " fichas") + " con ejercicios</a><a href=\"#" + (a+1) + '-clase-1">' + A.clase.length + " ejercicios de clase</a></p></li>"; }).join("") +
-    '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería para el examen</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p></div>';
+    '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería para el examen</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p>' + (D.videos ? "<h2>Vídeos</h2><ul>" + D.videos.map(function(v){ return '<li class="tc-vid"><a href="' + v[1] + '" target="_blank" rel="noopener">' + v[0] + "</a></li>"; }).join("") + "</ul>" : "") + "</div>";
 }
 function repaso(){
   S = null; piz.cierra(); salida(); document.body.classList.add("tc-rep"); document.body.classList.remove("tc-ini"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "Fichas para estudiar";
