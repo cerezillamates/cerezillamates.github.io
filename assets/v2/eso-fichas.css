@@ -27,7 +27,7 @@ body.tc{--ind:#1f45b5;--ink:#262932;--rose:#cb1d2b;--ok:#0b7a3e;--muted:#545b68;
 
 @media (max-width:600px){.tab-a{width:100%}.tab-a th,.tab-a td{padding:.2em .3em}.marco .tc-ficha .tab-a{font-size:.88em}}
 /* tablas y dibujos de Proporcionalidad y Estadística */
-body.tc{--sky:#1f45b5;--amb:#a8480f;--amb-hi:#e0a030;--amb-bg:#fff8e6;--ind-bg:#eef3ff;--ind2:#7b2d8b;--card:#fff}
+body.tc{--sky:#1f45b5;--amb:#a8480f;--amb-hi:#e0a030;--amb-bg:#fff8e6;--ind-bg:#eef3ff;--ind2:#7b2d8b;--sky-bg:#dbe6ff;--rose-bg:#fdeaec;--f-d:var(--f-b);--card:#fff}
 table.t{border-collapse:collapse;margin:.3em 0;font-size:1em}table.t th,table.t td{padding:.12em .7em;text-align:center;border:0;border-bottom:1.5px solid currentColor;font-weight:inherit;background:none}table.t tr:last-child>*{border-bottom:0}table.t th{font-weight:700}
 .tprop td.op{font-size:.8em;padding:.12em .2em;white-space:nowrap}.cuadro th.fl{font-size:.85em;white-space:nowrap}.cuadro td.x{font-weight:700}
 .tablas{display:flex;flex-wrap:wrap;gap:.3em 2em;align-items:flex-start}
@@ -45,3 +45,9 @@ table.t{border-collapse:collapse;margin:.3em 0;font-size:1em}table.t th,table.t 
 .marco .tc-trabajo .sa2-foto{max-height:calc(var(--alto-hoja,600px)*.5)!important;box-shadow:none;border:0}
 .sa-fases>div{padding:.2em 0}.sa-fases>div>b{margin-right:.6em}
 @media (max-width:600px){.marco .tc-par{display:block}.marco .tc-par>div+div{margin-top:.5em}.marco .tc-trabajo :is(.sa2-mia,.sa2-pe) :is(th,td){padding:.15em .25em}}
+.marco .sa-flujo>div{border:0;background:none;padding-left:0}.marco .sa-d{background:none}.marco .sa-flujo b,.marco .sa-d b{font-family:inherit}
+@media (max-width:600px){.marco .tc-trabajo table.t{font-size:.74em}.marco .tc-trabajo table.t :is(th,td){padding:.12em .28em;white-space:normal!important}.marco .tc-trabajo .zz-w{padding:0}.marco .tc-trabajo .dz-cuerpo{flex-direction:column}}
+.tc-cuerpo code{font-size:.82em;overflow-wrap:anywhere}
+@media (max-width:900px){.marco .tc-trabajo .dz-cuerpo{flex-direction:column}}
+@media (max-width:600px){.tc-cuerpo code{font-size:.66em}.marco .tc-trabajo .dz-ctl{font-size:.8em}}
+@media (max-width:600px){.tc-cuerpo table.t code{font-size:.6em}.tc-cuerpo table.t :is(th,td):has(code){padding:.12em .1em}}

@@ -90,3 +90,10 @@ html.con-pzc,html.con-pzc body{overflow:hidden}
 .pzc-zona,.pzc-zona.cuad{background-color:#fff;background-image:radial-gradient(circle at 17px 60px,#8f897e 0 6.5px,#cfcabf 7px 8px,transparent 8.6px),linear-gradient(#d3e0f0 1px,transparent 1px),linear-gradient(90deg,#d3e0f0 1px,transparent 1px);background-size:34px 120px,24px 24px,24px 24px;background-repeat:repeat-y,repeat,repeat}
 .pzc-sol{background-color:#fff;background-image:radial-gradient(circle at 17px 60px,#8f897e 0 6.5px,#cfcabf 7px 8px,transparent 8.6px),linear-gradient(#d3e0f0 1px,transparent 1px),linear-gradient(90deg,#d3e0f0 1px,transparent 1px);background-size:34px 120px,24px 24px,24px 24px;background-repeat:repeat-y,repeat,repeat;padding-left:48px}
 @media print{.pzc-zona,.pzc-sol{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* la calculadora y la hoja de cálculo: el dibujo a la izquierda y lo que hay que hacer a la derecha */
+.pzc-pasos>li:has(.sim)::before,.pzc-pasos>li:has(.sim)::marker{content:""}
+.pzc-res .sim{display:flex;flex-direction:column;margin:0;font-size:.82em}.pzc-res .sim-ctl{display:flex;order:-1;gap:.4em;margin:0 0 .5em}.pzc-res .sim-sig{display:none}
+.pzc-res .sim-cuerpo{flex-wrap:nowrap;justify-content:flex-start}.pzc-res .sim-txt{flex:1 1 9em;min-width:0}.pzc-res .sim-cuerpo:has(.xl){flex-direction:column-reverse}.pzc-res .sim-cuerpo:has(.xl) .sim-txt{flex:none;min-height:5.6em;max-width:none}
+.pzc-res .dz-msg.boc,.marco .dz-msg.boc{background:none;border:0;padding:0;color:#c81e25;max-width:none;box-shadow:none}
+.pzc-enun svg.est-g{max-height:22vh;width:auto!important;max-width:100%!important}
+@media (max-width:700px){.pzc-res .sim-cuerpo{flex-direction:column-reverse}}

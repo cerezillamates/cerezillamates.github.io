@@ -123,8 +123,8 @@ function medir(){
 /* el siguiente paso de la solución; la letra baja lo justo para que quepan todos */
 const faltan = () => caja.querySelectorAll(".pzc-sol .paso.oculto");
 /* tablas de Estadística que se rellenan celda a celda (desliza.js): el botón avanza primero la que está a la vista */
-const tablaAMedias = () => [...caja.querySelectorAll(".pzc-res .paso:not(.oculto) .desl")].find(d=>+d.dataset.v < +d.querySelector("input").max);
-function llena(d){ EST.avanza(d.parentNode); const c = d.querySelector(".dz-t .dz-ahora"); if(c) c.scrollIntoView({block:"nearest"}); }
+const tablaAMedias = () => [...caja.querySelectorAll(".pzc-res .paso:not(.oculto) .desl")].find(d=>+d.dataset.v < +d.querySelector("input").max) || [...caja.querySelectorAll(".pzc-res .paso:not(.oculto) .sim")].find(d=>+d.dataset.i < +d.dataset.s);   /* o la calculadora y la hoja de cálculo, tecla a tecla */
+function llena(d){ EST.avanza(d.parentNode); const c = d.querySelector(".dz-t .dz-ahora,.sim-cuerpo"); if(c) c.scrollIntoView({block:"nearest"}); }
 function paso(){
   if(o.entera){ faltan().forEach(p=>p.classList.remove("oculto")); if($(".pzc-sol").hidden) muestra(); if(o.graf) grafica(99); return; }
   if($(".pzc-sol").hidden && caja.querySelector(".pzc-res .paso:not(.oculto)")) muestra();
