@@ -139,7 +139,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 
 /* ---------- ejercicios de clase: cuatro a la vez ---------- */
 .tc-cuatro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:0 40px;min-height:calc(100% - 4px);grid-auto-rows:1fr}
-.tc-cuatro article{display:grid;grid-template-columns:2.3em minmax(0,1fr);grid-gap:0 10px;align-content:start;padding:14px 0;border-top:1px solid var(--linea);font-size:1.02em;line-height:1.42}
+.tc-cuatro article{display:grid;grid-template-columns:2.3em minmax(0,1fr);grid-gap:0 10px;align-content:start;padding:14px 0;border-top:1px solid var(--linea);font-size:calc(1.02em*var(--letra,1));line-height:1.42}
 .tc-cuatro article:nth-child(-n+2){border-top:0;padding-top:2px}
 .tc-cuatro article.cg{grid-template-columns:2.3em minmax(0,1fr) minmax(0,1.25fr)}
 .tc-cuatro .tc-num{display:flex;align-items:center;justify-content:center;width:2em;height:2em;border:2px solid var(--azul);border-radius:50%;color:var(--azul);font:700 1em var(--f-titulo);text-decoration:none}
@@ -149,7 +149,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .v-cuatro:not(.con-indice) .tc-indice{display:none}
 .tc-cuatro .tc-varias{grid-gap:6px}
 .tc-cuatro .tc-tabla{font-size:.86em;margin:.3em 0 .4em}
-@media (max-width:820px){.tc-cuatro{display:block}.tc-cuatro article.cg{grid-template-columns:2.3em minmax(0,1fr)}.tc-cuatro .cg .tc-fig,.tc-cuatro .cg .tc-varias{grid-column:1/-1}.tc-cuatro .tc-graf{max-height:none}}
+@media (max-width:820px){.tc-cuatro{display:block}.tc-cuatro .tc-num+div::before{content:"";float:right;width:18px;height:1em}.tc-cuatro article.cg{grid-template-columns:2.3em minmax(0,1fr)}.tc-cuatro .cg .tc-fig,.tc-cuatro .cg .tc-varias{grid-column:1/-1}.tc-cuatro .tc-graf{max-height:none}}
 
 /* ---------- la ficha y su reverso, como en papel de cuadros ---------- */
 .tc{--banda:#2f7d4f}
@@ -179,7 +179,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .tc-pizarrin .tc-formula .katex-display>.katex{font-size:1.45em}
 .tc-enun li .katex{font-size:1.14em}
 .tc-cuatro article:not(.cg) ol li{margin:.4em 0}.tc-cuatro.amplio ol li{margin:.55em 0!important}
-.tc-cuatro.amplio article{font-size:1.2em}
+.tc-cuatro.amplio article{font-size:calc(1.2em*var(--letra,1))}
 .tc-cuatro.junto ol{display:flex;flex-wrap:wrap}.tc-cuatro.junto ol li{margin-right:1.4em}
 .tc-cuatro .tc-dibujo text,.tc-detras .tc-dibujo text{font-size:42px}
 .tc-portada ul{padding-left:1.1em}.tc-vid{margin:.4em 0}

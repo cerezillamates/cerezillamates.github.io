@@ -1,0 +1,28 @@
+/* lo que traen los temas de contenido/apN.js: figuras, tablas, Ruffini, división y dibujos, escritos sobre la hoja */
+body.tc{--ind:#1f45b5;--ink:#262932;--rose:#cb1d2b;--ok:#0b7a3e;--muted:#545b68;--line:#c9cfdb;--f-b:"Cifras","Atkinson Hyperlegible Next",system-ui,sans-serif;--tinta-m:#262932}
+.fa{display:block;width:100%;height:auto;max-height:calc(var(--alto-hoja,600px)*.6);font-family:var(--f-b)}.fa text{fill:var(--ink)}.fa .kt{font-family:KaTeX_Math,serif;font-style:italic}
+.tc-izq .fa,.tc-izq .tc-fig{margin:0 auto}
+.tab-a{border-collapse:collapse;margin:.2em 0}.tab-a th,.tab-a td{padding:.25em .8em;border-bottom:1px solid var(--line);text-align:left}.tab-a th{font-weight:700;color:var(--ind)}
+.ruf{border-collapse:collapse;margin:.1em 0}.ruf td{padding:.02em .5em;text-align:right;min-width:1.7em;border:0}.ruf td:first-child{border-right:2px solid currentColor}.ruf tr:last-child td{border-top:2px solid currentColor}.ruf td.rr{font-weight:700;border-left:2px solid currentColor}
+.divi{border-collapse:collapse;margin:.1em 0 .2em;line-height:1.25;white-space:nowrap}.divi td{padding:.02em .22em;text-align:right;border:0;background:none}.divi sup{font-size:.62em;line-height:0}.divi .re td.d{border-bottom:1.5px solid currentColor}.divi .dv{border-left:2px solid currentColor;border-bottom:2px solid currentColor;padding:0 .6em .05em .5em;text-align:left}.divi .co{vertical-align:top;text-align:left;padding:.1em .6em 0 .5em}
+.dib{height:1.35em;width:auto;max-width:1.9em;fill:currentColor;vertical-align:middle;flex:none}.dib-b{display:block;margin:.35em 0}.dib-l{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .28em;margin:.4em 0}.dib-g{display:inline-flex;align-items:center;gap:.2em}.dib-nb{white-space:nowrap}.dib-o{margin:0 .12em;font-weight:700}.dib-q{display:inline-block;width:2em;height:1.55em;border:2px dashed currentColor;border-radius:4px;opacity:.7}
+.dib-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0 .8em}.pzc-pasos .dib-b{display:inline-block;margin:0 .5em 0 0;vertical-align:middle}.pzc-pasos .dib-l{margin:.1em 0}
+.tc-op{display:inline-block;max-width:100%;margin-right:1.7em;vertical-align:baseline}
+.tc-op:has(.mfrac,.vlist-t2){margin-top:.35em;margin-bottom:.2em}
+.tc-par:has(>:nth-child(3):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:.2em 1.4em}
+.tc-par .fa{max-height:calc(var(--alto-hoja,600px)*.42);width:auto;max-width:100%}
+.tc-res{font-weight:700}
+/* en la ficha: rosa el ejemplo, dos columnas cuando son dos casos */
+.marco .tc-ficha .tc-cuerpo .tc-ej{color:var(--b-rosa)}.marco .tc-ficha .tc-cuerpo .tc-ej b{color:inherit}
+.marco .tc-ficha .tc-cuerpo .tc-reg{width:fit-content;padding:4px 22px;color:var(--b-verde);border:1.8px solid var(--b-verde);border-radius:255px 18px 225px 16px/16px 225px 18px 255px}
+.tc-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:.2em 2em;align-items:start}
+.marco .tc-ficha .tc-cuerpo .tc-par>div:nth-child(1)>b:first-child{color:var(--b-morado)}.marco .tc-ficha .tc-cuerpo .tc-par>div:nth-child(2)>b:first-child{color:var(--b-turquesa)}.marco .tc-ficha .tc-cuerpo .tc-par>div:nth-child(3)>b:first-child{color:var(--b-naranja)}.marco .tc-ficha .tc-cuerpo .tc-par>div:nth-child(4)>b:first-child{color:var(--b-lima)}
+/* las actividades, escritas en la hoja */
+.marco .rt-ses .rt-ts{display:block}
+.marco .rt-ses .rt-t{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 22px;min-height:0;padding:12px 0;background:none;color:var(--b-negro);text-align:left;border-radius:0;border-bottom:1px solid #1b213033;font:700 1.55rem/1.25 var(--boli)}
+.marco .rt-ses .rt-t h3{flex:1 1 9em;min-height:0;padding:0;background:none!important;color:var(--b-turquesa)!important;font:inherit;display:block}.marco .rt-ses .rt-t h3 small{display:block;font:inherit;font-size:.8em;color:var(--b-morado)}
+.marco .rt-ses .rt-m{flex:0 0 auto;flex-direction:row;gap:18px;padding:0;align-items:baseline}.marco .rt-ses .rt-m p{font-size:1.25rem}.marco .rt-ses .rt-s,.marco .rt-ses .rt-s .katex{color:var(--b-negro)}.marco .rt-ses .rt-can{width:22px;height:22px;color:#8a92a1}.marco .rt-ses .rt-can .ojo{fill:#fff}
+.marco .rt-ses .rt-t .rt-b{margin:0;padding:0 6px;min-height:44px;background:none;color:var(--b-azul);font:inherit;text-decoration:underline;text-underline-offset:5px}
+.marco .m-hoja .rt-ses .rt-t:not(.cerrada) .rt-m p{color:var(--b-verde)}
+
+@media (max-width:600px){.tab-a{width:100%}.tab-a th,.tab-a td{padding:.2em .3em}.marco .tc-ficha .tab-a{font-size:.88em}}

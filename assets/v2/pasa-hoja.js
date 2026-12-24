@@ -88,7 +88,7 @@ window.reparteHojas = function(f){
     for(i = 0; i < L.length; i = k){ c = caja(L[i]); a = c.a; b = c.b; for(k = i + 1; k < L.length && Math.abs((d = caja(L[k])).a - a) < 4; k++) b = Math.max(b, d.b);
       if(Math.floor((a + 1) / H) !== Math.floor((b - 1.5) / H)){ if(b - a <= H) salta(L[i], a); else for(; i < k; i++) mira(L[i], 3); } } }
   function mira(x, hondo){ if(x.nodeType !== 1 || x.classList.contains("m-salto")) return; var c = caja(x); if(!c.h && !x.children.length) return;
-    if(x.matches("article") && c.a % H > 2){ salta(x, c.a); c = caja(x); }
+    if(x.matches("article") && !x.closest(".tc-cuatro") && c.a % H > 2){ salta(x, c.a); c = caja(x); }
     if(Math.floor((c.a + 1) / H) === Math.floor((c.b - 1.5) / H)) return;
     var pos = getComputedStyle(x), junto = /grid|flex/.test(pos.display); if(pos.position === "absolute" || pos.position === "fixed" || pos.display === "none") return;
     if(x.matches(".tpau-enus,.cuatro-cols,.tpau-cartas") && junto){ filas(x); return; }
@@ -106,6 +106,18 @@ window.reparteHojas = function(f){
   var fin = document.createElement("div"); fin.className = "m-salto"; fin.style.height = Math.max(0, R.n * H - u) + "px"; f.appendChild(fin);
   giros.forEach(function(x){ x[0].currentTime = x[1] || 0; });
   return R;
+};
+
+/* una ficha corta se escribe con la letra más grande que quepa en su hoja */
+window.creceHoja = function(f){
+  f.style.removeProperty("--letra"); var R = reparteHojas(f), k, L = [1.5, 1.4, 1.3, 1.2, 1.1], c0;
+  if(R.n > 1 || !f.clientHeight) return R;
+  /* en el móvil la letra solo crece si no parte más operaciones que antes */
+  function partidas(){ return [].filter.call(f.querySelectorAll(".katex-html"), function(x){ var b = x.querySelectorAll(":scope>.base"), n = b.length; return n > 1 && b[n - 1].getBoundingClientRect().left < b[0].getBoundingClientRect().left + 2; }).length; }
+  c0 = partidas();
+  function cabe(){ var b = f.getBoundingClientRect().right + 2; return [].every.call(f.querySelectorAll(".katex-html,table,p,li"), function(x){ return x.getBoundingClientRect().right <= b; }); }
+  for(k = 0; k < L.length; k++){ f.style.setProperty("--letra", L[k]); R = reparteHojas(f); if(R.n === 1 && cabe() && partidas() <= c0) return R; }
+  f.style.removeProperty("--letra"); return reparteHojas(f);
 };
 
 /* el filo de la ficha y los separadores: color de cada tema, el mismo que en la carpeta del curso */

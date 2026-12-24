@@ -84,7 +84,7 @@ function abre(c, dir, r, k, alCerrar){
     const antes = (lee(c)[idA(dir,r.ap,k+1)]||{}).ok; guarda(c, idA(dir,r.ap,k+1), bien, total); const ok = pasa(bien,total); P = {fin:1};
     v.innerHTML = `${cab()}<div class="rt-zona rt-fin"><p class="rt-n">${bien} de ${total}</p><h2>${ok ? "Actividad superada" : "Todavía no"}</h2><p>${ok ? (k<2 && !antes ? `Se abre la actividad ${k+2}.` : "") : `Se supera con ${total-FALLOS}. Al repetirla salen números nuevos.`}</p>
       <div>${ok ? "" : `<button type="button" class="rt-b" data-otra>Otra vez</button>`}<button type="button" class="rt-b${ok?"":" rt-b2"}" data-x>Volver a las actividades</button>
-      <a class="rt-l" href="../${dir}/apuntes.html?ap=${r.ap}">Repasar los apuntes</a></div></div>`;
+      <a class="rt-l" href="../${dir}/index.html#${r.ap}-ficha-1">Ver la ficha</a></div></div>`;
     v.querySelector(".rt-fin .rt-b").focus();
   }
   let quieto = false;

@@ -88,6 +88,6 @@ function moviles(izq, der, pie, alcance){
     : t(40,40,izq,{a:"start",z:18,c:AZ}) + f(40,240,62,AZ) + t(480,40,der,{a:"end",z:18,c:RO}) + f(480,250,62,RO) + `<path d="M40 88H480M40 78v20M480 78v20" style="stroke:${TI};stroke-width:2.5;fill:none"/>` + t(260,122,pie,{z:18}), "Esquema de los dos móviles", 27);
 }
 /* Sistema con llave, en TeX: sis("x+y=5", "x-y=1") */
-const sis = (a,b) => `$\\left\\{\\begin{aligned}${[a,b].map(s=>s.replace("=","&=")).join("\\\\")}\\end{aligned}\\right.$`;
+const sis = (a,b) => `$\\left\\{\\begin{aligned}${[a,b].map(s=>s.replace("=","&=")).join(/frac/.test(a + b) ? "\\\\[10pt]" : "\\\\")}\\end{aligned}\\right.$`;
 return {balanza, area, rect, rectas, tabla, ruffini, sis, division, moviles};
 })();
