@@ -73,12 +73,14 @@ window.reparteHojas = function(f){
   function todos(q, c){ [].forEach.call(f.querySelectorAll(q), c); }
   todos(".m-salto", function(x){ x.remove(); }); todos(".m-parte,.m-todoancho", function(x){ x.classList.remove("m-parte", "m-todoancho"); });
   f.style.setProperty("--alto-hoja", H + "px"); f.scrollTop = 0;
+  /* si la hoja está girando para enseñar el reverso, se mide como quedará al acabar el giro */
+  var giro = f.closest(".gira"), giros = giro && giro.getAnimations ? giro.getAnimations().map(function(x){ var t = x.currentTime; x.currentTime = x.effect.getComputedTiming().endTime; return [x, t]; }) : [];
   var y0 = f.getBoundingClientRect().top;
   function caja(x){ var r = x.getBoundingClientRect(); return {a: r.top - y0, b: r.bottom - y0, h: r.height}; }
   var ENTERO = "p,li,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.katex-display", TITULO = "h3,h4,h5,.tit,.tpau-enus-t,.cm-raiz,.tpau-mas-t,.tpau-mas-ay";
   function salta(x, a){ /* x pasa a la hoja siguiente, con el rótulo que lleve justo encima */
-    for(var p = x.previousElementSibling; p && p.matches(TITULO) && Math.floor((caja(p).a + 1) / H) === Math.floor((a + 1) / H) && caja(p).a % H > 2; p = p.previousElementSibling){ x = p; a = caja(p).a; }
-    var fin = (Math.floor((a + 1) / H) + 1) * H, e = document.createElement(x.tagName === "LI" ? "li" : "div"); e.className = "m-salto"; e.setAttribute("aria-hidden", "true"); e.style.height = Math.max(0, fin - a) + "px";
+    for(var p = x.previousElementSibling; p && (p.matches(TITULO) || p.tagName === "P" && /:\s*$/.test(p.textContent)) && Math.floor((caja(p).a + 1) / H) === Math.floor((a + 1) / H) && caja(p).a % H > 2; p = p.previousElementSibling){ x = p; a = caja(p).a; }
+    var fin = (Math.floor((a + 1) / H) + 1) * H, e = document.createElement(x.tagName === "LI" ? "li" : x.tagName === "TR" ? "tr" : "div"); e.className = "m-salto"; e.setAttribute("aria-hidden", "true"); e.style.height = Math.max(0, fin - a) + "px";
     x.parentNode.insertBefore(e, x); var d = fin - caja(x).a; if(Math.abs(d) > .5) e.style.height = Math.max(0, parseFloat(e.style.height) + d) + "px"; }
   /* enunciados en dos columnas: pasa a la otra hoja la fila entera; el que solo cabe a lo ancho ocupa las dos */
   function filas(o){ var L = [].slice.call(o.children), i, k, c, d, a, b;
@@ -92,6 +94,7 @@ window.reparteHojas = function(f){
     if(x.matches(".tpau-enus,.cuatro-cols,.tpau-cartas") && junto){ filas(x); return; }
     var cabe = c.h <= H, H1 = [].filter.call(x.children, function(y){ return !/^(SPAN|B|I|A|EM|STRONG|SMALL|BR|SUB|SUP)$/.test(y.tagName); });
     if(cabe && (x.matches(ENTERO) || junto || !H1.length)){ salta(x, c.a); return; }
+    if(x.tagName === "TABLE"){ [].forEach.call(x.rows, function(r){ var q = caja(r); if(q.h <= H && Math.floor((q.a + 1) / H) !== Math.floor((q.b - 1.5) / H)) salta(r, q.a); }); return; }
     if(x.closest("svg,.katex,table") || !H1.length || hondo > 12) return;
     if(!cabe){ if(c.a % H > H * .55){ salta(x, c.a); } if(junto) x.classList.add("m-parte"); }
     H1.forEach(function(y){ mira(y, hondo + 1); }); }
@@ -101,12 +104,17 @@ window.reparteHojas = function(f){
   var u = 0; [].forEach.call(f.children, function(x){ u = Math.max(u, caja(x).b); });
   R.n = Math.max(1, Math.ceil((u - 6) / H));
   var fin = document.createElement("div"); fin.className = "m-salto"; fin.style.height = Math.max(0, R.n * H - u) + "px"; f.appendChild(fin);
+  giros.forEach(function(x){ x[0].currentTime = x[1] || 0; });
   return R;
 };
 
+/* el filo de la ficha y los separadores: color de cada tema, el mismo que en la carpeta del curso */
+window.COLOR_TEMA = function(curso, n){ return ({"1eso": ["#b3261e", "#8a6100", "#5b35a5", "#0b6a80"], "2eso": ["#b3261e", "#8a6100", "#5b35a5", "#44506b", "#0f6b4f", "#1d3fbf", "#a8480f", "#0b6a80", "#a3275c"], "3eso": ["#8a6100", "#5b35a5", "#44506b", "#0f6b4f", "#1d3fbf", "#a8480f", "#7b2d8b", "#0b6a80", "#a3275c"], "2bach-ccss": ["#0f6b4f", "#a8480f", "#1d3fbf", "#5b35a5", "#a3275c", "#0b6a80"]}[curso] || [])[n - 1] || "#1d3fbf"; };
+/* el nombre de cada separador va en su etiqueta; al cambiar de ficha se enseña un momento */
+window.etiquetaSeparadores = function(nav){ [].forEach.call(nav.querySelectorAll("a"), function(a){ if(a.querySelector(":scope>span")) return; var s = document.createElement("span"); while(a.firstChild) s.appendChild(a.firstChild); a.appendChild(s); }); };
 /* en el móvil los separadores van arriba, en fila: que se vea el de la hoja abierta */
 window.asomaSeparador = function(){ var a = document.querySelector(".m-seps .actual"), n = a && a.parentNode; if(n && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; };
 /* las gráficas y los laboratorios se dibujan un poco después: al cambiar de tamaño se vuelve a repartir */
 window.vigilaHojas = function(f, otra){ var m = new Map(), t = 0; if(!window.ResizeObserver) return function(){};
   var o = new ResizeObserver(function(L){ var c = false; L.forEach(function(e){ var h = Math.round(e.contentRect.height), a = m.get(e.target); if(a !== undefined && Math.abs(a - h) > 2) c = true; m.set(e.target, h); }); if(c){ clearTimeout(t); t = setTimeout(otra, 30); } });
-  return function(){ [].forEach.call(f().querySelectorAll("svg.graf,svg.tc-graf,img,canvas,.lab,.tc-lab,.tpau"), function(x){ if(!m.has(x)){ m.set(x, Math.round(x.getBoundingClientRect().height)); o.observe(x); } }); }; };
+  return function(){ [f()].concat([].slice.call(f().querySelectorAll("svg.graf,svg.tc-graf,img,canvas,.lab,.tc-lab,.tpau"))).forEach(function(x){ if(!m.has(x)){ m.set(x, Math.round(x.getBoundingClientRect().height)); o.observe(x); } }); }; };
