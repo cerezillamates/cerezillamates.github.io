@@ -61,12 +61,14 @@ body.marco{background:#e8e4dc}
 .m-papel,.marco .tc-rollo{display:flex;flex-direction:column;overflow:hidden!important}
 .marco .tc-ficha{display:flex;flex-direction:column;flex:1;min-height:0}
 .m-fila{flex:none}
+.m-flujo :not(.lab,.lab *,.tc-lab *,canvas,input,.m-ancha,.m-ancha *){touch-action:pan-y pinch-zoom}
 .m-flujo{touch-action:pan-y pinch-zoom;flex:1;min-height:0;min-width:0;overflow:hidden;column-fill:auto;overscroll-behavior:none}
 .m-flujo :is(p,li,h4,h5,figure,svg,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,article,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab):not(.m-parte){break-inside:avoid}
 .m-flujo :is(h4,h5,.tit,.tpau-enus-t,p:has(+:is(.formula,.tc-formula))){break-after:avoid}
 .m-flujo .m-parte{break-inside:auto!important}
 .m-flujo :is(.dos-col,.tc-cuerpo,.tc-cuatro,.con-figura).m-parte{display:block!important}
 .m-flujo svg{max-height:calc(var(--alto-hoja,600px) - 12px)}
+.marco .m-flujo svg.tc-graf{max-height:calc(var(--alto-hoja,600px) - 34px)!important}
 .m-sigue::after{content:"sigue";position:absolute;right:56px;bottom:10px;font:700 1.35rem/1 var(--boli);color:var(--b-morado)}
 /* escrito a boli */
 .m-n{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:1.25em;height:1.25em;margin-right:.2em;border:1.6px solid currentColor;border-radius:52% 48% 47% 53%/48% 53% 47% 52%;color:var(--b-morado);font:700 .95em/1 var(--boli)}

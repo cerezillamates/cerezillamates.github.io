@@ -76,6 +76,8 @@ window.reparteHojas = function(f){
     [].forEach.call(f.querySelectorAll(".m-entera, .recuadro, .dos-col, .cmapa, .ramas, .con-figura, li, article, .tc-cuerpo, .tc-cuatro, .tc-tabla, table, .tc-izq, .tc-der, .pau-b, ul, ol"), function(x){
       if(!x.classList.contains("m-parte") && x.offsetHeight > H && !x.closest("svg")){ x.classList.add("m-parte"); hubo = true; } });
     if(!hubo) break; }
+  /* una fórmula o una tabla más ancha que la hoja se desplaza ella sola con el dedo */
+  [].forEach.call(f.querySelectorAll(".katex-display,.formula,.tabla-ancha,table,pre"), function(x){ x.classList.toggle("m-ancha", x.scrollWidth > x.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(x).overflowX)); });
   R.n = Math.max(1, Math.round((f.scrollWidth + HUECO) / (W + HUECO)));
   return R;
 };
