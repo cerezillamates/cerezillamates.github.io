@@ -98,7 +98,7 @@ function draw1(){
   if (rg) p.poly(TRI, 'var(--acc)', .45);
   if (r1) { p.line(2, 3, 60, 'var(--r1)'); p.text(17.5, 10.6, 'r₁: 2x + 3y = 60', 'var(--r1)'); p.arrow(24, 4, -1.1, -1.65, 'var(--r1)'); p.arrow(15, 10, -1.1, -1.65, 'var(--r1)'); }
   if (r2) { p.line(2, 1, 28, 'var(--r2)'); p.text(3.2, 24, 'r₂: 2x + y = 28', 'var(--r2)'); p.arrow(10, 8, 1.9, 0.95, 'var(--r2)'); p.arrow(6.5, 15, 1.9, 0.95, 'var(--r2)'); }
-  if (rg) { p.dot(14, 0, 'A(14, 0)', 'var(--ink)', -20, -10); p.dot(30, 0, 'B(30, 0)', 'var(--ink)', -48, -10); p.dot(6, 16, 'C(6, 16)'); }
+  if (rg) { p.dot(14, 0, 'A(14, 0)', 'var(--ink)', -20, -10); p.dot(30, 0, 'B(30, 0)', 'var(--ink)', -8, -14); p.dot(6, 16, 'C(6, 16)'); }
   if (cut) { p.dot(0, 20, '(0, 20) ✗', 'var(--r2)'); p.dot(0, 28, '(0, 28) ✗', 'var(--r2)'); }
   p.dot(0, 0, '', 'var(--vio)');
 }
@@ -131,7 +131,7 @@ function draw4(){
   const p = Plot($('#plot4'), 33, 31, 5);
   p.poly(TRI, 'var(--acc)', .4); p.line(2, 3, 60, 'var(--r1)', 1.4); p.line(2, 1, 28, 'var(--r2)', 1.4);
   if (a || b) p.line(a, b, k, 'var(--amb)', 3, '6 4');
-  V.forEach(([n,x,y,f]) => p.dot(x, y, n + ': ' + f, f === mx ? 'var(--acc)' : 'var(--ink)', n === 'B' ? -40 : 6, -8));
+  V.forEach(([n,x,y,f]) => p.dot(x, y, n + ': ' + f, f === mx ? 'var(--acc)' : 'var(--ink)', n === 'B' ? -14 : 6, n === 'B' ? -14 : -8));
   const st = k < mn ? 'no toca la región' : k > mx ? 'no toca la región (supera el máximo)' : k === mx ? 'toca la región solo en el óptimo' : k === mn ? 'toca la región en el mínimo' : 'corta la región';
   p.text(1, 29, `F = ${k}: ${st}`, 'var(--amb)');
 }

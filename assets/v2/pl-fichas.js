@@ -3,8 +3,8 @@
    · window.PLPiz.abrir(n, lista): abre el ejercicio n en la pizarra (pizarra-clase.js), con la solución
      entera a la derecha, a pantalla completa o quitada; lista = números para «anterior» y «siguiente».
    · <div class="ppau" data-n="38 45 62" data-tipo="5"></div>: los ejercicios resueltos, con su enunciado,
-     detrás de su ficha; con data-tipo, después los demás de ese problema tipo.
-   · <div class="ppau" data-mas="7 8 9"></div>: «Más problemas de selectividad» de esos tipos que no salen ya en una ficha.
+     detrás de su ficha; con data-tipo, después otros de ese problema tipo.
+   · #pau-lista (selectividad.html): todos los ejercicios de la PAU en hojas, con filtros. #e38 abre un ejercicio; #t7, los de un tipo.
    · <svg class="plot" data-pl="38"></svg>: la región factible de la solución de ese ejercicio.
      <svg class="plot" data-plj='{…}'></svg>: la misma gráfica con otros datos.
    Usa window.PAUPL (pau/datos.js) y window.PLdrawSol (pl-graf.js). Va antes de fichas.js.
@@ -53,26 +53,14 @@ function sinCabeza(html){
 const tarjeta = (e, k) => `<li class="tpau-enu tpau-nb" data-abre="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
   <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.s)}</p><div class="tpau-enu-b pl">${sinCabeza(e.b)}</div></li>`;
 const lista = (xs, desde) => `<ol class="tpau-enus" start="${desde + 1}" data-lista="${xs.map(e => e.n).join(" ")}">${xs.map((e, k) => tarjeta(e, desde + k)).join("")}</ol>`;
-/* los que no están resueltos aquí: Andalucía a la vista; si hay muchos, los de otras comunidades se abren al pinchar */
-function mas(xs, desde){
-  const and = xs.filter(e => e.c === "Andalucía"), otras = xs.filter(e => e.c !== "Andalucía");
-  if(xs.length <= 24 || !and.length) return lista(xs, desde);
-  return lista(and, desde) + `<details class="pl-otras" data-desde="${desde + and.length}" data-n="${otras.map(e => e.n).join(" ")}"><summary>Otras comunidades (${otras.length})</summary></details>`;
-}
-document.addEventListener("toggle", ev => { const d = ev.target; if(!d.matches || !d.matches(".pl-otras") || !d.open || d.dataset.hecho) return;
-  d.dataset.hecho = 1; d.insertAdjacentHTML("beforeend", lista(numeros(d.dataset.n).map(n => POR.get(n)), +d.dataset.desde)); if(window.Mates) Mates.formulas(d); }, true);
-/* cada ejercicio sin resolver sale una vez por página: en la primera ficha de su tipo y, si no tiene ficha, en «Más problemas» */
-const puestos = new Set();
+/* detrás de cada ficha, los resueltos y, si son menos de DETRAS, otros de su tipo que no salgan ya en la página;
+   los demás, en «Todos los ejercicios de la PAU» */
+const DETRAS = 12, puestos = new Set();
 document.querySelectorAll(".ppau[data-n]").forEach(d => {
   const t = +d.dataset.tipo, xs = orden(numeros(d.dataset.n).map(n => POR.get(n)).filter(Boolean));
-  const mios = t ? orden(EX.filter(e => !SOL[e.n] && e.T.includes(t) && !puestos.has(e.n))) : [];
-  mios.forEach(e => puestos.add(e.n));
-  d.innerHTML = lista(xs, 0) + (mios.length ? `<h5 class="tpau-enus-t">Para practicar más</h5>${mas(mios, xs.length)}` : "");
-});
-document.querySelectorAll(".ppau[data-mas]").forEach(d => {
-  const T = numeros(d.dataset.mas), xs = orden(EX.filter(e => !SOL[e.n] && !puestos.has(e.n) && e.T.some(t => T.includes(t)))), sec = d.closest("section");
-  if(!xs.length && sec){ sec.remove(); return; }
-  d.innerHTML = mas(xs, 0) + `<p class="pl-todos"><a href="selectividad.html#${T.length === 1 ? "t" + T[0] : "lista"}">Lista con filtros</a></p>`;
+  const mios = t ? orden(EX.filter(e => !xs.includes(e) && e.T.includes(t) && !puestos.has(e.n))) : [];
+  const otros = mios.filter(e => !SOL[e.n]).slice(0, Math.max(0, DETRAS - xs.length)); otros.forEach(e => puestos.add(e.n));
+  d.innerHTML = lista(xs.concat(otros), 0) + (t && EX.filter(e => e.T.includes(t)).length > xs.length + otros.length ? `<p class="pl-todos"><a href="selectividad.html#t${t}">Todos los de este tipo</a></p>` : "");
 });
 const abreDe = b => { const f = b.closest("[data-lista]"); abrir(+b.dataset.abre, f ? numeros(f.dataset.lista) : null); };
 document.addEventListener("click", ev => {
@@ -86,4 +74,56 @@ if(window.PLdrawSol){
   document.querySelectorAll("svg[data-pl]").forEach(s => { const p = (SOL[+s.dataset.pl] || []).find(x => x.plot); if(p) PLdrawSol(s, p.plot); });
   document.querySelectorAll("svg[data-plj]").forEach(s => PLdrawSol(s, JSON.parse(s.dataset.plj)));
 }
+
+/* los enlaces antiguos a #selectividad van a la página única, con el tipo ya elegido */
+const TIPO = {plantear:1, optimo:1, region:2, vertices:2, "no-acotada":4, infinitas:5, enteras:6, puntos:7, recursos:10, cambios:13, nivel:16}[(location.pathname.split("/").pop() || "").replace(/\.html$/, "")];
+if(TIPO && location.hash === "#selectividad"){ location.replace("selectividad.html#t" + TIPO); return; }
+
+/* Todos los ejercicios de la PAU: tarjetas en hojas, con filtros. No se baja: se pasa de hoja */
+const $ = s => document.querySelector(s), ul = $("#pau-lista");
+if(!ul || !$("#pau-hn")) return;
+const ENU = window.PAUPL.enun, ft = $("#f-t"), fe = $("#f-e"), fc = $("#f-c"), fy = $("#f-y"), fq = $("#f-q"), F = [ft, fe, fc, fy, fq];
+const opts = (sel, uno, vals) => { sel.innerHTML = `<option value="">${uno}</option>` + vals.map(v => `<option value="${esc(v[0])}">${esc(v[1])}</option>`).join(""); };
+const si = v => [v, v], llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+opts(ft, "Todos", Object.keys(TIP).map(t => [t, `${t}. ${TIP[t][0]}`]));
+opts(fe, "Todos", Object.keys(ENU).map(k => [k, ENU[k][0]]));
+opts(fc, "Todas", [...new Set(EX.map(e => e.c))].sort((a, b) => (b === "Andalucía") - (a === "Andalucía") || a.localeCompare(b, "es")).map(si));
+opts(fy, "Todos", [...new Set(EX.map(e => e.y))].sort((a, b) => b - a).map(si));
+const TXT = new Map(EX.map(e => [e.n, llano(`${e.n} ${e.s} ${e.T.map(t => TIP[t][0]).join(" ")} ${e.t.map(k => ENU[k][0]).join(" ")} ${e.b.replace(/<[^>]+>/g, " ")}`)]));
+const cuando = e => (e.s.match(/(Ordinaria|Extraordinaria|Modelo|Reserva).*/) || [e.y])[0];
+let XS = [], hoja = 0, por = 12;
+const carta = e => { const t = +ft.value || e.T[0], otros = e.T.filter(x => x !== t).map(x => TIP[x][0]).join("; ");
+  return `<li class="pau-carta" data-n="${e.n}" tabindex="0" role="button" aria-label="Abrir en la pizarra: ${esc(e.s)}">
+  <b class="pc-c">${esc(e.c)}</b><span class="pc-y">${esc(cuando(e))}</span><span class="pc-t">${t}. ${esc(TIP[t][0])}</span><small class="pc-a">${esc(otros)}</small>${SOL[e.n] ? '<span class="pc-sol">resuelto</span>' : ""}</li>`; };
+const caben = () => { const pap = ul.closest(".m-papel"), cols = Math.max(1, getComputedStyle(ul).gridTemplateColumns.split(" ").length);
+  const alto = pap.clientHeight - (ul.getBoundingClientRect().top - pap.getBoundingClientRect().top + pap.scrollTop) - $(".pau-pasa").offsetHeight - 16;
+  return cols * Math.max(1, Math.floor((alto + 12) / (innerWidth <= 760 ? 130 : 144))); };
+const pinta = () => { $("#pau-cuenta").textContent = XS.length + (XS.length === 1 ? " ejercicio" : " ejercicios");
+  if(!XS.length){ ul.innerHTML = '<li class="pau-vacio">Ningún ejercicio cumple todos los filtros.</li>'; $("#pau-hn").textContent = ""; $("#pau-hant").disabled = $("#pau-hsig").disabled = true; return; }
+  ul.innerHTML = carta(XS[0]); por = caben(); const n = Math.ceil(XS.length / por); hoja = Math.min(Math.max(hoja, 0), n - 1);
+  ul.innerHTML = XS.slice(hoja * por, (hoja + 1) * por).map(carta).join(""); $("#pau-hn").textContent = `hoja ${hoja + 1} de ${n}`;
+  $("#pau-hant").disabled = hoja === 0; $("#pau-hsig").disabled = hoja >= n - 1; };
+const filtra = () => { const ws = llano(fq.value.trim()).split(/\s+/).filter(Boolean);
+  XS = EX.filter(e => (!ft.value || e.T.includes(+ft.value)) && (!fe.value || e.t.includes(fe.value)) && (!fc.value || e.c === fc.value) && (!fy.value || e.y == fy.value) && ws.every(w => TXT.get(e.n).includes(w)))
+    .sort((a, b) => !!SOL[b.n] - !!SOL[a.n] || (b.c === "Andalucía") - (a.c === "Andalucía") || b.y - a.y || a.n - b.n);
+  hoja = 0; pinta(); };
+const pasa = d => { if(hoja + d < 0 || (hoja + d) * por >= XS.length) return; hoja += d; pinta(); };
+[ft, fe, fc, fy].forEach(x => x.onchange = filtra); fq.oninput = filtra;
+$("#pau-limpia").onclick = () => { F.forEach(x => x.value = ""); filtra(); };
+$("#pau-hant").onclick = () => pasa(-1); $("#pau-hsig").onclick = () => pasa(1);
+$("#pau-filtros").addEventListener("submit", ev => ev.preventDefault());
+let x0 = null, desliza = false;
+ul.addEventListener("pointerdown", ev => { x0 = ev.clientX; desliza = false; });
+ul.addEventListener("pointerup", ev => { if(x0 === null) return; const dx = ev.clientX - x0; x0 = null; if(Math.abs(dx) > 60){ desliza = true; pasa(dx < 0 ? 1 : -1); } });
+const abreCarta = ev => { const li = ev.target.closest(".pau-carta"); if(li && !desliza) abrir(+li.dataset.n, XS.map(e => e.n)); desliza = false; };
+ul.addEventListener("click", abreCarta);
+ul.addEventListener("keydown", ev => { if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); abreCarta(ev); } });
+document.addEventListener("keydown", ev => { if(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta || ev.target.closest("input, select, textarea")) return;
+  if(ev.key === "ArrowRight" || ev.key === "PageDown") pasa(1); if(ev.key === "ArrowLeft" || ev.key === "PageUp") pasa(-1); });
+let reloj; addEventListener("resize", () => { clearTimeout(reloj); reloj = setTimeout(() => { const y = hoja * por; pinta(); hoja = Math.floor(y / por); pinta(); }, 120); });
+/* #e38: un ejercicio; #t7: los de un tipo */
+const ruta = () => { const m = location.hash.match(/^#([et])(\d+)$/); if(m && m[1] === "t" && TIP[m[2]]){ F.forEach(x => x.value = ""); ft.value = m[2]; filtra(); } if(m && m[1] === "e") abrir(+m[2], XS.map(e => e.n)); };
+filtra(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(pinta);
+if(document.readyState === "complete") ruta(); else addEventListener("load", ruta);
+addEventListener("hashchange", ruta);
 })();

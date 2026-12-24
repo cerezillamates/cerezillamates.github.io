@@ -1,5 +1,5 @@
 /* ==========================================================================
-   pau-pl.js — ejercicios de selectividad de Programación lineal (formato nuevo, como pau.js de Análisis)
+   pau-pl.js — ejercicios de la PAU de Programación lineal (formato nuevo, como pau.js de Análisis)
    · Datos: window.PAUPL (pau/datos.js). Cada ejercicio lleva T, la lista de sus «problemas tipo»
      (1-17, la misma numeración en la tabla, los filtros, la página de problemas tipo y el repaso),
      y t, sus tipos de enunciado.
@@ -141,7 +141,7 @@ function arranca(){
     const t = +el.dataset.salido, xs = ordena(EX.filter(e => e.T.includes(t)));
     const A = xs.filter(e => e.c === "Andalucía"), O = xs.filter(e => e.c !== "Andalucía");
     const conSol = xs.filter(e => SOL[e.n]);
-    el.innerHTML = `<p class="pl-salido"><b>Ha salido en ${xs.length} ${xs.length === 1 ? "ejercicio" : "ejercicios"} de selectividad</b> (2017-2026): ${A.length} de Andalucía y ${O.length} de otras comunidades. <a href="selectividad.html#t${t}">Verlos en la lista</a>.</p>
+    el.innerHTML = `<p class="pl-salido"><b>Ha salido en ${xs.length} ${xs.length === 1 ? "ejercicio" : "ejercicios"} de la PAU</b> (2017-2026): ${A.length} de Andalucía y ${O.length} de otras comunidades. <a href="selectividad.html#t${t}">Verlos en la lista</a>.</p>
       ${conSol.length ? `<p class="pau-ayuda">Resueltos: ${conSol.slice(0,8).map(chipEnlace).join("")}</p>` : ""}
       <p class="pau-chips">${A.slice(0,10).map(chipEnlace).join("")}${O.slice(0,10).map(chipEnlace).join("")}</p>
       ${xs.length > 20 ? `<p class="pau-ayuda">Y ${xs.length - Math.min(10,A.length) - Math.min(10,O.length)} más en la <a href="selectividad.html#t${t}">lista con filtros</a>.</p>` : ""}`;
@@ -266,7 +266,7 @@ function arranca(){
     const pon = (el, m) => { el.hidden = !m; if(m){ const x = POR.get(m); el.href = "#e" + m; el.querySelector("b").textContent = `nº ${m} · ${titulo(x)}`; } };
     pon($("#pau-ant"), ant); pon($("#pau-sig"), sig);
     $("#pau-volver").href = VOLVER; $("#pau-volver").textContent = VOLVER === "#lista" ? "← Volver a la lista" : "← Volver a la tabla";
-    document.title = `nº ${e.n} · ${titulo(e)} · Selectividad de Programación lineal`;
+    document.title = `nº ${e.n} · ${titulo(e)} · Programación lineal`;
   }
 
   /* ---------- rutas: #tabla, #lista, #e38 (un ejercicio), #t7 (lista de un problema tipo) ---------- */
