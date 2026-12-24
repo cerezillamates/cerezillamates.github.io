@@ -1,0 +1,24 @@
+/* Batería de 20 para el examen */
+(function(){
+var B = K.bat;
+B(1,"Los catetos miden 15 cm y 20 cm. ¿Cuánto mide la hipotenusa?",[G.hip(15,20,"cm")],"Hipotenusa",25,"cm","Suma los cuadrados y haz la raíz.");
+B(1,"La hipotenusa mide 41 cm y un cateto 40 cm. ¿Cuánto mide el otro?",[G.cat(41,40,"cm")],"Cateto",9,"cm","Para un cateto, resta los cuadrados.");
+B(1,"¿Cuál es el teorema de Pitágoras en este triángulo?",["La hipotenusa es $x$, enfrente del ángulo recto.$$x^2 = y^2 + z^2$$"],"El teorema",["$x^2 = y^2 + z^2$","$y^2 = x^2 + z^2$","$x = y + z$"],"","Busca el lado de enfrente del ángulo recto.",G.f([["p",[[0,0],[3.6,4.8],[10,0]],{lados:["y","z","x"]}],["r",[3.6,4.8],[0,0],[10,0]]]));
+B(1,"¿Con qué lados se forma un triángulo rectángulo?",["$$10^2 + 24^2 = 100 + 576 = 676 = 26^2$$"],"¿Es rectángulo?",["10, 24 y 26","10, 20 y 25","4, 5 y 6"],"","Compara el cuadrado del mayor con la suma de los otros dos.");
+B(1,"Los catetos miden 2 cm y 6 cm. ¿Cuánto mide la hipotenusa, redondeada a las centésimas?",[G.hip(2,6,"cm")],"Hipotenusa",6.32,"cm","Raíz de 40.");
+B(2,"La diagonal de un rectángulo mide 15 cm y un lado 9 cm. ¿Cuál es su área?",["El otro lado."+G.cat(15,9,"cm","h"),"$$A = 9 \\cdot 12 = 108 \\text{ cm}^2$$"],"Rectángulo",108,"cm²","Halla antes el otro lado.");
+B(2,"Un triángulo isósceles tiene dos lados de 5 cm y una base de 6 cm. ¿Cuál es su área?",["Mitad de la base: 3 cm."+G.cat(5,3,"cm","h"),"$$A = \\dfrac{6 \\cdot 4}{2} = 12 \\text{ cm}^2$$"],"Isósceles",12,"cm²","La altura parte la base por la mitad.");
+B(2,"Las diagonales de un rombo miden 10 cm y 24 cm. ¿Cuánto mide el lado?",["Medias diagonales: 5 y 12 cm."+G.hip(5,12,"cm","l")],"Rombo",13,"cm","Usa la mitad de cada diagonal.");
+B(2,"Un cuadrado tiene 7 cm de lado. ¿Cuánto mide su diagonal, redondeada a las centésimas?",[G.hip(7,7,"cm","d")],"Cuadrado",9.9,"cm","La diagonal es la hipotenusa.");
+B(2,"Una cometa está sujeta con un hilo tenso de 50 m. Está justo encima de un punto del suelo que dista 30 m de la mano (a ras de suelo). ¿A qué altura está?",["El hilo es la hipotenusa."+G.cat(50,30,"m","h")],"Problema",40,"m","Haz el dibujo: el hilo es la hipotenusa.");
+B(3,"Un rectángulo de 6 por 9 cm se amplía y el lado menor pasa a medir 14 cm. ¿Cuánto mide el mayor?",["$$\\dfrac{6}{14} = \\dfrac{9}{x}$$","$$x = \\dfrac{14 \\cdot 9}{6} = 21 \\text{ cm}$$"],"Hallar un lado",21,"cm","Escribe la proporción.");
+B(3,"¿Cuál es semejante a un rectángulo de 4 por 10 cm?",["$6 : 4 = 1,5$ y $15 : 10 = 1,5$: el de <b>6 por 15 cm</b>."],"¿Son semejantes?",["6 por 15 cm","8 por 14 cm","5 por 11 cm"],"","Los dos lados se multiplican por lo mismo.");
+B(3,"En un mapa a escala 1 : 200 000, dos ciudades están a 6 cm. ¿A cuántos kilómetros están en la realidad?",["$$6 \\cdot 200\\,000 = 1\\,200\\,000 \\text{ cm} = 12 \\text{ km}$$"],"Escalas",12,"km","1 km son 100 000 cm.");
+B(3,"Un salón mide 7 m de largo. ¿Cuántos centímetros mide en un plano a escala 1 : 50?",["7 m son 700 cm.$$700 : 50 = 14 \\text{ cm}$$"],"Escalas",14,"cm","De la realidad al plano se divide.");
+B(3,"Dos polígonos son semejantes con razón $k = 4$. El área del pequeño es 5 cm². ¿Cuál es el área del grande?",["$$5 \\cdot 4^2 = 5 \\cdot 16 = 80 \\text{ cm}^2$$"],"Áreas",80,"cm²","Las áreas se multiplican por $k^2$.");
+B(4,"Los segmentos verticales son paralelos. ¿Cuánto vale $x$?",["El lado entero mide $6 + 3 = 9$.","$$\\dfrac{6}{9} = \\dfrac{4}{x}$$$$x = \\dfrac{9 \\cdot 4}{6} = 6$$"],"Posición de Tales",6,"","El lado del triángulo grande es el entero.",G.f([["p",[[0,0],[9,0],[9,6]],{lados:["","x",""]}],["l",[[6,0],[6,4]],{c:"rojo"}],["n",[6,0],[6,4],"4",-1],["n",[0,0],[6,0],"6",1],["n",[6,0],[9,0],"3",1]]));
+B(4,"Un poste de 3 m da una sombra de 4 m. ¿Cuánto mide un edificio que a la misma hora da una sombra de 36 m?",["$$\\dfrac{3}{4} = \\dfrac{x}{36}$$$$x = \\dfrac{3 \\cdot 36}{4} = 27 \\text{ m}$$"],"Sombras",27,"m","Altura entre sombra es lo mismo en los dos.");
+B(4,"¿Cuándo son semejantes dos triángulos?",["Basta con que tengan los ángulos iguales."],"Teoría",["Cuando tienen los ángulos iguales","Cuando tienen el mismo perímetro","Cuando los dos son rectángulos"],"","Piensa en la misma forma y distinto tamaño.");
+B(4,"En un triángulo, un segmento paralelo a la base corta a un lado de 12 cm a 3 cm del vértice de arriba. Si la base mide 20 cm, ¿cuánto mide el segmento?",["$$\\dfrac{3}{12} = \\dfrac{x}{20}$$$$x = \\dfrac{3 \\cdot 20}{12} = 5 \\text{ cm}$$"],"Posición de Tales",5,"cm","El triángulo pequeño, el de arriba, es semejante al entero.");
+B(4,"Un triángulo tiene lados de 3, 4 y 5 cm. Otro semejante tiene 60 cm de perímetro. ¿Cuánto mide su lado mayor?",["Perímetro del primero: $3 + 4 + 5 = 12$ cm.","$$k = \\dfrac{60}{12} = 5$$$$5 \\cdot 5 = 25 \\text{ cm}$$"],"Perímetros",25,"cm","Los perímetros también se multiplican por $k$.");
+})();
