@@ -98,7 +98,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .tc-tizas i{font-style:normal;font-weight:700;margin:0 9px 0 4px}
 .tc .tc-tizas .tc-col{width:42px;padding:0;background:var(--c)!important;border:3px solid #fff!important;border-radius:50%;box-shadow:0 0 0 1px var(--linea)}
 .tc .tc-tizas .tc-col[aria-pressed=true]{box-shadow:0 0 0 3px var(--tinta)}
-.en-hoja .tc-rollo{background-image:linear-gradient(#dde5f1 1px,transparent 1px),linear-gradient(90deg,#dde5f1 1px,transparent 1px);background-size:28px 28px;overflow:hidden}
+.en-hoja .tc-rollo{overflow:hidden}
 .en-hoja .tc-der{visibility:hidden}
 .en-hoja .tc-izq{background:#fff;max-width:82%}
 

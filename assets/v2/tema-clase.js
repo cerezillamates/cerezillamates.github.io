@@ -127,8 +127,8 @@ function armazon(){
   document.body.innerHTML =
   '<header class="m-cab"><a class="tc-sal m-volver"></a><h1 class="tc-ap"></h1><span class="m-hueco"></span><span class="tc-crono" hidden></span>' +
   '<button type="button" class="tc-b1 tc-piz" data-h="pizarra" aria-pressed="false">Pizarra</button>' +
-  '<details class="m-mas"><summary>Más</summary><div class="m-menu"><button type="button" data-h="indice" aria-expanded="false">Apartados del tema</button><button type="button" data-h="menos">Letra más pequeña</button><button type="button" data-h="mas">Letra más grande</button>' +
-  '<button type="button" data-h="entera">Pantalla completa</button><a href="#fichas">Todas las fichas para estudiar</a></div></details></header>' +
+  '<details class="m-mas"><summary>Más</summary><div class="m-menu"><button type="button" data-h="indice" hidden aria-expanded="false">Apartados del tema</button><button type="button" data-h="menos">Letra más pequeña</button><button type="button" data-h="mas">Letra más grande</button>' +
+  '<button type="button" data-h="entera">Pantalla completa</button></div></details></header>' +
   '<div class="tc-medio"><nav class="tc-indice" aria-label="Índice del tema"></nav><div class="m-carpeta"><div class="m-tapas"></div><div class="m-hoja"><main class="tc-escena"></main></div><nav class="m-seps" aria-label="Fichas del apartado"></nav></div></div>' +
   '<div class="tc-tizas" hidden></div><footer class="tc-pie" hidden></footer>';
   document.body.style.setProperty("--tapa", {"1eso.html": "#5a4326", "2eso.html": "#1f463f", "3eso.html": "#5c2433"}[D.pagina] || "#232c55");
@@ -186,8 +186,8 @@ function pinta(){
   reparte(0); pinCrono(); alto(); piz.cambia(clave(u)); document.title = (cua ? "Ejercicios de clase" : u.d.t) + " · " + D.tema + " · " + D.curso;
 }
 /* lo escrito, repartido en hojas (pasa-hoja.js): nunca se baja */
-var H = {n: 1, i: 0};
-function reparte(i){ var f = el(".tc-rollo .m-flujo"), R = el(".tc-rollo"); if(!f){ H = {n: 1, i: 0}; return; } alto(); H = reparteHojas(f); H.pon(i); R.classList.toggle("m-sigue", H.i < H.n - 1); if(hojas) hojas.esquina(); asomaSeparador(); }
+var H = {n: 1, i: 0}, vigila = vigilaHojas(function(){ return el(".tc-rollo .m-flujo"); }, function(){ reparte(H.i); });
+function reparte(i){ var f = el(".tc-rollo .m-flujo"), R = el(".tc-rollo"); if(!f){ H = {n: 1, i: 0}; return; } alto(); vigila(); H = reparteHojas(f); H.pon(i); R.classList.toggle("m-sigue", H.i < H.n - 1); if(hojas) hojas.esquina(); asomaSeparador(); }
 /* los separadores: las fichas del apartado y, al final, los ejercicios de clase */
 function separadores(u, A){
   el(".m-seps").innerHTML = TODO.filter(function(v){ return v.a === u.a && v.tipo !== "r"; }).map(function(v){

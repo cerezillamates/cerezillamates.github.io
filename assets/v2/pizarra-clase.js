@@ -37,7 +37,7 @@ function crear(){
       <button class="pb ico" data-a="ant" aria-label="Enunciado anterior">${ic("ant")}</button>
       <span class="pzc-g">${COLORES.map((c,k)=>`<button class="pzc-c" data-c="${k}" style="--t:${c[0]}" aria-label="${c[1]}" title="${c[1]}"><i></i></button>`).join("")}</span>
       <span class="pzc-g">${GROSOR.map((g,k)=>`<button class="pzc-w" data-w="${k}" aria-label="Trazo ${g[1].toLowerCase()}" title="${g[1]}"><i style="height:${2+k*3}px"></i></button>`).join("")}</span>
-      <span class="pzc-g"><button data-a="goma" title="Goma: borra el trazo que tocas">Goma</button><button data-a="deshacer" title="Deshacer (Ctrl + Z)">Deshacer</button><button data-a="limpiar" title="Borrar todo lo escrito">Borrar todo</button><button data-a="cuad" title="Cuadrícula">Cuadrícula</button></span>
+      <span class="pzc-g"><button data-a="goma" title="Goma: borra el trazo que tocas">Goma</button><button data-a="deshacer" title="Deshacer (Ctrl + Z)">Deshacer</button><button data-a="limpiar" title="Borrar todo lo escrito">Borrar todo</button></span>
       <button class="pb paso-b" data-a="paso">Siguiente paso</button>
       <button class="pb" data-a="ver">Ver los pasos</button>
       <button class="pb paso-b" data-a="corregir">Corregir</button>
@@ -167,7 +167,7 @@ function estado(){
   caja.querySelectorAll(".pzc-c").forEach(b=>b.classList.toggle("on", !goma && +b.dataset.c===color));
   caja.querySelectorAll(".pzc-w").forEach(b=>b.classList.toggle("on", !goma && +b.dataset.w===grosor));
   const a = k => $(`[data-a="${k}"]`);
-  a("goma").classList.toggle("on", goma); a("cuad").classList.toggle("on", cuad);
+  a("goma").classList.toggle("on", goma); 
   a("deshacer").disabled = !trazos.length && !rehacer.length; a("limpiar").disabled = !trazos.length;
   a("ant").hidden = a("sig").hidden = !o.ant && !o.sig; a("ant").disabled = !o.ant; a("sig").disabled = !o.sig; a("corregir").hidden = !o.corregir;
   const q = o.sol ? faltan().length || tablaAMedias() : 0, visto = o.sol && caja.querySelector(".pzc-res .paso:not(.oculto)");

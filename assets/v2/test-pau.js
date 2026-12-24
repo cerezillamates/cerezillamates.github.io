@@ -644,7 +644,7 @@ function monta(){
       /* si la pizarra se queda más pequeña (al abrir la solución o al girar la tableta), lo escrito se reduce lo justo para que se vea entero */
       let X = 0, Y = 0; trazos.forEach(s => { if(!s.g) s.p.forEach(q => { if(q[0] > X) X = q[0]; if(q[1] > Y) Y = q[1]; }); });
       U = Math.max(.3, Math.min(1, X ? r.width / (X + 14) : 1, Y ? r.height / (Y + 14) : 1));
-      cv.style.backgroundSize = `${28 * U}px ${28 * U}px`;
+      cv.style.backgroundSize = `34px 120px,${28 * U}px ${28 * U}px,${28 * U}px ${28 * U}px`;
       cx.setTransform(d * U, 0, 0, d * U, 0, 0); redibuja(); };
     const linea = s => { if(!s.p.length) return; cx.save(); cx.globalCompositeOperation = s.g ? "destination-out" : "source-over";
       cx.strokeStyle = s.c; cx.lineWidth = s.w; cx.lineCap = cx.lineJoin = "round"; if(s.d) cx.setLineDash([12, 9]); cx.beginPath(); cx.moveTo(s.p[0][0], s.p[0][1]);
