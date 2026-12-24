@@ -198,34 +198,9 @@ table.t th{background:none;color:var(--ink)} .cuadro th.fl{background:none;color
 .cmp .rx{background:var(--ind)}
 
 /* ---------- Pizarra en blanco con el enunciado ---------- */
-html.con-pizarra,html.con-pizarra body{overflow:hidden}
-.piz{position:fixed;inset:0;z-index:60;background:#fff;color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.piz[hidden],.piz [hidden]{display:none!important}
-.piz button{font-family:var(--f-d);cursor:pointer}
-.piz-cab{padding:1vh 3vw 1.2vh;border-bottom:1px solid var(--line);max-height:46vh;overflow:auto}
-.piz-lin{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:clamp(12px,1vw,17px)}
-.piz-lin .sp{flex:1}
-.piz-lin button{border:0;background:none;color:var(--muted);border-radius:8px;padding:.35em .5em;font-size:1.05em;font-weight:600}
-.piz-lin button:hover{background:var(--suave);color:var(--ink)}
-.piz-x{margin-left:-.5em;color:var(--ink)!important}
-.piz-enun{font-size:calc(clamp(18px,1.25vw + 1.5vh,40px)*var(--letra,1));line-height:1.35}
-.piz-enun hr{border:0;border-top:1px solid var(--line);margin:.35em 0}
-.piz-zona{position:relative;touch-action:none;overflow:hidden}
-.lamina-zona:not(.piz-zona){overflow:hidden auto}
-.piz-zona.cuad{background-image:linear-gradient(#e6eaf1 1px,transparent 1px),linear-gradient(90deg,#e6eaf1 1px,transparent 1px);background-size:32px 32px}
-.piz-zona canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none}
-.piz-bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:1vh 3vw 1.4vh;border-top:1px solid var(--line)}
-.piz-g{display:inline-flex;gap:2px;align-items:center}
-.piz-g button{border:0;background:none;color:var(--ink);border-radius:8px;min-width:44px;height:44px;padding:0 .7em;font-size:clamp(13px,1vw,18px);font-weight:600;display:grid;place-items:center}
-.piz-g button:hover{background:var(--suave)}
-.piz-g button.on{background:var(--ind-bg);color:var(--ind)}
-.piz-g button:disabled{opacity:.35;cursor:default}
-.piz-c i{width:22px;height:22px;border-radius:50%;background:var(--t)}
-.piz-c.on{box-shadow:inset 0 0 0 2px var(--t)}
-.piz-w i{width:24px;border-radius:9px;background:currentColor}
-@media (max-width:700px){.piz-bot{gap:2px 6px;padding:6px}.piz-g button{min-width:38px;height:40px;padding:0 .45em}.piz-bot .pb.paso-b{min-width:0}
-  .proy-bot{gap:6px;padding:8px}.proy-bot .sep{display:none}.pb{padding:.62em .75em}.pb.paso-b{min-width:0}.lamina .portada h2{font-size:2.1em}}
-@media print{.piz,.clave-voz,.t-piz{display:none!important}}
+.lamina-zona{overflow:hidden auto}
+@media (max-width:700px){.proy-bot{gap:6px;padding:8px}.proy-bot .sep{display:none}.pb{padding:.62em .75em}.pb.paso-b{min-width:0}.lamina .portada h2{font-size:2.1em}}
+@media print{.clave-voz,.t-piz{display:none!important}}
 
 /* ---------- Portada de un tema (eso-indice.js) ---------- */
 body.ix{background:#fff}
@@ -339,3 +314,37 @@ body.ix{background:#fff}
 .junto{display:inline-block;white-space:nowrap;margin-right:2em}
 @media (max-width:700px){.pasos li>span{min-width:0}.pasos li>span:has(table){overflow-x:auto}}
 @media (max-width:700px){.fi-r>*{overflow-wrap:anywhere}}
+
+/* ---------- Tema por sesiones (info.sesiones) ---------- */
+.ex-ses{border-top:2px solid var(--ink)}
+.ex-gr{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.5fr);gap:2px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.ex-gr .ex-sig{height:92px}
+.ex-gr h2{font:700 1.2rem/1.2 var(--f-d);display:flex;gap:.55em;align-self:end}.ex-gr h2 i{font-style:normal;color:var(--ind);flex:none}
+.ex-gr ol{grid-column:3;grid-row:1/3;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:stretch}
+.ex-gr li{display:flex;margin:0}
+.ex-gr li a{flex:1;display:flex;flex-direction:column;gap:3px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.ex-gr li a:hover{border-color:var(--ind);background:var(--ind-bg)}
+.ex-gr li b{font:700 1rem/1.2 var(--f-d);color:var(--ind)}.ex-gr li span{line-height:1.3}.ex-gr li small{margin-top:auto;color:var(--muted);font-size:.88rem}
+@media (max-width:900px){.ex-gr{grid-template-columns:84px minmax(0,1fr)}.ex-gr .ex-sig{height:70px}.ex-gr ol{grid-column:1/-1;grid-row:auto;margin-top:8px}}
+@media (max-width:480px){.ex-gr ol{grid-template-columns:1fr}}
+
+/* ---------- Sesión: ficha por delante, ejercicios por detrás (como una ficha A5 de cuadrícula) ---------- */
+.ficha.se-gira,.se-l.detras{border:.32em solid var(--banda,var(--ind))!important;border-bottom-width:1px!important;border-radius:.6em;
+  background:#fff linear-gradient(#e3ebf6 1px,transparent 1px) 0 0/1.1em 1.1em;background-image:linear-gradient(#e3ebf6 1px,transparent 1px),linear-gradient(90deg,#e3ebf6 1px,transparent 1px)}
+html .lamina .ficha.se-gira{border-top:.32em solid var(--banda,var(--ind))!important}
+.ficha.se-gira{cursor:pointer;position:relative;padding-bottom:1em}
+.se-v{display:block;margin:.8em auto 0;border:1px solid var(--ind);border-radius:2em;background:#fff;color:var(--ind);font:700 .8em/1.2 var(--f-d);padding:.5em 1.3em;cursor:pointer}
+.se-v:hover{background:var(--ind);color:#fff}.se-v.fuera{font-size:.62em}
+.lamina.gira{animation:se-gira .45s ease-out}
+@keyframes se-gira{from{transform:perspective(1600px) rotateY(88deg)}to{transform:perspective(1600px) rotateY(0)}}
+.se-l{list-style:none;margin:0;padding:0;display:grid}
+.se-l.detras{padding:.4em .9em}
+.se-l li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;align-items:baseline;margin:0;padding:.5em .5em;border-bottom:1px solid var(--line);cursor:pointer;border-radius:.3em}
+.se-l li:last-child{border-bottom:0}
+.se-l li:hover,.se-l li:focus-visible{background:var(--ind-bg)}
+.se-l li>b{font-family:var(--f-d);color:var(--ind);min-width:1.4em}
+.se-l li>div{line-height:1.4;min-width:0}
+.se-l .est-g{margin:.2em 0!important;max-width:12em!important}
+@media (min-aspect-ratio:1/1){.se-l.clase:has(.est-g):has(li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1em}}
+@media (max-width:700px){.se-l table.t,.pzc-enun table.t{display:block;overflow-x:auto;max-width:100%;width:max-content;font-size:.88em}}
+@media (prefers-reduced-motion:reduce){.lamina.gira{animation:none!important}}

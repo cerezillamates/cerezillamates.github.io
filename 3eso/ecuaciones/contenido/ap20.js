@@ -4,7 +4,7 @@
 (function(){
 const R = String.raw, A = window.ALG || {sis:()=>"",division:()=>"",ruffini:()=>"",moviles:()=>"",tabla:()=>"",rectas:()=>""}, S = A.sis;
 TEMA.registrar({
-  num: "R", pref: "R", seccion: "Repaso para el control", titulo: "Repaso para el control",
+  num: "R", pref: "R", seccion: "Batería para el examen", titulo: "Batería para el examen",
   casa: [
     { nivel:"1. Ecuaciones de primer grado", enun:R`Resuelve y comprueba la solución del b):<br><b>a)</b> $5(4 - 2x) = 3 - (x - 4) + x - 3$ $\qquad$ <b>b)</b> $4 - \dfrac{x + 3}{6} = 2 + \dfrac{9 - 2x}{3}$`,
       pasos:[R`<b>a)</b> $20 - 10x = 3 - x + 4 + x - 3$`, R`$20 - 10x = 4 \;\Rightarrow\; -10x = -16 \;\Rightarrow\; x = \dfrac{8}{5}$`, R`<b>b)</b> Multiplico todo por 6: $24 - (x + 3) = 12 + 2(9 - 2x)$`, R`$24 - x - 3 = 12 + 18 - 4x$`, R`$3x = 9 \;\Rightarrow\; x = 3$`, R`Compruebo: $4 - \dfrac{6}{6} = 3 \;$ y $\; 2 + \dfrac{3}{3} = 3$ ✓`],

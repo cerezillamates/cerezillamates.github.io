@@ -55,7 +55,7 @@ TEMA.registrar({
     ]},
     { titulo:"Reducción", cuerpo:[
       {ej:{enun:R`Resuelve $\;$ ${S("2x + 3y = 8","5x - y = 3")}`, pasos:[R`Multiplico la segunda por 3: ${S("2x + 3y = 8","15x - 3y = 9")}`, R`Sumo y se va la $y$: $17x = 17 \;\Rightarrow\; x = 1$`, R`Sustituyo en la primera: $2 \cdot 1 + 3y = 8 \;\Rightarrow\; 3y = 6 \;\Rightarrow\; y = 2$`], res:R`La solución es $x = 1$, $y = 2$.`,
-        clave:"Es el más corto cuando no hay ninguna letra con coeficiente 1."}},
+        clave:"Elígelo cuando, multiplicando una ecuación o las dos, una letra queda con coeficientes opuestos."}},
       {comp:{q:R`En ${S("x + y = 8","x - y = 2")} ¿cuánto vale $x$?`, sol:5, explic:R`Al sumar: $2x = 10$.`, pista:"Suma las dos ecuaciones."}}
     ]},
     { titulo:"Con la gráfica", cuerpo:[

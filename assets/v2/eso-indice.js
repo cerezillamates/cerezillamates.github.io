@@ -33,16 +33,23 @@
     try{ return katex.renderToString(s, {throwOnError:false, strict:false}); }catch(e){ return a.num; } };
   // los subapartados llevan delante el nombre de su grupo («Porcentajes: calcular el total»)
   const titulo = a => { const g = a.grupo ? a.grupo.replace(/^\S+\s/,"") : ""; return !g || a.titulo.startsWith(g) ? a.titulo : g+": "+a.titulo.replace(/^./,c=>c.toLowerCase()); };
+  /* con info.sesiones: cada apartado con sus sesiones; en la sesión van la explicación, los ejercicios y las actividades */
+  function porSesiones(){ const Z = info.sesiones, [c,dir] = location.pathname.split("/").slice(-3), N = window.RETO ? RETO.hechas : ()=>0;
+    return `<section class="ex-ses" aria-label="Sesiones">${L.map(a=>{ const S = Z.filter(z=>z.ap===a.num);
+      return `<article class="ex-gr"><div class="ex-sig" aria-hidden="true">${signo(a)}</div><h2><i>${a.num}</i>${titulo(a)}</h2>
+        <div class="ex-ac"><a href="apuntes.html?ap=${a.num}">Apuntes</a>${info.sinCasa ? `<a href="clase.html?ap=${a.num}">Ejercicios resueltos</a>` : `<a href="tareas.html?ap=${a.num}">Tareas para casa</a>`}</div>
+        <ol>${S.map((z,k)=>{ const A = z.orden.split(" ").filter(o=>o[0]==="A").map(o=>+o.slice(1)), h = N(c,dir,a.num,A);
+          return `<li><a href="apuntes.html?ap=${a.num}&modo=sesion&s=${k+1}"><b>Sesión ${Z.indexOf(z)+1}</b><span>${z.titulo}</span>${A.length ? `<small>${A.length===1?"1 actividad":A.length+" actividades"}${h?` · ${h} superada${h>1?"s":""}`:""}</small>` : ""}</a></li>`; }).join("")}</ol></article>`; }).join("")}</section>`; }
   const casa = info.sinCasa ? "" : 1;
   const raiz = document.getElementById("indice");
   raiz.innerHTML = `<header class="ex-cab"><nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span>/</span><a href="../../${info.cursoUrl}">${info.curso}</a></nav>
       <div><h1>${info.tema.replace(/^Tema \d+ · /,"")}</h1>${I.entrada?`<p>${I.entrada}</p>`:""}</div>
       <details class="ex-vid" hidden><summary class="btn">Vídeos</summary><div></div></details></header>
-    <section class="ex-aps" aria-label="Apartados">${L.map(a=>{ const ex = `apuntes.html?ap=${a.num}&modo=proyectar`; return `<article class="ex-ap">
+    ${info.sesiones ? porSesiones() : `<section class="ex-aps" aria-label="Apartados">${L.map(a=>{ const ex = `apuntes.html?ap=${a.num}&modo=proyectar`; return `<article class="ex-ap">
       <a class="ex-sig" href="${ex}" tabindex="-1" aria-hidden="true">${signo(a)}</a>
       <h2><i>${a.num}</i><a href="${ex}">${titulo(a)}</a></h2>
       <div class="ex-ac"><a href="${ex}">Explicar</a><a href="clase.html?ap=${a.num}">Ejercicios</a><a href="apuntes.html?ap=${a.num}">Apuntes</a>${casa?`<a href="tareas.html?ap=${a.num}">Tareas</a>`:""}</div>
-    </article>`; }).join("")}</section>
+    </article>`; }).join("")}</section>`}
     ${(I.extra||[]).length ? `<section class="ex-otros">${I.extra.map(x=>`<article><h2>${x.t}</h2><p>${x.d}</p><div class="ex-ac">${x.b.map(b=>`<a href="${b[1]}"${/\.xlsx$/.test(b[1])?" download":""}>${b[0]}</a>`).join("")}</div></article>`).join("")}</section>` : ""}
     ${I.pie?`<p class="ex-pie">${I.pie}</p>`:""}`;
 

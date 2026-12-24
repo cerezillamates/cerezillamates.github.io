@@ -4,7 +4,7 @@
 (function(){
 const R = String.raw, A = window.ALG || {sis:()=>""}, S = A.sis;
 TEMA.registrar({
-  num: "R", pref: "R", seccion: "Repaso para el control", titulo: "Repaso para el control",
+  num: "R", pref: "R", seccion: "Batería para el examen", titulo: "Batería para el examen",
   casa: [
     { nivel:"1. Ecuaciones de primer grado", enun:R`Resuelve y comprueba la solución del c):<br><b>a)</b> $6x - 5 = 8x + 7$ $\qquad$ <b>b)</b> $4(x + 5) = 5(x - 3)$<br><b>c)</b> $7(2x - 1) - 2(5x - 6) = 2(4x - 5) + 7$`,
       pasos:[R`<b>a)</b> $6x - 8x = 7 + 5 \;\Rightarrow\; -2x = 12 \;\Rightarrow\; x = -6$`, R`<b>b)</b> $4x + 20 = 5x - 15 \;\Rightarrow\; -x = -35 \;\Rightarrow\; x = 35$`, R`<b>c)</b> $14x - 7 - 10x + 12 = 8x - 10 + 7$`, R`$4x + 5 = 8x - 3 \;\Rightarrow\; -4x = -8 \;\Rightarrow\; x = 2$`, R`Compruebo: $7 \cdot 3 - 2 \cdot 4 = 13 \;$ y $\; 2 \cdot 3 + 7 = 13$ ✓`],
