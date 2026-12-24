@@ -21,15 +21,16 @@
 <meta property="og:description" content="Intervalo de confianza para la proporción para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía, con ejercicios de selectividad.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-6" data-tema="Inferencia" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-6">Inferencia</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Intervalo para la proporción</span></nav><a class="volver" href="../../2bach-ccss.html#tema-6">Inferencia</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -55,13 +56,10 @@
 </section>
 </div><section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos para el intervalo de la proporción</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$\hat p=\dfrac{\text{casos}}{n}$, $\hat q=1-\hat p$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$z_{\alpha/2}$: busca $1-\frac\alpha2$ en la tabla</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$E=z_{\alpha/2}\sqrt{\dfrac{\hat p\,\hat q}{n}}$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$(\hat p-E,\;\hat p+E)$</div></div><div class="cm-fin"><div class="cm-n">Concluye: con una confianza del $95\,\%$, $p\in(\dots,\dots)$</div></div></div>
-</div>
-<div class="tarjeta-tipo c0" id="tipo-1">
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Calcular el intervalo</h3>
-  <div class="recuadro def"><span class="tit">Intervalo de confianza</span><div class="formula">$$ \Big(\hat p-z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\;,\;\hat p+z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\Big) $$</div><table class="tabla"><tbody><tr><td>$1-\alpha$</td><td>$0{,}90$</td><td>$0{,}95$</td><td>$0{,}97$</td><td>$0{,}99$</td></tr><tr><td>$z_{\alpha/2}$</td><td>$1{,}645$</td><td>$1{,}96$</td><td>$2{,}17$</td><td>$2{,}575$</td></tr></tbody></table></div>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$\hat p=\dfrac{\text{casos}}{n}$, $\hat q=1-\hat p$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$z_{\alpha/2}$: busca $1-\frac\alpha2$ en la tabla</div></div></div>
+  <div class="recuadro def"><span class="tit">Intervalo de confianza</span><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\qquad\big(\hat p-E,\;\hat p+E\big) $$</div><table class="tabla"><tbody><tr><td>$1-\alpha$</td><td>$0{,}90$</td><td>$0{,}95$</td><td>$0{,}97$</td><td>$0{,}99$</td></tr><tr><td>$z_{\alpha/2}$</td><td>$1{,}645$</td><td>$1{,}96$</td><td>$2{,}17$</td><td>$2{,}575$</td></tr></tbody></table><p>Con una confianza del $95\,\%$, $p\in(\dots,\;\dots)$.</p></div>
   <div class="ppau" data-a="4" data-s="Calcular el intervalo"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
@@ -76,7 +74,7 @@
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Razonar: amplitud, confianza y «¿se puede admitir?»</h3>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Qué le pasa al error</span><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}} $$</div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$n\uparrow\Rightarrow E\downarrow$</div><div class="cm-n">$1-\alpha\uparrow\Rightarrow z_{\alpha/2}\uparrow\Rightarrow E\uparrow$</div><div class="cm-n">Amplitud $A=2E$</div></div></div><p>Menos error con la misma confianza $\Rightarrow$ aumenta $n$.</p></div><div class="recuadro def"><span class="tit">¿Se puede admitir que $p=0{,}64$?</span><p>$0{,}64\in(0{,}60;\;0{,}70)\Rightarrow$ se puede admitir $p=0{,}64$, con esa confianza.</p><p>Si el valor $\notin$ intervalo $\Rightarrow$ no se puede admitir.</p></div></div>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Qué le pasa al error</span><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}} $$</div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$n\uparrow\Rightarrow E\downarrow$</div><div class="cm-n">$1-\alpha\uparrow\Rightarrow z_{\alpha/2}\uparrow\Rightarrow E\uparrow$</div><div class="cm-n">Amplitud $A=2E$</div></div></div><p>Menos error con la misma confianza $\Rightarrow$ aumenta $n$.</p></div><div class="recuadro def"><span class="tit">¿Se puede admitir que $p=0{,}64$?</span><p>$0{,}64\in(0{,}60;\;0{,}70)\iff$ se puede admitir $p=0{,}64$, con esa confianza.</p><p>Si el valor $\notin$ intervalo $\iff$ no se puede admitir.</p></div></div>
   <div class="ppau" data-a="4" data-s="Razonar: amplitud, confianza y «¿se puede admitir?»"></div>
 </div>
 </section><nav class="siguiente" aria-label="Apartados"><a href="ic-media.html"><small>Anterior</small><b>3. Intervalo para la media</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Tabla de selectividad</b></a></nav>
@@ -85,9 +83,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

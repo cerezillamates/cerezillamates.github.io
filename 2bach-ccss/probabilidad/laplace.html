@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regla de Laplace · Probabilidad · 2.º Bach CCSS</title>
-<meta name="description" content="Experimentos aleatorios y regla de Laplace para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Experimentos aleatorios y regla de Laplace para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Probabilidad: Experimentos aleatorios y regla de Laplace">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,18 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/laplace.html">
 <meta property="og:title" content="Experimentos aleatorios y regla de Laplace · Probabilidad · 2.º Bach CCSS">
-<meta property="og:description" content="Experimentos aleatorios y regla de Laplace para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Experimentos aleatorios y regla de Laplace para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Regla de Laplace</span></nav><a class="volver" href="../../2bach-ccss.html#tema-5">Probabilidad</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -56,18 +57,14 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos para calcular una probabilidad</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$E=\{\dots\}$ y cada suceso con su letra: $A=$ «…»</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Resultados equiprobables?</div></div></div><div class="cmapa"><div class="cm-raiz">Según el experimento</div><div class="cm-ramas cm-alinea" style="--n:3"><div class="cm-col"><div class="cm-n cm-t">Equiprobables</div><div class="cm-n">$P(A)=\dfrac{\text{casos favorables}}{\text{casos posibles}}$</div></div><div class="cm-col"><div class="cm-n cm-t">Trucado</div><div class="cm-n">$\sum P(\text{resultados})=1\Rightarrow p$</div></div><div class="cm-col"><div class="cm-n cm-t">Varios seguidos</div><div class="cm-n">Árbol: $\times$ en el camino, $+$ entre caminos</div></div></div></div><p class="nota cm-pie">$P(\bar A)=1-P(A)$: al menos uno $=1-P(\text{ninguno})$</p>
-</div>
 <div class="tarjeta-tipo c0" id="tipo-1">
   <h3>Moneda o dado trucado</h3>
-  <div class="recuadro def"><span class="tit">Trucada</span><p>Cara doble que cruz: $P(X)=p$, $P(C)=2p$</p><div class="formula">$$ p+2p=1\;\Rightarrow\;p=\tfrac13,\quad P(C)=\tfrac23 $$</div><p>Lanzamientos independientes: $P(C\,C\,X)=\tfrac23\cdot\tfrac23\cdot\tfrac13$</p></div>
+  <div class="recuadro def"><span class="tit">Trucada</span><p>Las probabilidades de todos los resultados suman 1.</p><p>Cara doble que cruz: $P(X)=p$, $P(C)=2p$</p><div class="formula">$$ p+2p=1\;\iff\;p=\tfrac13,\quad P(C)=\tfrac23 $$</div><p>Lanzamientos independientes: $P(C\,C\,X)=\tfrac23\cdot\tfrac23\cdot\tfrac13$</p></div>
   <div class="ppau" data-a="1" data-s="Moneda o dado trucado"></div>
 </div>
-<div class="tarjeta-tipo c1" id="tipo-2">
+<div class="tarjeta-tipo c1" id="tipo-2"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Laplace: dados, monedas y números</h3>
-  <div class="recuadro def"><span class="tit">Regla de Laplace</span><div class="formula">$$ P(A)=\frac{\text{casos favorables}}{\text{casos posibles}}\qquad P(\bar A)=1-P(A) $$</div><p>Solo si los resultados son equiprobables. Dos dados: tabla de $6\times6=36$ casos; $P(\text{suma }7)=\tfrac{6}{36}$, la mayor.</p></div>
+  <div class="recuadro def"><span class="tit">Regla de Laplace</span><div class="formula">$$ P(A)=\frac{\text{casos favorables}}{\text{casos posibles}}\qquad P(\bar A)=1-P(A) $$</div><p>Solo si los resultados son equiprobables.</p><div class="formula">$$ P(\text{al menos uno})=1-P(\text{ninguno}) $$</div><p>Dos dados: tabla de $6\times6=36$ casos; $P(\text{suma }7)=\tfrac{6}{36}$, la mayor.</p></div>
   <div class="ppau" data-a="1" data-s="Laplace: dados, monedas y números"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
@@ -82,9 +79,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

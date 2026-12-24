@@ -1,33 +1,14 @@
 /* Probabilidad (2.º Bach CCSS): ejercicios por tipo, árboles y tabla */
-.pp-h{margin:1.4rem 0 .4rem;font-size:1.05rem}
-.pp-h small{font-weight:400;color:var(--tenue,#667);margin-left:.3rem}
-.pp-g{font-weight:700;margin:.6rem 0 .3rem}
-.pp-ej{border-top:1px solid var(--linea,#d9dee8);padding:.9rem 0 .5rem;margin:.8rem 0}
-.pp-ej header{font-size:.92rem;color:var(--tenue,#556);margin-bottom:.3rem}
-.pp-ej .pp-enun p{margin:.25rem 0}
-.pp-ej details{margin-top:.4rem}
-.pp-ej summary,.pp-casa>summary{cursor:pointer;font-weight:600}
-.pp-casa{margin-top:.8rem}
-.pp-clase{font-size:.78rem;background:#fde8e4;color:#9b2c1f;border-radius:4px;padding:.05rem .35rem;margin-left:.3rem}
 .arbol svg{max-width:100%;height:auto;font-family:inherit}
 .arbol line{stroke:currentColor;stroke-width:1.3;opacity:.7}
 .arbol text.e{font-weight:700;font-size:15px;fill:currentColor}
 .arbol text.p{font-size:13px;fill:#9b2c1f}
 .tcont td{text-align:center;padding:.2rem .6rem}
 .tcont tr:first-child td,.tcont td:first-child{font-weight:700}
-.pp-filtros{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;margin:1rem 0}
-.pp-filtros label{display:flex;flex-direction:column;font-size:.9rem;gap:.2rem}
-.pp-filtros select{font:inherit;padding:.2rem .3rem;max-width:22rem}
-.pp-n{font-weight:700}
-.pp-t{width:100%;border-collapse:collapse;font-size:.95rem}
-.pp-t th,.pp-t td{border-bottom:1px solid #e3e3e3;padding:.35rem .4rem;text-align:left;vertical-align:top}
-.pp-t button{font:inherit;cursor:pointer}
-.pp-det td{background:#fbfaf6}
-@media(max-width:640px){.pp-det .pp-ej{box-sizing:border-box;max-width:calc(100vw - 2.8rem)}}
 html.profe .pp-cerrado{display:none}
 .pp-cerrado{margin:2rem 0;font-size:1.1rem}
 .pp-img{max-width:100%;height:auto;display:block;margin:.3rem 0}
-.pp-res{font-family:inherit}
+.pp-mas{margin:4px 0 0;font:700 1.3rem var(--boli,inherit)}
 .pp-u{font-size:.88rem;color:var(--tenue,#556)}
 /* Normal y binomial: campanas y escalones */
 .campanas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 16px;margin:8px 0}
@@ -59,7 +40,6 @@ html.profe .pp-cerrado{display:none}
 .mz-fila .formula{flex:0 1 auto}
 
 /* Sistemas: cada ejercicio se abre en la pizarra */
-.pp-abre{margin:.4rem 0 0}
 .pzc-enun p{margin:.2em 0}
 .pzc-enun .pp-img{max-height:24vh;width:auto}
 .pzc-enun .katex-display{margin:.25em 0}

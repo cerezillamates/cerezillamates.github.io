@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unión e intersección · Probabilidad · 2.º Bach CCSS</title>
-<meta name="description" content="Unión, intersección y suceso contrario para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Unión, intersección y suceso contrario para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Probabilidad: Unión, intersección y suceso contrario">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,18 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/sucesos.html">
 <meta property="og:title" content="Unión, intersección y suceso contrario · Probabilidad · 2.º Bach CCSS">
-<meta property="og:description" content="Unión, intersección y suceso contrario para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Unión, intersección y suceso contrario para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Unión e intersección</span></nav><a class="volver" href="../../2bach-ccss.html#tema-5">Probabilidad</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -56,23 +57,20 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos con sucesos</h3>
-  <div class="cmapa"><div class="cm-raiz">Traduce cada frase</div><div class="cm-ramas cm-alinea" style="--n:4"><div class="cm-col"><div class="cm-n cm-t">o, alguno, al menos uno</div><div class="cm-n">$A\cup B$</div></div><div class="cm-col"><div class="cm-n cm-t">y, ambos</div><div class="cm-n">$A\cap B$</div></div><div class="cm-col"><div class="cm-n cm-t">ni… ni…, ninguno</div><div class="cm-n">$\bar A\cap\bar B$</div></div><div class="cm-col"><div class="cm-n cm-t">solo $A$, $A$ pero no $B$</div><div class="cm-n">$A\cap\bar B$</div></div></div></div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Venn: primero $A\cap B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Después las lunas</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Fuera: $\bar A\cap\bar B$</div></div><div class="cm-fin"><div class="cm-n">Total del rectángulo $=1$</div></div></div>
-</div>
-<div class="tarjeta-tipo c0" id="tipo-1">
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Ni… ni… (De Morgan)</h3>
-  <div class="recuadro def"><span class="tit">Leyes de De Morgan</span><div class="formula">$$ P(\bar A\cap\bar B)=P(\overline{A\cup B})=1-P(A\cup B) $$</div><div class="formula">$$ P(\bar A\cup\bar B)=P(\overline{A\cap B})=1-P(A\cap B) $$</div><p>Ni $A$ ni $B$ $=\overline{A\cup B}$. Al menos uno no ocurre $=\overline{A\cap B}$.</p></div>
+  <div class="recuadro def"><span class="tit">Leyes de De Morgan</span><div class="formula">$$ P(\bar A\cap\bar B)=P(\overline{A\cup B})=1-P(A\cup B) $$</div><div class="formula">$$ P(\bar A\cup\bar B)=P(\overline{A\cap B})=1-P(A\cap B) $$</div><div class="formula">$$ P(A\cup B)=P(A)+P(B)-P(A\cap B) $$</div><p>Ni $A$ ni $B$, ninguno: $\bar A\cap\bar B$. Al menos uno no ocurre: $\bar A\cup\bar B$.</p></div>
   <div class="ppau" data-a="2" data-s="Ni… ni… (De Morgan)"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2"><span id="tipo-3"></span>
   <h3>Solo A y solo uno de los dos</h3>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Solo $A$ (la luna)</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><p>Solo $A$ $=A$ pero no $B$ $=A$ y no $B$.</p></div><div class="recuadro def"><span class="tit">Exactamente uno</span><div class="formula">$$ P(\text{solo uno})=P(A)+P(B)-2P(A\cap B) $$</div><p>Las dos lunas: $(A\cap\bar B)\cup(\bar A\cap B)$.</p><p> No más de uno $=\overline{A\cap B}$.</p></div></div>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Venn: primero $A\cap B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Después las lunas</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Fuera: $\bar A\cap\bar B$</div></div><div class="cm-fin"><div class="cm-n">Todo el rectángulo suma $1$</div></div></div>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Solo $A$ (la luna)</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><p>Solo $A$ $=A$ pero no $B$ $=A$ y no $B$.</p></div><div class="recuadro def"><span class="tit">Exactamente uno</span><div class="formula">$$ P(\text{solo uno})=P(A)+P(B)-2P(A\cap B) $$</div><p>Las dos lunas: $(A\cap\bar B)\cup(\bar A\cap B)$.</p><p> No más de uno $=\overline{A\cap B}$.</p></div></div>
   <h4 class="tpau-h4">Solo A</h4><div class="ppau" data-a="2" data-s="Solo A, A pero no B"></div><h4 class="tpau-h4">Solo uno de los dos</h4><div class="ppau" data-a="2" data-s="Solo uno de los dos"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Sucesos A y B: con fórmulas</h3>
-  <div class="recuadro def"><span class="tit">Unión</span><div class="formula">$$ P(A\cup B)=P(A)+P(B)-P(A\cap B) $$</div><p>$A,B$ incompatibles $\iff P(A\cap B)=0\iff P(A\cup B)=P(A)+P(B)$.</p><p>Escribe las fórmulas con los datos y despeja la incógnita.</p></div>
+  <div class="recuadro def"><span class="tit">Unión</span><div class="formula">$$ P(A\cup B)=P(A)+P(B)-P(A\cap B) $$</div><p>$A,B$ incompatibles $\iff P(A\cap B)=0\iff P(A\cup B)=P(A)+P(B)$.</p><p>$A\cup B$: $A$ o $B$, al menos uno. $A\cap B$: $A$ y $B$, los dos.</p><p>Escribe la fórmula con los datos y despeja la incógnita.</p></div>
   <div class="ppau" data-a="2" data-s="Sucesos A y B: con fórmulas"></div>
 </div>
 </section>
@@ -82,9 +80,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

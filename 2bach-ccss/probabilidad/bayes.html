@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Probabilidad total y Bayes · Probabilidad · 2.º Bach CCSS</title>
-<meta name="description" content="Probabilidad total y teorema de Bayes para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Probabilidad total y teorema de Bayes para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Probabilidad: Probabilidad total y teorema de Bayes">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,18 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/bayes.html">
 <meta property="og:title" content="Probabilidad total y teorema de Bayes · Probabilidad · 2.º Bach CCSS">
-<meta property="og:description" content="Probabilidad total y teorema de Bayes para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Probabilidad total y teorema de Bayes para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Probabilidad total y Bayes</span></nav><a class="volver" href="../../2bach-ccss.html#tema-5">Probabilidad</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -56,13 +57,10 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos para probabilidad total y Bayes</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Nivel 1: el reparto $A_1,A_2,\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Nivel 2: la característica $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Cada nudo suma $1$</div></div></div><div class="cmapa"><div class="cm-raiz">¿Qué piden?</div><div class="cm-ramas cm-alinea" style="--n:2"><div class="cm-col"><div class="cm-n cm-t">$P(B)$</div><div class="cm-n">Total: suma de los caminos que acaban en $B$</div></div><div class="cm-col"><div class="cm-n cm-t">$P(A_i\,|\,B)$: sabiendo $B$, ¿de qué grupo?</div><div class="cm-n">Bayes: su camino entre $P(B)$</div></div></div></div>
-</div>
-<div class="tarjeta-tipo c0" id="tipo-1">
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Total y Bayes: el básico</h3>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ P(B)=\sum_i P(A_i)\,P(B\,|\,A_i)=P(A_1)P(B\,|\,A_1)+P(A_2)P(B\,|\,A_2)+\dots $$</div></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\,P(B\,|\,A_i)}{P(B)} $$</div></div></div>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Primeras ramas: el reparto $A_1,A_2,\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Segundas ramas: la característica $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Las ramas de cada nudo suman $1$</div></div></div>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ \begin{aligned}P(B)=\;&amp;P(A_1)\cdot P(B\,|\,A_1)\\ &amp;+P(A_2)\cdot P(B\,|\,A_2)+\dots\end{aligned} $$</div><p>Suma de los caminos que acaban en $B$.</p></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\cdot P(B\,|\,A_i)}{P(B)} $$</div><p>Sabiendo que ha pasado $B$: su camino entre $P(B)$.</p></div></div>
   <div class="ppau" data-a="6" data-s="Total y Bayes: el básico"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
@@ -72,7 +70,7 @@
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Deducir un dato del enunciado (ecuación)</h3>
-  <div class="recuadro def"><span class="tit">El total como dato</span><p>Dan $P(B)$ y falta una rama, $P(B\,|\,A_2)=x$:</p><div class="formula">$$ P(A_1)\,P(B\,|\,A_1)+P(A_2)\,x=P(B)\;\Rightarrow\;x=\dots $$</div></div>
+  <div class="recuadro def"><span class="tit">El total como dato</span><p>Dan $P(B)$ y falta una rama, $P(B\,|\,A_2)=x$:</p><div class="formula">$$ P(A_1)\,P(B\,|\,A_1)+P(A_2)\,x=P(B)\;\iff\;x=\dots $$</div></div>
   <div class="ppau" data-a="6" data-s="Deducir un dato del enunciado (ecuación)"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
@@ -87,9 +85,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>
