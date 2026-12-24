@@ -9,5 +9,5 @@ D.test = D.preguntas.map(function(q, i){ var c = D.control[i], p = {sec: sec[i],
   p.explic = '<ol class="bt-pasos tc-texto">' + c[1].map(function(t){ return "<li>" + X(t) + "</li>"; }).join("") + "</ol>" + (c[2] ? G(c[2], 99) : "");
   if(Array.isArray(q[1])){ p.opciones = q[1].map(function(o){ return typeof o === "string" ? X(o) : G(o, 0); }); p.ok = q[2]; } else { p.sol = q[1]; p.unidad = q[2]; }
   return p; });
-D.info = {curso: D.curso, tema: D.tema, bateria: {k: "Batería para el control"}};
+D.info = {curso: D.curso, tema: D.tema, bateria: {k: "Batería para el examen"}};
 })();

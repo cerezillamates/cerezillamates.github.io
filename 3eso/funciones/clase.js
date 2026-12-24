@@ -91,4 +91,10 @@ TEMA.control = [
  ["¿Cuántas veces cortan al eje X?<ol><li>a) $y = x^2 - 4x + 4$</li><li>b) $y = -x^2 + x - 1$</li></ol>", ["a) $$16 - 16 = 0$$<b>Una vez</b>.","b) $$b^2 - 4ac = 1 - 4 = -3$$<b>Ninguna</b>."],null,"Número de cortes"],
  ["Un delfín salta: $h = -t^2 + 4t$ (metros y segundos). ¿Qué altura máxima alcanza? ¿Cuánto dura el salto? ¿Cuándo está a 3 m?", ["$$t = \\frac{-4}{-2} = 2$$$$h = -4 + 8 = 4$$<b>4 m</b>","$$t(-t + 4) = 0$$$t = 0$ y $t = 4$: dura <b>4 segundos</b>.","$$t^2 - 4t + 3 = 0$$<b>A 1 segundo y a los 3 segundos</b>."], C("Tiempo (s)",[0,5,1],"Altura (m)",[0,5,1],[["f",function(x){return -x*x+4*x;},0,4,{k:2}],P(2,4,"(2, 4)",1,"n","rojo"),P(4,0,"",2),["h",3,{k:3,c:"verde"}],P(1,3,"",3,"","verde"),P(3,3,"",3,"","verde")]),"Problema de alturas"],
  ["Con 28 m de cuerda se marca un rectángulo en la playa. ¿Qué medidas dan el área mayor?", ["Base más altura: 14.$$A = x(14 - x) = -x^2 + 14x$$","$$x = \\frac{-14}{-2} = 7$$","$$A = -49 + 98 = 49$$Un <b>cuadrado de 7 m</b>, con <b>49 m²</b>."],null,"Área máxima"]];
+A[0].ejercicios.push({t:"Dominio y recorrido", en:"Escribe el dominio y el recorrido.", g:E([L([[-4,2],[-1,-1],[3,3]]),P(-4,2),["p",3,3,"",{h:1}],L([[-4,0],[3,0]],1,"verde"),L([[0,-1],[0,3]],2,"rojo")]),
+  p:["La x va de $-4$ a 3. En $x = 3$ el punto es hueco: no entra.$$\\text{Dom } f = [-4, 3)$$","La y más baja es $-1$. Llega hasta 3, pero no lo alcanza: el punto es hueco.$$\\text{Rec } f = [-1, 3)$$"]});
+A[4].ejercicios.push({t:"Cómo es la parábola", en:"Di hacia dónde se abre cada parábola y si su vértice es un máximo o un mínimo:<ol><li>a) $y = 2x^2 - 1$</li><li>b) $y = -x^2 + 4x$</li><li>c) $y = 5 - 3x^2$</li></ol>",
+  p:["a) $a = 2$, positiva: hacia arriba, ∪. El vértice es un mínimo.","b) $a = -1$, negativa: hacia abajo, ∩. El vértice es un máximo.","c) $a$ es el número que multiplica a $x^2$: $a = -3$. Hacia abajo, ∩. El vértice es un máximo."]});
+/* ejercicios que van detrás de cada ficha */
+[[[5],[2],[1,4],[3]],[[4],[2,5],[1,3]],[[1],[2,5],[4],[3]],[[3],[1,2,4,5]],[[7],[6],[1,2,3],[4,5]],[[1,2,3,4]]].forEach(function(d, a){ A[a].detras = d; });
 })();

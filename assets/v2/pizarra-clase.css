@@ -1,0 +1,63 @@
+/* Pizarra de clase (pizarra-clase.js la carga sola). Sirve igual en 2.º y 3.º ESO, en Funciones y en Bachillerato. */
+@font-face{font-family:"Caveat";src:url("fuentes/caveat.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.pzc{--ink:#12151c;--muted:#5a6270;--line:#e1e4ea;--suave:#f5f6f8;--ind:#1c3dc2;--ind-bg:#edf1fd;--boli:#1f3aa8;--f-d:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--f-m:"Caveat","Segoe Print",cursive}
+html.con-pzc,html.con-pzc body{overflow:hidden}
+.pzc{position:fixed;inset:0;z-index:60;background:#fff;color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.pzc[hidden],.pzc [hidden]{display:none!important}
+.pzc button{font-family:var(--f-d);cursor:pointer}
+.pzc-cab{padding:1vh 3vw 1.2vh;border-bottom:1px solid var(--line);max-height:46vh;overflow:auto}
+.pzc-lin{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:clamp(12px,1vw,17px)}
+.pzc-lin .sp{flex:1}
+.pzc-lin button{border:0;background:none;color:var(--muted);border-radius:8px;padding:.35em .5em;font-size:1.05em;font-weight:600}
+.pzc-lin button:hover{background:var(--suave);color:var(--ink)}
+.pzc-x{margin-left:-.5em;color:var(--ink)!important}
+.pzc-enun{font-size:calc(clamp(18px,1.25vw + 1.5vh,40px)*var(--letra,1));line-height:1.35}
+.pzc-enun hr{border:0;border-top:1px solid var(--line);margin:.35em 0}
+.pzc-zona{position:relative;touch-action:none;overflow:hidden}
+.pzc-zona.cuad{background-image:linear-gradient(#e6eaf1 1px,transparent 1px),linear-gradient(90deg,#e6eaf1 1px,transparent 1px);background-size:32px 32px}
+.pzc-zona canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none}
+.pzc-bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:1vh 3vw 1.4vh;border-top:1px solid var(--line)}
+.pzc-g{display:inline-flex;gap:2px;align-items:center}
+.pzc-g button{border:0;background:none;color:var(--ink);border-radius:8px;min-width:44px;height:44px;padding:0 .7em;font-size:clamp(13px,1vw,18px);font-weight:600;display:grid;place-items:center}
+.pzc-g button:hover{background:var(--suave)}
+.pzc-g button.on{background:var(--ind-bg);color:var(--ind)}
+.pzc-g button:disabled{opacity:.35;cursor:default}
+.pzc-c i{width:22px;height:22px;border-radius:50%;background:var(--t)}
+.pzc-c.on{box-shadow:inset 0 0 0 2px var(--t)}
+.pzc-w i{width:24px;border-radius:9px;background:currentColor}
+@media (max-width:700px){.pzc-bot{gap:2px 6px;padding:6px}.pzc-g button{min-width:38px;height:40px;padding:0 .45em}.pzc-bot .pb.paso-b{min-width:0}}
+.pzc .pb{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:clamp(14px,1.05vw,19px);padding:.62em .95em;line-height:1.2;min-height:44px}
+.pzc .pb:hover{border-color:var(--ink)}.pzc .pb:disabled{opacity:.35;cursor:default}
+.pzc .pb.ico{padding:.62em .75em}.pzc .pb.paso-b{background:var(--ind);border-color:var(--ind);color:#fff;min-width:9.5em}
+.pzc .pb.paso-b:hover{background:#14309c;border-color:#14309c}
+.pzc .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+/* pizarra: a la derecha (abajo en el móvil), los pasos escritos a mano */
+.pzc-medio{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
+.pzc.con-sol .pzc-medio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pzc-sol{display:flex;flex-direction:column;overflow:hidden;border-left:2px solid #e35b61;padding:1.2vh 2vw;min-height:0}
+.pzc-res{flex:1 1 auto;overflow:auto;min-height:0}
+.pzc-sol .pasos{margin:0}
+.pzc-sol .oculto{visibility:hidden}
+.pzc-sol .paso.nuevo{animation:se-escribe .9s linear}
+@keyframes se-escribe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@media (max-aspect-ratio:1/1){.pzc.con-sol .pzc-medio{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.pzc-sol{border-left:0;border-top:2px solid #e35b61}}
+@media (prefers-reduced-motion:reduce){.pzc-sol .paso.nuevo{animation:none}}
+/* pasos de las páginas que no usan tema.css, y la gráfica, que se dibuja a la vez que los pasos */
+.pzc-graf{flex:none;margin:0 0 6px}.pzc-graf[hidden]{display:none}
+.pzc-graf svg{display:block;max-width:100%;max-height:32vh;margin:0 auto;font-size:initial}
+@media (max-aspect-ratio:1/1){.pzc.con-graf .pzc-medio{grid-template-rows:minmax(0,1fr) minmax(0,2.4fr)}.pzc-graf svg{max-height:21vh}}
+.pzc .pzc-pasos{list-style:none;counter-reset:pz;margin:0;padding:0;font-family:var(--f-m);font-weight:600;font-size:1.25em;line-height:1.2;color:var(--boli)}
+.pzc .pzc-pasos>li{counter-increment:pz;display:grid;grid-template-columns:1.1em minmax(0,1fr);grid-gap:0 .35em;margin:0 0 .3em;padding:0;border:0;align-items:baseline}
+.pzc .pzc-pasos>li::before{content:counter(pz);color:#8a92a1;font:600 .5em var(--f-d)}
+.pzc .pzc-pasos>li:only-child::before{content:""}
+.pzc .pzc-pasos>li.actual{color:#0b2bd6}
+.pzc .pzc-pasos p{margin:0 0 .2em}
+.pzc .pzc-pasos .katex{font-size:1em;white-space:nowrap}
+.pzc .pzc-pasos .katex-display{margin:.12em 0;text-align:left}.pzc .pzc-pasos .katex-display>.katex{text-align:left;font-size:1em}
+.pzc .pzc-pasos .katex .mord,.pzc .pzc-pasos .katex .mrel,.pzc .pzc-pasos .katex .mpunct{font-family:"Caveat","KaTeX_Main",cursive}
+.pzc .pzc-pasos .katex .mord.mathnormal{font-family:"Caveat","KaTeX_Math",cursive;font-style:italic}
+.pzc .pzc-pasos table{border-collapse:collapse;font-size:.8em;margin:.2em 0}.pzc .pzc-pasos th,.pzc .pzc-pasos td{border:1.5px solid currentColor;background:none;color:inherit;padding:.1em .5em;font-family:inherit;text-align:center}
+@media (max-width:700px){.pzc .pb.paso-b{min-width:0}}
+@media print{.pzc{display:none!important}}
+@media (min-aspect-ratio:1/1){.pzc.con-sol.largo .pzc-medio{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .pzc.largo.con-graf .pzc-sol{flex-direction:row;gap:1.2vw}.pzc.largo .pzc-graf{width:34%}.pzc.largo .pzc-graf svg{max-height:56vh;width:100%}.pzc.largo .pzc-graf .tc-varias{grid-template-columns:1fr}.pzc.largo .pzc-graf .tc-varias svg{max-height:26vh}}
