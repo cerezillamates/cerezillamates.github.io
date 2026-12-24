@@ -89,7 +89,7 @@ TEMA.registrar({
       {def:["La <b>media</b> $\\bar{x}$ es lo que le tocaría a cada dato si lo repartiéramos todo a partes iguales."], etq:"Definición"},
       {formula:"\\bar{x} = \\dfrac{\\text{suma de todos los datos}}{N}"},
       {cols:[
-        [{ej:{enun:"Kilos de basura que tira una familia cada día de la semana: 6, 8, 5, 9, 7, 8, 6.",
+        [{ej:{enun:"Kilos de basura que tira una familia cada día de la semana: 6, 8, 5, 9, 7, 8, 6. Calcula la media.",
           pasos:["Sumo todos los datos: $6 + 8 + 5 + 9 + 7 + 8 + 6 = 49$", "Divido entre el número de datos, $N = 7$: $\\bar{x} = \\dfrac{49}{7} = 7$"],
           res:"La media es 7 kg al día.", lineal:true}}],
         [{html:EST.barras(["L","M","X","J","V","S","D"],[6,8,5,9,7,8,6],{eje:"kg", linea:7, lineaT:"media 7 kg", titulo:"basura de una familia"})}]
@@ -117,7 +117,7 @@ TEMA.registrar({
     { titulo:"La moda", cuerpo:[
       {def:["La <b>moda</b> $Mo$ es el dato que más se repite."], etq:"Definición"},
       {cols:[
-        [{ej:{enun:"Medio de transporte de 20 alumnos: a pie 9, bus 5, coche 4 y bici 2.", pasos:["El que más se repite es «a pie» (9 veces): la barra más alta."], res:"$Mo$ = a pie", lineal:true}}],
+        [{ej:{enun:"Medio de transporte de 20 alumnos: a pie 9, bus 5, coche 4 y bici 2. ¿Cuál es la moda?", pasos:["El que más se repite es «a pie» (9 veces): la barra más alta."], res:"$Mo$ = a pie", lineal:true}}],
         [{html:EST.barras(["a pie","bus","coche","bici"],[9,5,4,2],{resalta:0, titulo:"transporte"})}]
       ]},
       {p:"Si dos datos empatan, hay dos modas: es <b>bimodal</b>. Si no se repite ninguno, no hay moda."},
@@ -149,7 +149,7 @@ TEMA.registrar({
     { titulo:"La media ponderada", cuerpo:[
       {def:["Cuando cada dato cuenta distinto, multiplico cada dato por lo que cuenta (su % en decimal) y sumo. Los pesos suman 1 (el 100 %)."], etq:"Método"},
       {formula:"\\bar{x} = \\text{peso}_1 \\cdot x_1 + \\text{peso}_2 \\cdot x_2 + \\dots"},
-      {ej:{enun:"Los vecinos puntúan el autobús: frecuencia 7, puntualidad 9 y limpieza 10. La frecuencia cuenta el 60 %, la puntualidad el 30 % y la limpieza el 10 %.",
+      {ej:{enun:"Los vecinos puntúan el autobús: frecuencia 7, puntualidad 9 y limpieza 10. La frecuencia cuenta el 60 %, la puntualidad el 30 % y la limpieza el 10 %. ¿Qué nota tiene?",
         pasos:["$0,6 \\cdot 7 = 4,2$ · $0,3 \\cdot 9 = 2,7$ · $0,1 \\cdot 10 = 1$", "$4,2 + 2,7 + 1 = 7,9$"],
         res:"La nota del autobús es 7,9."}}
     ]},
@@ -161,7 +161,7 @@ TEMA.registrar({
     ]},
     { titulo:"¿Qué medida uso?", cuerpo:[
       {html:EST.tabla(["Si…","uso…"],[["la variable es cualitativa","la moda"],["hay datos muy distintos de los demás (atípicos)","la mediana"],["no hay datos raros","la media, que usa todos los datos"]], null, "tw")},
-      {ej:{enun:"Alquiler mensual de 7 pisos de una calle: 500, 550, 550, 600, 600, 650 y 2400 € (un ático).",
+      {ej:{enun:"Alquiler mensual de 7 pisos de una calle: 500, 550, 550, 600, 600, 650 y 2400 € (un ático). ¿Qué representa mejor lo que cuesta un piso, la media o la mediana?",
         pasos:["Media: $\\dfrac{5850}{7} \\approx 835,71$ €: más que seis de los siete pisos.", "Mediana: el 4.º dato → $Me = 600$ €."+EST.fila([500,550,550,600,600,650,2400],[3])],
         res:"Representa mejor lo que cuesta un piso normal la mediana (600 €)."}}
     ]},

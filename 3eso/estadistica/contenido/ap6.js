@@ -112,7 +112,7 @@ TEMA.registrar({
     { titulo:"Datos atípicos", cuerpo:[
       {def:["Un dato es <b>atípico</b> si está muy lejos de la caja: más de $1,5 \\cdot RI$ por debajo de $Q_1$ o por encima de $Q_3$."], etq:"Definición"},
       {formula:"Q_1 - 1,5 \\cdot RI \\qquad Q_3 + 1,5 \\cdot RI"},
-      {ej:{enun:"Minutos esperando el autobús de 8 personas: 0,5; 0,7; 1; 1,2; 1,5; 2; 5; 10.",
+      {ej:{enun:"Minutos esperando el autobús de 8 personas: 0,5; 0,7; 1; 1,2; 1,5; 2; 5; 10. ¿Hay algún dato atípico?",
         pasos:["$Q_1$: $8 \\cdot 0,25 = 2$ → $\\dfrac{0,7 + 1}{2} = 0,85$. $Q_3$: $8 \\cdot 0,75 = 6$ → $\\dfrac{2 + 5}{2} = 3,5$",
                "$RI = 3,5 - 0,85 = 2,65$ y $1,5 \\cdot 2,65 = 3,975$", "Límite de arriba: $3,5 + 3,975 = 7,475$. El 10 lo pasa; el 5, no."],
         res:"El 10 es atípico: en la caja se dibuja como un punto suelto.", lineal:true}},

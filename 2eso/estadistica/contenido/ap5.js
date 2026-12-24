@@ -82,7 +82,7 @@ TEMA.registrar({
     { titulo:"El rango", cuerpo:[
       {p:"La media dice dónde está el centro. El rango dice cuánto se separan los datos."},
       {formula:"\\text{Rango} = \\text{dato mayor} - \\text{dato menor}"},
-      {ej:{enun:"Días con mala calidad del aire en 16 ciudades. El menor es 1 y el mayor es 20.",
+      {ej:{enun:"Días con mala calidad del aire en 16 ciudades. El menor es 1 y el mayor es 20. Calcula el rango.",
         pasos:["$20 - 1 = 19$"], res:"Rango: 19 días."}},
       {aviso:["El rango es un número, 19. No se dice «de 1 a 20»."], etq:"Error típico"}
     ]},
@@ -100,7 +100,7 @@ TEMA.registrar({
       {formula:"\\sigma = \\sqrt{\\sigma^2}"}
     ]},
     { titulo:"Calculamos la desviación típica", cuerpo:[
-      {ej:{enun:"Notas de 10 alumnos: 5, 6, 5, 4, 2, 3, 8, 9, 2, 5.",
+      {ej:{enun:"Notas de 10 alumnos: 5, 6, 5, 4, 2, 3, 8, 9, 2, 5. Calcula la media, la varianza y la desviación típica.",
         pasos:["$\\bar{x} = \\dfrac{5 + 6 + 5 + 4 + 2 + 3 + 8 + 9 + 2 + 5}{10} = \\dfrac{49}{10} = 4,9$",
                "$\\sigma^2 = \\dfrac{5^2 + 6^2 + 5^2 + 4^2 + 2^2 + 3^2 + 8^2 + 9^2 + 2^2 + 5^2}{10} - 4,9^2$",
                "$\\sigma^2 = \\dfrac{289}{10} - 24,01 = 28,9 - 24,01 = 4,89$",
@@ -115,7 +115,7 @@ TEMA.registrar({
     ]},
     { titulo:"Datos atípicos", cuerpo:[
       {def:["Un <b>dato atípico</b> es un dato muy alejado de los demás."], etq:"Definición"},
-      {ej:{enun:"Minutos esperando el autobús de 8 personas: 0,5; 0,7; 1; 1,2; 1,5; 2; 5; 10.",
+      {ej:{enun:"Minutos esperando el autobús de 8 personas: 0,5; 0,7; 1; 1,2; 1,5; 2; 5; 10. ¿Qué representa mejor lo normal, la media o la mediana?",
         pasos:["Media: $\\dfrac{21,9}{8} \\approx 2,74$ min",
                "Mediana: $N = 8$ → $\\dfrac{1,2 + 1,5}{2} = 1,35$ min",
                "Seis de las ocho personas esperan 2 minutos o menos: la media sale alta por el 5 y el 10."],

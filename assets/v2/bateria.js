@@ -5,6 +5,8 @@
    · Puntos: 0,5 a la primera, 0,25 a la segunda y 0 después. Al terminar: nota sobre 10 y un CÓDIGO
      que se pega en la tarea de Moodle. La profesora comprueba el código (nombre + nota) en modo profesora.
    · No se guarda nada fuera del navegador (localStorage, para no perder lo hecho si se recarga).
+   · Cada pregunta tiene su dirección, bateria.html#7: se practica sola, sin nota ni nombre, y pasando la hoja se va a las demás.
+   · Sale en la ficha de la carpeta (marco.css y pasa-hoja.js): lo que no cabe sigue en la hoja siguiente.
    Datos: contenido/ap21.js → TEMA.registrar({ test:[ {sec, q, opciones?, ok?, sol?, tol?, unidad?, retro?, pista, pista2?, explic} ] }) */
 (function(){
 const info = TEMA.info, B = info.bateria || null;   // B: batería de otro tema {k, h1, intro, pista}; sin B, la de Estadística de siempre
@@ -30,11 +32,27 @@ const notaTxt = q => (q/4).toLocaleString("es-ES",{maximumFractionDigits:2});
 
 /* ---------- estado ---------- */
 const lee = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || null; } catch(e){ return null; } };
-const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch(e){} };
+const guarda = () => { if(practica) return; try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch(e){} };
 let E = null;   // {nombre, i, intentos:[], cuartos:[], hecho:[]}
 
 const raiz = document.getElementById("bat");
-function pinta(h){ raiz.innerHTML = h; window.scrollTo(0,0); }
+const curso = (location.pathname.match(/([123]eso)\/[^/]*\/[^/]*$/) || [])[1];
+document.body.classList.add("marco"); document.body.style.setProperty("--tema", COLOR_TEMA(curso, (TEMA.info && TEMA.info.num) || TEMA.num));
+raiz.innerHTML = `<header class="m-cab"><a class="m-volver" href="index.html">${info.tema}</a></header><div class="m-carpeta"><div class="m-hoja"><main class="m-papel"><div class="m-flujo"></div><div class="bt-pie"></div></main></div></div>`;
+const flujo = raiz.querySelector(".m-flujo"), pie = raiz.querySelector(".bt-pie"), papel = raiz.querySelector(".m-papel");
+let H = {n:1, i:0, pon(){}}, practica = false;
+const vigila = vigilaHojas(() => flujo, () => reparte(H.i));
+function reparte(i){ vigila(); H = reparteHojas(flujo); H.pon(i || 0); papel.classList.toggle("m-sigue", H.i < H.n - 1); hojas.esquina(); }
+const vecina = d => practica && T.test[E.i + d];
+const hojas = pasaHoja({hoja: raiz.querySelector(".m-hoja"), papel: () => papel, hay: d => (H.i + d >= 0 && H.i + d < H.n) || !!vecina(d), libre: () => true, fuera: () => "",
+  ir(d){ const de = H.i, e = E, a = k => { H.pon(k); papel.classList.toggle("m-sigue", H.i < H.n - 1); hojas.esquina(); };
+    if(de + d >= 0 && de + d < H.n){ a(de + d); return () => a(de); }
+    const otra = (k, h) => { E = nuevo(""); E.i = k; history.replaceState(null, "", "#" + (k + 1)); pregunta(); if(h) a(h); };
+    otra(e.i + d); return () => otra(e.i, de); }});
+let cambio; addEventListener("resize", () => { clearTimeout(cambio); cambio = setTimeout(() => reparte(H.i), 120); });
+function pinta(h, botones){ flujo.innerHTML = h; pie.innerHTML = botones || ""; reparte(0); }
+/* lo que se acaba de escribir puede haber quedado en otra hoja */
+function ensena(x){ reparte(H.i); const f = flujo.getBoundingClientRect(), y = x.getBoundingClientRect().top - f.top + flujo.scrollTop; const k = Math.floor((y + 2) / flujo.clientHeight); if(k !== H.i){ H.pon(k); papel.classList.toggle("m-sigue", H.i < H.n - 1); hojas.esquina(); } }
 
 const nuevo = nombre => ({nombre, i:0, intentos:T.test.map(()=>0), cuartos:T.test.map(()=>0), hecho:T.test.map(()=>false), saltada:T.test.map(()=>false)});
 
@@ -53,19 +71,18 @@ window.addEventListener("pagehide", salir);
 function inicio(){
   enCurso = false;
   const prev = lee(), salio = !!(prev && (prev.salio || (prev.i>0 && prev.i<T.test.length)));
+  practica = false;
   pinta(`<section class="bt-card">
-    <p class="bt-k">${info.curso} · ${info.tema} · ${B ? B.k : "Trabajo final"}</p>
-    <h1>Batería: ${T.test.length} preguntas para preparar ${B ? "el control" : "el trabajo"}</h1>
-    <p>Van en el orden del ${B ? "tema. Ten a mano papel, bolígrafo y calculadora" : "trabajo"}. Si fallas, lee la pista y vuelve a intentarlo. Si no la sabes, pulsa «No la sé, sigo».</p>
-    <p><b>Puntos:</b> 0,5 si aciertas a la primera, 0,25 a la segunda y 0 si la aciertas después o la saltas. Al final tendrás tu nota sobre 10 y un <b>código</b> para pegar en la tarea de Moodle.</p>
-    <p class="bt-regla"><b>No salgas de esta pantalla.</b> Si cambias de pestaña, de ventana o de aplicación, o recargas la página, la batería empieza de nuevo desde la pregunta 1.</p>
-    <label class="bt-l">Nombre y apellidos <input id="nom" autocomplete="name" value="${prev&&prev.nombre?esc(prev.nombre):""}"></label>
+    <h1 class="m-tit"><span>${B ? B.k : "Batería para el trabajo final"}</span></h1>
+    <p>${info.curso}, ${info.tema}. Son ${T.test.length} preguntas de 0,5 puntos. ${B ? "Ten a mano papel y calculadora. " : ""}Si fallas, lee la pista: a la segunda vale 0,25.</p>
+    <p>Al final sale tu nota y un <b>código</b> para la tarea de Moodle.</p>
+    <p class="bt-regla">No salgas de esta pantalla: si cambias de pestaña o recargas, empiezas de nuevo.</p>
     ${salio ? `<p class="bt-aviso">Saliste de la pantalla durante la batería: empiezas de nuevo.</p>` : ""}
-    <div class="bt-bots"><button class="bt-b main" id="empezar">Empezar</button></div>
+    <label class="bt-l">Nombre y apellidos <input id="nom" autocomplete="name" value="${prev&&prev.nombre?esc(prev.nombre):""}"></label>
     <p class="bt-aviso" id="av" hidden>Escribe tu nombre y tus apellidos: el código va unido a tu nombre.</p>
-  </section>${verificador()}`);
+  </section>${verificador()}`, `<a class="bt-b" href="#1">Practicar sin nota</a><button class="bt-b main" id="empezar">Empezar</button>`);
   const nom = () => document.getElementById("nom").value.trim();
-  const ok = () => { if(nom().split(/\s+/).length < 2){ document.getElementById("av").hidden = false; return false; } return true; };
+  const ok = () => { if(nom().split(/\s+/).length < 2){ document.getElementById("av").hidden = false; reparte(H.i); return false; } return true; };
   document.getElementById("empezar").onclick = () => { if(!ok()) return; E = nuevo(nom()); guarda(); pregunta(); };
   activaVerificador();
 }
@@ -78,41 +95,40 @@ function pregunta(){
   if(E.i >= T.test.length){ guarda(); final(); return; }
   const i = E.i, p = T.test[i], N = T.test.length;
   const total = E.cuartos.reduce((a,b)=>a+b,0);
-  enCurso = true;
+  enCurso = !practica;
   const campo = p.opciones
     ? `<div class="bt-ops">${orden(p).map(k=>`<button class="bt-op" data-k="${k}">${tx(p.opciones[k])}</button>`).join("")}</div>`
     : `<div class="bt-num"><input id="r" inputmode="decimal" autocomplete="off" placeholder="tu resultado">${p.unidad?`<span>${p.unidad}</span>`:""}<button class="bt-b main" id="comp">Comprobar</button></div>`;
   pinta(`<section class="bt-card">
-    <div class="bt-cab"><span class="bt-sec">${p.sec}</span><span class="bt-cont">Pregunta ${i+1} de ${N} · llevas ${notaTxt(total)} puntos</span></div>
-    <div class="bt-barra"><i style="width:${i/N*100}%"></i></div>
+    <div class="bt-cab"><span class="bt-sec">${p.sec}</span><span class="bt-cont">Pregunta ${i+1} de ${N}${practica ? "" : ` · llevas ${notaTxt(total)} puntos`}</span></div>
     <div class="bt-q">${tx(p.q)}</div>
     ${campo}
     <div class="bt-fb" id="fb" hidden></div>
-    <div class="bt-bots bt-salta"><button class="bt-b" id="nolase">No la sé, sigo ▶</button></div>
-  </section>`);
+  </section>`, vecinas(i) + `<button class="bt-b" id="nolase">${practica ? "Ver la solución" : "No la sé, sigo"}</button>`);
   document.getElementById("nolase").onclick = salta;
   if(p.opciones) raiz.querySelectorAll(".bt-op").forEach(b=>b.onclick = () => responde(+b.dataset.k === p.ok, +b.dataset.k, b));
   else {
-    const r = document.getElementById("r"); r.focus();
+    const r = document.getElementById("r"); if(innerWidth > 760) r.focus({preventScroll:true});
     const comp = () => { const v = parseFloat(r.value.replace(/\s/g,"").replace(",", ".").replace("−","-")); if(isNaN(v)){ fb("aviso","Escribe un número (con coma para los decimales)."); return; }
       responde(Math.abs(v - p.sol) <= (p.tol!=null ? p.tol : 0.01), null, null); };
     document.getElementById("comp").onclick = comp; r.addEventListener("keydown", e=>{ if(e.key==="Enter") comp(); });
   }
 }
+/* practicando se pasa de pregunta como se pasa la hoja; en la última, la batería con nota */
+function vecinas(i){ return practica && i + 1 === T.test.length ? `<a class="bt-b" href="#">Hacer la batería</a>` : ""; }
+function sigue(i){ pie.innerHTML = practica ? vecinas(i) : `<button class="bt-b main" id="sig">${i+1 < T.test.length ? "Siguiente" : "Ver mi nota"}</button>`;
+  const b = document.getElementById("sig"); if(b){ b.onclick = () => { E.i++; guarda(); E.i < T.test.length ? pregunta() : final(); }; b.focus({preventScroll:true}); } }
 function salta(){
   const i = E.i, p = T.test[i];
   if(E.hecho[i]) return;
   E.cuartos[i] = 0; E.hecho[i] = true; E.saltada[i] = true; guarda();
   raiz.querySelectorAll(".bt-op").forEach(b=>{ b.disabled = true; if(+b.dataset.k === p.ok) b.classList.add("bien"); });
   const inp = document.getElementById("r"); if(inp){ inp.disabled = true; inp.value = String(p.sol).replace(".", ","); document.getElementById("comp").disabled = true; }
-  document.getElementById("nolase").parentNode.remove();
-  fb("aviso", `<b>La solución:</b> <span class="bt-pts">+0</span>
-    <div class="bt-ex">${tx(p.explic)}</div>
-    <button class="bt-b main" id="sig">${i+1 < T.test.length ? "Siguiente pregunta ▶" : "Ver mi nota ▶"}</button>`);
-  document.getElementById("sig").onclick = () => { E.i++; guarda(); E.i < T.test.length ? pregunta() : final(); };
-  document.getElementById("sig").focus();
+  sigue(i);
+  fb("aviso", `<b>La solución</b>
+    <div class="bt-ex">${tx(p.explic)}</div>`);
 }
-function fb(cls, h){ const f = document.getElementById("fb"); f.className = "bt-fb " + cls; f.innerHTML = h; f.hidden = false; }
+function fb(cls, h){ const f = document.getElementById("fb"); f.className = "bt-fb " + cls; f.innerHTML = h; f.hidden = false; ensena(f); }
 
 function responde(bien, k, boton){
   const i = E.i, p = T.test[i];
@@ -124,19 +140,16 @@ function responde(bien, k, boton){
     if(boton) boton.classList.add("bien");
     raiz.querySelectorAll(".bt-op").forEach(b=>b.disabled = true);
     const inp = document.getElementById("r"); if(inp){ inp.disabled = true; document.getElementById("comp").disabled = true; }
-    const sl = document.getElementById("nolase"); if(sl) sl.parentNode.remove();
-    fb("bien", `<b>${n===1 ? "¡Bien, a la primera!" : "¡Ahora sí!"}</b> <span class="bt-pts">+${notaTxt(q)}</span>
-      <div class="bt-ex">${tx(p.explic)}</div>
-      <button class="bt-b main" id="sig">${i+1 < T.test.length ? "Siguiente pregunta ▶" : "Ver mi nota ▶"}</button>`);
-    document.getElementById("sig").onclick = () => { E.i++; guarda(); E.i < T.test.length ? pregunta() : final(); };
-    document.getElementById("sig").focus();
+    sigue(i);
+    fb("bien", `<b>${n===1 ? "Bien, a la primera." : "Ahora sí."}</b>${practica ? "" : ` <span class="bt-pts">+${notaTxt(q)}</span>`}
+      <div class="bt-ex">${tx(p.explic)}</div>`);
   } else {
     guarda();
     if(boton){ boton.classList.add("mal"); boton.disabled = true; }
     const n = E.intentos[i];
     const r = (k!=null && p.retro && p.retro[k]) ? p.retro[k] : null;
     const pista = n >= 2 && p.pista2 ? p.pista2 : p.pista;
-    fb("mal", `<b>Todavía no.</b> ${r ? tx(r)+" " : ""}<div class="bt-pista"><b>Pista:</b> ${tx(pista)}</div><small>Si la aciertas ahora: ${n===1 ? "0,25 puntos" : "0 puntos"}. Si no la sabes, pulsa «No la sé, sigo».</small>`);
+    fb("mal", `<b>Todavía no.</b> ${r ? tx(r)+" " : ""}<div class="bt-pista"><b>Pista:</b> ${tx(pista)}</div>${practica ? "" : `<small>Si la aciertas ahora: ${n===1 ? "0,25 puntos" : "0 puntos"}.</small>`}`);
     const inp = document.getElementById("r"); if(inp){ inp.select(); }
   }
 }
@@ -148,15 +161,14 @@ function final(){
     return `<tr><td>${s}</td><td>${notaTxt(idx.reduce((a,k)=>a+E.cuartos[k],0))} de ${notaTxt(idx.length*2)}</td></tr>`; }).join("");
   pinta(`<section class="bt-card bt-fin">
     <p class="bt-k">${esc(E.nombre)}</p>
-    <h1>Tu nota: ${notaTxt(total)} sobre 10</h1>
+    <h1 class="m-tit"><span>Tu nota: ${notaTxt(total)} sobre 10</span></h1>
     <table class="bt-t">${secs}</table>
     <div class="bt-cod"><span>Tu código</span><b id="cod">${cod}</b><button class="bt-b" id="copiar">Copiar</button></div>
     <p>Pega en la tarea de Moodle esta línea:</p>
     <p class="bt-linea" id="linea">${esc(E.nombre)} · ${notaTxt(total)} · ${cod}</p>
     <p class="bt-peq">El código solo vale para tu nombre y tu nota. Si repites la batería, te saldrá otro código con la nota nueva.</p>
-    <div class="bt-bots"><button class="bt-b" id="rep">Repetir la batería</button><a class="bt-b main" href="./">Volver al tema</a></div>
-  </section>`);
-  document.getElementById("copiar").onclick = () => { const t = document.getElementById("linea").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>{ document.getElementById("copiar").textContent = "¡Copiado!"; }).catch(()=>{}); };
+  </section>`, `<button class="bt-b" id="rep">Repetir la batería</button><a class="bt-b main" href="index.html">Volver al tema</a>`);
+  document.getElementById("copiar").onclick = () => { const t = document.getElementById("linea").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>{ document.getElementById("copiar").textContent = "Copiado"; }).catch(()=>{}); };
   document.getElementById("rep").onclick = () => { E = nuevo(E.nombre); guarda(); pregunta(); };
 }
 
@@ -180,12 +192,15 @@ function activaVerificador(){
 }
 
 /* ---------- arranque ---------- */
+/* #7: la pregunta 7, sin nota */
+function entra(){ const k = +location.hash.slice(1); if(k >= 1 && k <= T.test.length){ practica = true; enCurso = false; E = nuevo(""); E.i = k - 1; pregunta(); } else inicio(); }
+addEventListener("hashchange", () => { if(T && T.test) entra(); });
 if(TEMA.test){   // batería de un tema nuevo: las preguntas ya están en la página
   T = {test:TEMA.test};
   ["copy","cut","contextmenu","dragstart"].forEach(t=>document.addEventListener(t, e=>{ if(enCurso) e.preventDefault(); }));
-  inicio(); return;
+  entra(); return;
 }
 const sc = document.createElement("script"); sc.src = "contenido/ap21.js?v=" + (window.VBAT||"1");
-sc.onload = () => { if(!T || !T.test){ pinta("<p>No se ha podido cargar la batería.</p>"); return; } inicio(); };
+sc.onload = () => { if(!T || !T.test){ pinta("<p>No se ha podido cargar la batería.</p>"); return; } entra(); };
 document.head.appendChild(sc);
 })();

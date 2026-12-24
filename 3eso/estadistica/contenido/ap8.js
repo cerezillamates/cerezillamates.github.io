@@ -83,7 +83,7 @@ TEMA.registrar({
       {aviso:["$Q_1$ y $Q_3$ de la calculadora (y CUARTIL.INC de Excel) usan otro método y a veces dan otro número. En clase y en el trabajo, el nuestro."], etq:"Cuidado"}
     ]},
     { titulo:"Un ejemplo entero", cuerpo:[
-      {ej:{enun:"Minutos de 10 alumnos: 5, 5, 8, 10, 10, 10, 12, 15, 20, 25.",
+      {ej:{enun:"Minutos de 10 alumnos: 5, 5, 8, 10, 10, 10, 12, 15, 20, 25. Con la calculadora, escribe la media, la desviación típica, la mediana y los cuartiles, y calcula el CV.",
         pasos:["$n = 10$, $\\bar{x} = 12$, $\\sigma_x \\approx 6,07$", "mín 5, $Q_1 = 8$, Med 10, $Q_3 = 15$, máx 25", "$CV = \\dfrac{6,07}{12} \\approx 0,51$", EST.caja(5,8,10,15,25,{titulo:"minutos"})],
         res:"La mitad tarda 10 minutos o menos; el 25 % que peor lo tiene, más de 15."}}
     ]},

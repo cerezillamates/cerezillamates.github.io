@@ -83,13 +83,13 @@ window.reparteHojas = function(f){
     for(j = 0; j < 4 && w > h + 1; j++){ s *= Math.max(.7, h / w * .99); x.style.fontSize = s + "px"; w = Math.max(t ? x.getBoundingClientRect().width : 0, x.scrollWidth); } });
   var y0 = f.getBoundingClientRect().top;
   function caja(x){ var r = x.getBoundingClientRect(); return {a: r.top - y0, b: r.bottom - y0, h: r.height}; }
-  var ENTERO = "p,li,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.katex-display,.tc-reg,.tc-seguidas", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.cm-raiz,.tpau-mas-t,.tpau-mas-ay";
+  var ENTERO = "p,li,.bt-op,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.katex-display,.tc-reg,.tc-seguidas", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.cm-raiz,.tpau-mas-t,.tpau-mas-ay";
   function salta(x, a){ /* x pasa a la hoja siguiente, con el rótulo que lleve justo encima, si caben juntos */
     var b0 = caja(x).b, h0 = b0 - a; for(;;){ var p = x.previousElementSibling, q = x.parentNode;
       if(p){ if(!(p.matches(TITULO) || p.tagName === "P" && /:\s*$/.test(p.textContent)) || Math.floor((caja(p).a + 1) / H) !== Math.floor((a + 1) / H) || caja(p).a % H <= 2 || h0 <= H && b0 - caja(p).a > H) break; x = p; a = caja(p).a; }
       else { if(q === f || !q.parentNode || caja(q).a % H <= 2 || a - caja(q).a > H * .12 || Math.floor((caja(q).a + 1) / H) !== Math.floor((a + 1) / H) || /grid|flex/.test(getComputedStyle(q.parentNode).display) || x.closest("table") || q.closest("svg")) break; x = q; a = caja(q).a; } }
     var fin = (Math.floor((a + 1) / H) + 1) * H, e = document.createElement(x.tagName === "LI" ? "li" : x.tagName === "TR" ? "tr" : "div"); e.className = "m-salto"; e.setAttribute("aria-hidden", "true"); e.style.height = Math.max(0, fin - a) + "px";
-    x.parentNode.insertBefore(e, x); var d = fin - caja(x).a; if(Math.abs(d) > .5) e.style.height = Math.max(0, parseFloat(e.style.height) + d) + "px"; }
+    x.parentNode.insertBefore(e, x); var d = fin - caja(x).a; if(Math.abs(d) > .5) e.style.height = Math.max(.5, parseFloat(e.style.height) + d) + "px"; }
   /* enunciados en dos columnas: pasa a la otra hoja la fila entera; el que solo cabe a lo ancho ocupa las dos */
   function filas(o){ var L = [].slice.call(o.children), i, k, c, d, a, b;
     L.forEach(function(x){ if(x.offsetHeight > H * .8 && o.children.length > 1) x.classList.add("m-todoancho"); });

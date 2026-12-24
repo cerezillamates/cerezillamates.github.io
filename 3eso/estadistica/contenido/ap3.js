@@ -130,7 +130,7 @@ TEMA.registrar({
       {def:["El círculo entero, 360°, son todos los datos. Cada valor se lleva un sector proporcional a su $n_i$."], etq:"Definición"},
       {formula:"\\text{ángulo} = \\dfrac{n_i}{N} \\cdot 360°"},
       {cols:[
-        [{ej:{enun:"Cómo se mueven 40 vecinos: a pie 14, bus 12, coche 8, bici 6.",
+        [{ej:{enun:"Cómo se mueven 40 vecinos: a pie 14, bus 12, coche 8, bici 6. Calcula el ángulo de cada sector.",
           pasos:["Cada vecino: $360° : 40 = 9°$", "A pie $14 \\cdot 9° = 126°$; bus 108°; coche 72°; bici 54°", "Compruebo: suman 360°."], res:"126°, 108°, 72° y 54°.", lineal:true}}],
         [{html:EST.sectores(["A pie","Bus","Coche","Bici"],[14,12,8,6])}]
       ]}
@@ -144,7 +144,7 @@ TEMA.registrar({
     ]},
     { titulo:"Leer un gráfico", cuerpo:[
       {cols:[
-        [{ej:{enun:"Bicis prestadas en la estación del pueblo cada día.", pasos:["Total: $20 + 25 + 15 + 30 + 10 = 100$ bicis", "El jueves: $\\dfrac{30}{100} = 0,3$ → 30 %", "Más de 20 bicis: martes y jueves."], res:"El jueves se prestó el 30 % de las bicis.", lineal:true}}],
+        [{ej:{enun:"Bicis prestadas en la estación del pueblo cada día. Lunes 20, martes 25, miércoles 15, jueves 30 y viernes 10. ¿Qué porcentaje se prestó el jueves? ¿Qué días se prestaron más de 20?", pasos:["Total: $20 + 25 + 15 + 30 + 10 = 100$ bicis", "El jueves: $\\dfrac{30}{100} = 0,3$ → 30 %", "Más de 20 bicis: martes y jueves."], res:"El jueves se prestó el 30 % de las bicis.", lineal:true}}],
         [{html:EST.barras(["L","M","X","J","V"],[20,25,15,30,10],{titulo:"bicis prestadas"})}]
       ]}
     ]},
@@ -186,7 +186,7 @@ TEMA.registrar({
     ]},
     { titulo:"Ampliación (para casa): leer datos reales: índices y porcentajes", cuerpo:[
       {def:["Un <b>índice base 100</b> compara cada año con uno de partida: un índice 138 quiere decir un 38 % más que el año base."], etq:"Definición"},
-      {ej:{enun:"Viviendas principales en España, índice con base 2001 = 100: en 2011 vale 128 y en 2025, 138.",
+      {ej:{enun:"Viviendas principales en España, índice con base 2001 = 100: en 2011 vale 128 y en 2025, 138. ¿Cuándo crecieron más rápido?",
         pasos:["De 2001 a 2011 sube 28 puntos; de 2011 a 2025, solo 10.", "La mayor parte del aumento de estos 25 años fue en la primera década."], res:"Crecimiento rápido hasta 2011 y lento después.", lineal:true}},
     ]},
     { titulo:"Gráficos que engañan", cuerpo:[
