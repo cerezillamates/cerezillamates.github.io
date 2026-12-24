@@ -23,6 +23,7 @@ try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i)
 const PUNTOS = ["", "•", "••", "•••"], NIVEL = ["", "Básica", "Media", "Alta"];
 
 function arranca(){
+  { const c = document.querySelector(".cuenta-pau"), cab = document.querySelector(".m-cab"); if(c && cab) cab.append(c); }
   if(!window.PAU) return;
   const {apartados:APT, paginas:PAG, letras:LET, ex:EX} = window.PAU;
   const POR = new Map(EX.map(e => [e.n, e]));
@@ -198,20 +199,20 @@ function arranca(){
     const c = ev.target.closest(".pau-chip[data-n]"); if(!c) return;
     const n = +c.dataset.n;
     if(SUBRAYA){ HECHOS.has(n) ? HECHOS.delete(n) : HECHOS.add(n); guarda(); progreso(); return; }
-    VOLVER = location.hash || "#funciones"; LISTA_ACTUAL = null; location.hash = "e" + n;
+    VOLVER = location.hash || "#lista"; LISTA_ACTUAL = null; location.hash = "e" + n;
   });
   const imprime = blanco => { document.documentElement.classList.toggle("imprime-blanco", blanco); document.documentElement.classList.add("imprime-tabla"); setTimeout(() => { window.print(); document.documentElement.classList.remove("imprime-tabla","imprime-blanco"); }, 50); };
   $("#pau-imp-blanco").addEventListener("click", () => imprime(true));
   $("#pau-imp-mios").addEventListener("click", () => imprime(false));
 
   /* ---------- lista con filtros ---------- */
-  if(window.innerWidth < 700) $("#pau-filtros-d").open = false;
+
   const opts = (sel, arr) => { const v = sel.value; sel.innerHTML = arr.map(([v,t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(""); if(arr.some(x => x[0] === v)) sel.value = v; };
   opts($("#f-a"), [["","Todos"],["F","Funciones y derivadas (1-14)"],["I","Integrales (15-19)"], ...Object.keys(APT).map(a => [a, `${a}. ${APT[a]}`])]);
   const enAp = (e, a) => !a || (a==="F" ? FUN(e.a) : a==="I" ? !FUN(e.a) : e.a === +a);
   const subtipos = () => { const a = $("#f-a").value; const unico = a && a !== "F" && a !== "I";
     const ss = unico ? ((window.PAU.subtipos||{})[a] || [...new Set(EX.filter(e => enAp(e,a)).map(e => e.s).filter(Boolean))]) : [];
-    opts($("#f-s2"), [["", unico ? "Todos" : "Elige antes un apartado"], ...ss.map(s => [s,s])]); $("#f-s2").disabled = !unico; };
+    opts($("#f-s2"), [["", unico ? "Todos" : "Elige antes el tipo"], ...ss.map(s => [s,s])]); $("#f-s2").disabled = !unico; };
   subtipos();
   opts($("#f-t"), [["","Cualquier cosa"], ...Object.keys(LET).map(l => [l, `${l} · ${LET[l]}`])]);
   const FTIPOS = [["Polinómica","Polinómica"],["Racional","Racional"],["Exponencial","Exponencial"],["Logarítmica","Logarítmica"],["Irracional","Irracional"],["Trozos","A trozos"],["Valor absoluto","Con valor absoluto"]];
@@ -233,20 +234,42 @@ function arranca(){
   }
   let MOSTRADOS = 0, XS = [];
   const PASO = 25;
+  /* una tarjeta por ejercicio; las que caben en la hoja, y se pasa de hoja (sin bajar) */
+  let HOJA = 0, POR_HOJA = 12;
+  const carta = e => `<li class="pau-carta${e.sol ? " con-sol" : ""}${HECHOS.has(e.n) ? " hecho" : ""}" data-proy="${e.n}" tabindex="0" role="button" aria-label="Abrir en la pizarra: ${esc(titulo(e))}">
+      <span class="pc-n">nº ${e.n}</span><b class="pc-c">${esc(e.c)}</b><span class="pc-y">${esc(e.cv)} ${e.y}</span>
+      <span class="pc-t">${esc(e.s || APT[e.a])}</span><small class="pc-a">${e.a}. ${esc(APT[e.a])}</small>${e.sol ? '<span class="pc-sol" title="Resuelto">resuelto</span>' : ""}</li>`;
+  function cabenHoja(){
+    const ul = $("#pau-lista"), pap = ul.closest(".m-papel"); if(!pap) return 12;
+    const cs = getComputedStyle(ul), cols = Math.max(1, cs.gridTemplateColumns.split(" ").length);
+    const alto = pap.clientHeight - (ul.getBoundingClientRect().top - pap.getBoundingClientRect().top + pap.scrollTop) - $(".pau-pasa").offsetHeight - 16;
+    const fila = (window.innerWidth <= 760 ? 130 : 144);
+    return Math.max(cols, cols * Math.max(1, Math.floor((alto + 12) / fila)));
+  }
+  function pintaHoja(){
+    const ul = $("#pau-lista");
+    if(!XS.length){ ul.innerHTML = `<li class="pau-vacio">Ningún ejercicio cumple todos los filtros.</li>`; $("#pau-hn").textContent = ""; return; }
+    ul.innerHTML = XS.slice(0, 1).map(carta).join(""); POR_HOJA = cabenHoja();
+    const nh = Math.ceil(XS.length / POR_HOJA); HOJA = Math.min(Math.max(HOJA, 0), nh - 1);
+    ul.innerHTML = XS.slice(HOJA * POR_HOJA, (HOJA + 1) * POR_HOJA).map(carta).join("");
+    $("#pau-hn").textContent = `hoja ${HOJA + 1} de ${nh}`;
+    $("#pau-hant").disabled = HOJA === 0; $("#pau-hsig").disabled = HOJA >= nh - 1;
+  }
+  const pasaHoja = d => { const nh = Math.ceil(XS.length / POR_HOJA); if(HOJA + d < 0 || HOJA + d >= nh) return; HOJA += d; pintaHoja(); };
   function pintaLista(reinicia){
-    if(reinicia){ XS = filtrados(); LISTA_ACTUAL = XS.map(e => e.n); MOSTRADOS = 0; $("#pau-lista").innerHTML = ""; }
-    const nuevos = XS.slice(MOSTRADOS, MOSTRADOS + PASO);
-    const frag = document.createElement("ul");
-    let prev = MOSTRADOS ? XS[MOSTRADOS-1].a : null;
-    frag.innerHTML = nuevos.map(e => { const cab = e.a !== prev ? `<li class="pau-grupo-t"><h2>${e.a}. ${esc(APT[e.a])}</h2></li>` : ""; prev = e.a; return cab + `<li class="pau-item" id="item-${e.n}">${ficha(e, false)}</li>`; }).join("");
-    const lis = [...frag.children]; lis.forEach(li => $("#pau-lista").appendChild(li)); lis.forEach(compone);
-    MOSTRADOS += nuevos.length;
-    $("#pau-cuenta").textContent = (XS.length === 1 ? "1 ejercicio" : `${XS.length} ejercicios`) + (XS.length > MOSTRADOS ? ` (ves ${MOSTRADOS})` : "");
-    $("#pau-mas").hidden = MOSTRADOS >= XS.length;
-    $("#pau-mas").textContent = `Ver ${Math.min(PASO, XS.length - MOSTRADOS)} más`;
-    if(!XS.length) $("#pau-lista").innerHTML = `<li class="pau-vacio">Ningún ejercicio cumple todos los filtros. Quita alguno con «Quitar filtros».</li>`;
+    if(reinicia){ XS = filtrados(); LISTA_ACTUAL = XS.map(e => e.n); HOJA = 0; }
+    pintaHoja();
+    $("#pau-cuenta").textContent = XS.length === 1 ? "1 ejercicio" : `${XS.length} ejercicios`;
     guardaFiltros();
   }
+  $("#pau-hant").addEventListener("click", () => pasaHoja(-1)); $("#pau-hsig").addEventListener("click", () => pasaHoja(1));
+  $("#pau-lista").addEventListener("keydown", ev => { const c = ev.target.closest(".pau-carta"); if(c && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); c.click(); } });
+  document.addEventListener("keydown", ev => { if($("#v-lista").hidden || !P.hidden || ev.target.closest("input, select, textarea")) return;
+    if(ev.key === "ArrowRight" || ev.key === "PageDown"){ ev.preventDefault(); pasaHoja(1); } if(ev.key === "ArrowLeft" || ev.key === "PageUp"){ ev.preventDefault(); pasaHoja(-1); } });
+  { let x0 = null; const z = $("#pau-lista");
+    z.addEventListener("pointerdown", ev => { x0 = ev.clientX; }); z.addEventListener("pointerup", ev => { if(x0 === null) return; const dx = ev.clientX - x0; x0 = null; if(Math.abs(dx) > 60){ pasaHoja(dx < 0 ? 1 : -1); ev.preventDefault(); } });
+    z.addEventListener("click", ev => { if(z.dataset.arrastre){ ev.stopPropagation(); } }, true); }
+  { let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if(!$("#v-lista").hidden){ const primero = HOJA * POR_HOJA; pintaHoja(); HOJA = Math.floor(primero / POR_HOJA); pintaHoja(); } }, 120); }); }
   const IDS = ["f-q","f-a","f-s2","f-t","f-fn","f-ctx","f-lv","f-c","f-y","f-v","f-s","f-p","f-ne"];
   function guardaFiltros(){ try{ sessionStorage.setItem("mates:pau-filtros3", JSON.stringify(IDS.map(i => { const el = $("#"+i); return el.type==="checkbox" ? el.checked : el.value; }))); }catch(e){} }
   try{ const f = JSON.parse(sessionStorage.getItem("mates:pau-filtros3")); if(f){ IDS.forEach((i,k) => { if(i === "f-s2") return; const el = $("#"+i); if(el.type==="checkbox") el.checked = !!f[k]; else el.value = f[k] ?? ""; }); subtipos(); $("#f-s2").value = f[2] || ""; } }catch(e){}
@@ -254,10 +277,10 @@ function arranca(){
   { const q = new URLSearchParams(location.search); if(q.has("a") || q.has("s") || q.has("t")){
       IDS.forEach(i => { const el = $("#"+i); if(el.type==="checkbox") el.checked = false; else el.value = ""; });
       $("#f-a").value = q.get("a") || ""; subtipos(); $("#f-s2").value = q.get("s") || ""; $("#f-t").value = q.get("t") || "";
-      if(window.innerWidth >= 700) $("#pau-filtros-d").open = true; } }
+       } }
   let tq; $("#pau-filtros").addEventListener("input", ev => { if(ev.target.id === "f-a"){ subtipos(); $("#f-s2").value = ""; } clearTimeout(tq); tq = setTimeout(() => pintaLista(true), ev.target.id === "f-q" ? 250 : 0); });
   $("#pau-filtros").addEventListener("submit", ev => ev.preventDefault());
-  $("#pau-mas").addEventListener("click", () => pintaLista(false));
+  
   $("#pau-limpia").addEventListener("click", () => { IDS.forEach(i => { const el = $("#"+i); if(el.type==="checkbox") el.checked = false; else el.value = ""; }); subtipos(); pintaLista(true); });
   $("#pau-proy-lista").addEventListener("click", () => { const xs = filtrados(); if(!xs.length) return; proyecta(xs[0].n, xs.map(e => e.n)); });
   $("#pau-lista").addEventListener("click", ev => { const a = ev.target.closest("a.pau-n"); if(a){ VOLVER = "#lista"; RECUERDA = window.scrollY; } });
@@ -280,16 +303,16 @@ function arranca(){
   /* ---------- rutas ---------- */
   const titulo0 = document.title;
   function ruta(){
-    const h = location.hash.slice(1) || "funciones";
+    const h = location.hash.slice(1) || "lista";
     const m = h.match(/^e(\d+)$/);
-    const vista = m ? "ej" : (["funciones","integrales","lista"].includes(h) ? h : "funciones");
+    const vista = m ? "ej" : (["funciones","integrales","lista"].includes(h) ? h : "lista");
     $("#v-tabla").hidden = !(vista === "funciones" || vista === "integrales");
     $("#v-lista").hidden = vista !== "lista";
     $("#v-ej").hidden = vista !== "ej";
-    $$(".pau-vistas a").forEach(a => a.setAttribute("aria-current", a.dataset.vista === vista || (vista==="ej" && VOLVER==="#"+a.dataset.vista) ? "page" : "false"));
+    $$(".pau-vistas a").forEach(a => { const ac = a.dataset.vista === vista || (vista==="ej" && VOLVER==="#"+a.dataset.vista); a.setAttribute("aria-current", ac ? "page" : "false"); a.classList.toggle("actual", ac); });
     if(vista === "funciones" || vista === "integrales"){ document.title = titulo0; tablas(vista === "funciones"); progreso(); }
-    if(vista === "lista"){ document.title = titulo0; if(!$("#pau-lista").children.length) pintaLista(true); if(RECUERDA != null){ const y = RECUERDA; RECUERDA = null; setTimeout(() => window.scrollTo(0, y), 30); } }
-    if(vista === "ej"){ abre(+m[1]); window.scrollTo(0, $("#pau").offsetTop - 70); }
+    if(vista === "lista"){ document.title = titulo0; if(!$("#pau-lista").children.length) pintaLista(true); else pintaHoja(); }
+    if(vista === "ej"){ abre(+m[1]); const pp = $(".m-papel"); if(pp) pp.scrollTop = 0; }
   }
   window.addEventListener("hashchange", ruta);
   ruta(); progreso();
