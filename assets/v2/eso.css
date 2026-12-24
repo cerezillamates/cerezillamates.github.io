@@ -348,3 +348,15 @@ html .lamina .ficha.se-gira{border-top:.32em solid var(--banda,var(--ind))!impor
 @media (min-aspect-ratio:1/1){.se-l.clase:has(.est-g):has(li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1em}}
 @media (max-width:700px){.se-l table.t,.pzc-enun table.t{display:block;overflow-x:auto;max-width:100%;width:max-content;font-size:.88em}}
 @media (prefers-reduced-motion:reduce){.lamina.gira{animation:none!important}}
+
+/* ejercicios con dibujos (assets/v2/dibujos.js): cada línea, una cuenta; el hueco es un cuadro para escribir */
+.dib{height:1.35em;width:auto;max-width:1.9em;fill:currentColor;vertical-align:middle;flex:none}
+.dib-b{display:block;margin:.35em 0}
+.dib-l{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .28em;margin:.4em 0}
+.dib-g{display:inline-flex;align-items:center;gap:.2em}
+.dib-nb{white-space:nowrap}
+.dib-o{margin:0 .12em;font-weight:700}
+.dib-q{display:inline-block;width:2em;height:1.55em;border:2px dashed currentColor;border-radius:4px;opacity:.7}
+.dib-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0 .8em}
+.pasos .dib-b{display:inline-block;margin:0 .5em 0 0;vertical-align:middle}
+.pasos .dib-l{margin:.1em 0}

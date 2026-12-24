@@ -515,6 +515,8 @@ function sesionDe(ap){
       ant: k ? ()=>abre(k-1) : null, sig: k<E.length-1 ? ()=>abre(k+1) : null});
     return {html:`<ol class="se-l ${cls}">${E.map((e,k)=>`<li role="button" tabindex="0" data-e="${k}"><b>${e.n}</b><div>${tx(e.enun)}</div></li>`).join("")}</ol>`, abre}; };
   const deClase = k => Object.assign({}, ap.clase[k-1], {n:pre+k, tit:`Ejercicio ${pre}${k}`});
+  /* E = ejercicio de clase; D = ejercicio con dibujos (ap.dibujos), con su propia numeración */
+  const ejer = o => o[0]==="D" ? Object.assign({}, ap.dibujos[o.slice(1)-1], {n:o.slice(1), tit:`${ap.dibujos[o.slice(1)-1].t}`}) : deClase(+o.slice(1));
   if(ap.num === "R"){
     const E = ap.casa.map((e,k)=>Object.assign({}, e, {n:`${k+1}`, tit:`Batería para el examen · Ejercicio ${k+1} de ${ap.casa.length}`})), G = [];
     E.forEach(e=>{ const u = G[G.length-1]; if(u && u[0].nivel===e.nivel && u.length<4) u.push(e); else G.push([e]); });
@@ -525,13 +527,13 @@ function sesionDe(ap){
     const n = T.indexOf(z), [f,e,a] = z.orden.split("|").map(x=>x.trim().split(/\s+/)), grupos = [];
     const ejemplos = l => { const L = [], mira = b => { if(!b || typeof b!=="object") return; if(b.ej && (b.ej.pasos||[]).length) L.push(b.ej); if(b.cols) b.cols.flat().forEach(mira); }; l.cuerpo.forEach(mira);
       return L.map(x=>Object.assign({}, x, {enun: !x.enun ? x.etq : /^\s*(\$[^$]*\$\s*)+$/.test(x.enun) ? `${/=/.test(x.enun) ? "Resuelve:" : "Calcula:"} ${x.enun}` : x.enun})); };
-    f.forEach(o=>{ const k = +o.slice(1); if(o[0]==="F") grupos.push({f:ap.fichas[k-1], E:[]}); else grupos[grupos.length-1].E.push(...(o[0]==="E" ? [deClase(k)] : ejemplos(ap.laminas[k]))); });
+    f.forEach(o=>{ const k = +o.slice(1); if(o[0]==="F") grupos.push({f:ap.fichas[k-1], E:[]}); else grupos[grupos.length-1].E.push(...(/[ED]/.test(o[0]) ? [ejer(o)] : ejemplos(ap.laminas[k]))); });
     grupos.forEach((g,j)=>{
       const q = g.E.length && lista(g.E.map((x,k)=>Object.assign({}, x, {n:k+1, tit:`${g.f.t} · Ejercicio ${k+1}`})), `s${SES}f${j}-`, "detras");
       lam.push({titulo:`Sesión ${n+1}. ${z.titulo}`, cara:"delante", cuerpo:[{ficha:g.f}]});
       if(q) lam.push({titulo:g.f.t, cara:"detras", ejs:q, cuerpo:[{html:q.html}]});
     });
-    const c = lista(e.map(o=>deClase(+o.slice(1))), "c", "clase");
+    const c = lista(e.map(ejer), "c", "clase");
     lam.push({titulo:"En clase", ejs:c, cuerpo:[{html:c.html}]});
     if(a && window.RETO) lam.push({titulo:"Actividades", retos:a.map(o=>+o.slice(1)), cuerpo:[{html:'<div id="retos"></div>'}]});
     ap._ses = {tit:`Sesión ${n+1}. ${z.titulo}`, sig:T[n+1], n:n+1};

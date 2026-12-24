@@ -1,6 +1,7 @@
 /* 2.º ESO · Polinomios · Apartado 1: Lenguaje algebraico */
 (function(){
-const R = String.raw, A = window.ALG || {tabla:()=>"", rect:()=>""};
+const R = String.raw, A = window.ALG || {tabla:()=>"", rect:()=>""}, D = window.DIB || {f:()=>"", d:()=>""};
+const dos = (a, b) => `<div class="dib-2"><div>${a}</div><div>${b}</div></div>`;
 TEMA.registrar({
   num: 1, titulo: "Lenguaje algebraico",
   clase: [
@@ -27,6 +28,26 @@ TEMA.registrar({
       pasos:[R`Pienso un número: $x$`, R`Le sumo 3: $x + 3$`, R`Multiplico por 2: $2(x + 3) = 2x + 6$`, R`Resto 6: $2x + 6 - 6 = 2x$`],
       res:"Siempre sale <b>el doble</b> del número que pensaste.",
       clave:"Con un ejemplo compruebas un caso. Con la x lo demuestras para todos los números a la vez." }
+  ],
+  /* ejercicios con dibujos: hoja de clase de Mercedes. No cuentan en la numeración de los ejercicios de clase */
+  dibujos: [
+    { t:"Completa los cuadros", enun:"Completa los cuadros con el número que corresponda:" + dos(D.f("a) lapiz + lapiz + lapiz = ? lapiz", "b) bici + 4 bici = ? bici", "c) 6 coche - 2 coche - coche = ? coche"), D.f("d) 5 lapiz + 3 lapiz + lapiz = ? lapiz", "e) 3 cafe + 5 cafe - cafe = ? cafe", "f) 3 hamburguesa + 4 hamburguesa + hamburguesa = ? hamburguesa")),
+      pasos:[D.f("a) 1 + 1 + 1 = 3 lapiz"), D.f("b) 1 + 4 = 5 bici"), D.f("c) 6 - 2 - 1 = 3 coche"), D.f("d) 5 + 3 + 1 = 9 lapiz"), D.f("e) 3 + 5 - 1 = 7 cafe"), D.f("f) 3 + 4 + 1 = 8 hamburguesa")] },
+    { t:"Manzanas y zanahorias", enun:"No se pueden unir manzanas con zanahorias. Agrupa las manzanas con las manzanas y las zanahorias con las zanahorias:" + D.f("5 manzana + 2 zanahoria + zanahoria + 2 manzana + manzana + zanahoria = ? manzana + ? zanahoria"),
+      pasos:["Manzanas: " + D.f("5 + 2 + 1 = 8 manzana"), "Zanahorias: " + D.f("2 + 1 + 1 = 4 zanahoria")],
+      res:"En total: " + D.f("8 manzana + 4 zanahoria") },
+    { t:"Café, bus y tarta", enun:"Descubre el precio de un café, un billete de bus y una tarta de cumpleaños:" + dos(D.f("cafe + cafe + cafe = 3_€", "2 cafe + 3 bus = 8_€", "tarta + 4 cafe + 2 bus = 15_€"), D.f("cafe = ? €", "bus = ? €", "tarta = ? €")),
+      pasos:[D.f("3 cafe = 3_€") + "<span class='dib-nb'>Un café: 3 : 3 = 1 €</span>", D.f("2 cafe = 2_€") + "<span class='dib-nb'>Tres billetes: 8 − 2 = 6 €</span>. <span class='dib-nb'>Un billete: 6 : 3 = 2 €</span>", D.f("4 cafe + 2 bus = 4 + 4 = 8_€") + "<span class='dib-nb'>La tarta: 15 − 8 = 7 €</span>"],
+      res:"Un café cuesta <b>1 €</b>, un billete de bus, <b>2 €</b>, y la tarta, <b>7 €</b>." },
+    { t:"Zumo, refresco y batido", enun:"Descubre el precio de un zumo, un refresco y un batido:" + dos(D.f("zumo + 2 zumo + 5 zumo = 32_€", "2 zumo + 3 refresco = 17_€", "5 batido + 2 zumo + 3 refresco = 42_€"), D.f("zumo = ? €", "refresco = ? €", "batido = ? €")),
+      pasos:[D.f("8 zumo = 32_€") + "<span class='dib-nb'>Un zumo: 32 : 8 = 4 €</span>", D.f("2 zumo = 8_€") + "<span class='dib-nb'>Tres refrescos: 17 − 8 = 9 €</span>. <span class='dib-nb'>Un refresco: 9 : 3 = 3 €</span>", D.f("2 zumo + 3 refresco = 17_€") + "<span class='dib-nb'>Cinco batidos: 42 − 17 = 25 €</span>. <span class='dib-nb'>Un batido: 25 : 5 = 5 €</span>"],
+      res:"Un zumo cuesta <b>4 €</b>, un refresco, <b>3 €</b>, y un batido, <b>5 €</b>." },
+    { t:"Hamburguesa, refresco y coche", enun:"Descubre el precio de una hamburguesa, un refresco y un coche:" + dos(D.f("hamburguesa + hamburguesa + hamburguesa = 18_€", "2 hamburguesa + 2 refresco = 15_€", "coche = 2000 hamburguesa + 4000 refresco"), D.f("hamburguesa = ? €", "refresco = ? €", "coche = ? €")),
+      pasos:[D.f("3 hamburguesa = 18_€") + "<span class='dib-nb'>Una hamburguesa: 18 : 3 = 6 €</span>", D.f("2 hamburguesa = 12_€") + "<span class='dib-nb'>Dos refrescos: 15 − 12 = 3 €</span>. <span class='dib-nb'>Un refresco: 3 : 2 = 1,50 €</span>", "El coche: 2000 · 6 + 4000 · 1,50 = 12 000 + 6000 = 18 000 €"],
+      res:"Una hamburguesa cuesta <b>6 €</b>, un refresco, <b>1,50 €</b>, y el coche, <b>18 000 €</b>." },
+    { t:"Hipopótamo, caballo y humano", enun:"Descubre el peso de un hipopótamo, un caballo y un humano. ¿Cuántos humanos pesan lo mismo que un caballo? ¿Y lo mismo que un hipopótamo?" + dos(D.f("2 hipopotamo + 3 caballo + persona = 5280_kg", "2 caballo + persona = 880_kg", "2 persona = 160_kg"), D.f("hipopotamo = ? kg = ? persona", "caballo = ? kg = ? persona", "persona = ? kg")),
+      pasos:["Empiezo por la fila que solo tiene un dibujo: " + D.f("2 persona = 160_kg") + "<span class='dib-nb'>Un humano: 160 : 2 = 80 kg</span>", "Dos caballos: 880 − 80 = 800 kg. Un caballo: 800 : 2 = 400 kg", D.f("3 caballo + persona = 1200 + 80 = 1280_kg") + "<span class='dib-nb'>Dos hipopótamos: 5280 − 1280 = 4000 kg</span>. <span class='dib-nb'>Un hipopótamo: 4000 : 2 = 2000 kg</span>", "Un caballo: 400 : 80 = 5 humanos", "Un hipopótamo: 2000 : 80 = 25 humanos"],
+      res:"Un humano pesa <b>80 kg</b>, un caballo, <b>400 kg</b>, y un hipopótamo, <b>2000 kg</b>. Un caballo pesa como <b>5 humanos</b> y un hipopótamo, como <b>25</b>." }
   ],
   casa: [
     { nivel:"Básico", enun:R`Escribe en lenguaje algebraico:<br><b>a)</b> El anterior de un número. $\quad$ <b>b)</b> El cuadrado de un número. $\quad$ <b>c)</b> El cuádruple de un número menos 7.`,

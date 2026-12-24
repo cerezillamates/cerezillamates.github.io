@@ -12,9 +12,11 @@ TEMA.info = {
   ],
   /* Sesiones de clase: fichas | en clase | actividades. F = ficha (fichas.js) y detrás de ella, los ejercicios que le siguen:
      L = los ejemplos de esa pantalla de la explicación, E = ejercicio de clase. A = actividad (assets/v2/retos-banco.js) */
+  /* D = ejercicio con dibujos (ap1.js, lista «dibujos») */
   sesiones: [
     {ap:1, titulo:"Del español al álgebra", orden:"F1 L1 L2 L3 | E1 E2 E4 | A1"},
     {ap:1, titulo:"Valor numérico", orden:"F2 L4 L5 | E3 E5 E6 | A2 A3"},
+    {ap:1, titulo:"Contar y descubrir precios con dibujos", orden:"F3 D1 D2 | D3 D4 D5 D6"},
     {ap:2, titulo:"Sumar y restar monomios", orden:"F1 L1 L2 L3 | E1 E2 E3 | A1 A2"},
     {ap:2, titulo:"Multiplicar y dividir monomios", orden:"F1 L4 L5 | E4 E5 E6 | A3"},
     {ap:3, titulo:"Valor numérico, suma y resta", orden:"F1 L1 L2 L3 | E1 E2 | A1 A2"},
