@@ -4,7 +4,7 @@
 (function(){
 const R = String.raw, A = window.ALG || {sis:()=>""}, S = A.sis;
 TEMA.registrar({
-  num: "R", pref: "R", seccion: "Repaso para el control", titulo: "Repaso para el control",
+  num: "R", pref: "R", seccion: "Batería para el examen", titulo: "Batería para el examen",
   casa: [
     { nivel:"1. Lenguaje algebraico", enun:R`Escribe en lenguaje algebraico:<br><b>a)</b> La suma de un número y su cuadrado.<br><b>b)</b> El producto de un número por su consecutivo.<br><b>c)</b> La suma de un número y el doble de otro.<br><b>d)</b> La diferencia entre un número y la mitad de otro.`,
       pasos:[R`Un número: $x$. Otro número: $y$`, R`<b>a)</b> $x + x^2$`, R`<b>b)</b> El consecutivo es $x + 1$: $\;x(x + 1)$`, R`<b>c)</b> $x + 2y$`, R`<b>d)</b> $x - \dfrac{y}{2}$`],

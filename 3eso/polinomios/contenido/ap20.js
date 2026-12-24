@@ -4,7 +4,7 @@
 (function(){
 const R = String.raw, A = window.ALG || {sis:()=>"",division:()=>"",ruffini:()=>"",moviles:()=>"",tabla:()=>"",rectas:()=>""}, S = A.sis;
 TEMA.registrar({
-  num: "R", pref: "R", seccion: "Repaso para el control", titulo: "Repaso para el control",
+  num: "R", pref: "R", seccion: "Batería para el examen", titulo: "Batería para el examen",
   casa: [
     { nivel:"1. Operaciones con polinomios", enun:R`Escribe en lenguaje algebraico:<br><b>a)</b> El cuadrado de la suma de dos números consecutivos.<br><b>b)</b> La suma de los cuadrados de dos números consecutivos.<br><b>c)</b> El perímetro de un rectángulo que mide 3 cm más de base que de altura.<br><b>d)</b> El precio de una camisa rebajada un 20 %.`,
       pasos:[R`<b>a)</b> Primero sumo y después elevo: $(x + x + 1)^2 = (2x + 1)^2$`, R`<b>b)</b> Primero elevo y después sumo: $x^2 + (x + 1)^2$`, R`<b>c)</b> Altura $x$ y base $x + 3$: $\;2x + 2(x + 3) = 4x + 6$`, R`<b>d)</b> Baja un 20 %: $I_V = 1 - 0{,}20 = 0{,}80$. Precio: $0{,}80x$`],

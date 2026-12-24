@@ -1,9 +1,10 @@
 /* ==========================================================================
    Pizarra de clase: el enunciado arriba y el resto en blanco para escribir.
    Funciona con lápiz, dedo y ratón (y con pizarras digitales antiguas).
-   TEMA.pizarra.abrir({id, tit, enun, ant, sig, corregir})
+   TEMA.pizarra.abrir({id, tit, enun, ant, sig, sol, corregir})
      id        cada ejercicio guarda su propio dibujo mientras la pestaña esté abierta
      ant, sig  funciones para pasar al enunciado anterior o siguiente (opcionales)
+     sol       los pasos ya escritos en HTML (con .paso.oculto): salen uno a uno, a mano, al lado de lo que se escribe
      corregir  si se da, aparece el botón «Corregir», que cierra y va a la solución
    ========================================================================== */
 (function(){
@@ -25,12 +26,13 @@ function crear(){
   caja.innerHTML = `<header class="piz-cab"><div class="piz-lin"><button class="piz-x" data-a="cerrar" aria-label="Cerrar la pizarra" title="Cerrar (Esc)">${ic("x")}</button><span class="piz-tit"></span>
       <span class="sp"></span><button data-a="menor" aria-label="Enunciado más pequeño" title="Enunciado más pequeño">A−</button><button data-a="mayor" aria-label="Enunciado más grande" title="Enunciado más grande">A+</button></div>
       <div class="piz-enun"></div></header>
-    <div class="piz-zona"><canvas></canvas></div>
+    <div class="piz-medio"><div class="piz-zona"><canvas></canvas></div><div class="piz-sol" aria-live="polite" hidden></div></div>
     <div class="piz-bot">
       <button class="pb ico" data-a="ant" aria-label="Enunciado anterior">${ic("ant")}</button>
       <span class="piz-g">${COLORES.map((c,k)=>`<button class="piz-c" data-c="${k}" style="--t:${c[0]}" aria-label="${c[1]}" title="${c[1]}"><i></i></button>`).join("")}</span>
       <span class="piz-g">${GROSOR.map((g,k)=>`<button class="piz-w" data-w="${k}" aria-label="Trazo ${g[1].toLowerCase()}" title="${g[1]}"><i style="height:${2+k*3}px"></i></button>`).join("")}</span>
       <span class="piz-g"><button data-a="goma" title="Goma: borra el trazo que tocas">Goma</button><button data-a="deshacer" title="Deshacer (Ctrl + Z)">Deshacer</button><button data-a="limpiar" title="Borrar todo lo escrito">Borrar todo</button><button data-a="cuad" title="Cuadrícula">Cuadrícula</button></span>
+      <button class="pb paso-b" data-a="paso">Siguiente paso</button>
       <button class="pb paso-b" data-a="corregir">Corregir</button>
       <button class="pb ico" data-a="full" aria-label="Pantalla completa" title="Pantalla completa">${ic("full")}</button>
       <button class="pb ico" data-a="sig" aria-label="Enunciado siguiente">${ic("sig")}</button>
@@ -41,7 +43,7 @@ function crear(){
     const b = ev.target.closest("button"); if(!b) return;
     if(b.dataset.c !== undefined){ color = +b.dataset.c; goma = false; }
     else if(b.dataset.w !== undefined){ grosor = +b.dataset.w; goma = false; }
-    else ({cerrar, ant:()=>o.ant && o.ant(), sig:()=>o.sig && o.sig(), full:()=>TEMA.pantallaCompleta(), goma:()=>{ goma = !goma; }, deshacer, limpiar,
+    else ({cerrar, ant:()=>o.ant && o.ant(), sig:()=>o.sig && o.sig(), full:()=>TEMA.pantallaCompleta(), goma:()=>{ goma = !goma; }, deshacer, limpiar, paso,
       cuad:()=>{ cuad = !cuad; guarda("piz:cuad", cuad); }, menor:()=>tam(-1), mayor:()=>tam(1),
       corregir:()=>{ const f = o.corregir; cerrar(); f(); }})[b.dataset.a]();
     estado();
@@ -52,6 +54,7 @@ function crear(){
     if(!P.abierta) return;
     if(e.key==="Escape") cerrar();
     else if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z"){ e.preventDefault(); deshacer(); }
+    else if(e.key==="ArrowRight" && o.sol){ e.preventDefault(); paso(); estado(); }
     else if(e.key==="PageDown" && o.sig) o.sig();
     else if(e.key==="PageUp" && o.ant) o.ant();
   });
@@ -64,6 +67,8 @@ function crear(){
     cv.addEventListener("touchstart", e=>cada(e, baja)); cv.addEventListener("touchmove", e=>cada(e, mueve)); cv.addEventListener("touchend", e=>cada(e, sube));
     cv.addEventListener("mousedown", e=>baja("m", e)); addEventListener("mousemove", e=>mueve("m", e)); addEventListener("mouseup", ()=>sube("m"));
   }
+  addEventListener("resize", ()=>P.abierta && letraSol());
+  if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", ()=>P.abierta && letraSol());
   if(window.ResizeObserver) new ResizeObserver(medir).observe($(".piz-zona")); else addEventListener("resize", medir);
 }
 
@@ -105,6 +110,18 @@ function medir(){
   const z = $(".piz-zona"), d = window.devicePixelRatio || 1; W = z.clientWidth; H = z.clientHeight;
   cv.width = Math.round(W*d); cv.height = Math.round(H*d); cx.setTransform(d,0,0,d,0,0); pinta();
 }
+/* el siguiente paso de la solución; la letra baja lo justo para que quepan todos */
+const faltan = () => caja.querySelectorAll(".piz-sol .paso.oculto");
+function paso(){
+  const s = $(".piz-sol"), p = faltan()[0]; if(!p) return;
+  if(s.hidden){ s.hidden = false; letraSol(); }
+  s.querySelectorAll(".actual").forEach(x=>x.classList.remove("actual"));
+  p.classList.remove("oculto"); p.classList.add("nuevo","actual"); p.scrollIntoView({block:"nearest"});
+}
+function letraSol(){
+  const s = $(".piz-sol"); if(s.hidden) return; let f = Math.min(40, Math.max(19, innerWidth/42));
+  do s.style.fontSize = f+"px"; while((s.scrollHeight > s.clientHeight+1 || s.scrollWidth > s.clientWidth+1) && (f -= 1) >= (innerWidth < 700 ? 13 : 15));
+}
 const salvar = () => guarda("piz:"+location.pathname+":"+o.id, trazos);
 function deshacer(){ if(trazos.length) trazos.pop(); else if(rehacer.length) trazos = rehacer; rehacer = []; pinta(); salvar(); estado(); }
 function limpiar(){ if(!trazos.length) return; rehacer = trazos; trazos = []; pinta(); salvar(); }   // «Deshacer» lo recupera
@@ -116,15 +133,17 @@ function estado(){
   a("goma").classList.toggle("on", goma); a("cuad").classList.toggle("on", cuad);
   a("deshacer").disabled = !trazos.length && !rehacer.length; a("limpiar").disabled = !trazos.length;
   a("ant").hidden = a("sig").hidden = !o.ant && !o.sig; a("ant").disabled = !o.ant; a("sig").disabled = !o.sig; a("corregir").hidden = !o.corregir;
+  const q = o.sol ? faltan().length : 0; a("paso").hidden = !o.sol; a("paso").disabled = !q; a("paso").textContent = q || !o.sol ? "Siguiente paso" : "Resuelto";
   $(".piz-zona").classList.toggle("cuad", cuad); cv.style.cursor = goma ? "cell" : "crosshair";
 }
 function cerrar(){ P.abierta = false; caja.hidden = true; document.documentElement.classList.remove("con-pizarra"); }
 P.abrir = function(op){
   if(!caja) crear();
   o = op; trazos = lee("piz:"+location.pathname+":"+o.id, []); rehacer = [];
-  $(".piz-tit").textContent = o.tit || ""; $(".piz-enun").innerHTML = o.enun;
+  $(".piz-tit").textContent = o.tit || ""; $(".piz-enun").innerHTML = o.enun; $(".piz-sol").innerHTML = o.sol || ""; $(".piz-sol").hidden = true;
   caja.style.setProperty("--letra", letra);
   P.abierta = true; caja.hidden = false; document.documentElement.classList.add("con-pizarra");
   medir(); estado();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(letraSol);
 };
 })();

@@ -4,7 +4,7 @@
 (function(){
 const R = String.raw, A = window.ALG || {sis:()=>"",division:()=>"",ruffini:()=>"",moviles:()=>"",tabla:()=>"",rectas:()=>""}, S = A.sis;
 TEMA.registrar({
-  num: "R", pref: "R", seccion: "Repaso para el control", titulo: "Repaso para el control",
+  num: "R", pref: "R", seccion: "Batería para el examen", titulo: "Batería para el examen",
   casa: [
     { nivel:"1. Sistemas de ecuaciones", enun:R`Resuelve:<br><b>a)</b> ${S("5x + 2y = 11","2x - 3y = 12")} $\qquad$ <b>b)</b> ${S(R`\dfrac{2(x + 1)}{3} - y = -3`,"3(x + 5 - y) + 3x = 12")}`,
       pasos:[R`<b>a)</b> La primera por 3 y la segunda por 2: ${S("15x + 6y = 33","4x - 6y = 24")}`, R`Sumo: $19x = 57 \;\Rightarrow\; x = 3$`, R`$15 + 2y = 11 \;\Rightarrow\; y = -2$`, R`<b>b)</b> Quito denominadores y paréntesis: ${S("2x - 3y = -11","6x - 3y = -3")}`, R`Resto la primera a la segunda: $4x = 8 \;\Rightarrow\; x = 2$`, R`$4 - 3y = -11 \;\Rightarrow\; y = 5$`],

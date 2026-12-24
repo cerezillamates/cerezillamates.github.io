@@ -4,7 +4,7 @@
 (function(){
 const R = String.raw, A = window.ALG || {sis:()=>""}, S = A.sis;
 TEMA.registrar({
-  num: "R", pref: "R", seccion: "Repaso para el control", titulo: "Repaso para el control",
+  num: "R", pref: "R", seccion: "Batería para el examen", titulo: "Batería para el examen",
   casa: [
     { nivel:"1. Sistemas de ecuaciones", enun:R`Resuelve:<br><b>a)</b> Por sustitución: ${S("x + 2y = 5","4x - 3y = -2")} $\qquad$ <b>b)</b> Por reducción: ${S("2x + 3y = 13","4x - 2y = 2")}`,
       pasos:[R`<b>a)</b> Despejo: $x = 5 - 2y$`, R`$4(5 - 2y) - 3y = -2 \;\Rightarrow\; 20 - 11y = -2 \;\Rightarrow\; y = 2$`, R`$x = 5 - 2 \cdot 2 = 1$`, R`<b>b)</b> La primera por $-2$: $\;-4x - 6y = -26$`, R`Sumo con la segunda: $-8y = -24 \;\Rightarrow\; y = 3$`, R`$2x + 9 = 13 \;\Rightarrow\; x = 2$`],

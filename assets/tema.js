@@ -302,7 +302,7 @@ const qs = new URLSearchParams(location.search);
 let AP = (qs.get("ap") || "1").replace(/[^0-9.]/g, "") || "1";
 (function(){ const L = (TEMA.info && TEMA.info.apartados) || [];
   if(!L.some(a=>String(a.num)===AP) && L.some(a=>String(a.num)===AP+".1")) AP = AP + ".1"; })();
-const MODO = ["proyectar","estudiar","clase","casa"].includes(qs.get("modo")) ? qs.get("modo") : (window.PAGINA || "estudiar");
+const MODO = ["proyectar","estudiar","clase","casa","sesion"].includes(qs.get("modo")) ? qs.get("modo") : (window.PAGINA || "estudiar");
 TEMA.registrar = function(ap){ TEMA.ap = ap; ponerFichas(ap); arrancar(); };
 function cargar(){
   const s = document.createElement("script");
@@ -456,7 +456,8 @@ function arrancar(){
   ap._pre = esNum ? `${ap.num}.` : (ap.pref ? `${ap.pref}.` : "");
   ap._numSpan = esNum ? `<span class="num">${ap.num}</span> ` : "";
   document.title = `${ap._nt} · ${TEMA.info.curso}`;
-  if(MODO === "proyectar") proyectar(ap);
+  if(MODO === "sesion"){ sesionDe(ap); proyectar(ap); }
+  else if(MODO === "proyectar") proyectar(ap);
   else if(MODO === "clase") clase(ap);
   else if(MODO === "casa") casa(ap);
   else estudiar(ap);
@@ -471,7 +472,7 @@ function estudiar(ap){
     <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${TEMA.info.tema}</a></nav>
     <div class="kicker">Apuntes · ${ap._ap}</div>
     <h1>${ap._nt}</h1>
-    <div class="est-cab"><a class="btn main" href="${url("proyectar")}">Proyectar en clase</a><button class="btn" onclick="print()">Imprimir</button>
+    <div class="est-cab">${sesionesAp().length ? sesionesAp().map(z=>`<a class="btn main" href="${urlSesion(z)}">Sesión ${TEMA.info.sesiones.indexOf(z)+1}</a>`).join("") : `<a class="btn main" href="${url("proyectar")}">Proyectar en clase</a>`}<button class="btn" onclick="print()">Imprimir</button>
       <details class="ind" ${innerWidth>700?"open":""}><summary>Índice del apartado</summary><div class="indice">${secs.map((l,i)=>`<a href="#s${i+1}">${tx(l.titulo)}</a>`).join("")}</div></details></div>
   </div></header><div class="wrap">`;
   if(portada) h += `<section class="est-sec">${portada.cuerpo.map(b=>bloque(b,"estudiar")).join("")}</section>`;
@@ -499,14 +500,54 @@ function estudiar(ap){
   if(location.hash.length > 1){ const d = document.getElementById(location.hash.slice(1)); if(d) setTimeout(()=>d.scrollIntoView(), 50); }
 }
 
+/* ===================== SESIONES =====================
+   info.sesiones: la ficha y, al darle la vuelta, sus ejercicios; luego los de clase, todos seguidos, y las actividades.
+   Al pinchar un ejercicio se abre en la pizarra y los pasos salen uno a uno.
+   apuntes.html?ap=N&modo=sesion&s=K es la sesión K del apartado (1, 2…); con ap=20, la batería para el examen. */
+const SES = +qs.get("s") || 1;
+const sesionesAp = () => (TEMA.info.sesiones||[]).filter(x=>String(x.ap)===AP);
+const urlSesion = z => `apuntes.html?ap=${z.ap}&modo=sesion&s=${TEMA.info.sesiones.filter(x=>x.ap===z.ap).indexOf(z)+1}`;
+function sesionDe(ap){
+  const T = TEMA.info.sesiones, lam = [], pre = ap._pre;
+  /* lista de ejercicios para pinchar; cls: "detras" (de la ficha) o "clase" */
+  const lista = (E, id, cls) => { const abre = k => TEMA.pizarra.abrir({id:`${AP}-${id}${k}`, tit:E[k].tit, enun:tx(E[k].enun),
+      sol:`<ol class="pasos lineal">${pasosHTML(E[k].pasos, true)}</ol>${resultado(E[k], " oculto")}`,
+      ant: k ? ()=>abre(k-1) : null, sig: k<E.length-1 ? ()=>abre(k+1) : null});
+    return {html:`<ol class="se-l ${cls}">${E.map((e,k)=>`<li role="button" tabindex="0" data-e="${k}"><b>${e.n}</b><div>${tx(e.enun)}</div></li>`).join("")}</ol>`, abre}; };
+  const deClase = k => Object.assign({}, ap.clase[k-1], {n:pre+k, tit:`Ejercicio ${pre}${k}`});
+  if(ap.num === "R"){
+    const E = ap.casa.map((e,k)=>Object.assign({}, e, {n:`${k+1}`, tit:`Batería para el examen · Ejercicio ${k+1} de ${ap.casa.length}`})), G = [];
+    E.forEach(e=>{ const u = G[G.length-1]; if(u && u[0].nivel===e.nivel && u.length<4) u.push(e); else G.push([e]); });
+    G.forEach((g,j)=>{ const q = lista(g, "b"+j+"-", "clase"); lam.push({titulo:g[0].nivel.replace(/^\d+\.\s*/,""), ejs:q, cuerpo:[{html:q.html}]}); });
+    ap._ses = {tit:"Batería para el examen"};
+  } else {
+    const z = sesionesAp()[SES-1] || sesionesAp()[0]; if(!z) return;
+    const n = T.indexOf(z), [f,e,a] = z.orden.split("|").map(x=>x.trim().split(/\s+/)), grupos = [];
+    const ejemplos = l => { const L = [], mira = b => { if(!b || typeof b!=="object") return; if(b.ej && (b.ej.pasos||[]).length) L.push(b.ej); if(b.cols) b.cols.flat().forEach(mira); }; l.cuerpo.forEach(mira);
+      return L.map(x=>Object.assign({}, x, {enun: !x.enun ? x.etq : /^\s*(\$[^$]*\$\s*)+$/.test(x.enun) ? `${/=/.test(x.enun) ? "Resuelve:" : "Calcula:"} ${x.enun}` : x.enun})); };
+    f.forEach(o=>{ const k = +o.slice(1); if(o[0]==="F") grupos.push({f:ap.fichas[k-1], E:[]}); else grupos[grupos.length-1].E.push(...(o[0]==="E" ? [deClase(k)] : ejemplos(ap.laminas[k]))); });
+    grupos.forEach((g,j)=>{
+      const q = g.E.length && lista(g.E.map((x,k)=>Object.assign({}, x, {n:k+1, tit:`${g.f.t} · Ejercicio ${k+1}`})), `s${SES}f${j}-`, "detras");
+      lam.push({titulo:`Sesión ${n+1}. ${z.titulo}`, cara:"delante", cuerpo:[{ficha:g.f}]});
+      if(q) lam.push({titulo:g.f.t, cara:"detras", ejs:q, cuerpo:[{html:q.html}]});
+    });
+    const c = lista(e.map(o=>deClase(+o.slice(1))), "c", "clase");
+    lam.push({titulo:"En clase", ejs:c, cuerpo:[{html:c.html}]});
+    if(a && window.RETO) lam.push({titulo:"Actividades", retos:a.map(o=>+o.slice(1)), cuerpo:[{html:'<div id="retos"></div>'}]});
+    ap._ses = {tit:`Sesión ${n+1}. ${z.titulo}`, sig:T[n+1], n:n+1};
+  }
+  ap.laminas = lam;
+  document.title = `${ap._ses.tit} · ${TEMA.info.curso}`;
+}
+
 /* ===================== MODO PROYECTAR ===================== */
 function proyectar(ap){
   document.body.className = "proy";
   const L = ap.laminas.filter(l=>!l.soloEstudio);
   let i = Math.min(Math.max(parseInt(location.hash.slice(1)||"1",10)-1,0), L.length-1);
   document.body.innerHTML = `<div class="proy-app">
-    <header class="proy-cab"><div class="linea"><a href="${url("estudiar")}" title="Salir del modo proyectar">${ic("x")}</a>
-      <span>${TEMA.info.curso} · ${ap._nt}</span><span class="sp"></span><span id="cont" class="cont"></span></div>
+    <header class="proy-cab"><div class="linea"><a href="${ap._ses ? "./" : url("estudiar")}" title="${ap._ses ? "Volver al tema" : "Salir del modo proyectar"}">${ic("x")}</a>
+      <span>${TEMA.info.curso} · ${ap._ses ? `${TEMA.info.tema} · ${ap._ses.tit}` : ap._nt}</span><span class="sp"></span><span id="cont" class="cont"></span></div>
       <h2 id="tit"></h2><div class="barra"><i id="bar"></i></div></header>
     <div class="lamina-zona" id="zona"><div class="lamina" id="lam"></div></div>
     <div class="proy-bot">
@@ -535,6 +576,8 @@ function proyectar(ap){
     const cl = l.portada ? "" : claveDe(l, sep.notas);
     if(cl) $("lam").insertAdjacentHTML("beforeend", claveHTML(cl, true));
     prepArcos($("lam"), true); callar();
+    if(l.retos) RETO.sesion(location.pathname.split("/").slice(-3)[0], location.pathname.split("/").slice(-2)[0], ap.num, l.retos, $("retos"));
+    if(l.cara || l.ejs) preparaSesion(l);
     $("lam").querySelectorAll(".paso").forEach(p=>p.classList.add("oculto"));
     $("zona").scrollTop = 0;
     ajustar();
@@ -543,6 +586,15 @@ function proyectar(ap){
     $("ant").disabled = i===0;
     history.replaceState(null,"","#"+(i+1));
     actualizar();
+  }
+  /* sesiones: la ficha se da la vuelta al pincharla y cada ejercicio se abre en la pizarra */
+  let caraAntes = "";
+  function preparaSesion(l){
+    const lam = $("lam"), gira = l.cara && caraAntes && l.cara!==caraAntes && L[i+(l.cara==="detras"?-1:1)]; caraAntes = l.cara || "";
+    lam.classList.remove("gira"); if(gira) requestAnimationFrame(()=>{ lam.classList.add("gira"); lam.onanimationend = ()=>{ lam.classList.remove("gira"); ajustar(); }; });   // la letra se mide sin el giro
+    if(l.cara==="delante" && L[i+1] && L[i+1].cara==="detras"){ const c = lam.querySelector(".ficha"); c.classList.add("se-gira"); c.insertAdjacentHTML("beforeend",'<button type="button" class="se-v">Ejercicios</button>'); c.onclick = ()=>sig(); }
+    if(l.cara==="detras"){ lam.insertAdjacentHTML("beforeend",'<button type="button" class="se-v fuera">Ver la ficha</button>'); lam.querySelector(".se-v").onclick = ant; }
+    if(l.ejs) lam.querySelectorAll("[data-e]").forEach(x=>{ const abre = ()=>l.ejs.abre(+x.dataset.e); x.onclick = abre; x.onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); abre(); } }; });
   }
   // Ajuste automático: reduce la letra hasta que la pantalla quepa sin scroll
   // (los pasos ocultos ya ocupan su sitio, así que no salta al mostrarlos).
@@ -555,7 +607,7 @@ function proyectar(ap){
   if(window.ResizeObserver) new ResizeObserver(()=>ajustar()).observe(document.getElementById("zona")); else addEventListener("resize", ajustar);
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(ajustar); if(document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", ajustar); } setTimeout(ajustar, 800);
   // al terminar: ejercicios de clase o, si el tema no los tiene, el destino que indique info.final (p. ej. un buscador)
-  const fin = ap.clase ? {t:"Ejercicios de clase", u:url("clase")} : (TEMA.info.final ? {t:TEMA.info.final.t, u:TEMA.info.final.url} : null);
+  const fin = ap._ses ? (ap._ses.sig ? {t:`Sesión ${ap._ses.n+1}`, u:urlSesion(ap._ses.sig)} : ap._ses.n ? {t:"Batería para el examen", u:"apuntes.html?ap=20&modo=sesion"} : {t:"Volver al tema", u:"./"}) : ap.clase ? {t:"Ejercicios de clase", u:url("clase")} : (TEMA.info.final ? {t:TEMA.info.final.t, u:TEMA.info.final.url} : null);
   function actualizar(){
     const n = pasosOcultos().length;
     $("paso").style.display = $("lam").querySelector(".paso") ? "" : "none";
@@ -580,11 +632,11 @@ function proyectar(ap){
   $("sig").onclick = sig; $("ant").onclick = ant; $("paso").onclick = verPaso;
   $("fs").onclick = pantallaCompleta;
   // pizarra: el enunciado del ejemplo de la pantalla; si no hay, el título
-  const abrirPizarra = () => { const l = L[i], es = []; const busca = b => { if(b.ej && b.ej.enun) es.push(b.ej.enun); if(b.cols) b.cols.forEach(c=>[].concat(c).forEach(busca)); }; l.cuerpo.forEach(busca);
+  const abrirPizarra = () => { const l = L[i], es = []; if(l.ejs) return l.ejs.abre(0); const busca = b => { if(b.ej && b.ej.enun) es.push(b.ej.enun); if(b.cols) b.cols.forEach(c=>[].concat(c).forEach(busca)); }; l.cuerpo.forEach(busca);
     TEMA.pizarra.abrir({id:`${AP}-l${i}`, tit:`${TEMA.info.curso} · ${ap._nt}`, enun: es.length ? es.map(tx).join("<hr>") : `<b>${l.portada ? ap.titulo : tx(l.titulo)}</b>`}); };
   $("piz").onclick = abrirPizarra;
   document.addEventListener("keydown", e=>{
-    if(TEMA.pizarra.abierta || e.target.closest("input,textarea")) return;
+    if(TEMA.pizarra.abierta || e.target.closest("input,textarea,.rt-ses")) return;
     if(e.key==="w"||e.key==="W"){ abrirPizarra(); return; }
     if(!$("velo").hidden){ $("velo").hidden = true; return; }
     if(e.key==="Escape" && !menuP.hidden){ menuP.hidden = true; return; }
@@ -614,7 +666,12 @@ function proyectar(ap){
 
 /* ---------- Camino de cada sesión: explicación → clase → casa ---------- */
 function camino(ap, aqui){
-  const sig = siguienteAp();
+  const sig = siguienteAp(), ses = sesionesAp();
+  if(ses.length) return `<nav class="camino" aria-label="Sesiones de este apartado">
+    ${ses.map(z=>`<a class="cam-p" href="${urlSesion(z)}"><b>Sesión ${TEMA.info.sesiones.indexOf(z)+1}</b><small>${z.titulo}</small></a>`).join("")}
+    <a class="cam-p ${aqui==="casa"?"aqui":""}" href="${url("casa")}"><b>Tareas para casa</b><small>${ap.casa.length} ejercicios con soluciones</small></a>
+  </nav>
+  <div class="cam-pie"><a class="btn" href="./">Volver al tema</a>${sig?`<a class="btn main" href="apuntes.html?ap=${sig.num}">Apartado ${sig.num}: ${sig.titulo}</a>`:""}</div>`;
   const paso = (k, t, href, d) => `<a class="cam-p ${aqui===k?"aqui":""}" href="${href}"><b>${t}</b><small>${d}</small></a>`;
   return `<nav class="camino" aria-label="Pasos de la sesión">
     ${paso("estudiar","1. Explicación",url("estudiar"),"Apuntes del apartado")}
@@ -778,7 +835,7 @@ function casa(ap){
   const NIV = [["Básico","Ejercicios básicos"],["Consolidación","Para consolidar"],["Problema","Problemas"],["Para pensar","Para pensar más"]];
   let h = `<header class="hero"><div class="wrap">
     <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${TEMA.info.tema}</a></nav>
-    <div class="kicker">${bat ? "Trabajo final" : rep ? "Repaso para el control" : "Tareas para casa · "+ap._ap}</div>
+    <div class="kicker">${bat ? "Trabajo final" : rep ? ap.titulo : "Tareas para casa · "+ap._ap}</div>
     <h1>${bat ? `Batería: ${E.length} ejercicios para preparar el trabajo` : rep ? `Los ${E.length} ejercicios de repaso` : ap._nt}</h1>
     <p class="lead">${bat ? "Van en el orden del trabajo: preparar, limpiar, tabla, gráficos, medidas y conclusiones. " : rep ? "De aquí salen los ejercicios del control: hazlos todos. " : ""}Hazlos en tu cuaderno y después comprueba. Si te atascas, abre la solución <b>paso a paso</b>: mira solo el primer paso e intenta seguir tú.</p>
     <div class="est-cab"><a class="btn main" href="${url("estudiar")}">Repasar la explicación</a>${ap.fichas.length?`<button class="btn" id="ficha">Ficha de resumen</button>`:""}<button class="btn" onclick="print()">Imprimir</button></div>

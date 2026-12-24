@@ -9,5 +9,17 @@ TEMA.info = {
     {num:2, corto:"Monomios", titulo:"Monomios", desc:"Coeficiente, parte literal y grado. Operaciones.", listo:true},
     {num:3, corto:"Polinomios", titulo:"Polinomios", desc:"Grado, valor numérico, suma, resta y producto.", listo:true},
     {num:4, corto:"Identidades", titulo:"Identidades notables y factor común", desc:"Cuadrado de una suma y de una resta, suma por diferencia, factor común y simplificar.", listo:true}
+  ],
+  /* Sesiones de clase: fichas | en clase | actividades. F = ficha (fichas.js) y detrás de ella, los ejercicios que le siguen:
+     L = los ejemplos de esa pantalla de la explicación, E = ejercicio de clase. A = actividad (assets/v2/retos-banco.js) */
+  sesiones: [
+    {ap:1, titulo:"Del español al álgebra", orden:"F1 L1 L2 L3 | E1 E2 E4 | A1"},
+    {ap:1, titulo:"Valor numérico", orden:"F2 L4 L5 | E3 E5 E6 | A2 A3"},
+    {ap:2, titulo:"Sumar y restar monomios", orden:"F1 L1 L2 L3 | E1 E2 E3 | A1 A2"},
+    {ap:2, titulo:"Multiplicar y dividir monomios", orden:"F1 L4 L5 | E4 E5 E6 | A3"},
+    {ap:3, titulo:"Valor numérico, suma y resta", orden:"F1 L1 L2 L3 | E1 E2 | A1 A2"},
+    {ap:3, titulo:"Producto de polinomios", orden:"F1 L4 L5 L6 | E3 E4 E5 E6 | A3"},
+    {ap:4, titulo:"Identidades notables", orden:"F1 L1 L2 L3 | E1 E2 | A1 A2"},
+    {ap:4, titulo:"Factor común", orden:"F2 L4 L5 | E3 E4 E5 E6 | A3"}
   ]
 };
