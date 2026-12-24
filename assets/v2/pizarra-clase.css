@@ -85,3 +85,8 @@ html.con-pzc,html.con-pzc body{overflow:hidden}
 @media (max-aspect-ratio:1/1){.pzc-res .katex,.pzc-res .katex .katex-html{white-space:normal!important}.pzc-res .zz-w{padding:0 .4em;overflow-x:auto}.pzc-res .zz-w .tfr td,.pzc-res .zz-w .tfr th{padding-left:.3em!important;padding-right:.3em!important}}
 .pzc-res .dz-msgs{position:sticky;top:0;z-index:2}.pzc-res .dz-msg .katex{font-size:1.25em;color:inherit}
 @media (min-width:701px) and (max-width:1320px){.pzc-bot{gap:6px 8px;padding-left:1vw;padding-right:1vw}.pzc-g button{padding:0 .45em;min-width:40px}.pzc .pb{padding:.55em .7em;font-size:13.5px}.pzc .pb.paso-b{min-width:8.6em}}
+
+/* hoja perforada de cuadritos, también en la solución */
+.pzc-zona,.pzc-zona.cuad{background-color:#fff;background-image:radial-gradient(circle at 17px 60px,#8f897e 0 6.5px,#cfcabf 7px 8px,transparent 8.6px),linear-gradient(#d3e0f0 1px,transparent 1px),linear-gradient(90deg,#d3e0f0 1px,transparent 1px);background-size:34px 120px,24px 24px,24px 24px;background-repeat:repeat-y,repeat,repeat}
+.pzc-sol{background-color:#fff;background-image:radial-gradient(circle at 17px 60px,#8f897e 0 6.5px,#cfcabf 7px 8px,transparent 8.6px),linear-gradient(#d3e0f0 1px,transparent 1px),linear-gradient(90deg,#d3e0f0 1px,transparent 1px);background-size:34px 120px,24px 24px,24px 24px;background-repeat:repeat-y,repeat,repeat;padding-left:48px}
+@media print{.pzc-zona,.pzc-sol{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

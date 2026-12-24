@@ -30,7 +30,7 @@ function Graf(svg, o){
     const ex = (g.y0<=0 && g.y1>=0) ? 0 : g.y0, ey = (g.x0<=0 && g.x1>=0) ? 0 : g.x0;
     s += `<line class="eje" x1="${g.X(g.x0)}" x2="${g.X(g.x1)}" y1="${g.Y(ex)}" y2="${g.Y(ex)}"/>`;
     s += `<line class="eje" x1="${g.X(ey)}" x2="${g.X(ey)}" y1="${g.Y(g.y0)}" y2="${g.Y(g.y1)}"/>`;
-    for(let x=Math.ceil(g.x0/px)*px; x<=g.x1+1e-9; x+=px){ if(Math.abs(x-ey)<1e-9 && !op.cero) continue;
+    for(let x=Math.ceil(g.x0/px)*px; x<=g.x1+1e-9; x+=px){ if(Math.abs(x-ey)<1e-9 && !op.cero || (op.sinX||[]).some(v=>Math.abs(v-x)<1e-9)) continue;
       s += `<text class="marca-eje" x="${g.X(x)}" y="${g.Y(ex)+17}" text-anchor="middle">${fmt(x,3)}</text>`; }
     for(let y=Math.ceil(g.y0/py)*py; y<=g.y1+1e-9; y+=py){ if(Math.abs(y-ex)<1e-9 || (op.sinY||[]).some(v=>Math.abs(v-y)<1e-9)) continue;
       s += `<text class="marca-eje" x="${g.X(ey)-7}" y="${g.Y(y)+4}" text-anchor="end">${fmt(y,3)}</text>`; }
@@ -647,9 +647,9 @@ const ESTATICAS = {
     g.curva(x=>-0.6*(x-2)*(x-2)+2.6,0.2,3.8); g.recta(1,2.6,3,2.6,"salto"); g.punto(2,2.6); g.texto(2,2.6,"f′(a) = 0","etq","middle",0,-12); g.texto(0.7,1.4,"↗","etq","middle",0,0); g.texto(3.3,1.4,"↘","etq","middle",0,0); g.pinta(); },
   extSilla(svg){ const g = Graf(svg,{x:[-0.5,4.2],y:[-0.6,3.4],alto:200}).ejes({px:1,py:1});
     g.curva(x=>0.45*Math.pow(x-2,3)+1.5,0.4,3.75); g.recta(1,1.5,3,1.5,"salto"); g.punto(2,1.5); g.texto(2,1.5,"f′(a) = 0","etq","start",8,16); g.texto(0.9,1.4,"↗","etq","middle",0,0); g.texto(3.1,2.6,"↗","etq","middle",0,0); g.pinta(); },
-  tanPunto(svg){ const g = Graf(svg,{x:[-0.6,3.4],y:[-13,8],alto:220}).ejes({px:1,py:4});
+  tanPunto(svg){ const g = Graf(svg,{x:[-0.6,3.4],y:[-13,8],alto:220}).ejes({px:1,py:4,sinX:[1,2],sinY:[4]});
     const f=x=>x*x*x-9*x+2; g.curva(f,-0.5,3.25); g.recta(-0.3,1.8,2.15,-12.9,"tangente"); g.recta(1,0,1,-6,"guia"); g.punto(1,-6);
-    g.recta(1,-6,1.5,-6,"guia"); g.recta(1.5,-6,1.5,-9,"guia"); g.texto(1.5,-7.5,"m = f′(1) = −6","etq","start",6,0);
+    g.recta(1,-6,1.5,-6,"guia"); g.recta(1.5,-6,1.5,-9,"guia"); g.texto(1,-4.7,"m = f′(1) = −6","etq","start",10,0);
     g.texto(1,-6,"(1, −6)","etq","end",-10,18); g.texto(1,0,"a = 1","etq","middle",0,-8); g.texto(2.2,-11.5,"y = −6x","etq roja","start",4,0); g.pinta(); },
   curvConvexa(svg){ const g = Graf(svg,{x:[-0.3,4.2],y:[-0.3,3.2],alto:170}).ejes({px:1,py:1});
     const f=x=>0.5*(x-2)*(x-2)+1.1, d=x=>x-2; g.curva(f,0.1,3.9);

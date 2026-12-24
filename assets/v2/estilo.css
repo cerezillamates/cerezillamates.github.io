@@ -1523,7 +1523,13 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .pantalla-pie .pantalla-n{font-size:.85rem;color:var(--tinta-2)}
 body.por-pantallas .portada-pag{padding:14px 0 6px}
 body.por-pantallas .portada-pag h1{font-size:clamp(1.6rem,2.6vw,2.2rem)}
-body.por-pantallas .portada-pag .curso{font-size:1.15rem;margin-bottom:4px}
+/* el nombre del apartado, solo en el título; y un solo «siguiente», el de la ficha */
+body.por-pantallas .portada-pag .curso,body.por-pantallas nav.siguiente,body.por-pantallas .migas [aria-current],body.por-pantallas .migas .sep:has(+[aria-current]){display:none}
+/* una ficha que no cabe en la pantalla se reparte en dos columnas antes de encogerse */
+.tarjeta-tipo.en-dos:not(.con-volteo),.tarjeta-tipo.en-dos>.volteo>.frente{column-count:2;column-gap:22px}
+.tarjeta-tipo.en-dos:not(.con-volteo)>*,.tarjeta-tipo.en-dos>.volteo>.frente>*{break-inside:avoid;margin-top:0}
+.tarjeta-tipo.en-dos p:has(+.formula){break-after:avoid}.tarjeta-tipo.en-dos>:is(h3,.titulo-volteo){column-span:all}
+body.por-pantallas .pantalla-pie{margin-bottom:26px}
 body.por-pantallas .portada-pag .entrada{font-size:1rem;margin-top:6px}
 body.por-pantallas #teoria>h2{display:none}
 body.por-pantallas .cabeza-postit>.pinchado{margin-top:10px;padding:12px 16px 8px}
@@ -1532,13 +1538,12 @@ body.por-pantallas .hoja{max-width:none}
 body.por-pantallas .cuerpo>#teoria{max-width:min(96vw,1500px)}
 .vista-boton{margin-left:auto;font:600 .86rem var(--f-titulo);padding:4px 12px;border-radius:999px;border:1px dashed #9aa6c8;background:#fff;color:#2347c5;cursor:pointer}
 .vista-boton:hover{background:#eef2fc}
-/* fichas de cartulina: blanca, línea roja bajo el título y rayas azules; el color del borde dice de qué grupo es */
-body.por-pantallas #teoria>.tarjeta-tipo{position:relative;background-color:#fffefa;
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1.72rem,rgba(80,130,200,.22) 1.72rem,rgba(80,130,200,.22) 1.8rem);
-  background-position:0 .9rem;
+/* fichas A5 de cuadritos, con línea roja bajo el título; el color del borde dice de qué grupo es */
+body.por-pantallas #teoria>.tarjeta-tipo{position:relative;background-color:#fff;
+  background-image:linear-gradient(#dbe5f1 1px,transparent 1px),linear-gradient(90deg,#dbe5f1 1px,transparent 1px);background-size:22px 22px;
   border:1.5px solid var(--o);border-radius:10px;
   box-shadow:0 1px 0 #fff inset,0 10px 26px -12px rgba(40,40,60,.35),0 2px 4px rgba(40,40,60,.08)}
-body.por-pantallas #teoria>.tarjeta-tipo>h3,body.por-pantallas #teoria>.tarjeta-tipo>.titulo-volteo{border-bottom:2px solid rgba(214,60,60,.7);margin-left:-22px;margin-right:-22px;padding:0 22px 8px;margin-bottom:12px;background:#fffefa}
+body.por-pantallas #teoria>.tarjeta-tipo>h3,body.por-pantallas #teoria>.tarjeta-tipo>.titulo-volteo{border-bottom:2px solid rgba(214,60,60,.7);margin-left:-22px;margin-right:-22px;padding:0 22px 8px;margin-bottom:12px;background:#fff}
 body.por-pantallas #teoria>.tarjeta-tipo .recuadro,body.por-pantallas #teoria>.tarjeta-tipo .dt,body.por-pantallas #teoria>.tarjeta-tipo .dfl>span{box-shadow:0 1px 3px rgba(0,0,0,.06)}
 
 /* en las fichas, todo escrito a mano (como si lo hubieran escrito ellos); los ejercicios de la PAU, detrás, con letra de imprenta */
@@ -1553,6 +1558,7 @@ body.por-pantallas #teoria>.tarjeta-tipo .dorso{font-family:var(--f-texto)}
 body.por-pantallas #teoria>.tarjeta-tipo .voltea,body.por-pantallas #teoria>.tarjeta-tipo .boton{font-family:var(--f-titulo)}
 @media (max-width:760px){body.por-pantallas .tarjetas-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.por-pantallas .tarjetas-nav a,.vista-boton{flex:none;white-space:nowrap}}
 body.por-pantallas .tarjetas-nav a{padding:4px 11px;font-size:.86rem}
+body.por-pantallas .tarjetas-nav a:not(.ficha-selec){box-sizing:border-box;min-width:34px;text-align:center;font-weight:700}
 body.por-pantallas .cabeza-postit{align-items:center}
 body.por-pantallas #teoria{padding-top:0;margin-top:0}
 body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
@@ -1723,3 +1729,11 @@ body.con-tpau .tpau-enu-b .tpau-otro{display:none}
 .tpau-mas-pie{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .tpau-cartas.plegada>li:nth-child(n+13){display:none}
 .tpau-vermas{margin:8px 0 0}
+
+/* hoja perforada de cuadritos: la pizarra y la solución */
+.piz-lienzo{background-color:#fff;background-image:radial-gradient(circle at 17px 60px,#8f897e 0 6.5px,#cfcabf 7px 8px,transparent 8.6px),linear-gradient(#d3e0f0 1px,transparent 1px),linear-gradient(90deg,#d3e0f0 1px,transparent 1px);background-size:34px 120px,24px 24px,24px 24px;background-repeat:repeat-y,repeat,repeat}
+.piz-sol{background-color:#fff;background-image:radial-gradient(circle at 17px 60px,#8f897e 0 6.5px,#cfcabf 7px 8px,transparent 8.6px),linear-gradient(#d3e0f0 1px,transparent 1px),linear-gradient(90deg,#d3e0f0 1px,transparent 1px);background-size:34px 120px,24px 24px,24px 24px;background-repeat:repeat-y,repeat,repeat;background-attachment:local}
+.piz-sol,.piz-sol:not(.grande){padding-left:48px}
+.piz-sol .piz-sol-barra,.piz-sol:not(.grande) .piz-sol-barra{margin-left:-48px;padding-left:48px}
+.piz-sol :is(.mano,.hojaex){background:none!important;border:0;box-shadow:none;padding-left:0}
+@media (max-width:760px){.piz-lienzo,.piz-sol{background-size:24px 120px,24px 24px,24px 24px;background-position:-5px 0,0 0,0 0}.piz-sol,.piz-sol:not(.grande){padding-left:32px}.piz-sol .piz-sol-barra,.piz-sol:not(.grande) .piz-sol-barra{margin-left:-32px;padding-left:32px}}
