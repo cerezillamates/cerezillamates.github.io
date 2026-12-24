@@ -33,7 +33,7 @@ K.tema("1.º ESO", "1eso.html", "Estadística y probabilidad", "", [
  ["Con tabla", "Halla la media de goles por partido." + TABLA([["Goles",0,1,2,3,4],["Partidos",3,4,2,0,1]]), ["$$0 \\cdot 3 + 1 \\cdot 4 + 2 \\cdot 2 + 3 \\cdot 0 + 4 \\cdot 1 = 12$$","Partidos.$$3 + 4 + 2 + 0 + 1 = 10$$","$$12 : 10 = 1,2 \\text{ goles}$$"]]],
  o:[[1],[2],[3],[4]],
  c:[
- ["¿Cuántos alumnos han contestado? ¿Cuántos duermen 8 horas o más?", ["$$3 + 7 + 10 + 5 = 25$$","$$10 + 5 = 15$$"], G.bar([["6",3],["7",7],["8",10],["9",5]],2,"horas de sueño","alumnos")],
+ ["¿Cuántos alumnos han contestado? ¿Cuántos duermen 8 horas o más?", ["$$3 + 7 + 10 + 5 = 25$$","$$10 + 5 = 15$$"], G.bar([["6",3],["7",7],["8",10],["9",5]],1,"horas de sueño","alumnos")],
  ["Halla la media de estas notas:$$7 \\;\\; 5 \\;\\; 9 \\;\\; 6 \\;\\; 8$$", ["$$\\dfrac{7 + 5 + 9 + 6 + 8}{5} = \\dfrac{35}{5} = 7$$"]],
  ["Halla la mediana y la moda:$$12 \\;\\; 9 \\;\\; 15 \\;\\; 9 \\;\\; 11 \\;\\; 14 \\;\\; 10$$", ["Los ordeno.$$9, 9, 10, 11, 12, 14, 15$$","Mediana: <b>11</b>. Moda: <b>9</b>."]],
  ["En una encuesta, el 15 % elige música. ¿Cuántos grados tiene su sector?", ["$$0,15 \\cdot 360º = 54º$$"]],
@@ -57,7 +57,7 @@ K.tema("1.º ESO", "1eso.html", "Estadística y probabilidad", "", [
  ["Se elige al azar una letra de la palabra MATEMÁTICAS. ¿Qué probabilidad hay de que sea una A, con o sin tilde?", ["Tiene 11 letras y 3 son A.$$P(A) = \\dfrac{3}{11}$$"]],
  ["Se lanzan dos monedas. Escribe todos los resultados y halla la probabilidad de sacar dos caras.", ["$$E = \\{CC, CX, XC, XX\\}$$","$$P(\\text{dos caras}) = \\dfrac{1}{4}$$"]],
  ["En una clase hay 13 chicas y 12 chicos. Se elige a uno al azar. ¿Qué probabilidad hay de que sea chico? Da el resultado en porcentaje.", ["$$\\dfrac{12}{25} = 0,48$$El <b>48 %</b>."]],
- ["En una rifa hay 200 papeletas y yo tengo 5. ¿Qué probabilidad tengo de ganar el único premio? ¿Cuántas papeletas necesitaría para tener un 10 %?", ["$$P = " + S(5,200) + "$$","El 10 % de 200.$$200 : 10 = 20 \\text{ papeletas}$$"]],
+ ["En una rifa se han vendido 200 papeletas y yo tengo 5. El único premio se sortea entre las vendidas. ¿Qué probabilidad tengo de ganarlo? ¿Cuántas de las 200 tendría que tener para llegar al 10 %?", ["$$P = " + S(5,200) + "$$","El 10 % de 200.$$200 : 10 = 20 \\text{ papeletas}$$"]],
  ["Una urna tiene 4 bolas rojas y 6 azules. Otra tiene 3 rojas y 3 azules. Si quiero sacar roja, ¿qué urna elijo?", ["$$\\dfrac{4}{10} = 0,4 \\qquad \\dfrac{3}{6} = 0,5$$","La <b>segunda</b>, aunque tiene menos bolas rojas."]]]}
 ]);
 })();

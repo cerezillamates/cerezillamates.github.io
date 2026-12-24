@@ -44,7 +44,7 @@ K.tema("1.º ESO", "1eso.html", "Álgebra y ecuaciones", "", [
 {t:"Problemas con ecuaciones", d:"Del enunciado a la ecuación.",
  f:[
  ["Los pasos", "<ol><li>Digo <b>qué es</b> $x$.</li><li>Escribo lo demás con $x$.</li><li>Planteo la ecuación.</li><li>Resuelvo.</li><li>Contesto a <b>lo que preguntan</b> y compruebo.</li></ol><p>Un número más su triple suman 48:</p>$$x + 3x = 48$$$$4x = 48$$$$x = 12$$<p>El número es 12, porque $12 + 36 = 48$.</p>"],
- ["Escribir lo demás con x", TABLA([["Lo que dice","Lo que escribo"],["Dos números seguidos","$x$ y $x + 1$"],["Luis tiene 5 más que Ana ($x$)","$x + 5$"],["El largo es el doble del ancho ($x$)","$2x$"],["Entre dos suman 30","$x$ y $30 - x$"]]) + "<p>Conviene llamar $x$ a la cantidad <b>más pequeña</b>.</p><p class='tc-ojo'>La solución de la ecuación no siempre es la respuesta: vuelve a leer la pregunta.</p>"]],
+ ["Escribir lo demás con x", TABLA([["Lo que dice","Lo que escribo"],["Dos números seguidos","$x$ y $x + 1$"],["Ana tiene $x$ y Luis, 5 más: lo de Luis","$x + 5$"],["El ancho es $x$ y el largo, el doble: el largo","$2x$"],["Entre dos suman 30","$x$ y $30 - x$"]]) + "<p>Conviene llamar $x$ a la cantidad <b>más pequeña</b>.</p><p class='tc-ojo'>La solución de la ecuación no siempre es la respuesta: vuelve a leer la pregunta.</p>"]],
  e:[
  ["Números", "Si al doble de un número le resto 7, sale 15. ¿Qué número es?", ["Número: $x$.$$2x - 7 = 15$$","$$2x = 22$$$$x = 11$$","Compruebo.$$2 \\cdot 11 - 7 = 15$$"]],
  ["Reparto", "Entre Ana y Luis tienen 34 €. Luis tiene 6 € más que Ana. ¿Cuánto tiene cada uno?", ["Ana: $x$. Luis: $x + 6$.$$x + x + 6 = 34$$","$$2x = 28$$$$x = 14$$","Ana tiene <b>14 €</b> y Luis $14 + 6 = 20$, <b>20 €</b>."]],

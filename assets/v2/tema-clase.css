@@ -185,3 +185,4 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 @media (max-width:820px){.tc-formula{overflow-x:auto;overflow-y:hidden;padding:.12em 0}}
 .tc-figura{max-height:min(var(--rh,60vh),360px)}.tc-detras .tc-figura{max-height:10.5em}.pzc-graf .tc-figura{max-height:34vh}
 .pzc-pasos .tc-figura{display:block;width:min(100%,360px);max-height:none}
+.katex svg{max-width:none}.tc-cuatro .tc-figura[aria-label^="Ejes"] text[font-size="16"],.tc-detras .tc-figura[aria-label^="Ejes"] text[font-size="16"]{font-size:24px}

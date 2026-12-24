@@ -15,7 +15,7 @@ B(2,"Resuelve $5x - 8 = 27$",["$$5x = 35$$$$x = 7$$"],"Dos pasos",7,"","Primero 
 B(2,"Resuelve $x + 9 = 4$",["$$x = 4 - 9 = -5$$"],"Un paso",["$x = -5$","$x = 5$","$x = 13$"],"","Resta 9.");
 B(2,"Resuelve $6x + 1 = 2x + 21$",["$$6x - 2x = 21 - 1$$$$4x = 20$$$$x = 5$$"],"x en los dos lados",5,"","Pasa las x a un miembro.");
 B(2,"Resuelve $4 \\cdot (x - 3) = 20$",["$$4x - 12 = 20$$$$4x = 32$$$$x = 8$$"],"Paréntesis",8,"","Quita primero el paréntesis.");
-B(3,"El doble de un número menos 9 es 13. ¿Qué número es?",["$$2x - 9 = 13$$$$2x = 22$$$$x = 11$$"],"Números",11,"","Escribe la ecuación.");
+B(3,"Si al doble de un número le resto 9, sale 13. ¿Qué número es?",["$$2x - 9 = 13$$$$2x = 22$$$$x = 11$$"],"Números",11,"","Escribe la ecuación.");
 B(3,"Un número y su siguiente suman 51. ¿Cuál es el menor?",["$$x + x + 1 = 51$$$$2x = 50$$$$x = 25$$"],"Números",25,"","El siguiente es x + 1.");
 B(3,"En una granja hay 60 animales, entre ovejas y cabras. Hay el triple de ovejas que de cabras. ¿Cuántas ovejas hay?",["Cabras: $x$. Ovejas: $3x$.$$4x = 60$$$$x = 15$$","Ovejas: $3 \\cdot 15 = 45$."],"Reparto",45,"ovejas","Mira bien qué preguntan.");
 B(3,"El largo de un rectángulo mide 4 cm más que el ancho y el perímetro es 28 cm. ¿Cuánto mide el ancho?",["$$x + x + 4 + x + x + 4 = 28$$$$4x + 8 = 28$$$$4x = 20$$$$x = 5 \\text{ cm}$$"],"Geometría",5,"cm","Suma los cuatro lados.");

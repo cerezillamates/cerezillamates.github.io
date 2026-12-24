@@ -24,7 +24,7 @@ K.tema("1.º ESO", "1eso.html", "Números decimales", "", [
 {t:"Operaciones con decimales", d:"Sumar, restar, multiplicar y dividir, y la unidad seguida de ceros.",
  f:[
  ["Sumar y restar", "<p>Coloco las <b>comas en columna</b> y completo con ceros.</p>$$\\begin{array}{r} 15,30 \\\\ -\\;4,75 \\\\ \\hline 10,55 \\end{array}$$<p class='tc-ojo'>$8 - 2,6$ es $8,0 - 2,6 = 5,4$. No es 6,6.</p>"],
- ["Multiplicar", "<p>Multiplico sin mirar las comas y separo tantos decimales como tengan <b>entre los dos</b> factores.</p>$$2,4 \\cdot 0,15$$$$24 \\cdot 15 = 360$$<p>Uno tiene 1 decimal y el otro 2: separo 3.</p>$$2,4 \\cdot 0,15 = 0,360 = 0,36$$<p class='tc-ojo'>Multiplicar por un número menor que 1 da un resultado más pequeño.</p>"],
+ ["Multiplicar", "<p>Multiplico sin mirar las comas y separo tantos decimales como tengan <b>entre los dos</b> factores.</p>$$2,4 \\cdot 0,15$$$$24 \\cdot 15 = 360$$<p>Uno tiene 1 decimal y el otro 2: separo 3.</p>$$2,4 \\cdot 0,15 = 0,360 = 0,36$$<p class='tc-ojo'>Si multiplico un número positivo por otro entre 0 y 1, el resultado es más pequeño que el primero.</p>"],
  ["Dividir", "<p>Si el divisor tiene decimales, multiplico los dos por 10, 100... hasta que el <b>divisor</b> sea entero. El cociente no cambia.</p>$$7,5 : 0,25$$$$750 : 25 = 30$$<p>Si se divide un decimal entre un entero, pongo la coma en el cociente al bajar la primera cifra decimal:</p>$$9,6 : 4 = 2,4$$"],
  ["Por 10, 100, 1 000…", "<ul><li><b>Multiplicar</b>: la coma se mueve a la derecha tantos lugares como ceros.</li><li><b>Dividir</b>: a la izquierda.</li></ul>$$3,45 \\cdot 100 = 345$$$$3,45 : 10 = 0,345$$<p>Multiplicar por 0,1 es dividir entre 10.</p>$$52 \\cdot 0,1 = 5,2$$"]],
  e:[
