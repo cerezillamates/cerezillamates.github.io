@@ -15,7 +15,7 @@ B(3,"Calcula $(-48) : 6$",["Signos distintos: negativo.$$(-48) : 6 = -8$$"],"Div
 B(3,"Calcula "+K.tex("6-5*(-2)"),K.op("6-5*(-2)"),"Combinadas",16,"","Primero la multiplicación.");
 B(3,"Calcula "+K.tex("(4-9)*3+7"),K.op("(4-9)*3+7"),"Combinadas",["$-8$","$22$","$-50$"],"","Paréntesis, multiplicación y suma.");
 B(3,"Calcula "+K.tex("(-18) : (-3) - 4*2"),K.op("(-18) : (-3) - 4*2"),"Combinadas",["$-2$","$4$","$-14$"],"","Divisiones y multiplicaciones antes que restas.");
-B(4,"Por la mañana había $-6$ ºC y a mediodía 9 ºC. ¿Cuántos grados ha subido?",["$$9 - (-6) = 9 + 6 = 15$$"],"Diferencia",15,"grados","El mayor menos el menor.");
+B(4,"Por la mañana había $-6$ °C y a mediodía 9 °C. ¿Cuántos grados ha subido?",["$$9 - (-6) = 9 + 6 = 15$$"],"Diferencia",15,"grados","El mayor menos el menor.");
 B(4,"Un minero está a 40 m de profundidad y sube 5 m cada minuto. ¿Cuántos minutos tarda en llegar a la superficie?",["$$40 : 5 = 8$$"],"Se repite",8,"minutos","Tiene que subir 40 m.");
 B(4,"Tengo 35 €, compro 3 entradas de 14 € y mi hermana paga lo que falta. ¿Cuánto pone ella?",["$$35 - 3 \\cdot 14 = 35 - 42 = -7$$Faltan <b>7 €</b>."],"Dinero",7,"€","Calcula primero lo que cuestan las tres.");
 B(4,"En un juego empiezo con 0 puntos, gano 4, pierdo 9, gano 2 y pierdo 3. ¿Cuántos puntos tengo?",["$$4 - 9 + 2 - 3 = 6 - 12 = -6$$"],"Cambios seguidos",["$-6$","$6$","$-10$"],"","Ganar suma y perder resta.");

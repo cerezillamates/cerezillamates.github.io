@@ -61,4 +61,5 @@ K.tema("1.º ESO", "1eso.html", "Perímetros y áreas", "", [
  ["De una cartulina cuadrada de 20 cm de lado se recorta el círculo más grande posible. ¿Cuánta cartulina sobra? Redondea a las centésimas.", ["El radio es la mitad del lado: 10 cm.$$20^2 = 400 \\text{ cm}^2$$$$\\pi \\cdot 10^2 = 100 \\pi \\text{ cm}^2$$","$$400 - 100 \\pi \\approx 85,84 \\text{ cm}^2$$"], G.f([["p",[[0,0],[20,0],[20,20],[0,20]],{lados:["20 cm","","",""]}],["c",10,10,10,{f:"blanco",o:1}]],{alto:270})],
  ["Una pista tiene dos rectas de 100 m y dos curvas que son medias circunferencias de 30 m de radio. ¿Cuánto mide una vuelta? Redondea a las centésimas.", ["Las dos medias forman una circunferencia entera.$$2 \\cdot \\pi \\cdot 30 = 60 \\pi \\text{ m}$$","$$200 + 60 \\pi \\approx 388,50 \\text{ m}$$"]]]}
 ]);
+TEMA.num = 10;
 })();

@@ -83,4 +83,5 @@ K.tema("2.º ESO", "2eso.html", "Cuerpos geométricos", "", [
  ["Halla el volumen de una esfera de 6 cm de radio.", ["$$V = \\dfrac{4}{3} \\pi \\cdot 6^3 = \\dfrac{4 \\cdot 216}{3} \\pi = " + P(288,"cm^3") + "$$"]],
  ["Un cubo de 10 cm de arista está lleno de agua hasta arriba. Se vacía en un recipiente con forma de ortoedro de base 20 cm por 25 cm. ¿A qué altura llega el agua?", ["$$V = 10^3 = 1000 \\text{ cm}^3$$","$$20 \\cdot 25 \\cdot h = 1000$$$$h = \\dfrac{1000}{500} = 2 \\text{ cm}$$"]]]}
 ]);
+TEMA.num = 12;
 })();

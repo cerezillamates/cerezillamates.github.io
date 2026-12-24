@@ -3,7 +3,7 @@
 window.TEMA = window.TEMA || {};
 TEMA.info = {
   curso: "3.º ESO", cursoUrl: "3eso.html",
-  tema: "Polinomios", lineal: true,
+  num: 4, tema: "Polinomios", lineal: true,
   apartados: [
     {num:1, corto:"Polinomios", titulo:"Operaciones con polinomios", desc:"Suma, resta, producto y operaciones combinadas.", listo:true},
     {num:2, corto:"Identidades", titulo:"Identidades notables", desc:"Desarrollar y reconocer cuadrados y suma por diferencia.", listo:true},

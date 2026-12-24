@@ -10,7 +10,7 @@ B(1,"De 50 alumnos, 15 llevan gafas. ¿Cuál es la frecuencia relativa?",["$$\\d
 B(1,"De 80 personas, 36 leen a diario, 28 a veces y el resto nunca. ¿Cuántas no leen nunca?",["$$80 - 36 - 28 = 16$$"],"Completar",16,"personas","Todas las frecuencias suman 80.");
 B(2,"¿Cuántos alumnos hay en total?",["$$3 + 5 + 4 + 3 = 15$$"],"Barras",15,"alumnos","Suma las alturas de las barras.",g);
 B(2,"¿Cuántos alumnos tienen al menos 2 mascotas?",["Dos o tres.$$4 + 3 = 7$$"],"Barras",7,"alumnos","Al menos 2: 2 o más.",g);
-B(2,"El 20 % de los datos, ¿cuántos grados ocupa en un diagrama de sectores?",["$$0,2 \\cdot 360º = 72º$$"],"Sectores",72,"º","El círculo tiene 360º.");
+B(2,"El 20 % de los datos, ¿cuántos grados ocupa en un diagrama de sectores?",["$$0,2 \\cdot 360° = 72°$$"],"Sectores",72,"°","El círculo tiene 360°.");
 B(2,"Halla la media de 4, 9, 6 y 5.",["$$\\dfrac{4 + 9 + 6 + 5}{4} = \\dfrac{24}{4} = 6$$"],"Media",6,"","Suma y divide entre 4.");
 B(2,"Halla la mediana de 7, 3, 10, 4 y 8.",["$$3, 4, 7, 8, 10$$La del centro es 7."],"Mediana",7,"","Primero, ordena.");
 B(2,"Halla la mediana de 2, 6, 9 y 5.",["$$2, 5, 6, 9$$$$\\dfrac{5 + 6}{2} = 5,5$$"],"Mediana",5.5,"","Hay dos en el centro: haz la media.");

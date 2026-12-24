@@ -81,3 +81,4 @@ K.tema("1.º ESO", "1eso.html", "Divisibilidad: MCD y mcm", "Múltiplos y diviso
  ["Tres amigas van al mismo gimnasio cada 2, 3 y 4 días. Hoy han ido las tres. ¿Cuándo vuelven a coincidir?", ["Coincidir: <b>mcm</b>.", ...K.mcm(2,3,4), "Dentro de <b>12 días</b>."]]]}
 ]);
 })();
+window.TEMA.num = 1;   /* número del tema en el curso */

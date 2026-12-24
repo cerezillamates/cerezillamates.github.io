@@ -60,4 +60,5 @@ K.tema("1.º ESO", "1eso.html", "Álgebra y ecuaciones", "", [
  ["Marta tiene 12 años y su padre 40. ¿Dentro de cuántos años el padre tendrá el doble que Marta?", ["Dentro de $x$ años: Marta, $12 + x$; el padre, $40 + x$.$$40 + x = 2 \\cdot (12 + x)$$","$$40 + x = 24 + 2x$$$$40 - 24 = 2x - x$$$$x = 16$$","Dentro de <b>16 años</b>: 28 y 56."]],
  ["Tres hermanos se reparten 50 €. El segundo recibe el doble que el primero, y el tercero, 10 € más que el primero. ¿Cuánto recibe cada uno?", ["Primero: $x$. Segundo: $2x$. Tercero: $x + 10$.$$x + 2x + x + 10 = 50$$","$$4x = 40$$$$x = 10$$","Reciben <b>10 €</b>, <b>20 €</b> y <b>20 €</b>."]]]}
 ]);
+TEMA.num = 8;
 })();

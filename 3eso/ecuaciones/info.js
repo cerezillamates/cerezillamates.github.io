@@ -3,7 +3,7 @@
 window.TEMA = window.TEMA || {};
 TEMA.info = {
   curso: "3.º ESO", cursoUrl: "3eso.html",
-  tema: "Ecuaciones", lineal: true,
+  num: 5, tema: "Ecuaciones", lineal: true,
   apartados: [
     {num:1, corto:"Primer grado", titulo:"Ecuaciones de primer grado", desc:"Paréntesis, denominadores y ecuaciones factorizadas.", listo:true},
     {num:2, corto:"Segundo grado", titulo:"Ecuaciones de segundo grado", desc:"Incompletas, completas y discriminante.", listo:true},

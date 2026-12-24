@@ -61,4 +61,5 @@ K.tema("1.º ESO", "1eso.html", "Proporcionalidad y porcentajes", "", [
  ["Una camisa costaba 40 € y ahora cuesta 34 €. ¿Qué porcentaje la han rebajado?", ["$$40 - 34 = 6 \\text{ €}$$","Sobre el precio de antes.$$\\dfrac{6}{40} = 0,15$$El <b>15 %</b>."]],
  ["El 20 % de los socios de un club son 36 personas. ¿Cuántos socios tiene?", ["El 20 % es la quinta parte.$$36 \\cdot 5 = 180 \\text{ socios}$$"]]]}
 ]);
+TEMA.num = 7;
 })();

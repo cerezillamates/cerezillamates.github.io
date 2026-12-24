@@ -6,14 +6,14 @@ K.tema("1.º ESO", "1eso.html", "Números enteros", "", [
  f:[
  ["Positivos, negativos y cero", "<p>Los <b>números enteros</b> son los positivos, el cero y los negativos.</p>$$\\ldots, -3, -2, -1, 0, 1, 2, 3, \\ldots$$<p>Sirven para lo que está a los dos lados de un cero:</p><ul><li>5 grados bajo cero: $-5$</li><li>Segundo sótano: $-2$</li><li>Tengo 20 €: $+20$, o solo 20</li><li>Debo 20 €: $-20$</li></ul>", R(-5,5,1,[[-4,"−4"],[3,"3"]])],
  ["Valor absoluto y opuesto", "<p>El <b>valor absoluto</b> es la distancia al cero. Nunca es negativo.</p>$$|-4| = 4 \\qquad |4| = 4$$<p>El <b>opuesto</b> está a la misma distancia del cero, al otro lado.</p>$$\\text{El opuesto de } 4 \\text{ es } -4$$$$\\text{El opuesto de } -4 \\text{ es } 4$$<p class='tc-ojo'>El 0 es su propio opuesto.</p>", R(-5,5,1,[[-4,"−4"],[4,"4"]])],
- ["Ordenar", "<p>En la recta, es <b>mayor</b> el que está más a la <b>derecha</b>.</p>$$-4 < -1 < 0 < 3$$<ul><li>Cualquier positivo es mayor que cualquier negativo.</li><li>Entre dos negativos, es mayor el que está <b>más cerca</b> del cero.</li></ul><p class='tc-ojo'>$-1$ es mayor que $-4$: hace menos frío a −1 ºC que a −4 ºC.</p>", R(-5,5,1,[[-4,"−4"],[-1,"−1"],[3,"3"]])]],
+ ["Ordenar", "<p>En la recta, es <b>mayor</b> el que está más a la <b>derecha</b>.</p>$$-4 < -1 < 0 < 3$$<ul><li>Cualquier positivo es mayor que cualquier negativo.</li><li>Entre dos negativos, es mayor el que está <b>más cerca</b> del cero.</li></ul><p class='tc-ojo'>$-1$ es mayor que $-4$: hace menos frío a −1 °C que a −4 °C.</p>", R(-5,5,1,[[-4,"−4"],[-1,"−1"],[3,"3"]])]],
  e:[
  ["Escribir con enteros", ...I("Escribe el número entero:", [["El submarino está a 120 m de profundidad","$-120$"],["El avión vuela a 9 000 m de altura","$+9000$"],["Aparco en el tercer sótano","$-3$"],["No me queda dinero ni debo nada","$0$"]])],
  ["Valor absoluto y opuesto", ...I("Calcula:", [["$|-9|$","$|-9| = 9$"],["$|6|$","$|6| = 6$"],["El opuesto de $-7$","$7$"],["Los números con valor absoluto 5","Hay dos, a distancia 5 del cero: $5$ y $-5$"]])],
  ["Ordenar", "Ordena de menor a mayor:$$3 \\qquad -5 \\qquad 0 \\qquad -2 \\qquad 1$$", ["Los negativos primero. El más alejado del cero es el menor.$$-5 < -2$$","Después el 0 y los positivos.$$-5 < -2 < 0 < 1 < 3$$"], R(-5,5,1,[])]],
  o:[[1],[2],[3]],
  c:[
- I("Escribe el número entero:", [["Debo 15 €","$-15$"],["Estamos a 8 ºC bajo cero","$-8$"],["Subo 4 pisos desde la calle","$4$"]]),
+ I("Escribe el número entero:", [["Debo 15 €","$-15$"],["Estamos a 8 °C bajo cero","$-8$"],["Subo 4 pisos desde la calle","$4$"]]),
  I("Calcula:", [["$|-12|$","$|-12| = 12$"],["$|0|$","$|0| = 0$"],["$|+7|$","$|+7| = 7$"]]),
  I("Escribe el opuesto:", [["de $8$","$-8$"],["de $-11$","$11$"],["de $0$","$0$"]]),
  I("Escribe $<$ o $>$:", [["$-3 \\;\\square\\; -8$","$-3 > -8$: el $-3$ está más cerca del cero."],["$-6 \\;\\square\\; 2$","$-6 < 2$"],["$0 \\;\\square\\; -1$","$0 > -1$"]]),
@@ -56,21 +56,22 @@ K.tema("1.º ESO", "1eso.html", "Números enteros", "", [
  ["¿Qué número multiplicado por $-6$ da 54?", ["Divido.$$54 : (-6) = -9$$","Compruebo.$$(-9) \\cdot (-6) = 54$$"]]]},
 {t:"Problemas con números enteros", d:"Temperaturas, dinero, altura y profundidad.",
  f:[
- ["Traducir el enunciado", "<ul><li><b>Sube, gana, ingresa, avanza</b>: sumo.</li><li><b>Baja, pierde, gasta, retrocede</b>: resto.</li><li><b>Diferencia</b> entre dos valores: el mayor menos el menor.</li></ul><p>De $-4$ ºC a 11 ºC hay:</p>$$11 - (-4) = 11 + 4 = 15 \\text{ grados}$$<p class='tc-ojo'>Si hay valores a los dos lados del cero, la diferencia es mayor que cada uno de ellos.</p>", R(-6,12,1,[[-4,"−4"],[11,"11"]])],
+ ["Traducir el enunciado", "<ul><li><b>Sube, gana, ingresa, avanza</b>: sumo.</li><li><b>Baja, pierde, gasta, retrocede</b>: resto.</li><li><b>Diferencia</b> entre dos valores: el mayor menos el menor.</li></ul><p>De $-4$ °C a 11 °C hay:</p>$$11 - (-4) = 11 + 4 = 15 \\text{ grados}$$<p class='tc-ojo'>Si hay valores a los dos lados del cero, la diferencia es mayor que cada uno de ellos.</p>", R(-6,12,1,[[-4,"−4"],[11,"11"]])],
  ["Si algo se repite, multiplico", "<p>Un buzo sale de la superficie y baja 3 metros cada minuto. A los 5 minutos:</p>$$5 \\cdot (-3) = -15$$<p>Está a 15 m de profundidad.</p><ol><li>Escribo el punto de partida.</li><li>Escribo los cambios con su signo.</li><li>Opero.</li><li>Contesto con una frase y sin signo raro: «a 15 m de profundidad», no «a −15 m de profundidad».</li></ol>"]],
  e:[
- ["Temperatura", "A las 7:00 hay $-3$ ºC. Hasta mediodía sube 12 grados y por la noche baja 14. ¿Qué temperatura hay por la noche?", ["Parto de $-3$, sumo 12 y resto 14.$$-3 + 12 - 14$$","$$9 - 14 = -5$$Hay <b>5 grados bajo cero</b>."]],
+ ["Temperatura", "A las 7:00 hay $-3$ °C. Hasta mediodía sube 12 grados y por la noche baja 14. ¿Qué temperatura hay por la noche?", ["Parto de $-3$, sumo 12 y resto 14.$$-3 + 12 - 14$$","$$9 - 14 = -5$$Hay <b>5 grados bajo cero</b>."]],
  ["Diferencia", "Un pájaro vuela a 25 m sobre el mar y, justo debajo, un pez nada a 8 m de profundidad. ¿Qué distancia los separa?", ["El pájaro está a 25 y el pez a $-8$.$$25 - (-8) = 25 + 8 = 33$$Los separan <b>33 metros</b>."]],
  ["Cambios que se repiten", "Lola tiene 60 € en su hucha. Gasta 15 € cada semana durante 3 semanas y después le regalan 20 €. ¿Cuánto tiene?", ["Tres gastos de 15 €.$$60 - 3 \\cdot 15 + 20$$","$$60 - 45 + 20 = 35$$Tiene <b>35 €</b>."]]],
  o:[[1,2],[3]],
  c:[
  ["Un ascensor está en el segundo sótano y sube 7 plantas. ¿A qué planta llega?", ["$$-2 + 7 = 5$$A la <b>quinta planta</b>."]],
- ["En Moscú hay $-11$ ºC y en Málaga 14 ºC. ¿Cuántos grados de diferencia hay?", ["$$14 - (-11) = 14 + 11 = 25$$<b>25 grados</b>."]],
+ ["En Moscú hay $-11$ °C y en Málaga 14 °C. ¿Cuántos grados de diferencia hay?", ["$$14 - (-11) = 14 + 11 = 25$$<b>25 grados</b>."]],
  ["Tengo 18 € y debo 25 €. Si pago todo lo que puedo, ¿cómo me quedo?", ["$$18 - 25 = -7$$Todavía debo <b>7 €</b>."]],
- ["Una cámara frigorífica está a 6 ºC y baja 4 grados cada hora. ¿Qué temperatura marca a las 3 horas?", ["$$6 - 3 \\cdot 4 = 6 - 12 = -6$$Marca <b>−6 ºC</b>."]],
+ ["Una cámara frigorífica está a 6 °C y baja 4 grados cada hora. ¿Qué temperatura marca a las 3 horas?", ["$$6 - 3 \\cdot 4 = 6 - 12 = -6$$Marca <b>−6 °C</b>."]],
  ["El emperador Augusto nació en el año 63 a. C. y murió en el 14 d. C., un poco antes de su cumpleaños. No hubo año 0. ¿Con cuántos años murió?", ["Si hubiera año 0, habrían pasado:$$14 - (-63) = 77$$","Como no lo hubo, es uno menos: 76. Y aún no los había cumplido, así que murió con <b>75 años</b>."]],
  ["En un concurso se ganan 5 puntos por acierto y se pierden 3 por fallo. Marcos acierta 6 y falla 8. ¿Cuántos puntos tiene?", ["$$6 \\cdot 5 + 8 \\cdot (-3)$$","$$30 - 24 = 6$$Tiene <b>6 puntos</b>."]],
  ["Un submarino está a 90 m de profundidad. Sube 35 m y después baja 20 m. ¿A qué profundidad está?", ["$$-90 + 35 - 20$$","$$-55 - 20 = -75$$Está a <b>75 m de profundidad</b>."]],
- ["La temperatura ha pasado de 4 ºC a $-8$ ºC en 6 horas, bajando lo mismo cada hora. ¿Cuánto ha bajado cada hora?", ["Ha cambiado:$$-8 - 4 = -12$$","$$-12 : 6 = -2$$Ha bajado <b>2 grados</b> cada hora."]]]}
+ ["La temperatura ha pasado de 4 °C a $-8$ °C en 6 horas, bajando lo mismo cada hora. ¿Cuánto ha bajado cada hora?", ["Ha cambiado:$$-8 - 4 = -12$$","$$-12 : 6 = -2$$Ha bajado <b>2 grados</b> cada hora."]]]}
 ]);
+TEMA.num = 5;
 })();

@@ -59,6 +59,7 @@ G.ruleta = function(S){ var n = S.length, s = "", r = 110, c = 125; S.forEach(fu
 /* cuadrícula de -n a n con los números en los ejes, y encima los elementos E. ["v",p,q,{c}] es un vector */
 G.ejes = function(n, E, op){ var L = [], i; for(i = -n; i <= n; i++) if(i){ L.push(["l", [[i,-n],[i,n]], {w:.7,c:"gris"}], ["l", [[-n,i],[n,i]], {w:.7,c:"gris"}]); }
   L.push(["l", [[-n,0],[n,0]], {w:2.4}], ["l", [[0,-n],[0,n]], {w:2.4}]); for(i = -n; i <= n; i++) if(i){ L.push(["t", i, -.42, i < 0 ? "−" + -i : i, {z:16}], ["t", -.42, i, i < 0 ? "−" + -i : i, {z:16}]); }
+  L.push(["t", n - .15, .5, "X", {z:19}], ["t", .45, n - .1, "Y", {z:19}]);
   E.forEach(function(e){ if(e[0] !== "v"){ L.push(e); return; } var p = e[1], r = e[2], a = Math.atan2(r[1]-p[1], r[0]-p[0]), c = (e[3] || {}).c || "rojo", d = .45; function w(g){ return [r[0] - d*Math.cos(a+g), r[1] - d*Math.sin(a+g)]; } L.push(["l", [p, r], {c:c,w:3.2}], ["l", [w(.45), r, w(-.45)], {c:c,w:3.2}]); });
   op = op || {}; return f(L, {alto: op.alto || 420, mx: 30, alt: op.alt || "Ejes de coordenadas con la figura"}); };
 /* diagrama de barras: B = [["0",3],["1",5]...], paso de la escala y nombres de los ejes */

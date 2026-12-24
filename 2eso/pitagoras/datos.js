@@ -83,4 +83,5 @@ K.tema("2.º ESO", "2eso.html", "Pitágoras y semejanza", "", [
  ["Una rampa sube 45 cm en los primeros 3 m de suelo. Si sigue igual, ¿cuánto ha subido cuando se han recorrido 8 m de suelo?", ["$$\\dfrac{45}{3} = \\dfrac{x}{8}$$","$$x = \\dfrac{45 \\cdot 8}{3} = 120 \\text{ cm}$$Ha subido <b>1,20 m</b>."]],
  I("¿Verdadero o falso?", [["Dos cuadrados cualesquiera son semejantes.","<b>Verdadero</b>: ángulos rectos y lados proporcionales."],["Dos triángulos rectángulos cualesquiera son semejantes.","<b>Falso</b>: los otros ángulos pueden ser distintos."],["Dos triángulos con los tres ángulos iguales son semejantes.","<b>Verdadero</b>."]])]}
 ]);
+TEMA.num = 11;
 })();

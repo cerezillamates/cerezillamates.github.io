@@ -1,11 +1,11 @@
 /* Batería de 20 para el examen */
 (function(){
 var B = K.bat, P = G.pi, f = (a, b) => `$${K.fr(a,b)}$`;
-B(1,"¿Cuánto mide cada ángulo interior de un pentágono regular?",["$$\\dfrac{180º \\cdot 3}{5} = 108º$$"],"Polígonos",108,"º","Resta 2 al número de lados, multiplica por 180 y reparte entre los lados.");
-B(1,"Los ángulos de un polígono convexo suman 1 260º. ¿Cuántos lados tiene?",["$$1260 : 180 = 7 = n - 2$$$$n = 9$$"],"Polígonos",9,"lados","Divide entre 180 y suma 2.");
-B(1,"Un ángulo inscrito mide 37º. ¿Cuánto mide el central que abarca el mismo arco?",["$$2 \\cdot 37º = 74º$$"],"Circunferencia",74,"º","El inscrito es la mitad del central.");
+B(1,"¿Cuánto mide cada ángulo interior de un pentágono regular?",["$$\\dfrac{180° \\cdot 3}{5} = 108°$$"],"Polígonos",108,"°","Resta 2 al número de lados, multiplica por 180 y reparte entre los lados.");
+B(1,"Los ángulos de un polígono convexo suman 1 260°. ¿Cuántos lados tiene?",["$$1260 : 180 = 7 = n - 2$$$$n = 9$$"],"Polígonos",9,"lados","Divide entre 180 y suma 2.");
+B(1,"Un ángulo inscrito mide 37°. ¿Cuánto mide el central que abarca el mismo arco?",["$$2 \\cdot 37° = 74°$$"],"Circunferencia",74,"°","El inscrito es la mitad del central.");
 B(1,"Los puntos que equidistan de los extremos de un segmento forman…",["La <b>mediatriz</b>."],"Lugares",["Su mediatriz","Su bisectriz","Una circunferencia"],"","Perpendicular por el punto medio.");
-B(1,"$AB$ es un diámetro y $C$, otro punto de la circunferencia. Si el ángulo en $A$ mide 28º, ¿cuánto mide el de $B$?",["En $C$ hay un ángulo de 90º.$$180º - 90º - 28º = 62º$$"],"Circunferencia",62,"º","El ángulo en C abarca un diámetro.");
+B(1,"$AB$ es un diámetro y $C$, otro punto de la circunferencia. Si el ángulo en $A$ mide 28°, ¿cuánto mide el de $B$?",["En $C$ hay un ángulo de 90°.$$180° - 90° - 28° = 62°$$"],"Circunferencia",62,"°","El ángulo en C abarca un diámetro.");
 B(2,"Tres paralelas cortan a dos rectas. En una forman segmentos de 6 cm y 9 cm; en la otra, el primero mide 8 cm. ¿Cuánto mide el segundo?",["$$\\dfrac{6}{8} = \\dfrac{9}{x}$$$$x = \\dfrac{8 \\cdot 9}{6} = 12 \\text{ cm}$$"],"Tales",12,"cm","Escribe la proporción.");
 B(2,"¿Qué triángulo es semejante a uno de lados 6, 9 y 12 cm?",["$\\dfrac{4}{6} = \\dfrac{6}{9} = \\dfrac{8}{12} = \\dfrac{2}{3}$: el de <b>4, 6 y 8 cm</b>."],"Criterios",["4, 6 y 8 cm","5, 8 y 11 cm","12, 15 y 18 cm"],"","Los tres lados tienen que ser proporcionales.");
 B(2,"Dos figuras semejantes tienen 9 cm² y 144 cm² de área. ¿Cuál es la razón de semejanza de la pequeña a la grande?",["$$k^2 = \\dfrac{144}{9} = 16$$$$k = 4$$"],"Áreas",4,"","La razón de las áreas es $k^2$.");
@@ -17,8 +17,8 @@ B(3,"El lado de un rombo mide 17 cm y una diagonal 30 cm. ¿Cuál es su área?",
 B(3,"El área de un hexágono regular de 2 cm de lado es…",["$$a_p = \\sqrt{2^2 - 1^2} = \\sqrt{3} \\text{ cm}$$","$$A = \\dfrac{12 \\cdot \\sqrt{3}}{2} = 6\\sqrt{3} \\text{ cm}^2$$"],"Hexágono",["$6\\sqrt{3}$ cm²","$12\\sqrt{3}$ cm²","$12$ cm²"],"","Seis triángulos equiláteros.");
 B(3,"Un octógono regular tiene 5 cm de lado y 6 cm de apotema, aproximadamente. ¿Cuál es su área aproximada?",["$$A \\approx \\dfrac{8 \\cdot 5 \\cdot 6}{2} = 120 \\text{ cm}^2$$"],"Polígono regular",120,"cm²","Perímetro por apotema entre 2.");
 B(4,"El área de un círculo de 16 cm de diámetro es…",["Radio: 8 cm.$$A = \\pi \\cdot 8^2 = "+P(64,"cm^2")+"$$"],"Círculo",["$64 \\pi$ cm²","$16 \\pi$ cm²","$256 \\pi$ cm²"],"","Primero el radio.");
-B(4,"La longitud de un arco de 60º en una circunferencia de 9 cm de radio es…",["$$L = \\dfrac{2 \\pi \\cdot 9 \\cdot 60}{360} = "+P(3,"cm")+"$$"],"Arco",["$3 \\pi$ cm","$6 \\pi$ cm","$13,5 \\pi$ cm"],"","60º es la sexta parte.");
-B(4,"El área de un sector de 45º en un círculo de 4 cm de radio es…",["$$A = \\dfrac{\\pi \\cdot 16 \\cdot 45}{360} = "+P(2,"cm^2")+"$$"],"Sector",["$2 \\pi$ cm²","$\\pi$ cm²","$4 \\pi$ cm²"],"","45º es la octava parte.");
+B(4,"La longitud de un arco de 60° en una circunferencia de 9 cm de radio es…",["$$L = \\dfrac{2 \\pi \\cdot 9 \\cdot 60}{360} = "+P(3,"cm")+"$$"],"Arco",["$3 \\pi$ cm","$6 \\pi$ cm","$13,5 \\pi$ cm"],"","60° es la sexta parte.");
+B(4,"El área de un sector de 45° en un círculo de 4 cm de radio es…",["$$A = \\dfrac{\\pi \\cdot 16 \\cdot 45}{360} = "+P(2,"cm^2")+"$$"],"Sector",["$2 \\pi$ cm²","$\\pi$ cm²","$4 \\pi$ cm²"],"","45° es la octava parte.");
 B(4,"El área de una corona de radios 7 cm y 5 cm es…",["$$A = \\pi (49 - 25) = "+P(24,"cm^2")+"$$"],"Corona",["$24 \\pi$ cm²","$4 \\pi$ cm²","$12 \\pi$ cm²"],"","Resta las áreas, no los radios.");
-B(4,"Un arco de una circunferencia de 10 cm de radio mide $4 \\pi$ cm. ¿Cuántos grados abarca?",["$$\\dfrac{2 \\pi \\cdot 10 \\cdot n}{360} = 4 \\pi$$","$$n = \\dfrac{4 \\cdot 360}{20} = 72$$"],"Hallar el ángulo",72,"º","La circunferencia entera mide $20 \\pi$.");
+B(4,"Un arco de una circunferencia de 10 cm de radio mide $4 \\pi$ cm. ¿Cuántos grados abarca?",["$$\\dfrac{2 \\pi \\cdot 10 \\cdot n}{360} = 4 \\pi$$","$$n = \\dfrac{4 \\cdot 360}{20} = 72$$"],"Hallar el ángulo",72,"°","La circunferencia entera mide $20 \\pi$.");
 })();

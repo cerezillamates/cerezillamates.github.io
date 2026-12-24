@@ -20,7 +20,7 @@ function mate(t, bloque){
   catch(e){ (window.ERRORES = window.ERRORES || []).push(t + " → " + e.message); return "<code>" + esc(t) + "</code>"; }
 }
 function texto(h){
-  return h.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\d) (?=(ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ return '<div class="tc-formula">' + mate("\\displaystyle " + t, true) + "</div>"; })
+  return h.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\d) (?=([º°]C|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ return '<div class="tc-formula">' + mate("\\displaystyle " + t, true) + "</div>"; })
           .replace(/\$([^$]+?)\$([.,;:?!)»]*)/g, function(_, t, z){ return z ? '<span class="tc-nw">' + mate(t) + z + "</span>" : mate(t); });
 }
 /* ---------- gráficas ----------
@@ -199,7 +199,7 @@ var VUELVE = false;   /* se vuelve del reverso a la ficha: gira */
 function portada(){
   S = null; piz.cierra(); salida(true); document.body.classList.add("tc-ini"); document.body.classList.remove("tc-rep"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "";
   document.title = D.tema + " · " + D.curso + " · Mercedes Cerezo";
-  el(".tc-escena").innerHTML = '<div class="tc-portada"><nav class="tc-curso" aria-label="Estás en"><a href="../../index.html">Inicio</a> / <a href="../../' + D.pagina + '">' + D.curso + "</a></nav><h1>" + D.tema + '</h1><ol>' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
+  el(".tc-escena").innerHTML = '<div class="tc-portada"><nav class="tc-curso" aria-label="Estás en"><a href="../../index.html">Inicio</a> / <a href="../../' + D.pagina + '">' + D.curso + "</a>" + (D.num ? " / Tema " + D.num : "") + "</nav><h1>" + D.tema + '</h1><ol>' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
     return "<li><h2>" + A.t + "</h2><p>" + A.d + '</p><p class="tc-ir"><a href="#' + (a+1) + '-ficha-1">' + A.fichas.length + (A.fichas.length === 1 ? " ficha" : " fichas") + " con ejercicios</a><a href=\"#" + (a+1) + '-clase-1">' + A.clase.length + " ejercicios de clase</a></p></li>"; }).join("") +
     '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería para el examen</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p>' + (D.videos ? "<h2>Vídeos</h2><ul>" + D.videos.map(function(v){ return '<li class="tc-vid"><a href="' + v[1] + '" target="_blank" rel="noopener">' + v[0] + "</a></li>"; }).join("") + "</ul>" : "") + "</div>";
 }

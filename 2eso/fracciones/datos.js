@@ -77,3 +77,4 @@ K.tema("2.º ESO", "2eso.html", "Fracciones", "Operar con fracciones, también n
 var V = "https://www.youtube.com/watch?v=";
 TEMA.videos = [["Operaciones combinadas con fracciones (Susi Profe)", V+"LPU8VKaCZ8U"],["Fracción de una cantidad (Susi Profe)", V+"LcbJWMqiWl4"],["Problemas con fracciones (Susi Profe)", V+"2tIvQrO2gps"],["Consejos para resolver problemas (Profe Alex)", V+"ZBMUyM_dsx8"]];
 })();
+window.TEMA.num = 2;   /* número del tema en el curso */

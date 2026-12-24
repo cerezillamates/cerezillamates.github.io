@@ -13,7 +13,7 @@ B(2,"Calcula $(-60) : 5 \\cdot (-2)$",["De izquierda a derecha.$$-12 \\cdot (-2)
 op(2,"Combinadas","5-2*(-7)+(-9) : 3"); op(2,"Con paréntesis","(4-10)*2-3*(-5)"); op(2,"Con potencias","(-3)^2-4*5+(-1)^3","28","-10"); op(2,"Con corchetes","[8-2*(3-7)] : (-4)","4","-6");
 B(2,"Saca factor común: $-4 \\cdot 9 - 4 \\cdot 6$ es igual a…",["$$-4 \\cdot (9 + 6) = -4 \\cdot 15 = -60$$"],"Factor común",["$-4 \\cdot (9 + 6)$","$-4 \\cdot (9 - 6)$","$-8 \\cdot (9 + 6)$"],"","El factor que se repite es el $-4$.");
 op(2,"Con raíces","√81-(-5)*(-2)","1","19");
-B(3,"Una cámara está a $-18$ ºC. Se estropea y sube 4 grados cada hora. ¿Qué temperatura marca a las 6 horas?",["$$-18 + 6 \\cdot 4 = -18 + 24 = 6$$"],"Una expresión",6,"ºC","Escribe todo en una línea.");
+B(3,"Una cámara está a $-18$ °C. Se estropea y sube 4 grados cada hora. ¿Qué temperatura marca a las 6 horas?",["$$-18 + 6 \\cdot 4 = -18 + 24 = 6$$"],"Una expresión",6,"°C","Escribe todo en una línea.");
 B(3,"La media de tres temperaturas es $-2$. Dos de ellas son $-7$ y $3$. ¿Cuál es la tercera?",["Suman $3 \\cdot (-2) = -6$. Las dos conocidas suman $-7 + 3 = -4$.","$$-6 - (-4) = -2$$"],"Media",["$-2$","$-10$","$2$"],"","Calcula cuánto suman las tres.");
 B(3,"En un test de 30 preguntas, cada acierto vale 4 puntos y cada fallo resta 1. Pablo contesta todas y falla 9. ¿Cuántos puntos saca?",["Acierta $30 - 9 = 21$.","$$21 \\cdot 4 - 9 = 84 - 9 = 75$$"],"Una expresión",75,"puntos","Calcula antes los aciertos.");
 B(3,"Pienso un número, lo multiplico por $-4$, le sumo 6 y obtengo 26. ¿Qué número he pensado?",["Hacia atrás.$$26 - 6 = 20$$$$20 : (-4) = -5$$"],"Hacia atrás",["$-5$","$5$","$-8$"],"","Deshaz las operaciones en orden inverso.");

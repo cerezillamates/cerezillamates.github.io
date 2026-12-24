@@ -4,7 +4,7 @@ var T = TABLA, X = "$x$", Y = "$y$";
 function sg(v){ return v < 0 ? " - " + String(-v).replace(".", ",") : " + " + String(v).replace(".", ","); }
 function co(m){ return m === 1 ? "" : m === -1 ? "-" : String(m).replace(".", ","); }
 function par(a, b, c){ return function(x){ return a*x*x + b*x + c; }; }
-window.TEMA = { curso:"3.º ESO", pagina:"3eso.html", tema:"Funciones y gráficas",
+window.TEMA = { curso:"3.º ESO", pagina:"3eso.html", num:8, tema:"Funciones y gráficas",
 intro:"Estudiar una gráfica con todas sus características, trabajar con la ecuación de la recta y empezar con la función cuadrática.",
 apartados:[
 { t:"Estudio de una gráfica", d:"Dominio y recorrido, cortes, continuidad, crecimiento, extremos y periodicidad.", fichas:[

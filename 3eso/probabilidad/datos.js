@@ -81,4 +81,5 @@ K.tema("3.º ESO", "3eso.html", "Probabilidad", "", [
  ["De 50 coches de un taller, 20 son diésel. Tienen averiado el motor 8 diésel y 6 de los demás. ¿Es más probable la avería de motor en un diésel o en otro coche?", ["Diésel: $\\dfrac{8}{20} = 0,4$.","Los demás son 30: $\\dfrac{6}{30} = 0,2$. Es más probable en un <b>diésel</b>."]],
  I("Con la tabla de la ficha (chicas: 6 con gafas y 10 sin ellas; chicos: 4 y 12), halla:", [["$P(\\text{chico})$","$\\dfrac{16}{32} = \\dfrac{1}{2}$"],["$P(\\text{chico} / \\text{gafas})$","$\\dfrac{4}{10} = \\dfrac{2}{5}$"],["$P(\\text{sin gafas} / \\text{chico})$","$\\dfrac{12}{16} = \\dfrac{3}{4}$"]])]}
 ]);
+TEMA.num = 13;
 })();

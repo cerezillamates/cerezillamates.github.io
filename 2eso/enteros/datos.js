@@ -37,20 +37,21 @@ K.tema("2.º ESO", "2eso.html", "Números enteros", "", [
 {t:"Problemas", d:"Situaciones con varios pasos.",
  f:[
  ["Una sola expresión", "<p>Escribo todo el problema en <b>una línea</b> y después opero.</p><p>«Tengo 50 €, pago 4 meses de 18 € y me devuelven 12 €»:</p>$$50 - 4 \\cdot 18 + 12$$$$50 - 72 + 12 = -10$$<p>Me faltan 10 €: debo 10 €.</p><p class='tc-ojo'>El signo del resultado significa algo: hay que explicarlo en la frase final.</p>"],
- ["Ir hacia atrás", "<p>Si conozco el final y busco el principio, <b>deshago</b> los cambios con la operación contraria y en orden inverso.</p><p>«Ha bajado 9 grados, después ha subido 4 y marca $-3$ ºC»:</p>$$-3 - 4 + 9 = 2$$<p>Al principio marcaba 2 ºC. Compruebo:</p>$$2 - 9 + 4 = -3$$"]],
+ ["Ir hacia atrás", "<p>Si conozco el final y busco el principio, <b>deshago</b> los cambios con la operación contraria y en orden inverso.</p><p>«Ha bajado 9 grados, después ha subido 4 y marca $-3$ °C»:</p>$$-3 - 4 + 9 = 2$$<p>Al principio marcaba 2 °C. Compruebo:</p>$$2 - 9 + 4 = -3$$"]],
  e:[
  ["Una expresión", "Una sonda desciende en el mar 45 m cada minuto. Lleva 6 minutos bajando desde la superficie cuando asciende 80 m para evitar una roca. ¿A qué profundidad está?", ["$$6 \\cdot (-45) + 80$$","$$-270 + 80 = -190$$Está a <b>190 m de profundidad</b>."]],
- ["Media con negativos", "Las temperaturas mínimas de cinco días han sido $-4$, $-1$, $2$, $-5$ y $-2$ grados. ¿Cuál ha sido la mínima media?", ["Sumo todas.$$-4 - 1 + 2 - 5 - 2 = -10$$","Divido entre 5.$$-10 : 5 = -2$$La media es <b>−2 ºC</b>."]],
+ ["Media con negativos", "Las temperaturas mínimas de cinco días han sido $-4$, $-1$, $2$, $-5$ y $-2$ grados. ¿Cuál ha sido la mínima media?", ["Sumo todas.$$-4 - 1 + 2 - 5 - 2 = -10$$","Divido entre 5.$$-10 : 5 = -2$$La media es <b>−2 °C</b>."]],
  ["Hacia atrás", "Pienso un número, le resto 7, lo multiplico por $-3$ y obtengo 36. ¿Qué número he pensado?", ["Deshago la multiplicación.$$36 : (-3) = -12$$","Deshago la resta.$$-12 + 7 = -5$$","Compruebo.$$(-5 - 7) \\cdot (-3) = (-12) \\cdot (-3) = 36$$He pensado el <b>−5</b>."]]],
  o:[[1,2],[3]],
  c:[
  ["Un depósito tiene 200 litros. Pierde 15 litros cada hora y a la vez entran 6. ¿Cuántos litros tiene a las 8 horas?", ["Cada hora cambia:$$6 - 15 = -9$$","$$200 + 8 \\cdot (-9) = 200 - 72 = 128$$Tiene <b>128 litros</b>."]],
  ["Un examen tipo test tiene 20 preguntas: cada acierto suma 3 puntos, cada fallo resta 1 y en blanco no cuenta. Eva acierta 13, falla 5 y deja 2. ¿Cuántos puntos saca?", ["$$13 \\cdot 3 + 5 \\cdot (-1) + 2 \\cdot 0$$","$$39 - 5 = 34$$<b>34 puntos</b>."]],
  ["La cuenta de una empresa tiene $-1\\,200$ €. Recibe tres pagos de 850 € y paga una factura de 970 €. ¿Cuánto queda?", ["$$-1200 + 3 \\cdot 850 - 970$$","$$-1200 + 2550 - 970 = 380$$Quedan <b>380 €</b>."]],
- ["Un termómetro ha bajado 6 grados por la noche y ha subido 11 por la mañana. Ahora marca 3 ºC. ¿Cuánto marcaba al principio?", ["Voy hacia atrás.$$3 - 11 + 6 = -2$$Marcaba <b>−2 ºC</b>."]],
- ["La temperatura baja 6 grados por cada kilómetro que se asciende. Si al pie de una montaña hay 14 ºC, ¿qué temperatura hay 4 km más arriba?", ["$$14 - 4 \\cdot 6 = 14 - 24 = -10$$<b>−10 ºC</b>."]],
+ ["Un termómetro ha bajado 6 grados por la noche y ha subido 11 por la mañana. Ahora marca 3 °C. ¿Cuánto marcaba al principio?", ["Voy hacia atrás.$$3 - 11 + 6 = -2$$Marcaba <b>−2 °C</b>."]],
+ ["La temperatura baja 6 grados por cada kilómetro que se asciende. Si al pie de una montaña hay 14 °C, ¿qué temperatura hay 4 km más arriba?", ["$$14 - 4 \\cdot 6 = 14 - 24 = -10$$<b>−10 °C</b>."]],
  ["En una partida, Ana tiene $-15$ puntos y Luis tiene el triple de puntos que Ana. ¿Cuántos puntos los separan?", ["Luis:$$3 \\cdot (-15) = -45$$","$$-15 - (-45) = 30$$Los separan <b>30 puntos</b>, y gana Ana."]],
  ["La media de cuatro números es $-3$. Tres de ellos son 5, $-8$ y $-2$. ¿Cuál es el cuarto?", ["Los cuatro suman:$$4 \\cdot (-3) = -12$$","Los tres conocidos suman:$$5 - 8 - 2 = -5$$","$$-12 - (-5) = -7$$El cuarto es el <b>−7</b>."]],
  ["El producto de dos números enteros es $-12$ y su suma es 1. ¿Cuáles son?", ["Tienen signos distintos. Pruebo parejas que dan 12: 1 y 12, 2 y 6, 3 y 4.","$$4 \\cdot (-3) = -12 \\qquad 4 + (-3) = 1$$Son el <b>4</b> y el <b>−3</b>."]]]}
 ]);
+TEMA.num = 10;
 })();

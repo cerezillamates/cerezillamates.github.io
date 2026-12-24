@@ -62,4 +62,5 @@ K.tema("1.º ESO", "1eso.html", "Números decimales", "", [
  ["Una caja con 24 latas iguales pesa 9,2 kg. La caja vacía pesa 0,8 kg. ¿Cuántos gramos pesa cada lata?", ["$$9,2 - 0,8 = 8,4 \\text{ kg} = 8400 \\text{ g}$$","$$8400 : 24 = 350 \\text{ g}$$"]],
  ["Una entrada cuesta 7,50 €. Un bono de 10 entradas cuesta 62 €. ¿Cuánto se ahorra en cada entrada con el bono?", ["$$62 : 10 = 6,20 \\text{ €}$$","$$7,50 - 6,20 = 1,30 \\text{ €}$$"]]]}
 ]);
+TEMA.num = 6;
 })();

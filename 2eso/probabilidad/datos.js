@@ -12,7 +12,7 @@ K.tema("2.º ESO", "2eso.html", "Azar y probabilidad", "", [
  ["Sucesos", ...I("Se saca una bola de una urna con bolas numeradas del 1 al 10. Escribe el suceso:", [["Múltiplo de 3","$\\{3, 6, 9\\}$"],["Primo","$\\{2, 3, 5, 7\\}$. El 1 no es primo."],["El contrario de «mayor que 6»","$\\{1, 2, 3, 4, 5, 6\\}$"]])]],
  o:[[1],[2]],
  c:[
- I("¿Es aleatorio?", [["Lanzar una chincheta y ver cómo cae.","<b>Sí</b>."],["Calentar agua a 100 ºC al nivel del mar y ver si hierve.","<b>No</b>: se sabe el resultado."],["Que toque tu número en una rifa.","<b>Sí</b>."]]),
+ I("¿Es aleatorio?", [["Lanzar una chincheta y ver cómo cae.","<b>Sí</b>."],["Calentar agua a 100 °C al nivel del mar y ver si hierve.","<b>No</b>: se sabe el resultado."],["Que toque tu número en una rifa.","<b>Sí</b>."]]),
  ["Se gira una ruleta con las letras A, B, C, D y E. Escribe el espacio muestral y el suceso «salir vocal».", ["$$E = \\{A, B, C, D, E\\}$$","$$\\text{«Vocal»} = \\{A, E\\}$$"]],
  I("Con un dado, ¿seguro, posible o imposible?", [["Salir un número positivo","<b>Seguro</b>."],["Salir un múltiplo de 5","<b>Posible</b>: el 5."],["Salir 0","<b>Imposible</b>."]]),
  I("Se lanza un dado. Escribe el suceso contrario:", [["$A = \\{1, 3, 5\\}$","$\\overline{A} = \\{2, 4, 6\\}$"],["«Salir como mucho 2»","$\\{3, 4, 5, 6\\}$, «salir más de 2»"]]),
@@ -60,4 +60,5 @@ K.tema("2.º ESO", "2eso.html", "Azar y probabilidad", "", [
  ["Se lanzan cuatro monedas. ¿Qué probabilidad hay de sacar al menos una cruz?", ["Hay $2^4 = 16$ resultados. Contrario: cuatro caras, 1 caso.","$$1 - \\dfrac{1}{16} = \\dfrac{15}{16}$$"]],
  ["Ana y Leo lanzan dos dados. Gana Ana si la suma es par y Leo si es impar. ¿Es un juego justo?", ["Suma par: los dos pares ($3 \\cdot 3 = 9$) o los dos impares (9).$$P(\\text{par}) = \\dfrac{18}{36} = \\dfrac{1}{2}$$","Los dos tienen la misma probabilidad: <b>sí</b>."]]]}
 ]);
+TEMA.num = 13;
 })();
