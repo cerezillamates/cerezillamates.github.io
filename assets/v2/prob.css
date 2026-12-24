@@ -23,6 +23,7 @@
 .pp-t th,.pp-t td{border-bottom:1px solid #e3e3e3;padding:.35rem .4rem;text-align:left;vertical-align:top}
 .pp-t button{font:inherit;cursor:pointer}
 .pp-det td{background:#fbfaf6}
+@media(max-width:640px){.pp-det .pp-ej{box-sizing:border-box;max-width:calc(100vw - 2.8rem)}}
 html.profe .pp-cerrado{display:none}
 .pp-cerrado{margin:2rem 0;font-size:1.1rem}
 .pp-img{max-width:100%;height:auto;display:block;margin:.3rem 0}
