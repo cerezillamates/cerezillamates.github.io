@@ -113,6 +113,8 @@ ol.m-indice li::before{content:counter(a);color:var(--b-rojo);min-width:1em}
 .tc-ini .m-seps,.tc-rep .m-seps{visibility:hidden}
 .marco .tc-repaso{padding:0}.marco .tc-repaso article h2{font:700 1.7rem/1.1 var(--boli);color:var(--b-azul)}.marco .tc-repaso article{break-before:column;padding:0;border:0}.marco .tc-repaso section{margin:0;max-width:none}.marco .tc-repaso section>h1,.marco .tc-repaso .tc-imp{display:none}
 .m-flujo .lab{border:0;background:none;margin:0}.m-flujo .lab :is(svg,canvas){max-height:calc(var(--alto-hoja,600px) - 110px)}
+/* los rótulos de una gráfica se leen aunque pase una línea por detrás */
+.marco .m-flujo :is(svg.graf,svg.tc-graf) text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 /* sin cajas: el rótulo subrayado y, debajo, lo escrito */
 body.marco #teoria .tarjeta-tipo :is(.recuadro,.cm-n,.cm-op,.ramas,.rama,.rama .si,.dt,.dfl>span):not(.dorso *){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0}
 body.marco #teoria .tarjeta-tipo .recuadro:not(.dorso *){margin:0 0 8px}
