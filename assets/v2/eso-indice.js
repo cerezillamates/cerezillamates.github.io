@@ -50,7 +50,7 @@
       <h2><i>${a.num}</i><a href="${ex}">${titulo(a)}</a></h2>
       <div class="ex-ac"><a href="${ex}">Explicar</a><a href="clase.html?ap=${a.num}">Ejercicios</a><a href="apuntes.html?ap=${a.num}">Apuntes</a>${casa?`<a href="tareas.html?ap=${a.num}">Tareas</a>`:""}</div>
     </article>`; }).join("")}</section>`}
-    ${(I.extra||[]).length ? `<section class="ex-otros">${I.extra.map(x=>`<article><h2>${x.t}</h2><p>${x.d}</p><div class="ex-ac">${x.b.map(b=>`<a href="${b[1]}"${/\.xlsx$/.test(b[1])?" download":""}>${b[0]}</a>`).join("")}</div></article>`).join("")}</section>` : ""}
+    ${(I.extra||[]).length ? `<section class="ex-otros">${I.extra.map(x=>`<article><h2>${x.t}</h2>${x.d ? `<p>${x.d}</p>` : ""}<div class="ex-ac">${x.b.map(b=>`<a href="${b[1]}"${/\.xlsx$/.test(b[1])?" download":""}>${b[0]}</a>`).join("")}</div></article>`).join("")}</section>` : ""}
     ${I.pie?`<p class="ex-pie">${I.pie}</p>`:""}`;
 
   /* vídeos de cada apartado */
