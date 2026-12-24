@@ -43,7 +43,7 @@ TEMA.registrar({
       pasos:[R`Primer producto: $x^3 + x^2 - 3x - 3$`, R`Segundo producto: $x^3 - 2x^2 + 5x - 10$`, R`Resto, con paréntesis: $x^3 + x^2 - 3x - 3 - (x^3 - 2x^2 + 5x - 10)$`, R`$x^3 + x^2 - 3x - 3 - x^3 + 2x^2 - 5x + 10 = 3x^2 - 8x + 7$`], res:R`$3x^2 - 8x + 7$` }
   ],
   laminas: [
-    { portada:true, cuerpo:[{html:`<p class="gancho">Varios monomios juntos: cómo se suman, se restan y se multiplican.</p>`}] },
+    { portada:true, cuerpo:[{html:`<p class="gancho">Varios monomios juntos, sumando o restando, forman un polinomio.</p>`}] },
     { titulo:"¿Qué es un polinomio?", cuerpo:[
       {def:["Un <b>polinomio</b> es una suma o resta de monomios. Cada monomio es un <b>término</b>."], etq:"Polinomio"},
       {ej:{enun:R`$P(x) = 4x^3 - 2x^2 + 7$`, sinMarca:true,
