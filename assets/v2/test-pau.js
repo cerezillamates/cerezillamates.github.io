@@ -25,6 +25,9 @@ const pagina = (location.pathname.split("/").pop() || "").replace(/\.html$/, "")
 const REGLA = PAGINAS[pagina];
 const sec = document.getElementById("selectividad");
 if(!REGLA || !sec) return;
+/* los ejercicios sueltos de cada apartado están en la página única de selectividad: los enlaces antiguos a #selectividad llevan allí, ya filtrados */
+const SELEC_URL = "selectividad.html" + (Array.isArray(REGLA) ? "?a=" + REGLA[0] : "") + "#lista";
+if(location.hash === "#selectividad"){ location.replace(SELEC_URL); return; }
 
 const HECHOS_CLAVE = "mates:pau-analisis:hechos";
 const CLAVE = "mates:test-pau:" + pagina;
@@ -133,7 +136,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
   const PAGS = grupos.map(g => ({g, nom: nomG(g)})), fijo = x => x.matches("h3, .titulo-volteo");
   /* «Más problemas de selectividad», en su propia pantalla, la última */
   const selec = document.getElementById("selectividad");
-  if(selec && grupos.length){ const g = {t: selec, els: [selec], selec: true}; grupos.push(g); PAGS.push({g, nom: "Más problemas de selectividad"}); }
+  if(selec){ selec.hidden = true; selec.classList.add("oculta-pant"); }
   /* vista: fichas (por defecto) o todo seguido; se recuerda */
   let seguido = false; try { seguido = localStorage.getItem("mates:vista") === "seguido"; } catch(err) {}
   const botonVista = txt => { const b = document.createElement("button"); b.type = "button"; b.className = "vista-boton"; b.textContent = txt;
@@ -142,8 +145,8 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
   if(nav && grupos.length > 1 && !seguido){
     document.body.classList.add("por-pantallas");
     { const bar = document.querySelector("header.barra"), fija = () => { if(bar) document.documentElement.style.setProperty("--alto-barra", bar.getBoundingClientRect().height + "px"); }; fija(); window.addEventListener("resize", fija); }
-    grupos.forEach(g => { if(g.selec) nav.insertAdjacentHTML("beforeend", `<a href="#selectividad" class="ficha-selec">Más problemas de selectividad</a>`);
-      else if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
+    grupos.forEach(g => { if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
+    if(selec) nav.insertAdjacentHTML("beforeend", `<a href="${SELEC_URL}" class="ficha-selec">Selectividad</a>`);
     nav.append(botonVista("Ver todo seguido"));
     const pie = document.createElement("div"); pie.className = "pantalla-pie";
     /* las fichas, por su número: el nombre va escrito en la propia ficha */
@@ -241,8 +244,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261224m1")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261224m1").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261224m3")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261224m3").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -447,7 +450,7 @@ function monta(){
       if(estado === "aqui" && k && parcial[norm(etq(k))]) estado = "parcial:" + parcial[norm(etq(k))];
       if(estado.startsWith("parcial:")){ const w = estado.slice(8); return m.replace(new RegExp(`(${w})`, "gi"), "<mark>$1</mark>"); }
       if(estado === "aqui") return conCls("tpau-aqui");
-      const donde = k && pgAct ? ` <span class="tpau-donde">(${idx(pgAct) < IPAG2 ? "de" : "lo harás en"} <a href="${pgAct}.html#selectividad">${esc(NOMPAG[pgAct] || pgAct)}</a>)</span>` : "";
+      const donde = k && pgAct ? ` <span class="tpau-donde">(${idx(pgAct) < IPAG2 ? "de" : "lo harás en"} <a href="${pgAct}.html">${esc(NOMPAG[pgAct] || pgAct)}</a>)</span>` : "";
       return conCls("tpau-otro", donde); }); };
   const filtraSol = (e, h) => { const o = ocultas(e); if(!h || !Object.keys(o).length) return h;
     const tp = document.createElement("template"); tp.innerHTML = h; const mano = tp.content.querySelector(".mano") || tp.content;
@@ -531,13 +534,13 @@ function monta(){
     const t = document.createElement("template"); t.innerHTML = h;
     t.content.querySelectorAll(".pend").forEach(b => { if(!despues(b.dataset.p)) return;
       const n = document.createElement("div"); n.className = "r";
-      n.innerHTML = `<p class="tpau-pend"><b>${esc(b.dataset.l)}</b> (${esc(b.dataset.q)}): todavía no. Lo terminarás en <a href="${b.dataset.p}.html#selectividad">${esc(NOMPAG[b.dataset.p] || b.dataset.p)}</a>.</p>`;
+      n.innerHTML = `<p class="tpau-pend"><b>${esc(b.dataset.l)}</b> (${esc(b.dataset.q)}): todavía no. Lo terminarás en <a href="${b.dataset.p}.html">${esc(NOMPAG[b.dataset.p] || b.dataset.p)}</a>.</p>`;
       b.replaceWith(n); });
     return t.innerHTML; };
   const avisoPend = e => { if(e._termina && deDespues(e)) return ""; const o = ocultas(e);
     const ps = pendientes(e).concat(e._sinAcabar ? [] : Object.entries(o).filter(([l, pg]) => pg && !pendientes(e).some(q => q.p === pg)).map(([l, pg]) => ({l: l + ")", q: "", p: pg})));
     if(!ps.length) return "";
-    return `<p class="recuadro aviso">Todavía no puedes hacer ${ps.map(q => `<b>${esc(q.l)}</b>${q.q ? ` (${esc(q.q)})` : ""}: lo terminarás en <a href="${q.p}.html#selectividad">${esc(NOMPAG[q.p] || q.p)}</a>`).join("; ")}.</p>`; };
+    return `<p class="recuadro aviso">Todavía no puedes hacer ${ps.map(q => `<b>${esc(q.l)}</b>${q.q ? ` (${esc(q.q)})` : ""}: lo terminarás en <a href="${q.p}.html">${esc(NOMPAG[q.p] || q.p)}</a>`).join("; ")}.</p>`; };
   const avisoSinAcabar = e => e._sinAcabar ? `<p class="recuadro aviso">Ejercicio sin acabar de ${esc(NOMPAG[mainPg(e)] || "otro apartado")}: aquí haces solo lo que toca en este apartado.</p>` : "";
   const pgDe = e => ((window.PAU.paginas || {})[e._de] || "").replace(/\.html$/, "");
   const deDespues = e => idx(pgDe(e)) > IPAG2;
@@ -1054,7 +1057,7 @@ function monta(){
       const puntos = e => (e.y === 2026 ? 1000 : 0) + (e.c === "Andalucía" ? 500 : 0) + (e.roto ? -3000 : 0) + (e.y || 0) + (e.lv || 0) * .1;
       /* en la tarjeta, lo mínimo para que no quede nada sin explicar: el menor grupo de ejercicios que entre todos traen
          todo lo que se puede preguntar aquí (ver rasgo). Un mismo ejercicio puede cubrir varias cosas a la vez.
-         Los demás se hacen igual que alguno de la tarjeta y pasan a «Más problemas de selectividad».
+         Los demás se hacen igual que alguno de la tarjeta y quedan en la página única de selectividad.
          Siempre se queda el de explicar. A igualdad: resuelto, bien copiado, Andalucía 2026, Andalucía, el más reciente. */
       if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
         const fijo = e => e._prio === 0;
