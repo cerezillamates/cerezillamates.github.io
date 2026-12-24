@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potencias de una matriz · Matrices · 2.º Bach CCSS</title>
+<meta name="description" content="Potencias de una matriz para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Matrices: Potencias de una matriz">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/matrices/potencias.html">
+<meta property="og:title" content="Potencias de una matriz · Matrices · 2.º Bach CCSS">
+<meta property="og:description" content="Potencias de una matriz para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261222k">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224a">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261221a" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261224a" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224a" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222b" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Potencias de una matriz</span></nav><a class="volver" href="index.html">Matrices</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20261222a"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Matrices, apartado 2</p>
+  <h1>Potencias de una matriz</h1>
+  <p class="entrada">$A^n=A\cdot A\cdots A$, $n$ veces. Se calculan $A^2$ y $A^3$ y se busca la regla.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$A^2$ no es elevar al cuadrado cada elemento: es $A\cdot A$.</li><li>$(AB)^2=ABAB\ne A^2B^2$.</li></ul>
+  <h3>Truco</h3><ul><li>Si $A^2=I$, entonces $A^{-1}=A$ sin calcular nada.</li><li>Comprueba la regla con $n=1$, $n=2$ y $n=3$.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos para calcular una potencia grande</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Calcula $A^2=A\cdot A$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Sale $I$, $A$ o $0$? Ya se repite</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Si no, calcula $A^3=A^2\cdot A$ y busca la regla</div></div><div class="cm-fin"><div class="cm-n">Escribe $A^n$ y sustituye $n$ por el número que piden</div></div></div>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Potencia n-ésima</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$A^2$, $A^3$, $A^4$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Qué elementos no cambian? ¿Cómo cambia cada uno de los demás?</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Escríbelo con $n$</div></div></div><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Si al hacer $A^2,A^3,A^4$ sale…</th><th>con $n$ es…</th></tr></thead><tbody><tr><td>$2,3,4,\dots$</td><td>$n$</td></tr><tr><td>$2a,3a,4a,\dots$</td><td>$na$</td></tr><tr><td>$-2,-3,-4,\dots$</td><td>$-n$</td></tr><tr><td>$2,4,8,\dots$ (con $A^1$: $1$)</td><td>$2^{\,n-1}$</td></tr><tr><td>$4,8,16,\dots$ (con $A^1$: $2$)</td><td>$2^{\,n}$</td></tr><tr><td>$1,-1,1,\dots$ (con $A^1$: $-1$)</td><td>$(-1)^n$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Con exponentes</span><div class="mz-fila"><div class="formula">$$ A^{m}\cdot A^{n}=A^{m+n} $$</div><div class="formula">$$ (A^{m})^{n}=A^{m\cdot n} $$</div><div class="formula">$$ (A^t)^n=(A^n)^t $$</div></div></div>
+  <div class="ppau" data-a="2" data-s="Potencia n-ésima"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Potencias que se repiten</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Si…</th><th>se llama</th><th>y las potencias son</th></tr></thead><tbody><tr><td>$A^2=I$</td><td>involutiva</td><td>$A^{n}=\begin{cases}I&amp;\text{si }n\text{ es par}\\ A&amp;\text{si }n\text{ es impar}\end{cases}$ $\;A^{-1}=A$</td></tr><tr><td>$A^2=A$</td><td>idempotente</td><td>$A^n=A\quad\forall\,n\ge1$</td></tr><tr><td>$A^k=0$</td><td>nilpotente</td><td>$A^n=0\quad\forall\,n\ge k$</td></tr><tr><td>$A^3=I$</td><td>se repite de 3 en 3</td><td>$A^n=A^{r}$, con $r$ el resto de $n:3$</td></tr></tbody></table></div><div class="formula">$$ \begin{aligned}&amp;A^{\textcolor{#1f4fd8}{99}}=A^{\textcolor{#1f4fd8}{98}}\cdot A \\ &amp;\phantom{A^{99}}=(A^2)^{49}\cdot A \\ &amp;\phantom{A^{99}}=I^{49}\cdot A=A\end{aligned} $$</div>
+  <div class="ppau" data-a="2" data-s="Potencias que se repiten: A² = I, A² = A, A³ = 0"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>A partir de una igualdad</h3>
+  <div class="recuadro def"><span class="tit">Sustituye y vuelve a sustituir</span><div class="formula">$$ \begin{aligned}&amp;A^2=k\,A \\ &amp;A^3=A^2\cdot A=k\,A\cdot A=k^2A \\ &amp;A^n=k^{\,n-1}A\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp;A^2=A+2I \\ &amp;A^4=(A^2)^2=(A+2I)^2 \\ &amp;\phantom{A^4}=A^2+4A+4I=5A+6I\end{aligned} $$</div><p>Con $I$ sí vale el cuadrado de una suma, porque $A\cdot I=I\cdot A$.</p></div><div class="recuadro def"><span class="tit">Con una matriz de paso</span><div class="formula">$$ A=P\,J\,P^{-1}\Rightarrow A^n=P\,J^{\,n}\,P^{-1} $$</div><p>Los $P^{-1}\cdot P=I$ de en medio desaparecen.</p></div>
+  <div class="ppau" data-a="2" data-s="A partir de una igualdad"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="operaciones.html"><small>Anterior</small><b>1. Tipos de matrices y operaciones</b></a><a class="sig" href="determinantes.html"><small>Siguiente</small><b>3. Determinantes y rango</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>

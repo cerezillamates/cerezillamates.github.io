@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipos de matrices y operaciones · Matrices · 2.º Bach CCSS</title>
+<meta name="description" content="Tipos de matrices y operaciones para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Matrices: Tipos de matrices y operaciones">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/matrices/operaciones.html">
+<meta property="og:title" content="Tipos de matrices y operaciones · Matrices · 2.º Bach CCSS">
+<meta property="og:description" content="Tipos de matrices y operaciones para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261222k">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224a">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261221a" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261224a" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224a" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222b" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Tipos de matrices y operaciones</span></nav><a class="volver" href="index.html">Matrices</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20261222a"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Matrices, apartado 1</p>
+  <h1>Tipos de matrices y operaciones</h1>
+  <p class="entrada">Una matriz $A=(a_{ij})_{m\times n}$ es una tabla de números con $m$ filas y $n$ columnas; $a_{ij}$ está en la fila $i$ y la columna $j$.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$A\cdot B\ne B\cdot A$: el orden importa.</li><li>$(A+B)^2\ne A^2+2AB+B^2$.</li><li>$A\cdot B=0$ no obliga a que $A=0$ o $B=0$.</li></ul>
+  <h3>Truco</h3><ul><li>Escribe la dimensión debajo de cada matriz antes de multiplicar.</li><li>$A^2$ solo existe si $A$ es cuadrada.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos para operar con matrices</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Escribe la dimensión de cada matriz</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Suma? Tienen que ser iguales</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Producto? $(m\times\textcolor{#c0392b}{n})\cdot(\textcolor{#c0392b}{n}\times p)$: las de dentro, iguales</div></div><div class="cm-fin"><div class="cm-n">Multiplica cada fila por cada columna. El resultado es $m\times p$</div></div></div>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Tipos de matrices</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Fila / columna</td><td>$(1\times n)$: $\begin{pmatrix}a&amp;b&amp;c\end{pmatrix}$, $(m\times1)$: $\begin{pmatrix}a\\ b\end{pmatrix}$</td></tr><tr><td>Cuadrada</td><td>$m=n$. Diagonal principal: $a_{11},a_{22},\dots,a_{nn}$</td></tr><tr><td>Diagonal</td><td>$a_{ij}=0$ si $i\ne j$: $\begin{pmatrix}a&amp;0\\ 0&amp;b\end{pmatrix}$</td></tr><tr><td>Identidad</td><td>$I_2=\begin{pmatrix}1&amp;0\\ 0&amp;1\end{pmatrix}$, $A\cdot I=I\cdot A=A$</td></tr><tr><td>Traspuesta</td><td>$A^t$: cambia filas por columnas. $\begin{pmatrix}a&amp;b&amp;c\\ d&amp;e&amp;f\end{pmatrix}^t=\begin{pmatrix}a&amp;d\\ b&amp;e\\ c&amp;f\end{pmatrix}$</td></tr><tr><td>Simétrica</td><td>$A^t=A\iff a_{ij}=a_{ji}$: $\begin{pmatrix}a&amp;b\\ b&amp;c\end{pmatrix}$</td></tr><tr><td>Antisimétrica</td><td>$A^t=-A\iff a_{ij}=-a_{ji}$: $\begin{pmatrix}0&amp;b\\ -b&amp;0\end{pmatrix}$</td></tr><tr><td>Ortogonal</td><td>$A\cdot A^t=A^t\cdot A=I$ $\iff A^{-1}=A^t$</td></tr></tbody></table></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>¿Se puede multiplicar? Dimensiones</h3>
+  <div class="mz-dos"><div class="recuadro def"><span class="tit">Suma y número por matriz</span><div class="formula">$$ A_{m\times n}\pm B_{m\times n}=(a_{ij}\pm b_{ij}) $$</div><div class="formula">$$ k\cdot A=(k\cdot a_{ij}) $$</div><p>Misma dimensión. Se opera cada elemento con el que ocupa su lugar.</p></div><div class="recuadro def"><span class="tit">Producto</span><div class="formula">$$ A_{m\times \textcolor{#c0392b}{n}}\cdot B_{\textcolor{#c0392b}{n}\times p}=C_{m\times p} $$</div><p>Las columnas de la primera tienen que ser tantas como las filas de la segunda.</p></div></div><p>Cada <span style="color:#1f4fd8">fila</span> de la primera por cada <span style="color:#c0392b">columna</span> de la segunda:</p><div class="formula">$$ \begin{aligned}&amp;\begin{pmatrix}\textcolor{#1f4fd8}{a}&amp;\textcolor{#1f4fd8}{b}\\ c&amp;d\end{pmatrix}\begin{pmatrix}\textcolor{#c0392b}{x}&amp;y\\ \textcolor{#c0392b}{z}&amp;t\end{pmatrix} \\ &amp;=\begin{pmatrix}\textcolor{#1f4fd8}{a}\cdot \textcolor{#c0392b}{x}+\textcolor{#1f4fd8}{b}\cdot \textcolor{#c0392b}{z}&amp;a\cdot y+b\cdot t\\ c\cdot x+d\cdot z&amp;c\cdot y+d\cdot t\end{pmatrix}\end{aligned} $$</div><p class="nota">Si te piden la dimensión de una matriz desconocida, llámala $p\times q$: $q$ sale al multiplicar y $p$ al sumar o igualar.</p>
+  <div class="ppau" data-a="1" data-s="Dimensiones: ¿se puede multiplicar?"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Parámetros: dos matrices iguales</h3>
+  <div class="recuadro def"><span class="tit">Igualdad de matrices</span><div class="formula">$$ A=B\iff a_{ij}=b_{ij}\quad\forall\,i,j $$</div><p>Dos matrices son iguales si coinciden todos sus elementos.</p></div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Haz las operaciones con el parámetro</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Iguala elemento a elemento</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Resuelve una ecuación</div></div><div class="cm-fin"><div class="cm-n">Comprueba el valor en <b>todas</b> las demás: tiene que cumplirlas todas</div></div></div>
+  <div class="ppau" data-a="1" data-s="Parámetros: dos matrices iguales"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Propiedades: ¿conmutan?, ¿es simétrica?</h3>
+  <div class="mz-dos"><div class="recuadro def"><span class="tit">Conmutar</span><div class="formula">$$ \begin{aligned}&amp;A\text{ y }B\text{ conmutan} \\ &amp;\iff A\cdot B=B\cdot A\end{aligned} $$</div><div class="formula">$$ (A+B)^2=A^2+AB+BA+B^2 $$</div><div class="formula">$$ \begin{aligned}&amp;(A+B)(A-B)= \\ &amp;\quad A^2-AB+BA-B^2\end{aligned} $$</div><p>Las identidades notables solo valen $\iff AB=BA$.</p></div><div class="recuadro def"><span class="tit">Traspuesta</span><div class="mz-fila"><div class="formula">$$ (A^t)^t=A $$</div><div class="formula">$$ (A+B)^t=A^t+B^t $$</div></div><div class="mz-fila"><div class="formula">$$ (k\cdot A)^t=k\cdot A^t $$</div><div class="formula">$$ \textcolor{#c0392b}{(A\cdot B)^t=B^t\cdot A^t} $$</div></div><p>$A\cdot A^t$ siempre es simétrica: $(AA^t)^t=(A^t)^tA^t=AA^t$.</p></div></div><div class="mz-dos"><div class="recuadro def"><span class="tit">Sí se cumple</span><div class="formula">$$ A(BC)=(AB)C $$</div><div class="formula">$$ A(B+C)=AB+AC $$</div><div class="formula">$$ A\cdot I=I\cdot A=A $$</div></div><div class="recuadro fallo"><span class="tit">No se cumple</span><div class="formula">$$ AB\ne BA $$</div><div class="formula">$$ AB=AC\not\Rightarrow B=C $$</div><div class="formula">$$ AB=0\not\Rightarrow A=0\text{ o }B=0 $$</div></div></div>
+  <div class="ppau" data-a="1" data-s="Propiedades: ¿conmutan?, ¿es simétrica?"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="index.html"><small>Volver a</small><b>Matrices</b></a><a class="sig" href="potencias.html"><small>Siguiente</small><b>2. Potencias de una matriz</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>
