@@ -1075,7 +1075,7 @@ a.tipos-uno:hover{text-decoration:underline}
 .res-tarjetas{display:block;columns:2 300px;column-gap:14px}
 .res-t{break-inside:avoid;margin:0 0 14px}
 .res-pasos{column-span:all}
-.tarjeta-tipo .dos-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tarjeta-tipo .dos-col{grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr))}
 @media (max-width:760px){.tarjeta-tipo .dos-col{grid-template-columns:minmax(0,1fr)}}
 .tarjeta-tipo mark,.recuadro mark{background:#fff3a6;color:inherit;border-radius:4px;padding:0 3px}
 .ramas:not(.en-paso){grid-template-columns:fit-content(16em) 2.2em 1fr}
@@ -1678,3 +1678,34 @@ body.por-pantallas .volteo:not(.vuelta)>.dorso,body.por-pantallas .volteo.vuelta
 .bloque-pie{margin:0 0 10px;color:var(--tinta-2)}
 /* móvil: una fórmula larga se desliza dentro de su caja en vez de salirse de la pantalla */
 @media (max-width:600px){.tarjeta-tipo .m{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}.tarjeta-tipo .formula{overflow-x:auto}#lista{overflow-x:auto}}
+/* detrás de cada ficha de Análisis: sus ejercicios con el enunciado entero; al pinchar, a la pizarra */
+.tpau-enus{list-style:none;margin:10px 0 6px;padding:0;columns:2 30em;column-gap:16px}
+.tpau-enus .tpau-enu{display:block;width:auto;text-align:left;color:var(--tinta,#1d2430);font-weight:400;break-inside:avoid;margin:0 0 12px;padding:8px 12px 6px;background:#fff;border:1px solid #c9d6f6;border-radius:8px;cursor:pointer;font-size:.95rem;line-height:1.45}
+.tpau-enu:hover,.tpau-enu:focus-visible{background:#f3f6fe;outline:2px solid #9fb4ea;outline-offset:1px}
+.tpau-enus .tpau-enu.hecho{background:#f2faf4;border-color:#9fd3ad}.tpau-enus .tpau-enu.mal{border-color:#e3a3a3}
+.tpau-enu-cab{margin:0 0 4px;font-weight:700;color:var(--azul);font-size:.92rem}
+.tpau-enu-n{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border-radius:50%;background:var(--azul);color:#fff;font-size:.85rem;margin-right:4px}
+.tpau-enu-b p{margin:0 0 .4em}
+.tpau-enu-b img{max-width:100%;height:auto;mix-blend-mode:multiply}
+.tpau-enu-b .katex-display{margin:.3em 0;overflow-x:auto;overflow-y:hidden}
+.tpau-enu-b .tpau-otro{color:#8a8f99}
+.tpau-enus-t{margin:14px 0 4px;font-size:1rem}
+.tpau-enus-t small{font-weight:400;color:var(--tinta-2)}
+@media (max-width:700px){.tpau-enus{columns:1}}
+/* imprimir las fichas de Análisis en A5 apaisado (como las Oxford): cada ficha delante y sus enunciados detrás */
+@page fichaA5{size:A5 landscape;margin:7mm}
+@media print{
+body.con-tpau{page:fichaA5;background:#fff}
+body.con-tpau :is(dialog.aviso-entrada,header.barra,.saltar,footer.pie,#fallos,#selectividad,#repasar,.tarjetas-nav,.cabeza-postit,.pantalla-pie,.pag-sig,.voltea,.titulo-volteo .voltea,.tpau-mini,.tpau-meta,.plegado){display:none!important}
+body.con-tpau main.cuerpo,body.con-tpau #teoria{margin:0;padding:0;max-width:none}
+body.con-tpau #teoria>.tarjeta-tipo{zoom:1!important;break-before:page;margin:0;box-shadow:none;border:0}
+body.con-tpau #teoria>.tarjeta-tipo:first-of-type{break-before:auto}
+body.con-tpau #teoria>.tarjeta-tipo *{zoom:1!important}
+body.con-tpau .volteo>.dorso{break-before:page;max-height:none!important;overflow:visible!important}
+body.con-tpau .volteo>.frente{max-height:none!important;overflow:visible!important}
+body.con-tpau .tpau.tpau-en-sub{display:block!important}
+body.con-tpau .tarjeta-tipo .dos-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.con-tpau .tpau-enus{columns:2;column-gap:8mm;font-size:9.5pt}
+body.con-tpau .tpau-enu{border:0!important;border-bottom:1px solid #ccc!important;border-radius:0;padding:2mm 0;background:none!important}
+body.con-tpau .tpau-enu-b .tpau-otro{display:none}
+}
