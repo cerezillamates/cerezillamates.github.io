@@ -1679,3 +1679,28 @@ body.por-pantallas .volteo:not(.vuelta)>.dorso,body.por-pantallas .volteo.vuelta
 .bloque-pie{margin:0 0 10px;color:var(--tinta-2)}
 /* móvil: una fórmula larga se desliza dentro de su caja en vez de salirse de la pantalla */
 @media (max-width:600px){.tarjeta-tipo .m{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}.tarjeta-tipo .formula{overflow-x:auto}#lista{overflow-x:auto}}
+
+/* ---------- cursos por bloques y temas, en el orden de la historia (2eso.html) ---------- */
+.historia{max-width:1120px}
+.h-bloque{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0 56px;padding:44px 0 48px;border-top:2px solid var(--tinta)}
+.h-lado h2{font-size:2.1rem;line-height:1.1;margin:2px 0 20px}
+.h-cuando{font:700 1.35rem/1.2 var(--f-mano);color:var(--rojo);margin:0}
+.h-lado svg{display:block;width:100%;max-width:230px;height:auto;fill:none;stroke:var(--azul);stroke-width:2}
+.h-lado svg text{fill:var(--tinta);stroke:none;font:700 17px var(--f-mano)}.h-lado svg .c{text-anchor:middle;font-size:24px}
+.h-lado svg .lleno,.h-lado svg .r0{fill:var(--azul-claro)}.h-lado svg .r1,.h-lado svg .r2,.h-lado svg .r3{fill:var(--azul-claro)}
+.h-lado svg .tr{stroke:var(--rojo);stroke-dasharray:5 5}.h-lado svg .eje{stroke:var(--tinta)}.h-lado svg .recta{stroke-width:3}
+.h-texto{max-width:62ch}.h-texto p{margin:0 0 10px}
+.h-problema{font:700 1.45rem/1.3 var(--f-mano)!important;color:var(--azul);margin:6px 0 4px!important}
+.h-bloque details{margin:0 0 6px}.h-bloque summary{cursor:pointer;color:var(--tinta-2);font-size:.95rem;padding:6px 0}.h-bloque details p{margin:0}
+.h-temas,.h-largos{list-style:none!important;padding:0!important;margin:20px 0 0!important}
+.h-temas{columns:2;column-gap:40px}
+.h-temas li{margin:0!important;break-inside:avoid;border-top:1px solid var(--linea)}
+.h-temas a{display:block;padding:11px 0;font:600 1.08rem/1.3 var(--f-titulo);color:var(--azul);text-decoration:none}
+.h-temas a:hover{text-decoration:underline}
+.h-largos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+.h-largos>li{margin:0!important;border-top:1px solid var(--linea);padding-top:14px}
+.h-largos h3{font-size:1.25rem;margin:0 0 4px}.h-largos h3 a{color:var(--azul)}.h-largos p{margin:0 0 6px}
+.h-largos .h-cuando{font-size:1.2rem}.h-largos .h-problema{font-size:1.3rem!important}
+.h-todo{margin:18px 0 0!important}.h-todo a{display:inline-block;padding:6px 0}
+@media (max-width:1000px){.h-bloque{grid-template-columns:200px minmax(0,1fr);gap:0 32px}.h-largos{grid-template-columns:1fr}.h-largos>li{padding:14px 0}}
+@media (max-width:680px){.h-bloque{display:block;padding:28px 0 32px}.h-lado svg{max-width:190px;margin-bottom:18px}.h-temas{columns:1}.h-lado h2{font-size:1.8rem;margin-bottom:14px}}
