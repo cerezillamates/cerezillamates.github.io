@@ -5,6 +5,8 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .tc button:disabled{opacity:.4;cursor:default}
 .tc-barra{flex:none;display:flex;align-items:center;padding:7px 16px;border-bottom:1px solid var(--linea)}
 .tc-barra>*{margin-right:12px}.tc-barra>:last-child{margin-right:0}
+.tc-sal{white-space:nowrap;color:var(--azul);font-weight:600;padding:10px 0}
+.tc-ini .tc-tema{display:none}
 .tc-tema{font:700 1.05rem/1.15 var(--f-titulo);color:var(--tinta);text-decoration:none}
 .tc-tema small{display:block;font:400 .85rem var(--f-texto);color:var(--tinta-2)}
 .tc-ap{color:var(--tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;border-left:1px solid var(--linea);padding-left:12px}
@@ -129,6 +131,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
   .tc-pie{padding:8px}.tc-pie button{padding:9px 8px;font-size:.9rem}.tc .tc-mas{min-width:0;padding:10px 12px;font-size:1rem}.tc-pasos>*{margin:0 3px}
   .tc-varias,.tc-varias.n3{grid-template-columns:minmax(0,1fr)}
 }
+@media (max-width:600px){.tc-barra .tc-tema{display:none}.tc-barra>.tc-sal{font-size:.95rem}}
 @media print{
   body.tc{display:block;height:auto;overflow:visible}.tc-barra,.tc-indice,.tc-pie,.tc-tizas,.tc-imp{display:none!important}
   .tc-medio,.tc-escena{display:block}.tc-repaso{overflow:visible;padding:0;font-size:10.5pt}.tc-repaso article{break-inside:avoid;padding:10px 0}.tc-repaso .tc-graf{max-height:230px}.tc-repaso .con-graf{display:grid}
