@@ -96,7 +96,7 @@
 .pl table.t td.si{color:var(--acc);font-weight:700}
 .pl table.t td.no{color:var(--r2);font-weight:700}
 .pl .esp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:center;background:var(--amb-bg)}
-.pl .calc-nota{font-size:.86rem;color:var(--muted);margin:0;border-left:3px solid var(--line);padding-left:10px}
+.pl .calc-nota{font-size:.86rem;color:var(--muted);margin:0}
 .pl .teclas{line-height:2}
 .pl .cs{display:grid;gap:12px}
 .pl .cs-tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -114,7 +114,7 @@
 .pl .cs-k:active{transform:translateY(1px)}
 .pl .cs-side{display:grid;gap:10px;align-content:start}
 .pl .cs-intro{margin:0;font-weight:600}
-.pl .cs-msg{padding:8px 12px;border-radius:8px;background:var(--amb-bg);border-left:4px solid var(--amb);min-height:4.4em;font-size:.95rem}
+.pl .cs-msg{padding:8px 12px;border-radius:8px;background:var(--amb-bg);min-height:4.4em;font-size:.95rem}
 .pl .cs-warn{font-weight:700;color:var(--r2)}
 .pl .cs-guion{margin:0;padding-left:1.4em;display:grid;gap:4px;color:var(--muted)}
 .pl .cs-guion li.now{color:var(--ink);font-weight:700}
@@ -199,7 +199,7 @@
 /* problemas tipo: siempre el mismo orden */
 .pl-tipo h3{font-size:1.02rem;margin:1.1rem 0 .4rem;color:var(--azul)}
 .pl ul.pl-preg{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-.pl ul.pl-preg li{font-style:italic;color:var(--tinta);padding-left:.9rem;border-left:3px solid var(--linea)}
+.pl ul.pl-preg li{font-style:italic;color:var(--tinta);padding-left:0}
 .pl ol.pl-como{display:grid;gap:6px;padding-left:1.4em;margin:0}
 .pl .pl-resuelto{background:#fff;border:1px solid var(--linea);border-radius:6px;padding:.6rem 1rem;display:grid;gap:.4rem}
 .pl .pl-resuelto p{margin:0}
@@ -221,7 +221,7 @@
 .pl .pm-escribe::before{display:none}
 .pl .pm-escribe .say{margin:.2rem 0}
 .pl .pm-escribe .formula{margin:.5rem 0}
-.pl .pm-ojo{margin:1rem 0 0;padding:.5rem .8rem;border-radius:8px;background:#fff4e5;border-left:4px solid #e8890c}
+.pl .pm-ojo{margin:1rem 0 0;padding:.5rem .8rem;border-radius:8px;background:#fff4e5}
 .pl .pm-t th,.pl .pm-t td{white-space:normal}.pl .pm-t .katex{white-space:nowrap}@media (max-width:600px){.pl .pm-t th,.pl .pm-t td{padding:6px 5px;font-size:.86rem}}
 .pl .pm-lista{display:grid;gap:.35rem;padding-left:1.6em}
 .pl .pm-lista a{text-decoration:none;color:inherit}.pl .pm-lista a b{color:var(--azul,#1d4ed8)}

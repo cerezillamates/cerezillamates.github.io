@@ -16,14 +16,14 @@ section>h2{font-size:1.5rem;display:flex;gap:10px;align-items:center}
 section>h2 small{font:800 .8rem var(--f-b);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .card{background:var(--card);border:none;border-radius:18px;padding:18px 20px;display:grid;gap:8px;box-shadow:var(--sombra);
-  border-top:6px solid var(--c,var(--acc));grid-template-rows:auto 1fr auto;transition:transform .15s,box-shadow .15s}
+  grid-template-rows:auto 1fr auto;transition:transform .15s,box-shadow .15s}
 .card h3{font-size:1.25rem}
 .card p{margin:0;color:var(--muted);font-size:.95rem}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;align-items:flex-start}
 .links a{text-decoration:none;font-weight:800;font-size:.92rem;padding:8px 14px;border-radius:999px;border:2px solid var(--line);color:var(--ink);background:var(--bg)}
 .links a.main{background:var(--blue);color:#fff;border-color:var(--blue)}
 .links a:hover{border-color:var(--blue)}
-.soon{opacity:.5;box-shadow:none;background:transparent;border:2px dashed var(--line);border-top:6px solid var(--line)}
+.soon{opacity:.5;box-shadow:none;background:transparent;border:2px dashed var(--line)}
 a.card{text-decoration:none;color:inherit}
 a.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(67,56,202,.18)}
 .card .go{font-weight:800;color:var(--blue);font-size:.95rem}

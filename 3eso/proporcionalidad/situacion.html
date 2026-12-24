@@ -171,7 +171,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.85rem}
 .pbar{flex:1;height:14px;border-radius:999px;background:var(--soft);border:2px solid var(--line);overflow:hidden}
 .pbar span{display:block;height:100%;width:0;background:var(--d);transition:width .3s}
 .exlist{display:flex;flex-direction:column;gap:14px}
-.excard{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.excard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .excard.ok{border-color:var(--d);border-left-color:var(--d)}
 .excard header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .exn{font-family:var(--f-display);font-weight:800;font-size:1.4rem;min-width:1.6em}
@@ -223,7 +223,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.85rem}
 .pj-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:clamp(1.15rem,2.2vw,1.9rem);line-height:1.5}
 .pj-dot{width:2em!important;height:2em!important;font-size:.8rem!important}
 .pj-dot.newap{margin-left:10px}
-.pj-ex{background:var(--card);border:2px solid var(--line);border-left:10px solid var(--blue);border-radius:16px;padding:14px 18px}
+.pj-ex{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px}
 .pj-h{display:flex;gap:10px;align-items:center}
 .pj-ex .exn{font-size:1.4em}
 .pj-ex .solbox{font-size:.9em;margin-top:10px}
@@ -333,22 +333,22 @@ nav.tabs2 .navsel{display:none}
 @media (max-width:620px){.ap-fig{overflow-x:auto;justify-content:flex-start}.ap-fig svg.fig{min-width:520px}.fig-hint{display:block}}
 .fig-hint{display:none;margin:4px 0 0;text-align:right;font-size:.8rem;color:var(--muted)}
 @media print{.fig-hint{display:none!important}}
-.ap-box{background:var(--card);border:2px solid var(--line);border-left-width:8px;border-radius:14px;padding:14px 18px}
+.ap-box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px}
 .ap-box h3{margin:0 0 8px;font-size:1.12rem}
 .ap-box p{margin:6px 0;line-height:1.55}
 .ap-box ul,.ap-box ol{margin:6px 0;padding-left:1.3em;line-height:1.6}
 .ap-box li{margin:4px 0}
-.ap-idea{border-left-color:var(--blue)}
-.ap-rec{border-left-color:var(--purple)}
-.ap-steps{border-left-color:var(--d)}
+.ap-idea{border-color:var(--blue)}
+.ap-rec{border-color:var(--purple)}
+.ap-steps{border-color:var(--d)}
 .ap-steps ol{counter-reset:st;list-style:none;padding-left:0}
 .ap-steps ol li{counter-increment:st;position:relative;padding-left:36px;min-height:28px}
 .ap-steps ol li::before{content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:999px;background:var(--d);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:.85rem}
-.ap-ex{border-left-color:var(--orange);background:linear-gradient(var(--card),var(--card)) padding-box}
+.ap-ex{border-color:var(--orange);background:linear-gradient(var(--card),var(--card)) padding-box}
 .ap-ex .q{font-weight:700}
 .ap-ex .sol{padding-left:1.3em}
 .ap-ex .sol li::marker{color:var(--orange);font-weight:800}
-.ap-err{border-left-color:var(--i);background:var(--i-bg)}
+.ap-err{border-color:var(--i);background:var(--i-bg)}
 .ap-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:14px}
 @media (max-width:720px){.ap-grid{grid-template-columns:1fr}}
 .ap .big{font-weight:800;font-size:1.08rem;background:var(--yellow-bg);border:2px solid var(--yellow);border-radius:12px;padding:8px 12px;text-align:center}
@@ -392,7 +392,7 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
 .pz-top .pz-k{font-weight:700;color:var(--muted);font-size:clamp(.9rem,1.2vw,1.15rem)}
 .pz-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pz-slide{width:100%;max-width:1500px;max-height:100%;overflow:hidden;line-height:1.45}
-.pz-slide .ap-box{border-width:3px;border-left-width:12px;padding:.7em 1em;border-radius:18px}
+.pz-slide .ap-box{border-width:3px;padding:.7em 1em;border-radius:18px}
 .pz-slide .ap-box h3{font-size:1.15em;margin:0 0 .45em}
 .pz-slide .ap-box p,.pz-slide .ap-box li{line-height:1.45}
 .pz-slide .ap-box ol,.pz-slide .ap-box ul{padding-left:1.4em}

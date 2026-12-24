@@ -917,7 +917,7 @@ details.niveles>summary{cursor:pointer;font:600 1rem var(--f-titulo);color:var(-
 .tpau-origen{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-weight:700;margin:0 0 8px}
 .tpau-origen .pau-nivel{font-size:.85rem}
 .tpau-n{font-weight:600;font-size:.88rem}
-.tpau-enun{background:#fff;border-left:3px solid var(--azul);padding:10px 14px}
+.tpau-enun{background:#fff;padding:10px 14px}
 .tpau-sol{margin-top:6px}
 .tpau-sinsol{color:var(--tinta-2);font-style:italic}
 .tpau-pregunta{margin:18px 0 0;font:700 1rem var(--f-titulo)}
@@ -1004,7 +1004,7 @@ h3.tpau-h3+.tpau-sub{border-top:0;padding-top:4px;margin-top:6px}
 .tpau-casa{margin:.4rem 0 .8rem}
 .tpau-casa>summary{cursor:pointer;color:var(--azul)}
 p.tpau-pend{color:#555;font-style:italic}
-.pau-enun p.pau-toca{background:#fff4b8;box-shadow:-.5rem 0 0 #fff4b8,.5rem 0 0 #fff4b8;border-left:4px solid #e0a800;padding-left:.4rem}
+.pau-enun p.pau-toca{background:#fff4b8;box-shadow:-.5rem 0 0 #fff4b8,.5rem 0 0 #fff4b8;padding-left:.4rem}
 .pau-chip.repasar{background:#fde0e0;border-color:#c62828;color:#c62828}
 .pau-chip.repasar::after{content:"✗";margin-left:2px;font-weight:700}
 li[data-k].repasar>.pau-n::after{content:" ✗ repasar";color:#c62828;font-weight:700}
@@ -1081,7 +1081,7 @@ a.tipos-uno:hover{text-decoration:underline}
 .ramas:not(.en-paso){grid-template-columns:fit-content(16em) 2.2em 1fr}
 .ramas:not(.en-paso)>.rama{grid-column:1/-1;grid-template-columns:subgrid}
 /* enunciado entero: apartado de esta página resaltado */
-.tpau-aqui{background:#fff4b8;box-shadow:-.5rem 0 0 #fff4b8,.5rem 0 0 #fff4b8;border-left:4px solid #e0a800;padding-left:.4rem}
+.tpau-aqui{background:#fff4b8;box-shadow:-.5rem 0 0 #fff4b8,.5rem 0 0 #fff4b8;padding-left:.4rem}
 .tpau-otro{color:#8a8a8a}
 .tpau-otro .katex{color:#8a8a8a}
 .tpau-donde{font-size:.85em;font-style:italic;color:#6b6b6b}
@@ -1212,7 +1212,7 @@ table.signos tr:first-child td.av>span{display:block;font-weight:700;font-size:.
 .sobre-pau .repaso-d>summary{cursor:pointer;padding:12px 16px;font-weight:700}
 .sobre-pau .repaso-d>*:not(summary){margin-left:16px;margin-right:16px}
 .pasos-2{margin-top:22px}.rep-sub{font-size:1rem;margin:14px 0 6px}
-.ex-bloque{margin-top:64px;border-top:3px solid var(--azul);padding-top:18px}.ex-bloque h2{font-size:2.2rem;color:var(--azul)}.ex-bloque~section:not(.ex-bloque)>h2{font-size:1.5rem}.entrada-bloque{color:var(--tinta-2)}.indice li.ib{margin-top:10px}
+.ex-bloque{margin-top:64px;border-top:1px solid var(--linea);padding-top:18px}.ex-bloque h2{font-size:2.2rem;color:var(--azul)}.ex-bloque~section:not(.ex-bloque)>h2{font-size:1.5rem}.entrada-bloque{color:var(--tinta-2)}.indice li.ib{margin-top:10px}
 .sub-tarjeta{margin-top:26px;padding-top:16px;border-top:1px solid rgba(0,0,0,.12)}.tarjeta-tipo>h3+.sub-tarjeta{margin-top:6px;padding-top:0;border-top:0}.sub-tarjeta>h4{font-size:1.2rem;margin:0 0 8px}
 .tarjetas-nav~.tipos-mapa{display:none}
 
@@ -1532,11 +1532,11 @@ body.por-pantallas .hoja{max-width:none}
 body.por-pantallas .cuerpo>#teoria{max-width:min(96vw,1500px)}
 .vista-boton{margin-left:auto;font:600 .86rem var(--f-titulo);padding:4px 12px;border-radius:999px;border:1px dashed #9aa6c8;background:#fff;color:#2347c5;cursor:pointer}
 .vista-boton:hover{background:#eef2fc}
-/* fichas de cartulina: blanca, línea roja bajo el título y rayas azules; la pestaña de color dice de qué grupo es */
+/* fichas de cartulina: blanca, línea roja bajo el título y rayas azules; el color del borde dice de qué grupo es */
 body.por-pantallas #teoria>.tarjeta-tipo{position:relative;background-color:#fffefa;
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1.72rem,rgba(80,130,200,.22) 1.72rem,rgba(80,130,200,.22) 1.8rem);
   background-position:0 .9rem;
-  border:1px solid #e6e1d3;border-top:10px solid var(--o);border-radius:6px 6px 10px 10px;
+  border:1.5px solid var(--o);border-radius:10px;
   box-shadow:0 1px 0 #fff inset,0 10px 26px -12px rgba(40,40,60,.35),0 2px 4px rgba(40,40,60,.08)}
 body.por-pantallas #teoria>.tarjeta-tipo>h3,body.por-pantallas #teoria>.tarjeta-tipo>.titulo-volteo{border-bottom:2px solid rgba(214,60,60,.7);margin-left:-22px;margin-right:-22px;padding:0 22px 8px;margin-bottom:12px;background:#fffefa}
 body.por-pantallas #teoria>.tarjeta-tipo .recuadro,body.por-pantallas #teoria>.tarjeta-tipo .dt,body.por-pantallas #teoria>.tarjeta-tipo .dfl>span{box-shadow:0 1px 3px rgba(0,0,0,.06)}
