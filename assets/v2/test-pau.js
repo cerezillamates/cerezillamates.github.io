@@ -146,6 +146,11 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       else if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
     nav.append(botonVista("Ver todo seguido"));
     const pie = document.createElement("div"); pie.className = "pantalla-pie";
+    /* las fichas, por su número: el nombre va escrito en la propia ficha */
+    $$("a:not(.ficha-selec)", nav).forEach((a, k) => { a.title = a.textContent; a.setAttribute("aria-label", `Ficha ${k + 1}: ${a.textContent}`); a.textContent = k + 1; });
+    { const x = nav.querySelector(".ficha-selec"); if(x) x.textContent = "Selectividad"; }
+    /* en la primera y en la última ficha se pasa al apartado de al lado (los enlaces de .siguiente) */
+    const vecino = (sel, cl, antes, tras) => { const v = document.querySelector("nav.siguiente " + sel); return v ? `<a class="${cl}" href="${v.getAttribute("href")}">${antes}${v.querySelector("b").innerHTML}${tras}</a>` : "<span></span>"; };
     let act = 0;
     const muestra = (i, sube) => { act = i; const P = PAGS[i];
       grupos.forEach(g => g.els.forEach(e => e.classList.toggle("oculta-pant", g !== P.g)));
@@ -153,9 +158,8 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       const idNav = P.g.t.dataset && P.g.t.dataset.con || P.g.t.id;
       $$("a", nav).forEach(a => a.classList.toggle("actual", a.getAttribute("href") === "#" + idNav));
       const ant = PAGS[i - 1], sig = PAGS[i + 1];
-      pie.innerHTML = (ant ? `<button type="button" class="boton fino" data-p="${i - 1}">← ${esc(ant.nom)}</button>` : "<span></span>")
-        + `<span class="pantalla-n">${i + 1} / ${PAGS.length}</span>`
-        + (sig ? `<button type="button" class="boton azul" data-p="${i + 1}">${esc(sig.nom)} →</button>` : "<span></span>");
+      pie.innerHTML = (ant ? `<button type="button" class="boton fino" data-p="${i - 1}">← ${esc(ant.nom)}</button>` : vecino("a:not(.sig)", "boton fino", "← ", ""))
+                + (sig ? `<button type="button" class="boton azul" data-p="${i + 1}">${esc(sig.nom)} →</button>` : vecino("a.sig", "boton azul", "", " →"));
       const ult = P.g.els[P.g.els.length - 1]; ult.after(pie);
       ajusta(!sube); if(sube) coloca(P);
       /* las gráficas se dibujan al aparecer: se vuelve a ajustar cuando ya están */
@@ -211,7 +215,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
 /* una tarjeta con data-aviso sale también como aviso al entrar en la página (una vez por sesión) */
 { const t = document.querySelector("[data-aviso]");
   let visto = false; try { visto = sessionStorage.getItem("aviso:" + location.pathname) === "1"; } catch(err) {}
-  if(t && !visto && !location.hash && window.HTMLDialogElement && !window.PAU_GENERANDO){
+  if(t && !visto && !document.body.classList.contains("por-pantallas") && !location.hash && window.HTMLDialogElement && !window.PAU_GENERANDO){
     const d = document.createElement("dialog"); d.className = "aviso-entrada";
     const h = t.querySelector("h3");
     d.innerHTML = `<h2>${h ? h.innerHTML : "Pasos"}</h2>`;

@@ -141,7 +141,7 @@ function armazon(){
   if(window.innerWidth < 1500){ document.body.classList.add("sin-indice"); el('[data-h="indice"]').setAttribute("aria-expanded", "false"); }
 }
 /* la salida de la barra: desde una pantalla, al índice del tema; desde el índice, al curso */
-function salida(curso){ var s = el(".tc-sal"); s.textContent = curso ? "Volver a " + D.curso : "Volver al índice"; s.setAttribute("href", curso ? "../../" + D.pagina : "#"); }
+function salida(curso){ var s = el(".tc-sal"); s.textContent = curso ? "Volver a " + D.curso : "Volver al índice"; s.setAttribute("href", "../../" + D.pagina + (D.num ? "#tema-" + D.num : "")); }
 function grande(g){ if(typeof g === "string") return g; if(Array.isArray(g)) return g.map(function(u){ return grande(u); }); var r = {}; for(var k in g) r[k] = g[k]; r.letra = g.chica ? 40 : 34; return r; }   /* números más grandes en las pantallas de 4 */
 function pantallas(A){ var r = [], n = (A.clase || []).length; for(var i = 0; i < n; i += 4) r.push((i + 1) + " a " + Math.min(n, i + 4)); return r; }
 function letraPon(){ document.documentElement.style.setProperty("--tc-k", letra); alto(); try { localStorage.setItem(CLAVE, letra); } catch(e){} }

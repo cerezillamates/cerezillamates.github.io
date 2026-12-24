@@ -1523,7 +1523,13 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .pantalla-pie .pantalla-n{font-size:.85rem;color:var(--tinta-2)}
 body.por-pantallas .portada-pag{padding:14px 0 6px}
 body.por-pantallas .portada-pag h1{font-size:clamp(1.6rem,2.6vw,2.2rem)}
-body.por-pantallas .portada-pag .curso{font-size:1.15rem;margin-bottom:4px}
+/* el nombre del apartado, solo en el título; y un solo «siguiente», el de la ficha */
+body.por-pantallas .portada-pag .curso,body.por-pantallas nav.siguiente,body.por-pantallas .migas [aria-current],body.por-pantallas .migas .sep:has(+[aria-current]){display:none}
+/* una ficha que no cabe en la pantalla se reparte en dos columnas antes de encogerse */
+.tarjeta-tipo.en-dos:not(.con-volteo),.tarjeta-tipo.en-dos>.volteo>.frente{column-count:2;column-gap:22px}
+.tarjeta-tipo.en-dos:not(.con-volteo)>*,.tarjeta-tipo.en-dos>.volteo>.frente>*{break-inside:avoid;margin-top:0}
+.tarjeta-tipo.en-dos p:has(+.formula){break-after:avoid}.tarjeta-tipo.en-dos>:is(h3,.titulo-volteo){column-span:all}
+body.por-pantallas .pantalla-pie{margin-bottom:26px}
 body.por-pantallas .portada-pag .entrada{font-size:1rem;margin-top:6px}
 body.por-pantallas #teoria>h2{display:none}
 body.por-pantallas .cabeza-postit>.pinchado{margin-top:10px;padding:12px 16px 8px}
@@ -1552,6 +1558,7 @@ body.por-pantallas #teoria>.tarjeta-tipo .dorso{font-family:var(--f-texto)}
 body.por-pantallas #teoria>.tarjeta-tipo .voltea,body.por-pantallas #teoria>.tarjeta-tipo .boton{font-family:var(--f-titulo)}
 @media (max-width:760px){body.por-pantallas .tarjetas-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.por-pantallas .tarjetas-nav a,.vista-boton{flex:none;white-space:nowrap}}
 body.por-pantallas .tarjetas-nav a{padding:4px 11px;font-size:.86rem}
+body.por-pantallas .tarjetas-nav a:not(.ficha-selec){box-sizing:border-box;min-width:34px;text-align:center;font-weight:700}
 body.por-pantallas .cabeza-postit{align-items:center}
 body.por-pantallas #teoria{padding-top:0;margin-top:0}
 body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}

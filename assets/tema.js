@@ -550,7 +550,7 @@ function proyectar(ap){
   let i = Math.min(Math.max(parseInt(location.hash.slice(1)||"1",10)-1,0), L.length-1);
   document.body.innerHTML = `<div class="proy-app">
     <header class="proy-cab"><div class="linea"><a href="${ap._ses ? "./" : url("estudiar")}" title="${ap._ses ? "Volver al tema" : "Salir del modo proyectar"}">${ic("x")}</a>
-      <span>${TEMA.info.curso} · ${ap._ses ? `${nomTema()} · ${ap._ses.tit}` : ap._nt}</span><span class="sp"></span><span id="cont" class="cont"></span></div>
+      <span>${TEMA.info.curso} · ${nomTema()}</span><span class="sp"></span><span id="cont" class="cont"></span></div>
       <h2 id="tit"></h2><div class="barra"><i id="bar"></i></div></header>
     <div class="lamina-zona" id="zona"><div class="lamina" id="lam"></div></div>
     <div class="proy-bot">
@@ -571,7 +571,7 @@ function proyectar(ap){
   function pasosOcultos(){ return [...$("lam").querySelectorAll(".paso.oculto")].map((e,k)=>[e, e.dataset.o!==undefined ? +e.dataset.o : 1000+k]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]); }
   function pintar(){
     const l = L[i];
-    $("tit").innerHTML = l.portada ? nomTema() : tx(l.titulo);
+    $("tit").innerHTML = l.portada ? "" : tx(l.titulo);
     const sep = l.portada ? {main:l.cuerpo, notas:[]} : separar(l.cuerpo);
     $("lam").innerHTML = l.portada
       ? `<div class="portada"><h2>${ap._numSpan}${ap.titulo}</h2>${sep.main.map(b=>bloque(b,"proyectar")).join("")}</div>`

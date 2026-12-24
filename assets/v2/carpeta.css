@@ -21,12 +21,10 @@ body.ancha .portada-pag.c-cab{display:flex;align-items:center;justify-content:sp
 .c-pest a:hover{margin-right:10px}
 .c-pest a:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 .abierto>.c-pest a{margin-right:0;margin-left:-3px;padding-left:27px}
-.c-hoja{grid-column:1;grid-row:1/-1;position:relative;padding:14px 30px 18px 70px;background:#fff;border:3px solid var(--c);border-radius:8px;box-shadow:0 0 0 12px var(--tapa)}
+.c-hoja{grid-column:1;grid-row:1/-1;position:relative;padding:20px 30px 14px 70px;background:#fff;border:3px solid var(--c);border-radius:8px;box-shadow:0 0 0 12px var(--tapa)}
 .c-hoja::before,.c-hoja::after{content:"";position:absolute;left:26px;width:20px;height:20px;border:1.5px solid #9aa3b2;border-radius:50%;background:var(--papel,#fdfdfb)}
 .c-hoja::before{top:26%}.c-hoja::after{top:68%}
 .js .c-tema:not(.abierto)>.c-hoja{display:none}
-.cuerpo .c-hoja h3{margin:0 0 8px;font:700 2.4rem/1.05 var(--f-mano);letter-spacing:0}
-.c-hoja h3 a{color:var(--c);text-decoration:none}.c-hoja h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .c-hist{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 26px;align-items:center;margin-bottom:14px}
 .c-hist svg{display:block;width:100%;height:auto;fill:none;stroke:var(--c);stroke-width:2}
 .c-hist svg .f{fill:color-mix(in srgb,var(--c) 14%,#fff)}.c-hist svg .g{stroke-width:3.5}.c-hist svg .e{stroke:var(--tinta)}
@@ -49,8 +47,7 @@ body.ancha .portada-pag.c-cab{display:flex;align-items:center;justify-content:sp
 /* en el ordenador y en la tableta apaisada, la carpeta entera cabe en la pantalla */
 @media (min-width:981px){
 .cuerpo>.carpeta{margin-bottom:0;height:calc(100vh - 142px);height:calc(100dvh - 142px);min-height:470px;max-height:820px}
-.c-hoja{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);overflow:auto}
-.c-hist,.c-fichas{grid-column:1/-1}
+.c-hoja{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;overflow:auto}
 .cuerpo .c-fichas{grid-auto-rows:minmax(64px,130px)}.c-muchas a{padding:8px 9px;gap:0 7px}.cuerpo .c-muchas b{font-size:.93rem;letter-spacing:-.015em}.cuerpo .c-muchas{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media (max-width:1240px){.c-fichas b{font-size:.96rem;letter-spacing:-.01em}.cuerpo .c-fichas{gap:11px}.c-hoja{padding-right:24px}}
@@ -59,7 +56,7 @@ body.ancha .portada-pag.c-cab{display:flex;align-items:center;justify-content:sp
 @media (max-width:680px){body.ancha .c-cab{flex-wrap:wrap;gap:6px 14px}.c-fichas a{overflow-wrap:break-word;hyphens:auto}.c-pest a{scroll-margin-top:70px}.carpeta{padding:0!important}.carpeta,.c-tema{display:block}.c-bloque{padding:0}.c-pest{font-size:1.4rem!important}
 .c-pest a,.abierto>.c-pest a{margin:0;padding:6px 14px;min-height:50px;border-radius:9px}.abierto>.c-pest{margin-bottom:0!important}.abierto>.c-pest a{border-radius:9px 9px 0 0}
 .c-hoja{padding:16px 16px 12px;box-shadow:none;min-height:0;margin-bottom:12px;border-top:0;border-radius:0 0 9px 9px}.c-hoja::before,.c-hoja::after{display:none}
-.cuerpo .c-hoja h3{font-size:2rem}.c-hist{display:block}.c-hist svg{max-width:170px;margin-bottom:10px}.c-fichas{gap:10px!important}.c-fichas a{min-height:0}}
+.c-hist{display:block}.c-hist svg{max-width:170px;margin-bottom:10px}.c-fichas{gap:10px!important}.c-fichas a{min-height:0}}
 @media (max-width:360px){.c-fichas{grid-template-columns:1fr!important}}
 /* lo que va debajo de la carpeta, plegado */
 .cuerpo .c-mas{max-width:1340px;margin:0;padding:0;border:0;border-bottom:1px solid var(--linea)}.c-mas>summary{cursor:pointer;padding:12px 2px;font:700 1.1rem/1.3 var(--f-titulo)}.c-mas[open]{padding-bottom:16px}

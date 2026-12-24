@@ -92,6 +92,11 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       else if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
     nav.append(botonVista("Ver todo seguido"));
     const pie = document.createElement("div"); pie.className = "pantalla-pie";
+    /* las fichas, por su número: el nombre va escrito en la propia ficha */
+    $$("a:not(.ficha-selec)", nav).forEach((a, k) => { a.title = a.textContent; a.setAttribute("aria-label", `Ficha ${k + 1}: ${a.textContent}`); a.textContent = k + 1; });
+    { const x = nav.querySelector(".ficha-selec"); if(x) x.textContent = "Selectividad"; }
+    /* en la primera y en la última ficha se pasa al apartado de al lado (los enlaces de .siguiente) */
+    const vecino = (sel, cl, antes, tras) => { const v = document.querySelector("nav.siguiente " + sel); return v ? `<a class="${cl}" href="${v.getAttribute("href")}">${antes}${v.querySelector("b").innerHTML}${tras}</a>` : "<span></span>"; };
     let act = 0;
     const muestra = (i, sube) => { act = i; const P = PAGS[i];
       grupos.forEach(g => g.els.forEach(e => e.classList.toggle("oculta-pant", g !== P.g)));
@@ -99,9 +104,8 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       const idNav = P.g.t.dataset && P.g.t.dataset.con || P.g.t.id;
       $$("a", nav).forEach(a => a.classList.toggle("actual", a.getAttribute("href") === "#" + idNav));
       const ant = PAGS[i - 1], sig = PAGS[i + 1];
-      pie.innerHTML = (ant ? `<button type="button" class="boton fino" data-p="${i - 1}">← ${esc(ant.nom)}</button>` : "<span></span>")
-        + `<span class="pantalla-n">${i + 1} / ${PAGS.length}</span>`
-        + (sig ? `<button type="button" class="boton azul" data-p="${i + 1}">${esc(sig.nom)} →</button>` : "<span></span>");
+      pie.innerHTML = (ant ? `<button type="button" class="boton fino" data-p="${i - 1}">← ${esc(ant.nom)}</button>` : vecino("a:not(.sig)", "boton fino", "← ", ""))
+                + (sig ? `<button type="button" class="boton azul" data-p="${i + 1}">${esc(sig.nom)} →</button>` : vecino("a.sig", "boton azul", "", " →"));
       const ult = P.g.els[P.g.els.length - 1]; ult.after(pie);
       ajusta(!sube); if(sube) coloca(P);
       /* las gráficas se dibujan al aparecer: se vuelve a ajustar cuando ya están */
@@ -111,7 +115,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     const altoCab = () => { const c = document.querySelector("header.barra"); return (c ? c.getBoundingClientRect().height : 59) + nav.getBoundingClientRect().height + 12; };
     const visibles = () => PAGS[act].g.els.filter(e => !e.classList.contains("oculta-pant")).concat(pie);
     let alEntrar = true;
-    const ajusta = (entra) => { const vs = visibles(); vs.forEach(e => e.style.zoom = ""); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
+    const ajusta = (entra, dos) => { const vs = visibles(); vs.forEach(e => { e.style.zoom = ""; if(!dos) e.classList.remove("en-dos"); }); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
       /* en el móvil no se encoge: letra a tamaño normal y la ficha se desplaza hacia abajo */
       if(innerWidth < 760) return;
       /* al entrar en la página, la primera tarjeta tiene que caber debajo del título */
@@ -119,6 +123,10 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       const h = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52, cabe = innerHeight - arriba;
       /* si no cabe, se reduce (hasta el 62 %); si sobra sitio, se agranda (hasta el 145 %) para llenar la pantalla */
       const z = h > cabe ? Math.max(.62, cabe / h) : Math.min(1.45, cabe / h);
+      const T = vs.find(e => e.matches && e.matches(".tarjeta-tipo"));
+      if(T && !dos && z < .92 && innerWidth >= 1000 && !T.querySelector(":scope > .volteo.vuelta")){ T.classList.add("en-dos");
+        const h1 = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52;
+        if(h1 < h * .9) return ajusta(entra, true); T.classList.remove("en-dos"); }
       if(Math.abs(z - 1) > .03) vs.forEach(e => e.style.zoom = z.toFixed(3));
       /* con el zoom cambia el ancho y la altura de cada caja: se vuelve a medir y se corrige */
       /* se guarda el mayor zoom con el que cabe: si al medir oscila, se queda ese */
@@ -155,7 +163,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
 /* una tarjeta con data-aviso sale también como aviso al entrar en la página (una vez por sesión) */
 { const t = document.querySelector("[data-aviso]");
   let visto = false; try { visto = sessionStorage.getItem("aviso:" + location.pathname) === "1"; } catch(err) {}
-  if(t && !visto && !location.hash && window.HTMLDialogElement && !window.PAU_GENERANDO){
+  if(t && !visto && !document.body.classList.contains("por-pantallas") && !location.hash && window.HTMLDialogElement && !window.PAU_GENERANDO){
     const d = document.createElement("dialog"); d.className = "aviso-entrada";
     const h = t.querySelector("h3");
     d.innerHTML = `<h2>${h ? h.innerHTML : "Pasos"}</h2>`;
