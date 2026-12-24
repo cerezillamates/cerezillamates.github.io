@@ -75,11 +75,19 @@ window.reparteHojas = function(f){
   f.style.setProperty("--alto-hoja", H + "px"); f.scrollTop = 0;
   /* si la hoja está girando para enseñar el reverso, se mide como quedará al acabar el giro */
   var giro = f.closest(".gira"), giros = giro && giro.getAnimations ? giro.getAnimations().map(function(x){ var t = x.currentTime; x.currentTime = x.effect.getComputedTiming().endTime; return [x, t]; }) : [];
+  /* una tabla o una fórmula algo más ancha que la hoja se escribe un poco más pequeña, para verla entera */
+  var tope = f.getBoundingClientRect().left + W - 2;
+  todos(".katex-display,table", function(x){ if(x.dataset.k){ x.style.fontSize = ""; delete x.dataset.k; } });
+  todos(".katex-display,table", function(x){ if(x.closest(".katex-display,table") !== x || x.closest(".tpau,.lab,.tc-lab")) return; var b = x.getBoundingClientRect(), t = x.tagName === "TABLE", w = Math.max(b.width, x.scrollWidth), h = Math.min(tope, x.parentNode.getBoundingClientRect().right + 1) - b.left, j;
+    if(!b.width || w <= h + 3) return; var s = parseFloat(getComputedStyle(x).fontSize); x.dataset.k = 1;
+    for(j = 0; j < 4 && w > h + 1; j++){ s *= Math.max(.7, h / w * .99); x.style.fontSize = s + "px"; w = Math.max(t ? x.getBoundingClientRect().width : 0, x.scrollWidth); } });
   var y0 = f.getBoundingClientRect().top;
   function caja(x){ var r = x.getBoundingClientRect(); return {a: r.top - y0, b: r.bottom - y0, h: r.height}; }
-  var ENTERO = "p,li,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.katex-display", TITULO = "h3,h4,h5,.tit,.tpau-enus-t,.cm-raiz,.tpau-mas-t,.tpau-mas-ay";
+  var ENTERO = "p,li,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.katex-display,.tc-reg,.tc-seguidas", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.cm-raiz,.tpau-mas-t,.tpau-mas-ay";
   function salta(x, a){ /* x pasa a la hoja siguiente, con el rótulo que lleve justo encima */
-    for(var p = x.previousElementSibling; p && (p.matches(TITULO) || p.tagName === "P" && /:\s*$/.test(p.textContent)) && Math.floor((caja(p).a + 1) / H) === Math.floor((a + 1) / H) && caja(p).a % H > 2; p = p.previousElementSibling){ x = p; a = caja(p).a; }
+    for(;;){ var p = x.previousElementSibling, q = x.parentNode;
+      if(p){ if(!(p.matches(TITULO) || p.tagName === "P" && /:\s*$/.test(p.textContent)) || Math.floor((caja(p).a + 1) / H) !== Math.floor((a + 1) / H) || caja(p).a % H <= 2) break; x = p; a = caja(p).a; }
+      else { if(q === f || !q.parentNode || caja(q).a % H <= 2 || a - caja(q).a > H * .12 || Math.floor((caja(q).a + 1) / H) !== Math.floor((a + 1) / H) || /grid|flex/.test(getComputedStyle(q.parentNode).display) || x.closest("table") || q.closest("svg")) break; x = q; a = caja(q).a; } }
     var fin = (Math.floor((a + 1) / H) + 1) * H, e = document.createElement(x.tagName === "LI" ? "li" : x.tagName === "TR" ? "tr" : "div"); e.className = "m-salto"; e.setAttribute("aria-hidden", "true"); e.style.height = Math.max(0, fin - a) + "px";
     x.parentNode.insertBefore(e, x); var d = fin - caja(x).a; if(Math.abs(d) > .5) e.style.height = Math.max(0, parseFloat(e.style.height) + d) + "px"; }
   /* enunciados en dos columnas: pasa a la otra hoja la fila entera; el que solo cabe a lo ancho ocupa las dos */
@@ -89,6 +97,8 @@ window.reparteHojas = function(f){
       if(Math.floor((a + 1) / H) !== Math.floor((b - 1.5) / H)){ if(b - a <= H) salta(L[i], a); else for(; i < k; i++) mira(L[i], 3); } } }
   function mira(x, hondo){ if(x.nodeType !== 1 || x.classList.contains("m-salto")) return; var c = caja(x); if(!c.h && !x.children.length) return;
     if(x.matches("article") && !x.closest(".tc-cuatro") && c.a % H > 2){ salta(x, c.a); c = caja(x); }
+    /* un rótulo no se queda solo al final de la hoja */
+    var y = x.matches(TITULO) && x.nextElementSibling; if(y && !y.classList.contains("m-salto") && c.a % H > 2 && Math.floor((caja(y).a + 1) / H) > Math.floor((c.a + 1) / H)){ salta(x, c.a); return; }
     if(Math.floor((c.a + 1) / H) === Math.floor((c.b - 1.5) / H)) return;
     var pos = getComputedStyle(x), junto = /grid|flex/.test(pos.display); if(pos.position === "absolute" || pos.position === "fixed" || pos.display === "none") return;
     if(x.matches(".tpau-enus,.cuatro-cols,.tpau-cartas") && junto){ filas(x); return; }
@@ -127,6 +137,9 @@ window.etiquetaSeparadores = function(nav){ [].forEach.call(nav.querySelectorAll
 /* en el móvil los separadores van arriba, en fila: que se vea el de la hoja abierta */
 window.asomaSeparador = function(){ var a = document.querySelector(".m-seps .actual"), n = a && a.parentNode; if(n && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; };
 /* las gráficas y los laboratorios se dibujan un poco después: al cambiar de tamaño se vuelve a repartir */
-window.vigilaHojas = function(f, otra){ var m = new Map(), t = 0; if(!window.ResizeObserver) return function(){};
+window.vigilaHojas = function(f, otra){ var m = new Map(), t = 0;
+  /* cada letra llega cuando se usa por primera vez: al llegar, las líneas cambian de alto */
+  if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function(){ clearTimeout(t); t = setTimeout(function(){ if(f()) otra(); }, 30); });
+  if(!window.ResizeObserver) return function(){};
   var o = new ResizeObserver(function(L){ var c = false; L.forEach(function(e){ var h = Math.round(e.contentRect.height), a = m.get(e.target); if(a !== undefined && Math.abs(a - h) > 2) c = true; m.set(e.target, h); }); if(c){ clearTimeout(t); t = setTimeout(otra, 30); } });
   return function(){ [f()].concat([].slice.call(f().querySelectorAll("svg.graf,svg.tc-graf,img,canvas,.lab,.tc-lab,.tpau"))).forEach(function(x){ if(!m.has(x)){ m.set(x, Math.round(x.getBoundingClientRect().height)); o.observe(x); } }); }; };
