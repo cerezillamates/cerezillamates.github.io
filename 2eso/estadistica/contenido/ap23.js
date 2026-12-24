@@ -115,7 +115,7 @@ TEMA.registrar({
     { titulo:"Las herramientas", cuerpo:[
       {cols:[
         [{p:"<b>La calculadora del trabajo (web)</b>: escribís los datos y salen la tabla, las medidas y los gráficos."}, {html:`<p><a class="btn main" href="situacion.html">Abrir la calculadora del trabajo</a></p>`}],
-        [{p:"<b>La hoja de cálculo</b> (Google o Excel), como en el apartado 6. Los gráficos se copian en la presentación."}, {html:`<p><a class="btn" href="apuntes.html?ap=6">Apartado 6</a></p>`}]
+        [{p:"<b>La hoja de cálculo</b> (Google o Excel), como en el apartado 6. Los gráficos se copian en la presentación."}, {html:`<p><a class="btn" href="index.html#6-ficha-1">Apartado 6</a></p>`}]
       ]},
       {p:"La calculadora del trabajo sirve para comprobar las cuentas y ver los gráficos. Los gráficos que van en la presentación se hacen con la hoja de cálculo."},
       {p:"Si un grupo no puede recoger datos, puede usar datos oficiales (INE, Eurostat, datos abiertos de Madrid). Están en el apartado 6."}

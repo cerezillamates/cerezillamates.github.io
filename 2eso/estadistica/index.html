@@ -3,37 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mates">
 <title>Estadística · 2.º ESO · Mercedes Cerezo</title>
-<link rel="stylesheet" href="../../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../../assets/tema.css?v=20261224z">
-<link rel="stylesheet" href="../../assets/v2/eso.css?v=20261224e">
+<meta name="description" content="Estadística de 2.º ESO: Población, muestra e individuo. Variables cualitativas (nominales y ordinales) y cuantitativas (discretas y continuas). Frecuencia absoluta nᵢ, relativa fᵢ, porcentaje y frecuencia acumulada Nᵢ. Tablas con huecos. Barras, polígono de frecuencias, sectores, pictogram">
+<link rel="canonical" href="https://cerezillamates.github.io/2eso/estadistica/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<script src="../../assets/katex/katex.min.js"></script>
-<script src="info.js?v=20261224x"></script>
-<script src="graficos.js?v=20261202"></script>
-<script src="../../assets/v2/desliza.js?v=20261215"></script>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
+<link rel="stylesheet" href="../../assets/v2/tema-clase.css?v=20261224h6">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/katex/katex.min.js"></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<link rel="stylesheet" href="../../assets/v2/eso-fichas.css?v=20261224h6">
 </head>
-<body class="ix">
-<main id="indice"></main>
-<script>
-window.INDICE = {
-  entrada: "Los ejercicios que no termines en clase, en casa.",
-  signo: {1:{dib:"muestra"}, 2:{dib:"tabla"}, 3:{dib:"barras"}, 4:{dib:"centro"}, 5:{dib:"dispersion"}, 6:{dib:"calculadora"}},
-  extra: [
-    {t:"Trabajo final: presentación (ODS 11)", d:"Datos reales del pueblo, en grupo y en clase, contados en una presentación.",
-     b:[["Presentar","apuntes.html?ap=23&modo=proyectar"],["Dosier","apuntes.html?ap=23"],["Calculadora del trabajo","situacion.html"]]},
-    {t:"Batería para el trabajo", d:"En este tema no hay examen.",
-     b:[["Abrir la batería","bateria.html"],["Cómo usarla","apuntes.html?ap=21&modo=proyectar"]]},
-    {t:"Retos", d:"", b:[["Estrategias","apuntes.html?ap=24&modo=proyectar"],["Retos","clase.html?ap=24"]]}
-  ]
-};
-</script>
-<script src="../../assets/v2/eso-indice.js?v=20261224x"></script>
+<body class="tc">
+<noscript>Para ver el tema hay que activar JavaScript.</noscript>
+<script>/* las tablas de las fichas */
+window.TABLA=function(f){return '<div class="tc-tabla"><table>'+f.map(function(r){return "<tr>"+r.map(function(c,i){return i?"<td>"+c+"</td>":'<th scope="row">'+c+"</th>";}).join("")+"</tr>";}).join("")+"</table></div>";};</script>
+<script src="info.js?v=20261224h1"></script>
+<script src="graficos.js?v=20261224h1"></script>
+<script src="../../assets/v2/desliza.js?v=20261224h1"></script>
+<script src="../../assets/v2/simula-est.js?v=20261224h1"></script>
+<script src="../../assets/v2/tema-contenido.js?v=20261224h6"></script>
+<script src="carpeta.js?v=20261224h1"></script>
+<script src="contenido/ap1.js?v=20261224h1"></script>
+<script src="contenido/ap2.js?v=20261224h1"></script>
+<script src="contenido/ap3.js?v=20261224h1"></script>
+<script src="contenido/ap4.js?v=20261224h1"></script>
+<script src="contenido/ap5.js?v=20261224h1"></script>
+<script src="contenido/ap6.js?v=20261224h1"></script>
+<script src="contenido/ap21.js?v=20261224h1"></script>
+<script src="contenido/ap23.js?v=20261224h1"></script>
+<script src="contenido/ap24.js?v=20261224h1"></script>
+<script>TEMA.monta(); TEMA.enlaces = [["Batería para el trabajo final", "bateria.html"], ["Calculadora del trabajo", "situacion.html"]];</script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224h6"></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224h6"></script>
+<script src="../../assets/v2/tema-clase.js?v=20261224h6"></script>
 </body>
 </html>

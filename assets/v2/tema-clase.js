@@ -237,6 +237,7 @@ function ruta(){
   if(h === "videos") return verVideos();
   if(m){ var a = m[1] - 1, A = D.apartados[a], i = m[3] - 1, q = {a: a, tipo: {ficha:"f", detras:"r", clase:"c", actividades:"j"}[m[2]], i: i}, pinchado = -1;
     /* enlaces a un ejercicio suelto (los de las fichas en papel): su pantalla y, encima, la pizarra */
+    if(A && m[2] === "corregir" && A.era && A.era[i + 1]){ var era = A.era[i + 1]; m[2] = era[0]; i = era[1] - 1; }   /* cambió de sitio: detrás de su ficha */
     if(A && m[2] === "corregir"){ q = {a: a, tipo: "c", i: Math.floor(i / 4)}; pinchado = i % 4; }
     if(A && m[2] === "tarea" && A.tareas && A.tareas[i]){ m[2] = "ejercicio"; i = A.tareas[i] - 1; }
     if(A && m[2] === "ejercicio") A.fichas.forEach(function(_, k){ var j = detras(A, k).indexOf(i + 1); if(j >= 0){ q = {a: a, tipo: "r", i: k}; pinchado = j; } });
