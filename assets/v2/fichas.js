@@ -93,7 +93,8 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     nav.append(botonVista("Ver todo seguido"));
     const pie = document.createElement("div"); pie.className = "pantalla-pie";
     /* las fichas, por su número: el nombre va escrito en la propia ficha */
-    $$("a:not(.ficha-selec)", nav).forEach((a, k) => { a.title = a.textContent; a.setAttribute("aria-label", `Ficha ${k + 1}: ${a.textContent}`); a.textContent = k + 1; });
+    const MARCO = document.body.classList.contains("marco");   /* en la carpeta de papel (marco.js), los separadores llevan el nombre */
+    if(!MARCO) $$("a:not(.ficha-selec)", nav).forEach((a, k) => { a.title = a.textContent; a.setAttribute("aria-label", `Ficha ${k + 1}: ${a.textContent}`); a.textContent = k + 1; });
     { const x = nav.querySelector(".ficha-selec"); if(x) x.textContent = "Selectividad"; }
     /* en la primera y en la última ficha se pasa al apartado de al lado (los enlaces de .siguiente) */
     const vecino = (sel, cl, antes, tras) => { const v = document.querySelector("nav.siguiente " + sel); return v ? `<a class="${cl}" href="${v.getAttribute("href")}">${antes}${v.querySelector("b").innerHTML}${tras}</a>` : "<span></span>"; };
@@ -112,10 +113,10 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       clearTimeout(muestra.t); clearTimeout(muestra.t2); muestra.t = setTimeout(() => { ajusta(); if(sube) coloca(P); }, 350);
       muestra.t2 = setTimeout(() => { ajusta(); if(sube) coloca(P); }, 1200); };
     /* si no cabe en la pantalla, se reduce un poco (hasta el 62 %) para verla entera */
-    const altoCab = () => { const c = document.querySelector("header.barra"); return (c ? c.getBoundingClientRect().height : 59) + nav.getBoundingClientRect().height + 12; };
+    const altoCab = () => { if(MARCO) return teo.getBoundingClientRect().top - 24; const c = document.querySelector("header.barra"); return (c ? c.getBoundingClientRect().height : 59) + nav.getBoundingClientRect().height + 12; };
     const visibles = () => PAGS[act].g.els.filter(e => !e.classList.contains("oculta-pant")).concat(pie);
     let alEntrar = true;
-    const ajusta = (entra, dos) => { const vs = visibles(); vs.forEach(e => { e.style.zoom = ""; if(!dos) e.classList.remove("en-dos"); }); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
+    const ajusta = (entra, dos) => { if(MARCO) return; const vs = visibles(); vs.forEach(e => { e.style.zoom = ""; if(!dos) e.classList.remove("en-dos"); }); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
       /* en el móvil no se encoge: letra a tamaño normal y la ficha se desplaza hacia abajo */
       if(innerWidth < 760) return;
       /* al entrar en la página, la primera tarjeta tiene que caber debajo del título */
@@ -137,7 +138,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
         const z2 = Math.min(1.45, Math.max(.6, z0 * cabe / h2)); if(Math.abs(z2 - z0) < .01){ fin = h2 <= cabe + 2; break; } vs.forEach(e => e.style.zoom = z2.toFixed(3)); }
       if(!fin && cabeCon) vs.forEach(e => e.style.zoom = cabeCon.toFixed(3)); };
     /* al pulsar, la tarjeta se coloca justo debajo de las fichas */
-    const coloca = P => { const y = P.g.t.getBoundingClientRect().top + scrollY - altoCab(); window.scrollTo({top: Math.max(0, y)}); };
+    const coloca = P => { if(MARCO) return; const y = P.g.t.getBoundingClientRect().top + scrollY - altoCab(); window.scrollTo({top: Math.max(0, y)}); };
     let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => ajusta()); });
     window.addEventListener("load", () => { ajusta(); setTimeout(() => ajusta(), 700); });
     document.addEventListener("toggle", ev => { if(teo.contains(ev.target)) ajusta(); }, true);
@@ -152,11 +153,13 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     window.addEventListener("hashchange", desdeHash);
     /* pasar las fichas: flechas del teclado y deslizar el dedo */
     const pasa = d => { const i = act + d; if(i < 0 || i >= PAGS.length) return false; history.replaceState(null, "", "#" + PAGS[i].g.t.id); muestra(i, true); return true; };
-    document.addEventListener("keydown", ev => { if(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta) return; if(ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || document.body.classList.contains("pizarra")) return;
+    document.addEventListener("keydown", ev => { if(MARCO) return; if(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta) return; if(ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || document.body.classList.contains("pizarra")) return;
       if(ev.target.closest && ev.target.closest("input, textarea, select, [contenteditable], dialog, .lab, canvas")) return; if(document.querySelector("dialog[open]")) return;
       if(ev.key === "ArrowRight" && pasa(1)) ev.preventDefault(); if(ev.key === "ArrowLeft" && pasa(-1)) ev.preventDefault(); });
+    /* en la carpeta de papel las hojas las pasa pasa-hoja.js */
+    if(MARCO) window.FICHAS = {hay: d => !!PAGS[act + d], ir: d => { const n = act; pasa(d); return () => pasa(n - act); }, libre: () => !document.body.classList.contains("pizarra") && !(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta)};
     let tx = null, ty = 0;
-    teo.addEventListener("touchstart", ev => { if(ev.touches.length !== 1 || ev.target.closest(".lab, canvas, svg, .desliza, input, .dgrid")) { tx = null; return; } tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, {passive: true});
+    teo.addEventListener("touchstart", ev => { if(MARCO || ev.touches.length !== 1 || ev.target.closest(".lab, canvas, svg, .desliza, input, .dgrid")) { tx = null; return; } tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, {passive: true});
     teo.addEventListener("touchend", ev => { if(tx === null) return; const t = ev.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
       if(Math.abs(dx) > 70 && Math.abs(dy) < 50) pasa(dx < 0 ? 1 : -1); }, {passive: true});
     muestra(Math.max(0, deId(decodeURIComponent(location.hash.slice(1)))), false); } }
