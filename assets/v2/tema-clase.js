@@ -1,7 +1,6 @@
 /* Tema de ESO para dar la clase sobre él.
-   Cada apartado es una serie seguida: cada ficha y, detrás, sus ejercicios; después, los ejercicios de clase.
-   Al pinchar un ejercicio se abre en la pizarra (pizarra-clase.js), con los pasos de uno en uno.
-   apartado.detras dice qué ejercicios van detrás de cada ficha: [[1,3],[2],[4]].
+   Cada apartado es una serie seguida: primero las fichas (el resumen para estudiar) y después los ejercicios,
+   con el enunciado siempre arriba y los pasos de uno en uno. Encima de todo se puede escribir con la pizarra.
    Los datos de cada curso están en <curso>/<tema>/datos.js (window.TEMA). Las gráficas se describen con números y
    llevan siempre la escala escrita en los dos ejes.
    Sin ?. ni ?? para que funcione en el navegador antiguo de las pizarras digitales. */
@@ -107,16 +106,14 @@ if(window.SOLO_GRAFICAS) return;             /* bateria.html solo usa las gráfi
 var D = window.TEMA, S = null;               /* S = {a, tipo:"f"|"e", i, paso} */
 var CLAVE = "tc-letra", letra = 1;
 try { letra = +localStorage.getItem(CLAVE) || 1; } catch(e){}
-/* f: ficha · r: su reverso, con los ejercicios · c: ejercicios de clase, de 4 en 4 */
-function detras(A, i){ return A.detras ? A.detras[i] || [] : i === A.fichas.length - 1 ? A.ejercicios.map(function(_, j){ return j + 1; }) : []; }
-function serie(a){ var A = D.apartados[a], K = A.clase || [], s = [];
-  A.fichas.forEach(function(f, i){ s.push({a:a, tipo:"f", i:i, d:f}); if(detras(A, i).length) s.push({a:a, tipo:"r", i:i, d:f}); });
-  for(var p = 0; p * 4 < K.length; p++) s.push({a:a, tipo:"c", i:p, d:{t:"Ejercicios de clase"}});
+/* ejercicios de clase: pantallas de 4 (tipo "c") y, detrás de cada pantalla, sus 4 correcciones (tipo "x") */
+function serie(a){ var A = D.apartados[a], K = A.clase || [], s = A.fichas.map(function(f, i){ return {a:a, tipo:"f", i:i, d:f}; }).concat(A.ejercicios.map(function(f, i){ return {a:a, tipo:"e", i:i, d:f}; }));
+  for(var p = 0; p * 4 < K.length; p++){ s.push({a:a, tipo:"c", i:p, d:{t:"Ejercicios de clase"}}); K.slice(p*4, p*4 + 4).forEach(function(x, j){ s.push({a:a, tipo:"x", i:p*4 + j, d:{t:x[3] || "Ejercicio de clase", en:x[0], p:x[1], g:x[2]}}); }); }
   return s; }
 /* la batería resuelta, para corregirla en clase: solo en modo profesora (el alumnado la hace en bateria.html) */
-var NCTL = D.control ? D.apartados.push({t:"Batería para el examen, resuelta", d:"", fichas:[], ejercicios:[], clase:D.control, profe:true}) - 1 : -1;
+var NCTL = D.control ? D.apartados.push({t:"Batería del control, resuelta", d:"", fichas:[], ejercicios:[], clase:D.control, profe:true}) - 1 : -1;
 function profe(){ return document.documentElement.classList.contains("profe"); }
-var TIPO = {f:"ficha", r:"detras", c:"clase"};
+var TIPO = {f:"ficha", e:"ejercicio", c:"clase", x:"corregir"};
 var TODO = []; D.apartados.forEach(function(_, a){ TODO = TODO.concat(serie(a)); });
 function clave(u){ return (u.a + 1) + "-" + TIPO[u.tipo] + "-" + (u.i + 1); }
 function donde(u){ for(var i = 0; i < TODO.length; i++) if(TODO[i].a === u.a && TODO[i].tipo === u.tipo && TODO[i].i === u.i) return i; return -1; }
@@ -134,8 +131,8 @@ function armazon(){
   '<div class="tc-tizas" hidden></div><footer class="tc-pie" hidden></footer>';
   el(".tc-indice").innerHTML = '<a class="tc-volver" href="../../' + D.pagina + '">Volver a ' + D.curso + '</a>' + D.apartados.map(function(A, a){
     return '<section data-a="' + a + '"' + (A.profe ? ' class="solo-profe"' : "") + '><h2><span>' + (a + 1) + "</span><a href=\"#" + (a + 1) + (A.profe ? '-clase-1' : '-ficha-1') + '">' + A.t + "</a></h2>" + (A.profe ? "" : "<p>Fichas</p><ul>" + A.fichas.map(function(f, i){ return '<li><a href="#' + (a+1) + "-ficha-" + (i+1) + '">' + f.t + "</a></li>"; }).join("") +
-      '</ul><p>Ejercicios de las fichas</p><ol>' + A.ejercicios.map(function(f, i){ return '<li><a href="#' + (a+1) + "-ejercicio-" + (i+1) + '" title="' + esc(f.t) + '">' + (i+1) + "</a></li>"; }).join("") + "</ol>") + '<p>' + (A.profe ? "Pantallas" : "Ejercicios de clase") + '</p><ol>' + pantallas(A).map(function(t, i){ return '<li><a href="#' + (a+1) + "-clase-" + (i+1) + '">' + t + "</a></li>"; }).join("") + "</ol></section>"; }).join("") +
-    '<a class="tc-todas" href="bateria.html">Batería para el examen</a>' +
+      '</ul><p>Para explicar</p><ol>' + A.ejercicios.map(function(f, i){ return '<li><a href="#' + (a+1) + "-ejercicio-" + (i+1) + '" title="' + esc(f.t) + '">' + (i+1) + "</a></li>"; }).join("") + "</ol>") + '<p>' + (A.profe ? "Pantallas" : "Ejercicios de clase") + '</p><ol>' + pantallas(A).map(function(t, i){ return '<li><a href="#' + (a+1) + "-clase-" + (i+1) + '">' + t + "</a></li>"; }).join("") + "</ol></section>"; }).join("") +
+    '<a class="tc-todas" href="bateria.html">Batería para el control</a>' +
     '<a class="tc-todas" href="#fichas">Todas las fichas para estudiar</a>';
   if(window.innerWidth < 1000) document.body.classList.add("sin-indice");
 }
@@ -154,50 +151,60 @@ function lab(f){
   function pinta(){ el(".tc-labg", L).innerHTML = grafica(f.lab.g(v), 0); el(".tc-labf", L).innerHTML = mate(f.lab.f(v)); els("label", L).forEach(function(l, i){ el("span", l).textContent = num(v[i]); }); }
   L.addEventListener("input", function(ev){ v[+ev.target.dataset.i] = +ev.target.value; pinta(); }); pinta();
 }
-/* ejercicios de una pantalla, para abrirlos en la pizarra */
-function lista(u){ var A = D.apartados[u.a];
-  return u.tipo === "r" ? detras(A, u.i).map(function(n, j){ var x = A.ejercicios[n-1]; return {id: "e" + n, n: j + 1, tit: u.d.t + " · Ejercicio " + (j + 1), en: x.en, p: x.p, g: x.g}; })
-    : u.tipo === "c" ? A.clase.slice(u.i*4, u.i*4 + 4).map(function(x, j){ var n = u.i*4 + j + 1; return {id: "c" + n, n: n, tit: (A.profe ? "Batería para el examen" : "Ejercicios de clase") + " · " + n + " de " + A.clase.length, en: x[0], p: x[1], g: x[2]}; }) : []; }
-function abre(j){ var u = TODO[S.n], L = lista(u), x = L[j];
-  TEMA.pizarra.abrir({id: u.a + x.id, tit: x.tit, enun: '<div class="tc-texto tc-enun">' + texto(x.en) + "</div>",
-    sol: '<ol class="pzc-pasos">' + x.p.map(function(p){ return '<li class="paso oculto"><div>' + texto(p) + "</div></li>"; }).join("") + "</ol>",
-    graf: x.g ? function(n){ return n || seVe(x.g) ? grafica(x.g, n) : ""; } : null,
-    ant: j ? function(){ abre(j - 1); } : null, sig: j < L.length - 1 ? function(){ abre(j + 1); } : null}); }
+function partes(u){ return u.d.p.some(function(p){ return /(^|<br>)[a-f]\) /.test(p); }); }   /* varios apartados: el último paso no es «la» solución */
+function pasoHTML(p, i, u){ var fin = i === u.d.p.length - 1, sol = !partes(u), comp = /^Compruebo/.test(p);
+  return '<li class="' + (fin ? "fin" : "") + (i === S.paso - 1 ? " ahora" : "") + '"><span class="tc-n">' + (fin && comp ? "Comprobación" : fin && sol ? "Solución" : "Paso " + (i + 1)) + "</span><div>" + texto(p) + "</div></li>"; }
 
 function pinta(){
-  var u = TODO[S.n], E = el(".tc-escena"), A = D.apartados[u.a], cua = u.tipo === "c", L = lista(u);
-  document.body.classList.remove("tc-ini", "tc-rep"); document.body.classList.toggle("v-cuatro", cua);
+  var u = TODO[S.n], E = el(".tc-escena"), A = D.apartados[u.a], es = u.tipo === "e" || u.tipo === "x", cua = u.tipo === "c", n1 = cua ? u.i * 4 : 0;
+  document.body.classList.remove("tc-ini", "tc-rep"); document.body.classList.toggle("v-cuatro", cua); 
   E.innerHTML = '<div class="tc-cab">' + (cua ? '<p class="tc-que">' + (A.profe ? A.t : "Ejercicios de clase") + "<span>" + pantallas(A)[u.i] + " de " + A.clase.length + "</span></p>"
-      : '<p class="tc-que">Ficha ' + (u.i + 1) + " de " + A.fichas.length + (u.tipo === "r" ? "<span>Ejercicios</span>" : "") + "</p><h1>" + u.d.t + "</h1>") + '</div><div class="tc-rollo"></div><canvas class="tc-lienzo" aria-label="Pizarra para escribir"></canvas>';
-  function abrible(j){ return ' role="button" tabindex="0" data-e="' + j + '"'; }
-  if(cua) el(".tc-rollo").innerHTML = '<div class="tc-cuatro">' + L.map(function(x, j){ var g = x.g && seVe(x.g) ? grafica(grande(x.g), 0) : ""; return '<article class="tc-texto' + (g ? " cg" : "") + '"' + abrible(j) + '><span class="tc-num">' + x.n + "</span><div>" + texto(x.en) + "</div>" + g + "</article>"; }).join("") + "</div>";
-  else if(u.tipo === "r") el(".tc-rollo").innerHTML = '<div class="tc-ficha gira"><ol class="tc-detras">' + L.map(function(x, j){ return '<li class="tc-texto tc-enun"' + abrible(j) + "><b>" + x.n + "</b><div>" + texto(x.en) + "</div>" + (x.g && seVe(x.g) ? grafica(x.g, 0) : "") + "</li>"; }).join("") + '</ol></div><button type="button" class="tc-gira" data-h="ant">Ver la ficha</button>';
-  else { el(".tc-rollo").innerHTML = '<div class="tc-ficha' + (S.vuelve ? " gira" : "") + '">' + fichaHTML(u.d, true) + "</div>" + (detras(A, u.i).length ? '<button type="button" class="tc-gira" data-h="sig">Ejercicios</button>' : ""); if(u.d.lab) lab(u.d); }
+      : es ? '<p class="tc-que">Ejercicio ' + (u.i + 1) + " de " + (u.tipo === "x" ? A.clase : A.ejercicios).length + "<span>" + u.d.t + '</span>' + (u.tipo === "x" ? '<a class="tc-vuelve" href="#' + (u.a + 1) + "-clase-" + (Math.floor(u.i / 4) + 1) + '">Volver a los 4</a>' : "") + '</p><div class="tc-enun tc-texto">' + texto(u.d.en.replace(/([^>])<div class="tc-tabla">/, '$1<br><div class="tc-tabla">')) + "</div>"
+      : '<p class="tc-que">Ficha ' + (u.i + 1) + " de " + A.fichas.length + "</p><h1>" + u.d.t + "</h1>") + '</div><div class="tc-rollo"></div><canvas class="tc-lienzo" aria-label="Pizarra para escribir"></canvas>';
+  if(cua) el(".tc-rollo").innerHTML = '<div class="tc-cuatro">' + A.clase.slice(n1, n1 + 4).map(function(x, j){ var g = x[2] && seVe(x[2]) ? grafica(grande(x[2]), 0) : ""; return '<article class="tc-texto' + (g ? " cg" : "") + '"><a class="tc-num" href="#' + (u.a + 1) + "-corregir-" + (n1 + j + 1) + '" title="Corregir este ejercicio">' + (n1 + j + 1) + "</a><div>" + texto(x[0]) + "</div>" + g + "</article>"; }).join("") + "</div>";
+  else if(es) pintaPasos(); else { el(".tc-rollo").innerHTML = fichaHTML(u.d, true); if(u.d.lab) lab(u.d); }
   el(".tc-ap").textContent = (u.a + 1) + ". " + A.t;
   els(".tc-indice a").forEach(function(a){ var si = a.getAttribute("href") === "#" + clave(u); if(si) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   els(".tc-indice section").forEach(function(s, i){ s.classList.toggle("abierto", i === u.a); });
   var N = el(".tc-indice"), ac = el("[aria-current]", N); if(ac){ var q = ac.getBoundingClientRect(), w = N.getBoundingClientRect(); if(q.bottom > w.bottom - 8 || q.top < w.top) N.scrollTop += q.top - w.top - w.height / 3; }
   var P = el(".tc-pie"); P.hidden = false;
   var ant = TODO[S.n - 1], sig = TODO[S.n + 1]; if(sig && sig.a === NCTL && !profe()) sig = null;
-  P.innerHTML = '<button type="button" data-h="ant"' + (ant ? "" : " disabled") + '>Anterior</button>' +
-    (cua ? '<span class="tc-crono"><button type="button" data-h="tmenos" aria-label="Un minuto menos">−</button><button type="button" data-h="crono" title="Poner en marcha o parar"></button><button type="button" data-h="tmas" aria-label="Un minuto más">+</button></span>' : "") +
-    '<button type="button" class="tc-sig" data-h="sig"' + (sig ? "" : " disabled") + ">" + (!sig ? "Fin del tema" : sig.a !== u.a ? (sig.a === NCTL ? "Batería resuelta" : "Apartado " + (sig.a + 1)) : sig.tipo === "c" ? "De clase: " + pantallas(A)[sig.i] : sig.tipo === "r" ? "Ejercicios de la ficha" : "Siguiente ficha") + "</button>";
-  pinCrono(); alto(); piz.cambia(clave(u)); document.title = (cua ? "Ejercicios de clase" : u.d.t) + " · " + D.tema + " · " + D.curso;
+  P.innerHTML = '<button type="button" data-h="ant"' + (ant ? "" : " disabled") + '>Anterior</button><span class="tc-pasos"></span>' + 
+    (es || cua ? '<span class="tc-crono"><button type="button" data-h="tmenos" aria-label="Un minuto menos">−</button><button type="button" data-h="crono" title="Poner en marcha o parar"></button><button type="button" data-h="tmas" aria-label="Un minuto más">+</button></span>' : "") +
+    '<button type="button" class="tc-sig" data-h="sig"' + (sig ? "" : " disabled") + ">" + (!sig ? "Fin del tema" : sig.a !== u.a ? (sig.a === NCTL ? "Batería resuelta" : "Apartado " + (sig.a + 1)) : sig.tipo === "c" ? "De clase: " + pantallas(A)[sig.i] : sig.tipo === "x" ? "Corregir el " + (sig.i + 1) : sig.tipo === "e" ? "Ejercicio " + (sig.i + 1) : "Siguiente ficha") + "</button>";
+  pie(); var mt = cua ? "c" : "e"; if(mt !== crTipo){ crTipo = mt; if(!reloj){ minutos = cua ? 10 : 3; queda = minutos * 60; } } pinCrono(); alto(); piz.cambia(clave(u)); document.title = (cua ? "Ejercicios de clase" : es ? "Ejercicio " + (u.i + 1) : u.d.t) + " · " + D.tema + " · " + D.curso;
 }
 function alto(){ var R = el(".tc-rollo"); if(R) R.style.setProperty("--rh", Math.max(280, R.clientHeight - 36) + "px"); }
 window.addEventListener("resize", alto);
 /* ¿la gráfica es parte del enunciado o solo de la solución? */
 function seVe(g){ return Array.isArray(g) || (g.e || []).some(function(e){ var o = e[e.length - 1]; return !(o && typeof o === "object" && !Array.isArray(o) && o.k); }); }
-function ve(d){ var u = TODO[S.n + d]; if(u && (u.a !== NCTL || profe())){ VUELVE = d < 0 && TODO[S.n].tipo === "r"; location.hash = clave(u); } }
-var VUELVE = false;   /* se vuelve del reverso a la ficha: gira */
+function pintaPasos(){
+  var u = TODO[S.n], R = el(".tc-rollo"), g = u.d.g ? grafica(u.d.g, S.paso) : "";
+  R.innerHTML = '<div class="tc-cuerpo' + (g ? " con-graf" : "") + (Array.isArray(u.d.g) ? " varias" : "") + '">' + (g ? '<div class="tc-izq">' + g + "</div>" : "") + '<ol class="tc-der tc-lista tc-texto">' + u.d.p.slice(0, S.paso).map(function(p, i){ return pasoHTML(p, i, u); }).join("") + "</ol></div>";
+}
+function pie(){
+  var u = TODO[S.n], c = el(".tc-pasos"); if(u.tipo === "f" || u.tipo === "c"){ c.innerHTML = ""; return; }
+  var n = u.d.p.length;
+  c.innerHTML = '<button type="button" data-h="quita"' + (S.paso ? "" : " disabled") + '>Quitar paso</button><button type="button" class="tc-mas" data-h="paso"' + (S.paso < n ? "" : " disabled") + ">" + (S.paso < n ? (S.paso === n - 1 ? (partes(u) || /^Compruebo/.test(u.d.p[n - 1]) ? "Último paso" : "Ver la solución") : S.paso ? "Paso siguiente" : "Primer paso") : "Resuelto") + "</button><span>" + S.paso + " de " + n + "</span>";
+}
+function pon(p){
+  var u = TODO[S.n], n = u.d.p.length, sube = p > S.paso; S.paso = Math.max(0, Math.min(n, p)); if(piz.hoja()) piz.modo("sobre");
+  pintaPasos(); pie();
+  var R = el(".tc-rollo"), l = els(".tc-lista>li"); l = l[l.length - 1];
+  if(l && sube){ var b = l.getBoundingClientRect(), r = R.getBoundingClientRect(); if(b.bottom > r.bottom - 10) R.scrollTop += Math.min(b.bottom - r.bottom + 24, b.top - r.top - 10); }
+  piz.redibuja();
+}
+function avanza(){ var u = TODO[S.n]; if(u.d.p && S.paso < u.d.p.length) pon(S.paso + 1); else ve(1); }
+function atras(){ if(TODO[S.n].d.p && S.paso) pon(S.paso - 1); else ve(-1); }
+function ve(d){ var u = TODO[S.n + d]; if(u && (u.a !== NCTL || profe())) location.hash = clave(u); }
 
 /* ---------- portada del tema y todas las fichas ---------- */
 function portada(){
   S = null; piz.cierra(); document.body.classList.add("tc-ini"); document.body.classList.remove("tc-rep"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "";
   document.title = D.tema + " · " + D.curso + " · Mercedes Cerezo";
   el(".tc-escena").innerHTML = '<div class="tc-portada"><p class="tc-curso">' + D.curso + "</p><h1>" + D.tema + "</h1><p>" + D.intro + '</p><ol>' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
-    return "<li><h2>" + A.t + "</h2><p>" + A.d + '</p><p class="tc-ir"><a href="#' + (a+1) + '-ficha-1">' + A.fichas.length + " fichas con ejercicios</a><a href=\"#" + (a+1) + '-clase-1">' + A.clase.length + " ejercicios de clase</a></p></li>"; }).join("") +
-    '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería para el examen, 20 preguntas</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p></div>';
+    return "<li><h2>" + A.t + "</h2><p>" + A.d + '</p><p class="tc-ir"><a href="#' + (a+1) + '-ficha-1">' + A.fichas.length + ' fichas</a><a href="#' + (a+1) + '-ejercicio-1">' + A.ejercicios.length + " ejercicios para explicar</a><a href=\"#" + (a+1) + '-clase-1">' + A.clase.length + " ejercicios de clase</a></p></li>"; }).join("") +
+    '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería de 20 preguntas para el control</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p></div>';
 }
 function repaso(){
   S = null; piz.cierra(); document.body.classList.add("tc-rep"); document.body.classList.remove("tc-ini"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "Fichas para estudiar";
@@ -206,20 +213,15 @@ function repaso(){
 }
 var espera = 0;   /* el modo profesora se comprueba un instante después de cargar */
 function ruta(){
-  var h = location.hash.slice(1), m = /^(\d+)-(ficha|detras|clase|ejercicio|corregir)-(\d+)$/.exec(h);
-  if(TEMA.pizarra.abierta) TEMA.pizarra.cerrar();
+  var h = location.hash.slice(1), m = /^(\d+)-(ficha|ejercicio|clase|corregir)-(\d+)$/.exec(h);
   if(h === "fichas") return repaso();
-  if(m){ var a = m[1] - 1, A = D.apartados[a], i = m[3] - 1, q = {a: a, tipo: {ficha:"f", detras:"r", clase:"c"}[m[2]], i: i}, pinchado = -1;
-    /* enlaces a un ejercicio suelto (los de las fichas en papel): su pantalla y, encima, la pizarra */
-    if(A && m[2] === "corregir"){ q = {a: a, tipo: "c", i: Math.floor(i / 4)}; pinchado = i % 4; }
-    if(A && m[2] === "ejercicio") A.fichas.forEach(function(_, k){ var j = detras(A, k).indexOf(i + 1); if(j >= 0){ q = {a: a, tipo: "r", i: k}; pinchado = j; } });
-    var n = A ? donde(q) : -1; if(n >= 0 && TODO[n].a === NCTL && !profe()){ if(!espera){ espera = 1; setTimeout(ruta, 500); } return portada(); }
-    if(n >= 0){ S = {n: n, vuelve: VUELVE}; VUELVE = false; if(window.innerWidth < 1000) document.body.classList.add("sin-indice"); pinta(); if(pinchado >= 0 && lista(TODO[n])[pinchado]) abre(pinchado); return; } }
+  if(m){ var n = donde({a: m[1] - 1, tipo: {ficha:"f", ejercicio:"e", clase:"c", corregir:"x"}[m[2]], i: m[3] - 1}); if(n >= 0 && TODO[n].a === NCTL && !profe()){ if(!espera){ espera = 1; setTimeout(ruta, 500); } return portada(); }
+    if(n >= 0){ S = {n: n, paso: 0}; if(window.innerWidth < 1000) document.body.classList.add("sin-indice"); return pinta(); } }
   portada();
 }
 
 /* ---------- cronómetro para dejarles pensar ---------- */
-var minutos = 10, queda = 600, reloj = null;
+var minutos = 3, queda = 180, reloj = null, crTipo = "e";
 function pinCrono(){ var b = el('[data-h="crono"]'); if(!b) return; b.textContent = Math.floor(queda / 60) + ":" + ("0" + queda % 60).slice(-2); b.className = reloj ? (queda <= 10 ? "poco" : "corre") : queda === 0 ? "poco" : ""; }
 function crono(){ if(reloj){ clearInterval(reloj); reloj = null; queda = minutos * 60; } else { queda = minutos * 60; reloj = setInterval(function(){ queda--; if(queda <= 0){ queda = 0; clearInterval(reloj); reloj = null; } pinCrono(); }, 1000); } pinCrono(); }
 function cronoMas(d){ minutos = Math.max(1, Math.min(50, minutos + d)); queda = reloj ? Math.max(5, queda + 60 * d) : minutos * 60; pinCrono(); }
@@ -270,15 +272,14 @@ var piz = (function(){
 
 function entera(){ var d = document, e = d.documentElement; if(d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { var f = e.requestFullscreen || e.webkitRequestFullscreen; if(f) f.call(e); } }
 var HACE = { indice: function(b){ if(document.body.classList.contains("v-cuatro")){ document.body.classList.toggle("con-indice"); document.body.classList.remove("sin-indice"); return; } var no = document.body.classList.toggle("sin-indice"); b.setAttribute("aria-expanded", !no); }, menos: function(){ letra = Math.max(.7, Math.round((letra - .1) * 10) / 10); letraPon(); }, mas: function(){ letra = Math.min(2, Math.round((letra + .1) * 10) / 10); letraPon(); },
-  entera: entera, pizarra: function(){ piz.alterna(); }, ant: function(){ ve(-1); }, sig: function(){ ve(1); }, crono: crono, tmas: function(){ cronoMas(1); }, tmenos: function(){ cronoMas(-1); }, imprime: function(){ window.print(); } };
+  entera: entera, pizarra: function(){ piz.alterna(); }, ant: function(){ ve(-1); }, sig: function(){ ve(1); }, paso: function(){ pon(S.paso + 1); }, quita: function(){ pon(S.paso - 1); }, crono: crono, tmas: function(){ cronoMas(1); }, tmenos: function(){ cronoMas(-1); }, imprime: function(){ window.print(); } };
 armazon(); letraPon();
-document.addEventListener("click", function(ev){ var x = ev.target.closest("[data-e]"); if(x) return abre(+x.dataset.e); var b = ev.target.closest("button"); if(!b) return; if(b.dataset.h && HACE[b.dataset.h]) HACE[b.dataset.h](b); else if(b.dataset.z) piz.pulsa(b.dataset.z); });
+document.addEventListener("click", function(ev){ var b = ev.target.closest("button"); if(!b) return; if(b.dataset.h) HACE[b.dataset.h](b); else if(b.dataset.z) piz.pulsa(b.dataset.z); });
 document.addEventListener("fullscreenchange", function(){ var on = !!document.fullscreenElement; el('[data-h="entera"]').textContent = on ? "Salir" : "Pantalla completa"; document.body.classList.toggle("sin-indice", on || window.innerWidth < 1000); });
-document.addEventListener("keydown", function(ev){ if(!S || TEMA.pizarra.abierta || ev.altKey || ev.metaKey || ev.target.type === "range") return;
-  if((ev.key === "Enter" || ev.key === " ") && ev.target.dataset.e !== undefined){ ev.preventDefault(); return abre(+ev.target.dataset.e); }
+document.addEventListener("keydown", function(ev){ if(!S || ev.altKey || ev.metaKey || ev.target.type === "range") return;
   if(ev.ctrlKey){ if(ev.key === "z" && piz.abierta()){ ev.preventDefault(); piz.deshaz(); } return; }
   if(ev.key === " " && /^(BUTTON|A)$/.test(ev.target.tagName)) return;
-  if(ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " "){ ev.preventDefault(); ve(1); } else if(ev.key === "ArrowLeft" || ev.key === "PageUp"){ ev.preventDefault(); ve(-1); } else if(ev.key === "p" || ev.key === "P") piz.alterna(); });
+  if(ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " "){ ev.preventDefault(); avanza(); } else if(ev.key === "ArrowLeft" || ev.key === "PageUp"){ ev.preventDefault(); atras(); } else if(ev.key === "p" || ev.key === "P") piz.alterna(); });
 window.addEventListener("hashchange", ruta); ruta();
-window.TC = {todo: TODO, clave: clave};
+window.TC = {todo: TODO, clave: clave, pon: pon};
 })();

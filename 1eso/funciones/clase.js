@@ -69,6 +69,4 @@ TEMA.control = [
  ["Una máquina hace 15 tornillos por minuto. Escribe la fórmula. ¿Cuántos hace en 12 minutos? ¿Cuánto tarda en hacer 300?", ["$$y = 15x$$","$$y = 15 \\cdot 12 = 180$$<b>180 tornillos</b>","$$x = \\frac{300}{15} = 20$$<b>20 minutos</b>"],null,"Fórmula sin parte fija"],
  ["Patinar cuesta 4 € por entrar y 3 € por hora. Escribe la fórmula. ¿Cuánto cuestan 5 horas? ¿Cuántas horas se patina con 25 €?", ["$$y = 3x + 4$$","$$y = 3 \\cdot 5 + 4 = 19$$<b>19 €</b>","$$x = \\frac{25 - 4}{3} = \\frac{21}{3} = 7$$<b>7 horas</b>"],null,"Fórmula con parte fija"],
  ["Mesas en fila: con 1 mesa se sientan 4 personas; con 2, 6; con 3, 8. Escribe la fórmula. ¿Cuántas personas se sientan con 12 mesas?", ["Cada mesa añade 2 personas, y hay 2 más en las puntas.$$y = 2x + 2$$","$$y = 2 \\cdot 12 + 2 = 26$$<b>26 personas</b>"],null,"Buscar la regla"]];
-/* ejercicios que van detrás de cada ficha */
-[[[1,2,4],[3],[5]],[[4],[2,3],[1]],[[1],[2,4],[3]],[[1,2],[3,5],[4]]].forEach(function(d, a){ A[a].detras = d; });
 })();
