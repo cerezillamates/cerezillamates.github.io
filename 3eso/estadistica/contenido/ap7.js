@@ -103,7 +103,7 @@ TEMA.registrar({
     { titulo:"La varianza con datos sueltos", cuerpo:[
       {p:"Sin tabla, se puede hacer como dice la definición: lo que se separa cada dato de la media, al cuadrado, y la media de esos cuadrados."},
       {formula:"\\sigma^2 = \\dfrac{(x_1 - \\bar{x})^2 + (x_2 - \\bar{x})^2 + \\dots + (x_N - \\bar{x})^2}{N}"},
-      {ej:{enun:"Usuarios de una estación de bicis en 6 días (ejemplo del manual): 28, 55, 68, 47, 20, 80.",
+      {ej:{enun:"Usuarios de una estación de bicis en 6 días (ejemplo del manual): 28, 55, 68, 47, 20, 80. Calcula la desviación típica con la definición.",
         pasos:["$\\bar{x} = \\dfrac{298}{6} \\approx 49,67$",
                EST.tabla(["$x_i$","28","55","68","47","20","80"],[["$x_i - \\bar{x}$","−21,67","5,33","18,33","−2,67","−29,67","30,33"],["$(x_i - \\bar{x})^2$","469,59","28,41","335,99","7,13","880,31","919,91"]]),
                "$\\sigma^2 = \\dfrac{2641,33}{6} \\approx 440,22$ y $\\sigma = \\sqrt{440,22} \\approx 20,98$ usuarios"],
@@ -112,14 +112,14 @@ TEMA.registrar({
     { titulo:"El coeficiente de variación", cuerpo:[
       {def:["El <b>coeficiente de variación</b> compara la desviación típica con la media. Si es menor que 0,30 (30 %), la dispersión es <b>pequeña</b>; si es mayor, <b>grande</b>. Para comparar dos grupos: el de menor CV es el más <b>regular</b>."], etq:"Definición"},
       {formula:"CV = \\dfrac{\\sigma}{\\bar{x}} \\qquad \\text{(por 100, en \\%)}"},
-      {ej:{enun:"Paradas A y B: las dos con media 14 minutos. $\\sigma_A \\approx 1,29$ y $\\sigma_B \\approx 6,22$.",
+      {ej:{enun:"Paradas A y B: las dos con media 14 minutos. $\\sigma_A \\approx 1,29$ y $\\sigma_B \\approx 6,22$. ¿En cuál se sabe mejor lo que se va a esperar?",
         pasos:["A: $CV = \\dfrac{1,29}{14} \\approx 0,09$ → 9 %, dispersión pequeña", "B: $CV = \\dfrac{6,22}{14} \\approx 0,44$ → 44 %, dispersión grande"],
         res:"En la parada A se sabe mejor lo que se va a esperar.", lineal:true}}
     ]},
     { titulo:"Ampliación (para casa): la desviación media", cuerpo:[
       {def:["La <b>desviación media</b> es la media de lo que se separa cada dato de la media, sin tener en cuenta el signo (en valor absoluto)."], etq:"Definición"},
       {formula:"DM = \\dfrac{|x_1 - \\bar{x}| + |x_2 - \\bar{x}| + \\dots + |x_N - \\bar{x}|}{N}"},
-      {ej:{enun:"Minutos de retraso de un autobús en cinco trayectos: 5, 7, 9, 10, 12.",
+      {ej:{enun:"Minutos de retraso de un autobús en cinco trayectos: 5, 7, 9, 10, 12. Calcula la desviación media.",
         pasos:["$\\bar{x} = \\dfrac{43}{5} = 8,6$", "Distancias a la media: 3,6; 1,6; 0,4; 1,4; 3,4", "$DM = \\dfrac{10,4}{5} = 2,08$ min"],
         res:"De media, los retrasos se separan 2,08 min de la media.", lineal:true}},
       {p:"En el manual del concurso se llama MAD. Es más fácil de entender que $\\sigma$, pero en clase usamos sobre todo $\\sigma$."}

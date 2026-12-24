@@ -22,14 +22,13 @@ K.tema("2.º ESO", "2eso.html", "Fracciones", "Operar con fracciones, también n
  ["¿Por qué número hay que multiplicar $\\dfrac{4}{7}$ para que dé 1?", ["Por su inversa.$$\\dfrac{4}{7} \\cdot \\dfrac{7}{4} = \\dfrac{28}{28} = 1$$Es $\\dfrac{7}{4}$."]]]},
 {t:"Operaciones combinadas", d:"La prioridad, los paréntesis y los corchetes.",
  f:[
- ["Prioridad de las operaciones", "<ol><li><b>Paréntesis</b> de dentro.</li><li><b>Corchetes</b>.</li><li><b>Potencias y raíces</b>.</li><li><b>Multiplicaciones y divisiones</b>, de izquierda a derecha.</li><li><b>Sumas y restas</b>.</li></ol><p class='tc-ojo'>Una línea debajo de otra, copiando lo que aún no he hecho. Simplifica en cuanto puedas: las cuentas salen más pequeñas.</p>", K.g("\\dfrac{1}{2} + \\dfrac{3}{4} \\cdot \\dfrac{2}{3}||= \\dfrac{1}{2} + \\dfrac{1}{2}||= 1")],
- ["Dónde se falla más", "<ul><li>Sumar antes de multiplicar:</li></ul>$$2 + 3 \\cdot \\dfrac{1}{5} = 2 + \\dfrac{3}{5} = \\dfrac{13}{5}$$<p>No es $5 \\cdot \\dfrac{1}{5}$.</p><ul><li>Un menos delante del paréntesis cambia el signo del resultado:</li></ul>$$1 - \\left(\\dfrac{1}{2} - \\dfrac{3}{4}\\right) = 1 - \\left(-\\dfrac{1}{4}\\right) = 1 + \\dfrac{1}{4} = \\dfrac{5}{4}$$"]],
+ ["Prioridad de las operaciones", "<ol><li><b>Paréntesis</b> de dentro.</li><li><b>Corchetes</b>.</li><li><b>Potencias y raíces</b>.</li><li><b>Multiplicaciones y divisiones</b>, de izquierda a derecha.</li><li><b>Sumas y restas</b>.</li></ol><p>Una línea debajo de otra, copiando lo que aún no he hecho. Simplifica en cuanto puedas: las cuentas salen más pequeñas.</p><p class='tc-ojo'>$2 + 3 \\cdot \\dfrac{1}{5}$ no es $5 \\cdot \\dfrac{1}{5}$: primero multiplico.<br>El menos cambia el signo del paréntesis: $1 - \\left(\\dfrac{1}{2} - \\dfrac{3}{4}\\right) = 1 - \\left(-\\dfrac{1}{4}\\right) = 1 + \\dfrac{1}{4}$</p>", K.g("\\dfrac{1}{2} + \\dfrac{3}{4} \\cdot \\dfrac{2}{3}||= \\dfrac{1}{2} + \\dfrac{1}{2}||= 1")]],
  e:[
  ["Sin paréntesis", ...K.una("Calcula:", "2/3 + 5/6 : 5/2 - 1/4")],
  ["Con paréntesis", ...K.una("Calcula:", "(3/4 - 1/3) * 6/5 + 1/2")],
  ["Con corchetes", ...K.una("Calcula paso a paso y simplifica:", "8/3 + 1/2 : [2 - (1/3 + 5/6)]")],
  ["Otro con corchetes", ...K.una("Calcula paso a paso y simplifica:", "3/4 : [6 * (2/3 + 1/6) - 3]")]],
- o:[[1,2],[3,4]],
+ o:[[1,2,3,4]],
  c:[
  K.una("Calcula:", "1/2 + 3/5 * 5/6"), K.una("Calcula:", "7/4 - 1/2 : 2/3"), K.una("Calcula:", "(1/2 + 1/3) : 5/4"), K.una("Calcula:", "3 * (1/4 - 1/6) + 1/2"),
  K.una("Calcula:", "(2 - 3/5) * (1 - 2/7)"), K.una("Calcula:", "(1/2)^2 + 3/8 : 3/4"), K.una("Calcula:", "1 - [1/2 * (3/4 - 1/6)]"), K.una("Calcula:", "2/3 : [1/2 + (1 - 1/3)]")]},

@@ -80,15 +80,15 @@ TEMA.registrar({
     ]},
     { titulo:"Parámetro y estadístico", cuerpo:[
       {def:["<b>Parámetro</b>: un número que resume a toda la población.", "<b>Estadístico</b>: el mismo número calculado con la muestra. Sirve para estimar el parámetro."], etq:"Definición"},
-      {ej:{enun:"Población: las ciudades europeas de más de 50 000 habitantes. Muestra: 100 de ellas elegidas al azar.",
+      {ej:{enun:"Población: las ciudades europeas de más de 50 000 habitantes. Muestra: 100 de ellas elegidas al azar. Queremos saber cuántas tienen zona de bajas emisiones. ¿Cuál es el parámetro y cuál el estadístico?",
         pasos:["Parámetro: el porcentaje de <b>todas</b> esas ciudades que tienen zona de bajas emisiones (ZBE).", "Estadístico: el porcentaje de las <b>100</b> de la muestra que la tienen. Si 38 la tienen, el estadístico es 38 %."],
         res:"Con el 38 % de la muestra estimamos el porcentaje de toda la población.", lineal:true}}
     ]},
     { titulo:"Variables dependientes e independientes", cuerpo:[
       {def:["Dos variables son <b>dependientes</b> si están relacionadas: cuando cambia una, suele cambiar la otra. Si no tienen relación, son <b>independientes</b>."], etq:"Definición"},
       {cols:[
-        [{ej:{etq:"Dependientes", enun:"Habitantes de una ciudad y número de líneas de autobús.", pasos:["Cuantos más habitantes, más líneas suele haber."], res:"Están relacionadas.", lineal:true}}],
-        [{ej:{etq:"Independientes", enun:"Color de los autobuses y m² de zona verde de la ciudad.", pasos:["Uno no tiene nada que ver con el otro."], res:"No están relacionadas.", lineal:true}}]
+        [{ej:{etq:"Dependientes", enun:"Habitantes de una ciudad y número de líneas de autobús. ¿Son dependientes?", pasos:["Cuantos más habitantes, más líneas suele haber."], res:"Están relacionadas.", lineal:true}}],
+        [{ej:{etq:"Independientes", enun:"Color de los autobuses y m² de zona verde de la ciudad. ¿Son dependientes?", pasos:["Uno no tiene nada que ver con el otro."], res:"No están relacionadas.", lineal:true}}]
       ]}
     ]},
     { titulo:"Clasificamos datos del ODS 11", cuerpo:[
@@ -111,8 +111,8 @@ TEMA.registrar({
     { titulo:"¿Es representativa la muestra?", cuerpo:[
       {def:["Una muestra es <b>representativa</b> si se parece a la población: elegida <b>al azar</b> y con individuos de <b>todos los grupos</b>. Si no, tiene <b>sesgo</b>."], etq:"Definición"},
       {cols:[
-        [{ej:{etq:"Con sesgo", enun:"Para saber si la gente usa el autobús, preguntamos en la parada.", pasos:["En la parada solo hay gente que usa el autobús."], res:"No es representativa.", lineal:true}}],
-        [{ej:{etq:"Bien elegida", enun:"Para saber cuánto tardan en llegar los alumnos, sorteamos 5 de cada curso.", pasos:["Hay alumnos de todos los cursos, elegidos al azar."], res:"Sí es representativa.", lineal:true}}]
+        [{ej:{etq:"Con sesgo", enun:"Para saber si la gente usa el autobús, preguntamos en la parada. ¿Es representativa la muestra?", pasos:["En la parada solo hay gente que usa el autobús."], res:"No es representativa.", lineal:true}}],
+        [{ej:{etq:"Bien elegida", enun:"Para saber cuánto tardan en llegar los alumnos, sorteamos 5 de cada curso. ¿Es representativa la muestra?", pasos:["Hay alumnos de todos los cursos, elegidos al azar."], res:"Sí es representativa.", lineal:true}}]
       ]}
     ]},
     { titulo:"Resumen", soloEstudio:true, cuerpo:[

@@ -91,7 +91,7 @@ TEMA.registrar({
       {def:["La <b>media</b> $\\bar{x}$ es lo que le tocaría a cada dato si lo repartiéramos todo a partes iguales."], etq:"Definición"},
       {formula:"\\bar{x} = \\dfrac{\\text{suma de todos los datos}}{N}"},
       {cols:[
-        [{ej:{enun:"Incidencias del autobús urbano en una semana: lunes 5, martes 6, miércoles 2, jueves 5, viernes 8.",
+        [{ej:{enun:"Incidencias del autobús urbano en una semana: lunes 5, martes 6, miércoles 2, jueves 5, viernes 8. Calcula la media.",
           pasos:["Sumo todos los datos: $5 + 6 + 2 + 5 + 8 = 26$", "Divido entre el número de datos, $N = 5$: $\\bar{x} = \\dfrac{26}{5} = 5,2$"],
           res:"De media, 5,2 incidencias al día.", lineal:true}}],
         [{html:EST.barras(["L","M","X","J","V"],[5,6,2,5,8],{eje:"incidencias", linea:5.2, lineaT:"media 5,2", titulo:"incidencias del autobús"})}]
@@ -118,7 +118,7 @@ TEMA.registrar({
     ]},
     { titulo:"La moda", cuerpo:[
       {def:["La <b>moda</b> $Mo$ es el dato que más se repite."], etq:"Definición"},
-      {ej:{enun:"Plazas libres en una estación de bicis, contadas 11 veces a lo largo del día: 1, 2, 2, 3, 4, 5, 6, 7, 7, 7, 8.",
+      {ej:{enun:"Plazas libres en una estación de bicis, contadas 11 veces a lo largo del día: 1, 2, 2, 3, 4, 5, 6, 7, 7, 7, 8. ¿Cuál es la moda?",
         pasos:["El 7 sale 3 veces, más que ningún otro."+EST.fila([1,2,2,3,4,5,6,7,7,7,8],[7,8,9])], res:"$Mo = 7$ plazas", lineal:true}},
       {p:"Si dos datos empatan, hay dos modas: es <b>bimodal</b>. Si no se repite ninguno, no hay moda. Con palabras (transporte, color del contenedor) solo hay moda."}
     ]},
