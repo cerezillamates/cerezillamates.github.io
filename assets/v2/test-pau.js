@@ -146,6 +146,12 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       else if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
     nav.append(botonVista("Ver todo seguido"));
     const pie = document.createElement("div"); pie.className = "pantalla-pie";
+    /* las fichas, por su número: el nombre va escrito en la propia ficha */
+    const MARCO = document.body.classList.contains("marco");   /* en la carpeta de papel (marco.js), los separadores llevan el nombre */
+    if(!MARCO) $$("a:not(.ficha-selec)", nav).forEach((a, k) => { a.title = a.textContent; a.setAttribute("aria-label", `Ficha ${k + 1}: ${a.textContent}`); a.textContent = k + 1; });
+    { const x = nav.querySelector(".ficha-selec"); if(x) x.textContent = "Selectividad"; }
+    /* en la primera y en la última ficha se pasa al apartado de al lado (los enlaces de .siguiente) */
+    const vecino = (sel, cl, antes, tras) => { const v = document.querySelector("nav.siguiente " + sel); return v ? `<a class="${cl}" href="${v.getAttribute("href")}">${antes}${v.querySelector("b").innerHTML}${tras}</a>` : "<span></span>"; };
     let act = 0;
     const muestra = (i, sube) => { act = i; const P = PAGS[i];
       grupos.forEach(g => g.els.forEach(e => e.classList.toggle("oculta-pant", g !== P.g)));
@@ -153,19 +159,18 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       const idNav = P.g.t.dataset && P.g.t.dataset.con || P.g.t.id;
       $$("a", nav).forEach(a => a.classList.toggle("actual", a.getAttribute("href") === "#" + idNav));
       const ant = PAGS[i - 1], sig = PAGS[i + 1];
-      pie.innerHTML = (ant ? `<button type="button" class="boton fino" data-p="${i - 1}">← ${esc(ant.nom)}</button>` : "<span></span>")
-        + `<span class="pantalla-n">${i + 1} / ${PAGS.length}</span>`
-        + (sig ? `<button type="button" class="boton azul" data-p="${i + 1}">${esc(sig.nom)} →</button>` : "<span></span>");
+      pie.innerHTML = (ant ? `<button type="button" class="boton fino" data-p="${i - 1}">← ${esc(ant.nom)}</button>` : vecino("a:not(.sig)", "boton fino", "← ", ""))
+                + (sig ? `<button type="button" class="boton azul" data-p="${i + 1}">${esc(sig.nom)} →</button>` : vecino("a.sig", "boton azul", "", " →"));
       const ult = P.g.els[P.g.els.length - 1]; ult.after(pie);
       ajusta(!sube); if(sube) coloca(P);
       /* las gráficas se dibujan al aparecer: se vuelve a ajustar cuando ya están */
       clearTimeout(muestra.t); clearTimeout(muestra.t2); muestra.t = setTimeout(() => { ajusta(); if(sube) coloca(P); }, 350);
       muestra.t2 = setTimeout(() => { ajusta(); if(sube) coloca(P); }, 1200); };
     /* si no cabe en la pantalla, se reduce un poco (hasta el 62 %) para verla entera */
-    const altoCab = () => { const c = document.querySelector("header.barra"); return (c ? c.getBoundingClientRect().height : 59) + nav.getBoundingClientRect().height + 12; };
+    const altoCab = () => { if(MARCO) return teo.getBoundingClientRect().top - 24; const c = document.querySelector("header.barra"); return (c ? c.getBoundingClientRect().height : 59) + nav.getBoundingClientRect().height + 12; };
     const visibles = () => PAGS[act].g.els.filter(e => !e.classList.contains("oculta-pant")).concat(pie);
     let alEntrar = true;
-    const ajusta = (entra) => { const vs = visibles(); vs.forEach(e => e.style.zoom = ""); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
+    const ajusta = (entra) => { if(MARCO) return; const vs = visibles(); vs.forEach(e => e.style.zoom = ""); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
       /* en el móvil no se encoge: letra a tamaño normal y la ficha se desplaza hacia abajo */
       if(innerWidth < 760) return;
       /* detrás de la ficha, los enunciados a tamaño normal: si no caben, se baja con la rueda */
@@ -185,7 +190,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
         const z2 = Math.min(1.45, Math.max(.6, z0 * cabe / h2)); if(Math.abs(z2 - z0) < .01){ fin = h2 <= cabe + 2; break; } vs.forEach(e => e.style.zoom = z2.toFixed(3)); }
       if(!fin && cabeCon) vs.forEach(e => e.style.zoom = cabeCon.toFixed(3)); };
     /* al pulsar, la tarjeta se coloca justo debajo de las fichas */
-    const coloca = P => { const y = P.g.t.getBoundingClientRect().top + scrollY - altoCab(); window.scrollTo({top: Math.max(0, y)}); };
+    const coloca = P => { if(MARCO) return; const y = P.g.t.getBoundingClientRect().top + scrollY - altoCab(); window.scrollTo({top: Math.max(0, y)}); };
     let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => ajusta()); });
     window.addEventListener("load", () => { ajusta(); setTimeout(() => ajusta(), 700); });
     document.addEventListener("toggle", ev => { if(teo.contains(ev.target)) ajusta(); }, true);
@@ -200,18 +205,20 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     window.addEventListener("hashchange", desdeHash);
     /* pasar las fichas: flechas del teclado y deslizar el dedo */
     const pasa = d => { const i = act + d; if(i < 0 || i >= PAGS.length) return false; history.replaceState(null, "", "#" + PAGS[i].g.t.id); muestra(i, true); return true; };
-    document.addEventListener("keydown", ev => { if(ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || document.body.classList.contains("pizarra")) return;
+    document.addEventListener("keydown", ev => { if(MARCO) return; if(ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || document.body.classList.contains("pizarra")) return;
       if(ev.target.closest && ev.target.closest("input, textarea, select, [contenteditable], dialog, .lab, canvas")) return; if(document.querySelector("dialog[open]")) return;
       if(ev.key === "ArrowRight" && pasa(1)) ev.preventDefault(); if(ev.key === "ArrowLeft" && pasa(-1)) ev.preventDefault(); });
+    /* en la carpeta de papel las hojas las pasa pasa-hoja.js */
+    if(MARCO) window.FICHAS = {hay: d => !!PAGS[act + d], ir: d => { const n = act; pasa(d); return () => pasa(n - act); }, libre: () => !document.body.classList.contains("pizarra") && !(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta)};
     let tx = null, ty = 0;
-    teo.addEventListener("touchstart", ev => { if(ev.touches.length !== 1 || ev.target.closest(".lab, canvas, svg, .desliza, input, .dgrid")) { tx = null; return; } tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, {passive: true});
+    teo.addEventListener("touchstart", ev => { if(MARCO || ev.touches.length !== 1 || ev.target.closest(".lab, canvas, svg, .desliza, input, .dgrid")) { tx = null; return; } tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, {passive: true});
     teo.addEventListener("touchend", ev => { if(tx === null) return; const t = ev.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
       if(Math.abs(dx) > 70 && Math.abs(dy) < 50) pasa(dx < 0 ? 1 : -1); }, {passive: true});
     muestra(Math.max(0, deId(decodeURIComponent(location.hash.slice(1)))), false); } }
 /* una tarjeta con data-aviso sale también como aviso al entrar en la página (una vez por sesión) */
 { const t = document.querySelector("[data-aviso]");
   let visto = false; try { visto = sessionStorage.getItem("aviso:" + location.pathname) === "1"; } catch(err) {}
-  if(t && !visto && !location.hash && window.HTMLDialogElement && !window.PAU_GENERANDO){
+  if(t && !visto && !document.body.classList.contains("por-pantallas") && !location.hash && window.HTMLDialogElement && !window.PAU_GENERANDO){
     const d = document.createElement("dialog"); d.className = "aviso-entrada";
     const h = t.querySelector("h3");
     d.innerHTML = `<h2>${h ? h.innerHTML : "Pasos"}</h2>`;
@@ -234,8 +241,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261224k")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261222c").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261224t2")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261224t2").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -470,13 +477,19 @@ function monta(){
     subs.forEach(s => TIPOS.push({a, s, ex: ex.filter(e => e.s === s).sort(porRecientes)}));
   });
   /* ejercicios de los apuntes que no están entre los de este apartado: este apartado dentro de otro ejercicio */
-  const sueltos = APUNTES.filter(x => !x.n || !TIPOS.some(t => t.ex.some(e => e.n === x.n)))
+  /* sin nº: si su origen («Andalucía, PEvAU junio 2017, …») es de un examen que ya está entre los de este apartado, es el mismo ejercicio */
+  const sinAc = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const mismoExamen = x => { const o = sinAc(x.origen || ""), y = +(o.match(/\b(20\d\d)\b/) || [])[1];
+    return !!y && TIPOS.some(t => t.ex.some(e => e.y === y && e.c && o.includes(sinAc(e.c)) && (!e.cv || o.includes(sinAc(e.cv).split(" ")[0])))); };
+  const sueltos = APUNTES.filter(x => (!x.n || !TIPOS.some(t => t.ex.some(e => e.n === x.n))) && !mismoExamen(x))
     .map((x, i) => ({n:`ap-${pagina}-${i}`, suelto:true, c:x.origen, cv:"", y:"", lv:0, b:x.b, sol:"", ap:x, base:x.n}));
   if(sueltos.length) TIPOS.push({a:0, s:"Este apartado dentro de ejercicios de otros apartados", ex:sueltos});
   /* ejercicios de apartados anteriores con preguntas de este: se terminan aquí */
   if(IPAG2 >= 0){
     const ya = new Set(TIPOS.flatMap(t => t.ex).map(e => e.n));
-    const sin = P.ex.filter(e => !ya.has(e.n) && mainPg(e) && idx(mainPg(e)) >= 0 && idx(mainPg(e)) < IPAG2
+    /* el mismo examen guardado dos veces (en dos apartados): ya está si está su texto */
+    const yaTxt = new Set(TIPOS.flatMap(t => t.ex).map(clave));
+    const sin = P.ex.filter(e => !ya.has(e.n) && !yaTxt.has(clave(e)) && mainPg(e) && idx(mainPg(e)) >= 0 && idx(mainPg(e)) < IPAG2
         && !(e.pend || []).some(q => (P.paginas[q.a] || "").replace(/\.html$/, "") === pagina)
         && partes(e).some(q => q.pg === pagina))
       .map(e => Object.assign({}, e, {_sinAcabar:true, _parcial:true, _de:e.a, _partes:null})).sort(porRecientes);
@@ -631,7 +644,7 @@ function monta(){
       /* si la pizarra se queda más pequeña (al abrir la solución o al girar la tableta), lo escrito se reduce lo justo para que se vea entero */
       let X = 0, Y = 0; trazos.forEach(s => { if(!s.g) s.p.forEach(q => { if(q[0] > X) X = q[0]; if(q[1] > Y) Y = q[1]; }); });
       U = Math.max(.3, Math.min(1, X ? r.width / (X + 14) : 1, Y ? r.height / (Y + 14) : 1));
-      cv.style.backgroundSize = `${28 * U}px ${28 * U}px`;
+      cv.style.backgroundSize = `34px 120px,${28 * U}px ${28 * U}px,${28 * U}px ${28 * U}px`;
       cx.setTransform(d * U, 0, 0, d * U, 0, 0); redibuja(); };
     const linea = s => { if(!s.p.length) return; cx.save(); cx.globalCompositeOperation = s.g ? "destination-out" : "source-over";
       cx.strokeStyle = s.c; cx.lineWidth = s.w; cx.lineCap = cx.lineJoin = "round"; if(s.d) cx.setLineDash([12, 9]); cx.beginPath(); cx.moveTo(s.p[0][0], s.p[0][1]);
@@ -1113,7 +1126,7 @@ function monta(){
           <p class="tpau-meta">${hechos ? `<b class="tpau-ok">${hechos} te han salido</b> · ` : ""}<a href="${enlaceTabla(t)}">todos (${t.ex.length})</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
         ${lista.length ? `<ol class="tpau-enus">${lista.map((e, k) => enu(e, k, `data-l="${k}"`, e._prio !== undefined && tipos.includes(e) ? info(e) : (() => { const [fu, pr] = forma(e); return esc([fu, pr].filter(Boolean).join(" · ") || "lo básico"); })())).join("")}</ol>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-        ${tiempoL.length ? `<h5 class="tpau-enus-t">Para practicar más <small>(${tiempoL.length}, se hacen igual que los de arriba)</small></h5><ol class="tpau-enus tpau-enus-mas" start="${lista.length + 1}">${tiempoL.map((e, k) => enu(e, lista.length + k, `data-t="${k}"`, "")).join("")}</ol>` : ""}
+        ${tiempoL.length ? `<h5 class="tpau-enus-t">Para practicar más</h5><ol class="tpau-enus tpau-enus-mas" start="${lista.length + 1}">${tiempoL.map((e, k) => enu(e, lista.length + k, `data-t="${k}"`, "")).join("")}</ol>` : ""}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}" title="${esc(NOMPAG[yaHecho(e)] || yaHecho(e))}">${titulo(e)}</button>`).join(" ")}</p>` : ""}
         <p class="tpau-mini">${t.ex.some(esMal) ? `<button type="button" class="tpau-link" data-ir="repasar">Los que tengo que repasar</button> · ` : ""}<button type="button" class="tpau-link" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button></p>
         ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
@@ -1140,6 +1153,7 @@ function monta(){
 
   /* ---------- la sección del final: el apartado entero ---------- */
   const runG = corredor(caja, portada);
+  let TITF_ = {};
   function portada(){
     const nRep = est.repasar.filter(n => TODOS.some(e => e.n === n)).length;
     const lista = subs.length ? "" : TIPOS.map((t, k) => {
@@ -1156,31 +1170,41 @@ function monta(){
     const nTipos = MAS.reduce((n, m) => n + m.tipos.length + m.casa.length, 0);
     const mas = MAS.filter(m => m.tiempo.length).map((m, i) => `<details class="tpau-mas-sub"><summary>${esc(m.s)} <small>${m.tiempo.length}</small></summary>
         <ul class="tpau-tiempo-l">${m.tiempo.map((e, k) => `<li><button type="button" class="tpau-abre tpau-b${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-m="${MAS.indexOf(m)}" data-mk="${k}">${marcaLista(e)}${m.corto(e)}</button> <span class="tpau-como">como ${m.corto(e._como)}</span></li>`).join("")}</ul></details>`).join("");
+    /* lo que no está detrás de ninguna ficha: ejercicios de otros apartados con una parte de este, y los ejemplos de los apuntes.
+       Una tarjeta por ejercicio (comunidad, año y qué se hace aquí); al pincharla se abre en la pizarra. Sin enunciados seguidos. */
+    const fuera = TIPOS.map((t, k) => [t, k]).filter(([t]) => !subs.some(d => +d.dataset.a === t.a && (d.dataset.s || null) === t.s));
+    const TITF = TITF_ = {"Ejercicios sin acabar de otros apartados": ["Empezados en otro apartado", "Aquí haces solo la parte de " + (NOMPAG[pagina] || "este apartado").toLowerCase() + "."],
+      "Este apartado dentro de ejercicios de otros apartados": ["Resueltos en los apuntes", "Ejemplos de otros apartados que también traen esto."]};
+    const aqui = e => { const ls = e._termina ? [...e._termina.l.matchAll(/([a-z]\d?)\)/g)].map(m => m[1]) : partes(e).filter(q => q.pg === pagina).map(q => q.l);
+      return [...new Set(ls)].map(l => l + ")").join(", "); };
+    const carta = (e, k, i, n) => `<li class="tpau-carta${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-k="${k}" data-i="${i}" tabindex="0" role="button" title="Abrir en la pizarra, con la solución">
+        <b class="tpau-enu-n">${n}</b><span class="tpau-carta-t">${titulo(e)}${marcaLista(e)}</span>${aqui(e) ? `<span class="tpau-carta-q">Aquí: ${esc(aqui(e))}</span>` : ""}</li>`;
+    let num = 0;
+    const grupos = fuera.map(([t, k]) => { const [tt, ay] = TITF[t.s] || [nombreTipo(t), ""];
+      return `<h3 class="tpau-mas-t">${esc(tt)}</h3>${ay ? `<p class="tpau-mas-ay">${esc(ay)}</p>` : ""}<ol class="tpau-cartas${t.ex.length > 12 ? " plegada" : ""}">${t.ex.map((e, i) => carta(e, k, i, ++num)).join("")}</ol>${t.ex.length > 12 ? `<button type="button" class="tpau-link tpau-vermas" data-ver>Ver los ${t.ex.length}</button>` : ""}`; }).join("");
     caja.innerHTML = subs.length ? `
       <div class="tpau-portada">
-        <p class="tpau-resumen">Del mismo tipo que alguno de los problemas tipo de cada subapartado. Para practicar más.</p>
-        <div class="tpau-empezar">
-          <button type="button" class="boton azul" data-modo="tipos">Todos los problemas tipo (${nTipos})</button>
-          <button type="button" class="boton fino" data-modo="todos">Todos (${TODOS.length})</button>
-          ${nRep ? `<button type="button" class="boton fino" data-modo="repasar">Los que tengo que repasar (${nRep})</button>` : ""}
-        </div>
-        ${mas || `<p>No hay más: todos son problemas tipo.</p>`}
-        ${extra}
+        ${grupos || `<p class="tpau-mas-ay">Todos los ejercicios de esta página están detrás de sus fichas.</p>`}
+        <p class="tpau-mas-pie"><button type="button" class="boton fino" data-modo="todos">Hacer todos los de la página en la pizarra</button>
+          ${nRep ? `<button type="button" class="boton fino" data-modo="repasar">Los que tengo que repasar</button>` : ""}</p>
       </div>` : `
       <div class="tpau-portada">
         <p class="tpau-resumen"><b>${TODOS.length} ejercicios</b>.</p>
         <div class="tpau-empezar">
-          <button type="button" class="boton azul" data-modo="tipos">Todos los problemas tipo (${NTIPOS})</button>
-          <button type="button" class="boton fino" data-modo="todos">Todos (${TODOS.length})</button>
-          ${nRep ? `<button type="button" class="boton fino" data-modo="repasar">Los que tengo que repasar (${nRep})</button>` : ""}
+          <button type="button" class="boton azul" data-modo="tipos">Todos los problemas tipo</button>
+          <button type="button" class="boton fino" data-modo="todos">Todos</button>
+          ${nRep ? `<button type="button" class="boton fino" data-modo="repasar">Los que tengo que repasar</button>` : ""}
         </div>
         ${lista ? `<p class="tpau-o">Por tipos:</p><ol class="tpau-tipos">${lista}</ol>` : extra}
       </div>`;
     if(subs.length){ const sec = caja.closest("section"), h = sec && sec.querySelector("h2"); if(h) h.textContent = "Más problemas de selectividad";
       const intro = h && h.nextElementSibling; if(intro && intro.tagName === "P" && !intro.closest(".tpau-portada")) intro.hidden = true; }
   }
+  caja.addEventListener("keydown", ev => { const li = ev.target.closest && ev.target.closest(".tpau-carta"); if(li && ev.target === li && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); li.click(); } });
   caja.addEventListener("click", ev => {
+    const c = ev.target.closest(".tpau-carta"); if(c && caja.querySelector(".tpau-portada")?.contains(c)){ const t = TIPOS[+c.dataset.k]; runG.empieza(t.ex, +c.dataset.i, (TITF_[t.s] || [nombreTipo(t)])[0], true); return; }
     const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
+    if(b.dataset.ver !== undefined){ const ol = b.previousElementSibling; ol.classList.remove("plegada"); b.remove(); return; }
     const m = b.dataset.modo;
     if(m === "tipos") runG.empieza(subs.length ? MAS.flatMap(x => x.tipos.concat(x.casa)) : TIPOS.flatMap(t => cubre(t.ex)), 0, "Problemas tipo de todo el apartado");
     else if(b.dataset.m !== undefined) runG.empieza(MAS[+b.dataset.m].tiempo, +b.dataset.mk, `${MAS[+b.dataset.m].s}: más problemas`, true);
