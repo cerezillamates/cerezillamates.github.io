@@ -132,7 +132,7 @@ TEMA.registrar({
       ]}
     ]},
     { titulo:"Si sumo o multiplico todos los datos", cuerpo:[
-      {def:["Si sumo un número a todos los datos, la media sube ese número y $\\sigma$ <b>no cambia</b>: los datos se mueven juntos.", "Si multiplico todos por un número, la media y $\\sigma$ <b>se multiplican</b> por él."], etq:"Propiedad"},
+      {def:["Si sumo un número a todos los datos, la media sube ese número y $\\sigma$ <b>no cambia</b>: los datos se mueven juntos.", "Si multiplico todos por un número positivo, la media y $\\sigma$ <b>se multiplican</b> por él."], etq:"Propiedad"},
       {html:EST.tabla(["Agua (m³)","$\\bar{x}$","$\\sigma$"],[["2, 4, 6, 8","5","2,24"],["7, 9, 11, 13 (+5)","10","2,24"],["6, 12, 18, 24 (·3)","15","6,71"]])}
     ]},
     { titulo:"Resumen", soloEstudio:true, cuerpo:[

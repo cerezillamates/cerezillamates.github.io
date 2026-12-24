@@ -120,7 +120,7 @@ TEMA.registrar({
     { titulo:"🪄 Trucos y ⚠️ errores", cuerpo:[
       {truco:["<b>Grifos</b>: lo que hacen en 1 hora; suma; vuelta. Juntos tardan siempre <b>menos</b> que el más rápido."], etq:"🪄 Truco"},
       {truco:["<b>Mezclas</b>: el precio de la mezcla está siempre <b>entre</b> los dos precios, más cerca del que hay más cantidad."], etq:"🪄 Truco"},
-      {aviso:["Mezclar minutos y horas: 1 h 40 min = 1,67 h, no 1,40 h."], etq:"⚠️ Error"},
+      {aviso:["Mezclar minutos y horas: 1 h 40 min ≈ 1,67 h, no 1,40 h."], etq:"⚠️ Error"},
       {aviso:["En las aleaciones, hacer la media de los porcentajes sin tener en cuenta los gramos de cada lingote."], etq:"⚠️ Error"}
     ]},
 

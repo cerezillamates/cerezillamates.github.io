@@ -32,7 +32,7 @@ TEMA.registrar({
              R`<b>b)</b> Pagué el $100 - 35 = 65\,\%$ del precio de antes:`,
              cuadro("Porcentaje (%)","Precio (€)",["65","9,75"],["100","x"],"D"),
              R`$\dfrac{65}{100} = \dfrac{9,75}{x} \;\Rightarrow\; x = \dfrac{100 \cdot 9,75}{65} = 15$ €`],
-      res:"a) Pagué <b>72 €</b> por el abrigo.<br>b) La bufanda me costó <b>15 €</b>." },
+      res:"a) Pagué <b>72 €</b> por el abrigo.<br>b) La bufanda costaba antes <b>15 €</b>." },
     { nivel:"1,25 puntos", min:5,
       enun:"Un pantalón costaba 70 € y lo he pagado a 56 €. ¿Qué porcentaje de descuento me han hecho?",
       pasos:[R`Me han descontado $70 - 56 = 14$ €`, "El total es el precio de antes, 70 €:",

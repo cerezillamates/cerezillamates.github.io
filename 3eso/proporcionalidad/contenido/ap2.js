@@ -79,7 +79,7 @@ TEMA.registrar({
              R`$a = 5 \cdot 12 = 60$ € $\qquad b = 120 : 12 = 10$ horas`,
              R`<b>b)</b> Doble de grifos → mitad de horas: I. Constante (producto): $2 \cdot 9 = 18$`,
              R`$3 \cdot a = 18 \Rightarrow a = 6$ h $\qquad 6 \cdot b = 18 \Rightarrow b = 3$ h`],
-      res:"a) Son <b>D</b>, la constante es 12 €/h, a = 60 € y b = 10 horas.<br>b) Son <b>I</b>, la constante es 18, a = 6 horas y b = 3 grifos." },
+      res:"a) Son <b>D</b>, la constante es 12 €/h, a = 60 € y b = 10 horas.<br>b) Son <b>I</b>, la constante es 18, a = 6 horas y b = 3 horas." },
     { nivel:"Consolidación",
       enun:"Un coche consume 6,5 litros de gasolina cada 100 km. ¿Cuántos litros gastará en un viaje de Madrid a Valencia (360 km)? Si el litro cuesta 1,60 €, ¿cuánto costará la gasolina del viaje?",
       pasos:[R`Km → Litros, <b>D</b>: $\dfrac{100}{360} = \dfrac{6,5}{x} \;\Rightarrow\; x = \dfrac{360 \cdot 6,5}{100} = 23,4$ L`,
@@ -175,7 +175,7 @@ TEMA.registrar({
       {prop:["Imagina que una magnitud se hace el <b>doble</b>. ¿Qué le pasa a la otra?",
              "<b>el doble → D</b> &nbsp;·&nbsp; <b>la mitad → I</b> &nbsp;·&nbsp; <b>ninguna de las dos → N</b>"], etq:"La pregunta clave"},
       {ej:{etq:"✍️ Practicamos", enun:"¿D, I o N?",
-        pasos:["Litros de agua de una garrafa y lo que pesa → <b>D</b>",
+        pasos:["Litros de agua y lo que pesa el agua → <b>D</b>",
                "Grifos iguales abiertos y tiempo en llenar una piscina → <b>I</b>",
                "Velocidad de un tren y tiempo de un viaje → <b>I</b>",
                "Nota de un examen y horas que has dormido → <b>N</b>"]}}

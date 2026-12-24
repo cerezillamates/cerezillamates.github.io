@@ -63,7 +63,7 @@ TEMA.registrar({
     { titulo:"Ecuaciones factorizadas", cuerpo:[
       {prop:[R`$A \cdot B \cdot C = 0 \;$ si $\; A = 0$, o $B = 0$, o $C = 0$.`], etq:"Producto cero"},
       {ej:{enun:R`Resuelve $\;x(2x - 5)(x + 1) = 0$`, sinMarca:true, pasos:[R`$x = 0$`, R`$2x - 5 = 0 \;\Rightarrow\; x = \dfrac{5}{2}$`, R`$x + 1 = 0 \;\Rightarrow\; x = -1$`], res:R`$x = 0$, $x = \dfrac{5}{2}$ y $x = -1$`,
-        clave:"Tantos factores con x, tantas soluciones. Cada uno se iguala a 0 por separado."}}
+        clave:"Cada factor con x se iguala a 0 por separado. Si es de primer grado, da una solución."}}
     ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:["<b>No multiplicar todos los términos por el m.c.m.</b> También los que no tienen denominador."], etq:"Error 1"},

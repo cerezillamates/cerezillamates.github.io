@@ -139,7 +139,7 @@ TEMA.registrar({
                cuadro("Velocidad (km/h)","Horas",["80","5"],["48","x"]),
                R`Menos velocidad → más tiempo: <b>I</b>. Le damos la vuelta: $\dfrac{80}{48} = \dfrac{x}{5}$`,
                R`En cruz: $48 \cdot x = 80 \cdot 5 \;\Rightarrow\; x = \dfrac{400}{48} \approx 8,33$ h`,
-               R`$0,33$ h $\approx 0,33 \cdot 60 = 20$ min`],
+               R`$0,33$ h $\approx 0,33 \cdot 60 \approx 20$ min`],
         res:"El coche tardará <b>8 h 20 min</b>."}},
       {aviso:["8,33 h <b>no</b> son 8 h 33 min: 0,33 h son unos 20 min."]}
     ]},
