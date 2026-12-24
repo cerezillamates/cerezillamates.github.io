@@ -19,8 +19,12 @@ function mate(t, bloque){
   try { return katex.renderToString(t, {displayMode: !!bloque, throwOnError: true, strict: false}); }
   catch(e){ (window.ERRORES = window.ERRORES || []).push(t + " → " + e.message); return "<code>" + esc(t) + "</code>"; }
 }
+/* fórmulas seguidas, separadas con \\qquad: en pantallas estrechas pasan a la línea siguiente */
+function trozos(t){ var r = [""], h = 0, x = /\\qquad|\\begin|\\end|\\left|\\right(?![a-z])|\\[a-zA-Z]+|\\.|[{}]|[^\\{}]+/g, m;
+  while((m = x.exec(t))){ var q = m[0]; if(q === "\\qquad" && !h){ r.push(""); continue; } if(q === "{" || q === "\\begin" || q === "\\left") h++; if(q === "}" || q === "\\end" || q === "\\right") h--; r[r.length - 1] += q; }
+  return r.filter(function(q){ return q.trim(); }); }
 function texto(h){
-  return h.replace(/(\d) (?=\d{3}(?!\d))(?![^<]*>)/g, "$1\u00a0").replace(/(\d) (?=(ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))(?![^<]*>)/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ return '<div class="tc-formula">' + mate("\\displaystyle " + t, true) + "</div>"; })
+  return h.replace(/(\d) (?=\d{3}(?!\d))(?![^<]*>)/g, "$1\u00a0").replace(/(\d) (?=(ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))(?![^<]*>)/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ var L = trozos(t).map(function(q){ return '<div class="tc-formula">' + mate("\\displaystyle " + q, true) + "</div>"; }); return L.length > 1 ? '<div class="tc-seguidas">' + L.join("") + "</div>" : L[0]; })
           .replace(/\$([^$]+?)\$([.,;:?!)»]*)/g, function(_, t, z){ return z ? '<span class="tc-nw">' + mate(t) + z + "</span>" : mate(t); });
 }
 /* ---------- gráficas ----------
@@ -117,6 +121,7 @@ function serie(a){ var A = D.apartados[a], K = A.clase || [], s = [];
   return s; }
 /* la batería resuelta, para corregirla en clase: solo en modo profesora (el alumnado la hace en bateria.html) */
 var NCTL = D.control ? D.apartados.push({t:"Batería para el examen, resuelta", d:"", fichas:[], ejercicios:[], clase:D.control, profe:true}) - 1 : -1;
+function vetada(n){ return D.apartados[TODO[n].a].profe && !profe(); }
 function profe(){ return document.documentElement.classList.contains("profe"); }
 var TIPO = {f:"ficha", r:"detras", c:"clase", j:"actividades"};
 var TODO = []; D.apartados.forEach(function(_, a){ TODO = TODO.concat(serie(a)); });
@@ -196,14 +201,14 @@ function separadores(u, A){
     var si = v.i === u.i && (v.tipo === u.tipo || v.tipo === "f" && u.tipo === "r"); return '<a href="#' + clave(v) + '" class="' + (si ? "actual" : "") + (v.tipo === "c" || v.tipo === "j" ? " m-todo" : "") + '"' + (si ? ' aria-current="true"' : "") + ">" + (v.tipo === "c" ? (A.profe || A.bateria ? "" : "En clase, ") + pantallas(A)[v.i] : v.d.t) + "</a>"; }).join(""); etiquetaSeparadores(el(".m-seps"));
 }
 /* pasar la hoja: de ficha a ficha; los ejercicios de una ficha están detrás de ella */
-function vecina(d){ if(!S) return -1; var n = S.n - (TODO[S.n].tipo === "r" ? 1 : 0) + d; while(TODO[n] && TODO[n].tipo === "r") n += d; return !TODO[n] || TODO[n].a === NCTL && !profe() ? -1 : n; }
+function vecina(d){ if(!S) return -1; var n = S.n - (TODO[S.n].tipo === "r" ? 1 : 0) + d; while(TODO[n] && TODO[n].tipo === "r") n += d; return !TODO[n] || vetada(n) ? -1 : n; }
 function pon(n){ S = {n: n, vuelve: false}; history.replaceState(null, "", "#" + clave(TODO[n])); pinta(); }
 function alto(){ var R = el(".tc-rollo"); if(R) R.style.setProperty("--rh", Math.max(280, R.clientHeight - 36) + "px"); }
 window.addEventListener("resize", function(){ alto(); reparte(H.i); });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ reparte(H.i); });
 /* ¿la gráfica es parte del enunciado o solo de la solución? */
 function seVe(g){ return typeof g === "string" || Array.isArray(g) || (g.e || []).some(function(e){ var o = e[e.length - 1]; return !(o && typeof o === "object" && !Array.isArray(o) && o.k); }); }
-function ve(d){ var u = TODO[S.n + d]; if(u && (u.a !== NCTL || profe())){ VUELVE = d < 0 && TODO[S.n].tipo === "r"; location.replace("#" + clave(u)); } }   /* pasar de pantalla no llena el historial: la flecha atrás del navegador vuelve al índice */
+function ve(d){ var u = TODO[S.n + d]; if(u && !vetada(S.n + d)){ VUELVE = d < 0 && TODO[S.n].tipo === "r"; location.replace("#" + clave(u)); } }   /* pasar de pantalla no llena el historial: la flecha atrás del navegador vuelve al índice */
 var VUELVE = false;   /* se vuelve del reverso a la ficha: gira */
 
 /* ---------- portada del tema y todas las fichas ---------- */
@@ -212,9 +217,11 @@ function portada(){
   document.title = D.tema + " · " + D.curso + " · Mercedes Cerezo";
   el(".tc-escena").innerHTML = '<div class="tc-rollo"><div class="tc-ficha"><div class="m-fila"><h1 class="m-tit"><span>' + D.tema + '</span></h1></div><div class="m-flujo"><ol class="m-indice">' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
     return '<li><a href="#' + (a+1) + (A.fichas.length ? '-ficha-1">' : '-clase-1">') + A.t + "</a></li>"; }).join("") + '</ol><ul class="m-indice m-otros">' + (D.control ? '<li><a href="bateria.html">Batería para el examen</a></li><li class="solo-profe"><a href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></li>' : "") + (D.enlaces || []).map(function(v){ return '<li><a href="' + v[1] + '">' + v[0] + "</a></li>"; }).join("") + '<li><a href="#fichas">Todas las fichas</a></li>' +
-    (D.videos || []).map(function(v){ return '<li class="tc-vid"><a href="' + v[1] + '" target="_blank" rel="noopener">' + v[0] + "</a></li>"; }).join("") + "</ul></div></div></div>";
+    ((D.videos || []).length > 4 ? '<li><a href="#videos">Vídeos</a></li>' : videos()) + "</ul></div></div></div>";
   reparte(0);
 }
+function videos(){ return (D.videos || []).map(function(v){ return '<li class="tc-vid"><a href="' + v[1] + '" target="_blank" rel="noopener">' + v[0] + "</a></li>"; }).join(""); }
+function verVideos(){ portada(); salida(); el(".tc-escena .m-tit span").textContent = "Vídeos"; el(".tc-escena .m-flujo").innerHTML = '<ul class="m-indice m-otros">' + videos() + "</ul>"; reparte(0); }
 function repaso(){
   S = null; piz.cierra(); salida(); document.body.classList.add("tc-rep"); document.body.classList.remove("tc-ini"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "Fichas para estudiar";
   el(".tc-escena").innerHTML = '<div class="tc-rollo"><div class="tc-ficha"><div class="m-flujo tc-repaso"><p class="tc-imp"><button type="button" class="tc-b1" data-imprimir data-h="imprime">Imprimir las fichas</button></p>' + D.apartados.filter(function(A){ return A.fichas.length; }).map(function(A, a){
@@ -227,12 +234,13 @@ function ruta(){
   var h = location.hash.slice(1), m = /^(\d+)-(ficha|detras|clase|actividades|ejercicio|corregir|tarea)-(\d+)$/.exec(h);
   if(TEMA.pizarra.abierta) TEMA.pizarra.cerrar();
   if(h === "fichas") return repaso();
+  if(h === "videos") return verVideos();
   if(m){ var a = m[1] - 1, A = D.apartados[a], i = m[3] - 1, q = {a: a, tipo: {ficha:"f", detras:"r", clase:"c", actividades:"j"}[m[2]], i: i}, pinchado = -1;
     /* enlaces a un ejercicio suelto (los de las fichas en papel): su pantalla y, encima, la pizarra */
     if(A && m[2] === "corregir"){ q = {a: a, tipo: "c", i: Math.floor(i / 4)}; pinchado = i % 4; }
     if(A && m[2] === "tarea" && A.tareas && A.tareas[i]){ m[2] = "ejercicio"; i = A.tareas[i] - 1; }
     if(A && m[2] === "ejercicio") A.fichas.forEach(function(_, k){ var j = detras(A, k).indexOf(i + 1); if(j >= 0){ q = {a: a, tipo: "r", i: k}; pinchado = j; } });
-    var n = A ? donde(q) : -1; if(n >= 0 && TODO[n].a === NCTL && !profe()){ if(!espera){ espera = 1; setTimeout(ruta, 500); } return portada(); }
+    var n = A ? donde(q) : -1; if(n >= 0 && vetada(n)){ if(!espera){ espera = 1; setTimeout(ruta, 500); } return portada(); }
     if(n >= 0){ S = {n: n, vuelve: VUELVE}; VUELVE = false; document.body.classList.add("sin-indice"); el('[data-h="indice"]').setAttribute("aria-expanded", "false"); el(".m-mas").open = false; pinta(); if(pinchado >= 0 && lista(TODO[n])[pinchado]) abre(pinchado); return; } }
   portada();
 }

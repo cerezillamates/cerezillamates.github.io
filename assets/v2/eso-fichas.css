@@ -26,3 +26,22 @@ body.tc{--ind:#1f45b5;--ink:#262932;--rose:#cb1d2b;--ok:#0b7a3e;--muted:#545b68;
 .marco .m-hoja .rt-ses .rt-t:not(.cerrada) .rt-m p{color:var(--b-verde)}
 
 @media (max-width:600px){.tab-a{width:100%}.tab-a th,.tab-a td{padding:.2em .3em}.marco .tc-ficha .tab-a{font-size:.88em}}
+/* tablas y dibujos de Proporcionalidad y Estadística */
+body.tc{--sky:#1f45b5;--amb:#a8480f;--amb-hi:#e0a030;--amb-bg:#fff8e6;--ind-bg:#eef3ff;--ind2:#7b2d8b;--card:#fff}
+table.t{border-collapse:collapse;margin:.3em 0;font-size:1em}table.t th,table.t td{padding:.12em .7em;text-align:center;border:0;border-bottom:1.5px solid currentColor;font-weight:inherit;background:none}table.t tr:last-child>*{border-bottom:0}table.t th{font-weight:700}
+.tprop td.op{font-size:.8em;padding:.12em .2em;white-space:nowrap}.cuadro th.fl{font-size:.85em;white-space:nowrap}.cuadro td.x{font-weight:700}
+.tablas{display:flex;flex-wrap:wrap;gap:.3em 2em;align-items:flex-start}
+.si{color:var(--ok)}.no{color:var(--rose)}
+/* el trabajo en grupo: sus láminas, escritas en la hoja */
+.tc-trabajo{width:100%}.tc-cuerpo:has(.tc-trabajo){display:block}.tc-trabajo .tc-par{grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr))}
+.marco .tc-trabajo :is(.sa2-etqs){grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5em),1fr))}
+.marco .tc-trabajo :is(.sa2-pe td,.sa2-pe td:last-child,.sa2-pe .f,.sa2-etq,.sa2-etq .rac,.sa2-cart,.sa2-cart .pieza,.sa2-mia tr.tot td,.sa2-mia tr.pc td,.sa2-cart tr.tot td,.sa2-cart tr.pc td){background:none;box-shadow:none}
+.marco .tc-trabajo :is(.sa2-pe b.n,.sa2-mia thead th){background:none;color:var(--b-azul,#1f45b5)}
+.marco .tc-trabajo .sa2-pe{font-size:.8em;border-spacing:0}.marco .tc-trabajo .sa2-pe td{border-bottom:1px solid var(--line);border-radius:0;padding:.15em .5em}
+.marco .tc-trabajo :is(.sa2-etq,.sa2-etq h4,.sa2-comida,.sa2-pe th,.sa2-mia,.sa2-ir td:last-child){font-family:inherit}
+.marco .tc-trabajo .sa2-etq{border:1.5px solid var(--line);font-size:.72em}.marco .tc-trabajo .sa2-etq img{max-height:70px;background:none}
+.marco .tc-trabajo .sa2-cart{transform:none;padding:0;font-size:.86em}.marco .tc-trabajo .sa2-cart h3{font-size:1.4em}
+.marco .tc-trabajo .sa2-mia :is(th,td){border:0;border-bottom:1px solid var(--line)}.marco .tc-trabajo .sa2-mia tr.tot td{color:var(--b-morado)}.marco .tc-trabajo .sa2-mia tr.pc td{color:var(--b-rojo,#cb1d2b)}
+.marco .tc-trabajo .sa2-foto{max-height:calc(var(--alto-hoja,600px)*.5)!important;box-shadow:none;border:0}
+.sa-fases>div{padding:.2em 0}.sa-fases>div>b{margin-right:.6em}
+@media (max-width:600px){.marco .tc-par{display:block}.marco .tc-par>div+div{margin-top:.5em}.marco .tc-trabajo :is(.sa2-mia,.sa2-pe) :is(th,td){padding:.15em .25em}}
