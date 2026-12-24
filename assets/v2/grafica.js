@@ -650,7 +650,7 @@ const ESTATICAS = {
   tanPunto(svg){ const g = Graf(svg,{x:[-0.6,3.4],y:[-13,8],alto:220}).ejes({px:1,py:4,sinX:[1,2],sinY:[4]});
     const f=x=>x*x*x-9*x+2; g.curva(f,-0.5,3.25); g.recta(-0.3,1.8,2.15,-12.9,"tangente"); g.recta(1,0,1,-6,"guia"); g.punto(1,-6);
     g.recta(1,-6,1.5,-6,"guia"); g.recta(1.5,-6,1.5,-9,"guia"); g.texto(1,-4.7,"m = f′(1) = −6","etq","start",10,0);
-    g.texto(1,-6,"(1, −6)","etq","end",-10,18); g.texto(1,0,"a = 1","etq","middle",0,-8); g.texto(2.2,-11.5,"y = −6x","etq roja","start",4,0); g.pinta(); },
+    g.texto(1,-6,"(1, −6)","etq","end",-10,18); g.texto(1,0,"a = 1","etq","middle",0,-8); g.texto(2.2,-11.5,'r<tspan baseline-shift="sub" font-size="70%">tg</tspan>: y = −6x',"etq roja","start",4,0); g.pinta(); },
   curvConvexa(svg){ const g = Graf(svg,{x:[-0.3,4.2],y:[-0.3,3.2],alto:170}).ejes({px:1,py:1});
     const f=x=>0.5*(x-2)*(x-2)+1.1, d=x=>x-2; g.curva(f,0.1,3.9);
     [1,2,3].forEach(t=>{ g.recta(t-0.75,f(t)-0.75*d(t),t+0.75,f(t)+0.75*d(t),"tangente"); g.punto(t,f(t)); });
@@ -872,7 +872,7 @@ const ESTATICAS = {
     [[-3,0],[0,4.5],[3,0]].forEach(([u,v])=>g.punto(u,v)); g.texto(11,4,"y = 4","etq mano","end",-4,-8); g.pinta(); },
   bal26e(svg){ const g = Graf(svg,{x:[0,5],y:[-3,3],alto:300}).ejes({px:1,py:1});
     g.curva(x=>Math.log(2*x),0.03,5,"",300); g.curva(x=>x-1+Math.log(2),0,3.2,"r");
-    g.punto(0.5,0); g.punto(1,Math.log(2)); g.texto(1,Math.log(2),"(1, ln 2)","etq","start",8,14); g.texto(3,2.4,"tangente: pendiente 1","etq roja","end"); g.pinta(); },
+    g.punto(0.5,0); g.punto(1,Math.log(2)); g.texto(1,Math.log(2),"(1, ln 2)","etq","start",8,14); g.texto(3,2.4,'r<tspan baseline-shift="sub" font-size="70%">tg</tspan>: m = 1',"etq roja","end"); g.pinta(); },
   bal26o(svg){ const g = Graf(svg,{x:[0,16],y:[0,6],alto:300}).ejes({px:2,py:1});
     g.curva(x=>1+Math.sqrt(x-1),1,16,"",300); g.curva(x=>x/6+7/3,2,16,"r");
     g.punto(1,1); g.punto(10,4); g.texto(1,1,"mín (1, 1)","etq","start",8,16); g.texto(10,4,"(10, 4)","etq","middle",0,22); g.pinta(); },
@@ -919,7 +919,7 @@ const ESTATICAS = {
   cesio25(svg){ const g = Graf(svg,{x:[0,150],y:[0,11],alto:300}).ejes({px:30,py:1,nx:"t (años)",ny:"mg"});
     g.curva(t=>10*Math.pow(0.5,t/30),0,150,"",200); g.recta(0,9.771,53.3,0,"secante");
     g.punto(0,10); g.punto(30,5); g.punto(10,7.937);
-    g.texto(30,5,"(30, 5)","etq","start",8,-6); g.texto(10,7.937,"tangente en t = 10","etq mano","start",10,-8); g.pinta(); },
+    g.texto(30,5,"(30, 5)","etq","start",8,-6); g.texto(10,7.937,'r<tspan baseline-shift="sub" font-size="70%">tg</tspan> en t = 10',"etq mano","start",10,-8); g.pinta(); },
   derivadaGraf(svg){ const g = Graf(svg,{x:[-1,4],y:[-3,4],alto:320}).ejes({px:1,py:1});
     const f=x=>x*x*x/3-x*x+0.5, d=x=>x*x-2*x;
     g.curva(f,-1,4); g.curva(d,-1,4,"r"); g.punto(0,f(0)); g.punto(2,f(2)); g.punto(0,0); g.punto(2,0);
@@ -927,12 +927,12 @@ const ESTATICAS = {
   tangentes(svg){ const g = Graf(svg,{x:[-3.6,3.6],y:[-14,18],alto:340}).ejes({px:1,py:4});
     g.curva(x=>x*x*x-9*x+2,-3.6,3.6); g.recta(-3.6,3*-3.6+18,3.6,3*3.6+18,"secante"); g.recta(-3.6,3*-3.6-14,3.6,3*3.6-14,"secante");
     g.recta(-3.6,3*-3.6-3,3.6,3*3.6-3,"guia"); g.punto(-2,12); g.punto(2,-8);
-    g.texto(-2,12,"y = 3x + 18","etq mano","end",-10,-6); g.texto(2,-8,"y = 3x − 14","etq mano","start",12,20); g.pinta(); },
+    g.texto(-2,12,'r<tspan baseline-shift="sub" font-size="70%">tg</tspan>: y = 3x + 18',"etq mano","end",-10,-6); g.texto(2,-8,'r<tspan baseline-shift="sub" font-size="70%">tg</tspan>: y = 3x − 14',"etq mano","start",12,20); g.texto(3.2,3*3.2-3,"s","etq mano","start",6,4); g.pinta(); },
   paralelas(svg){ const g = Graf(svg,{x:[-0.5,5],y:[-8,14],alto:330}).ejes({px:1,py:2});
     g.curva(x=>5-16/x,0.6,5); g.curva(x=>x*x,-0.5,4,"b");
     g.recta(-0.5,4*-0.5-11,5,4*5-11,"secante"); g.recta(-0.5,4*-0.5-4,5,4*5-4,"secante");
     g.punto(2,-3); g.punto(2,4); g.texto(4.2,4.2*4.2,"g","etq","start",8,10); g.texto(4.8,5-16/4.8,"f","etq","start",4,18);
-    g.texto(2,-3,"pendiente 4","etq mano","start",12,22); g.texto(2,4,"pendiente 4","etq mano","end",-12,-4); g.pinta(); },
+    g.texto(2,-3,"m = 4","etq mano","start",12,22); g.texto(2,4,"m = 4","etq mano","end",-12,-4); g.pinta(); },
   glucosa(svg){ const g = Graf(svg,{x:[0,24.5],y:[0,360],alto:330}).ejes({px:2,py:50,nx:"t (h)",ny:"mg/dl"});
     const f1=t=>5/6*(t*t*t/3-12*t*t+108*t+108), f2=t=>t*t-40*t+546;
     g.curva(f1,0,12); g.curva(f2,12,24,"b"); g.recta(0,155,24,155,"guia");
