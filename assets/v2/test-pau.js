@@ -146,13 +146,13 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     document.body.classList.add("por-pantallas");
     { const bar = document.querySelector("header.barra"), fija = () => { if(bar) document.documentElement.style.setProperty("--alto-barra", bar.getBoundingClientRect().height + "px"); }; fija(); window.addEventListener("resize", fija); }
     grupos.forEach(g => { if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
-    if(selec) nav.insertAdjacentHTML("beforeend", `<a href="${SELEC_URL}" class="ficha-selec">Selectividad</a>`);
+    if(selec) nav.insertAdjacentHTML("beforeend", `<a href="${SELEC_URL}" class="ficha-selec">Todos los ejercicios de la PAU</a>`);
     nav.append(botonVista("Ver todo seguido"));
     const pie = document.createElement("div"); pie.className = "pantalla-pie";
     /* las fichas, por su número: el nombre va escrito en la propia ficha */
     const MARCO = document.body.classList.contains("marco");   /* en la carpeta de papel (marco.js), los separadores llevan el nombre */
     if(!MARCO) $$("a:not(.ficha-selec)", nav).forEach((a, k) => { a.title = a.textContent; a.setAttribute("aria-label", `Ficha ${k + 1}: ${a.textContent}`); a.textContent = k + 1; });
-    { const x = nav.querySelector(".ficha-selec"); if(x) x.textContent = "Selectividad"; }
+    { const x = nav.querySelector(".ficha-selec"); if(x) x.textContent = "Todos los ejercicios de la PAU"; }
     /* en la primera y en la última ficha se pasa al apartado de al lado (los enlaces de .siguiente) */
     const vecino = (sel, cl, antes, tras) => { const v = document.querySelector("nav.siguiente " + sel); return v ? `<a class="${cl}" href="${v.getAttribute("href")}">${antes}${v.querySelector("b").innerHTML}${tras}</a>` : "<span></span>"; };
     let act = 0;
