@@ -78,3 +78,4 @@ K.tema("3.º ESO", "3eso.html", "Potencias y raíces", "Exponentes negativos, un
  ["Simplifica: $3\\sqrt{8} - \\sqrt{50} + \\sqrt{28}$", ["$$\\sqrt{8} = 2\\sqrt{2} \\qquad \\sqrt{50} = 5\\sqrt{2} \\qquad \\sqrt{28} = 2\\sqrt{7}$$","$$6\\sqrt{2} - 5\\sqrt{2} + 2\\sqrt{7} = \\sqrt{2} + 2\\sqrt{7}$$","No se puede seguir: los radicandos son distintos."]]]}
 ]);
 })();
+window.TEMA.num = 2;   /* número del tema en el curso */

@@ -19,6 +19,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="assets/v2/estilo.css?v=20261222k">
+<link rel="stylesheet" href="assets/v2/carpeta.css?v=20261224y">
+<script src="assets/v2/carpeta.js?v=20261224y" defer></script>
 <script src="assets/v2/profe.js?v=20261207a"></script>
 <script src="assets/v2/mates.js?v=20261221a" defer></script>
 </head>
@@ -33,13 +35,164 @@
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
-<header class="portada-pag">
-  <p class="curso">Matemáticas Aplicadas a las Ciencias Sociales II</p>
+<header class="portada-pag c-cab" style="--tapa:#232c55">
   <h1>2.º Bachillerato CCSS</h1>
-  <p class="entrada">El examen tiene 4 ejercicios en 1 h 30 min; el de Análisis es el segundo y vale 3 puntos.</p>
-  <p style="font-size:1.15rem;margin-top:.6rem"><b>PAU de Andalucía:</b> 1, 2 y 3 de junio de 2027.</p>
+  <p class="c-nota"><b>PAU de Andalucía:</b> 1, 2 y 3 de junio de 2027</p>
   <p class="seguir" data-seguir hidden></p>
+  <a class="c-cerrar" href="index.html">Cerrar carpeta</a>
 </header>
+<div id="temas" class="carpeta c-cortas" style="--filas:8;--tapa:#232c55;view-transition-name:carpeta-2bach-ccss">
+<p class="c-bloque">Álgebra</p>
+<section class="c-tema" id="tema-1" style="--c:#0f6b4f">
+  <h2 class="c-pest"><a href="#tema-1"><b>1</b>Matrices</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 1 · Álgebra · Ejercicio 1 de la PAU</p>
+    <h3><a href="2bach-ccss/matrices/index.html">Matrices</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Las matrices A y B"><text x="4" y="74">A =</text><path class="e" d="M42 48h-6v44h6M88 48h6v44h-6"/><text class="m" x="52" y="65">1</text><text class="m" x="78" y="65">1</text><text class="m" x="52" y="85">0</text><text class="m" x="78" y="85">1</text><text x="104" y="74">B =</text><path class="e" d="M142 48h-6v44h6M188 48h6v44h-6"/><text class="m" x="152" y="65">1</text><text class="m" x="178" y="65">0</text><text class="m" x="152" y="85">1</text><text class="m" x="178" y="85">1</text></svg><div>
+      <p class="c-quien">Arthur Cayley, Inglaterra, 1858</p>
+      <p>Publica una memoria con las reglas para operar con matrices. En ella ya se ve que A · B y B · A no suelen ser iguales.</p>
+      <p class="c-prob">Compruébalo con estas dos matrices.</p>
+      <details><summary>Solución</summary><p>Las filas de A · B son (2, 1) y (1, 1); las de B · A, (1, 1) y (1, 2). A · B ≠ B · A.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2bach-ccss/matrices/operaciones.html"><b>Operaciones</b></a></li>
+<li><a href="2bach-ccss/matrices/potencias.html"><b>Potencias</b></a></li>
+<li><a href="2bach-ccss/matrices/determinantes.html"><b>Determinantes y rango</b></a></li>
+<li><a href="2bach-ccss/matrices/inversa.html"><b>Inversa</b></a></li>
+<li><a href="2bach-ccss/matrices/ecuaciones.html"><b>Ecuaciones matriciales</b></a></li>
+<li><a href="2bach-ccss/matrices/contexto.html"><b>Problemas</b></a></li>
+<li><a href="2bach-ccss/matrices/selectividad.html"><b>Ejercicios de selectividad</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2bach-ccss/matrices/index.html">Índice del tema</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-2" style="--c:#a8480f">
+  <h2 class="c-pest"><a href="#tema-2"><b>2</b>Sistemas</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 2 · Álgebra · Ejercicio 1 de la PAU</p>
+    <h3><a href="2bach-ccss/sistemas/index.html">Sistemas de ecuaciones</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="La órbita alargada de un asteroide alrededor del Sol"><ellipse class="f" cx="100" cy="70" rx="92" ry="52" transform="rotate(-14 100 70)"/><circle cx="78" cy="75" r="26"/><circle class="p" cx="78" cy="75" r="8"/><circle class="p" cx="176" cy="29" r="5"/><circle class="p" cx="60" cy="56" r="3.5"/><text class="m" x="172" y="15">Palas</text></svg><div>
+      <p class="c-quien">Gauss, Alemania, hacia 1809</p>
+      <p>Para la órbita del asteroide Palas resuelve un sistema de seis ecuaciones con seis incógnitas quitándolas una a una. En China ya lo hacían hace unos 2000 años:</p>
+      <p class="c-prob">3 haces de grano bueno, 2 de mediano y 1 de malo dan 39 medidas; 2, 3 y 1 dan 34; 1, 2 y 3 dan 26. ¿Cuánto da un haz de cada clase?</p>
+      <details><summary>Solución</summary><p>3x + 2y + z = 39; 2x + 3y + z = 34; x + 2y + 3z = 26. El bueno da 9,25 medidas, el mediano 4,25 y el malo 2,75.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2bach-ccss/sistemas/plantear.html"><b>Plantear</b></a></li>
+<li><a href="2bach-ccss/sistemas/gauss.html"><b>Gauss y clasificar</b></a></li>
+<li><a href="2bach-ccss/sistemas/parametros.html"><b>Con un parámetro</b></a></li>
+<li><a href="2bach-ccss/sistemas/matricial.html"><b>Forma matricial</b></a></li>
+<li><a href="2bach-ccss/sistemas/contexto.html"><b>En contexto</b></a></li>
+<li><a href="2bach-ccss/sistemas/selectividad.html"><b>Ejercicios de selectividad</b></a></li>
+<li><a href="sistemas.html#ejercicios"><b>222 enunciados</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2bach-ccss/sistemas/index.html">Índice del tema</a><a href="sistemas-apuntes.pdf">PDF para imprimir</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-3" style="--c:#1d3fbf">
+  <h2 class="c-pest"><a href="#tema-3"><b>3</b>Prog. lineal</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 3 · Álgebra · Ejercicio 1 de la PAU</p>
+    <h3><a href="2bach-ccss/programacion-lineal/index.html">Programación lineal</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Una región factible con sus cuatro vértices"><path class="e" d="M24 6v126M10 120H196"/><path class="f" d="M24 120V24L114 72 144 120z"/><circle class="p" cx="24" cy="24" r="4"/><circle class="p" cx="114" cy="72" r="5"/><circle class="p" cx="144" cy="120" r="4"/><circle class="p" cx="24" cy="120" r="4"/><text x="60" y="98">R</text><text x="122" y="70">(3, 2)</text></svg><div>
+      <p class="c-quien">George Dantzig, Estados Unidos, 1947</p>
+      <p>Trabaja para las Fuerzas Aéreas y busca cómo planificar con recursos limitados. Crea el método símplex, que va de vértice en vértice hasta alcanzar el óptimo.</p>
+      <p class="c-prob">R es acotada y sus vértices son (0, 0), (4, 0), (3, 2) y (0, 4). ¿Dónde se alcanza el máximo de F(x, y) = 3x + 2y?</p>
+      <details><summary>Solución</summary><p>F(0, 0) = 0; F(4, 0) = 12; F(3, 2) = 13; F(0, 4) = 8. El máximo es 13 y se alcanza en el vértice (3, 2).</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2bach-ccss/programacion-lineal/plantear.html"><b>A1. Plantear</b></a></li>
+<li><a href="2bach-ccss/programacion-lineal/region.html"><b>A2. Región factible</b></a></li>
+<li><a href="2bach-ccss/programacion-lineal/vertices.html"><b>A3. Vértices</b></a></li>
+<li><a href="2bach-ccss/programacion-lineal/problemas-tipo.html"><b>Problemas tipo</b></a></li>
+<li><a href="2bach-ccss/programacion-lineal/selectividad.html"><b>Ejercicios de selectividad</b></a></li>
+<li><a href="2bach-ccss/programacion-lineal/repaso.html"><b>Repaso</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2bach-ccss/programacion-lineal/index.html">Índice del tema</a><a href="programacion-lineal-apuntes.pdf">PDF para imprimir</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-4" style="--c:#5b35a5">
+  <h2 class="c-pest c-aparte"><a href="#tema-4"><b>4</b>Análisis</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 4 · Ejercicio 2 de la PAU</p>
+    <h3><a href="2bach-ccss/analisis/index.html">Análisis</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Una curva con la tangente horizontal en su máximo y el área que encierra"><path class="e" d="M22 6v126M10 118H196"/><path class="f" d="M40 118V96Q104 -28 168 96V118z"/><path class="g" d="M40 96Q104 -28 168 96"/><path class="t" d="M50 34H158"/><circle class="p" cx="104" cy="34" r="5"/><text class="m" x="104" y="92">∫</text></svg><div>
+      <p class="c-quien">Newton y Leibniz, siglo XVII</p>
+      <p>Llegan a las derivadas y a las integrales cada uno por su lado: Newton, hacia 1665, y Leibniz, hacia 1673. Los signos dx e ∫ son de Leibniz. Antes, Fermat ya buscaba los máximos donde la tangente es horizontal.</p>
+      <p class="c-prob">Con 20 m de valla, ¿qué rectángulo tiene el área máxima?</p>
+      <details><summary>Solución</summary><p>A(x) = x(10 − x) = 10x − x²; A'(x) = 10 − 2x = 0 ⇔ x = 5; A''(5) = −2 &lt; 0. El área máxima se alcanza con un cuadrado de 5 m de lado y es de 25 m².</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2bach-ccss/analisis/limites.html"><b>Límites</b></a></li>
+<li><a href="2bach-ccss/analisis/asintotas.html"><b>Asíntotas</b></a></li>
+<li><a href="2bach-ccss/analisis/continuidad.html"><b>Continuidad</b></a></li>
+<li><a href="2bach-ccss/analisis/derivadas.html"><b>Derivadas</b></a></li>
+<li><a href="2bach-ccss/analisis/tangente.html"><b>Recta tangente</b></a></li>
+<li><a href="2bach-ccss/analisis/monotonia.html"><b>Monotonía</b></a></li>
+<li><a href="2bach-ccss/analisis/curvatura.html"><b>Curvatura</b></a></li>
+<li><a href="2bach-ccss/analisis/estudio.html"><b>Estudio y gráfica</b></a></li>
+<li><a href="2bach-ccss/analisis/optimizacion.html"><b>Optimización</b></a></li>
+<li><a href="2bach-ccss/analisis/parametros-condiciones.html"><b>Parámetros con condiciones</b></a></li>
+<li><a href="2bach-ccss/analisis/primitivas.html"><b>Primitivas</b></a></li>
+<li><a href="2bach-ccss/analisis/barrow.html"><b>Barrow</b></a></li>
+<li><a href="2bach-ccss/analisis/selectividad.html"><b>Ejercicios de selectividad</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2bach-ccss/analisis/index.html">Índice del tema</a></p>
+  </div>
+</section>
+<p class="c-bloque">Probabilidad y Estadística</p>
+<section class="c-tema" id="tema-5" style="--c:#a3275c">
+  <h2 class="c-pest"><a href="#tema-5"><b>5</b>Probabilidad</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 5 · Probabilidad y Estadística · Ejercicios 3 y 4 de la PAU</p>
+    <h3><a href="2bach-ccss/probabilidad/index.html">Probabilidad</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Árbol de las partidas que faltan"><path d="M10 74 58 36M10 74 58 110M106 104 152 80M106 110 152 130"/><text x="64" y="40">3 a 1: gana</text><text x="64" y="115">2 a 2</text><text x="157" y="86">1/2</text><text x="157" y="137">1/2</text><text x="12" y="46">1/2</text><text x="12" y="112">1/2</text></svg><div>
+      <p class="c-quien">Pascal y Fermat, Francia, 1654</p>
+      <p>Se escriben cartas sobre cómo repartir una apuesta que se queda a medias. De ahí nace el cálculo de probabilidades.</p>
+      <p class="c-prob">Dos jugadores ponen 32 monedas cada uno. Se lo lleva todo el primero que gane tres partidas. Lo dejan cuando van 2 a 1. ¿Cómo reparten las 64 monedas?</p>
+      <details><summary>Solución</summary><p>El que va perdiendo tiene que ganar dos seguidas: 1/2 · 1/2 = 1/4. Le tocan 16 monedas, y al otro, 48.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2bach-ccss/probabilidad/laplace.html"><b>1. Laplace</b></a></li>
+<li><a href="2bach-ccss/probabilidad/sucesos.html"><b>2. Unión e intersección</b></a></li>
+<li><a href="2bach-ccss/probabilidad/condicionada.html"><b>3. Condicionada</b></a></li>
+<li><a href="2bach-ccss/probabilidad/tablas.html"><b>4. Tablas</b></a></li>
+<li><a href="2bach-ccss/probabilidad/arboles.html"><b>5. Árboles</b></a></li>
+<li><a href="2bach-ccss/probabilidad/bayes.html"><b>6. Total y Bayes</b></a></li>
+<li><a href="2bach-ccss/probabilidad/binomial.html"><b>7. Binomial</b></a></li>
+<li><a href="2bach-ccss/probabilidad/normal.html"><b>8. Normal</b></a></li>
+<li><a href="2bach-ccss/probabilidad/selectividad.html"><b>Ejercicios de selectividad</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2bach-ccss/probabilidad/index.html">Índice del tema</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-6" style="--c:#0b6a80">
+  <h2 class="c-pest"><a href="#tema-6"><b>6</b>Inferencia</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 6 · Probabilidad y Estadística · Ejercicios 3 y 4 de la PAU</p>
+    <h3><a href="2bach-ccss/inferencia/index.html">Inferencia</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="La curva normal con el 95 % central coloreado"><path class="f" stroke="none" d="M44.9 112L44.9 97.5 47.8 94.6 50.7 91.3 53.6 87.5 56.5 83.4 59.4 79.0 62.3 74.2 65.2 69.2 68.1 63.9 71.0 58.6 73.9 53.3 76.8 48.1 79.7 43.1 82.6 38.5 85.5 34.3 88.4 30.8 91.3 27.9 94.2 25.7 97.1 24.4 100.0 24.0 102.9 24.4 105.8 25.7 108.7 27.9 111.6 30.8 114.5 34.3 117.4 38.5 120.3 43.1 123.2 48.1 126.1 53.3 129.0 58.6 131.9 63.9 134.8 69.2 137.7 74.2 140.6 79.0 143.5 83.4 146.4 87.5 149.3 91.3 152.2 94.6 155.1 97.5L155.1 112z"/><path class="g" d="M7.2 111.5 10.1 111.3 13.0 111.0 15.9 110.7 18.8 110.3 21.7 109.7 24.6 109.0 27.5 108.1 30.4 107.1 33.3 105.8 36.2 104.2 39.1 102.3 42.0 100.1 44.9 97.5 47.8 94.6 50.7 91.3 53.6 87.5 56.5 83.4 59.4 79.0 62.3 74.2 65.2 69.2 68.1 63.9 71.0 58.6 73.9 53.3 76.8 48.1 79.7 43.1 82.6 38.5 85.5 34.3 88.4 30.8 91.3 27.9 94.2 25.7 97.1 24.4 100.0 24.0 102.9 24.4 105.8 25.7 108.7 27.9 111.6 30.8 114.5 34.3 117.4 38.5 120.3 43.1 123.2 48.1 126.1 53.3 129.0 58.6 131.9 63.9 134.8 69.2 137.7 74.2 140.6 79.0 143.5 83.4 146.4 87.5 149.3 91.3 152.2 94.6 155.1 97.5 158.0 100.1 160.9 102.3 163.8 104.2 166.7 105.8 169.6 107.1 172.5 108.1 175.4 109.0 178.3 109.7 181.2 110.3 184.1 110.7 187.0 111.0 189.9 111.3 192.8 111.5"/><path class="e" d="M4 112H196"/><text class="m" x="100" y="90">95 %</text><text class="m" x="100" y="133">μ</text></svg><div>
+      <p class="c-quien">Gauss, 1809, y Neyman, 1937</p>
+      <p>Gauss usa la curva normal para los errores al observar los astros. Los intervalos de confianza son de Jerzy Neyman, un matemático que trabajó en Varsovia y en Londres.</p>
+      <p class="c-prob">¿Qué valor crítico corresponde a una confianza del 95 %?</p>
+      <details><summary>Solución</summary><p>p(Z ≤ z) = 0,975 ⇔ z = 1,96. El valor crítico es 1,96.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2bach-ccss/inferencia/muestreo.html"><b>1. Muestreo</b></a></li>
+<li><a href="2bach-ccss/inferencia/distribuciones.html"><b>2. Distribuciones muestrales</b></a></li>
+<li><a href="2bach-ccss/inferencia/ic-media.html"><b>3. Intervalo para la media</b></a></li>
+<li><a href="2bach-ccss/inferencia/ic-proporcion.html"><b>4. Intervalo para la proporción</b></a></li>
+<li><a href="2bach-ccss/inferencia/selectividad.html"><b>Ejercicios de selectividad</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2bach-ccss/inferencia/index.html">Índice del tema</a></p>
+  </div>
+</section>
+</div>
+
+<section id="examen">
+  <h2>El examen de la PAU</h2>
+  <p>Son 4 ejercicios en 1 h 30 min. El 1 es de matrices y sistemas o de programación lineal, en algunos exámenes a elegir A o B. El 2 es de Análisis y vale 3 puntos. El 3 y el 4 son de probabilidad e inferencia, a veces juntas en el mismo ejercicio.</p>
+</section>
 
 <section id="criterios-curso">
   <h2>Unidades y criterios de evaluación</h2>
@@ -52,34 +205,6 @@
 <section id="entregas">
   <h2>Entregas semanales</h2>
   <p>Cuatro ejercicios del tema actual y uno de cada tema anterior, en un PDF a tu carpeta de Drive antes del domingo a las 23:59. <a href="2bach-ccss/entregas.html">Calendario y tu seguimiento con el código personal</a>.</p>
-</section>
-
-<section id="temas" class="ancho">
-  <h2>Temas de la PAU, por bloques</h2>
-  <h3 class="bloque-pau">Bloque 1 · Álgebra</h3>
-  <p class="bloque-pie">Ejercicio 1 de la PAU: matrices y sistemas o programación lineal (en algunos exámenes, a elegir A o B).</p>
-  <ol class="temario">
-    <li><span class="num">1</span><div><h3>Matrices</h3>
-      <div class="piezas"><a class="prim" href="2bach-ccss/matrices/index.html">Mapa del tema</a><a href="2bach-ccss/matrices/operaciones.html">Operaciones</a><a href="2bach-ccss/matrices/potencias.html">Potencias</a><a href="2bach-ccss/matrices/determinantes.html">Determinantes y rango</a><a href="2bach-ccss/matrices/inversa.html">Inversa</a><a href="2bach-ccss/matrices/ecuaciones.html">Ecuaciones matriciales</a><a href="2bach-ccss/matrices/contexto.html">Problemas</a><a href="2bach-ccss/matrices/selectividad.html">Ejercicios de selectividad</a></div></div></li>
-    <li><span class="num">2</span><div><h3>Sistemas de ecuaciones</h3>
-      <div class="piezas"><a class="prim" href="2bach-ccss/sistemas/index.html">Mapa del tema</a><a href="2bach-ccss/sistemas/plantear.html">Plantear</a><a href="2bach-ccss/sistemas/gauss.html">Gauss y clasificar</a><a href="2bach-ccss/sistemas/parametros.html">Con un parámetro</a><a href="2bach-ccss/sistemas/matricial.html">Forma matricial</a><a href="2bach-ccss/sistemas/contexto.html">En contexto</a><a href="2bach-ccss/sistemas/selectividad.html">Selectividad</a><a href="sistemas.html#ejercicios">222 enunciados</a><a href="sistemas-apuntes.pdf">PDF para imprimir</a></div></div></li>
-    <li><span class="num">3</span><div><h3>Programación lineal</h3>
-      <div class="piezas"><a class="prim" href="2bach-ccss/programacion-lineal/index.html">Mapa del tema</a><a href="2bach-ccss/programacion-lineal/plantear.html">A1. Plantear</a><a href="2bach-ccss/programacion-lineal/region.html">A2. Región factible</a><a href="2bach-ccss/programacion-lineal/vertices.html">A3. Vértices</a><a href="2bach-ccss/programacion-lineal/problemas-tipo.html">Problemas tipo</a><a href="2bach-ccss/programacion-lineal/selectividad.html">Ejercicios de selectividad</a><a href="2bach-ccss/programacion-lineal/repaso.html">Repaso</a><a href="programacion-lineal-apuntes.pdf">PDF para imprimir</a></div></div></li>
-  </ol>
-  <h3 class="bloque-pau">Bloque 2 · Análisis</h3>
-  <p class="bloque-pie">Ejercicio 2 de la PAU.</p>
-  <ol class="temario" start=4>
-    <li><span class="num">4</span><div><h3>Funciones, derivadas e integrales</h3>
-      <div class="piezas"><a class="prim" href="2bach-ccss/analisis/index.html">Mapa del bloque</a><a href="2bach-ccss/analisis/limites.html">Límites</a><a href="2bach-ccss/analisis/asintotas.html">Asíntotas</a><a href="2bach-ccss/analisis/continuidad.html">Continuidad</a><a href="2bach-ccss/analisis/derivadas.html">Derivadas</a><a href="2bach-ccss/analisis/tangente.html">Recta tangente</a><a href="2bach-ccss/analisis/monotonia.html">Monotonía</a><a href="2bach-ccss/analisis/curvatura.html">Curvatura</a><a href="2bach-ccss/analisis/estudio.html">Estudio y gráfica</a><a href="2bach-ccss/analisis/optimizacion.html">Optimización</a><a href="2bach-ccss/analisis/parametros-condiciones.html">Parámetros con condiciones</a><a href="2bach-ccss/analisis/primitivas.html">Primitivas</a><a href="2bach-ccss/analisis/barrow.html">Barrow</a><a href="2bach-ccss/analisis/selectividad.html">Selectividad: todos los ejercicios</a></div></div></li>
-  </ol>
-  <h3 class="bloque-pau">Bloque 3 · Probabilidad y Estadística</h3>
-  <p class="bloque-pie">Ejercicios 3 y 4 de la PAU: probabilidad e inferencia, a veces juntas en el mismo ejercicio (por ejemplo, la normal con la media muestral).</p>
-  <ol class="temario" start=5>
-    <li><span class="num">5</span><div><h3>Probabilidad</h3>
-      <div class="piezas"><a class="prim" href="2bach-ccss/probabilidad/index.html">Mapa del tema</a><a href="2bach-ccss/probabilidad/laplace.html">1. Laplace</a><a href="2bach-ccss/probabilidad/sucesos.html">2. Unión e intersección</a><a href="2bach-ccss/probabilidad/condicionada.html">3. Condicionada</a><a href="2bach-ccss/probabilidad/tablas.html">4. Tablas</a><a href="2bach-ccss/probabilidad/arboles.html">5. Árboles</a><a href="2bach-ccss/probabilidad/bayes.html">6. Total y Bayes</a><a href="2bach-ccss/probabilidad/binomial.html">7. Binomial</a><a href="2bach-ccss/probabilidad/normal.html">8. Normal</a><a href="2bach-ccss/probabilidad/selectividad.html">Tabla de selectividad</a></div></div></li>
-    <li><span class="num">6</span><div><h3>Inferencia</h3>
-      <div class="piezas"><a class="prim" href="2bach-ccss/inferencia/index.html">Mapa del tema</a><a href="2bach-ccss/inferencia/muestreo.html">1. Muestreo</a><a href="2bach-ccss/inferencia/distribuciones.html">2. Distribuciones muestrales</a><a href="2bach-ccss/inferencia/ic-media.html">3. Intervalo para la media</a><a href="2bach-ccss/inferencia/ic-proporcion.html">4. Intervalo para la proporción</a><a href="2bach-ccss/inferencia/selectividad.html">Tabla de selectividad</a></div></div></li>
-  </ol>
 </section>
 
   </main>

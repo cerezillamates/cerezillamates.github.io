@@ -55,3 +55,4 @@ K.tema("2.º ESO", "2eso.html", "Divisibilidad: MCD y mcm", "Factorizar deprisa,
  ["Un número da resto 1 al dividirlo entre 6 y también entre 9. ¿Cuál es el menor, aparte del 1?", ["Si quito 1, es múltiplo de 6 y de 9.", ...K.mcm(6,9), "$$18 + 1 = 19$$Es el <b>19</b>."]]]}
 ]);
 })();
+window.TEMA.num = 1;   /* número del tema en el curso */

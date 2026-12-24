@@ -32,6 +32,7 @@ TEMA.tx = tx;
 /* ---------- Bloques ---------- */
 const CAJAS = {def:"Definición", prop:"Propiedad", aviso:"Cuidado", nota:"Fíjate", resumen:"Resumen", truco:"Truco"};
 /* Iconos de línea (heredan el color del botón) */
+const nomTema = () => (TEMA.info.num ? `Tema ${TEMA.info.num} · ` : "") + TEMA.info.tema;
 const ICO = {ant:"M15 5l-7 7 7 7", sig:"M9 5l7 7-7 7", x:"M6 6l12 12M18 6L6 18", full:"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", menu:"M4 7h16M4 12h16M4 17h10",
   lapiz:"M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3", voz:"M4 10v4h4l5 4V6L8 10H4zM16 9.5a3.5 3.5 0 010 5M18.5 7a7 7 0 010 10", play:"M8 5l11 7-11 7z", pausa:"M8 5v14M16 5v14", otra:"M5 12a7 7 0 107-7H7M10 2L7 5l3 3",
   ficha:"M4 6h16v13H4zM4 10h16M8 14h8", arriba:"M12 19V5M6 11l6-6 6 6", menos:"M6 12h12", mas:"M6 12h12M12 6v12"};
@@ -469,7 +470,7 @@ function estudiar(ap){
   const secs = ap.laminas.filter(l=>!l.portada);
   const portada = ap.laminas.find(l=>l.portada);
   let h = `<header class="hero"><div class="wrap">
-    <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${TEMA.info.tema}</a></nav>
+    <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${nomTema()}</a></nav>
     <div class="kicker">Apuntes · ${ap._ap}</div>
     <h1>${ap._nt}</h1>
     <div class="est-cab">${sesionesAp().length ? sesionesAp().map(z=>`<a class="btn main" href="${urlSesion(z)}">Sesión ${TEMA.info.sesiones.indexOf(z)+1}</a>`).join("") : `<a class="btn main" href="${url("proyectar")}">Proyectar en clase</a>`}<button class="btn" onclick="print()">Imprimir</button>
@@ -549,7 +550,7 @@ function proyectar(ap){
   let i = Math.min(Math.max(parseInt(location.hash.slice(1)||"1",10)-1,0), L.length-1);
   document.body.innerHTML = `<div class="proy-app">
     <header class="proy-cab"><div class="linea"><a href="${ap._ses ? "./" : url("estudiar")}" title="${ap._ses ? "Volver al tema" : "Salir del modo proyectar"}">${ic("x")}</a>
-      <span>${TEMA.info.curso} · ${ap._ses ? `${TEMA.info.tema} · ${ap._ses.tit}` : ap._nt}</span><span class="sp"></span><span id="cont" class="cont"></span></div>
+      <span>${TEMA.info.curso} · ${ap._ses ? `${nomTema()} · ${ap._ses.tit}` : ap._nt}</span><span class="sp"></span><span id="cont" class="cont"></span></div>
       <h2 id="tit"></h2><div class="barra"><i id="bar"></i></div></header>
     <div class="lamina-zona" id="zona"><div class="lamina" id="lam"></div></div>
     <div class="proy-bot">
@@ -570,7 +571,7 @@ function proyectar(ap){
   function pasosOcultos(){ return [...$("lam").querySelectorAll(".paso.oculto")].map((e,k)=>[e, e.dataset.o!==undefined ? +e.dataset.o : 1000+k]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]); }
   function pintar(){
     const l = L[i];
-    $("tit").innerHTML = l.portada ? TEMA.info.tema : tx(l.titulo);
+    $("tit").innerHTML = l.portada ? nomTema() : tx(l.titulo);
     const sep = l.portada ? {main:l.cuerpo, notas:[]} : separar(l.cuerpo);
     $("lam").innerHTML = l.portada
       ? `<div class="portada"><h2>${ap._numSpan}${ap.titulo}</h2>${sep.main.map(b=>bloque(b,"proyectar")).join("")}</div>`
@@ -836,7 +837,7 @@ function casa(ap){
   const bat = !!ap.bateria;     // batería para preparar el trabajo final (sin examen): por pasos del trabajo
   const NIV = [["Básico","Ejercicios básicos"],["Consolidación","Para consolidar"],["Problema","Problemas"],["Para pensar","Para pensar más"]];
   let h = `<header class="hero"><div class="wrap">
-    <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${TEMA.info.tema}</a></nav>
+    <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${nomTema()}</a></nav>
     <div class="kicker">${bat ? "Trabajo final" : rep ? ap.titulo : "Tareas para casa · "+ap._ap}</div>
     <h1>${bat ? `Batería: ${E.length} ejercicios para preparar el trabajo` : rep ? `Los ${E.length} ejercicios de repaso` : ap._nt}</h1>
     <p class="lead">${rep ? "De aquí salen los ejercicios del control: hazlos todos. " : ""}Hazlos en tu cuaderno y después comprueba. Si te atascas, abre la solución <b>paso a paso</b>: mira solo el primer paso e intenta seguir tú.</p>

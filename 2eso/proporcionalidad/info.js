@@ -3,7 +3,7 @@
 window.TEMA = window.TEMA || {};
 TEMA.info = {
   curso: "2.º ESO", cursoUrl: "2eso.html",
-  tema: "Tema 3 · Proporcionalidad y problemas aritméticos",
+  num: 4, tema: "Proporcionalidad y problemas aritméticos",
   apartados: [
     {num:1, ico:"⚖️", corto:"Razón", titulo:"Razón y proporción", desc:"Razón, proporción, propiedad fundamental, cuarto y medio proporcional.", listo:true},
     {num:2, ico:"📈", corto:"Directa", titulo:"Proporcionalidad directa", desc:"Constante, regla de tres, reducción a la unidad, escalas y divisas.", listo:true},

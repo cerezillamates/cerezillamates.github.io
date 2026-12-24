@@ -19,7 +19,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="assets/v2/estilo.css?v=20261222c">
-<link rel="stylesheet" href="assets/v2/eso-portal.css?v=20261222c">
+<link rel="stylesheet" href="assets/v2/carpeta.css?v=20261224y">
+<script src="assets/v2/carpeta.js?v=20261224y" defer></script>
 <script src="assets/v2/profe.js?v=20261207a"></script>
 <script src="assets/v2/mates.js?v=20261221a" defer></script>
 </head>
@@ -33,44 +34,209 @@
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
-<header class="portada-pag">
-  <p class="curso">Matemáticas</p>
+<header class="portada-pag c-cab" style="--tapa:#1f463f">
   <h1>2.º ESO</h1>
   <p class="seguir" data-seguir hidden></p>
+  <a class="c-cerrar" href="index.html">Cerrar carpeta</a>
 </header>
-<section id="temas" class="ancho">
-  <section class="bloque">
-  <h2>Números</h2>
-  <ol class="temas-eso">
-    <li><a href="2eso/divisibilidad/index.html"><span class="signo" aria-hidden="true">MCD</span><h3>Divisibilidad: MCD y mcm</h3><p>Factorización, MCD y mcm de dos y tres números, y problemas.</p><span class="pie-t">3 apartados</span></a></li>
-    <li><a href="2eso/fracciones/index.html"><span class="signo" aria-hidden="true">¾</span><h3>Fracciones</h3><p>Operaciones con signos, combinadas con corchetes y problemas.</p><span class="pie-t">4 apartados</span></a></li>
-    <li><a href="2eso/potencias/index.html"><span class="signo" aria-hidden="true">2³</span><h3>Potencias y raíces</h3><p>Base negativa, propiedades, notación científica, raíces y operaciones combinadas.</p><span class="pie-t">4 apartados</span></a></li>
-    <li><a href="2eso/proporcionalidad/index.html"><span class="signo" aria-hidden="true">20 %</span><h3>Proporcionalidad y problemas aritméticos</h3><p>Razón y proporción, regla de tres, repartos, porcentajes, interés y grifos.</p><span class="pie-t">11 apartados</span></a></li>
-  </ol>
-  </section>
-  <section class="bloque">
-  <h2>Álgebra</h2>
-  <ol class="temas-eso">
-    <li><a href="2eso/polinomios/index.html"><span class="signo" aria-hidden="true">x² + 3x</span><h3>Polinomios</h3><p>Lenguaje algebraico, monomios, operaciones con polinomios, identidades notables y factor común.</p><span class="pie-t">4 apartados</span></a></li>
-    <li><a href="2eso/ecuaciones/index.html"><span class="signo" aria-hidden="true">2x = 8</span><h3>Ecuaciones</h3><p>De primer grado, con denominadores, de segundo grado y problemas.</p><span class="pie-t">4 apartados</span></a></li>
-    <li><a href="2eso/sistemas/index.html"><span class="signo" aria-hidden="true">x + y = 6</span><h3>Sistemas de ecuaciones</h3><p>Sustitución, igualación, reducción, resolución gráfica y problemas.</p><span class="pie-t">2 apartados</span></a></li>
-    <li><a href="2eso/retos/index.html"><span class="signo" aria-hidden="true">1 · 2 · 3</span><h3>Retos</h3><p>Cada actividad se abre al superar la anterior.</p><span class="pie-t">10 retos</span></a></li>
-  </ol>
-  </section>
-  <section class="bloque">
-  <h2>Funciones</h2>
-  <ol class="temas-eso">
-    <li><a href="2eso/funciones/index.html" aria-label="Funciones"><span class="signo" aria-hidden="true"><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 4v36h52" fill="none"/><path d="M12 34C24 34 26 10 38 10s12 14 20 14" fill="none" stroke-width="4"/></svg></span><p>Tablas y gráficas, crecimiento, máximos y mínimos, función lineal y afín, y las primeras parábolas.</p><span class="pie-t">Fichas, ejercicios y control</span></a></li>
-  </ol>
-  </section>
-  <section class="bloque">
-  <h2>Estadística</h2>
-  <ol class="temas-eso">
-    <li><a href="2eso/estadistica/index.html" aria-label="Estadística"><span class="signo" aria-hidden="true"><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M4 42h56"/><rect x="9" y="24" width="9" height="18"/><rect x="22" y="10" width="9" height="32"/><rect x="35" y="17" width="9" height="25"/><rect x="48" y="30" width="9" height="12"/></svg></span><p>Tablas, gráficos, media, mediana y moda, rango y hoja de cálculo. Trabajo final del concurso (ODS 11).</p><span class="pie-t">6 apartados</span></a></li>
-  </ol>
-  </section>
+<div id="temas" class="carpeta" style="--filas:11;--tapa:#1f463f;view-transition-name:carpeta-2eso">
+<p class="c-bloque">Números</p>
+<section class="c-tema" id="tema-1" style="--c:#b3261e">
+  <h2 class="c-pest"><a href="#tema-1"><b>1</b>MCD y mcm</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 1 · Números</p>
+    <h3><a href="2eso/divisibilidad/index.html">Divisibilidad: MCD y mcm</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Barras de 48, 30, 18 y 12, cada vez más cortas"><rect class="f" x="6" y="4" width="144" height="22"/><text x="157" y="21">48</text><rect class="f" x="6" y="32" width="90" height="22"/><text x="103" y="49">30</text><rect class="f" x="6" y="60" width="54" height="22"/><text x="67" y="77">18</text><rect class="f" x="6" y="88" width="36" height="22"/><text x="49" y="105">12</text><rect class="f" x="6" y="116" width="18" height="22"/><text x="31" y="133">¿?</text></svg><div>
+      <p class="c-quien">Euclides, hacia 300 a. C.</p>
+      <p>En los <i>Elementos</i> calcula el máximo común divisor de dos números restando siempre el menor al mayor.</p>
+      <p class="c-prob">Calcula así el MCD de 48 y 18.</p>
+      <details><summary>Solución</summary><p>48 − 18 = 30; 30 − 18 = 12; 18 − 12 = 6; 12 − 6 = 6. El MCD de 48 y 18 es 6.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/divisibilidad/index.html#1-ficha-1"><b>1. Divisibilidad y factorización</b><span>Factorizar, ¿es primo?</span></a></li>
+<li><a href="2eso/divisibilidad/index.html#2-ficha-1"><b>2. Calcular el MCD y el mcm</b><span>La regla y cómo se comprueba</span></a></li>
+<li><a href="2eso/divisibilidad/index.html#3-ficha-1"><b>3. Problemas</b><span>¿MCD o mcm? Cuando sobra siempre lo mismo</span></a></li>
+<li><a href="2eso/divisibilidad/bateria.html"><b>Batería para el examen</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/divisibilidad/index.html">Índice del tema</a></p>
+  </div>
 </section>
-
+<section class="c-tema" id="tema-2" style="--c:#8a6100">
+  <h2 class="c-pest"><a href="#tema-2"><b>2</b>Fracciones</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 2 · Números</p>
+    <h3><a href="2eso/fracciones/index.html">Fracciones</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Nueve panes redondos"><circle class="f" cx="32" cy="44" r="14"/><circle class="f" cx="66" cy="44" r="14"/><circle class="f" cx="100" cy="44" r="14"/><circle class="f" cx="134" cy="44" r="14"/><circle class="f" cx="168" cy="44" r="14"/><circle class="f" cx="32" cy="92" r="14"/><circle class="f" cx="66" cy="92" r="14"/><circle class="f" cx="100" cy="92" r="14"/><circle class="f" cx="134" cy="92" r="14"/></svg><div>
+      <p class="c-quien">Papiro de Ahmes, Egipto, hacia 1550 a. C.</p>
+      <p>El escriba Ahmes copia problemas resueltos. Las partes son casi siempre fracciones de numerador&nbsp;1.</p>
+      <p class="c-prob">Reparte 9 panes entre 10 hombres.</p>
+      <details><summary>Solución</summary><p>A cada hombre le tocan 2/3 + 1/5 + 1/30 de pan, que son 9/10.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/fracciones/index.html#1-ficha-1"><b>1. Operaciones con fracciones</b><span>Simplificar, sumar, restar, multiplicar y dividir</span></a></li>
+<li><a href="2eso/fracciones/index.html#2-ficha-1"><b>2. Operaciones combinadas</b><span>Prioridad de las operaciones</span></a></li>
+<li><a href="2eso/fracciones/index.html#3-ficha-1"><b>3. Problemas: la parte y el total</b><span>Conozco el total o conozco la parte</span></a></li>
+<li><a href="2eso/fracciones/index.html#4-ficha-1"><b>4. Problemas: el resto</b><span>¿Del total o de lo que queda?</span></a></li>
+<li><a href="2eso/fracciones/bateria.html"><b>Batería para el examen</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/fracciones/index.html">Índice del tema</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-3" style="--c:#5b35a5">
+  <h2 class="c-pest"><a href="#tema-3"><b>3</b>Potencias</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 3 · Números</p>
+    <h3><a href="2eso/potencias/index.html">Potencias y raíces</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Una esfera llena de granos de arena"><circle class="f" cx="100" cy="70" r="62"/><circle class="t" cx="100" cy="70" r="40"/><circle class="p" cx="105.0" cy="76.5" r="1.6"/><circle class="p" cx="90.7" cy="68.3" r="1.6"/><circle class="p" cx="108.9" cy="64.3" r="1.6"/><circle class="p" cx="97.0" cy="81.2" r="1.6"/><circle class="p" cx="94.2" cy="58.9" r="1.6"/><circle class="p" cx="112.6" cy="74.6" r="1.6"/><circle class="p" cx="86.9" cy="75.4" r="1.6"/><circle class="p" cx="106.4" cy="56.4" r="1.6"/><circle class="p" cx="104.7" cy="85.0" r="1.6"/><circle class="p" cx="85.8" cy="61.8" r="1.6"/><circle class="p" cx="116.7" cy="66.3" r="1.6"/><circle class="p" cx="89.8" cy="84.5" r="1.6"/><circle class="p" cx="97.7" cy="51.8" r="1.6"/><circle class="p" cx="114.5" cy="82.2" r="1.6"/><circle class="p" cx="80.5" cy="70.8" r="1.6"/><circle class="p" cx="114.3" cy="55.8" r="1.6"/><circle class="p" cx="99.0" cy="90.6" r="1.6"/><circle class="p" cx="86.4" cy="53.7" r="1.6"/><circle class="p" cx="121.5" cy="72.9" r="1.6"/><circle class="p" cx="81.8" cy="82.7" r="1.6"/><circle class="p" cx="105.0" cy="47.8" r="1.6"/><circle class="p" cx="111.5" cy="90.1" r="1.6"/><circle class="p" cx="77.4" cy="62.8" r="1.6"/><circle class="p" cx="121.9" cy="59.9" r="1.6"/><circle class="p" cx="90.5" cy="92.7" r="1.6"/><circle class="p" cx="91.5" cy="46.4" r="1.6"/><circle class="p" cx="122.6" cy="81.9" r="1.6"/><circle class="p" cx="74.9" cy="76.6" r="1.6"/><circle class="p" cx="114.3" cy="47.8" r="1.6"/><circle class="p" cx="104.5" cy="96.4" r="1.6"/><circle class="p" cx="78.5" cy="53.3" r="1.6"/><circle class="p" cx="127.5" cy="67.8" r="1.6"/><circle class="p" cx="80.9" cy="90.5" r="1.6"/><circle class="p" cx="100.2" cy="41.6" r="1.6"/><circle class="p" cx="119.3" cy="91.4" r="1.6"/><circle class="p" cx="70.9" cy="67.3" r="1.6"/><circle class="p" cx="123.6" cy="52.2" r="1.6"/><circle class="p" cx="94.6" cy="99.5" r="1.6"/><circle class="p" cx="83.9" cy="44.3" r="1.6"/><circle class="p" cx="129.6" cy="78.2" r="1.6"/><circle class="p" cx="72.3" cy="84.1" r="1.6"/><circle class="p" cx="111.0" cy="40.6" r="1.6"/><circle class="p" cx="111.9" cy="99.4" r="1.6"/><circle class="p" cx="71.0" cy="56.2" r="1.6"/><circle class="p" cx="131.0" cy="60.5" r="1.6"/><circle class="p" cx="83.4" cy="98.3" r="1.6"/><circle class="p" cx="93.1" cy="37.6" r="1.6"/><circle class="p" cx="127.3" cy="89.4" r="1.6"/><circle class="p" cx="66.4" cy="74.1" r="1.6"/><circle class="p" cx="122.2" cy="44.0" r="1.6"/><circle class="p" cx="101.2" cy="104.5" r="1.6"/><circle class="p" cx="75.6" cy="45.2" r="1.6"/><circle class="p" cx="135.1" cy="71.9" r="1.6"/><circle class="p" cx="72.6" cy="92.5" r="1.6"/><circle class="p" cx="105.0" cy="34.6" r="1.6"/><circle class="p" cx="120.4" cy="99.7" r="1.6"/><circle class="p" cx="64.6" cy="61.8" r="1.6"/><circle class="p" cx="132.0" cy="52.0" r="1.6"/><circle class="p" cx="88.5" cy="105.2" r="1.6"/><circle class="p" cx="84.6" cy="36.0" r="1.6"/><circle class="p" cx="134.6" cy="84.8" r="1.6"/><circle class="p" cx="64.3" cy="82.6" r="1.6"/><circle class="p" cx="118.0" cy="36.3" r="1.6"/><circle class="p" cx="109.5" cy="107.3" r="1.6"/><circle class="p" cx="67.6" cy="48.8" r="1.6"/><circle class="p" cx="138.5" cy="63.7" r="1.6"/><circle class="p" cx="75.7" cy="100.9" r="1.6"/><circle class="p" cx="97.0" cy="30.5" r="1.6"/><circle class="p" cx="129.1" cy="97.3" r="1.6"/><circle class="p" cx="59.8" cy="69.5" r="1.6"/><circle class="p" cx="130.2" cy="43.0" r="1.6"/><circle class="p" cx="95.9" cy="110.5" r="1.6"/><circle class="p" cx="75.5" cy="37.1" r="1.6"/><circle class="p" cx="140.6" cy="77.7" r="1.6"/><circle class="p" cx="64.7" cy="91.9" r="1.6"/><circle class="p" cx="111.4" cy="29.7" r="1.6"/><circle class="p" cx="118.9" cy="107.6" r="1.6"/><circle class="p" cx="60.4" cy="55.0" r="1.6"/><circle class="p" cx="139.6" cy="54.2" r="1.6"/><circle class="p" cx="81.3" cy="108.6" r="1.6"/><circle class="p" cx="87.6" cy="28.7" r="1.6"/><circle class="p" cx="137.3" cy="92.2" r="1.6"/><circle class="p" cx="57.2" cy="78.8" r="1.6"/><circle class="p" cx="125.7" cy="34.4" r="1.6"/><circle class="p" cx="105.1" cy="113.9" r="1.6"/><circle class="p" cx="66.4" cy="40.9" r="1.6"/><circle class="p" cx="144.7" cy="68.7" r="1.6"/><circle class="p" cx="67.7" cy="101.3" r="1.6"/><circle class="p" cx="102.7" cy="24.9" r="1.6"/><circle class="p" cx="128.6" cy="105.3" r="1.6"/><circle class="p" cx="54.8" cy="63.3" r="1.6"/><circle class="p" cx="138.0" cy="44.3" r="1.6"/><circle class="p" cx="89.3" cy="114.9" r="1.6"/><circle class="p" cx="77.5" cy="29.4" r="1.6"/><circle class="p" cx="144.2" cy="84.8" r="1.6"/><circle class="p" cx="57.2" cy="89.1" r="1.6"/><circle class="p" cx="118.8" cy="26.8" r="1.6"/><circle class="p" cx="115.4" cy="114.8" r="1.6"/><circle class="p" cx="58.2" cy="47.3" r="1.6"/><circle class="p" cx="146.4" cy="58.4" r="1.6"/><circle class="p" cx="73.5" cy="110.1" r="1.6"/><circle class="p" cx="92.5" cy="22.3" r="1.6"/><circle class="p" cx="138.0" cy="100.2" r="1.6"/><circle class="p" cx="51.4" cy="73.4" r="1.6"/><circle class="p" cx="133.8" cy="34.5" r="1.6"/><circle class="p" cx="99.1" cy="119.2" r="1.6"/><circle class="p" cx="67.3" cy="32.9" r="1.6"/><circle class="p" cx="149.4" cy="75.3" r="1.6"/><circle class="p" cx="59.8" cy="99.6" r="1.6"/><circle class="p" cx="109.7" cy="20.8" r="1.6"/><circle class="p" cx="126.2" cy="113.0" r="1.6"/><circle class="p" cx="51.4" cy="56.0" r="1.6"/><circle class="p" cx="145.5" cy="47.4" r="1.6"/><circle class="p" cx="81.6" cy="117.6" r="1.6"/><circle class="p" cx="81.4" cy="22.3" r="1.6"/><circle class="p" cx="146.2" cy="92.7" r="1.6"/><circle class="p" cx="50.4" cy="84.5" r="1.6"/><circle class="p" cx="126.9" cy="25.6" r="1.6"/><circle class="p" cx="110.2" cy="121.1" r="1.6"/><circle class="p" cx="57.8" cy="39.1" r="1.6"/><circle class="p" cx="152.2" cy="64.2" r="1.6"/><circle class="p" cx="65.2" cy="109.7" r="1.6"/><circle class="p" cx="98.8" cy="17.1" r="1.6"/><circle class="p" cx="136.8" cy="108.4" r="1.6"/><circle class="p" cx="46.7" cy="66.5" r="1.6"/><circle class="p" cx="141.8" cy="36.5" r="1.6"/><circle class="p" cx="91.8" cy="123.2" r="1.6"/><circle class="p" cx="70.0" cy="25.1" r="1.6"/><circle class="p" cx="152.6" cy="82.9" r="1.6"/><circle class="p" cx="52.3" cy="96.1" r="1.6"/><circle class="p" cx="117.6" cy="18.3" r="1.6"/><circle class="p" cx="122.0" cy="120.2" r="1.6"/><circle class="p" cx="49.7" cy="47.8" r="1.6"/><circle class="p" cx="152.3" cy="52.3" r="1.6"/><circle class="p" cx="73.3" cy="118.5" r="1.6"/><circle class="p" cx="86.9" cy="15.9" r="1.6"/><circle class="p" cx="146.4" cy="101.1" r="1.6"/><circle class="p" cx="44.6" cy="78.4" r="1.6"/><circle class="p" cx="135.3" cy="26.2" r="1.6"/><circle class="p" cx="103.5" cy="126.3" r="1.6"/><circle class="p" cx="59.2" cy="30.7" r="1.6"/><circle class="p" cx="156.8" cy="71.4" r="1.6"/><circle class="p" cx="57.0" cy="107.5" r="1.6"/><circle class="p" cx="106.4" cy="13.1" r="1.6"/><circle class="p" cx="133.8" cy="116.4" r="1.6"/><circle class="p" cx="43.5" cy="58.6" r="1.6"/><circle class="p" cx="149.5" cy="40.2" r="1.6"/></svg><div>
+      <p class="c-quien">Arquímedes, Siracusa, siglo III a. C.</p>
+      <p>Inventa una forma de nombrar números enormes para contar granos de arena.</p>
+      <p class="c-prob">¿Cuántos granos llenarían el universo?</p>
+      <details><summary>Solución</summary><p>Con el tamaño que se le suponía entonces, no más de 10<sup>63</sup> granos: un 1 y 63 ceros.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/potencias/index.html#1-ficha-1"><b>1. Potencias de enteros y de fracciones</b><span>El signo de una potencia</span></a></li>
+<li><a href="2eso/potencias/index.html#2-ficha-1"><b>2. Propiedades de las potencias</b><span>Escribir como una sola potencia</span></a></li>
+<li><a href="2eso/potencias/index.html#3-ficha-1"><b>3. Notación científica</b><span>Números muy grandes y muy pequeños</span></a></li>
+<li><a href="2eso/potencias/index.html#4-ficha-1"><b>4. Raíces y operaciones combinadas</b><span>Raíces factorizando</span></a></li>
+<li><a href="2eso/potencias/bateria.html"><b>Batería para el examen</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/potencias/index.html">Índice del tema</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-4" style="--c:#44506b">
+  <h2 class="c-pest"><a href="#tema-4"><b>4</b>Proporcionalidad</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 4 · Números</p>
+    <h3><a href="2eso/proporcionalidad/index.html">Proporcionalidad y problemas aritméticos</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Una pirámide y un bastón con su sombra"><path class="f" d="M6 112 52 34 98 112z"/><path class="t" d="M52 34 160 112"/><path class="e" d="M4 112H196"/><path class="g" d="M98 112H160M160 112V88"/><path class="t" d="M160 88 193 112"/><text class="m" x="128" y="134">sombra</text></svg><div>
+      <p class="c-quien">Tales de Mileto, siglo VI a. C.</p>
+      <p>Cuentan que midió la altura de una pirámide con su sombra y la de un bastón.</p>
+      <p class="c-prob">Un bastón de 1 m da 1,5 m de sombra. A la misma hora, una torre da 30&nbsp;m. ¿Cuánto mide la torre?</p>
+      <details><summary>Solución</summary><p>1/1,5 = x/30, así que x = 30 : 1,5 = 20. La torre mide 20 m.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/proporcionalidad/apuntes.html?ap=1&modo=proyectar"><b>1. Razón y proporción</b><span>Cuarto y medio proporcional</span></a></li>
+<li><a href="2eso/proporcionalidad/apuntes.html?ap=2&modo=proyectar"><b>2. Proporcionalidad directa</b><span>Regla de tres, escalas y divisas</span></a></li>
+<li><a href="2eso/proporcionalidad/apuntes.html?ap=3&modo=proyectar"><b>3. Proporcionalidad inversa</b><span>Regla de tres inversa</span></a></li>
+<li><a href="2eso/proporcionalidad/apuntes.html?ap=4&modo=proyectar"><b>4. Proporcionalidad compuesta</b><span>Tres magnitudes</span></a></li>
+<li><a href="2eso/proporcionalidad/apuntes.html?ap=5&modo=proyectar"><b>5. Repartos proporcionales</b><span>Directos e inversos</span></a></li>
+<li><a href="2eso/proporcionalidad/apuntes.html?ap=6.1&modo=proyectar"><b>6. Porcentajes</b><span>Cuatro tipos de problemas</span></a></li>
+<li><a href="2eso/proporcionalidad/apuntes.html?ap=7&modo=proyectar"><b>7. Interés simple</b><span>Capital e intereses</span></a></li>
+<li><a href="2eso/proporcionalidad/apuntes.html?ap=8&modo=proyectar"><b>8. Grifos y trabajo en común</b><span>Grifos, desagües y trabajos</span></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/proporcionalidad/index.html">Índice del tema</a><a href="2eso/proporcionalidad/tareas.html?ap=20">Repaso para el control</a><a href="2eso/proporcionalidad/apuntes.html?ap=22">Autoevaluación</a></p>
+  </div>
+</section>
+<p class="c-bloque">Álgebra</p>
+<section class="c-tema" id="tema-5" style="--c:#0f6b4f">
+  <h2 class="c-pest"><a href="#tema-5"><b>5</b>Polinomios</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 5 · Álgebra</p>
+    <h3><a href="2eso/polinomios/index.html">Polinomios</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Un cuadrado de lado x con un rectángulo en cada lado"><rect class="f" x="70" y="40" width="60" height="60"/><path d="M70 40V6h60v34M70 100v34h60v-34M70 40H36v60h34M130 40h34v60h-34"/><path class="t" d="M36 40V6H70M130 6h34v34M164 100v34h-34M70 134H36v-34"/><text class="m" x="100" y="77">x²</text></svg><div>
+      <p class="c-quien">Al-Juarismi, Bagdad, siglo IX</p>
+      <p>De un libro suyo, <i>al-ŷabr</i>, viene la palabra «álgebra», y de su nombre, «algoritmo». No usa símbolos: lo escribe todo con palabras. La fórmula para cualquier potencia de a&nbsp;+&nbsp;b es de Newton, hacia 1665.</p>
+      <p class="c-prob">Escribe con símbolos: un cuadrado y diez raíces son 39 unidades.</p>
+      <details><summary>Solución</summary><p>x² + 10x = 39. La raíz es x.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/polinomios/apuntes.html?ap=1&modo=sesion&s=1"><b>1. Lenguaje algebraico</b><span>Del español al álgebra y valor numérico</span></a></li>
+<li><a href="2eso/polinomios/apuntes.html?ap=2&modo=sesion&s=1"><b>2. Monomios</b><span>Sumar, restar, multiplicar y dividir</span></a></li>
+<li><a href="2eso/polinomios/apuntes.html?ap=3&modo=sesion&s=1"><b>3. Polinomios</b><span>Valor numérico, suma, resta y producto</span></a></li>
+<li><a href="2eso/polinomios/apuntes.html?ap=4&modo=sesion&s=1"><b>4. Identidades notables y factor común</b><span>Cuadrado de una suma y de una resta</span></a></li>
+<li><a href="2eso/polinomios/apuntes.html?ap=20&modo=sesion"><b>Batería para el examen</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/polinomios/index.html">Índice del tema</a><a href="2eso/retos/index.html#1">Retos</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-6" style="--c:#1d3fbf">
+  <h2 class="c-pest"><a href="#tema-6"><b>6</b>Ecuaciones</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 6 · Álgebra</p>
+    <h3><a href="2eso/ecuaciones/index.html">Ecuaciones</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="La vida de Diofanto partida en seis trozos"><path class="g" d="M8 78H192"/><path class="e" d="M8.0 68v20"/><path class="e" d="M38.7 68v20"/><path class="e" d="M54.0 68v20"/><path class="e" d="M80.3 68v20"/><path class="e" d="M91.2 68v20"/><path class="e" d="M183.2 68v20"/><path class="e" d="M192.0 68v20"/><text class="m" x="23" y="58">1/6</text><text class="m" x="46" y="108">1/12</text><text class="m" x="67" y="58">1/7</text><text class="m" x="86" y="108">5</text><text class="m" x="137" y="58">1/2</text><text class="m" x="187" y="108">4</text></svg><div>
+      <p class="c-quien">Diofanto de Alejandría, siglo III</p>
+      <p>Un acertijo griego cuenta su vida:</p>
+      <p class="c-prob">Fue niño 1/6 de su vida, 1/12 después le salió barba y 1/7 después se casó. A los 5 años tuvo un hijo, que vivió la mitad que él. Diofanto murió 4 años después que su hijo. ¿Cuántos años vivió?</p>
+      <details><summary>Solución</summary><p>x/6 + x/12 + x/7 + 5 + x/2 + 4 = x. Diofanto vivió 84 años.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/ecuaciones/apuntes.html?ap=1&modo=sesion&s=1"><b>1. Ecuaciones de primer grado</b><span>La balanza y los paréntesis</span></a></li>
+<li><a href="2eso/ecuaciones/apuntes.html?ap=2&modo=sesion&s=1"><b>2. Ecuaciones con denominadores</b><span>El menos delante de la fracción</span></a></li>
+<li><a href="2eso/ecuaciones/apuntes.html?ap=3&modo=sesion&s=1"><b>3. Ecuaciones de segundo grado</b><span>Incompletas y con la fórmula</span></a></li>
+<li><a href="2eso/ecuaciones/apuntes.html?ap=4&modo=sesion&s=1"><b>4. Problemas con ecuaciones</b><span>De números, dinero, edades y geometría</span></a></li>
+<li><a href="2eso/ecuaciones/apuntes.html?ap=20&modo=sesion"><b>Batería para el examen</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/ecuaciones/index.html">Índice del tema</a><a href="2eso/retos/index.html#2">Retos</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-7" style="--c:#a8480f">
+  <h2 class="c-pest"><a href="#tema-7"><b>7</b>Sistemas</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 7 · Álgebra</p>
+    <h3><a href="2eso/sistemas/index.html">Sistemas de ecuaciones</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="La órbita alargada de un asteroide alrededor del Sol"><ellipse class="f" cx="100" cy="70" rx="92" ry="52" transform="rotate(-14 100 70)"/><circle cx="78" cy="75" r="26"/><circle class="p" cx="78" cy="75" r="8"/><circle class="p" cx="176" cy="29" r="5"/><circle class="p" cx="60" cy="56" r="3.5"/><text class="m" x="172" y="15">Palas</text></svg><div>
+      <p class="c-quien">Gauss, Alemania, hacia 1809</p>
+      <p>Para calcular la órbita del asteroide Palas quita incógnitas una a una, como en reducción. Este problema es de un libro chino de hace más de 1500 años:</p>
+      <p class="c-prob">En una jaula hay faisanes y conejos. Se cuentan 35 cabezas y 94 patas. ¿Cuántos hay de cada uno?</p>
+      <details><summary>Solución</summary><p>x + y = 35; 2x + 4y = 94. Hay 23 faisanes y 12 conejos.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/sistemas/apuntes.html?ap=1&modo=sesion&s=1"><b>1. Sistemas de ecuaciones</b><span>Sustitución, igualación, reducción y gráfica</span></a></li>
+<li><a href="2eso/sistemas/apuntes.html?ap=2&modo=sesion&s=1"><b>2. Problemas con sistemas</b><span>Cantidades, precios, edades y mezclas</span></a></li>
+<li><a href="2eso/sistemas/apuntes.html?ap=20&modo=sesion"><b>Batería para el examen</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/sistemas/index.html">Índice del tema</a><a href="2eso/retos/index.html#3">Retos</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-8" style="--c:#0b6a80">
+  <h2 class="c-pest c-aparte"><a href="#tema-8"><b>8</b>Funciones</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 8</p>
+    <h3><a href="2eso/funciones/index.html">Funciones</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Una recta en unos ejes y un punto con sus coordenadas"><path class="e" d="M34 6v128M8 112H196"/><path class="g" d="M14 124 182 18"/><path class="t" d="M118 112V58.5H34"/><circle class="p" cx="118" cy="58.5" r="5"/><text x="114" y="133">x</text><text x="18" y="64">y</text><text x="74" y="46">(x, y)</text></svg><div>
+      <p class="c-quien">Descartes, 1637</p>
+      <p>Une el álgebra y la geometría: a cada curva le corresponde una ecuación. Por él, los ejes se llaman cartesianos. La forma de escribir f(x) es de Euler, de 1734.</p>
+      <p class="c-prob">¿Está el punto (2, 5) en la recta y = 2x + 1?</p>
+      <details><summary>Solución</summary><p>Si x = 2, y = 2 · 2 + 1 = 5. El punto (2, 5) sí está en la recta.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/funciones/index.html#1-ficha-1"><b>1. Qué es una función</b><span>Cuatro formas de darla</span></a></li>
+<li><a href="2eso/funciones/index.html#2-ficha-1"><b>2. Tabla, fórmula y gráfica</b><span>Puntos de corte y escala</span></a></li>
+<li><a href="2eso/funciones/index.html#3-ficha-1"><b>3. Características de una gráfica</b><span>Crecimiento, máximos y mínimos</span></a></li>
+<li><a href="2eso/funciones/index.html#4-ficha-1"><b>4. Función de proporcionalidad: y&nbsp;=&nbsp;mx</b><span>Qué hace la pendiente</span></a></li>
+<li><a href="2eso/funciones/index.html#5-ficha-1"><b>5. Función afín: y&nbsp;=&nbsp;mx&nbsp;+&nbsp;n</b><span>Qué hacen m y n</span></a></li>
+<li><a href="2eso/funciones/index.html#6-ficha-1"><b>6. Problemas con rectas</b><span>Comparar dos tarifas</span></a></li>
+<li><a href="2eso/funciones/index.html#7-ficha-1"><b>7. ¿Recta o parábola?</b><span>La forma de la parábola</span></a></li>
+<li><a href="2eso/funciones/bateria.html"><b>Batería para el examen</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/funciones/index.html">Índice del tema</a></p>
+  </div>
+</section>
+<section class="c-tema" id="tema-9" style="--c:#a3275c">
+  <h2 class="c-pest"><a href="#tema-9"><b>9</b>Estadística</a></h2>
+  <div class="c-hoja">
+    <p class="c-num">Tema 9</p>
+    <h3><a href="2eso/estadistica/index.html">Estadística</a></h3>
+    <div class="c-hist"><svg viewBox="0 0 200 140" role="img" aria-label="Un gráfico de doce sectores con distinto radio"><path class="f" d="M100 72 78.0 72.0A22 22 0 0 1 80.9 61.0z"/><path class="f" d="M100 72 77.5 59.0A26 26 0 0 1 87.0 49.5z"/><path class="f" d="M100 72 84.0 44.3A32 32 0 0 1 100.0 40.0z"/><path class="f" d="M100 72 100.0 29.0A43 43 0 0 1 121.5 34.8z"/><path class="f" d="M100 72 125.5 27.8A51 51 0 0 1 144.2 46.5z"/><path class="f" d="M100 72 150.2 43.0A58 58 0 0 1 158.0 72.0z"/><path class="f" d="M100 72 167.0 72.0A67 67 0 0 1 158.0 105.5z"/><path class="f" d="M100 72 153.7 103.0A62 62 0 0 1 131.0 125.7z"/><path class="f" d="M100 72 126.0 117.0A52 52 0 0 1 100.0 124.0z"/><path class="f" d="M100 72 100.0 113.0A41 41 0 0 1 79.5 107.5z"/><path class="f" d="M100 72 83.0 101.4A34 34 0 0 1 70.6 89.0z"/><path class="f" d="M100 72 77.5 85.0A26 26 0 0 1 74.0 72.0z"/></svg><div>
+      <p class="c-quien">Florence Nightingale, 1858</p>
+      <p>Es enfermera en la guerra de Crimea. Con un gráfico como este muestra que morían muchos más soldados por enfermedades que se podían evitar que por las heridas.</p>
+      <p class="c-prob">El gráfico tiene 12 sectores iguales, uno por mes. ¿Cuántos grados mide cada uno?</p>
+      <details><summary>Solución</summary><p>360° : 12 = 30°. Cada sector mide 30°.</p></details>
+    </div></div>
+    <ol class="c-fichas">
+<li><a href="2eso/estadistica/apuntes.html?ap=1&modo=sesion&s=1"><b>1. Población, muestra y variables</b><span>Cualitativas y cuantitativas</span></a></li>
+<li><a href="2eso/estadistica/apuntes.html?ap=2&modo=sesion&s=1"><b>2. Tablas de frecuencias</b><span>Absoluta, relativa y acumulada</span></a></li>
+<li><a href="2eso/estadistica/apuntes.html?ap=3&modo=sesion&s=1"><b>3. Gráficos estadísticos</b><span>Barras, sectores, histograma</span></a></li>
+<li><a href="2eso/estadistica/apuntes.html?ap=4&modo=sesion&s=1"><b>4. Media, mediana y moda</b><span>En una lista y en una tabla</span></a></li>
+<li><a href="2eso/estadistica/apuntes.html?ap=5&modo=sesion&s=1"><b>5. Rango, desviación típica y qué medida elegir</b><span>Los datos atípicos</span></a></li>
+<li><a href="2eso/estadistica/apuntes.html?ap=6&modo=sesion&s=1"><b>6. Con la calculadora y la hoja de cálculo</b></a></li>
+<li><a href="2eso/estadistica/bateria.html"><b>Batería para el trabajo final</b></a></li>
+    </ol>
+    <p class="c-pie"><a href="2eso/estadistica/index.html">Índice del tema</a><a href="2eso/estadistica/apuntes.html?ap=23&modo=proyectar">Trabajo final</a><a href="2eso/estadistica/clase.html?ap=24">Retos</a></p>
+  </div>
+</section>
+</div>
   </main>
 </div>
 <footer class="pie">
