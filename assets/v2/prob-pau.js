@@ -1,6 +1,7 @@
-/* prob-pau.js — Probabilidad (2.º Bach CCSS): ejercicios de la PAU por tipo, árboles y tabla con filtros.
+/* prob-pau.js — Matrices, Sistemas, Probabilidad e Inferencia (2.º Bach CCSS): los ejercicios de la PAU detrás de
+   cada ficha y la página «Todos los ejercicios de la PAU», en hojas con filtros.
    Datos: pau/datos.js (window.PROB). Fórmulas entre $…$ con KaTeX.
-   Con PROB.pizarra (Sistemas), cada ejercicio se abre en la pizarra (pizarra-clase.js) y la solución sale entera, al lado. */
+   Cada ejercicio se abre en la pizarra (pizarra-clase.js), con la solución entera al lado; el enlace es #ej-N. */
 (function(){
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -50,28 +51,23 @@ const nombreEx = e => `${e.c} ${e.cv} ${e.y}`;
 const prio = e => e.c === "Andalucía" ? 2 : e.pon ? 1 : 0;
 /* un ejercicio puede estar en su apartado (a, s) y además en otros (x: [[a, s], …]) */
 const esta = (e, a, s) => (e.a == a && (s == null || e.s === s)) || (e.x || []).some(v => v[0] == a && (s == null || v[1] === s));
-function tarjetaEx(e, abrir, clase = e.clase){
-  const enun = e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="Enunciado de ${esc(nombreEx(e))}" loading="lazy">` : conTex(e.b);
-  const sol = P().pizarra ? '<p class="pp-abre"><button type="button" class="boton fino pp-piz">Abrir en la pizarra</button></p>' : e.sol ? `<details${abrir ? " open" : ""}><summary>Solución a mano</summary>${conTex(e.sol)}</details>`
-    : `<details><summary>Resultados</summary><p class="pp-res">${e.res || ""}</p>${e.u ? `<p class="pp-u">Resuelto paso a paso por Juan Antonio Martínez en <a href="${esc(e.u)}" target="_blank" rel="noopener">ebaumatematicas.com</a> (recopilación de Probabilidad y Estadística).</p>` : `<p class="pp-u">${esc(e.nota || "")}</p>`}</details>`;
-  return `<article class="pp-ej" id="ej-${e.n}" data-n="${e.n}">
-    <header><b>${esc(e.c)}</b> · ${esc(e.cv)}${e.pon ? "" : " " + e.y}${clase ? ' <span class="pp-clase">En clase</span>' : ""}</header>
-    <div class="pp-enun">${enun}</div>${sol}
-  </article>`;
-}
+/* cada apartado del enunciado empieza en su línea */
+const aparte = b => b.replace(/([.:;?\])]) (?=(?:[a-d]|[A-D]|[ab]\.\d|[AB]\.?\d|[1-3]\.[a-d])\) |[A-D]\. (?:\[|¿|Calcul|Halla)|Tarea \d|• )/g, "$1</p><p>");
+const enunciado = e => e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="Enunciado de ${esc(nombreEx(e))}" loading="lazy">` : conTex(aparte(e.b));
+const solucion = e => e.sol ? conTex(e.sol) : `<div class="pp-res">${conTex(e.res || "")}</div>` + (e.u ? `<p class="pp-u">Resuelto paso a paso por Juan Antonio Martínez en <a href="${esc(e.u)}" target="_blank" rel="noopener">ebaumatematicas.com</a></p>` : e.nota ? `<p class="pp-u">${esc(e.nota)}</p>` : "");
 
-/* Dentro de cada tarjeta de tipo: los ejercicios de la PAU de ese subtipo */
+/* Detrás de cada ficha: los enunciados de su tipo. Primero los de clase, después los resueltos, Andalucía y el resto por año.
+   Si hay muchos, los DETRAS primeros; los demás, en «Todos los ejercicios de la PAU» */
+const DETRAS = 12;
 function tipos(){
   $$(".ppau[data-a][data-s]").forEach(div => {
-    const a = +div.dataset.a, s = div.dataset.s;
-    const enClase = e => e.clase && e.a === a && e.s === s;
-    const ex = P().ex.filter(e => esta(e, a, s))
-      .sort((x, y) => (enClase(y) - enClase(x)) || (prio(y) - prio(x)) || (y.y - x.y));
-    if(!ex.length){ div.innerHTML = ""; return; }
-    const cl = ex.filter(enClase), ca = ex.filter(e => !enClase(e));
-    div.innerHTML = `<h4 class="pp-h">Ejercicios de la PAU${ex.some(e => e.pon) ? (ex.every(e => !e.pon || e.c.startsWith("Ponencia")) ? " y de la ponencia" : " y de clase") : ""} <small>${ex.length}</small></h4>`
-      + (cl.length ? `<div class="pp-grupo"><p class="pp-g">En clase</p>${cl.map(e => tarjetaEx(e)).join("")}</div>` : "")
-      + (ca.length ? `<details class="pp-casa"><summary>En casa: ${ca.length} más</summary>${ca.map(e => tarjetaEx(e, false, false)).join("")}</details>` : "");
+    const a = +div.dataset.a, s = div.dataset.s, enClase = e => e.clase && e.a === a && e.s === s;
+    const todos = P().ex.filter(e => esta(e, a, s))
+      .sort((x, y) => (enClase(y) - enClase(x)) || (!!y.sol - !!x.sol) || (prio(y) - prio(x)) || (y.y - x.y));
+    const ex = todos.slice(0, Math.max(DETRAS, todos.filter(enClase).length));
+    div.innerHTML = !ex.length ? "" : `<div class="tpau tpau-en-sub"><ol class="tpau-enus">${ex.map((e, k) => `<li class="tpau-enu tpau-nb" id="ej-${e.n}" data-n="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
+      <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.c)} · ${esc(e.cv)}${e.pon ? "" : " " + e.y}</p>
+      <div class="tpau-enu-b">${enunciado(e)}</div></li>`).join("")}</ol>${ex.length < todos.length ? `<p class="pp-mas"><a href="selectividad.html?a=${a}&amp;s=${encodeURIComponent(s)}">Todos los de este tipo</a></p>` : ""}</div>`;
   });
 }
 
@@ -79,56 +75,63 @@ function tipos(){
 function abre(n, lista){
   const e = P().ex.find(x => x.n === n); if(!e || !window.TEMA || !TEMA.pizarra) return;
   const k = lista.indexOf(n), va = d => lista[k + d] && k >= 0 ? () => abre(lista[k + d], lista) : null;
-  TEMA.pizarra.abrir({id: "ej-" + n, tit: nombreEx(e), enun: e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="">` : conTex(e.b),
-    sol: `<div class="paso oculto">${conTex(e.sol)}</div>`, entera: true, ant: va(-1), sig: va(1)});
+  TEMA.pizarra.abrir({id: "ej-" + n, tit: nombreEx(e), enun: enunciado(e), sol: `<div class="paso oculto">${solucion(e)}</div>`, entera: true, ant: va(-1), sig: va(1)});
 }
 function pizarra(){
-  if(!P().pizarra) return;
-  document.addEventListener("click", ev => {
-    const art = ev.target.closest(".pp-ej[data-n]"); if(!art || ev.target.closest("a, summary") || String(getSelection())) return;
-    abre(art.dataset.n, [...new Set($$(".pp-ej", art.closest(".ppau") || art.parentNode).map(x => x.dataset.n))]);
-  });
+  const pulsa = ev => { const li = ev.target.closest(".tpau-enu[data-n]"); if(!li || ev.target.closest("a") || String(getSelection())) return;
+    if(ev.type === "keydown"){ if(ev.key !== "Enter" && ev.key !== " ") return; ev.preventDefault(); }
+    abre(li.dataset.n, $$(".tpau-enu", li.parentNode).map(x => x.dataset.n)); };
+  document.addEventListener("click", pulsa); document.addEventListener("keydown", pulsa);
   /* enlace a un ejercicio: #ej-47 */
-  const hash = () => { const m = location.hash.match(/^#ej-(\w+)$/); if(m) abre(m[1], [m[1]]); };
+  const hash = () => { const m = location.hash.match(/^#ej-(\w+)$/); if(m){ const li = document.getElementById("ej-" + m[1]); abre(m[1], li && li.matches(".tpau-enu") ? $$(".tpau-enu", li.parentNode).map(x => x.dataset.n) : [m[1]]); } };
   if(document.readyState === "complete") hash(); else addEventListener("load", hash);
   addEventListener("hashchange", hash);
 }
 
-/* Tabla con filtros */
+/* Todos los ejercicios de la PAU: tarjetas en hojas, con filtros. No se baja: se pasa de hoja */
 function tabla(){
-  const caja = $("#pp-tabla"); if(!caja) return;
-  const D = P(), AP = D.apartados, q = new URLSearchParams(location.search);
-  const opts = (vals, f = v => v) => '<option value="">Todos</option>' + vals.map(v => `<option value="${esc(v)}">${esc(f(v))}</option>`).join("");
-  const rc = c => c === "Andalucía" ? 2 : c.startsWith("Ponencia") ? 1 : 0;
-  const coms = [...new Set(D.ex.map(e => e.c))].sort((a, b) => rc(b) - rc(a) || a.localeCompare(b, "es"));
-  const anos = [...new Set(D.ex.map(e => e.y))].sort((a, b) => b - a);
-  caja.innerHTML = `<div class="pp-filtros">
-    <label>Apartado <select id="f-a">${opts(Object.keys(AP), k => k + ". " + AP[k][0])}</select></label>
-    <label>Tipo <select id="f-s"></select></label>
-    <label>Comunidad <select id="f-c">${opts(coms)}</select></label>
-    <label>Año <select id="f-y">${opts(anos)}</select></label>
-    <span id="f-n" class="pp-n"></span></div><div id="lista"></div>`;
-  const fa = $("#f-a"), fs = $("#f-s"), fc = $("#f-c"), fy = $("#f-y");
-  const llenaS = () => { const a = fa.value; fs.innerHTML = opts(a ? D.subtipos[a] : [...new Set(Object.values(D.subtipos).flat())]); };
-  if(q.get("a")) fa.value = q.get("a");
-  llenaS();
-  const pinta = () => {
-    const L = D.ex.filter(e => (!fa.value ? (!fs.value || esta(e, e.a, fs.value) || (e.x || []).some(v => v[1] === fs.value)) : esta(e, fa.value, fs.value || null)) && (!fc.value || e.c === fc.value) && (!fy.value || e.y == fy.value))
-      .sort((x, y) => (fa.value ? (x.a != fa.value) - (y.a != fa.value) : 0) || x.a - y.a || D.subtipos[x.a].indexOf(x.s) - D.subtipos[y.a].indexOf(y.s) || y.y - x.y);
-    $("#f-n").textContent = L.length + (L.length === 1 ? " ejercicio" : " ejercicios");
-    $("#lista").innerHTML = `<table class="pp-t"><thead><tr><th>Año</th><th>Comunidad</th><th>Apartado</th><th>Tipo</th><th></th></tr></thead><tbody>${
-      L.map(e => `<tr data-n="${e.n}"><td>${e.y}</td><td>${esc(e.c)} <small>${esc(e.cv)}</small></td><td><a href="${AP[e.a][1]}">${e.a}. ${esc(AP[e.a][0])}</a></td><td>${esc(e.s)}</td><td><button type="button" class="pp-ver">Ver</button></td></tr>`).join("")}</tbody></table>`;
-  };
-  fa.onchange = () => { llenaS(); pinta(); }; [fs, fc, fy].forEach(s => s.onchange = pinta);
-  $("#lista").addEventListener("click", ev => {
-    const b = ev.target.closest(".pp-ver"); if(!b) return;
-    const tr = b.closest("tr"), sig = tr.nextElementSibling;
-    if(D.pizarra) return abre(tr.dataset.n, $$("tr[data-n]", $("#lista")).map(x => x.dataset.n));
-    if(sig && sig.classList.contains("pp-det")){ sig.remove(); b.textContent = "Ver"; return; }
-    const e = D.ex.find(x => x.n === tr.dataset.n);
-    tr.insertAdjacentHTML("afterend", `<tr class="pp-det"><td colspan="5">${tarjetaEx(e)}</td></tr>`); b.textContent = "Cerrar";
-  });
-  pinta();
+  const ul = $("#pau-lista"); if(!ul) return;
+  const D = P(), AP = D.apartados, q = new URLSearchParams(location.search), fa = $("#f-a"), fs = $("#f-s2"), fc = $("#f-c"), fy = $("#f-y"), fq = $("#f-q");
+  const opts = (sel, uno, vals) => { sel.innerHTML = `<option value="">${uno}</option>` + vals.map(v => `<option value="${esc(v[0])}">${esc(v[1])}</option>`).join(""); };
+  const rc = c => c === "Andalucía" ? 2 : c.startsWith("Ponencia") ? 1 : 0, si = v => [v, v];
+  opts(fa, "Todos", Object.keys(AP).map(k => [k, k + ". " + AP[k][0]]));
+  opts(fc, "Todas", [...new Set(D.ex.map(e => e.c))].sort((a, b) => rc(b) - rc(a) || a.localeCompare(b, "es")).map(si));
+  opts(fy, "Todos", [...new Set(D.ex.map(e => e.y))].sort((a, b) => b - a).map(si));
+  const llenaS = () => { opts(fs, fa.value ? "Todos" : "Elige el tipo", fa.value ? D.subtipos[fa.value].map(si) : []); fs.disabled = !fa.value; };
+  if(AP[q.get("a")]) fa.value = q.get("a");
+  llenaS(); if(q.get("s") && !fs.disabled) fs.value = q.get("s");
+  const llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const TXT = new Map(D.ex.map(e => [e.n, llano(`${nombreEx(e)} ${AP[e.a][0]} ${e.s} ${(e.b || "").replace(/<[^>]+>/g, " ")}`)]));
+  let XS = [], hoja = 0, por = 12;
+  const carta = e => `<li class="pau-carta" data-n="${e.n}" tabindex="0" role="button" aria-label="Abrir en la pizarra: ${esc(nombreEx(e))}">
+      <b class="pc-c">${esc(e.c)}</b><span class="pc-y">${esc(e.cv)}${e.pon ? "" : " " + e.y}</span><span class="pc-t">${esc(e.s)}</span><small class="pc-a">${e.a}. ${esc(AP[e.a][0])}</small>${e.sol ? '<span class="pc-sol">resuelto</span>' : ""}</li>`;
+  const caben = () => { const pap = ul.closest(".m-papel"), cols = Math.max(1, getComputedStyle(ul).gridTemplateColumns.split(" ").length);
+    const alto = pap.clientHeight - (ul.getBoundingClientRect().top - pap.getBoundingClientRect().top + pap.scrollTop) - $(".pau-pasa").offsetHeight - 16;
+    return cols * Math.max(1, Math.floor((alto + 12) / (innerWidth <= 760 ? 130 : 144))); };
+  const pinta = () => { $("#pau-cuenta").textContent = XS.length + (XS.length === 1 ? " ejercicio" : " ejercicios");
+    if(!XS.length){ ul.innerHTML = '<li class="pau-vacio">Ningún ejercicio cumple todos los filtros.</li>'; $("#pau-hn").textContent = ""; $("#pau-hant").disabled = $("#pau-hsig").disabled = true; return; }
+    ul.innerHTML = carta(XS[0]); por = caben(); const n = Math.ceil(XS.length / por); hoja = Math.min(Math.max(hoja, 0), n - 1);
+    ul.innerHTML = XS.slice(hoja * por, (hoja + 1) * por).map(carta).join(""); $("#pau-hn").textContent = `hoja ${hoja + 1} de ${n}`;
+    $("#pau-hant").disabled = hoja === 0; $("#pau-hsig").disabled = hoja >= n - 1; };
+  const filtra = () => { const a = fa.value, s = fs.value || null, ws = llano(fq.value.trim()).split(/\s+/).filter(Boolean);
+    XS = D.ex.filter(e => (!a || esta(e, a, s)) && (!fc.value || e.c === fc.value) && (!fy.value || e.y == fy.value) && ws.every(w => TXT.get(e.n).includes(w)))
+      .sort((x, y) => (a ? (x.a != a) - (y.a != a) : 0) || x.a - y.a || D.subtipos[x.a].indexOf(x.s) - D.subtipos[y.a].indexOf(y.s) || y.y - x.y);
+    hoja = 0; pinta(); };
+  const pasa = d => { if(hoja + d < 0 || (hoja + d) * por >= XS.length) return; hoja += d; pinta(); };
+  fa.onchange = () => { llenaS(); filtra(); }; [fs, fc, fy].forEach(x => x.onchange = filtra); fq.oninput = filtra;
+  $("#pau-limpia").onclick = () => { [fa, fc, fy, fq].forEach(x => x.value = ""); llenaS(); filtra(); };
+  $("#pau-hant").onclick = () => pasa(-1); $("#pau-hsig").onclick = () => pasa(1);
+  $("#pau-filtros").addEventListener("submit", ev => ev.preventDefault());
+  let x0 = null, desliza = false;
+  ul.addEventListener("pointerdown", ev => { x0 = ev.clientX; desliza = false; });
+  ul.addEventListener("pointerup", ev => { if(x0 === null) return; const dx = ev.clientX - x0; x0 = null; if(Math.abs(dx) > 60){ desliza = true; pasa(dx < 0 ? 1 : -1); } });
+  const abreCarta = ev => { const li = ev.target.closest(".pau-carta"); if(li && !desliza) abre(li.dataset.n, XS.map(e => e.n)); desliza = false; };
+  ul.addEventListener("click", abreCarta);
+  ul.addEventListener("keydown", ev => { if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); abreCarta(ev); } });
+  document.addEventListener("keydown", ev => { if(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta || ev.target.closest("input, select, textarea")) return;
+    if(ev.key === "ArrowRight" || ev.key === "PageDown") pasa(1); if(ev.key === "ArrowLeft" || ev.key === "PageUp") pasa(-1); });
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { const y = hoja * por; pinta(); hoja = Math.floor(y / por); pinta(); }, 120); });
+  filtra(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(pinta);
 }
 
 function arranca(){ if(!P()) return; tipos(); tabla(); pizarra(); tex(document.body); arboles(document); }

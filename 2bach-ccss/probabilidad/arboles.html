@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagramas de árbol · Probabilidad · 2.º Bach CCSS</title>
-<meta name="description" content="Experimentos compuestos: diagramas de árbol para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Experimentos compuestos: diagramas de árbol para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Probabilidad: Experimentos compuestos: diagramas de árbol">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,18 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/arboles.html">
 <meta property="og:title" content="Experimentos compuestos: diagramas de árbol · Probabilidad · 2.º Bach CCSS">
-<meta property="og:description" content="Experimentos compuestos: diagramas de árbol para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Experimentos compuestos: diagramas de árbol para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Diagramas de árbol</span></nav><a class="volver" href="../../2bach-ccss.html#tema-5">Probabilidad</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -56,13 +57,10 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos con un diagrama de árbol</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Árbol: $\sum$ ramas de cada nudo $=1$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Un camino: $\times$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Varios caminos: $+$</div></div><div class="cm-fin"><div class="cm-n">Muchos caminos $\Rightarrow$ $P(\text{al menos uno})=1-P(\text{ninguno})$</div></div></div>
-</div>
-<div class="tarjeta-tipo c0" id="tipo-1"><span id="tipo-3"></span>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span><span id="tipo-3"></span>
   <h3>Extracciones: sin o con reemplazamiento</h3>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Sin reemplazamiento</span><p>Urna con 12 M y 8 H:</p><div class="formula">$$ P(MMM)=\frac{12}{20}\cdot\frac{11}{19}\cdot\frac{10}{18} $$</div><p>Cada vez, una menos arriba y abajo.</p></div><div class="recuadro def"><span class="tit">Con reemplazamiento</span><p>La urna no cambia: extracciones independientes.</p><div class="formula">$$ P(MMM)=\Big(\frac{12}{20}\Big)^3 $$</div></div></div><p class="nota">Varios órdenes: $P(\text{2 M y 1 H})=3\cdot\frac{12}{20}\cdot\frac{11}{19}\cdot\frac{8}{18}$ (MMH, MHM, HMM).</p>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Las ramas de cada nudo suman $1$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Un camino: $\times$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Varios caminos: $+$</div></div></div>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Sin reemplazamiento</span><p>Urna con 12 M y 8 H:</p><div class="formula">$$ P(MMM)=\frac{12}{20}\cdot\frac{11}{19}\cdot\frac{10}{18} $$</div><p>Cada vez, una menos arriba y abajo.</p></div><div class="recuadro def"><span class="tit">Con reemplazamiento</span><p>La urna no cambia: extracciones independientes.</p><div class="formula">$$ P(MMM)=\Big(\frac{12}{20}\Big)^3 $$</div></div></div><p class="nota">Varios órdenes: $P(\text{2 M y 1 H})=3\cdot\frac{12}{20}\cdot\frac{11}{19}\cdot\frac{8}{18}$ (MMH, MHM, HMM).</p>
   <div class="ppau" data-a="5" data-s="Sin reemplazamiento"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
@@ -77,9 +75,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

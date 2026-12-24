@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Potencias de una matriz · Matrices · 2.º Bach CCSS</title>
-<meta name="description" content="Potencias de una matriz para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Potencias de una matriz para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Matrices: Potencias de una matriz">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,18 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/matrices/potencias.html">
 <meta property="og:title" content="Potencias de una matriz · Matrices · 2.º Bach CCSS">
-<meta property="og:description" content="Potencias de una matriz para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Potencias de una matriz para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261224e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-1" data-tema="Matrices" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-1">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Potencias de una matriz</span></nav><a class="volver" href="../../2bach-ccss.html#tema-1">Matrices</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -56,13 +57,9 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos para calcular una potencia grande</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Calcula $A^2=A\cdot A$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Sale $I$, $A$ o $0$? Ya se repite</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Si no, calcula $A^3=A^2\cdot A$ y busca la regla</div></div><div class="cm-fin"><div class="cm-n">Escribe $A^n$ y sustituye $n$ por el número que piden</div></div></div>
-</div>
-<div class="tarjeta-tipo c0" id="tipo-1">
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Potencia n-ésima</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$A^2$, $A^3$, $A^4$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Qué elementos no cambian? ¿Cómo cambia cada uno de los demás?</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Escríbelo con $n$</div></div></div><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Si al hacer $A^2,A^3,A^4$ sale…</th><th>con $n$ es…</th></tr></thead><tbody><tr><td>$2,3,4,\dots$</td><td>$n$</td></tr><tr><td>$2a,3a,4a,\dots$</td><td>$na$</td></tr><tr><td>$-2,-3,-4,\dots$</td><td>$-n$</td></tr><tr><td>$2,4,8,\dots$ (con $A^1$: $1$)</td><td>$2^{\,n-1}$</td></tr><tr><td>$4,8,16,\dots$ (con $A^1$: $2$)</td><td>$2^{\,n}$</td></tr><tr><td>$1,-1,1,\dots$ (con $A^1$: $-1$)</td><td>$(-1)^n$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Con exponentes</span><div class="mz-fila"><div class="formula">$$ A^{m}\cdot A^{n}=A^{m+n} $$</div><div class="formula">$$ (A^{m})^{n}=A^{m\cdot n} $$</div><div class="formula">$$ (A^t)^n=(A^n)^t $$</div></div></div>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$A^2$, $A^3$, $A^4$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Qué elementos no cambian? ¿Cómo cambia cada uno de los demás?</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Escribe $A^n$</div></div><div class="cm-fin"><div class="cm-n">Sustituye $n$ por el número que piden</div></div></div><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Si al hacer $A^2,A^3,A^4$ sale…</th><th>con $n$ es…</th></tr></thead><tbody><tr><td>$2,3,4,\dots$</td><td>$n$</td></tr><tr><td>$2a,3a,4a,\dots$</td><td>$na$</td></tr><tr><td>$-2,-3,-4,\dots$</td><td>$-n$</td></tr><tr><td>$2,4,8,\dots$ (con $A^1$: $1$)</td><td>$2^{\,n-1}$</td></tr><tr><td>$4,8,16,\dots$ (con $A^1$: $2$)</td><td>$2^{\,n}$</td></tr><tr><td>$1,-1,1,\dots$ (con $A^1$: $-1$)</td><td>$(-1)^n$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Con exponentes</span><div class="mz-fila"><div class="formula">$$ A^{m}\cdot A^{n}=A^{m+n} $$</div><div class="formula">$$ (A^{m})^{n}=A^{m\cdot n} $$</div><div class="formula">$$ (A^t)^n=(A^n)^t $$</div></div></div>
   <div class="ppau" data-a="2" data-s="Potencia n-ésima"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
@@ -82,9 +79,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

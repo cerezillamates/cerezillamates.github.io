@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tablas de contingencia · Probabilidad · 2.º Bach CCSS</title>
-<meta name="description" content="Tablas de contingencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Tablas de contingencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Probabilidad: Tablas de contingencia">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,18 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/tablas.html">
 <meta property="og:title" content="Tablas de contingencia · Probabilidad · 2.º Bach CCSS">
-<meta property="og:description" content="Tablas de contingencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Tablas de contingencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Tablas de contingencia</span></nav><a class="volver" href="../../2bach-ccss.html#tema-5">Probabilidad</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -56,12 +57,9 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos con una tabla de contingencia</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Filas $A,\bar A$; columnas $B,\bar B$; totales</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">De los que tienen $B$… es $P(A\,|\,B)$: casilla $=P(B)\,P(A\,|\,B)$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Completa restando: total $1$ (o $n$)</div></div></div><table class="tabla tabla-cont"><thead><tr><th></th><th>$B$</th><th>$\bar B$</th><th>Total</th></tr></thead><tbody><tr><th>$A$</th><td>$P(A\cap B)$</td><td>$P(A\cap\bar B)$</td><td>$P(A)$</td></tr><tr><th>$\bar A$</th><td>$P(\bar A\cap B)$</td><td>$P(\bar A\cap\bar B)$</td><td>$P(\bar A)$</td></tr><tr><th>Total</th><td>$P(B)$</td><td>$P(\bar B)$</td><td>$1$</td></tr></tbody></table><p class="nota cm-pie">$P(A\,|\,B)=\dfrac{\text{casilla}}{\text{total de la columna }B}$</p>
-</div>
-<div class="tarjeta-tipo c0" id="tipo-1"><span id="tipo-2"></span>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span><span id="tipo-2"></span>
   <h3>Con porcentajes: completar la tabla</h3>
+  <table class="tabla tabla-cont"><thead><tr><th></th><th>$B$</th><th>$\bar B$</th><th>Total</th></tr></thead><tbody><tr><th>$A$</th><td>$P(A\cap B)$</td><td>$P(A\cap\bar B)$</td><td>$P(A)$</td></tr><tr><th>$\bar A$</th><td>$P(\bar A\cap B)$</td><td>$P(\bar A\cap\bar B)$</td><td>$P(\bar A)$</td></tr><tr><th>Total</th><td>$P(B)$</td><td>$P(\bar B)$</td><td>$1$</td></tr></tbody></table><p>De los que tienen $B$, tienen $A$…: es $P(A\,|\,B)$, y la casilla es $P(A\cap B)=P(B)\cdot P(A\,|\,B)$.</p>
   <div class="recuadro def"><span class="tit">Una intersección y los totales</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><p>Con una casilla y los totales se completa la tabla $2\times2$. Si el dato es el total ($P(F)=0{,}12$), la casilla que falta es el total menos lo conocido.</p></div>
   <h4 class="tpau-h4">El total como dato</h4><div class="ppau" data-a="4" data-s="El total como dato"></div><h4 class="tpau-h4">Completar dadas intersecciones</h4><div class="ppau" data-a="4" data-s="Completar dadas intersecciones"></div>
 </div>
@@ -77,9 +75,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

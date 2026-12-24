@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forma matricial e inversa · Sistemas · 2.º Bach CCSS</title>
-<meta name="description" content="Forma matricial e inversa en la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Forma matricial e inversa en la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Sistemas: Forma matricial e inversa">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,19 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/sistemas/matricial.html">
 <meta property="og:title" content="Forma matricial e inversa · Sistemas · 2.º Bach CCSS">
-<meta property="og:description" content="Forma matricial e inversa en la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Forma matricial e inversa en la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261224e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-2" data-tema="Sistemas" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -39,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-2">Sistemas</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Forma matricial e inversa</span></nav><a class="volver" href="../../2bach-ccss.html#tema-2">Sistemas</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -57,23 +57,16 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos">
-  <h3>Pasos para resolver con la inversa</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Escribe $AX=B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Calcula $|A|$: si es 0, no hay inversa</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$A^{-1}=\dfrac1{|A|}(\operatorname{Adj}A)^t$</div></div><div class="cm-fin"><div class="cm-n">$X=A^{-1}\cdot B$</div></div></div>
-</div>
 <div class="tarjeta-tipo c0" id="tipo-1">
   <h3>Forma matricial: ¿tiene inversa?</h3>
   <div class="mz-fila"><div class="formula">$$ \left\{\begin{aligned}x+3y&amp;=2\\x+2y+z&amp;=1\\y-z&amp;=1\end{aligned}\right. $$</div><div class="formula">$$ \underbrace{\begin{pmatrix}1&amp;3&amp;0\\1&amp;2&amp;1\\0&amp;1&amp;-1\end{pmatrix}}_{\textstyle A}\underbrace{\begin{pmatrix}x\\y\\z\end{pmatrix}}_{\textstyle X}=\underbrace{\begin{pmatrix}2\\1\\1\end{pmatrix}}_{\textstyle B} $$</div></div><div class="recuadro def"><span class="tit">¿Tiene inversa?</span><div class="formula">$$ \exists A^{-1}\iff|A|\ne0 $$</div></div><p>Si $|A|=0$, el sistema no se puede resolver con la inversa: puede ser S.C.I. o S.I. Se resuelve por Gauss.</p>
   <div class="ppau" data-a="4" data-s="Forma matricial: ¿tiene inversa?"></div>
 </div>
-<div class="tarjeta-tipo c1" id="tipo-2">
+<div class="tarjeta-tipo c1" id="tipo-2"><span id="tarjeta-pasos"></span>
   <h3>Resolver con la matriz inversa</h3>
   <div class="mz-dos"><div class="recuadro def"><span class="tit">Despejar $X$</span><p>Multiplica en los dos lados por $A^{-1}$, por la izquierda:</p><div class="formula">$$ \begin{aligned}A\cdot X&amp;=B\\[4pt]\underbrace{A^{-1}\cdot A}_{\textstyle I}\cdot X&amp;=A^{-1}\cdot B\\[4pt]X&amp;=A^{-1}\cdot B\end{aligned} $$</div></div><div class="recuadro def"><span class="tit">La inversa</span><div class="formula">$$ A^{-1}=\dfrac1{|A|}\,(\operatorname{Adj}A)^t $$</div><p>Se calcula paso a paso: $|A|$, los adjuntos, la traspuesta y el producto. En <a href="../matrices/inversa.html">Matriz inversa</a> están todos los pasos.</p></div></div><details><summary>Comprobarlo con la calculadora (Casio fx-991SP CW)</summary><ol><li>HOME, Matriz, OK.</li><li>TOOLS, MatA, 3 filas y 3 columnas, Confirmar. Escribe los coeficientes con EXE. BACK.</li><li>TOOLS, MatB, 3 filas y 1 columna, Confirmar. Escribe los términos independientes. BACK.</li><li>CATALOG, Matriz: MatA. CATALOG, Matriz, Cálculos matriz: Matriz inversa. Después × y MatB. EXE.</li></ol><p>Solo sirve para comprobar: en la PAU se escribe todo el cálculo. Si $|A|=0$, da error.</p></details>
+  <details id="tipo-3"><summary>Regla de Cramer</summary><div class="recuadro def"><span class="tit">Solo si $|A|\ne0$</span><div class="formula">$$ x=\dfrac{|A_x|}{|A|}\quad y=\dfrac{|A_y|}{|A|}\quad z=\dfrac{|A_z|}{|A|} $$</div><p>En $|A_x|$, la columna de la $x$ se cambia por los términos independientes. Igual con $y$ y con $z$.</p></div><div class="formula">$$ \left\{\begin{aligned}x+y+z&amp;=6\\2x-y+z&amp;=3\\x+2y-z&amp;=2\end{aligned}\right.\quad|A|=7 $$</div><div class="mz-fila"><div class="formula">$$ x=\frac17\begin{vmatrix}\textcolor{#c0392b}{6}&amp;1&amp;1\\\textcolor{#c0392b}{3}&amp;-1&amp;1\\\textcolor{#c0392b}{2}&amp;2&amp;-1\end{vmatrix}=\frac77=1 $$</div><div class="formula">$$ y=\frac17\begin{vmatrix}1&amp;\textcolor{#c0392b}{6}&amp;1\\2&amp;\textcolor{#c0392b}{3}&amp;1\\1&amp;\textcolor{#c0392b}{2}&amp;-1\end{vmatrix}=\frac{14}7=2 $$</div><div class="formula">$$ z=\frac17\begin{vmatrix}1&amp;1&amp;\textcolor{#c0392b}{6}\\2&amp;-1&amp;\textcolor{#c0392b}{3}\\1&amp;2&amp;\textcolor{#c0392b}{2}\end{vmatrix}=\frac{21}7=3 $$</div></div></details>
   <div class="ppau" data-a="4" data-s="Resolver con la matriz inversa"></div>
-</div>
-<div class="tarjeta-tipo c2" id="tipo-3">
-  <h3>Regla de Cramer</h3>
-  <div class="recuadro def"><span class="tit">Solo si $|A|\ne0$</span><div class="formula">$$ x=\dfrac{|A_x|}{|A|}\quad y=\dfrac{|A_y|}{|A|}\quad z=\dfrac{|A_z|}{|A|} $$</div><p>En $|A_x|$, la columna de la $x$ se cambia por los términos independientes. Igual con $y$ y con $z$.</p></div><div class="formula">$$ \left\{\begin{aligned}x+y+z&amp;=6\\2x-y+z&amp;=3\\x+2y-z&amp;=2\end{aligned}\right.\quad|A|=7 $$</div><div class="mz-fila"><div class="formula">$$ x=\frac17\begin{vmatrix}\textcolor{#c0392b}{6}&amp;1&amp;1\\\textcolor{#c0392b}{3}&amp;-1&amp;1\\\textcolor{#c0392b}{2}&amp;2&amp;-1\end{vmatrix}=\frac77=1 $$</div><div class="formula">$$ y=\frac17\begin{vmatrix}1&amp;\textcolor{#c0392b}{6}&amp;1\\2&amp;\textcolor{#c0392b}{3}&amp;1\\1&amp;\textcolor{#c0392b}{2}&amp;-1\end{vmatrix}=\frac{14}7=2 $$</div><div class="formula">$$ z=\frac17\begin{vmatrix}1&amp;1&amp;\textcolor{#c0392b}{6}\\2&amp;-1&amp;\textcolor{#c0392b}{3}\\1&amp;2&amp;\textcolor{#c0392b}{2}\end{vmatrix}=\frac{21}7=3 $$</div></div>
 </div>
 </section>
 <nav class="siguiente" aria-label="Apartados"><a href="parametros.html"><small>Anterior</small><b>3. Sistemas con un parámetro</b></a><a class="sig" href="contexto.html"><small>Siguiente</small><b>5. Preguntas en contexto</b></a></nav>
@@ -82,9 +75,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

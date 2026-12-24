@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Determinantes y rango · Matrices · 2.º Bach CCSS</title>
-<meta name="description" content="Determinantes y rango para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Determinantes y rango para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Matrices: Determinantes y rango">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,18 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/matrices/determinantes.html">
 <meta property="og:title" content="Determinantes y rango · Matrices · 2.º Bach CCSS">
-<meta property="og:description" content="Determinantes y rango para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Determinantes y rango para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261224e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-1" data-tema="Matrices" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-1">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Determinantes y rango</span></nav><a class="volver" href="../../2bach-ccss.html#tema-1">Matrices</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -56,22 +57,15 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos para estudiar el rango</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">¿Es cuadrada? Calcula $|A|$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$|A|\ne0\Rightarrow\operatorname{rg}A=n$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$|A|=0$: busca un menor de orden 2 que no sea 0</div></div><div class="cm-fin"><div class="cm-n">El rango es el orden del mayor menor distinto de 0. Con parámetro, un caso por cada valor que hace $|A|=0$</div></div></div>
-</div>
-<div class="tarjeta-tipo c0" id="tipo-1">
-  <h3>Calcular un determinante</h3>
-  <div class="mz-dos"><div class="recuadro def"><span class="tit">Orden 2</span><div class="formula">$$ \begin{vmatrix}a&amp;b\\ c&amp;d\end{vmatrix}=a\cdot d-b\cdot c $$</div></div><div class="recuadro def"><span class="tit">Triangular o diagonal</span><div class="formula">$$ \begin{vmatrix}a&amp;b&amp;c\\ 0&amp;d&amp;e\\ 0&amp;0&amp;f\end{vmatrix}=a\cdot d\cdot f $$</div></div></div><div class="recuadro def"><span class="tit">Orden 3: regla de Sarrus</span><figure class="sarrus"><svg viewBox="0 0 350 156" role="img" aria-label="Regla de Sarrus: la diagonal principal y dos triángulos suman; la diagonal secundaria y dos triángulos restan"><g transform="translate(0,0)"><line class="mas" x1="30" y1="24" x2="130" y2="104"/><polygon class="mas" points="80,24 130,64 30,104"/><polygon class="mas" points="30,64 80,104 130,24"/><circle cx="30" cy="24" r="12"/><text x="30" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">11</tspan></text><circle cx="80" cy="24" r="12"/><text x="80" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">12</tspan></text><circle cx="130" cy="24" r="12"/><text x="130" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">13</tspan></text><circle cx="30" cy="64" r="12"/><text x="30" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">21</tspan></text><circle cx="80" cy="64" r="12"/><text x="80" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">22</tspan></text><circle cx="130" cy="64" r="12"/><text x="130" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">23</tspan></text><circle cx="30" cy="104" r="12"/><text x="30" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">31</tspan></text><circle cx="80" cy="104" r="12"/><text x="80" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">32</tspan></text><circle cx="130" cy="104" r="12"/><text x="130" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">33</tspan></text><text class="sg mas" x="80" y="146" text-anchor="middle">suman (+)</text></g><g transform="translate(190,0)"><line class="men" x1="130" y1="24" x2="30" y2="104"/><polygon class="men" points="80,24 30,64 130,104"/><polygon class="men" points="30,24 130,64 80,104"/><circle cx="30" cy="24" r="12"/><text x="30" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">11</tspan></text><circle cx="80" cy="24" r="12"/><text x="80" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">12</tspan></text><circle cx="130" cy="24" r="12"/><text x="130" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">13</tspan></text><circle cx="30" cy="64" r="12"/><text x="30" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">21</tspan></text><circle cx="80" cy="64" r="12"/><text x="80" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">22</tspan></text><circle cx="130" cy="64" r="12"/><text x="130" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">23</tspan></text><circle cx="30" cy="104" r="12"/><text x="30" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">31</tspan></text><circle cx="80" cy="104" r="12"/><text x="80" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">32</tspan></text><circle cx="130" cy="104" r="12"/><text x="130" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">33</tspan></text><text class="sg men" x="80" y="146" text-anchor="middle">restan (−)</text></g></svg></figure><div class="formula">$$ |A|=\begin{aligned}&amp;\textcolor{#1f4fd8}{a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}}\\ &amp;\textcolor{#1f4fd8}{+\,a_{13}a_{21}a_{32}}\\ &amp;\textcolor{#c0392b}{-\,a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}}\\ &amp;\textcolor{#c0392b}{-\,a_{11}a_{23}a_{32}}\end{aligned} $$</div></div>
-</div>
-<div class="tarjeta-tipo c1" id="tipo-2">
+<div class="tarjeta-tipo c1" id="tipo-2"><span id="tipo-1"></span><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Determinantes y sus propiedades</h3>
+  <div class="mz-dos"><div class="recuadro def"><span class="tit">Orden 2</span><div class="formula">$$ \begin{vmatrix}a&amp;b\\ c&amp;d\end{vmatrix}=a\cdot d-b\cdot c $$</div></div><div class="recuadro def"><span class="tit">Triangular o diagonal</span><div class="formula">$$ \begin{vmatrix}a&amp;b&amp;c\\ 0&amp;d&amp;e\\ 0&amp;0&amp;f\end{vmatrix}=a\cdot d\cdot f $$</div></div></div><div class="recuadro def"><span class="tit">Orden 3: regla de Sarrus</span><figure class="sarrus"><svg viewBox="0 0 350 156" role="img" aria-label="Regla de Sarrus: la diagonal principal y dos triángulos suman; la diagonal secundaria y dos triángulos restan"><g transform="translate(0,0)"><line class="mas" x1="30" y1="24" x2="130" y2="104"/><polygon class="mas" points="80,24 130,64 30,104"/><polygon class="mas" points="30,64 80,104 130,24"/><circle cx="30" cy="24" r="12"/><text x="30" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">11</tspan></text><circle cx="80" cy="24" r="12"/><text x="80" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">12</tspan></text><circle cx="130" cy="24" r="12"/><text x="130" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">13</tspan></text><circle cx="30" cy="64" r="12"/><text x="30" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">21</tspan></text><circle cx="80" cy="64" r="12"/><text x="80" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">22</tspan></text><circle cx="130" cy="64" r="12"/><text x="130" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">23</tspan></text><circle cx="30" cy="104" r="12"/><text x="30" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">31</tspan></text><circle cx="80" cy="104" r="12"/><text x="80" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">32</tspan></text><circle cx="130" cy="104" r="12"/><text x="130" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">33</tspan></text><text class="sg mas" x="80" y="146" text-anchor="middle">suman (+)</text></g><g transform="translate(190,0)"><line class="men" x1="130" y1="24" x2="30" y2="104"/><polygon class="men" points="80,24 30,64 130,104"/><polygon class="men" points="30,24 130,64 80,104"/><circle cx="30" cy="24" r="12"/><text x="30" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">11</tspan></text><circle cx="80" cy="24" r="12"/><text x="80" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">12</tspan></text><circle cx="130" cy="24" r="12"/><text x="130" y="29" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">13</tspan></text><circle cx="30" cy="64" r="12"/><text x="30" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">21</tspan></text><circle cx="80" cy="64" r="12"/><text x="80" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">22</tspan></text><circle cx="130" cy="64" r="12"/><text x="130" y="69" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">23</tspan></text><circle cx="30" cy="104" r="12"/><text x="30" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">31</tspan></text><circle cx="80" cy="104" r="12"/><text x="80" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">32</tspan></text><circle cx="130" cy="104" r="12"/><text x="130" y="109" text-anchor="middle"><tspan class="it">a</tspan><tspan class="sub" dy="3">33</tspan></text><text class="sg men" x="80" y="146" text-anchor="middle">restan (−)</text></g></svg></figure><div class="formula">$$ |A|=\begin{aligned}&amp;\textcolor{#1f4fd8}{a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}}\\ &amp;\textcolor{#1f4fd8}{+\,a_{13}a_{21}a_{32}}\\ &amp;\textcolor{#c0392b}{-\,a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}}\\ &amp;\textcolor{#c0392b}{-\,a_{11}a_{23}a_{32}}\end{aligned} $$</div></div>
   <div class="tabla-desliza"><table class="tabla"><thead><tr><th>Con matrices</th><th></th></tr></thead><tbody><tr><td>$|A\cdot B|=|A|\cdot|B|$</td><td>$|A^n|=|A|^n$</td></tr><tr><td>$|A^t|=|A|$</td><td>$|A^{-1}|=\dfrac1{|A|}$</td></tr><tr><td>$|k\cdot A|=k^n\cdot|A|$</td><td>$n$ es el orden de $A$</td></tr></tbody></table></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Con filas o columnas</th><th>el determinante</th></tr></thead><tbody><tr><td>Una de ceros, dos iguales o dos proporcionales</td><td>vale 0</td></tr><tr><td>Una es combinación lineal de las otras</td><td>vale 0</td></tr><tr><td>Cambias dos entre sí</td><td>cambia de signo</td></tr><tr><td>Multiplicas <b>una</b> por $k$</td><td>queda multiplicado por $k$</td></tr><tr><td>A una le sumas otra multiplicada por un número</td><td>no cambia</td></tr><tr><td>Una es una suma</td><td>se parte en dos: $\begin{vmatrix}a+x&amp;b\\ c+y&amp;d\end{vmatrix}=\begin{vmatrix}a&amp;b\\ c&amp;d\end{vmatrix}+\begin{vmatrix}x&amp;b\\ y&amp;d\end{vmatrix}$</td></tr></tbody></table></div>
   <div class="ppau" data-a="3" data-s="Determinantes y sus propiedades"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Rango de una matriz</h3>
-  <div class="recuadro def"><span class="tit">Rango</span><p>$\operatorname{rg}A$: número de filas (o columnas) linealmente independientes. Es el orden del mayor menor distinto de 0.</p></div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">¿Hay un menor de orden 2 $\ne0$?<br>No: $\operatorname{rg}A=1$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Órlalo con otra fila y otra columna</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Algún menor de orden 3 $\ne0$?</div></div><div class="cm-fin"><div class="cm-n">Sí: $\operatorname{rg}A=3$. Todos valen 0: $\operatorname{rg}A=2$</div></div></div><p class="nota">Una matriz $2\times3$ tiene rango 2 como mucho. Si $F_2=k\cdot F_1$, esas dos filas cuentan como una.</p>
+  <div class="recuadro def"><span class="tit">Rango</span><p>$\operatorname{rg}A$: número de filas (o columnas) linealmente independientes. Es el orden del mayor menor distinto de 0.</p><div class="formula">$$ A\text{ cuadrada de orden }n:\quad|A|\ne0\iff\operatorname{rg}A=n $$</div></div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">¿Hay un menor de orden 2 $\ne0$?<br>No: $\operatorname{rg}A=1$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Órlalo con otra fila y otra columna</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Algún menor de orden 3 $\ne0$?</div></div><div class="cm-fin"><div class="cm-n">Sí: $\operatorname{rg}A=3$. Todos valen 0: $\operatorname{rg}A=2$</div></div></div><p class="nota">Una matriz $2\times3$ tiene rango 2 como mucho. Si $F_2=k\cdot F_1$, esas dos filas cuentan como una.</p>
   <div class="ppau" data-a="3" data-s="Rango de una matriz"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
@@ -86,9 +80,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

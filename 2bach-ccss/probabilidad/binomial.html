@@ -5,7 +5,7 @@
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Distribución binomial · Probabilidad · 2.º Bach CCSS</title>
-<meta name="description" content="Distribución binomial para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="description" content="Distribución binomial para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta name="mates:pagina" content="Probabilidad: Distribución binomial">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -18,18 +18,19 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/probabilidad/binomial.html">
 <meta property="og:title" content="Distribución binomial · Probabilidad · 2.º Bach CCSS">
-<meta property="og:description" content="Distribución binomial para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:description" content="Distribución binomial para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224h6">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224z">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224k2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224ac" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261218e" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224h6" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224h6">
+<script src="pau/datos.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,7 +39,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Distribución binomial</span></nav><a class="volver" href="../../2bach-ccss.html#tema-5">Probabilidad</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -56,18 +57,15 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos con la binomial</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$X=$ n.º de éxitos en las $n$ repeticiones</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Binomial: dos resultados, $p$ constante, independientes, $n$ fijo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$X\sim B(n;\,p)$, $q=1-p$</div></div></div><div class="cmapa"><div class="cm-raiz">Calcula</div><div class="cm-ramas cm-alinea" style="--n:4"><div class="cm-col"><div class="cm-n cm-t">$X=k$</div><div class="cm-n">La fórmula</div></div><div class="cm-col"><div class="cm-n cm-t">Pocos valores</div><div class="cm-n">Suma de fórmulas</div></div><div class="cm-col"><div class="cm-n cm-t">Muchos valores</div><div class="cm-n">El contrario</div></div><div class="cm-col"><div class="cm-n cm-t">$np\ge5$, $nq\ge5$</div><div class="cm-n">Aproxima por la normal</div></div></div></div>
-</div>
-<div class="tarjeta-tipo c0" id="tipo-1">
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Exactamente k, al menos, como máximo</h3>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px"><div class="recuadro def"><span class="tit">Fórmula de la binomial</span><div class="formula">$$ P(X=k)=\binom nk\,p^k\,q^{\,n-k} $$</div><div class="formula">$$ \binom nk=\frac{n!}{k!\,(n-k)!}=\binom n{n-k} $$</div></div><div class="recuadro def"><span class="tit">Del enunciado a $X$</span><table class="tabla"><tbody><tr><td>exactamente $k$</td><td>$X=k$</td></tr><tr><td>al menos $k$</td><td>$X\ge k$</td></tr><tr><td>como máximo $k$</td><td>$X\le k$</td></tr><tr><td>más de $k$</td><td>$X\ge k+1$</td></tr><tr><td>menos de $k$</td><td>$X\le k-1$</td></tr><tr><td>al menos uno</td><td>$1-P(X=0)=1-q^n$</td></tr></tbody></table></div></div>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Dos resultados, $p$ constante, repeticiones independientes</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$X=$ n.º de éxitos en $n$ repeticiones</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$X\sim B(n;\,p)$, $q=1-p$</div></div><div class="cm-fin"><div class="cm-n">Pocos valores: suma de fórmulas. Muchos valores: el contrario</div></div></div>
+  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Fórmula de la binomial</span><div class="formula">$$ P(X=k)=\binom nk\,p^k\,q^{\,n-k} $$</div><div class="formula">$$ \binom nk=\frac{n!}{k!\,(n-k)!}=\binom n{n-k} $$</div></div><div class="recuadro def"><span class="tit">Del enunciado a $X$</span><table class="tabla"><tbody><tr><td>exactamente $k$</td><td>$X=k$</td></tr><tr><td>al menos $k$</td><td>$X\ge k$</td></tr><tr><td>como máximo $k$</td><td>$X\le k$</td></tr><tr><td>más de $k$</td><td>$X\ge k+1$</td></tr><tr><td>menos de $k$</td><td>$X\le k-1$</td></tr><tr><td>al menos uno</td><td>$1-P(X=0)=1-q^n$</td></tr></tbody></table></div></div>
   <div class="ppau" data-a="7" data-s="Exactamente k, al menos, como máximo"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Media y desviación típica</h3>
-  <div class="recuadro def"><span class="tit">Parámetros</span><div class="formula">$$ \mu=E(X)=n\,p\qquad\sigma=\sqrt{n\,p\,q} $$</div><p>Número esperado de éxitos $=\mu$. Si la incógnita es $n$: $n\,p\ge$ valor pedido $\Rightarrow n\ge\dots$</p></div>
+  <div class="recuadro def"><span class="tit">Parámetros</span><div class="formula">$$ \mu=E(X)=n\,p\qquad\sigma=\sqrt{n\,p\,q} $$</div><p>Número esperado de éxitos $=\mu$. Si la incógnita es $n$: $n\,p\ge$ valor pedido $\iff n\ge\dots$</p></div>
   <div class="ppau" data-a="7" data-s="Media y desviación típica"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
@@ -87,9 +85,9 @@
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224h6" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224h6" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
 </body>
 </html>

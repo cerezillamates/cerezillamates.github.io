@@ -105,6 +105,7 @@ body.marco .tpau-sub{border:0;padding:0;margin:0}
 body.marco .tpau-enus{columns:auto;margin:0;padding:0}
 @media (min-width:1100px){body.marco .tpau-enus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;align-items:start}.tpau-enus>.m-salto,.tpau-enus>.m-todoancho{grid-column:1/-1}}
 body.marco .tpau-enus .tpau-enu{background:none;border:0;border-radius:0;box-shadow:none;padding:2px 0 8px;margin:0 0 14px;font-size:1.05rem}
+@media (max-width:760px){body.marco .tpau-enus .tpau-enu{font-size:1rem}}
 body.marco #teoria .hoja-graf svg text{font-family:var(--boli)!important;font-weight:700}
 .marco .m-dialogo .pinchado>*{display:revert}.marco .m-dialogo .posit-abre{display:none!important}
 body.marco .tpau-portada :is(small,.tpau-cuenta,.tpau-resumen){display:none}
