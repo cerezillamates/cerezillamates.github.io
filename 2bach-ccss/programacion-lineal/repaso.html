@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Repaso para el 10 de Programación lineal · PAU · 2.º Bach CCSS</title>
-<meta name="description" content="Repaso de programación lineal para la PAU: selección de ejercicios reales en seis bloques, de menos a más difícil, con el porqué de cada uno y su resultado, y ejercicios escogidos de cada problema tipo y de cada tipo de enunciado.">
-<meta name="mates:pagina" content="Programación lineal: repaso">
+<title>Repaso para el 10 · Programación lineal · 2.º Bach CCSS</title>
+<meta name="description" content="Repaso de programación lineal para la PAU, de menos a más difícil, con la trampa de cada ejercicio.">
+<meta name="mates:pagina" content="Programación lineal repaso: Repaso para el 10">
 <meta name="mates:curso" content="2.º Bach CCSS">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#fdfdfb">
@@ -17,64 +17,62 @@
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/programacion-lineal/repaso.html">
-<meta property="og:title" content="Repaso para el 10 de Programación lineal · PAU · 2.º Bach CCSS">
-<meta property="og:description" content="Repaso de programación lineal para la PAU: selección de ejercicios reales en seis bloques, de menos a más difícil, con el porqué de cada uno y su resultado, y ejercicios escogidos de cada problema tipo y de cada tipo de enunciado.">
+<meta property="og:title" content="Repaso para el 10 · Programación lineal · 2.º Bach CCSS">
+<meta property="og:description" content="Repaso de programación lineal para la PAU, de menos a más difícil, con la trampa de cada ejercicio.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k5">
-<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261224k5">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k6">
+<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261224k6">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="../../assets/v2/pl-graf.js?v=20261224k6" defer></script>
+<script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k6" defer></script>
+<script src="pau/datos.js?v=20261224k6" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=20261224k6" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k6" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k6">
 </head>
-<body>
+<body class="marco" data-volver="../../2bach-ccss.html#tema-3" data-tema="Programación lineal" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="barra-in">
   <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
-  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Repaso</span></nav><a class="volver" href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Repaso para el 10</span></nav><a class="volver" href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a>
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button><a class="boton fino" href="https://educacionadistancia.juntadeandalucia.es/centros/malaga/mod/forum/view.php?f=8346" target="_blank" rel="noopener" title="Foro de dudas de Matemáticas (Moodle Centros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.2v.1"/></svg><span class="txt">Dudas</span></a></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224k5"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k6"></script>
 <div class="hoja">
-  <aside class="margen" aria-label="En esta página"><nav class="indice" aria-label="Índice de la página"><h2>En esta página</h2><div class="hilo"><ol><li><a href="#seleccion">Selección para el examen</a></li><li><a href="#por-tipo">Por problema tipo</a></li><li><a href="#por-enunciado">Por tipo de enunciado</a></li></ol></div></nav></aside>
+  <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
-<header class="portada-pag">
-  <p class="curso">Programación lineal · repaso</p>
+<div class="cabeza-postit"><header class="portada-pag">
+  <p class="curso">Programación lineal, repaso</p>
   <h1>Repaso para el 10</h1>
-  <p class="entrada">Para terminar, <a href="reto.html">el reto</a>: un ejercicio con los 17 tipos.</p>
-  <p class="atajo"><span class="nota roja">Cómo usarlo:</span> hazlos en orden, en papel, y después mira el resultado o la solución. Marca «Hecho» al terminar; se guarda en este navegador.</p>
-</header>
-
-<div data-repaso-pl>
-<div class="pau-progreso" aria-live="polite">
-  <p><b id="rep-llevas">Llevas 0</b> <button type="button" class="boton azul fino" id="rep-siguiente">Ir al siguiente pendiente</button></p>
-  <div class="pau-barra"><span id="rep-barra"></span></div>
+</header></div>
+<section id="teoria">
+  <h2>Repaso para el 10</h2>
+<div class="tarjeta-tipo c0" id="basico"><span id="seleccion"></span>
+  <h3>Para entrar en calor</h3>
+  <ol class="pl-trampas"><li value="1">La función es el número de cajas (x + y), no un beneficio. Después hay que contar lo que se gasta de cada pastel.</li><li value="2">F hay que construirla (venta − coste). El máximo sale en un eje: se fabrica un solo modelo. No lo des por malo.</li><li value="3">«Inferior a» es una desigualdad estricta (x &lt; y): recta discontinua. Hay que comprobar que el óptimo no cae en ella.</li><li value="4">F lleva un número suelto (−2): no cambia dónde está el óptimo, pero sí el valor. Y dos puntos con decimales para comprobar.</li></ol>
+  <div class="ppau" data-n="62 17 241 5" data-asi></div>
 </div>
-
-<section id="seleccion">
-  <h2>Selección para el examen</h2>
-  <p class="pau-ayuda">Los números entre corchetes son los <a href="problemas-tipo.html">problemas tipo</a> y los puntos, la dificultad: • básica, •• media, ••• alta.</p>
-  <ol class="pau-lista pl-bloques" id="rep-seleccion"></ol>
-</section>
-
-<section id="por-tipo">
-  <h2>Por problema tipo</h2>
-  <p class="pau-ayuda">Para practicar un tipo concreto. Empieza por los primeros; si quieres más, despliega el resto.</p>
-  <div id="rep-tipos"></div>
-</section>
-
-<section id="por-enunciado">
-  <h2>Por tipo de enunciado</h2>
-  <p class="pau-ayuda">Para practicar la traducción del enunciado a inecuaciones. En cada situación, los primeros son de dificultad media o alta y de comunidades distintas.</p>
-  <div id="rep-enun"></div>
-</section>
+<div class="tarjeta-tipo c1" id="medio">
+  <h3>Nivel medio</h3>
+  <ol class="pl-trampas"><li value="1">«Al menos la mitad» y «entre 900 y 2400». El mínimo sale con una cantidad igual a 0: hay que atreverse a escribirlo.</li><li value="2">«Por cada visitante, entre dos y cuatro locales» son dos inecuaciones: 2y ≤ x ≤ 4y. El precio con descuento se calcula antes.</li><li value="3">Millones y cientos de miles: hay que elegir una unidad. «Debe superar» es estricta (&gt;). «No mayor que la mitad» se escribe x ≤ y/2.</li><li value="4">Porcentajes sobre el total: «al menos el 50 % de los anuncios» es y ≥ 0,5(x + y), no y ≥ 50. Datos en una tabla.</li><li value="5">Las incógnitas son los kilos de cada mezcla, no de cada café. «Una parte por tres» significa 1/4 y 3/4.</li><li value="6">Dos condiciones «por cada» en sentidos contrarios, una con decimales (1,6). Cinco restricciones y muchos vértices.</li><li value="7">F es paralela a un lado: hay infinitas soluciones. La pregunta b) se contesta mirando los extremos del segmento.</li><li value="8">Minutos y horas mezclados, F hay que construirla (€ por hora × tiempo) y el máximo es un segmento: tocan las soluciones enteras.</li><li value="9">El máximo cae en un vértice con decimales y piden x e y enteros. Redondear no vale: hay que buscar los puntos enteros de la región.</li><li value="10">El único de la relación que pide dibujar líneas de nivel. La región no está acotada, pero el mínimo existe.</li><li value="11">Enunciado con datos que despistan y, al final, un valor medio: capacidad total entre número de ordenadores.</li><li value="12">Al revés de lo habitual: dan la región dibujada y hay que escribir las inecuaciones leyendo las rectas.</li></ol>
+  <div class="ppau" data-n="46 60 69 119 356 286 2 45 346 28 149 223" data-asi></div>
 </div>
-<script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261224k5" defer></script>
-<script src="../../assets/v2/pl-graf.js?v=20261224k5" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261224k5" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=20261224k5" defer></script>
-<script src="../../assets/v2/pau-pl.js?v=20261224k5" defer></script>
-
+<div class="tarjeta-tipo c2" id="alto">
+  <h3>Nivel alto</h3>
+  <ol class="pl-trampas"><li value="1">Cuatro preguntas en una: punto con decimales, máximo en un segmento, mínimo en un vértice y «¿puede F valer 0?».</li><li value="2">Cambia un precio y F pasa a ser paralela a un lado. Piden todas las soluciones enteras y razonar una de ellas.</li><li value="3">Mínimo en una región no acotada, con tres requisitos y datos en una tabla. Hay un vértice con fracciones que no es el óptimo.</li><li value="4">No aparecen x ≥ 0 ni y ≥ 0: la región no está acotada. Hay máximo pero no mínimo. Y preguntan si F puede valer 40 y 20.</li><li value="5">Parece un problema normal de máximo, pero la región no está acotada y F crece sin límite. Hay que saber escribir que no existe máximo.</li><li value="6">Una restricción superflua y, en el apartado b), una región no acotada en la que el máximo no existe.</li><li value="7">No hay que dibujar: los vértices vienen dados. La constante k se saca del valor máximo.</li><li value="8">Las restricciones vienen como dobles desigualdades que hay que separar. El parámetro está en un coeficiente: hay que probar en qué vértice puede estar el máximo.</li><li value="9">Dos alumnos dan respuestas distintas y hay que juzgarlas. Uno da un punto que no está en la región; el otro acierta a medias, porque el mínimo es un segmento.</li><li value="10">Un coeficiente b desconocido. Se razona sin calcular b: un punto que no es factible, o que es interior, no puede ser óptimo.</li><li value="11">La región viene dibujada con puntos de más: hay que elegir los vértices. Además, horas y minutos, y una pregunta con x fijada.</li><li value="12">Después del óptimo cambian las condiciones (una subvención). Hay que comprobar si la nueva opción cumple y comparar beneficios.</li><li value="13">Quitar una restricción: la región crece y el óptimo se mueve. Con «entre… y…» salen seis inecuaciones.</li><li value="14">Porcentajes en F y una segunda función que solo depende de x: el óptimo es todo un lado, y el punto que preguntan no es un vértice.</li></ol>
+  <div class="ppau" data-n="98 7 85 65 202 147 99 277 184 102 115 39 318 107" data-asi></div>
+</div>
+<div class="tarjeta-tipo c3" id="por-enunciado"><span id="por-tipo"></span>
+  <h3>Tipos de enunciado</h3>
+  <ul class="pl-trampas dos"><li><b>Sin contexto</b>: Región dada directamente por inecuaciones (o por sus vértices), sin historia.</li><li><b>Región en una gráfica</b>: La región factible viene dibujada: hay que leerla, elegirla o escribir sus inecuaciones.</li><li><b>Datos en una tabla</b>: Los datos del problema vienen recogidos en una tabla.</li><li><b>Recursos disponibles</b>: Se reparte lo que hay: materia prima, horas, presupuesto, existencias («dispone de…»).</li><li><b>«En total» / «entre… y…»</b>: Límites sobre la suma (x + y) o cantidades acotadas por abajo y por arriba.</li><li><b>Doble, triple, mitad</b>: Una cantidad se compara con un múltiplo o una fracción de la otra.</li><li><b>«Tantos como» / «más que»</b>: Comparaciones entre las dos cantidades: al menos tantos como, no superar en más de…</li><li><b>«Por cada»</b>: Proporciones: por cada unidad de una, como mínimo o como máximo tantas de la otra.</li><li><b>Porcentajes</b>: Aparecen porcentajes en las restricciones, en la función o en una pregunta posterior.</li><li><b>Cambio de unidades</b>: Hay que pasar a la misma unidad: g y kg, minutos y horas, céntimos y euros…</li><li><b>Construir F</b>: La función no viene dada: venta − coste, precio × cantidad…</li><li><b>Minimizar</b>: Costes, dietas y mezclas con requisitos mínimos («al menos»).</li><li><b>F con término constante o parámetro</b>: F(x, y) = ax + by + c, o con un coeficiente desconocido.</li></ul>
+  <div class="ppau" data-n="3 20 8 18 31 316 4 201 38 11 14 103 58 116 333 100 155 13 57 37 40 278" data-asi></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="nivel.html"><small>Anterior</small><b>Valor medio y líneas de nivel</b></a><a class="sig" href="reto.html"><small>Siguiente</small><b>El reto para el 10</b></a></nav>
   </main>
 </div>
 <footer class="pie">
@@ -82,5 +80,7 @@
   <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
   <p><a href="../../pizarra.html">¿No se ve bien en tu pizarra? Prueba de compatibilidad</a></p>
 </footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k6" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k6" defer></script>
 </body>
 </html>

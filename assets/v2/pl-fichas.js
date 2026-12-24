@@ -57,18 +57,31 @@ const lista = (xs, desde) => `<ol class="tpau-enus" start="${desde + 1}" data-li
    los demás, en «Todos los ejercicios de la PAU» */
 const DETRAS = 12, puestos = new Set();
 document.querySelectorAll(".ppau[data-n]").forEach(d => {
-  const t = +d.dataset.tipo, xs = orden(numeros(d.dataset.n).map(n => POR.get(n)).filter(Boolean));
+  /* data-asi: en el orden en que están escritos (el repaso, de menos a más difícil) */
+  const t = +d.dataset.tipo, ns = numeros(d.dataset.n).map(n => POR.get(n)).filter(Boolean), xs = d.hasAttribute("data-asi") ? ns : orden(ns);
   const mios = t ? orden(EX.filter(e => !xs.includes(e) && e.T.includes(t) && !puestos.has(e.n))) : [];
   const otros = mios.filter(e => !SOL[e.n]).slice(0, Math.max(0, DETRAS - xs.length)); otros.forEach(e => puestos.add(e.n));
   d.innerHTML = lista(xs.concat(otros), 0) + (t && EX.filter(e => e.T.includes(t)).length > xs.length + otros.length ? `<p class="pl-todos"><a href="selectividad.html#t${t}">Todos los de este tipo</a></p>` : "");
 });
 const abreDe = b => { const f = b.closest("[data-lista]"); abrir(+b.dataset.abre, f ? numeros(f.dataset.lista) : null); };
+/* simulacro, reto y control: cada apartado, con su solución dentro de un <template>, se abre en la pizarra */
+/* con el primer apartado va también el contexto, que está delante, en la ficha */
+const contexto = (li, i) => i ? "" : [...li.closest(".tarjeta-tipo").querySelectorAll(".pl-hoja > p")].filter(p => !/^\s*\S\)/.test(p.textContent)).map(p => p.outerHTML).join("");
+function abreHoja(li){
+  const l = [...li.parentNode.querySelectorAll("[data-piz]")], i = l.indexOf(li), a = l[i - 1], s = l[i + 1], piz = window.TEMA && TEMA.pizarra; if(!piz) return;
+  const t = li.querySelector("template").content.cloneNode(true);
+  t.querySelectorAll("svg[data-solplot]").forEach(x => { const g = document.createElement("div"); g.innerHTML = grafica(JSON.parse(x.dataset.solplot)); x.replaceWith(g.firstChild); });
+  const d = document.createElement("div"); d.append(t);
+  piz.abrir({id: li.id, tit: li.parentNode.dataset.enun, enun: contexto(li, i) + li.querySelector(".tpau-enu-b").innerHTML, sol: d.innerHTML, entera: true, ant: a && (() => abreHoja(a)), sig: s && (() => abreHoja(s))});
+}
 document.addEventListener("click", ev => {
+  const z = ev.target.closest("[data-piz]"); if(z && !ev.target.closest("a")) abreHoja(z);
   const b = ev.target.closest("[data-abre]"); if(b && !ev.target.closest("a")) abreDe(b);
   /* al volver a la teoría, la ficha se ajusta otra vez a la pantalla */
   if(ev.target.closest(".voltea")) window.dispatchEvent(new Event("resize"));
 });
-document.addEventListener("keydown", ev => { if((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches("li[data-abre]")){ ev.preventDefault(); abreDe(ev.target); } });
+document.addEventListener("keydown", ev => { if((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches("li[data-abre]")){ ev.preventDefault(); abreDe(ev.target); }
+  if((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches("li[data-piz]")){ ev.preventDefault(); abreHoja(ev.target); } });
 
 if(window.PLdrawSol){
   document.querySelectorAll("svg[data-pl]").forEach(s => { const p = (SOL[+s.dataset.pl] || []).find(x => x.plot); if(p) PLdrawSol(s, p.plot); });
