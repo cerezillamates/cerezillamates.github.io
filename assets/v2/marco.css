@@ -90,7 +90,7 @@ body.marco .m-papel #teoria{max-width:none!important;margin:0;padding:0;border:0
 body.marco #teoria>.tarjeta-tipo{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;margin:0!important;padding:0!important;color:var(--b-negro)}
 body.marco #teoria>.tarjeta-tipo,body.marco #teoria>.tarjeta-tipo :is(h3,h4,h5,p,li,b,strong,em,summary,td,th,dt,dd,figcaption,.tit,.formula,.cm-raiz,.cm-n,.cm-op,.drot,.dej):not(.katex *):not(.dorso *):not(.voltea){font-family:var(--boli)}
 body.marco #teoria>.tarjeta-tipo .katex :is(.mathnormal,.mord,.mbin,.mrel,.mpunct,.mopen,.mclose,.mop,.mathrm,.text,.textrm):not(.dorso *):not(.delimsizing):not(.delimsizing *):not(.op-symbol){font-family:var(--boli);font-weight:600}
-body.marco #teoria>.tarjeta-tipo>.volteo>.frente,body.marco #teoria>.tarjeta-tipo:not(.con-volteo){font-size:clamp(1.4rem,3.1vh,1.9rem);font-weight:600;line-height:1.28}
+body.marco #teoria>.tarjeta-tipo>.volteo>.frente,body.marco #teoria>.tarjeta-tipo:not(.con-volteo){font-size:calc(clamp(1.4rem,3.1vh,1.9rem)*var(--letra,1));font-weight:600;line-height:1.28}
 body.marco #teoria>.tarjeta-tipo>h3,body.marco #teoria>.tarjeta-tipo>.titulo-volteo{background:none;border:0;margin:0 0 8px;padding:0;align-items:flex-start}
 body.marco #teoria>.tarjeta-tipo>h3,body.marco #teoria>.tarjeta-tipo>.titulo-volteo>h3{margin:0;font-size:2.1rem;line-height:1.1;color:var(--b-azul)}
 body.marco .frente :is(p,li,.cm-n,.cm-op,.rama,.tit),body.marco .tarjeta-tipo:not(.con-volteo) :is(p,li,.cm-n,.cm-op,.rama,.tit){font-size:1em;line-height:1.28}
@@ -171,7 +171,8 @@ body.tc.marco{background:#e8e4dc}
 .marco .tc-cab,.marco .tc-pie{display:none}
 .marco .tc-ficha{border:0;padding:0;background:none}
 .marco .tc-indice{position:absolute;z-index:60;left:0;top:0;bottom:0;background:#fff;box-shadow:8px 0 24px rgba(20,28,50,.25)}
-.marco .tc-ficha .tc-cuerpo{font:600 1.5em/1.3 var(--boli);color:var(--b-negro)}
+.marco .tc-ficha .tc-cuerpo{font:600 calc(1.5em*var(--letra,1))/1.3 var(--boli);color:var(--b-negro)}
+.marco .tc-ficha .tc-tabla th,.marco .tc-ficha .tc-tabla td{border:0;border-bottom:1px solid #1b213033;background:none;padding:.22em .9em .22em 0}.marco .tc-cuerpo .tc-tabla th{color:var(--b-turquesa)}
 .marco .tc-ficha .tc-cuerpo b{font-weight:700;color:var(--b-morado)}
 .marco .tc-ficha .tc-cuerpo li:nth-child(2) b{color:var(--b-turquesa)}.marco .tc-ficha .tc-cuerpo li:nth-child(3) b{color:var(--b-naranja)}.marco .tc-ficha .tc-cuerpo li:nth-child(4) b{color:var(--b-lima)}
 .marco .tc-ficha .tc-cuerpo .katex{font-size:1em}
@@ -180,7 +181,7 @@ body.tc.marco{background:#e8e4dc}
 .marco .tc-ficha .tc-cuerpo .tc-ojo{background:none;padding:0;color:var(--b-rojo)}.marco .tc-ficha .tc-cuerpo .tc-ojo b{color:inherit}
 .marco .tc-ficha .tc-graf text{font-family:var(--boli);font-weight:700;font-size:1.15em}
 .marco .tc-ficha .tc-pizarrin{border:0;background:none;padding:0}
-.marco .tc-detras>li{font-size:1.25em}
+.marco .tc-detras>li{font-size:calc(1.25em*var(--letra,1))}
 .marco .tc-ap{padding:0;border:0;margin:0;color:inherit}
 .marco .m-menu .tc-piz{background:none;color:#1b2130}
 .marco .tc-crono{position:fixed;z-index:59;top:calc(var(--fuera) + var(--filo) + 6px);right:calc(var(--fuera) + var(--filo) + 78px)}
@@ -201,6 +202,6 @@ body.marco #teoria .tarjeta-tipo .tabla :is(td,th) .katex{font-size:1.05em}
 .m-hoja::after,.m-suelta::after{left:calc(var(--filo) + 5px);transform:scale(.8)}
 .m-volver{left:0;width:44px}.m-mas{right:14px}
 .m-fila{padding:4px 34px 0 6px;gap:10px}.m-tit{font-size:1.75rem}.m-voltea,body.marco #teoria .voltea{font-size:1.3rem!important;padding:0 2px}
-body.marco #teoria>.tarjeta-tipo>.volteo>.frente,body.marco #teoria>.tarjeta-tipo:not(.con-volteo){font-size:1.25rem}
+body.marco #teoria>.tarjeta-tipo>.volteo>.frente,body.marco #teoria>.tarjeta-tipo:not(.con-volteo){font-size:calc(1.25rem*var(--letra,1))}
 body.marco #teoria .tarjeta-tipo .tabla td:first-child{min-width:0}body.marco #teoria .tarjeta-tipo .tabla.apila td:not(:last-child){border-bottom:0!important}body.marco #teoria .tarjeta-tipo .tabla.apila tr{gap:0}body.marco #teoria .tarjeta-tipo .tabla td{padding-right:8px!important}}
 @media print{.m-salto{display:none!important}.marco .m-flujo{overflow:visible!important;display:block}.marco .tc-repaso .tc-imp{display:none}.marco .tc-repaso section>h1{display:block}.m-sigue::after{display:none}body.marco{background:#fff}.m-cab,.m-seps,.m-tapas,.m-hoja::after,.m-voltea,.m-esquina{display:none!important}.m-volver,.m-mas{display:none!important}.m-carpeta,.m-hoja,.m-papel{display:block;position:static;height:auto;margin:0;padding:0;overflow:visible;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

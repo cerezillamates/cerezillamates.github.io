@@ -32,7 +32,7 @@
   function pinta(i){ var t = ficha(); if(!t) return; var h = t.querySelector("h3,h2,summary"), v = t.querySelector(":scope>.titulo-volteo>.voltea");
     arriba.innerHTML = '<h2 class="m-tit"><span>' + (t === sel ? "Selectividad" : h.innerHTML) + "</span></h2>"; els("[id]", arriba).forEach(function(x){ x.removeAttribute("id"); });
     if(v){ var b = nuevo("button", "m-voltea", v.classList.contains("al-dorso") ? "Ver la ficha" : "Ejercicios"); b.type = "button"; b.onclick = function(){ v.click(); pinta(0); }; arriba.append(b); }
-    vigila(); hojas = reparteHojas(flujo); hojas.pon(i === undefined ? hojas.i : i); papel.classList.toggle("m-sigue", hojas.i < hojas.n - 1); if(giro) giro.esquina(); asomaSeparador(); }
+    vigila(); flujo.style.removeProperty("--letra"); hojas = t !== sel && !t.querySelector(":scope>.volteo.vuelta") ? creceHoja(flujo) : reparteHojas(flujo); hojas.pon(i === undefined ? hojas.i : i); papel.classList.toggle("m-sigue", hojas.i < hojas.n - 1); if(giro) giro.esquina(); asomaSeparador(); }
   var giro = null, vigila = vigilaHojas(function(){ return flujo; }, function(){ pinta(hojas.i); });
   nav.addEventListener("click", function(){ setTimeout(function(){ pinta(0); }, 0); });
   window.addEventListener("hashchange", function(){ pinta(0); });

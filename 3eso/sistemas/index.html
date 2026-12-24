@@ -3,35 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mates">
 <title>Sistemas de ecuaciones · 3.º ESO · Mercedes Cerezo</title>
-<link rel="stylesheet" href="../../assets/katex/katex.min.css">
-<link rel="stylesheet" href="../../assets/tema.css?v=20261224z">
-<link rel="stylesheet" href="../../assets/v2/eso.css?v=20261224e">
-<link rel="stylesheet" href="../../assets/v2/retos.css?v=20261224e">
+<meta name="description" content="Sistemas de ecuaciones de 3.º ESO: Los tres métodos, la gráfica y cuántas soluciones hay. Precios, edades, mezclas y móviles.">
+<link rel="canonical" href="https://cerezillamates.github.io/3eso/sistemas/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<script src="../../assets/katex/katex.min.js"></script>
-<script src="info.js?v=20261224x"></script>
-<script src="../../assets/v2/algebra.js?v=20261224e"></script>
-<script src="../../assets/v2/retos-banco.js?v=20261224e"></script>
-<script src="../../assets/v2/retos.js?v=20261224e"></script>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224f2">
+<link rel="stylesheet" href="../../assets/v2/tema-clase.css?v=20261224f2">
+<link rel="stylesheet" href="../../assets/v2/retos.css?v=20261224f2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/katex/katex.min.js"></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224f2">
+<link rel="stylesheet" href="../../assets/v2/eso-fichas.css?v=20261224f2">
 </head>
-<body class="ix">
-<main id="indice"></main>
-<script>
-window.INDICE = {
-  signo: {1:"\\begin{cases}x+y\\\\x-y\\end{cases}", 2:"x,\\ y"},
-  extra: [
-    {t:"Retos", d:"Cada actividad se abre al superar la anterior.", b:[["Abrir los retos","../retos/index.html#3"]]},
-    {t:"Batería para el examen", d:"De aquí salen los del control: hay que hacerlos todos.", b:[["En clase","apuntes.html?ap=20&modo=sesion"],["En casa","tareas.html?ap=20"]]}
-  ]
-};
-</script>
-<script src="../../assets/v2/eso-indice.js?v=20261224x"></script>
+<body class="tc">
+<noscript>Para ver el tema hay que activar JavaScript.</noscript>
+<script>/* las tablas de las fichas */
+window.TABLA=function(f){return '<div class="tc-tabla"><table>'+f.map(function(r){return "<tr>"+r.map(function(c,i){return i?"<td>"+c+"</td>":'<th scope="row">'+c+"</th>";}).join("")+"</tr>";}).join("")+"</table></div>";};</script>
+<script src="info.js?v=20261224e2"></script>
+<script src="../../assets/v2/dibujos.js?v=20261224e2"></script>
+<script src="../../assets/v2/algebra.js?v=20261224f2"></script>
+<script src="../../assets/v2/retos-banco.js?v=20261224e2"></script>
+<script src="../../assets/v2/retos.js?v=20261224f2"></script>
+<script src="../../assets/v2/tema-contenido.js?v=20261224f2"></script>
+<script src="carpeta.js?v=20261224e2"></script>
+<script src="contenido/ap1.js?v=20261224e2"></script>
+<script src="contenido/ap2.js?v=20261224e2"></script>
+<script src="contenido/ap20.js?v=20261224e2"></script>
+<script>TEMA.monta(); TEMA.enlaces = [["Retos", "../retos/index.html#3"]];</script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224f2"></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224f2"></script>
+<script src="../../assets/v2/tema-clase.js?v=20261224f2"></script>
 </body>
 </html>
