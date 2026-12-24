@@ -61,7 +61,7 @@ window.CLAVES = {
   "El polígono pasa por el centro de cada barra, a su altura.",
   "La temperatura cambia con la hora: mejor el polígono.",
   "54° es el 15 % del círculo, así que es el 15 % de los 80 vecinos.",
-  "Han subido un 6,52 %, muy lejos de triplicarse. El eje empieza en 9000.",
+  "Han subido un 6,52 %, muy lejos de cuadruplicarse. El eje empieza en 9000.",
   "Baja el porcentaje, pero hay más viajes: los coches pasan de 150 a 160."],
 4: ["Son 7 días: la mediana es el dato del lugar 4, ya ordenados.",
   "Son 10 días: la mediana es la media de los lugares 5.º y 6.º.",

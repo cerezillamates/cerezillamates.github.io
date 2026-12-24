@@ -583,3 +583,7 @@ html.compacto .lamina .b-resumen>.etq{font-size:.62em}
 html.compacto .lamina .b-formula{background:transparent!important;box-shadow:none!important;border:0!important;padding:.15em 0;margin:.2em 0}
 
 .pasos code,.t-enun code{overflow-wrap:anywhere}
+
+/* móvil: lo que no cabe a lo ancho se desliza dentro de su caja, no la página entera */
+@media (max-width:700px){.estudio table.t,.estudio table.tab-a,.wrap table.t{display:block;overflow-x:auto;max-width:100%;width:max-content}.t-enun>div{min-width:0;overflow-x:auto;overflow-y:hidden}}
+@media (max-width:480px){.estudio .ea-sub{grid-template-columns:minmax(0,1fr)}.estudio .ea-r{padding:.5em .35em;min-width:0}.estudio .sim-ap,.estudio .xl{max-width:100%;overflow-x:auto;box-sizing:border-box}}

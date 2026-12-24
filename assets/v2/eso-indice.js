@@ -37,9 +37,9 @@
   function porSesiones(){ const Z = info.sesiones, [c,dir] = location.pathname.split("/").slice(-3), N = window.RETO ? RETO.hechas : ()=>0;
     return `<section class="ex-ses" aria-label="Sesiones">${L.map(a=>{ const S = Z.filter(z=>z.ap===a.num);
       return `<article class="ex-gr"><div class="ex-sig" aria-hidden="true">${signo(a)}</div><h2><i>${a.num}</i>${titulo(a)}</h2>
-        <div class="ex-ac"><a href="apuntes.html?ap=${a.num}">Apuntes</a><a href="tareas.html?ap=${a.num}">Tareas para casa</a></div>
+        <div class="ex-ac"><a href="apuntes.html?ap=${a.num}">Apuntes</a>${info.sinCasa ? `<a href="clase.html?ap=${a.num}">Ejercicios resueltos</a>` : `<a href="tareas.html?ap=${a.num}">Tareas para casa</a>`}</div>
         <ol>${S.map((z,k)=>{ const A = z.orden.split(" ").filter(o=>o[0]==="A").map(o=>+o.slice(1)), h = N(c,dir,a.num,A);
-          return `<li><a href="apuntes.html?ap=${a.num}&modo=sesion&s=${k+1}"><b>Sesión ${Z.indexOf(z)+1}</b><span>${z.titulo}</span><small>${A.length===1?"1 actividad":A.length+" actividades"}${h?` · ${h} superada${h>1?"s":""}`:""}</small></a></li>`; }).join("")}</ol></article>`; }).join("")}</section>`; }
+          return `<li><a href="apuntes.html?ap=${a.num}&modo=sesion&s=${k+1}"><b>Sesión ${Z.indexOf(z)+1}</b><span>${z.titulo}</span>${A.length ? `<small>${A.length===1?"1 actividad":A.length+" actividades"}${h?` · ${h} superada${h>1?"s":""}`:""}</small>` : ""}</a></li>`; }).join("")}</ol></article>`; }).join("")}</section>`; }
   const casa = info.sinCasa ? "" : 1;
   const raiz = document.getElementById("indice");
   raiz.innerHTML = `<header class="ex-cab"><nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span>/</span><a href="../../${info.cursoUrl}">${info.curso}</a></nav>

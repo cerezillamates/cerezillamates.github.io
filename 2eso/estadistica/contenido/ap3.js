@@ -9,7 +9,7 @@ const elige = EST.tabla(["Variable","Gráfico"],[
   ["Cuantitativa continua en intervalos (minutos, kg)","histograma"],
   ["Cómo cambia algo con el tiempo (temperatura por horas)","polígono (línea)"],
   ["Para que se entienda de un vistazo","pictograma"]], null, "tw");
-// dos barras con el eje que empieza en 45: parece que una es el triple que la otra
+// dos barras con el eje que empieza en 45: una parece más del doble que la otra
 function engana(desde){
   const v = [48,52], max = 54, h = 150, base = 120, esc = y => base - (y-desde)/(max-desde)*100;
   let s = `<line x1="40" y1="${base}" x2="200" y2="${base}" stroke="#1b2130" stroke-width="2"/><line x1="40" y1="12" x2="40" y2="${base}" stroke="#1b2130" stroke-width="2"/>`;
@@ -57,7 +57,7 @@ TEMA.registrar({
       res:"a) 20 alumnos. b) 15 alumnos, el 75 %." },
     { nivel:"Problema", min:5,
       enun:"Un periódico publica este gráfico del % de basura que se recicla en el pueblo."+engana(45)+" Dice: «¡El reciclaje se ha disparado!». ¿Es verdad?",
-      pasos:["El eje vertical <b>no empieza en 0</b>, empieza en 45: la barra roja parece el triple de la azul.",
+      pasos:["El eje vertical <b>no empieza en 0</b>, empieza en 45: la barra roja parece más del doble que la azul.",
              "De verdad ha pasado del 48 % al 52 %: solo 4 puntos más.",
              "Con el eje desde 0, las dos barras serían casi iguales."+engana(0)],
       res:"<b>No</b>: el gráfico engaña porque el eje empieza en 45. Ha subido solo 4 puntos." },
@@ -136,7 +136,7 @@ TEMA.registrar({
     { titulo:"¿Qué gráfico elijo?", cuerpo:[ {html:elige}, {p:"Todo gráfico lleva título y el nombre de los ejes."} ]},
     { titulo:"Gráficos que engañan", cuerpo:[
       {cols:[
-        [{html:engana(45)}, {p:"Eje desde 45: parece que el reciclaje se ha triplicado."}],
+        [{html:engana(45)}, {p:"Eje desde 45: parece que el reciclaje es más del doble."}],
         [{html:engana(0)}, {p:"Eje desde 0: ha subido del 48 % al 52 %."}]
       ]},
       {aviso:["Mira siempre dónde empieza el eje vertical antes de sacar conclusiones."], etq:"Cuidado"}

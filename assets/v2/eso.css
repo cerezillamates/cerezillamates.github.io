@@ -331,6 +331,7 @@ body.ix{background:#fff}
 /* ---------- Sesión: ficha por delante, ejercicios por detrás (como una ficha A5 de cuadrícula) ---------- */
 .ficha.se-gira,.se-l.detras{border:.32em solid var(--banda,var(--ind))!important;border-bottom-width:1px!important;border-radius:.6em;
   background:#fff linear-gradient(#e3ebf6 1px,transparent 1px) 0 0/1.1em 1.1em;background-image:linear-gradient(#e3ebf6 1px,transparent 1px),linear-gradient(90deg,#e3ebf6 1px,transparent 1px)}
+html .lamina .ficha.se-gira{border-top:.32em solid var(--banda,var(--ind))!important}
 .ficha.se-gira{cursor:pointer;position:relative;padding-bottom:1em}
 .se-v{display:block;margin:.8em auto 0;border:1px solid var(--ind);border-radius:2em;background:#fff;color:var(--ind);font:700 .8em/1.2 var(--f-d);padding:.5em 1.3em;cursor:pointer}
 .se-v:hover{background:var(--ind);color:#fff}.se-v.fuera{font-size:.62em}
@@ -342,5 +343,8 @@ body.ix{background:#fff}
 .se-l li:last-child{border-bottom:0}
 .se-l li:hover,.se-l li:focus-visible{background:var(--ind-bg)}
 .se-l li>b{font-family:var(--f-d);color:var(--ind);min-width:1.4em}
-.se-l li>div{line-height:1.4}
+.se-l li>div{line-height:1.4;min-width:0}
+.se-l .est-g{margin:.2em 0!important;max-width:12em!important}
+@media (min-aspect-ratio:1/1){.se-l.clase:has(.est-g):has(li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1em}}
+@media (max-width:700px){.se-l table.t,.pzc-enun table.t{display:block;overflow-x:auto;max-width:100%;width:max-content;font-size:.88em}}
 @media (prefers-reduced-motion:reduce){.lamina.gira{animation:none!important}}

@@ -669,7 +669,7 @@ function camino(ap, aqui){
   const sig = siguienteAp(), ses = sesionesAp();
   if(ses.length) return `<nav class="camino" aria-label="Sesiones de este apartado">
     ${ses.map(z=>`<a class="cam-p" href="${urlSesion(z)}"><b>Sesión ${TEMA.info.sesiones.indexOf(z)+1}</b><small>${z.titulo}</small></a>`).join("")}
-    <a class="cam-p ${aqui==="casa"?"aqui":""}" href="${url("casa")}"><b>Tareas para casa</b><small>${ap.casa.length} ejercicios con soluciones</small></a>
+    ${ap.casa ? `<a class="cam-p ${aqui==="casa"?"aqui":""}" href="${url("casa")}"><b>Tareas para casa</b><small>${ap.casa.length} ejercicios con soluciones</small></a>` : `<a class="cam-p" href="${url("clase")}"><b>Ejercicios resueltos</b><small>${(ap.clase||[]).length} ejercicios con la solución paso a paso</small></a>`}
   </nav>
   <div class="cam-pie"><a class="btn" href="./">Volver al tema</a>${sig?`<a class="btn main" href="apuntes.html?ap=${sig.num}">Apartado ${sig.num}: ${sig.titulo}</a>`:""}</div>`;
   const paso = (k, t, href, d) => `<a class="cam-p ${aqui===k?"aqui":""}" href="${href}"><b>${t}</b><small>${d}</small></a>`;
