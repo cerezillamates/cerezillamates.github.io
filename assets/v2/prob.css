@@ -2,7 +2,7 @@
 .pp-h{margin:1.4rem 0 .4rem;font-size:1.05rem}
 .pp-h small{font-weight:400;color:var(--tenue,#667);margin-left:.3rem}
 .pp-g{font-weight:700;margin:.6rem 0 .3rem}
-.pp-ej{border-left:3px solid var(--acento,#c0392b);padding:.5rem 0 .5rem 1rem;margin:.8rem 0}
+.pp-ej{border-top:1px solid var(--linea,#d9dee8);padding:.9rem 0 .5rem;margin:.8rem 0}
 .pp-ej header{font-size:.92rem;color:var(--tenue,#556);margin-bottom:.3rem}
 .pp-ej .pp-enun p{margin:.25rem 0}
 .pp-ej details{margin-top:.4rem}

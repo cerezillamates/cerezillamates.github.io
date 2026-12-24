@@ -11,14 +11,14 @@
 <title>Entregas semanales · 2.º Bach CCSS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/portal.css?v=20261224z">
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <style>
 .caja{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--sombra)}
 .reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.regla{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--sombra);border-left:6px solid var(--c,var(--blue))}
-.regla>b{font-family:var(--f-d);font-size:1.05rem;display:block;margin-bottom:2px}
+.regla{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--sombra)}
+.regla>b{color:var(--c,var(--blue));font-family:var(--f-d);font-size:1.05rem;display:block;margin-bottom:2px}
 .regla p{margin:0;color:var(--muted);font-size:.95rem}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -28,7 +28,6 @@ tr.pend td{color:var(--muted)}
 tr.pasada td{opacity:.55}
 tr.ahora td{background:#ecfdf5;font-weight:700}
 tr.eval td{background:#eef2fb;font-size:.92em;padding-top:10px;padding-bottom:10px}
-tr.ahora td:first-child{box-shadow:inset 5px 0 0 var(--acc)}
 .tabla{overflow-x:auto}
 #form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #cod{font:800 1.4rem/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 14px;border:2px solid var(--line);border-radius:12px;width:11.5ch;max-width:100%}
@@ -66,7 +65,7 @@ button.sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .d.entrega::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .mes .pie{margin-top:8px;font-size:.78rem;color:var(--muted);line-height:1.35}
 .bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
-.bloque{border-radius:14px;padding:12px 14px;background:#fff;box-shadow:var(--sombra);border-top:6px solid var(--c)}
+.bloque{border-radius:14px;padding:12px 14px;background:#fff;box-shadow:var(--sombra)}
 .bloque b{font:800 1rem var(--f-d);display:block}
 .bloque span{color:var(--muted);font-size:.86rem;font-weight:700}
 .bloque .bar{height:8px;background:#eef0f6;border-radius:999px;margin-top:8px;overflow:hidden}
@@ -106,7 +105,7 @@ td a{color:inherit}
       <div class="regla" style="--c:var(--blue)"><b>Ejercicios completos</b><p>Elige ejercicios de selectividad del buscador. Ejercicios enteros (no apartados sueltos), con todos los pasos.</p></div>
       <div class="regla" style="--c:var(--amb)"><b>Mira las soluciones</b><p>Tienes las soluciones: <b>compruébalas antes de entregar</b>. Si un fallo se habría visto mirándolas, te lo diré.</p></div>
       <div class="regla" style="--c:var(--vio)"><b>Trabajo propio</b><p>Cada uno entrega su trabajo. Los ejercicios copiados de un compañero no cuentan.</p></div>
-      <div class="regla" style="--c:var(--line)"><b>Semanas de control</b><p>La semana del control y la del global no se entrega nada.</p></div>
+      <div class="regla" style="--c:var(--muted)"><b>Semanas de control</b><p>La semana del control y la del global no se entrega nada.</p></div>
     </div>
   </section>
 

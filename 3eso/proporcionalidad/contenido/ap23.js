@@ -80,7 +80,7 @@ const CSS = `<style>
 .sa2-pe th{font:800 .85em var(--f-d,system-ui);text-align:left;padding:0 .6em;color:#4f46e5}
 .sa2-pe td{background:var(--card,#fff);padding:.35em .6em;vertical-align:middle}
 .sa2-pe td:first-child{border-radius:12px 0 0 12px;width:1.6em;text-align:center}
-.sa2-pe td:last-child{border-radius:0 12px 12px 0;background:#fffbea;border-left:3px solid #f59e0b}
+.sa2-pe td:last-child{border-radius:0 12px 12px 0;background:#fffbea}
 .sa2-pe td.que{width:38%}
 .sa2-pe b.n{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#4f46e5;color:#fff}
 .sa2-pe .ej{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .7em}
