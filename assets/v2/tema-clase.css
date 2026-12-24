@@ -36,7 +36,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .tc-todas{border-top:1px solid var(--linea);padding-top:14px;font-weight:700}
 
 .tc-escena{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;font-size:var(--fs)}
-.tc-cab{flex:none;padding:14px 32px 12px;border-bottom:2px solid var(--tinta);max-height:46%;overflow:auto}
+.tc-cab{flex:none;padding:8px 32px 7px;border-bottom:2px solid var(--tinta);max-height:46%;overflow:auto}
 .tc-cab h1{font-size:1.55em}
 .tc-que{margin:0 0 4px;font-size:max(15px,.68em);font-weight:700;color:var(--rojo)}
 .tc-que span{color:var(--tinta-2);font-weight:400;margin-left:.8em}
@@ -153,7 +153,9 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 
 /* ---------- la ficha y su reverso, como en papel de cuadros ---------- */
 .tc{--banda:#2f7d4f}
-.tc-ficha{border:7px solid var(--banda);border-bottom-width:1px;border-radius:12px;padding:16px 22px 14px;background:#fff;background-image:linear-gradient(#e6edf6 1px,transparent 1px),linear-gradient(90deg,#e6edf6 1px,transparent 1px);background-size:26px 26px}
+.tc-ficha{border:7px solid var(--banda);border-radius:12px;padding:16px 22px 14px;background:#fff;background-image:linear-gradient(#e6edf6 1px,transparent 1px),linear-gradient(90deg,#e6edf6 1px,transparent 1px);background-size:26px 26px}
+.tc-ficha .tc-graf{max-height:calc(var(--rh,600px) - 52px)}.tc-ficha .tc-lab .tc-graf{max-height:calc(var(--rh,600px) - 12.5em)}
+@media (max-height:700px) and (min-width:821px){.tc-rollo{padding-top:10px;padding-bottom:10px}.tc-ficha{padding:8px 20px}.tc-cab{padding-top:5px;padding-bottom:4px}}
 .tc-ficha .tc-graf text{stroke:#fff}
 .tc .tc-gira{display:block;margin:12px auto 0;border-color:var(--azul);color:var(--azul);border-radius:30px;padding:10px 26px}
 .tc .tc-gira:hover{background:var(--azul);color:#fff}

@@ -1532,13 +1532,12 @@ body.por-pantallas .hoja{max-width:none}
 body.por-pantallas .cuerpo>#teoria{max-width:min(96vw,1500px)}
 .vista-boton{margin-left:auto;font:600 .86rem var(--f-titulo);padding:4px 12px;border-radius:999px;border:1px dashed #9aa6c8;background:#fff;color:#2347c5;cursor:pointer}
 .vista-boton:hover{background:#eef2fc}
-/* fichas de cartulina: blanca, línea roja bajo el título y rayas azules; el color del borde dice de qué grupo es */
-body.por-pantallas #teoria>.tarjeta-tipo{position:relative;background-color:#fffefa;
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 1.72rem,rgba(80,130,200,.22) 1.72rem,rgba(80,130,200,.22) 1.8rem);
-  background-position:0 .9rem;
+/* fichas A5 de cuadritos, con línea roja bajo el título; el color del borde dice de qué grupo es */
+body.por-pantallas #teoria>.tarjeta-tipo{position:relative;background-color:#fff;
+  background-image:linear-gradient(#dbe5f1 1px,transparent 1px),linear-gradient(90deg,#dbe5f1 1px,transparent 1px);background-size:22px 22px;
   border:1.5px solid var(--o);border-radius:10px;
   box-shadow:0 1px 0 #fff inset,0 10px 26px -12px rgba(40,40,60,.35),0 2px 4px rgba(40,40,60,.08)}
-body.por-pantallas #teoria>.tarjeta-tipo>h3,body.por-pantallas #teoria>.tarjeta-tipo>.titulo-volteo{border-bottom:2px solid rgba(214,60,60,.7);margin-left:-22px;margin-right:-22px;padding:0 22px 8px;margin-bottom:12px;background:#fffefa}
+body.por-pantallas #teoria>.tarjeta-tipo>h3,body.por-pantallas #teoria>.tarjeta-tipo>.titulo-volteo{border-bottom:2px solid rgba(214,60,60,.7);margin-left:-22px;margin-right:-22px;padding:0 22px 8px;margin-bottom:12px;background:#fff}
 body.por-pantallas #teoria>.tarjeta-tipo .recuadro,body.por-pantallas #teoria>.tarjeta-tipo .dt,body.por-pantallas #teoria>.tarjeta-tipo .dfl>span{box-shadow:0 1px 3px rgba(0,0,0,.06)}
 
 /* en las fichas, todo escrito a mano (como si lo hubieran escrito ellos); los ejercicios de la PAU, detrás, con letra de imprenta */
