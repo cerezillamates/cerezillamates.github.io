@@ -6,21 +6,22 @@
   if(!B.classList.contains("por-pantallas") || !nav){ B.classList.remove("marco"); return; }
   function nuevo(et, cl, html){ var e = document.createElement(et); if(cl) e.className = cl; if(html) e.innerHTML = html; return e; }
   /* arriba: salir, el nombre del apartado y lo demás recogido en «Más» */
-  var cab = nuevo("header", "m-cab"), sal = nuevo("a", "m-volver", B.dataset.tema); sal.href = B.dataset.volver;
+  B.style.setProperty("--tema", COLOR_TEMA("2bach-ccss", +(/tema-(\d+)/.exec(B.dataset.volver) || [0, 1])[1]));
+  var cab = nuevo("header", "m-cab"), sal = nuevo("a", "m-volver", B.dataset.tema); sal.title = "Volver a " + B.dataset.tema; sal.href = B.dataset.volver;
   var tit = document.createElement("h1"); tit.textContent = document.querySelector(".portada-pag h1").textContent;
   cab.append(sal, tit, nuevo("span", "m-hueco"));
   var ojo = document.getElementById("fallos");
-  if(ojo){ var d = nuevo("dialog", "m-dialogo"), b = nuevo("button", "m-ojo", "Ojo y truco"), c = nuevo("button", "cerrar", "Cerrar"); b.type = c.type = "button";
+  if(ojo){ var d = nuevo("dialog", "m-dialogo"), b = nuevo("button", "", "Ojo y truco"), c = nuevo("button", "cerrar", "Cerrar"); b.type = c.type = "button";
     d.append(ojo, c); B.append(d); ojo.classList.remove("plegado"); els("button, .pin-aviso", ojo).forEach(function(x){ x.remove(); });
-    b.onclick = function(){ d.showModal(); }; c.onclick = function(){ d.close(); }; d.addEventListener("click", function(e){ if(e.target === d) d.close(); }); cab.append(b); }
-  var mas = nuevo("details", "m-mas", "<summary>Más</summary>"), menu = nuevo("div", "m-menu"), ac = document.querySelector(".barra .acciones"), vista = nav.querySelector(".vista-boton");
+    b.onclick = function(){ d.showModal(); }; c.onclick = function(){ d.close(); }; d.addEventListener("click", function(e){ if(e.target === d) d.close(); }); B._ojo = b; }
+  var mas = nuevo("details", "m-mas", "<summary title=\"Más\">Más</summary>"), menu = nuevo("div", "m-menu"), ac = document.querySelector(".barra .acciones"), vista = nav.querySelector(".vista-boton");
+  if(B._ojo) menu.append(B._ojo);
   if(ac && ac.children.length) menu.append(ac); if(vista){ vista.className = ""; menu.append(vista); }
   mas.append(menu); cab.append(mas); document.addEventListener("click", function(e){ if(mas.open && !mas.contains(e.target)) mas.open = false; });
-  var dias = document.querySelector(".cuenta-pau"); if(dias) cab.append(dias);
   /* la carpeta */
   var car = nuevo("div", "m-carpeta"), hoja = nuevo("div", "m-hoja"), papel = nuevo("div", "m-papel"); car.append(nuevo("div", "m-tapas"), hoja); hoja.append(papel); var arriba = nuevo("div", "m-fila"), flujo = nuevo("div", "m-flujo"), hojas = {n: 1, i: 0}; papel.append(arriba, flujo);
   teo.parentNode.insertBefore(car, teo); flujo.append(teo); var sel = document.getElementById("selectividad"); if(sel) flujo.append(sel);
-  nav.className = "m-seps"; car.append(nav); els(".ficha-selec", nav).forEach(function(a){ a.classList.add("m-todo"); });
+  nav.className = "m-seps"; car.append(nav); etiquetaSeparadores(nav); els(".ficha-selec", nav).forEach(function(a){ a.classList.add("m-todo"); });
   B.insertBefore(cab, B.firstChild);
   els(".recuadro>.tit", teo).forEach(function(t){ if(/^\s*Ejemplo/.test(t.textContent)) t.dataset.ej = ""; });
   /* ①②③, dibujados a boli y cada paso de su color */
