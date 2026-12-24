@@ -206,3 +206,19 @@ body.marco #teoria .tarjeta-tipo .tabla :is(td,th) .katex{font-size:1.05em}
 body.marco #teoria>.tarjeta-tipo>.volteo>.frente,body.marco #teoria>.tarjeta-tipo:not(.con-volteo){font-size:calc(1.25rem*var(--letra,1))}
 body.marco #teoria .tarjeta-tipo .tabla td:first-child{min-width:0}body.marco #teoria .tarjeta-tipo .tabla.apila td:not(:last-child){border-bottom:0!important}body.marco #teoria .tarjeta-tipo .tabla.apila tr{gap:0}body.marco #teoria .tarjeta-tipo .tabla td{padding-right:8px!important}}
 @media print{.m-salto{display:none!important}.marco .m-flujo{overflow:visible!important;display:block}.marco .tc-repaso .tc-imp{display:none}.marco .tc-repaso section>h1{display:block}.m-sigue::after{display:none}body.marco{background:#fff}.m-cab,.m-seps,.m-tapas,.m-hoja::after,.m-voltea,.m-esquina{display:none!important}.m-volver,.m-mas{display:none!important}.m-carpeta,.m-hoja,.m-papel{display:block;position:static;height:auto;margin:0;padding:0;overflow:visible;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* las flechas de los mapas caben en su hueco, sin pisar lo escrito */
+@media (min-width:761px){body.marco .tarjeta-tipo.cuatro .cm-col>*+*{margin-top:17px}
+body.marco .tarjeta-tipo.cuatro .cm-col>*+*:not(.cm-ramas)::before{top:-13px;height:6px}
+body.marco .tarjeta-tipo.cuatro .cm-col>*+*:not(.cm-ramas)::after{top:-8px}}
+/* cada caso, centrado debajo de su flecha; las gráficas, sobre la cuadrícula */
+body.marco #teoria .cmapa .cm-op{text-align:center}
+body.marco #teoria .cmapa .hoja-graf{background:none!important}
+@media (max-width:760px){body.marco #teoria .cm-ramas>.cm-col>:only-child{grid-column:1/-1}}
+/* en el móvil las fórmulas largas siguen en la línea de abajo, sin recortar el último símbolo */
+@media (max-width:600px){body.marco .tarjeta-tipo .m{display:inline-block;overflow:visible;max-width:100%}
+body.marco .tarjeta-tipo :not(.formula)>.m>.katex{white-space:normal}}
+@media (max-width:600px){body.marco #teoria .formula.chica{font-size:.52em}
+body.marco #teoria .cmapa .cm-dec{row-gap:4px}}
+body.marco .cm-dec>.m-salto{grid-column:1/-1}
+/* una tabla ancha de un enunciado cabe entera en el móvil */
+@media (max-width:600px){body.marco .tpau-enu-b table.tabla{font-size:.74em;max-width:100%}body.marco .tpau-enu-b table.tabla :is(th,td){padding:3px 4px;white-space:normal;min-width:0}}
