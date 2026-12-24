@@ -839,7 +839,7 @@ function casa(ap){
     <nav class="migas"><a href="../../index.html">Inicio</a><span>›</span><a href="../../${TEMA.info.cursoUrl||"3eso.html"}">${TEMA.info.curso}</a><span>›</span><a href="./">${TEMA.info.tema}</a></nav>
     <div class="kicker">${bat ? "Trabajo final" : rep ? ap.titulo : "Tareas para casa · "+ap._ap}</div>
     <h1>${bat ? `Batería: ${E.length} ejercicios para preparar el trabajo` : rep ? `Los ${E.length} ejercicios de repaso` : ap._nt}</h1>
-    <p class="lead">${bat ? "Van en el orden del trabajo: preparar, limpiar, tabla, gráficos, medidas y conclusiones. " : rep ? "De aquí salen los ejercicios del control: hazlos todos. " : ""}Hazlos en tu cuaderno y después comprueba. Si te atascas, abre la solución <b>paso a paso</b>: mira solo el primer paso e intenta seguir tú.</p>
+    <p class="lead">${rep ? "De aquí salen los ejercicios del control: hazlos todos. " : ""}Hazlos en tu cuaderno y después comprueba. Si te atascas, abre la solución <b>paso a paso</b>: mira solo el primer paso e intenta seguir tú.</p>
     <div class="est-cab"><a class="btn main" href="${url("estudiar")}">Repasar la explicación</a>${ap.fichas.length?`<button class="btn" id="ficha">Ficha de resumen</button>`:""}<button class="btn" onclick="print()">Imprimir</button></div>
   </div></header><div class="wrap">`;
   let n = 0;
