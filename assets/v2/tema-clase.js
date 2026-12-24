@@ -197,9 +197,9 @@ var VUELVE = false;   /* se vuelve del reverso a la ficha: gira */
 function portada(){
   S = null; piz.cierra(); salida(true); document.body.classList.add("tc-ini"); document.body.classList.remove("tc-rep"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "";
   document.title = D.tema + " · " + D.curso + " · Mercedes Cerezo";
-  el(".tc-escena").innerHTML = '<div class="tc-portada"><nav class="tc-curso" aria-label="Estás en"><a href="../../index.html">Inicio</a> / <a href="../../' + D.pagina + '">' + D.curso + "</a></nav><h1>" + D.tema + "</h1><p>" + D.intro + '</p><ol>' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
-    return "<li><h2>" + A.t + "</h2><p>" + A.d + '</p><p class="tc-ir"><a href="#' + (a+1) + '-ficha-1">' + A.fichas.length + " fichas con ejercicios</a><a href=\"#" + (a+1) + '-clase-1">' + A.clase.length + " ejercicios de clase</a></p></li>"; }).join("") +
-    '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería para el examen, 20 preguntas</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p></div>';
+  el(".tc-escena").innerHTML = '<div class="tc-portada"><nav class="tc-curso" aria-label="Estás en"><a href="../../index.html">Inicio</a> / <a href="../../' + D.pagina + '">' + D.curso + "</a></nav><h1>" + D.tema + '</h1><ol>' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
+    return "<li><h2>" + A.t + "</h2><p>" + A.d + '</p><p class="tc-ir"><a href="#' + (a+1) + '-ficha-1">' + A.fichas.length + (A.fichas.length === 1 ? " ficha" : " fichas") + " con ejercicios</a><a href=\"#" + (a+1) + '-clase-1">' + A.clase.length + " ejercicios de clase</a></p></li>"; }).join("") +
+    '</ol><p class="tc-ir"><a href="#fichas">Todas las fichas para estudiar</a><a href="bateria.html">Batería para el examen</a><a class="solo-profe" href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></p></div>';
 }
 function repaso(){
   S = null; piz.cierra(); salida(); document.body.classList.add("tc-rep"); document.body.classList.remove("tc-ini"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "Fichas para estudiar";
