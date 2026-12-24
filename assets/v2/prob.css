@@ -57,3 +57,23 @@ html.profe .pp-cerrado{display:none}
 .sarrus text.sg{stroke:none;font-weight:700}.sarrus text.mas{fill:#1f4fd8}.sarrus text.men{fill:#c0392b}
 .mz-fila{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2.2em}
 .mz-fila .formula{flex:0 1 auto}
+
+/* Sistemas: cada ejercicio se abre en la pizarra */
+.pp-abre{margin:.4rem 0 0}
+.pzc-enun p{margin:.2em 0}
+.pzc-enun .pp-img{max-height:24vh;width:auto}
+.pzc-enun .katex-display{margin:.25em 0}
+.pzc-res>.paso{margin:0;padding:0;border:0}
+.pzc-res .mano,.pzc-impr .mano{--tinta-boli:#1f3aa8;padding:0;background:none;font-size:1em;line-height:1.45}
+.pzc-res .mano .r,.pzc-impr .mano .r{display:flex;flex-wrap:wrap;gap:0 1.4em;margin:0 0 .35em}   /* la nota, al lado si cabe; si no, debajo */
+.pzc-res .mano .r>p,.pzc-impr .mano .r>p{margin:0;max-width:100%}
+.pzc-res .mano .anota,.pzc-impr .mano .anota{flex:1 1 9em;font-size:1.1em}
+.pzc-res .mano .katex-display{margin:.2em 0}
+.pzc-res .mano .katex,.pzc-res .mano .katex .katex-html{white-space:nowrap!important}
+@media (max-width:700px){.pzc-res .mano .katex{font-size:.94em}}
+/* Gauss paso a paso */
+.gp-ent table{border-collapse:collapse;margin:.4rem auto}
+.gp-ent td{padding:3px}.gp-ent td.ti{border-left:2px solid var(--tinta,#1c2430);padding-left:8px}
+.gp-ent input{width:4.6em;font:inherit;padding:6px;border:1px solid var(--linea,#d9dee8);border-radius:4px;text-align:center}
+.gp-ent>p{text-align:center;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.gp-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17em,100%),1fr));gap:0 14px}

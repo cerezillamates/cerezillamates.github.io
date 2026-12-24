@@ -1,5 +1,6 @@
 /* prob-pau.js — Probabilidad (2.º Bach CCSS): ejercicios de la PAU por tipo, árboles y tabla con filtros.
-   Datos: pau/datos.js (window.PROB). Fórmulas entre $…$ con KaTeX. */
+   Datos: pau/datos.js (window.PROB). Fórmulas entre $…$ con KaTeX.
+   Con PROB.pizarra (Sistemas), cada ejercicio se abre en la pizarra (pizarra-clase.js) y la solución sale entera, al lado. */
 (function(){
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -51,9 +52,9 @@ const prio = e => e.c === "Andalucía" ? 2 : e.pon ? 1 : 0;
 const esta = (e, a, s) => (e.a == a && (s == null || e.s === s)) || (e.x || []).some(v => v[0] == a && (s == null || v[1] === s));
 function tarjetaEx(e, abrir, clase = e.clase){
   const enun = e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="Enunciado de ${esc(nombreEx(e))}" loading="lazy">` : conTex(e.b);
-  const sol = e.sol ? `<details${abrir ? " open" : ""}><summary>Solución a mano</summary>${conTex(e.sol)}</details>`
+  const sol = P().pizarra ? '<p class="pp-abre"><button type="button" class="boton fino pp-piz">Abrir en la pizarra</button></p>' : e.sol ? `<details${abrir ? " open" : ""}><summary>Solución a mano</summary>${conTex(e.sol)}</details>`
     : `<details><summary>Resultados</summary><p class="pp-res">${e.res || ""}</p>${e.u ? `<p class="pp-u">Resuelto paso a paso por Juan Antonio Martínez en <a href="${esc(e.u)}" target="_blank" rel="noopener">ebaumatematicas.com</a> (recopilación de Probabilidad y Estadística).</p>` : `<p class="pp-u">${esc(e.nota || "")}</p>`}</details>`;
-  return `<article class="pp-ej" id="ej-${e.n}">
+  return `<article class="pp-ej" id="ej-${e.n}" data-n="${e.n}">
     <header><b>${esc(e.c)}</b> · ${esc(e.cv)}${e.pon ? "" : " " + e.y}${clase ? ' <span class="pp-clase">En clase</span>' : ""}</header>
     <div class="pp-enun">${enun}</div>${sol}
   </article>`;
@@ -72,6 +73,25 @@ function tipos(){
       + (cl.length ? `<div class="pp-grupo"><p class="pp-g">En clase</p>${cl.map(e => tarjetaEx(e)).join("")}</div>` : "")
       + (ca.length ? `<details class="pp-casa"><summary>En casa: ${ca.length} más</summary>${ca.map(e => tarjetaEx(e, false, false)).join("")}</details>` : "");
   });
+}
+
+/* Un ejercicio en la pizarra; las flechas pasan por los de la misma lista */
+function abre(n, lista){
+  const e = P().ex.find(x => x.n === n); if(!e || !window.TEMA || !TEMA.pizarra) return;
+  const k = lista.indexOf(n), va = d => lista[k + d] && k >= 0 ? () => abre(lista[k + d], lista) : null;
+  TEMA.pizarra.abrir({id: "ej-" + n, tit: nombreEx(e), enun: e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="">` : conTex(e.b),
+    sol: `<div class="paso oculto">${conTex(e.sol)}</div>`, entera: true, ant: va(-1), sig: va(1)});
+}
+function pizarra(){
+  if(!P().pizarra) return;
+  document.addEventListener("click", ev => {
+    const art = ev.target.closest(".pp-ej[data-n]"); if(!art || ev.target.closest("a, summary") || String(getSelection())) return;
+    abre(art.dataset.n, [...new Set($$(".pp-ej", art.closest(".ppau") || art.parentNode).map(x => x.dataset.n))]);
+  });
+  /* enlace a un ejercicio: #ej-47 */
+  const hash = () => { const m = location.hash.match(/^#ej-(\w+)$/); if(m) abre(m[1], [m[1]]); };
+  if(document.readyState === "complete") hash(); else addEventListener("load", hash);
+  addEventListener("hashchange", hash);
 }
 
 /* Tabla con filtros */
@@ -103,6 +123,7 @@ function tabla(){
   $("#lista").addEventListener("click", ev => {
     const b = ev.target.closest(".pp-ver"); if(!b) return;
     const tr = b.closest("tr"), sig = tr.nextElementSibling;
+    if(D.pizarra) return abre(tr.dataset.n, $$("tr[data-n]", $("#lista")).map(x => x.dataset.n));
     if(sig && sig.classList.contains("pp-det")){ sig.remove(); b.textContent = "Ver"; return; }
     const e = D.ex.find(x => x.n === tr.dataset.n);
     tr.insertAdjacentHTML("afterend", `<tr class="pp-det"><td colspan="5">${tarjetaEx(e)}</td></tr>`); b.textContent = "Cerrar";
@@ -110,6 +131,6 @@ function tabla(){
   pinta();
 }
 
-function arranca(){ if(!P()) return; tipos(); tabla(); tex(document.body); arboles(document); }
+function arranca(){ if(!P()) return; tipos(); tabla(); pizarra(); tex(document.body); arboles(document); }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 })();
