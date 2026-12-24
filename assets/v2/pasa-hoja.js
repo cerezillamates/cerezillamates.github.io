@@ -102,6 +102,8 @@ window.reparteHojas = function(f){
     if(Math.floor((c.a + 1) / H) === Math.floor((c.b - 1.5) / H)) return;
     var pos = getComputedStyle(x), junto = /grid|flex/.test(pos.display); if(pos.position === "absolute" || pos.position === "fixed" || pos.display === "none") return;
     if(x.matches(".tpau-enus,.cuatro-cols,.tpau-cartas") && junto){ filas(x); return; }
+    /* una rejilla alta de casos se corta por filas, no salta entera */
+    if(x.matches(".cmapa") && x.children.length === 1 && x.firstElementChild.matches(".cm-dec") && c.h > H * .6){ filas(x.firstElementChild); return; }
     var cabe = c.h <= H, H1 = [].filter.call(x.children, function(y){ return !/^(SPAN|B|I|A|EM|STRONG|SMALL|BR|SUB|SUP)$/.test(y.tagName); });
     if(cabe && (x.matches(ENTERO) || junto || !H1.length)){ salta(x, c.a); return; }
     if(x.tagName === "TABLE"){ [].forEach.call(x.rows, function(r){ var q = caja(r); if(q.h <= H && Math.floor((q.a + 1) / H) !== Math.floor((q.b - 1.5) / H)) salta(r, q.a); }); return; }
