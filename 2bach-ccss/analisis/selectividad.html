@@ -21,83 +21,73 @@
 <meta property="og:description" content="875 ejercicios de Análisis de la PAU de Matemáticas Aplicadas a las CCSS (2017-2026) de todas las comunidades, en tablas por año y comunidad y en una lista con filtros por apartado, lo que te preguntan, tipo de función, dificultad, comunidad y año. Los de 2026, resueltos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224f2">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224f3">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224f3">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
-<script src="../../assets/v2/grafica.js?v=20261224f2" defer></script>
+<script src="../../assets/v2/grafica.js?v=20261224f3" defer></script>
 </head>
-<body>
+<body class="marco" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="barra-in">
   <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss/analisis/index.html">Análisis</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Ejercicios de selectividad</span></nav><a class="volver" href="../../2bach-ccss/analisis/index.html">Análisis</a>
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button><a class="boton fino" href="https://educacionadistancia.juntadeandalucia.es/centros/malaga/mod/forum/view.php?f=8346" target="_blank" rel="noopener" title="Foro de dudas de Matemáticas (Moodle Centros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.2v.1"/></svg><span class="txt">Dudas</span></a></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224ab"></script>
-<div class="hoja">
-  <aside class="margen" aria-label="En esta página"></aside>
-  <main class="cuerpo" id="contenido">
-<header class="portada-pag">
-  <p class="curso">Análisis · selectividad 2017-2026</p>
-  <h1>Todos los ejercicios de Análisis, comunidad a comunidad</h1>
-  <p class="atajo"><span class="nota roja">Cómo usarlo:</span> haz el ejercicio en papel y después compara. Los de 2026 y algunos más están resueltos (borde rojo abajo en la tabla); los demás enlazan a la solución de otro profesor.</p>
-</header>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224m4"></script>
+<header class="m-cab"><a class="m-volver" href="../../2bach-ccss.html#tema-4">Análisis</a><h1>Selectividad</h1><span class="m-hueco"></span></header>
+<main id="contenido">
+<h1 class="vh">Ejercicios de selectividad de Análisis, 2017-2026</h1>
+<div class="m-carpeta pau" id="pau">
+  <div class="m-tapas"></div>
+  <div class="m-hoja"><div class="m-papel">
 
-<div class="pau" id="pau">
-  <div class="pau-progreso" aria-live="polite">
-    <p><b id="pau-llevas">Llevas 0 de 875</b> <span id="pau-llevas2"></span></p>
-    <div class="pau-barra"><span id="pau-barra"></span></div>
-  </div>
-
-  <nav class="pau-vistas" aria-label="Vistas">
-    <a href="#funciones" data-vista="funciones">Tabla: funciones y derivadas</a>
-    <a href="#integrales" data-vista="integrales">Tabla: integrales</a>
-    <a href="#lista" data-vista="lista">Lista para practicar</a>
-  </nav>
+  <section class="pau-vista" id="v-lista" hidden>
+    <form class="pau-filtros pau-filtros-c" id="pau-filtros" role="search">
+      <label><span>Tipo</span><select id="f-a"></select></label>
+      <label><span>Subtipo</span><select id="f-s2"></select></label>
+      <label><span>Comunidad</span><select id="f-c"></select></label>
+      <label><span>Año</span><select id="f-y"></select></label>
+      <label class="ancho"><span>Buscar</span><input type="search" id="f-q" placeholder="beneficio, Madrid 2025…"></label>
+      <details class="pau-mas-f"><summary>Más filtros</summary><div>
+      <label><span>Qué te preguntan</span><select id="f-t"></select></label>
+      <label><span>Función</span><select id="f-fn"></select></label>
+      <label><span>Contexto</span><select id="f-ctx"></select></label>
+      <label><span>Dificultad</span><select id="f-lv">
+        <option value="">Todas</option><option value="1">• Básica</option><option value="2">•• Media</option><option value="3">••• Alta</option></select></label>
+      <label><span>Convocatoria</span><select id="f-v">
+        <option value="">Todas</option><option value="ORD">Ordinaria / junio</option><option value="EXT">Extraordinaria / julio / septiembre</option><option value="MOD">Modelo</option><option value="SUP">Suplentes y reservas</option></select></label>
+      <label class="check"><input type="checkbox" id="f-s"> Solo resueltos</label>
+      <label class="check"><input type="checkbox" id="f-p"> Solo los que me faltan</label>
+      <label class="check"><input type="checkbox" id="f-ne"> Con trigonométricas (no entran)</label>
+      </div></details>
+    </form>
+    <div class="pau-fila">
+      <p class="pau-cuenta" id="pau-cuenta" aria-live="polite"></p>
+      <button type="button" class="boton fino" id="pau-limpia">Quitar filtros</button>
+      <button type="button" class="boton fino" id="pau-proy-lista">Todos en la pizarra</button>
+    </div>
+    <ol class="pau-cartas" id="pau-lista"></ol>
+    <nav class="pau-pasa" aria-label="Pasar hoja"><button type="button" id="pau-hant" aria-label="Hoja anterior">‹</button><span id="pau-hn"></span><button type="button" id="pau-hsig" aria-label="Hoja siguiente">›</button></nav>
+    <button type="button" id="pau-mas" hidden></button>
+  </section>
 
   <section class="pau-vista" id="v-tabla" hidden>
+    <div class="pau-progreso" aria-live="polite">
+      <p><b id="pau-llevas">Llevas 0 de 875</b> <span id="pau-llevas2"></span></p>
+      <div class="pau-barra"><span id="pau-barra"></span></div>
+    </div>
     <div class="pau-herr">
       <button type="button" class="boton fino" id="pau-subraya" aria-pressed="false">Modo subrayador</button>
       <button type="button" class="boton fino" id="pau-imp-blanco">Imprimir en blanco</button>
       <button type="button" class="boton fino" id="pau-imp-mios">Imprimir con mis hechos</button>
-      <p class="pau-ayuda">Toca un ejercicio para abrir su enunciado. Con el <b>modo subrayador</b> encendido, al tocarlo lo marcas como hecho (o lo desmarcas).</p>
     </div>
-    <details class="pau-leyenda" open>
+    <details class="pau-leyenda">
       <summary>Cómo se lee la tabla</summary>
       <div id="pau-leyenda"></div>
     </details>
     <p class="pau-resaltar" id="pau-resaltar"></p>
     <div id="pau-tablas"></div>
-  </section>
-
-  <section class="pau-vista" id="v-lista" hidden>
-    <details class="pau-filtros-d" id="pau-filtros-d" open>
-      <summary>Filtros</summary>
-    <form class="pau-filtros" id="pau-filtros" role="search">
-      <label class="ancho"><span>Buscar</span><input type="search" id="f-q" placeholder="Palabra, comunidad, año… (p. ej. «beneficio», «Madrid 2025»)"></label>
-      <label><span>Apartado</span><select id="f-a"></select></label>
-      <label><span>Subtipo</span><select id="f-s2"></select></label>
-      <label><span>Qué te preguntan</span><select id="f-t"></select></label>
-      <label><span>Tipo de función</span><select id="f-fn"></select></label>
-      <label><span>Con o sin contexto</span><select id="f-ctx"></select></label>
-      <label><span>Dificultad</span><select id="f-lv">
-        <option value="">Todas</option><option value="1">• Básica</option><option value="2">•• Media</option><option value="3">••• Alta</option></select></label>
-      <label><span>Comunidad</span><select id="f-c"></select></label>
-      <label><span>Año</span><select id="f-y"></select></label>
-      <label><span>Convocatoria</span><select id="f-v">
-        <option value="">Todas</option><option value="ORD">Ordinaria / junio</option><option value="EXT">Extraordinaria / julio / septiembre</option><option value="MOD">Modelo</option><option value="SUP">Suplentes y reservas</option></select></label>
-      <label class="check"><input type="checkbox" id="f-s"> Solo resueltos</label>
-      <label class="check"><input type="checkbox" id="f-p"> Solo los que me faltan</label>
-      <label class="check"><input type="checkbox" id="f-ne"> Incluir los que no entran (trigonométricas)</label>
-    </form>
-    </details>
-    <div class="pau-fila">
-        <p class="pau-cuenta" id="pau-cuenta" aria-live="polite"></p>
-        <button type="button" class="boton fino" id="pau-limpia">Quitar filtros</button>
-        <button type="button" class="boton fino" id="pau-proy-lista">Proyectar la lista</button>
-      </div>
-    <ul class="pau-lista" id="pau-lista"></ul>
-    <p><button type="button" class="boton fino" id="pau-mas" hidden>Ver más</button></p>
   </section>
 
   <section class="pau-vista" id="v-ej" hidden>
@@ -108,14 +98,20 @@
       <a class="sig" href="#" id="pau-sig"><small>Siguiente</small><b>Ejercicio siguiente</b></a>
     </nav>
   </section>
-  <noscript><p>Esta herramienta necesita JavaScript. Los mismos ejercicios están en el documento de apartados de la profesora.</p></noscript>
+  </div></div>
+  <nav class="m-seps pau-vistas" aria-label="Vistas">
+    <a href="#lista" data-vista="lista"><span>Ejercicios</span></a>
+    <a href="#funciones" data-vista="funciones"><span>Tabla de funciones</span></a>
+    <a href="#integrales" data-vista="integrales"><span>Tabla de integrales</span></a>
+  </nav>
+  <noscript><p>Esta herramienta necesita JavaScript.</p></noscript>
 </div>
-<script src="pau/datos.js?v=20261224m1" defer></script>
-<script src="../../assets/katex/katex.min.js" defer></script>
-<script src="../../assets/v2/pau.js?v=20261218p" defer></script>
 
-  </main>
-</div>
+<script src="pau/datos.js?v=20261224m9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="../../assets/v2/pau.js?v=20261224m4" defer></script>
+
+</main>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
   <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
