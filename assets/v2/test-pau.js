@@ -99,7 +99,9 @@ if(!window.PAU_GENERANDO) $$(".sub-tarjeta, .tarjeta-tipo").forEach(st => {
   const subs = [...st.querySelectorAll(":scope > .tpau-sub, :scope > h4.tpau-h4")], sub = subs.find(x => x.matches(".tpau-sub"));
   if(!sub || st.classList.contains("solo-ej")) return;
   const tit = st.querySelector(":scope > h4:not(.tpau-h4), :scope > h3");
-  const resto = [...st.children].filter(x => !subs.includes(x) && x !== tit && !(st.matches(".tarjeta-tipo") && x.matches(".sub-tarjeta")));
+  let resto = [...st.children].filter(x => !subs.includes(x) && x !== tit && !(st.matches(".tarjeta-tipo") && x.matches(".sub-tarjeta")));
+  /* si toda la teoría está en sus subapartados, van ellos delante */
+  if(!resto.length) resto = [...st.children].filter(x => x.matches(".sub-tarjeta") && !x.hidden && !x.matches(".con-volteo"));
   if(!resto.length) return;
   const v = document.createElement("div"); v.className = "volteo";
   const fr = document.createElement("div"); fr.className = "cara frente";
@@ -136,7 +138,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
   let seguido = false; try { seguido = localStorage.getItem("mates:vista") === "seguido"; } catch(err) {}
   const botonVista = txt => { const b = document.createElement("button"); b.type = "button"; b.className = "vista-boton"; b.textContent = txt;
     b.addEventListener("click", () => { try { localStorage.setItem("mates:vista", seguido ? "fichas" : "seguido"); } catch(err) {} location.reload(); }); return b; };
-  if(nav && grupos.length > 1 && seguido) nav.append(botonVista("🗂 Ver en fichas"));
+  if(nav && grupos.length > 1 && seguido) nav.append(botonVista("Ver en fichas"));
   if(nav && grupos.length > 1 && !seguido){
     document.body.classList.add("por-pantallas");
     { const bar = document.querySelector("header.barra"), fija = () => { if(bar) document.documentElement.style.setProperty("--alto-barra", bar.getBoundingClientRect().height + "px"); }; fija(); window.addEventListener("resize", fija); }
@@ -230,7 +232,7 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261222d")
+    window.PAU ? null : script("pau/datos.js?v=20261224k")
   ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261222c").catch(() => null));
   return cargando;
 }
@@ -286,6 +288,8 @@ else { const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersect
 
 function monta(){
   const P = window.PAU; if(!P) throw new Error("sin datos");
+  /* funciones a trozos con fracciones: más separación entre los trozos, para que no se toquen */
+  P.ex.forEach(e => { if(e.b) e.b = e.b.replace(/\\begin\{cases\}[\s\S]*?\\end\{cases\}/g, c => /frac/.test(c) ? c.replace(/\\\\(?:\[\d+[a-z]+\])?/g, "\\\\[10pt]") : c); });
   const APT = P.apartados, ORDEN = P.subtipos || {};
   const palabras = b => b.replace(/<[^>]+>/g, " ").replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, " ").toLowerCase();
   /* «Representar a trozos» va en Gráficas, antes de Continuidad */
@@ -381,7 +385,7 @@ function monta(){
     return (e.t10.match(/[^.]+(\.|$)/g) || []).filter(f => { const p = paginaDe(f), tx = f.toLowerCase();
       return !p || idx(p) <= idx(pagina) || REGLAS.some(([pg, re]) => pg === pagina && re.test(tx)); }).join("").trim(); };
   const trampaAqui = e => !!trampa(e);
-  const RE_ETQ = /^\s*(?:<b>)?\s*(?:Tarea\s+)?\(?(?:(\d\.\d[A-D])\s|((?:[a-dA-D](?:\.\d)?)|(?:i{1,3}|iv))[.)]\)?\.?(?:<\/b>)?\s)/;
+  const RE_ETQ = /^\s*(?:<b>)?\s*(?:Tarea\s+)?\(?(?:\d\.\d\.(?=[a-d]\)))?(?:(\d\.\d[A-D])\s|((?:[a-dA-D](?:\.\d)?)|(?:i{1,3}|iv))[.)]\)?\.?-?(?:<\/b>)?\s)/;
   const etq = k => k && (k[1] || k[2]);
   const norm = l => l.toLowerCase().replace(/[^a-z0-9]/g, "");
   /* «B.3.» de Madrid es el número del ejercicio, no un apartado, cuando luego vienen a), b)… */
@@ -394,7 +398,7 @@ function monta(){
     : (e.aqui || []).includes(l) ? ((window.PAU.paginas || {})[e._de || e.a] || "").replace(/\.html$/, "") || pg
     : pg === "continuidad" && e.a === 2 && DERIVAB.includes(e.s) ? "derivadas"
     /* derivabilidad y curvatura de un ejercicio de un apartado posterior se hacen en su propio apartado */
-    : ((pg === "derivadas" && /derivab/i.test(t || "")) || pg === "curvatura") && idx(mainPgA(e)) > idx(pg) ? mainPgA(e) : pg;   /* continuidad y derivabilidad: entero en Derivabilidad */
+    : ((pg === "derivadas" && /derivab/i.test(t || "")) || (pg === "curvatura" && pagina !== "curvatura")) && idx(mainPgA(e)) > idx(pg) ? mainPgA(e) : pg;   /* continuidad y derivabilidad: entero en Derivabilidad */
   const partes = e => { if(e._partes) return e._partes; const out = [];
     (e.b || "").replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
       const k = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " ");
@@ -595,22 +599,44 @@ function monta(){
     setTimeout(() => window.print(), 300);
   }
 
+  /* enunciado y solución en papel, con sus gráficas y sin botones (solo en modo profesora) */
+  async function imprimeSol(caja, e){
+    if(!document.documentElement.classList.contains("profe")) return;
+    const sol = $(".piz-sol", caja).cloneNode(true), en = $(".piz-enun", caja).cloneNode(true), gr = $(".piz-graf svg", caja);
+    sol.querySelectorAll(".piz-sol-barra, .tpau-acc, .pau-otro, .tpau-pregunta, button").forEach(x => x.remove()); sol.querySelectorAll("details").forEach(d => d.open = true); [...sol.children].forEach(x => x.style.zoom = "");
+    let hoja = document.getElementById("pau-imprime"); if(hoja) hoja.remove();
+    hoja = document.createElement("div"); hoja.id = "pau-imprime"; hoja.className = "pi-sol";
+    hoja.innerHTML = `<h2>${titulo(e)}</h2><div class="pau-enun">${en.innerHTML}</div><div class="tpau-sol">${sol.innerHTML}</div>`;
+    if(gr && gr.childElementCount && !hoja.querySelector(".tpau-sol svg.graf")) hoja.append(gr.cloneNode(true));
+    document.body.appendChild(hoja);
+    if(document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen().catch(() => {});
+    document.documentElement.classList.add("imprime-pau");
+    const fin = () => { document.documentElement.classList.remove("imprime-pau"); hoja.remove(); window.removeEventListener("afterprint", fin); };
+    window.addEventListener("afterprint", fin);
+    setTimeout(() => window.print(), 300);
+  }
+
   /* ---------- la pizarra: un lienzo para escribir con el dedo, el lápiz o el ratón ---------- */
   function pizarra(cv, trazos, cambia){
     cambia = cambia || (() => {});
-    const cx = cv.getContext("2d"); let col = "#1b2430", goma = false, actual = null;
+    const cx = cv.getContext("2d"); let col = "#1b2430", goma = false, actual = null, U = 1;
     const ajusta = () => { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-      cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); cx.setTransform(d, 0, 0, d, 0, 0); redibuja(); };
+      cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); 
+      /* si la pizarra se queda más pequeña (al abrir la solución o al girar la tableta), lo escrito se reduce lo justo para que se vea entero */
+      let X = 0, Y = 0; trazos.forEach(s => { if(!s.g) s.p.forEach(q => { if(q[0] > X) X = q[0]; if(q[1] > Y) Y = q[1]; }); });
+      U = Math.max(.3, Math.min(1, X ? r.width / (X + 14) : 1, Y ? r.height / (Y + 14) : 1));
+      cv.style.backgroundSize = `${28 * U}px ${28 * U}px`;
+      cx.setTransform(d * U, 0, 0, d * U, 0, 0); redibuja(); };
     const linea = s => { if(!s.p.length) return; cx.save(); cx.globalCompositeOperation = s.g ? "destination-out" : "source-over";
       cx.strokeStyle = s.c; cx.lineWidth = s.w; cx.lineCap = cx.lineJoin = "round"; if(s.d) cx.setLineDash([12, 9]); cx.beginPath(); cx.moveTo(s.p[0][0], s.p[0][1]);
       if(s.p.length === 1) cx.lineTo(s.p[0][0] + .1, s.p[0][1]);
       for(let k = 1; k < s.p.length; k++) cx.lineTo(s.p[k][0], s.p[k][1]); cx.stroke(); cx.restore(); };
-    const redibuja = () => { cx.clearRect(0, 0, cv.width, cv.height); trazos.forEach(linea); };
-    const pos = ev => { const r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+    const redibuja = () => { cx.clearRect(0, 0, cv.width / U, cv.height / U); trazos.forEach(linea); };
+    const pos = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / U, (ev.clientY - r.top) / U]; };
     /* ejes: se tocan con el dedo donde va el origen; se pintan como trazos grises (se borran con la goma y salen en el PDF) */
     let ejes = false, alEjes = () => {};
     const PASO = 28, enRejilla = v => 14 + PASO * Math.round((v - 14) / PASO);
-    const ponEjes = ([x, y]) => { x = enRejilla(x); y = enRejilla(y); const r = cv.getBoundingClientRect(), W = r.width, H = r.height, id = Date.now(), c = "#6b7280";
+    const ponEjes = ([x, y]) => { x = enRejilla(x); y = enRejilla(y); const r = cv.getBoundingClientRect(), W = r.width / U, H = r.height / U, id = Date.now(), c = "#6b7280";
       const t = (p, w = 2) => trazos.push({c, w, g: false, ej: id, p});
       const x1 = W - 18, y1 = 18;
       t([[Math.max(4, x - 2 * PASO), y], [x1, y]]); t([[x1 - 11, y - 6], [x1, y], [x1 - 11, y + 6]]);
@@ -630,7 +656,7 @@ function monta(){
       if(ejes){ ejes = false; activo = null; ponEjes(pos(ev)); alEjes(); return; }
       try { cv.setPointerCapture(ev.pointerId); } catch(err) {}
       const fina = ev.pointerType === "pen" ? 2.5 : 3;
-      actual = {c: col, w: goma ? 28 : fina, g: goma, p: [pos(ev)]}; trazos.push(actual); linea(actual); };
+      actual = {c: col, w: (goma ? 28 : fina) / U, g: goma, p: [pos(ev)]}; trazos.push(actual); linea(actual); };
     const mueve = ev => { if(!actual || ev.pointerId !== activo) return; ev.preventDefault();
       { const co = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; (co.length ? co : [ev]).forEach(x => actual.p.push(pos(x))); }
       const s = {...actual, p: actual.p.slice(-6)}; linea(s); };
@@ -674,7 +700,7 @@ function monta(){
   const LETRAS = [1, 1.2, 1.45, 1.75, 2.1, 2.5];
   const letraPiz = () => { let k = 1; try { const v = +localStorage.getItem("piz-letra"); if(v >= 0 && v < LETRAS.length && localStorage.getItem("piz-letra") !== null) k = v; } catch(err) {} return LETRAS[k]; };
   function flotante(caja){
-    const f = $(".piz-flota", caja), asa = f && $(".piz-asa", f), zona = $(".piz-zona", caja); if(!f) return;
+    const f = $(".piz-flota", caja), asa = f && $(".piz-asa", f), zona = $(".piz-lienzo", caja); if(!f) return;   /* se mueve por la parte de escribir */
     f.style.setProperty("--piz-letra", letraPiz());
     let d = null;
     asa.addEventListener("pointerdown", ev => { if(ev.target.closest("button")) return; ev.preventDefault();
@@ -708,6 +734,18 @@ function monta(){
       caja.classList.remove("tpau-pizarra"); document.documentElement.classList.remove("con-pizarra-pau");
       if(document.fullscreenElement === caja && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     }
+    /* la letra de la solución baja lo justo (hasta dos tercios) para que quepa a lo ancho; si aun así no cabe, se desliza */
+    const ajustaSol = () => { const s = $(".piz-sol", caja); if(!s || s.hidden) return; const hs = $$(":scope > :not(.piz-sol-barra):not(.tpau-acc)", s); hs.forEach(h => h.style.zoom = "");
+      for(let z = .95; z >= .64 && s.scrollWidth > s.clientWidth + 1; z -= .05) hs.forEach(h => h.style.zoom = z); };
+    window.addEventListener("resize", () => { if(piz) ajustaSol(); });
+    /* la solución, entera: la mitad de la pantalla para ella y la otra mitad para seguir escribiendo */
+    function solucion(ver){
+      const s = $(".piz-sol", caja), b = $('[data-acc="ver"]', caja); if(!s) return;
+      s.hidden = !ver; $(".piz-zona", caja).classList.toggle("con-sol", ver); if(b) b.textContent = ver ? "Quitar la solución" : "Ver la solución";
+      if(!ver){ s.classList.remove("grande"); $('[data-acc="solgrande"]', caja).textContent = "Pantalla completa"; }
+      ajustaSol(); if(lienzo) lienzo.ajusta();
+      const f = $(".piz-flota", caja), z = $(".piz-lienzo", caja); if(f && f.offsetLeft + f.offsetWidth > z.offsetWidth){ f.style.left = "12px"; }
+    }
     function pintaPizarra(e, t, aviso, enlace, sol, art){
       const k = e.n;
       caja.innerHTML = `
@@ -727,7 +765,7 @@ function monta(){
             </div>
             ${e.gt ? `<div class="piz-graf" hidden><div class="piz-asa"><span>Gráfica${e.gt.c ? " con " + e.gt.c : ""}</span><button type="button" class="piz-plegar" data-acc="grafica">Cerrar</button></div><svg class="graf mano-graf" data-graf="trozos" data-t="${esc(JSON.stringify(e.gt))}" role="img" aria-label="Gráfica de la función"></svg>${e.gt.calc ? `<div class="mano piz-calc"><p><b>Cálculos para la gráfica</b></p>${e.gt.calc}</div>` : ""}</div>` : ""}
             <div class="piz-sol tpau-sol" hidden>
-              <div class="piz-sol-barra"><button type="button" class="boton fino" data-acc="solgrande">Pantalla completa</button></div>
+              <div class="piz-sol-barra"><button type="button" class="boton fino" data-acc="solgrande">Pantalla completa</button><button type="button" class="boton fino" data-acc="solquita">Quitar</button><button type="button" class="boton fino solo-profe" data-acc="solimprime">Imprimir</button></div>
               ${sol}
               <div class="tpau-acc">
                 <button type="button" class="boton tpau-bien" data-acc="bien">Me ha salido</button>
@@ -762,7 +800,7 @@ function monta(){
       if(lienzo) lienzo.para();
       const nuevo = !TRAZOS.has(k); if(nuevo) TRAZOS.set(k, []);
       lienzo = pizarra($(".piz-lienzo", caja), TRAZOS.get(k), () => guardaTrazos(k, e));
-      if(nuevo){ const este = lienzo; GUARDA.lee(k).then(v => { const s = TRAZOS.get(k); if(v && v.s && !s.length){ s.push(...v.s); if(lienzo === este) este.redibuja(); } }); }
+      if(nuevo){ const este = lienzo; GUARDA.lee(k).then(v => { const s = TRAZOS.get(k); if(v && v.s && !s.length){ s.push(...v.s); if(lienzo === este) este.ajusta(); } }); }
     }
     function pinta(){
       if(i >= cola.length) return final();
@@ -861,12 +899,14 @@ function monta(){
     caja.addEventListener("click", ev => {
       const b = ev.target.closest("button[data-acc]"); if(!b || !caja.contains(b) || !cola.length) return;
       const acc = b.dataset.acc;
-      if(acc === "ver" && piz){ const s = $(".tpau-sol", caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver la solución" : "Ocultar la solución"; if(!s.hidden) s.scrollTop = 0; }
+      if(acc === "ver" && piz) solucion($(".piz-sol", caja).hidden);
+      else if(acc === "solquita") solucion(false);
+      else if(acc === "solimprime") imprimeSol(caja, cola[i]);
       else if(acc === "grafica"){ const gr = $(".piz-graf", caja); gr.hidden = !gr.hidden; if(!gr.hidden){ compone(gr); if(window.pintaGrafs) window.pintaGrafs(gr); } }
       else if(acc === "letra"){ const f = $(".piz-flota", caja), k0 = LETRAS.indexOf(letraPiz()), k = Math.max(0, Math.min(LETRAS.length - 1, k0 + (+b.dataset.d)));
         try { localStorage.setItem("piz-letra", k); } catch(err) {} f.style.setProperty("--piz-letra", LETRAS[k]); }
       else if(acc === "plegar"){ const f = $(".piz-flota", caja); FLOTA.plegada = f.classList.toggle("plegada"); b.textContent = FLOTA.plegada ? "Ver" : "Ocultar"; }
-      else if(acc === "solgrande"){ const s = $(".piz-sol", caja); const g = s.classList.toggle("grande"); b.textContent = g ? "Volver al lado de la pizarra" : "Pantalla completa"; s.scrollTop = 0; }
+      else if(acc === "solgrande"){ const s = $(".piz-sol", caja); const g = s.classList.toggle("grande"); b.textContent = g ? "Al lado de la pizarra" : "Pantalla completa"; ajustaSol(); }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
       else if(acc === "forma"){ if(lienzo){ const sig = {"": "recta", recta: "curva", curva: "asintota", asintota: ""}[b.dataset.f || ""];
         lienzo.forma(sig || b.dataset.f); b.dataset.f = sig; b.classList.toggle("activo", !!sig);

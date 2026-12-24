@@ -100,8 +100,8 @@ TEMA.registrar({
       pasos:["Qué parte del círculo es: $\\dfrac{54}{360} = 0,15$", "Vecinos: $0,15 \\cdot 80 = 12$", "Porcentaje: $0,15 \\cdot 100 = 15\\,\\%$"],
       res:"<b>12 vecinos</b>, el <b>15 %</b>." },
     { nivel:"Reto", min:5,
-      enun:"El Ayuntamiento publica los viajeros del autobús urbano en dos meses con el eje vertical desde 9000:"+engana([9200,9800],9000,10000,["mayo","junio"])+" Dice: «¡Los viajeros se han triplicado!». ¿Es verdad? ¿Cuánto han subido en %?",
-      pasos:["La barra roja parece el triple porque el eje empieza en 9000, no en 0.", "Han subido $9800 - 9200 = 600$ viajeros.", "$\\dfrac{600}{9200} \\cdot 100 \\approx 6,52\\,\\%$"],
+      enun:"El Ayuntamiento publica los viajeros del autobús urbano en dos meses con el eje vertical desde 9000:"+engana([9200,9800],9000,10000,["mayo","junio"])+" Dice: «¡Los viajeros se han cuadruplicado!». ¿Es verdad? ¿Cuánto han subido en %?",
+      pasos:["La barra roja mide el cuádruple que la azul porque el eje empieza en 9000, no en 0.", "Han subido $9800 - 9200 = 600$ viajeros.", "$\\dfrac{600}{9200} \\cdot 100 \\approx 6,52\\,\\%$"],
       res:"<b>No</b>: han subido un <b>6,52 %</b>. El eje engaña." },
     { nivel:"Problema", min:7,
       enun:"Viajes en un pueblo y el sector «coche» de su diagrama. El Ayuntamiento dice que «ahora se usa menos el coche». ¿Es verdad?"+EST.datos([["Año","2015","2025"],["Viajes",300,400],["Sector «coche»","180°","144°"]]),
@@ -191,7 +191,7 @@ TEMA.registrar({
     ]},
     { titulo:"Gráficos que engañan", cuerpo:[
       {cols:[
-        [{html:engana([48,52],45,54,["2024","2025"]," %")}, {p:"Eje desde 45: parece que el reciclaje se ha triplicado."}],
+        [{html:engana([48,52],45,54,["2024","2025"]," %")}, {p:"Eje desde 45: parece que el reciclaje es más del doble."}],
         [{html:engana([48,52],0,60,["2024","2025"]," %")}, {p:"Eje desde 0: ha pasado del 48 % al 52 %."}]
       ]},
       {aviso:["Mira siempre dónde empieza el eje vertical antes de sacar conclusiones."], etq:"Cuidado"}
