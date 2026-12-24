@@ -1,6 +1,7 @@
-/* La carpeta de papel, también al abrir una ficha (marco.js en Bachillerato, tema-clase.js en ESO).
-   .m-cab: una sola línea, con la salida, el nombre del apartado y «Más». .m-carpeta: las tapas, las anillas, la hoja
-   de cuadritos y los separadores (.m-seps), que son la única forma de moverse.
+/* Al abrir una ficha, en la pantalla solo está la ficha (marco.js en Bachillerato, tema-clase.js en ESO).
+   .m-hoja: ficha perforada de cuadritos con el filo del color del tema por los cuatro lados, como las Oxford A5.
+   .m-seps: los separadores, pestañas finas en el canto; el nombre sale al pasar por encima o al tocar.
+   .m-cab no ocupa sitio: la flecha para volver y un botón con lo demás, en las esquinas de la ficha.
    Boli Bic, el mismo color para lo mismo en todas las fichas:
    azul, el título · morado, turquesa y naranja, cada caso o cada paso · verde, la fórmula que hay que saber ·
    rosa, el ejemplo · rojo, el error típico · negro, lo demás. */
@@ -9,52 +10,56 @@
   --anillas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23767d89'/%3E%3Cstop offset='.35' stop-color='%23f7f8fa'/%3E%3Cstop offset='.6' stop-color='%23b4bac4'/%3E%3Cstop offset='1' stop-color='%23585f6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='58' cy='20' r='8' fill='%23575c66'/%3E%3Ccircle cx='58' cy='21' r='7' fill='%233a3e47'/%3E%3Cpath d='M9 22C10 5 56 2 59 20' fill='none' stroke='%23000' stroke-opacity='.22' stroke-width='7' transform='translate(1 4)'/%3E%3Cpath d='M9 20C10 3 56 1 59 19' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E")}
 .marco{--cuadros:linear-gradient(#d3e0f0 1px,transparent 1px),linear-gradient(90deg,#d3e0f0 1px,transparent 1px)}
 body.marco{background:#e8e4dc}
-/* una sola línea arriba */
-.m-cab{display:flex;align-items:center;gap:18px;box-sizing:border-box;height:58px;padding:4px 20px 0 16px;color:#1b2130}
-.m-cab h1{margin:0;font:700 1.45rem/1.1 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-volver{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 6px;color:#1b2130;font-weight:600;text-decoration:none}
-.m-volver::before{content:"";width:9px;height:9px;margin:0 9px 0 3px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
-.m-volver:hover{text-decoration:underline}
-.m-hueco{flex:1}
-.m-cab>.cuenta-pau{margin:0}
-.m-ojo,.m-mas>summary{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:0;background:none;color:#1b2130;font:600 1rem/1 "Atkinson Hyperlegible Next",system-ui,sans-serif;cursor:pointer;list-style:none}
-.m-ojo{background:#ffe98a;box-shadow:0 3px 6px rgba(20,28,50,.2);transform:rotate(-1deg);font:700 1.3rem/1 var(--boli);color:var(--b-rojo)}
-.m-mas{position:relative}.m-mas>summary::-webkit-details-marker{display:none}.m-mas>summary:hover{text-decoration:underline}
+/* volver y «Más», en las esquinas de la ficha */
+.marco{--filo:clamp(8px,1.75vh,15px);--fuera:clamp(4px,.9vh,8px)}
+.m-cab{position:static;display:block;height:0}
+.m-cab h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.m-hueco,.m-cab>.cuenta-pau{display:none}
+.m-volver,.m-mas{position:fixed;z-index:60;top:calc(var(--fuera) + var(--filo) + 6px)}
+.m-volver{left:calc(var(--fuera) + var(--filo) + 4px);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:0;color:#4b5364;text-decoration:none}
+.m-volver::before{content:"";width:11px;height:11px;margin-left:5px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.m-volver:hover,.m-mas>summary:hover{background:rgba(31,69,181,.09);color:#1b2130}
+.m-mas{right:calc(var(--fuera) + var(--filo) + 26px)}
+.m-mas>summary{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;list-style:none;font-size:0;color:#4b5364}
+.m-mas>summary::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:-8px 0 currentColor,8px 0 currentColor}
+.m-mas>summary::-webkit-details-marker{display:none}
+.m-volver:focus-visible,.m-mas>summary:focus-visible{outline:3px solid #1b2130}
 .m-menu{position:absolute;right:0;top:46px;z-index:70;display:grid;min-width:220px;padding:6px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(20,28,50,.28)}
 .m-menu>*,.m-menu .acciones>*{display:flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:5px;background:none;color:#1b2130;font:400 1rem/1.2 "Atkinson Hyperlegible Next",system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer;box-sizing:border-box;width:100%;margin:0}
 .m-menu>.acciones{display:grid;padding:0}.m-menu .txt{display:inline!important}
 .m-menu :is(a,button):hover{background:#eef1f7}
-/* las tapas de cartón, el lomo y las anillas */
-.m-carpeta{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 178px;box-sizing:border-box;height:calc(100vh - 70px);height:calc(100dvh - 70px);margin:0 10px 0 16px}
-.m-tapas{position:absolute;inset:0 166px 0 0;border-radius:7px 10px 10px 7px;background:var(--tapa,#1f463f);
-  background-image:linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.1) 30px,rgba(255,255,255,.1) 33px,rgba(0,0,0,.12) 38px,transparent 46px);
-  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 -2px 0 rgba(0,0,0,.25) inset,0 10px 22px -6px rgba(40,34,20,.5)}
-.m-hoja{position:relative;z-index:2;min-width:0;margin:12px 0 18px 42px;background:#fff;border-radius:2px 5px 5px 2px;
-  box-shadow:0 0 0 1px #d5d8de,3px 3px 0 #fbfbf8,3px 3px 0 1px #c9cdd5,6px 6px 0 #f6f6f2,6px 6px 0 1px #bfc4cd,9px 9px 0 #f1f1ec,9px 9px 0 1px #b3b9c3,12px 14px 16px rgba(0,0,0,.35)}
-.m-hoja::after{content:"";position:absolute;z-index:5;left:-34px;top:0;bottom:0;width:74px;background:var(--anillas) center top/74px 25% repeat-y;pointer-events:none}
-.m-papel{position:absolute;inset:0;overflow:auto;box-sizing:border-box;padding:14px 26px 40px 62px;background-color:#fff;background-image:var(--cuadros);background-size:20px 20px;background-attachment:local;border-radius:inherit}
-/* los separadores de cartulina */
-.m-seps{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px;min-width:0;margin:16px 0 26px 8px}
-.m-seps a{flex:0 1 auto;min-height:clamp(34px,8vh,58px);box-sizing:border-box;display:flex;align-items:center;margin-right:14px;padding:3px 10px 3px 18px;color:#fff;text-decoration:none;font:700 1.22rem/1 var(--boli);
-  background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,.05) 14px,transparent 24px),var(--c);border-radius:0 9px 9px 0;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.2) inset,1px 3px 5px rgba(40,34,20,.32)}
-.m-seps a:hover{margin-right:7px}
-.m-seps a.actual{z-index:3;margin-right:0;margin-left:-9px;padding-left:27px;background:var(--c)}
-.m-seps a:focus-visible{outline:3px solid #1b2130;outline-offset:2px}
+/* la ficha: filo de color por los cuatro lados, dos agujeros y cuadritos */
+html:has(>body.marco){--c:#5b35a5}
+.m-carpeta{position:relative;box-sizing:border-box;height:100vh;height:100dvh;margin:0}
+.m-tapas{display:none}
+.m-hoja{position:absolute;inset:var(--fuera) 22px var(--fuera) var(--fuera);min-width:0;background:var(--tema,#5b35a5);border-radius:clamp(12px,2.2vh,20px);box-shadow:0 1px 2px rgba(40,34,20,.35),0 6px 18px rgba(40,34,20,.2)}
+.m-papel{position:absolute;inset:var(--filo);overflow:hidden;box-sizing:border-box;padding:12px 34px 40px 66px;background-color:#fff;background-image:var(--cuadros);background-size:20px 20px;border-radius:2px}
+.m-hoja::after,.m-suelta::after{content:"";position:absolute;z-index:5;left:calc(var(--filo) + 15px);top:0;bottom:0;width:22px;pointer-events:none;
+  background:radial-gradient(circle at 11px 50%,#cbc5b8 0 8px,#8f897c 8.6px 9.6px,rgba(255,255,255,0) 10.4px) 0 27%/22px 24px no-repeat,radial-gradient(circle at 11px 50%,#cbc5b8 0 8px,#8f897c 8.6px 9.6px,rgba(255,255,255,0) 10.4px) 0 73%/22px 24px no-repeat}
+/* los separadores: pestañas finas en el canto */
+.m-seps{position:absolute;z-index:6;right:0;top:64px;bottom:64px;width:30px;display:flex;flex-direction:column;gap:4px;margin:0;pointer-events:none}
+.m-seps a{position:relative;flex:0 1 74px;min-height:0;pointer-events:auto;color:#fff;text-decoration:none;font:700 1.35rem/1.1 var(--boli)}
+.m-seps a::before{content:"";position:absolute;right:6px;top:0;bottom:0;width:15px;border-radius:0 7px 7px 0;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 6px),var(--c);box-shadow:1px 1px 2px rgba(40,34,20,.3);transition:right .15s,width .15s}
+.m-seps a.actual::before{right:0;width:21px}
+.m-seps a>span{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:max-content;max-width:min(300px,60vw);padding:9px 16px 10px;border-radius:7px;background:var(--c);box-shadow:0 5px 14px rgba(20,28,50,.35);opacity:0;visibility:hidden;pointer-events:none}
+.m-seps a:active>span,.m-seps a:focus-visible>span,.m-seps a.m-dice>span{opacity:1;visibility:visible}
+@media (hover:hover){.m-seps a:hover>span{opacity:1;visibility:visible}.m-seps a:hover::before{right:0;width:21px}}
+.m-seps a:focus-visible{outline:none}.m-seps a:focus-visible::before{outline:3px solid #1b2130}
 .m-seps a:nth-child(8n+1){--c:#b3261e}.m-seps a:nth-child(8n+2){--c:#1d3fbf}.m-seps a:nth-child(8n+3){--c:#0f6b4f}.m-seps a:nth-child(8n+4){--c:#a3275c}
 .m-seps a:nth-child(8n+5){--c:#5b35a5}.m-seps a:nth-child(8n+6){--c:#0b6a80}.m-seps a:nth-child(8n+7){--c:#a8480f}.m-seps a:nth-child(8n+8){--c:#44506b}
 .m-seps a.m-todo{--c:#262f4d}
 /* la hoja que se pasa (pasa-hoja.js): gira por las anillas */
 .m-hoja{perspective:2600px;perspective-origin:50% 40%;touch-action:pan-y;overscroll-behavior-x:none}
 .m-papel,.marco .tc-rollo{touch-action:pan-y;overscroll-behavior-x:none}
-.m-suelta{position:absolute;inset:0;z-index:4;transform-origin:14px 50%;will-change:transform;backface-visibility:hidden;background:#fff;border-radius:2px 5px 5px 2px;box-shadow:0 0 0 1px #cfd3da,10px 0 26px rgba(20,28,50,.28);overflow:hidden;pointer-events:none}
-.m-suelta>:first-child{position:absolute!important;inset:0;height:100%;box-sizing:border-box}
+.m-suelta{position:absolute;inset:0;z-index:4;transform-origin:14px 50%;will-change:transform;backface-visibility:hidden;background:var(--tema,#5b35a5);border-radius:inherit;box-shadow:6px 0 26px rgba(20,28,50,.3);overflow:hidden;pointer-events:none}
+.m-suelta>:first-child{position:absolute!important;inset:var(--filo)!important;height:auto!important;box-sizing:border-box}
 .m-suelta>i{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(20,28,50,.55),rgba(20,28,50,.12) 45%,rgba(255,255,255,.25) 80%,rgba(20,28,50,.2))}
 .m-debajo{z-index:3;box-shadow:none}
 .m-vacia>:is(.m-papel,.tc-escena)>*{visibility:hidden}
 .m-arrastra,.m-arrastra *{user-select:none!important;-webkit-user-select:none!important;cursor:grabbing!important}
 /* la esquina doblada: invita a pasar la hoja */
-.m-esquina{position:absolute;z-index:3;right:0;bottom:0;width:64px;height:64px;padding:0;border:0!important;cursor:pointer;background:none!important}
-.m-esquina::before{content:"";position:absolute;right:0;bottom:0;width:40px;height:40px;background:linear-gradient(315deg,#e9e9e3 0 49.5%,#c4c9d2 50%,#f7f7f3 56%,#fff 100%);box-shadow:-3px -3px 6px rgba(20,28,50,.16);border-top-left-radius:7px;transition:width .2s,height .2s}
+.m-esquina{position:absolute;z-index:3;right:var(--filo);bottom:var(--filo);width:64px;height:64px;padding:0;border:0!important;cursor:pointer;background:none!important}
+.m-esquina::before{content:"";position:absolute;right:0;bottom:0;width:40px;height:40px;background:linear-gradient(315deg,var(--tema,#e9e9e3) 0 49.5%,#c4c9d2 50%,#f7f7f3 56%,#fff 100%);box-shadow:-3px -3px 6px rgba(20,28,50,.16);border-top-left-radius:7px;transition:width .2s,height .2s}
 .m-esquina:hover::before,.m-esquina:focus-visible::before{width:54px;height:54px}
 .m-esquina[hidden]{display:none}
 /* lo escrito, en hojas: una columna por hoja (reparteHojas) */
@@ -75,7 +80,7 @@ body.marco{background:#e8e4dc}
   text-decoration:underline;text-decoration-thickness:1.6px;text-underline-offset:5px}
 .m-tit{margin:0;font:700 2.1rem/1.1 var(--boli);color:var(--b-azul);letter-spacing:0}
 .m-tit>span,body.marco #teoria .m-t{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'%3E%3Cpath d='M2 5C60 2 110 7 170 4S260 3 298 6M8 9C90 6 200 9 280 8' fill='none' stroke='%231f45b5' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom/100% 9px no-repeat;padding-bottom:8px}
-.m-fila{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}
+.m-fila{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px;padding-right:40px}
 
 /* ---------- Bachillerato: las tarjetas (.tarjeta-tipo), escritas sobre la hoja ---------- */
 body.marco>.barra,body.marco>.pie,body.marco .cabeza-postit,body.marco .margen,body.marco #teoria>h2,body.marco .pantalla-pie,body.marco .tipos-mapa,body.marco nav.siguiente{display:none!important}
@@ -109,7 +114,7 @@ body.marco .tpau-portada :is(small,.tpau-cuenta,.tpau-resumen){display:none}
 ol.m-indice li::before{content:counter(a);color:var(--b-rojo);min-width:1em}
 .m-indice a{color:var(--b-azul);text-decoration:none}.m-indice a:hover{text-decoration:underline}
 .m-otros{margin-top:1em;font-size:1.45rem}.m-otros a{color:var(--b-morado)}
-.tc-ini .m-seps,.tc-rep .m-seps{visibility:hidden}
+
 .marco .tc-repaso{padding:0}.marco .tc-repaso article h2{font:700 1.7rem/1.1 var(--boli);color:var(--b-azul)}.marco .tc-repaso article{padding:0;border:0}.marco .tc-repaso section{margin:0;max-width:none}.marco .tc-repaso section>h1,.marco .tc-repaso .tc-imp{display:none}
 .m-flujo .lab{border:0;background:none;margin:0}.m-flujo .lab :is(svg,canvas){max-height:calc(var(--alto-hoja,600px) - 110px)}
 /* los rótulos de una gráfica se leen aunque pase una línea por detrás */
@@ -160,9 +165,9 @@ dialog.m-dialogo .cerrar{display:block;margin:10px 0 0 auto;min-height:44px;padd
 /* ---------- ESO (tema-clase.js) ---------- */
 body.tc.marco{background:#e8e4dc}
 .marco .tc-medio{display:block;flex:1;min-height:0;position:relative}
-.marco.tc .m-carpeta{height:calc(100% - 12px)}
-.marco .tc-escena{position:absolute;inset:0;display:flex}
-.marco .tc-rollo{padding:14px 26px 40px 62px;background-image:var(--cuadros);background-size:20px 20px;background-attachment:local}
+.marco.tc .m-carpeta{height:100%}
+.marco .tc-escena{position:absolute;inset:var(--filo);display:flex;overflow:hidden;background:#fff;border-radius:2px}
+.marco .tc-rollo{padding:12px 34px 40px 66px;background-color:#fff;background-image:var(--cuadros);background-size:20px 20px;background-attachment:local}
 .marco .tc-cab,.marco .tc-pie{display:none}
 .marco .tc-ficha{border:0;padding:0;background:none}
 .marco .tc-indice{position:absolute;z-index:60;left:0;top:0;bottom:0;background:#fff;box-shadow:8px 0 24px rgba(20,28,50,.25)}
@@ -177,17 +182,25 @@ body.tc.marco{background:#e8e4dc}
 .marco .tc-ficha .tc-pizarrin{border:0;background:none;padding:0}
 .marco .tc-detras>li{font-size:1.25em}
 .marco .tc-ap{padding:0;border:0;margin:0;color:inherit}
-.marco .tc-piz{min-height:40px}
+.marco .m-menu .tc-piz{background:none;color:#1b2130}
+.marco .tc-crono{position:fixed;z-index:59;top:calc(var(--fuera) + var(--filo) + 6px);right:calc(var(--fuera) + var(--filo) + 78px)}
+.marco.v-cuatro .tc-rollo{padding-top:56px}
 
-@media (max-width:1240px){.m-carpeta{grid-template-columns:minmax(0,1fr) 150px;margin-left:10px;margin-right:6px}.m-tapas{right:140px}.m-seps a{font-size:1.12rem;padding-left:14px;margin-right:10px}}
-/* en el móvil, los separadores asoman por arriba de la hoja */
+
+/* las tablas de la ficha, escritas sobre la cuadrícula: sin caja y con la misma letra que lo demás */
+body.marco #teoria .tarjeta-tipo .frente .tabla,body.marco #teoria .tarjeta-tipo:not(.con-volteo) .tabla{background:none;border:0;border-radius:0;padding:0;margin:4px 0 14px;font-size:1em}
+body.marco #teoria .tarjeta-tipo .frente .tabla td,body.marco #teoria .tarjeta-tipo:not(.con-volteo) .tabla td{border-bottom:1px solid #1b213033;padding:7px 12px 7px 0}
+body.marco #teoria .tarjeta-tipo .frente .tabla th,body.marco #teoria .tarjeta-tipo:not(.con-volteo) .tabla th{font:700 1em var(--boli);color:var(--b-turquesa,#0b7285);padding:4px 12px 2px 0}
+body.marco #teoria .tarjeta-tipo .tabla :is(td,th) .katex{font-size:1.05em}
+/* en el móvil, la misma ficha con los márgenes justos */
 @media (max-width:760px){
+.marco{--filo:7px;--fuera:3px}
 .marco .tc-ap{display:block!important}
-.m-cab{gap:8px;padding:2px 8px 0}.m-cab h1{font-size:1.1rem}.m-ojo{font-size:1.1rem;padding:0 8px}.m-mas>summary{padding:0 6px}
-.m-carpeta{display:flex;flex-direction:column;margin:0 6px}.m-tapas{inset:44px 0 0 0}
-.m-seps{flex:none;flex-direction:row;gap:4px;order:-1;margin:0 8px;overflow-x:auto;scrollbar-width:none;height:48px;align-items:flex-end}
-.m-seps a,.m-seps a.actual{flex:none;margin:0;min-height:44px;max-width:190px;padding:2px 12px;border-radius:9px 9px 0 0}.m-seps a.actual{min-height:48px}
-.m-hoja{flex:1;margin:0 10px 14px 24px}.m-hoja::after{left:-22px;width:46px;background-size:46px 25%}
-.m-papel,.marco .tc-rollo{padding:12px 12px 34px 34px!important}
-body.marco #teoria>.tarjeta-tipo>.volteo>.frente,body.marco #teoria>.tarjeta-tipo:not(.con-volteo){font-size:1.25rem}}
-@media print{.m-salto{display:none!important}.marco .m-flujo{overflow:visible!important;display:block}.marco .tc-repaso .tc-imp{display:none}.marco .tc-repaso section>h1{display:block}.m-sigue::after{display:none}body.marco{background:#fff}.m-cab,.m-seps,.m-tapas,.m-hoja::after,.m-voltea,.m-esquina{display:none!important}.m-carpeta,.m-hoja,.m-papel{display:block;position:static;height:auto;margin:0;padding:0;overflow:visible;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.m-hoja{right:14px}.m-seps{width:26px}.m-seps a::before{right:3px;width:11px}.m-seps a.actual::before{width:14px}
+.m-papel,.marco .tc-rollo{padding:6px 10px 34px 34px!important}
+.m-hoja::after,.m-suelta::after{left:calc(var(--filo) + 5px);transform:scale(.8)}
+.m-volver{left:0;width:44px}.m-mas{right:14px}
+.m-fila{padding:4px 34px 0 6px;gap:10px}.m-tit{font-size:1.75rem}.m-voltea,body.marco #teoria .voltea{font-size:1.3rem!important;padding:0 2px}
+body.marco #teoria>.tarjeta-tipo>.volteo>.frente,body.marco #teoria>.tarjeta-tipo:not(.con-volteo){font-size:1.25rem}
+body.marco #teoria .tarjeta-tipo .tabla td:first-child{min-width:0}body.marco #teoria .tarjeta-tipo .tabla.apila td:not(:last-child){border-bottom:0!important}body.marco #teoria .tarjeta-tipo .tabla.apila tr{gap:0}body.marco #teoria .tarjeta-tipo .tabla td{padding-right:8px!important}}
+@media print{.m-salto{display:none!important}.marco .m-flujo{overflow:visible!important;display:block}.marco .tc-repaso .tc-imp{display:none}.marco .tc-repaso section>h1{display:block}.m-sigue::after{display:none}body.marco{background:#fff}.m-cab,.m-seps,.m-tapas,.m-hoja::after,.m-voltea,.m-esquina{display:none!important}.m-volver,.m-mas{display:none!important}.m-carpeta,.m-hoja,.m-papel{display:block;position:static;height:auto;margin:0;padding:0;overflow:visible;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

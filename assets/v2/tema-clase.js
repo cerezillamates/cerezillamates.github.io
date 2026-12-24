@@ -126,11 +126,11 @@ function armazon(){
   document.body.className = "tc marco";
   document.body.innerHTML =
   '<header class="m-cab"><a class="tc-sal m-volver"></a><h1 class="tc-ap"></h1><span class="m-hueco"></span><span class="tc-crono" hidden></span>' +
-  '<button type="button" class="tc-b1 tc-piz" data-h="pizarra" aria-pressed="false">Pizarra</button>' +
-  '<details class="m-mas"><summary>Más</summary><div class="m-menu"><button type="button" data-h="indice" hidden aria-expanded="false">Apartados del tema</button><button type="button" data-h="menos">Letra más pequeña</button><button type="button" data-h="mas">Letra más grande</button>' +
+  '<details class="m-mas"><summary title="Más">Más</summary><div class="m-menu"><button type="button" class="tc-piz" data-h="pizarra" aria-pressed="false">Pizarra</button><button type="button" data-h="indice" hidden aria-expanded="false">Apartados del tema</button><button type="button" data-h="menos">Letra más pequeña</button><button type="button" data-h="mas">Letra más grande</button>' +
   '<button type="button" data-h="entera">Pantalla completa</button></div></details></header>' +
   '<div class="tc-medio"><nav class="tc-indice" aria-label="Índice del tema"></nav><div class="m-carpeta"><div class="m-tapas"></div><div class="m-hoja"><main class="tc-escena"></main></div><nav class="m-seps" aria-label="Fichas del apartado"></nav></div></div>' +
   '<div class="tc-tizas" hidden></div><footer class="tc-pie" hidden></footer>';
+  document.body.style.setProperty("--tema", COLOR_TEMA(D.pagina.replace(".html", ""), D.num));
   document.body.style.setProperty("--tapa", {"1eso.html": "#5a4326", "2eso.html": "#1f463f", "3eso.html": "#5c2433"}[D.pagina] || "#232c55");
   el(".tc-indice").innerHTML = '<a class="tc-volver" href="../../' + D.pagina + '">Volver a ' + D.curso + '</a>' + D.apartados.map(function(A, a){
     return '<section data-a="' + a + '"' + (A.profe ? ' class="solo-profe"' : "") + '><h2><span>' + (a + 1) + "</span><a href=\"#" + (a + 1) + (A.profe ? '-clase-1' : '-ficha-1') + '">' + A.t + "</a></h2>" + (A.profe ? "" : "<p>Fichas</p><ul>" + A.fichas.map(function(f, i){ return '<li><a href="#' + (a+1) + "-ficha-" + (i+1) + '">' + f.t + "</a></li>"; }).join("") +
@@ -140,7 +140,7 @@ function armazon(){
   document.body.classList.add("sin-indice");
 }
 /* la salida de la barra: desde una pantalla, al índice del tema; desde el índice, al curso */
-function salida(curso){ var s = el(".tc-sal"); s.textContent = curso ? D.curso : D.tema; s.setAttribute("href", "../../" + D.pagina + (D.num ? "#tema-" + D.num : "")); }
+function salida(curso){ var s = el(".tc-sal"); s.textContent = curso ? D.curso : D.tema; s.title = "Volver a " + s.textContent; s.setAttribute("href", "../../" + D.pagina + (D.num ? "#tema-" + D.num : "")); }
 function grande(g){ if(typeof g === "string") return g; if(Array.isArray(g)) return g.map(function(u){ return grande(u); }); var r = {}; for(var k in g) r[k] = g[k]; r.letra = g.chica ? 40 : 34; return r; }   /* números más grandes en las pantallas de 4 */
 function pantallas(A){ var r = [], n = (A.clase || []).length; for(var i = 0; i < n; i += 4) r.push((i + 1) + " a " + Math.min(n, i + 4)); return r; }
 function letraPon(){ document.documentElement.style.setProperty("--tc-k", letra); alto(); try { localStorage.setItem(CLAVE, letra); } catch(e){} }
@@ -191,7 +191,7 @@ function reparte(i){ var f = el(".tc-rollo .m-flujo"), R = el(".tc-rollo"); if(!
 /* los separadores: las fichas del apartado y, al final, los ejercicios de clase */
 function separadores(u, A){
   el(".m-seps").innerHTML = TODO.filter(function(v){ return v.a === u.a && v.tipo !== "r"; }).map(function(v){
-    var si = v.i === u.i && (v.tipo === "c") === (u.tipo === "c"); return '<a href="#' + clave(v) + '" class="' + (si ? "actual" : "") + (v.tipo === "c" ? " m-todo" : "") + '"' + (si ? ' aria-current="true"' : "") + ">" + (v.tipo === "c" ? (A.profe ? "" : "En clase, ") + pantallas(A)[v.i] : v.d.t) + "</a>"; }).join("");
+    var si = v.i === u.i && (v.tipo === "c") === (u.tipo === "c"); return '<a href="#' + clave(v) + '" class="' + (si ? "actual" : "") + (v.tipo === "c" ? " m-todo" : "") + '"' + (si ? ' aria-current="true"' : "") + ">" + (v.tipo === "c" ? (A.profe ? "" : "En clase, ") + pantallas(A)[v.i] : v.d.t) + "</a>"; }).join(""); etiquetaSeparadores(el(".m-seps"));
 }
 /* pasar la hoja: de ficha a ficha; los ejercicios de una ficha están detrás de ella */
 function vecina(d){ if(!S) return -1; var n = S.n - (TODO[S.n].tipo === "r" ? 1 : 0) + d; while(TODO[n] && TODO[n].tipo === "r") n += d; return !TODO[n] || TODO[n].a === NCTL && !profe() ? -1 : n; }
