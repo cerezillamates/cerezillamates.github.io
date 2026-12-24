@@ -53,14 +53,14 @@ function sinCabeza(html){
 const tarjeta = (e, k) => `<li class="tpau-enu tpau-nb" data-abre="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
   <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.s)}</p><div class="tpau-enu-b pl">${sinCabeza(e.b)}</div></li>`;
 const lista = (xs, desde) => `<ol class="tpau-enus" start="${desde + 1}" data-lista="${xs.map(e => e.n).join(" ")}">${xs.map((e, k) => tarjeta(e, desde + k)).join("")}</ol>`;
-/* detrás de cada ficha, los resueltos y, si son menos de DETRAS, otros de su tipo que no salgan ya en la página;
+/* detrás de cada ficha, los suyos y, si son menos de DETRAS, otros de su tipo que no salgan ya en la página;
    los demás, en «Todos los ejercicios de la PAU» */
 const DETRAS = 12, puestos = new Set();
 document.querySelectorAll(".ppau[data-n]").forEach(d => {
   /* data-asi: en el orden en que están escritos (el repaso, de menos a más difícil) */
   const t = +d.dataset.tipo, ns = numeros(d.dataset.n).map(n => POR.get(n)).filter(Boolean), xs = d.hasAttribute("data-asi") ? ns : orden(ns);
   const mios = t ? orden(EX.filter(e => !xs.includes(e) && e.T.includes(t) && !puestos.has(e.n))) : [];
-  const otros = mios.filter(e => !SOL[e.n]).slice(0, Math.max(0, DETRAS - xs.length)); otros.forEach(e => puestos.add(e.n));
+  const otros = mios.slice(0, Math.max(0, DETRAS - xs.length)); otros.forEach(e => puestos.add(e.n));
   d.innerHTML = lista(xs.concat(otros), 0) + (t && EX.filter(e => e.T.includes(t)).length > xs.length + otros.length ? `<p class="pl-todos"><a href="selectividad.html#t${t}">Todos los de este tipo</a></p>` : "");
 });
 const abreDe = b => { const f = b.closest("[data-lista]"); abrir(+b.dataset.abre, f ? numeros(f.dataset.lista) : null); };
