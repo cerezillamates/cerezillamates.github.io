@@ -68,7 +68,7 @@ function tipos(){
       .sort((x, y) => (enClase(y) - enClase(x)) || (prio(y) - prio(x)) || (y.y - x.y));
     if(!ex.length){ div.innerHTML = ""; return; }
     const cl = ex.filter(enClase), ca = ex.filter(e => !enClase(e));
-    div.innerHTML = `<h4 class="pp-h">Ejercicios de la PAU${ex.some(e => e.pon) ? " y de la ponencia" : ""} <small>${ex.length}</small></h4>`
+    div.innerHTML = `<h4 class="pp-h">Ejercicios de la PAU${ex.some(e => e.pon) ? (ex.every(e => !e.pon || e.c.startsWith("Ponencia")) ? " y de la ponencia" : " y de clase") : ""} <small>${ex.length}</small></h4>`
       + (cl.length ? `<div class="pp-grupo"><p class="pp-g">En clase</p>${cl.map(e => tarjetaEx(e)).join("")}</div>` : "")
       + (ca.length ? `<details class="pp-casa"><summary>En casa: ${ca.length} más</summary>${ca.map(e => tarjetaEx(e, false, false)).join("")}</details>` : "");
   });

@@ -43,3 +43,16 @@ html.profe .pp-cerrado{display:none}
 .escalones text{font-size:10px}
 .campana .linea.fina{stroke:var(--o,#1f4fd8);stroke-width:1.8}
 .tarjeta-tipo .campana.hoja-graf{max-width:420px}
+
+/* Matrices */
+.mz-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17em,100%),1fr));gap:0 14px}
+.sarrus{margin:6px auto;max-width:430px}
+.sarrus svg{display:block;width:100%;height:auto;font-family:inherit}
+.sarrus circle{fill:#fff}
+.sarrus text{font-size:14px;fill:var(--tinta,#1c2430)}
+.sarrus .it{font-style:italic}.sarrus .sub{font-size:9px}
+.sarrus line,.sarrus polygon{fill:none;stroke-width:1.8;stroke-linejoin:round}
+.sarrus .mas{stroke:#1f4fd8}.sarrus .men{stroke:#c0392b}
+.sarrus text.sg{stroke:none;font-weight:700}.sarrus text.mas{fill:#1f4fd8}.sarrus text.men{fill:#c0392b}
+.mz-fila{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2.2em}
+.mz-fila .formula{flex:0 1 auto}

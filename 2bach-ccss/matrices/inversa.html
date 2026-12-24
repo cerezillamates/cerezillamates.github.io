@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matriz inversa · Matrices · 2.º Bach CCSS</title>
+<meta name="description" content="Matriz inversa para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Matrices: Matriz inversa">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/matrices/inversa.html">
+<meta property="og:title" content="Matriz inversa · Matrices · 2.º Bach CCSS">
+<meta property="og:description" content="Matriz inversa para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261222k">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261223a">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261221a" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261223a" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261223a" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222b" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Matriz inversa</span></nav><a class="volver" href="index.html">Matrices</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20261222a"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Matrices, apartado 4</p>
+  <h1>Matriz inversa</h1>
+  <p class="entrada">$A^{-1}$ es la matriz que cumple $A\cdot A^{-1}=A^{-1}\cdot A=I$. Solo la tienen las cuadradas con $|A|\ne0$.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$(AB)^{-1}=B^{-1}A^{-1}$: cambia el orden.</li><li>$(A+B)^{-1}\ne A^{-1}+B^{-1}$.</li><li>En la adjunta, cambia el signo donde $i+j$ es impar. Y después, la traspuesta.</li></ul>
+  <h3>Truco</h3><ul><li>Comprueba que $A\cdot A^{-1}=I$: con una fila ya ves si hay un error.</li><li>Deja la fracción fuera de la matriz hasta el final.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos para calcular la inversa</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$|A|\ne0\Rightarrow\exists A^{-1}$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Los nueve adjuntos: $A_{ij}=(-1)^{i+j}M_{ij}$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">La traspuesta: $(\operatorname{Adj}A)^t$</div></div><div class="cm-fin"><div class="cm-n">$A^{-1}=\dfrac1{|A|}(\operatorname{Adj}A)^t$</div></div></div>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>¿Tiene inversa? Con un parámetro</h3>
+  <div class="recuadro def"><span class="tit">Existe la inversa</span><div class="formula">$$ \exists A^{-1}\iff|A|\ne0 $$</div><p>Regular o invertible: tiene inversa. Singular: no tiene.</p></div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$|A|$ con el parámetro</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Resuelve $|A|=0$</div></div><div class="cm-fin"><div class="cm-n">$\exists A^{-1}\iff m\ne\dots$ (los valores que hacen $|A|=0$)</div></div></div><p class="nota">Si $A$ no es cuadrada, no tiene inversa y no hay determinante que calcular. Si $|A|=0$ no tiene solución, $\exists A^{-1}$ para cualquier $m\in\mathbb R$.</p>
+  <div class="ppau" data-a="4" data-s="¿Tiene inversa? Con un parámetro"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Calcular la inversa</h3>
+  <div class="recuadro def"><span class="tit">Método</span><div class="formula">$$ A^{-1}=\dfrac1{|A|}\,(\operatorname{Adj}A)^t $$</div><div class="formula">$$ A_{ij}=(-1)^{i+j}\cdot M_{ij} $$</div><p>$M_{ij}$: el determinante que queda al quitar la fila $i$ y la columna $j$.</p></div><div class="mz-dos"><div class="recuadro def"><span class="tit">Signos</span><div class="formula">$$ \begin{pmatrix}+&amp;\textcolor{#c0392b}{-}&amp;+\\ \textcolor{#c0392b}{-}&amp;+&amp;\textcolor{#c0392b}{-}\\ +&amp;\textcolor{#c0392b}{-}&amp;+\end{pmatrix} $$</div></div><div class="recuadro def"><span class="tit">Orden 2</span><div class="formula">$$ \begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&amp;\textcolor{#c0392b}{-b}\\ \textcolor{#c0392b}{-c}&amp;a\end{pmatrix} $$</div><p>Cambian de sitio los de la diagonal y de signo los otros.</p></div></div>
+  <div class="ppau" data-a="4" data-s="Calcular la inversa"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>La inversa a partir de una igualdad</h3>
+  <div class="recuadro def"><span class="tit">Sin calcular la adjunta</span><div class="formula">$$ A\cdot M=I\Rightarrow A^{-1}=M $$</div><div class="formula">$$ A^2=I\Rightarrow A^{-1}=A $$</div><div class="formula">$$ A\cdot B=k\,I\Rightarrow A^{-1}=\tfrac1k\,B $$</div></div><p>Si te dan una igualdad con $A^2$, saca factor común $A$ y deja la $I$ sola:</p><div class="formula">$$ \begin{aligned}&amp;A^2-3A=2I \\ &amp;A\,(A-3I)=2I \\ &amp;A\cdot\tfrac12(A-3I)=I \\ &amp;A^{-1}=\tfrac12(A-3I)\end{aligned} $$</div><div class="recuadro def"><span class="tit">Propiedades</span><div class="mz-fila"><div class="formula">$$ (A^{-1})^{-1}=A $$</div><div class="formula">$$ (A\cdot B)^{-1}=B^{-1}\cdot A^{-1} $$</div></div><div class="mz-fila"><div class="formula">$$ (A^t)^{-1}=(A^{-1})^t $$</div><div class="formula">$$ (k\cdot A)^{-1}=\tfrac1k\,A^{-1} $$</div></div></div>
+  <div class="ppau" data-a="4" data-s="La inversa a partir de una igualdad"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="determinantes.html"><small>Anterior</small><b>3. Determinantes y rango</b></a><a class="sig" href="ecuaciones.html"><small>Siguiente</small><b>5. Ecuaciones matriciales</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>

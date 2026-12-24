@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problemas con matrices · Matrices · 2.º Bach CCSS</title>
+<meta name="description" content="Problemas con matrices para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Matrices: Problemas con matrices">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/matrices/contexto.html">
+<meta property="og:title" content="Problemas con matrices · Matrices · 2.º Bach CCSS">
+<meta property="og:description" content="Problemas con matrices para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261222k">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261223a">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261221a" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261223a" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261223a" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261222b" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Problemas con matrices</span></nav><a class="volver" href="index.html">Matrices</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20261222a"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Matrices, apartado 6</p>
+  <h1>Problemas con matrices</h1>
+  <p class="entrada">Pon nombre a las filas y a las columnas de cada matriz. Solo se multiplica si lo de dentro coincide: productos con productos, horas con horas.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Que las dimensiones coincidan no basta: tiene que coincidir lo que significan.</li><li>Mira las unidades: céntimos y euros, gramos y kilos, miles.</li><li>Acaba con una frase que responda a lo que preguntan.</li></ul>
+  <h3>Truco</h3><ul><li>Si no coincide lo de dentro, prueba con la traspuesta.</li><li>Una fila de unos por la izquierda, $(1\;1\;1)\cdot A$, suma cada columna.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
+  <h3>Pasos para un problema con matrices</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Escribe cada matriz con nombre en filas y columnas</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Busca qué tienen en común</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Colócalo dentro: $(\text{A}\times\textcolor{#c0392b}{\text{prod.}})\cdot(\textcolor{#c0392b}{\text{prod.}}\times\text{B})$</div></div><div class="cm-fin"><div class="cm-n">Lee el resultado: filas de la primera y columnas de la segunda. Responde con una frase y sus unidades</div></div></div>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Elegir el orden del producto</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Matrices</th><th>Producto</th><th>Sale</th></tr></thead><tbody><tr><td>Pedidos (personas × productos), precios (productos × tiendas)</td><td>$P\cdot N$</td><td>lo que gasta cada persona en cada tienda</td></tr><tr><td>Precios (tiendas × productos): los productos están en las columnas</td><td>$P\cdot N^t$</td><td>lo mismo: hay que trasponer</td></tr><tr><td>Costes en fila (1 × vías), toneladas (vías × fábricas)</td><td>$C\cdot T$</td><td>el coste de cada fábrica</td></tr></tbody></table></div><div class="formula">$$ \begin{aligned}&amp;P_{\text{personas}\times\textcolor{#c0392b}{\text{productos}}}\cdot N_{\textcolor{#c0392b}{\text{productos}}\times\text{tiendas}} \\ &amp;=G_{\text{personas}\times\text{tiendas}}\end{aligned} $$</div>
+  <div class="ppau" data-a="6" data-s="Elegir el orden del producto"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Solo la diagonal</h3>
+  <div class="recuadro def"><span class="tit">Filas y columnas con el mismo nombre</span><div class="formula">$$ V\cdot P^{\,t}=\begin{pmatrix}\textcolor{#1f4fd8}{\text{1 con 1}}&amp;\text{1 con 2}\\ \text{2 con 1}&amp;\textcolor{#1f4fd8}{\text{2 con 2}}\end{pmatrix} $$</div><p>Solo significan algo los elementos de la diagonal principal. Los demás mezclan la producción de una finca con los precios de otra.</p></div><p>El total es la suma de la diagonal: $c_{11}+c_{22}+\dots+c_{nn}$. Si solo piden la diagonal, calcula solo esos elementos.</p><p class="nota">$A\cdot B$ y $B\cdot A$ responden a preguntas distintas: por ejemplo, una da los ingresos por año y la otra, por producto.</p>
+  <div class="ppau" data-a="6" data-s="Solo la diagonal"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Varios pasos: costes, beneficios y porcentajes</h3>
+  <div class="mz-dos"><div class="recuadro def"><span class="tit">Porcentajes</span><div class="mz-fila"><div class="formula">$$ \text{subir un }r\,\%:\;1+\tfrac r{100} $$</div><div class="formula">$$ \text{bajar un }r\,\%:\;1-\tfrac r{100} $$</div></div><p>Si cada columna tiene su porcentaje, multiplica por la derecha por una matriz diagonal; si es cada fila, por la izquierda.</p></div><div class="recuadro def"><span class="tit">Beneficio</span><div class="formula">$$ \text{Beneficio}=\text{Ingresos}-\text{Costes} $$</div><div class="formula">$$ V\cdot I-V\cdot C=V\,(I-C) $$</div></div></div><div class="formula">$$ \begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}\begin{pmatrix}\textcolor{#c0392b}{p}&amp;0\\ 0&amp;\textcolor{#c0392b}{q}\end{pmatrix}=\begin{pmatrix}a\,\textcolor{#c0392b}{p}&amp;b\,\textcolor{#c0392b}{q}\\ c\,\textcolor{#c0392b}{p}&amp;d\,\textcolor{#c0392b}{q}\end{pmatrix} $$</div><p class="nota">Antes de sumar matrices (coste de producción, transporte, beneficio), pon todas con las mismas filas y columnas.</p>
+  <div class="ppau" data-a="6" data-s="Varios pasos: costes, beneficios y porcentajes"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="ecuaciones.html"><small>Anterior</small><b>5. Ecuaciones matriciales</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Ejercicios de selectividad</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>
