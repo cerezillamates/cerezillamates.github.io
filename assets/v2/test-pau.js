@@ -111,7 +111,7 @@ if(!window.PAU_GENERANDO) $$(".sub-tarjeta, .tarjeta-tipo").forEach(st => {
   const b = document.createElement("button"); b.type = "button"; b.className = "voltea"; b.textContent = "PAU";
   const pon = () => { const n = dr.querySelectorAll(".tpau-nb").length; b.textContent = v.classList.contains("vuelta") ? "Volver a la teoría" : "PAU" + (n ? " (" + n + ")" : ""); b.classList.toggle("al-dorso", v.classList.contains("vuelta")); };
   new MutationObserver(pon).observe(dr, {childList: true, subtree: true});
-  b.addEventListener("click", () => { v.classList.toggle("vuelta"); pon(); fr.inert = v.classList.contains("vuelta"); dr.inert = !v.classList.contains("vuelta"); });
+  b.addEventListener("click", () => { v.classList.toggle("vuelta"); pon(); fr.inert = v.classList.contains("vuelta"); dr.inert = !v.classList.contains("vuelta"); window.dispatchEvent(new Event("resize")); });
   dr.inert = true;
   const fila = document.createElement("div"); fila.className = "titulo-volteo"; if(tit) fila.append(tit); fila.append(b); v.before(fila);
 });
@@ -168,6 +168,8 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
     const ajusta = (entra) => { const vs = visibles(); vs.forEach(e => e.style.zoom = ""); if(entra === false) alEntrar = false; if(PAGS[act].g.selec) return;
       /* en el móvil no se encoge: letra a tamaño normal y la ficha se desplaza hacia abajo */
       if(innerWidth < 760) return;
+      /* detrás de la ficha, los enunciados a tamaño normal: si no caben, se baja con la rueda */
+      if(vs.some(e => e.querySelector && e.querySelector(".volteo.vuelta"))) return;
       /* al entrar en la página, la primera tarjeta tiene que caber debajo del título */
       const arriba = alEntrar && scrollY < 40 ? Math.max(altoCab(), vs[0].getBoundingClientRect().top + 6) : altoCab();
       const h = vs.reduce((a, e) => a + e.getBoundingClientRect().height, 0) + 52, cabe = innerHeight - arriba;
@@ -281,9 +283,13 @@ const intro = sec.querySelector("h2 + p");
 const lista = sec.querySelector("ol.pau-sel");
 (lista || sec.lastElementChild).before(caja);
 
+document.body.classList.add("con-tpau");
 const empieza = () => carga().then(monta).catch(err => { console.error("test-pau", err); caja.innerHTML = `<p class="tpau-carga">No se han podido cargar los ejercicios. Están en la <a href="selectividad.html#lista">tabla con filtros</a>.</p>`; });
-if(location.hash === "#selectividad" || !("IntersectionObserver" in window)) empieza();
-else { const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); empieza(); } }, {rootMargin:"1500px 0px"});
+/* al imprimir hacen falta los enunciados de detrás de cada ficha */
+let empezado = false; const empiezaUna = () => { if(!empezado){ empezado = true; empieza(); } };
+window.addEventListener("beforeprint", empiezaUna);
+if(location.hash === "#selectividad" || !("IntersectionObserver" in window)) empiezaUna();
+else { const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); empiezaUna(); } }, {rootMargin:"1500px 0px"});
   io.observe(sec); $$(".tpau-sub").forEach(d => io.observe(d.closest(".volteo") || d)); }
 
 function monta(){
@@ -1094,17 +1100,29 @@ function monta(){
       const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : "", e.ps && e.ps[pagina] ? "Paso distinto: " + e.ps[pagina] : ""].filter(Boolean).join(" · "));
       lista = tipos.concat(casaL);
       const chip = (e, k, info) => `<button type="button" class="tpau-abre tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-l="${k}" title="${typeof e.n === "number" ? "nº " + e.n + " · " : ""}${info}"><b>${k + 1}</b><span>${corto(e)}${e.gr ? `<span class="tpau-gr">Gráfica</span>` : ""}</span></button>`;
+      /* detrás de la ficha, cada ejercicio con su enunciado entero; al pinchar se abre en la pizarra.
+         Se quita la primera línea si solo es el número del ejercicio y su puntuación. */
+      const sinCab = h => String(h || "").replace(/^\s*<p>([\s\S]*?)<\/p>/, (m, x) => { const t = x.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        const soloNum = t.length < 90 && !/\$|funci|dad[ao]|sea /i.test(t) && (/calificaci|\bpuntos?\b/i.test(t) || /^(?:ejercicio|bloque|parte|pregunta|problema|cuesti[oó]n|opci[oó]n)\b[\s\w.ºª-]*$/i.test(t) || /^[A-D]?\.?\d+\.?$/.test(t));
+        return soloNum ? "" : m; });
+      const enu = (e, k, attr, info) => `<li data-n="${e.n}" class="tpau-enu tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr} tabindex="0" role="button" title="Abrir en la pizarra${info ? " · " + info : ""}">
+          <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${titulo(e)}${e.gr ? ` <span class="tpau-gr">Gráfica</span>` : ""}${marcaLista(e)}</p>
+          <div class="tpau-enu-b">${sinCab(enunciado(e))}</div></li>`;
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>Ejercicios de la PAU</h4>
           <p class="tpau-meta">${hechos ? `<b class="tpau-ok">${hechos} te han salido</b> · ` : ""}<a href="${enlaceTabla(t)}">todos (${t.ex.length})</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${lista.length ? `<div class="tpau-fila tpau-f-clase">${lista.map((e, k) => chip(e, k, e._prio !== undefined && tipos.includes(e) ? info(e) : (() => { const [fu, pr] = forma(e); return esc([fu, pr].filter(Boolean).join(" · ") || "lo básico"); })())).join("")}</div>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
+        ${lista.length ? `<ol class="tpau-enus">${lista.map((e, k) => enu(e, k, `data-l="${k}"`, e._prio !== undefined && tipos.includes(e) ? info(e) : (() => { const [fu, pr] = forma(e); return esc([fu, pr].filter(Boolean).join(" · ") || "lo básico"); })())).join("")}</ol>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
+        ${tiempoL.length ? `<h5 class="tpau-enus-t">Para practicar más <small>(${tiempoL.length}, se hacen igual que los de arriba)</small></h5><ol class="tpau-enus tpau-enus-mas" start="${lista.length + 1}">${tiempoL.map((e, k) => enu(e, lista.length + k, `data-t="${k}"`, "")).join("")}</ol>` : ""}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}" title="${esc(NOMPAG[yaHecho(e)] || yaHecho(e))}">${titulo(e)}</button>`).join(" ")}</p>` : ""}
         <p class="tpau-mini">${t.ex.some(esMal) ? `<button type="button" class="tpau-link" data-ir="repasar">Los que tengo que repasar</button> · ` : ""}<button type="button" class="tpau-link" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button></p>
         ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
     }
+    zona.addEventListener("keydown", ev => { const li = ev.target.closest && ev.target.closest(".tpau-enu"); if(li && ev.target === li && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); li.click(); } });
     zona.addEventListener("click", ev => {
-      const b = ev.target.closest("button"); if(!b || b.dataset.acc) return;
+      if(ev.target.closest(".tpau-enu a")) return;
+      const b = ev.target.closest("button, .tpau-enu"); if(!b || b.dataset.acc) return;
+      if(b.dataset.t !== undefined){ run.empieza(tiempoL, +b.dataset.t, `${s}: para practicar más`, true); return; }
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`, true);
       else if(b.dataset.ir === "casa") run.empieza(casaL, 0, `${s}: para casa`, true);
       else if(b.dataset.ir === "pdf") imprimeEscritos();
