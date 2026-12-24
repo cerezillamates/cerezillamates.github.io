@@ -3,7 +3,7 @@
 window.TEMA = window.TEMA || {};
 TEMA.info = {
   curso: "2.º ESO", cursoUrl: "2eso.html",
-  tema: "Ecuaciones", lineal: true,
+  num: 6, tema: "Ecuaciones", lineal: true,
   apartados: [
     {num:1, corto:"Primer grado", titulo:"Ecuaciones de primer grado", desc:"La balanza, la x en los dos miembros y los paréntesis.", listo:true},
     {num:2, corto:"Denominadores", titulo:"Ecuaciones con denominadores", desc:"El m.c.m. y el signo menos delante de la fracción.", listo:true},

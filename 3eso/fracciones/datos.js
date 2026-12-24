@@ -72,3 +72,4 @@ K.tema("3.º ESO", "3eso.html", "MCD, mcm y fracciones", "Repaso rápido de la d
  ["Con 6 litros de aceite se llenan botellas de $\\dfrac{3}{4}$ de litro. Si se vende $\\dfrac{5}{8}$ de las botellas, ¿cuántas quedan?", ["$$6 : \\dfrac{3}{4} = \\dfrac{24}{3} = 8 \\text{ botellas}$$","Quedan $1 - \\dfrac{5}{8} = \\dfrac{3}{8}$ de 8: <b>3 botellas</b>."]]]}
 ]);
 })();
+window.TEMA.num = 1;   /* número del tema en el curso */

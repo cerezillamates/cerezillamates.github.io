@@ -70,3 +70,4 @@ K.tema("2.º ESO", "2eso.html", "Potencias y raíces", "Potencias con base negat
  ["Un terreno cuadrado tiene 625 m² de área. ¿Cuánto cuesta vallarlo a 8 € el metro?", ["Lado:$$\\sqrt{625} = 25 \\text{ m}$$","Perímetro:$$4 \\cdot 25 = 100 \\text{ m}$$","$$100 \\cdot 8 = 800 \\text{ €}$$"]]]}
 ]);
 })();
+window.TEMA.num = 3;   /* número del tema en el curso */

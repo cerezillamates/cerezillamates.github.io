@@ -3,7 +3,7 @@
 window.TEMA = window.TEMA || {};
 TEMA.info = {
   curso: "2.º ESO", cursoUrl: "2eso.html",
-  tema: "Polinomios", lineal: true,
+  num: 5, tema: "Polinomios", lineal: true,
   apartados: [
     {num:1, corto:"Lenguaje algebraico", titulo:"Lenguaje algebraico", desc:"Del español al álgebra y valor numérico.", listo:true},
     {num:2, corto:"Monomios", titulo:"Monomios", desc:"Coeficiente, parte literal y grado. Operaciones.", listo:true},

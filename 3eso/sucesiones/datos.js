@@ -92,3 +92,4 @@ K.tema("3.º ESO", "3eso.html", "Sucesiones", "Listas de números que siguen una
  ["Ampliación. Suma los 8 primeros términos de $1, 2, 4, 8\\ldots$", ["$$S_8 = \\dfrac{1 \\cdot (2^8 - 1)}{2 - 1} = 256 - 1 = 255$$"]]]}
 ]);
 })();
+window.TEMA.num = 7;   /* número del tema en el curso */

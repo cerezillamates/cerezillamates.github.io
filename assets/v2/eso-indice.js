@@ -42,8 +42,8 @@
           return `<li><a href="apuntes.html?ap=${a.num}&modo=sesion&s=${k+1}"><b>Sesión ${Z.indexOf(z)+1}</b><span>${z.titulo}</span>${A.length ? `<small>${A.length===1?"1 actividad":A.length+" actividades"}${h?` · ${h} superada${h>1?"s":""}`:""}</small>` : ""}</a></li>`; }).join("")}</ol></article>`; }).join("")}</section>`; }
   const casa = info.sinCasa ? "" : 1;
   const raiz = document.getElementById("indice");
-  raiz.innerHTML = `<header class="ex-cab"><nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span>/</span><a href="../../${info.cursoUrl}">${info.curso}</a></nav>
-      <div><h1>${info.tema.replace(/^Tema \d+ · /,"")}</h1>${I.entrada?`<p>${I.entrada}</p>`:""}</div>
+  raiz.innerHTML = `<header class="ex-cab"><nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span>/</span><a href="../../${info.cursoUrl}">${info.curso}</a>${info.num ? `<span>/</span><span>Tema ${info.num}</span>` : ""}</nav>
+      <div><h1>${info.tema}</h1>${I.entrada?`<p>${I.entrada}</p>`:""}</div>
       <details class="ex-vid" hidden><summary class="btn">Vídeos</summary><div></div></details></header>
     ${info.sesiones ? porSesiones() : `<section class="ex-aps" aria-label="Apartados">${L.map(a=>{ const ex = `apuntes.html?ap=${a.num}&modo=proyectar`; return `<article class="ex-ap">
       <a class="ex-sig" href="${ex}" tabindex="-1" aria-hidden="true">${signo(a)}</a>

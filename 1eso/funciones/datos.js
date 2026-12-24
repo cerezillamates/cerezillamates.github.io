@@ -2,7 +2,7 @@
 (function(){
 var T = TABLA, X = "$x$", Y = "$y$";
 var paseo = [[0,0],[20,800],[30,800],[60,0]];
-window.TEMA = { curso:"1.º ESO", pagina:"1eso.html", tema:"Tablas, gráficas y funciones",
+window.TEMA = { curso:"1.º ESO", pagina:"1eso.html", num:4, tema:"Tablas, gráficas y funciones",
 intro:"Situar puntos en los ejes, leer lo que cuenta una gráfica y pasar de una tabla a su gráfica y a su fórmula.",
 apartados:[
 { t:"Coordenadas cartesianas", d:"Los ejes, los cuadrantes y la escala.", fichas:[
