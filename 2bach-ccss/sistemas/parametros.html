@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas con un parámetro · Sistemas · 2.º Bach CCSS</title>
+<meta name="description" content="Sistemas con un parámetro en la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría y ejercicios de selectividad resueltos a mano.">
+<meta name="mates:pagina" content="Sistemas: Sistemas con un parámetro">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/sistemas/parametros.html">
+<meta property="og:title" content="Sistemas con un parámetro · Sistemas · 2.º Bach CCSS">
+<meta property="og:description" content="Sistemas con un parámetro en la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría y ejercicios de selectividad resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261222k">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261224e">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261221a" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20261224e" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261224e" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261224e" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224e" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Sistemas</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Sistemas con un parámetro</span></nav><a class="volver" href="index.html">Sistemas</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20261222a"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Sistemas, apartado 3</p>
+  <h1>Discutir un sistema con un parámetro</h1>
+  <p class="entrada">Discutir es decir de qué tipo es el sistema para cada valor del parámetro.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$\operatorname{rg}A^*$ hay que calcularlo: orla con los términos independientes.</li><li>Estudia por separado cada valor que hace $|A|=0$.</li><li>El parámetro del enunciado es $a$, $k$, $m$…; la $t$ sale al resolver un S.C.I.</li></ul>
+  <h3>Truco</h3><ul><li>Nombra el teorema de Rouché en la PAU.</li><li>Un sistema homogéneo (todo igualado a 0) nunca es S.I.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo cpasos" id="tarjeta-pasos">
+  <h3>Pasos para discutir</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Calcula $|A|$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Resuelve $|A|=0$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Si $|A|\ne0$: S.C.D.</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Para cada valor que anula $|A|$: $\operatorname{rg}A$ y $\operatorname{rg}A^*$</div></div><div class="cm-fin"><div class="cm-n">Compara los rangos: teorema de Rouché</div></div></div>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1">
+  <h3>Discutir según el parámetro</h3>
+  <div class="mz-dos"><div class="recuadro def"><span class="tit">Teorema de Rouché</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Rangos</th><th>El sistema es</th></tr></thead><tbody><tr><td>$\operatorname{rg}A=\operatorname{rg}A^*=n$</td><td>S.C.D.: una única solución</td></tr><tr><td>$\operatorname{rg}A=\operatorname{rg}A^*&lt;n$</td><td>S.C.I.: infinitas soluciones</td></tr><tr><td>$\operatorname{rg}A\ne\operatorname{rg}A^*$</td><td>S.I.: no tiene solución</td></tr></tbody></table></div></div><div class="recuadro def"><span class="tit">Si $|A|=0$</span><ol><li>Busca un menor de orden 2 distinto de 0: $\operatorname{rg}A=2$.</li><li>Órlalo con los términos independientes.</li><li>Si sale 0, $\operatorname{rg}A^*=2$: S.C.I. Si no sale 0, $\operatorname{rg}A^*=3$: S.I.</li></ol></div></div><div class="mz-fila"><div class="formula">$$ \left(\begin{array}{ccc|c}\textcolor{#1f4fd8}{1}&amp;\textcolor{#1f4fd8}{-1}&amp;1&amp;\textcolor{#c0392b}{-1}\\ \textcolor{#1f4fd8}{0}&amp;\textcolor{#1f4fd8}{2}&amp;0&amp;\textcolor{#c0392b}{2}\\ 2&amp;-3&amp;2&amp;\textcolor{#c0392b}{-5}\end{array}\right) $$</div><div class="formula">$$ \begin{vmatrix}\textcolor{#1f4fd8}{1}&amp;\textcolor{#1f4fd8}{-1}&amp;\textcolor{#c0392b}{-1}\\ \textcolor{#1f4fd8}{0}&amp;\textcolor{#1f4fd8}{2}&amp;\textcolor{#c0392b}{2}\\2&amp;-3&amp;\textcolor{#c0392b}{-5}\end{vmatrix}=-4\ne0 $$</div></div>
+  <div class="ppau" data-a="3" data-s="Discutir según el parámetro"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Parámetro en un problema</h3>
+  <p>Con 2 ecuaciones y 2 incógnitas, $|A|$ es de orden 2:</p><div class="formula">$$ \begin{vmatrix}1&amp;2\\a&amp;6\end{vmatrix}=6-2a=0\Rightarrow a=3 $$</div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Con ese valor…</th><th>El sistema es</th></tr></thead><tbody><tr><td>una ecuación es la otra multiplicada por un número</td><td>S.C.I.</td></tr><tr><td>coinciden los coeficientes, pero no el término independiente</td><td>S.I.</td></tr></tbody></table></div><p class="nota">Al final, mira si la solución tiene sentido: horas o dinero negativos, no.</p>
+  <div class="ppau" data-a="3" data-s="Parámetro en un problema"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="gauss.html"><small>Anterior</small><b>2. Resolver y clasificar</b></a><a class="sig" href="matricial.html"><small>Siguiente</small><b>4. Forma matricial e inversa</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+</footer>
+</body>
+</html>

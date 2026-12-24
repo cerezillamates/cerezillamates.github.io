@@ -362,6 +362,11 @@ function drawSol(svg, s){ const p = Plot(svg, s.xmax, s.ymax, s.step, s); p.poly
   s.lines.forEach(l => { if (!l[11]) return;
     const nx = l[11] * l[0] / sx, ny = l[11] * l[1] / sy, m = Math.hypot(nx, ny), L = 18;
     p.arrow(l[9], l[10], L * nx / m / sx, L * ny / m / sy, l[3]); });
+  /* las ecuaciones de los ejes, como se escriben en el examen */
+  const eje = (x, y, t, an) => p.el('text', {x, y, 'font-size':10.5, 'font-weight':700, fill:'var(--ink)', 'text-anchor':an, 'paint-order':'stroke', stroke:'var(--hoja)', 'stroke-width':4, 'stroke-linejoin':'round'}, t);
+  const es = (a, b) => s.lines.some(l => !l[2] && !l[a] && l[b]);
+  if (!es(0, 1)) eje(p.X(s.xmax) - 6, p.Y(0) - 6, 'y = 0', 'end');
+  if (!es(1, 0)) (s.ymin || 0) < 0 ? eje(p.X(0) + 5, p.Y(s.ymin) - 4, 'x = 0', 'start') : eje(p.X(0) + 20, p.Y(s.ymax) + 5, 'x = 0', 'start');
   s.lines.forEach(l => p.text(l[6], l[7], l[5], l[3], l[8]));
   if (s.fline){ const f = s.fline; p.text(f[4], f[5], f[3], 'var(--ink)', f[6]); }
   p.el('text', {x:p.X(s.R[0]), y:p.Y(s.R[1]), 'font-size':18, 'font-weight':700, 'font-style':'italic', fill:'var(--acc)', 'text-anchor':'middle'}, 'R');
