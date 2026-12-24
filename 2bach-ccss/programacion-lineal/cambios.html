@@ -21,18 +21,18 @@
 <meta property="og:description" content="Cambios en el problema. Si cambian los precios, la región es la misma. Si cambia una restricción, cambia la región.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
-<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k3">
+<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261224k3">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="../../assets/v2/pl-graf.js?v=20261224pl" defer></script>
+<script src="../../assets/v2/pl-graf.js?v=20261224k3" defer></script>
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
-<script src="pau/datos.js?v=20261224en" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=20261224k2" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k3" defer></script>
+<script src="pau/datos.js?v=20261224k3" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=20261224k3" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k3" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k3">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-3" data-tema="Programación lineal" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -41,7 +41,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Cambios en el problema</span></nav><a class="volver" href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a>
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button><a class="boton fino" href="https://educacionadistancia.juntadeandalucia.es/centros/malaga/mod/forum/view.php?f=8346" target="_blank" rel="noopener" title="Foro de dudas de Matemáticas (Moodle Centros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.2v.1"/></svg><span class="txt">Dudas</span></a></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k3"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -70,23 +70,19 @@
 </div>
 <div class="tarjeta-tipo c2" id="t12"><span id="ej-t12"></span>
   <h3>F tiene una letra</h3>
-<div class="desliza"><table class="tabla"><thead><tr><th>Si…</th><th>Hago…</th></tr></thead><tbody><tr><td>me dan el valor óptimo</td><td>Calculo F en cada vértice con la letra, veo en cuál se alcanza el óptimo, igualo y despejo.</td></tr><tr><td>quieren infinitas soluciones</td><td>F tiene que ser paralela a un lado: coeficientes proporcionales.</td></tr><tr><td>no sé un precio, pero sí la relación</td><td>Si B cuesta el triple que A: $F=px+3py=p\,(x+3y)$, con $p>0$. Optimizo $x+3y$.</td></tr></tbody></table></div>  <div class="dos-col"><div><p><b>Valor óptimo.</b> $f(x,y)=2x+3y+k$ tiene máximo 19 en una región de vértices $A(2,-1)$, $B(-1,2)$, $C(1,4)$ y $D(5,0)$.</p><div class="formula">$$ \begin{array}{l}f(A)=1+k,\quad f(B)=4+k\\ f(C)=14+k,\quad f(D)=10+k\end{array} $$</div><div class="formula">$$ 14+k=19\Rightarrow k=5 $$</div></div><div><p><b>Infinitas soluciones.</b> $F(x,y)=ax+6y$, paralela al lado $2x+3y=60$:</p><div class="formula">$$ \frac{a}{2}=\frac{6}{3}\ \Rightarrow\ a=4 $$</div></div></div>
+<div class="desliza"><table class="tabla"><thead><tr><th>Si…</th><th>Hago…</th></tr></thead><tbody><tr><td>me dan el valor óptimo</td><td>Calculo F en cada vértice con la letra, veo en cuál se alcanza el óptimo, igualo y despejo.</td></tr><tr><td>quieren infinitas soluciones</td><td>F tiene que ser paralela a un lado: coeficientes proporcionales.</td></tr><tr><td>no sé un precio, pero sí la relación</td><td>Si B cuesta el triple que A: $F=px+3py=p\,(x+3y)$, con $p>0$. Optimizo $x+3y$.</td></tr></tbody></table></div>  <div class="dos-col"><div><p><b>Valor óptimo.</b> $f(x,y)=2x+3y+k$ tiene máximo 19 en una región de vértices $A(2,-1)$, $B(-1,2)$, $C(1,4)$ y $D(5,0)$.</p><div class="formula">$$ \begin{array}{l}f(A)=1+k,\quad f(B)=4+k\\ f(C)=14+k,\quad f(D)=10+k\end{array} $$</div><div class="formula">$$ 14+k=19\iff k=5 $$</div></div><div><p><b>Infinitas soluciones.</b> $F(x,y)=ax+6y$, paralela al lado $2x+3y=60$:</p><div class="formula">$$ \frac{a}{2}=\frac{6}{3}\ \iff\ a=4 $$</div></div></div>
   <div class="ppau" data-n="99 102 277" data-tipo="12"></div>
 </div>
-</section>
-<section id="selectividad">
-  <h2>Más problemas de selectividad</h2>
-  <div class="ppau" data-mas="12 13 15"></div>
 </section>
 <nav class="siguiente" aria-label="Apartados"><a href="recursos.html"><small>Anterior</small><b>C2. Recursos y soluciones propuestas</b></a><a class="sig" href="nivel.html"><small>Siguiente</small><b>C4. Valor medio y líneas de nivel</b></a></nav>
   </main>
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
   <p><a href="../../pizarra.html">¿No se ve bien en tu pizarra? Prueba de compatibilidad</a></p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k3" defer></script>
 </body>
 </html>

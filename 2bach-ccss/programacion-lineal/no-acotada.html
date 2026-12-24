@@ -21,18 +21,18 @@
 <meta property="og:description" content="Región no acotada o sin solución. Si la región no es acotada, el máximo o el mínimo pueden no existir.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k2">
-<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261224k2">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261224k3">
+<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261224k3">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="../../assets/v2/pl-graf.js?v=20261224pl" defer></script>
+<script src="../../assets/v2/pl-graf.js?v=20261224k3" defer></script>
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261224k2" defer></script>
-<script src="pau/datos.js?v=20261224en" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=20261224k2" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261224k2" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k2">
+<script src="../../assets/v2/pizarra-clase.js?v=20261224k3" defer></script>
+<script src="pau/datos.js?v=20261224k3" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=20261224k3" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261224k3" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261224k3">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-3" data-tema="Programación lineal" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -41,7 +41,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Región no acotada o sin solución</span></nav><a class="volver" href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a>
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button><a class="boton fino" href="https://educacionadistancia.juntadeandalucia.es/centros/malaga/mod/forum/view.php?f=8346" target="_blank" rel="noopener" title="Foro de dudas de Matemáticas (Moodle Centros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.2v.1"/></svg><span class="txt">Dudas</span></a></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261224k2"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261224k3"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -58,17 +58,14 @@
 </div>
 <section id="teoria">
   <h2>Teoría y ejercicios de la PAU</h2>
-<div class="tarjeta-tipo cpasos" id="tarjeta-pasos" data-aviso><span id="metodo"></span>
-  <h3>Pasos si la región no es acotada</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">F en los vértices</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Me quedo con el mejor valor</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Represento sobre R la recta $F(x,y)=$ ese valor</div></div><div class="cm-fin"><div class="cm-n">Si solo toca a la región, existe. Si la corta, no existe</div></div></div>
-</div>
-<div class="tarjeta-tipo c0" id="ficha-acotada">
+<div class="tarjeta-tipo c0" id="ficha-acotada"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>¿Es acotada?</h3>
 <div class="desliza"><table class="tabla"><thead><tr><th></th><th>Acotada</th><th>No acotada</th><th>Sin región</th></tr></thead><tbody><tr><td>Cómo es</td><td>Cerrada: un polígono.</td><td>Abierta por algún lado.</td><td>Las restricciones no tienen ningún punto en común.</td></tr><tr><td>Máximo y mínimo</td><td>Existen los dos.</td><td>Puede existir uno, los dos o ninguno.</td><td>No hay solución.</td></tr><tr><td>Qué hago</td><td>F en los vértices.</td><td>F en los vértices y la recta $F(x,y)=k$ sobre R.</td><td>Lo digo mirando los semiplanos.</td></tr></tbody></table></div>
   <div class="ppau" data-n="85 65 28 202 31"></div>
 </div>
 <div class="tarjeta-tipo c1" id="ficha-recta"><span id="ej-suplementos"></span>
   <h3>La recta F(x, y) = valor óptimo</h3>
+  <p>Represento sobre R la recta $F(x,y)=$ el mejor valor de los vértices. Si solo toca a la región, ese es el óptimo; si la corta, no existe.</p>
   <p>$F(x,y)=x+y$ con $x+2y\ge 8$, $3x+y\ge 9$, $x\ge 0$, $y\ge 0$. En los vértices: $F(A)=9$, $F(B)=5$ y $F(C)=8$.</p><div class="pl"><div class="tryit"><svg class="plot" id="plot2" viewBox="0 0 400 330" role="img" aria-label="Región no acotada"></svg>
 <div class="ctl"><p style="margin:0"><b>Mínimo:</b> la recta $x+y=5$ solo toca a la región en B. El mínimo es 5 y se alcanza en $B(2,\ 3)$.</p><p style="margin:0"><b>Máximo:</b> la recta $x+y=9$ corta a la región. No existe el máximo.</p><div class="row" role="radiogroup" aria-label="Qué se busca"><label><input type="radio" name="m2" id="m2min" checked> Minimizar</label> <label><input type="radio" name="m2" id="m2max"> Maximizar</label></div><div class="row"><button type="button" class="boton fino" id="b2">Poner la recta en el valor óptimo</button></div><div class="row"><label for="k2">Mueve la recta $x+y=k$:</label><input type="range" id="k2" min="0" max="20" step="0.5" value="5"><span class="out" id="k2o"></span></div><div class="verdict" id="v2"></div></div></div></div>
   <details class="plegado"><summary>Laboratorio: pon tus restricciones</summary><div><div class="pl-lab" id="lab-noac" data-pllab='{"r": [[1, 2, ">=", 8], [3, 1, ">=", 9]], "f": [1, 1, 0], "obj": "min"}'></div></div></details>
@@ -80,19 +77,15 @@
   <div class="ppau" data-n="65 202 147" data-tipo="4"></div>
 </div>
 </section>
-<section id="selectividad">
-  <h2>Más problemas de selectividad</h2>
-  <div class="ppau" data-mas="4"></div>
-</section>
 <nav class="siguiente" aria-label="Apartados"><a href="optimo.html"><small>Anterior</small><b>B1. El óptimo</b></a><a class="sig" href="infinitas.html"><small>Siguiente</small><b>B3. Infinitas soluciones</b></a></nav>
   </main>
 </div>
 <footer class="pie">
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
-  <p>Los enunciados de selectividad pertenecen a sus universidades y comunidades.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
   <p><a href="../../pizarra.html">¿No se ve bien en tu pizarra? Prueba de compatibilidad</a></p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261224k2" defer></script>
-<script src="../../assets/v2/marco.js?v=20261224k2" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261224k3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261224k3" defer></script>
 </body>
 </html>

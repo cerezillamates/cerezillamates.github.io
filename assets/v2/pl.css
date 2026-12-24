@@ -42,7 +42,7 @@
 .pl svg.plot{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .pl .ctl{display:grid;gap:10px}
 .pl .ctl .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.pl .ctl input[type=range]{flex:1;min-width:140px;accent-color:var(--acc)}
+.pl .ctl input[type=range]{flex:1;min-width:0;accent-color:var(--acc)}
 .pl .ctl input[type=number]{width:72px;font:inherit;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .pl .verdict{padding:8px 12px;border-radius:8px;background:var(--soft);font-weight:700}
 .pl details.q{background:var(--card);border:1px solid var(--line);border-radius:10px}
