@@ -28,7 +28,7 @@ K.tema("2.º ESO", "2eso.html", "Azar y probabilidad", "", [
  e:[
  ["Un dado", ...I("Se lanza un dado. Halla la probabilidad de:", [["salir par","Favorables: 2, 4 y 6. " + lap(3,6)],["salir más de 4","Favorables: 5 y 6. " + lap(2,6)],["salir múltiplo de 7","Ninguno. $P = 0$"]])],
  ["Una baraja", ...I("Se saca una carta de una baraja española de 40 cartas. Halla la probabilidad de que sea:", [["un as","Hay 4 ases. " + lap(4,40)],["de copas","Hay 10 copas. " + lap(10,40)],["una figura (sota, caballo o rey)","Hay $3 \\cdot 4 = 12$. " + lap(12,40)]])],
- ["El contrario", "En una rifa se han vendido 200 papeletas y tengo 5. ¿Qué probabilidad tengo de ganar el único premio? ¿Y de no ganarlo?", ["$$P(\\text{ganar}) = \\dfrac{5}{200} = \\dfrac{1}{40} = 0,025$$","$$P(\\text{no ganar}) = 1 - 0,025 = 0,975$$"]],
+ ["El contrario", "En una rifa se han vendido 200 papeletas y tengo 5. El único premio se sortea entre las vendidas. ¿Qué probabilidad tengo de ganarlo? ¿Y de no ganarlo?", ["$$P(\\text{ganar}) = \\dfrac{5}{200} = \\dfrac{1}{40} = 0,025$$","$$P(\\text{no ganar}) = 1 - 0,025 = 0,975$$"]],
  ["Con frecuencias", "Un dado trucado se lanza 500 veces y sale 6 en 140. ¿Qué probabilidad le damos al 6? Si se lanza 50 veces más, ¿cuántos seises se esperan?", ["$$P(6) \\approx \\dfrac{140}{500} = 0,28$$","$$50 \\cdot 0,28 = 14$$Se esperan unos <b>14</b>. No tiene por qué ser ese número exacto."]]],
  o:[[1,2],[3],[4]],
  c:[

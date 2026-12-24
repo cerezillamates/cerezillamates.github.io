@@ -3,7 +3,7 @@
 var B = K.bat, P = G.pi, f = (a, b) => `$${K.fr(a,b)}$`;
 B(1,"¿Cuánto mide la diagonal de un ortoedro de 2, 3 y 6 cm?",["$$D = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7 \\text{ cm}$$"],"Diagonal",7,"cm","Raíz de la suma de los tres cuadrados.",G.caja(6,3,2,["6 cm","3 cm","2 cm"]));
 B(1,"El área total de un cono de 5 cm de radio y 12 cm de altura es…",[G.hip(5,12,"cm","g"),"$$A_T = 65 \\pi + 25 \\pi = "+P(90,"cm^2")+"$$"],"Cono",["$90 \\pi$ cm²","$65 \\pi$ cm²","$85 \\pi$ cm²"],"","Necesitas la generatriz.");
-B(1,"Una pirámide de base cuadrada tiene 18 cm de lado y 12 cm de altura. ¿Cuál es su área lateral?",["Apotema."+G.hip(12,9,"cm"),"$$A_L = \\dfrac{4 \\cdot 18 \\cdot 15}{2} = 540 \\text{ cm}^2$$"],"Pirámide",540,"cm²","Halla antes la apotema con medio lado.");
+B(1,"Una pirámide regular de base cuadrada tiene 18 cm de lado y 12 cm de altura. ¿Cuál es su área lateral?",["Apotema."+G.hip(12,9,"cm"),"$$A_L = \\dfrac{4 \\cdot 18 \\cdot 15}{2} = 540 \\text{ cm}^2$$"],"Pirámide",540,"cm²","Halla antes la apotema con medio lado.");
 B(1,"El área de una esfera es $64 \\pi$ cm². ¿Cuánto mide el radio?",["$$4 \\pi r^2 = 64 \\pi$$$$r^2 = 16$$$$r = 4 \\text{ cm}$$"],"Esfera",4,"cm","Iguala la fórmula y despeja.");
 B(1,"Una pirámide regular hexagonal tiene 5 cm de lado de la base y 12 cm de altura. ¿Cuánto mide la arista lateral?",["El radio de la base es 5 cm, como el lado."+G.hip(12,5,"cm","x")],"Base hexagonal",13,"cm","En el hexágono regular el radio es igual al lado.");
 B(1,"El área lateral de un cilindro es $48 \\pi$ cm² y el radio, 4 cm. ¿Cuánto mide la altura?",["$$2 \\pi \\cdot 4 \\cdot h = 48 \\pi$$$$h = 6 \\text{ cm}$$"],"Cilindro",6,"cm","Iguala y despeja la altura.");

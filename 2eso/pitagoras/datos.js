@@ -10,8 +10,8 @@ K.tema("2.º ESO", "2eso.html", "Pitágoras y semejanza", "", [
  ["¿Es rectángulo?", "<p>Si los lados cumplen la igualdad, el triángulo es rectángulo. Si no la cumplen, no lo es.</p><p>Lados 9, 12 y 15. El mayor es el 15:</p>$$15^2 = 225$$$$9^2 + 12^2 = 81 + 144 = 225$$<p>Sí es rectángulo.</p><p>Lados 5, 6 y 8:</p>$$8^2 = 64$$$$5^2 + 6^2 = 25 + 36 = 61$$<p>No es rectángulo.</p>"]],
  e:[
  ["Señalar los lados", "En este triángulo, ¿cuál es la hipotenusa? ¿Cuáles son los catetos? Escribe el teorema de Pitágoras con sus letras.", ["La hipotenusa está enfrente del ángulo recto: es $m$.","Los catetos son $n$ y $p$.","$$m^2 = n^2 + p^2$$"], G.f([["p",[[0,0],[3.6,4.8],[10,0]],{lados:["n","p","m"]}],["r",[3.6,4.8],[0,0],[10,0]]])],
- ["La hipotenusa", ...I("Halla la hipotenusa si los catetos miden:", [["5 cm y 12 cm", G.hip(5,12,"cm")],["4 m y 7 m", G.hip(4,7,"m")]])],
- ["Un cateto", ...I("Halla el cateto que falta:", [["Hipotenusa 10 cm y cateto 6 cm", G.cat(10,6,"cm")],["Hipotenusa 9 m y cateto 5 m", G.cat(9,5,"m")]])],
+ ["La hipotenusa", ...I("Halla la hipotenusa. Si no es exacta, redondea a las centésimas. Los catetos miden:", [["5 cm y 12 cm", G.hip(5,12,"cm")],["4 m y 7 m", G.hip(4,7,"m")]])],
+ ["Un cateto", ...I("Halla el cateto que falta. Si no es exacto, redondea a las centésimas:", [["Hipotenusa 10 cm y cateto 6 cm", G.cat(10,6,"cm")],["Hipotenusa 9 m y cateto 5 m", G.cat(9,5,"m")]])],
  ["¿Es rectángulo?", ...I("¿Es rectángulo el triángulo de lados…?", [["7, 24 y 25","$25^2 = 625$ y $7^2 + 24^2 = 49 + 576 = 625$: <b>sí</b>."],["8, 10 y 13","$13^2 = 169$ y $8^2 + 10^2 = 64 + 100 = 164$: <b>no</b>."]])]],
  o:[[1],[2],[3],[4]],
  c:[
@@ -21,7 +21,7 @@ K.tema("2.º ESO", "2eso.html", "Pitágoras y semejanza", "", [
  ["La hipotenusa mide 26 cm y un cateto 10 cm. ¿Cuánto mide el otro?", [G.cat(26,10,"cm")]],
  I("¿Es rectángulo el triángulo de lados…?", [["20, 21 y 29","$29^2 = 841$ y $20^2 + 21^2 = 400 + 441 = 841$: <b>sí</b>."],["6, 7 y 9","$9^2 = 81$ y $6^2 + 7^2 = 36 + 49 = 85$: <b>no</b>."]]),
  ["Una escalera de 5 m está apoyada en una pared. El pie está a 1,4 m de la pared. ¿A qué altura llega?", ["La escalera es la hipotenusa." + G.cat(5,1.4,"m"), "Llega a <b>4,8 m</b>."], G.rect(1.4,4.8,["1,4 m","5 m","h"])],
- ["Un triángulo rectángulo tiene los dos catetos iguales, de 6 cm. ¿Cuánto mide la hipotenusa?", [G.hip(6,6,"cm")]],
+ ["Un triángulo rectángulo tiene los dos catetos iguales, de 6 cm. ¿Cuánto mide la hipotenusa? Redondea a las centésimas.", [G.hip(6,6,"cm")]],
  ["Un alumno dice: «Los lados miden 5, 7 y 12, y como $5 + 7 = 12$, es rectángulo». ¿Tiene razón?", ["No: hay que mirar los <b>cuadrados</b>.$$12^2 = 144$$$$5^2 + 7^2 = 25 + 49 = 74$$","Además, con esos lados no se puede formar un triángulo: dos lados juntos tienen que medir <b>más</b> que el tercero."]]]},
 {t:"Pitágoras en las figuras", d:"Diagonales, alturas y áreas.",
  f:[
@@ -29,15 +29,15 @@ K.tema("2.º ESO", "2eso.html", "Pitágoras y semejanza", "", [
  ["La altura del triángulo isósceles", "<p>La altura sobre el lado desigual cae en su <b>punto medio</b>. Salen dos triángulos rectángulos iguales.</p><p>Lados de 10, 10 y 12 cm. La mitad de 12 es 6:</p>" + G.cat(10,6,"cm","h") + "<p>Área:</p>$$A = \\dfrac{12 \\cdot 8}{2} = 48 \\text{ cm}^2$$", G.f([["p",[[0,0],[12,0],[6,8]],{lados:["","10 cm","10 cm"]}],["l",[[6,0],[6,8]],{c:"rojo",d:1}],["r",[6,0],[12,0],[6,8]],["n",[6,0],[6,8],"h",-1],["n",[6,0],[12,0],"6 cm",1]])],
  ["El rombo", "<p>Las diagonales se cortan en el punto medio y son <b>perpendiculares</b>. El lado es la hipotenusa de un triángulo con las <b>medias</b> diagonales.</p><p>Diagonales de 16 cm y 12 cm:</p>" + G.hip(8,6,"cm","l") + "<p>Área:</p>$$A = \\dfrac{D \\cdot d}{2} = \\dfrac{16 \\cdot 12}{2} = 96 \\text{ cm}^2$$", G.f([["p",[[0,6],[8,0],[16,6],[8,12]],{lados:["","l","",""]}],["l",[[0,6],[16,6]],{d:1}],["l",[[8,0],[8,12]],{d:1}],["r",[8,6],[16,6],[8,0]],["n",[8,6],[16,6],"8",-1],["n",[8,0],[8,6],"6",-1]])]],
  e:[
- ["Diagonal", "Una pantalla mide 80 cm de ancho y 45 cm de alto. ¿Cuánto mide su diagonal?", ["La diagonal es la hipotenusa." + G.hip(80,45,"cm","d"), "Mide unos <b>91,79 cm</b>."]],
+ ["Diagonal", "Una pantalla mide 80 cm de ancho y 45 cm de alto. ¿Cuánto mide su diagonal? Redondea a las centésimas.", ["La diagonal es la hipotenusa." + G.hip(80,45,"cm","d"), "Mide unos <b>91,79 cm</b>."]],
  ["Triángulo isósceles", "Halla la altura y el área de un triángulo isósceles con dos lados de 13 cm y una base de 10 cm.", ["La mitad de la base mide 5 cm." + G.cat(13,5,"cm","h"), "$$A = \\dfrac{10 \\cdot 12}{2} = 60 \\text{ cm}^2$$"], G.f([["p",[[0,0],[10,0],[5,12]],{lados:["10 cm","13 cm",""]}],["l",[[5,0],[5,12]],{c:"rojo",d:1}],["r",[5,0],[10,0],[5,12]],["n",[5,0],[5,12],"h",-1]],{alto:330})],
- ["Triángulo equilátero", "Halla la altura y el área de un triángulo equilátero de 6 cm de lado.", ["La altura parte la base en dos trozos de 3 cm." + G.cat(6,3,"cm","h"), "$$A \\approx \\dfrac{6 \\cdot 5,2}{2} = 15,6 \\text{ cm}^2$$"]],
+ ["Triángulo equilátero", "Halla la altura y el área de un triángulo equilátero de 6 cm de lado. Redondea a las centésimas.", ["La altura parte la base en dos trozos de 3 cm." + G.cat(6,3,"cm","h"), "$$A = \\dfrac{6 \\cdot \\sqrt{27}}{2} \\approx 15,59 \\text{ cm}^2$$"]],
  ["El rombo", "El lado de un rombo mide 25 cm y una diagonal 48 cm. Halla la otra diagonal y el área.", ["Media diagonal conocida: $48 : 2 = 24$ cm. El lado es la hipotenusa." + G.cat(25,24,"cm","x"), "La otra diagonal es el doble.$$2 \\cdot 7 = 14 \\text{ cm}$$", "$$A = \\dfrac{48 \\cdot 14}{2} = 336 \\text{ cm}^2$$"]]],
  o:[[1],[2,3],[4]],
  c:[
  ["Halla la diagonal de un rectángulo de 24 cm por 7 cm.", [G.hip(24,7,"cm","d")]],
  ["La diagonal de un rectángulo mide 20 cm y la base 16 cm. Halla la altura, el perímetro y el área.", ["Altura." + G.cat(20,16,"cm","h"), "$$P = 2 \\cdot 16 + 2 \\cdot 12 = 56 \\text{ cm}$$", "$$A = 16 \\cdot 12 = 192 \\text{ cm}^2$$"]],
- ["Halla la diagonal de un cuadrado de 5 cm de lado.", [G.hip(5,5,"cm","d")]],
+ ["Halla la diagonal de un cuadrado de 5 cm de lado. Redondea a las centésimas.", [G.hip(5,5,"cm","d")]],
  ["Halla el área de este triángulo isósceles.", ["La mitad de la base son 8 cm." + G.cat(17,8,"cm","h"), "$$A = \\dfrac{16 \\cdot 15}{2} = 120 \\text{ cm}^2$$"], G.f([["p",[[0,0],[16,0],[8,15]],{lados:["16 cm","17 cm","17 cm"]}]])],
  ["Las diagonales de un rombo miden 30 cm y 40 cm. Halla el perímetro.", ["Medias diagonales: 15 y 20 cm." + G.hip(15,20,"cm","l"), "$$P = 4 \\cdot 25 = 100 \\text{ cm}$$"]],
  ["Halla la altura y el área de este trapecio.", ["El triángulo de la izquierda tiene de base $14 - 9 = 5$ cm." + G.cat(13,5,"cm","h"), "$$A = \\dfrac{(14 + 9) \\cdot 12}{2} = 138 \\text{ cm}^2$$"], G.f([["p",[[0,0],[14,0],[14,12],[5,12]],{lados:["14 cm","h","9 cm","13 cm"]}],["l",[[5,0],[5,12]],{d:1}],["r",[14,0],[0,0],[14,12]],["r",[5,0],[14,0],[5,12]]])],
@@ -70,7 +70,7 @@ K.tema("2.º ESO", "2eso.html", "Pitágoras y semejanza", "", [
  ["Medir con la sombra", "<p>A la misma hora, los rayos del sol son paralelos. La altura y la sombra de cada objeto forman triángulos <b>semejantes</b>.</p>$$\\dfrac{\\text{altura}}{\\text{sombra}} = \\dfrac{\\text{altura}}{\\text{sombra}}$$<p>Un palo de 2 m da una sombra de 3 m. Un árbol da una sombra de 12 m:</p>$$\\dfrac{2}{3} = \\dfrac{x}{12}$$$$x = \\dfrac{2 \\cdot 12}{3} = 8 \\text{ m}$$", G.f([["p",[[0,0],[12,0],[12,8]],{lados:["12 m","x",""],f:"verde",c:"verde"}],["p",[[15,0],[18,0],[18,2]],{lados:["3 m","2 m",""]}]])]],
  e:[
  ["Posición de Tales", "Los lados $BC$ y $DE$ son paralelos. Halla $x$.", ["El lado entero del triángulo grande mide $4 + 6 = 10$ cm.","$$\\dfrac{4}{10} = \\dfrac{3}{x}$$","$$x = \\dfrac{10 \\cdot 3}{4} = 7,5 \\text{ cm}$$"], G.f([["p",[[0,0],[10,0],[10,7.5]],{lados:["","x",""]}],["l",[[4,0],[4,3]],{c:"rojo"}],["n",[4,0],[4,3],"3 cm",1],["n",[0,0],[4,0],"4 cm",1],["n",[4,0],[10,0],"6 cm",1]])],
- ["Hallar un trozo", "En el mismo tipo de figura, $AB = 6$ cm, $BC = 4$ cm y $DE = 10$ cm, con $BC$ y $DE$ paralelos. ¿Cuánto mide el trozo $BD$?", ["Primero el lado entero $AD$.$$\\dfrac{4}{10} = \\dfrac{6}{AD}$$$$AD = \\dfrac{10 \\cdot 6}{4} = 15 \\text{ cm}$$","Quito el trozo $AB$.$$BD = 15 - 6 = 9 \\text{ cm}$$"], G.f([["p",[[0,0],[15,0],[15,10]],{lados:["","10 cm",""]}],["l",[[6,0],[6,4]],{c:"rojo"}],["n",[6,0],[6,4],"4 cm",1],["n",[0,0],[6,0],"6 cm",1],["n",[6,0],[15,0],"?",1],["o",0,0,"A",-16,6],["o",6,0,"",0,0],["o",15,0,"",0,0]])],
+ ["Hallar un trozo", "En la figura, $AB = 6$ cm, $BC = 4$ cm y $DE = 10$ cm, con $BC$ y $DE$ paralelos. ¿Cuánto mide el trozo $BD$?", ["Primero el lado entero $AD$.$$\\dfrac{4}{10} = \\dfrac{6}{AD}$$$$AD = \\dfrac{10 \\cdot 6}{4} = 15 \\text{ cm}$$","Quito el trozo $AB$.$$BD = 15 - 6 = 9 \\text{ cm}$$"], G.f([["p",[[0,0],[15,0],[15,10]],{lados:["","10 cm",""]}],["l",[[6,0],[6,4]],{c:"rojo"}],["n",[6,0],[6,4],"4 cm",1],["n",[0,0],[6,0],"6 cm",1],["n",[6,0],[15,0],"?",1],["o",0,0,"A",-16,6],["o",6,0,"B",0,20],["o",6,4,"C",-10,-18],["o",15,0,"D",14,16],["o",15,10,"E",0,-20]],{mx:86})],
  ["La sombra", "Un edificio da una sombra de 21 m. En ese momento, una persona de 1,80 m da una sombra de 1,35 m. ¿Cuánto mide el edificio?", ["$$\\dfrac{1,8}{1,35} = \\dfrac{x}{21}$$","$$x = \\dfrac{1,8 \\cdot 21}{1,35} = 28 \\text{ m}$$"]]],
  o:[[1,2],[3]],
  c:[

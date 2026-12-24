@@ -2,7 +2,7 @@
 (function(){
 var B = K.bat;
 B(1,"¿Cuánto vale $|-15|$?",["Es la distancia al cero: $|-15| = 15$."],"Valor absoluto",15,"","El valor absoluto es una distancia.");
-B(1,"¿Cuál es el mayor?",["El más cercano a la derecha: $-2$."],"Ordenar",["$-2$","$-7$","$-12$"],"","En la recta, el que está más a la derecha.");
+B(1,"¿Cuál es el mayor?",["El que está más a la derecha en la recta: $-2$. Es el más cercano al cero."],"Ordenar",["$-2$","$-7$","$-12$"],"","En la recta, el que está más a la derecha.");
 B(1,"¿Cuál es el orden correcto de menor a mayor?",["$$-9 < -4 < 0 < 2$$"],"Ordenar",["$-9 < -4 < 0 < 2$","$0 < 2 < -4 < -9$","$-4 < -9 < 0 < 2$"],"","El negativo más alejado del cero es el menor.");
 B(1,"¿Cuántos números enteros hay entre $-3$ y $2$, sin contar los extremos?",["Son $-2$, $-1$, $0$ y $1$: <b>4</b>."],"La recta",4,"","Escríbelos y no olvides el cero.");
 B(1,"El opuesto de $-13$ es…",["Está a la misma distancia del cero, al otro lado: $13$."],"Opuesto",["$13$","$-13$","$0$"],"","Mismo valor absoluto y signo contrario.");
@@ -17,7 +17,7 @@ B(3,"Calcula "+K.tex("(4-9)*3+7"),K.op("(4-9)*3+7"),"Combinadas",["$-8$","$22$",
 B(3,"Calcula "+K.tex("(-18) : (-3) - 4*2"),K.op("(-18) : (-3) - 4*2"),"Combinadas",["$-2$","$4$","$-14$"],"","Divisiones y multiplicaciones antes que restas.");
 B(4,"Por la mañana había $-6$ ºC y a mediodía 9 ºC. ¿Cuántos grados ha subido?",["$$9 - (-6) = 9 + 6 = 15$$"],"Diferencia",15,"grados","El mayor menos el menor.");
 B(4,"Un minero está a 40 m de profundidad y sube 5 m cada minuto. ¿Cuántos minutos tarda en llegar a la superficie?",["$$40 : 5 = 8$$"],"Se repite",8,"minutos","Tiene que subir 40 m.");
-B(4,"Tengo 35 €, compro 3 entradas de 14 € y las paga mi hermana lo que falte. ¿Cuánto pone ella?",["$$35 - 3 \\cdot 14 = 35 - 42 = -7$$Faltan <b>7 €</b>."],"Dinero",7,"€","Calcula primero lo que cuestan las tres.");
+B(4,"Tengo 35 €, compro 3 entradas de 14 € y mi hermana paga lo que falta. ¿Cuánto pone ella?",["$$35 - 3 \\cdot 14 = 35 - 42 = -7$$Faltan <b>7 €</b>."],"Dinero",7,"€","Calcula primero lo que cuestan las tres.");
 B(4,"En un juego empiezo con 0 puntos, gano 4, pierdo 9, gano 2 y pierdo 3. ¿Cuántos puntos tengo?",["$$4 - 9 + 2 - 3 = 6 - 12 = -6$$"],"Cambios seguidos",["$-6$","$6$","$-10$"],"","Ganar suma y perder resta.");
 B(4,"Un edificio tiene 4 sótanos y 12 plantas sobre la calle. ¿Cuántas plantas sube el ascensor desde el sótano 4 hasta la planta 12?",["$$12 - (-4) = 16$$"],"Diferencia",16,"plantas","El sótano 4 es $-4$ y la calle es el 0.");
 })();

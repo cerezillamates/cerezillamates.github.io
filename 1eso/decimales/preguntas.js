@@ -1,0 +1,24 @@
+/* Batería de 20 para el examen */
+(function(){
+var B = K.bat;
+B(1,"¿Cómo se escribe «doce unidades y 5 centésimas»?",["Las centésimas ocupan el segundo lugar: $12,05$."],"Escribir",["$12,05$","$12,5$","$12,005$"],"","Las centésimas ocupan dos lugares.");
+B(1,"¿Cuál es el mayor?",["$0,30 > 0,29$ y $0,300 > 0,209$."],"Ordenar",["$0,3$","$0,29$","$0,209$"],"","Escríbelos con los mismos decimales.");
+B(1,"¿Qué número está entre 1,7 y 1,8?",["$1,70 < 1,75 < 1,80$"],"Ordenar",["$1,75$","$1,07$","$1,85$"],"","Pon dos decimales: 1,70 y 1,80.");
+B(1,"Redondea 5,867 a las décimas.",["La primera cifra que quito es 6: sumo 1.$$5,867 \\approx 5,9$$"],"Redondear",["$5,9$","$5,8$","$5,87$"],"","Mira la cifra de las centésimas.");
+B(1,"Escribe en forma decimal $\\dfrac{19}{1000}$.",["$$19 : 1000 = 0,019$$"],"Fracción decimal",["$0,019$","$0,19$","$0,0019$"],"","Las milésimas ocupan tres lugares.");
+B(1,"¿Cuál está ordenado de menor a mayor?",["$0,08 < 0,10 < 0,75 < 0,80$"],"Ordenar",["$0,08 < 0,1 < 0,75 < 0,8$","$0,1 < 0,8 < 0,08 < 0,75$","$0,8 < 0,75 < 0,1 < 0,08$"],"","Compara las décimas.");
+B(2,"Calcula $13,4 + 2,85$",["$$13,40 + 2,85 = 16,25$$"],"Sumar",16.25,"","Las comas, en columna.");
+B(2,"Calcula $15 - 6,72$",["$$15,00 - 6,72 = 8,28$$"],"Restar",8.28,"","15 es 15,00.");
+B(2,"Calcula $0,4 \\cdot 0,05$",["$4 \\cdot 5 = 20$. Separo 3 decimales.$$0,020 = 0,02$$"],"Multiplicar",["$0,02$","$0,2$","$0,002$"],"","Cuenta los decimales de los dos.");
+B(2,"Calcula $2,6 \\cdot 3,5$",["$26 \\cdot 35 = 910$. Separo 2 decimales.$$9,10 = 9,1$$"],"Multiplicar",9.1,"","Separa dos decimales.");
+B(2,"Calcula $9 : 0,3$",["$$90 : 3 = 30$$"],"Dividir",30,"","Multiplica los dos por 10.");
+B(2,"Calcula $4,2 : 1000$",["$$4,2 : 1000 = 0,0042$$"],"Unidad con ceros",["$0,0042$","$4200$","$0,042$"],"","La coma va a la izquierda.");
+B(2,"Calcula $10 - 3 \\cdot 1,5$",["$$10 - 4,5 = 5,5$$"],"Combinadas",5.5,"","Primero la multiplicación.");
+B(2,"Calcula $6,3 : 0,7 + 1,2$",["$$63 : 7 = 9$$$$9 + 1,2 = 10,2$$"],"Combinadas",10.2,"","Primero la división.");
+B(3,"¿Cuántos metros son 0,65 km?",["$$0,65 \\cdot 1000 = 650 \\text{ m}$$"],"Unidades",650,"m","Un kilómetro son 1 000 metros.");
+B(3,"¿Cuántos kilos son 85 g?",["$$85 : 1000 = 0,085 \\text{ kg}$$"],"Unidades",["0,085 kg","0,85 kg","8,5 kg"],"","Divide entre 1 000.");
+B(3,"El kilo de pescado cuesta 12,80 €. ¿Cuánto cuestan 0,75 kg?",["$$0,75 \\cdot 12,80 = 9,60 \\text{ €}$$"],"Compra",9.6,"€","Multiplica.");
+B(3,"Cinco entradas cuestan 32 €. ¿Cuánto cuesta una?",["$$32 : 5 = 6,40 \\text{ €}$$"],"Precio por unidad",6.4,"€","Divide.");
+B(3,"De una cinta de 3 m se cortan 4 trozos de 60 cm. ¿Cuántos metros quedan?",["60 cm son 0,6 m.$$4 \\cdot 0,6 = 2,4 \\text{ m}$$","$$3 - 2,4 = 0,6 \\text{ m}$$"],"Distinta unidad",.6,"m","Pasa todo a metros.");
+B(3,"¿Cuántas botellas de 0,75 L se llenan con 30 L?",["$$30 : 0,75 = 3000 : 75 = 40$$"],"Repartir",40,"botellas","Divide entre 0,75.");
+})();

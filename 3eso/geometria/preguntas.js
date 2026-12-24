@@ -1,7 +1,7 @@
 /* Batería de 20 para el examen */
 (function(){
 var B = K.bat, P = G.pi, f = (a, b) => `$${K.fr(a,b)}$`;
-B(1,"¿Cuánto mide cada ángulo interior de un pentágono regular?",["$$\\dfrac{180º \\cdot 3}{5} = 108º$$"],"Polígonos",108,"º","La suma es 180 por los lados menos dos.");
+B(1,"¿Cuánto mide cada ángulo interior de un pentágono regular?",["$$\\dfrac{180º \\cdot 3}{5} = 108º$$"],"Polígonos",108,"º","Resta 2 al número de lados, multiplica por 180 y reparte entre los lados.");
 B(1,"Los ángulos de un polígono convexo suman 1 260º. ¿Cuántos lados tiene?",["$$1260 : 180 = 7 = n - 2$$$$n = 9$$"],"Polígonos",9,"lados","Divide entre 180 y suma 2.");
 B(1,"Un ángulo inscrito mide 37º. ¿Cuánto mide el central que abarca el mismo arco?",["$$2 \\cdot 37º = 74º$$"],"Circunferencia",74,"º","El inscrito es la mitad del central.");
 B(1,"Los puntos que equidistan de los extremos de un segmento forman…",["La <b>mediatriz</b>."],"Lugares",["Su mediatriz","Su bisectriz","Una circunferencia"],"","Perpendicular por el punto medio.");
