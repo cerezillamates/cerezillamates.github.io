@@ -1,0 +1,23 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+B(1,"¿Cuál es el máximo de la función?",["El punto más alto es $(2, 5)$: vale 5."],"Leer la gráfica",5,"","Mira la altura del punto más alto.",{x:[0,7,1],y:[0,6,1],e:[["l",[[0,1],[2,5],[5,2],[6,3]]]]});
+B(1,"El dominio de la función es…",["De 0 a 6 en el eje X."],"Dominio",["$[0, 6]$","$[1, 5]$","$[0, 5]$"],"","Mira el eje X.",{x:[0,7,1],y:[0,6,1],e:[["l",[[0,1],[2,5],[5,2],[6,3]]]]});
+B(1,R`¿Qué valor no está en el dominio de $y = \dfrac{3}{x - 8}$?`,["$$x - 8 = 0$$$$x = 8$$"],"Dominio",8,"","¿Qué anula el denominador?");
+B(1,"¿Dónde corta al eje Y $y = x^2 - 3x + 7$?",["$x = 0$: $y = 7$."],"Cortes",["$(0, 7)$","$(7, 0)$","$(0, -3)$"],"","Pon $x = 0$.");
+B(1,"Una acción vale 20 € el día 1 y 32 € el día 5. ¿Cuál es la tasa de variación media, en euros por día?",[R`$$\dfrac{32 - 20}{5 - 1} = 3$$`],"TVM",3,"€/día","Lo que sube entre los días que pasan.");
+B(2,"¿Cuál es la pendiente de $y = 8 - 3x$?",["El número que multiplica a la $x$: −3."],"Pendiente",-3,"","Mira la $x$.");
+B(2,"¿Cuál es la pendiente de la recta que pasa por $(1, 2)$ y $(4, 14)$?",[R`$$\dfrac{14 - 2}{4 - 1} = 4$$`],"Pendiente",4,"","Lo que sube entre lo que avanza.");
+B(2,"La recta de la gráfica es…",["Corta en 1 y sube 2 por cada uno."],"Ecuación",["$y = 2x + 1$","$y = x + 2$","$y = -2x + 1$"],"","¿Dónde corta al eje Y?",{x:[-3,4,1],y:[-3,6,1],e:[["r",2,1]]});
+B(2,"¿Qué recta es paralela a $y = -x + 4$?",["La misma pendiente: −1."],"Paralelas",["$y = -x - 2$","$y = x + 4$","$y = -4x + 4$"],"","Misma pendiente.");
+B(2,"Un taxi cobra 4 € y 1,50 € por kilómetro. ¿Cuántos euros cuestan 6 km?",[R`$$4 + 1,5 \cdot 6 = 13$$`],"Problema",13,"€","Lo fijo más lo de los kilómetros.");
+B(3,"¿Cuál es la $x$ del vértice de $y = x^2 - 10x + 1$?",[R`$$\dfrac{10}{2} = 5$$`],"Vértice",5,"",R`$-\dfrac{b}{2a}$`);
+B(3,"$y = -2x^2 + 3$…",["$a < 0$: hacia abajo."],"Forma",["tiene un máximo","tiene un mínimo","es una recta"],"","Mira el signo de $a$.");
+B(3,"¿Cuál es el vértice de $y = (x - 5)^2$?",["5 a la derecha."],"Mover",["$(5, 0)$","$(-5, 0)$","$(0, -5)$"],"","¿Hacia dónde se mueve?");
+B(3,"Una parábola corta al eje X en −2 y en 6. ¿Cuál es la $x$ del vértice?",[R`$$\dfrac{-2 + 6}{2} = 2$$`],"Vértice",2,"","Está en medio.");
+B(3,"La altura de un cohete es $h = 40t - 5t^2$ metros. ¿A cuántos metros llega como mucho?",[R`$$t = \dfrac{40}{10} = 4$$$$h = 160 - 80 = 80$$`],"Problema",80,"m","Primero, el tiempo del vértice.");
+B(4,R`En $y = \dfrac{24}{x}$, ¿cuánto vale $y$ si $x = 6$?`,[R`$$\dfrac{24}{6} = 4$$`],"Inversa",4,"","Sustituye.");
+B(4,"¿Cuál es de proporcionalidad inversa?",["$1 \\cdot 12 = 2 \\cdot 6 = 3 \\cdot 4$"],"Inversa",["$(1, 12)$, $(2, 6)$, $(3, 4)$","$(1, 12)$, $(2, 24)$, $(3, 36)$","$(1, 12)$, $(2, 11)$, $(3, 10)$"],"","Multiplica $x$ por $y$.");
+B(4,"¿Cuál es una función exponencial?",["La $x$ está en el exponente."],"Exponencial",["$y = 3^x$","$y = x^3$","$y = 3x$"],"","¿Dónde está la $x$?");
+B(4,"Hay 5 bacterias y se duplican cada hora. ¿Cuántas hay a las 6 horas?",[R`$$5 \cdot 2^6 = 5 \cdot 64 = 320$$`],"Exponencial",320,"bacterias","Multiplica por 2 seis veces.");
+B(4,"Algo que baja un 12 % cada año se multiplica cada año por…",["$$1 - 0,12 = 0,88$$"],"Exponencial",["$0,88$","$0,12$","$1,12$"],"","Lo que queda.");
+})();
