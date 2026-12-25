@@ -35,11 +35,12 @@ function arboles(raiz){
     const hojas = R.reduce((s, r) => s + Math.max(1, r[2].length), 0), fila = 40, alto = hojas * fila + 16;
     const x0 = 10, x1 = 170, x2 = 350, W = 420; let y = 8, out = "";
     const lbl = s => esc(String(s).replace(/\{,\}/g, ","));
+    const suc = s => /’$/.test(s) ? `<tspan text-decoration="overline">${lbl(s.slice(0, -1))}</tspan>` : lbl(s);
     R.forEach(([e, p, hijos]) => {
       const n = Math.max(1, hijos.length), yc = y + n * fila / 2, ym = (alto/2 + yc) / 2;
-      out += `<line x1="${x0}" y1="${alto/2}" x2="${x1-18}" y2="${yc}"/><text class="p" x="${(x0+x1)/2-6}" y="${ym + (yc < alto/2 ? -7 : yc > alto/2 ? 17 : -7)}" text-anchor="middle">${lbl(p)}</text><text class="e" x="${x1-12}" y="${yc+5}">${lbl(e)}</text>`;
+      out += `<line x1="${x0}" y1="${alto/2}" x2="${x1-18}" y2="${yc}"/><text class="p" x="${(x0+x1)/2-6}" y="${ym + (yc < alto/2 ? -7 : yc > alto/2 ? 17 : -7)}" text-anchor="middle">${lbl(p)}</text><text class="e" x="${x1-12}" y="${yc+5}">${suc(e)}</text>`;
       hijos.forEach(([e2, p2], k) => { const yh = y + k * fila + fila / 2, mid = (yc + yh) / 2;
-        out += `<line x1="${x1+22}" y1="${yc}" x2="${x2-14}" y2="${yh}"/><text class="p" x="${(x1+x2)/2+6}" y="${mid + (yh < yc ? -7 : yh > yc ? 17 : -7)}" text-anchor="middle">${lbl(p2)}</text><text class="e" x="${x2-8}" y="${yh+5}">${lbl(e2)}</text>`; });
+        out += `<line x1="${x1+22}" y1="${yc}" x2="${x2-14}" y2="${yh}"/><text class="p" x="${(x1+x2)/2+6}" y="${mid + (yh < yc ? -7 : yh > yc ? 17 : -7)}" text-anchor="middle">${lbl(p2)}</text><text class="e" x="${x2-8}" y="${yh+5}">${suc(e2)}</text>`; });
       y += n * fila;
     });
     el.innerHTML = `<svg viewBox="0 0 ${W} ${alto}" width="${W}" height="${alto}" role="img" aria-label="Diagrama de árbol">${out}</svg>`;
