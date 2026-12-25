@@ -66,7 +66,7 @@ T.monta = function(){
     var clase = [], nc = 0; fuentes.forEach(function(a){ clase = clase.concat((a.clase || []).filter(function(_, i){ if(movido[a.num + "." + (i + 1)]) return false; era[i + 1] = ["corregir", ++nc]; return true; }).concat((a.dibujos || []).filter(function(_, i){ return !usados[a.num + "." + (i + 1)]; })).map(resuelto)); });
     return {t: titulo, d: "", fichas: fichas, ejercicios: E, detras: detras, tareas: tareas, clase: clase, era: Object.keys(movido).length ? era : null}; }
   T.apartados = Object.keys(C).filter(function(k){ return +k; }).sort(function(a, b){ return a - b; }).map(function(k){ var F = (J[k] || [k]).map(ap), A = apartado((window.TITULOS || {})[k] || F[0].titulo, C[k], F); A.juegos = window.RETOS ? +k : 0; return A; });
-  if(ap("R")) T.apartados.push({t: "Batería para el examen", d: "", fichas: [], ejercicios: [], clase: ap("R").casa.map(resuelto), bateria: true});
+  if(ap("R")) T.apartados.push({t: "Repaso para el control", d: "", fichas: [], ejercicios: [], clase: ap("R").casa.map(resuelto), bateria: true});
   if(ap("★") && C.retos) T.apartados.push(apartado("Retos", C.retos, [ap("★")]));
   if(ap("SA")) T.apartados.push({t: "Trabajo en grupo", d: "", fichas: ap("SA").laminas.slice(1).concat((window.AL_TRABAJO || []).map(function(o){ o = o.split(":L"); return ap(o[0]).laminas[o[1]]; })).map(function(l){ return {t: l.titulo, h: '<div class="tc-trabajo">' + hoja(l.cuerpo) + "</div>"}; }), ejercicios: [], detras: [], clase: []});
   if(ap("C2")) T.apartados.push({t: "Modelo de control", d: "", fichas: [], ejercicios: [], clase: ap("C2").clase.map(resuelto), profe: true});
