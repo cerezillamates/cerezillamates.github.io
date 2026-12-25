@@ -1,0 +1,2 @@
+/* tipos sin ejercicio explicado (sin ningún e) */
+const fs=require("fs");for(const c of ["4eso","4eso-a","1bach-ccss"]) if(fs.existsSync(c)) for(const t of fs.readdirSync(c)){ const f=c+"/"+t+"/tipos.js"; if(!fs.existsSync(f)) continue; const s=fs.readFileSync(f,"utf8"); let ap=0; for(const l of s.split("\n")){ const a=/^K\.tipos\((\d)/.exec(l); if(a) ap=a[1]; const m=/^\["((?:[^"\\]|\\.)*)"/.exec(l), r=/"((?:[ec]\d+ ?)+)"\]/.exec(l); if(m&&r){ const n=(r[1].match(/e\d/g)||[]).length; if(n<1) console.log(c,t,ap,m[1],"·",r[1]); } } }
