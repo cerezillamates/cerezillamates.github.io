@@ -29,9 +29,9 @@ TEMA.registrar({
     ]},
     { titulo:"Porcentajes", cuerpo:[
       {comp:{q:"¿Cuánto es el 30 % de 250?", sol:75, explic:"C_F = 250 · 0,30 = 75", pista:"Escribe el 30 % en decimal y multiplica."}},
-      {comp:{q:"¿Qué porcentaje es 18 de 72?", sol:25, unidad:"%", explic:"18 : 72 · 100 = 25 %", pista:"La parte entre el total, por 100."}},
+      {comp:{q:"¿Qué porcentaje es 18 de 72?", sol:25, unidad:"%", explic:"18 : 72 · 100 = 25", pista:"La parte entre el total, por 100."}},
       {comp:{q:"45 es el 15 % de una cantidad. ¿Cuál es?", sol:300, explic:"15 % → 45; 100 % → x = 100 · 45 : 15 = 300", pista:"El total es el 100 %: regla de tres."}},
-      {comp:{q:"Si te descuentan un 8 %, ¿qué porcentaje pagas?", opciones:["92 %","108 %","8 %"], ok:0, explic:"100 − 8 = 92 % (el índice es 0,92)", pista:"Del 100 % te quitan 8."}},
+      {comp:{q:"Si te descuentan un 8 %, ¿qué porcentaje pagas?", opciones:["92 %","108 %","8 %"], ok:0, explic:"100 % − 8 % = 92 % (el índice es 0,92)", pista:"Del 100 % te quitan 8."}},
       {comp:{q:"¿Cuánto cuesta con el 21 % de IVA algo de 200 €?", sol:242, unidad:"€", explic:"200 · 1,21 = 242 €", pista:"Multiplica por 1,21."}},
       {comp:{q:"Con un 25 % de rebaja he pagado 60 €. ¿Cuánto costaba?", sol:80, unidad:"€", explic:"Pago el 75 %: 75 → 60; 100 → x = 100 · 60 : 75 = 80 €", pista:"Con la rebaja pagas el 75 %."}},
       {comp:{q:"Subir un 10 % y después bajar un 10 % deja el precio igual.", opciones:VF, ok:1, explic:"Con 100 €: 10 % de 100 = 10 → 110 €; 10 % de 110 = 11 → 110 − 11 = 99 €. Queda un 1 % más barato.", pista:"Prueba con 100 €."}},

@@ -46,11 +46,13 @@ TEMA.registrar({
       {ej:{enun:R`¿Es $x = 7$, $y = 3$ solución de ${S("x + y = 10","x - y = 4")}?`, sinMarca:true, pasos:[R`Primera: $7 + 3 = 10$ ✓`, R`Segunda: $7 - 3 = 4$ ✓`], res:R`Sí, es la solución.`, clave:R`La solución son dos números: hay que dar la $x$ y la $y$.`}}
     ]},
     { titulo:"Sustitución", cuerpo:[
-      {ej:{enun:R`Resuelve $\;$ ${S("x + 2y = 7","3x - y = 7")}`, pasos:[R`Despejo la $x$ de la primera: $x = 7 - 2y$`, R`Sustituyo en la segunda: $3(7 - 2y) - y = 7$`, R`$21 - 6y - y = 7 \;\Rightarrow\; -7y = -14 \;\Rightarrow\; y = 2$`, R`Vuelvo a la despejada: $x = 7 - 2 \cdot 2 = 3$`], res:R`La solución es $x = 3$, $y = 2$.`,
+      {ej:{enun:R`Resuelve $\;$ ${S("x + 2y = 7","3x - y = 7")}`, pasos:[R`Despejo la $x$ de la primera: $x = 7 - 2y$`, R`Sustituyo en la segunda: $3(7 - 2y) - y = 7$`, R`$21 - 6y - y = 7 \;\Rightarrow\; -7y = -14 \;\Rightarrow\; y = 2$`, R`Vuelvo a la despejada: $x = 7 - 2 \cdot 2 = 3$`,
+             String.raw`<b>Otra forma:</b> por reducción. Segunda por 2: $6x - 2y = 14$. Sumo con la primera: $7x = 21 \;\Rightarrow\; x = 3$, y de la primera $3 + 2y = 7 \;\Rightarrow\; y = 2$`], res:R`La solución es $x = 3$, $y = 2$.`,
         clave:"Despejo en una y sustituyo en la otra. Si sustituyes en la misma, se te van las letras."}}
     ]},
     { titulo:"Igualación", cuerpo:[
-      {ej:{enun:R`Resuelve $\;$ ${S("y - 2x = 1","y + x = 7")}`, pasos:[R`Despejo la $y$ en las dos: $y = 2x + 1 \quad$ e $\quad y = 7 - x$`, R`Igualo: $2x + 1 = 7 - x$`, R`$3x = 6 \;\Rightarrow\; x = 2$`, R`$y = 7 - 2 = 5$`], res:R`La solución es $x = 2$, $y = 5$.`,
+      {ej:{enun:R`Resuelve $\;$ ${S("y - 2x = 1","y + x = 7")}`, pasos:[R`Despejo la $y$ en las dos: $y = 2x + 1 \quad$ e $\quad y = 7 - x$`, R`Igualo: $2x + 1 = 7 - x$`, R`$3x = 6 \;\Rightarrow\; x = 2$`, R`$y = 7 - 2 = 5$`,
+             String.raw`<b>Otra forma:</b> por reducción. Resto la primera a la segunda: $3x = 6 \;\Rightarrow\; x = 2$, y de la segunda $y = 7 - 2 = 5$`], res:R`La solución es $x = 2$, $y = 5$.`,
         clave:"Es el mejor método cuando la misma letra está casi despejada en las dos ecuaciones."}}
     ]},
     { titulo:"Reducción", cuerpo:[

@@ -44,7 +44,7 @@ TEMA.registrar({
       enun:"En un banco, 8000 € depositados durante 3 años han producido 600 € de intereses. ¿Qué rédito (porcentaje anual) paga ese banco?",
       pasos:["Busco el <b>rédito</b>: $r = \\dfrac{I}{c \\cdot t}$".replace(/\\\\/g,"\\"),
              R`$r = \dfrac{600}{8000 \cdot 3} = \dfrac{600}{24\,000} = 0,025$`,
-             R`En porcentaje: $0,025 \cdot 100 = 2,5\,\%$`],
+             R`En porcentaje: $0,025 \cdot 100 = 2,5$`],
       res:"El banco paga un <b>2,5 %</b> anual." },
     { nivel:"Problema", min:7,
       enun:"¿Cuántos meses hay que dejar 6000 € al 2 % anual para ganar 70 € de intereses?",
@@ -140,7 +140,7 @@ TEMA.registrar({
     { titulo:"Busco el rédito", cuerpo:[
       {cols2:true, cols:[
         [{ej:{etq:"📊 Busco el RÉDITO", enun:"Jorge guardó 5000 € durante 3 años y ganó 450 €. ¿Qué % le pagaban?",
-          pasos:[R`Tapo la r: $r = \dfrac{I}{c \cdot t}$`, R`$r = \dfrac{450}{5000 \cdot 3} = \dfrac{450}{15\,000} = 0,03$`, "Lo paso a %: 0,03 · 100 = 3 %"],
+          pasos:[R`Tapo la r: $r = \dfrac{I}{c \cdot t}$`, R`$r = \dfrac{450}{5000 \cdot 3} = \dfrac{450}{15\,000} = 0,03$`, "Lo paso a %: 0,03 · 100 = 3"],
           res:"A Jorge le pagaban un <b>3 %</b>."}}],
         [{html:tri("r","Tapo la r: queda I arriba y c × t abajo")}]
       ]}

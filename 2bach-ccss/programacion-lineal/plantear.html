@@ -21,19 +21,19 @@
 <meta property="og:description" content="Plantear el problema. Plantear es pasar el enunciado a una función objetivo y unas restricciones.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225a7">
-<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225a7">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225a8">
+<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225a8">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
-<script src="../../assets/v2/atras.js?v=20261225a7"></script>
+<script src="../../assets/v2/atras.js?v=20261225a8"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="../../assets/v2/pl-graf.js?v=20261225a7" defer></script>
+<script src="../../assets/v2/pl-graf.js?v=20261225a8" defer></script>
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261225a7" defer></script>
-<script src="pau/datos.js?v=20261225a7" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=20261225a7" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261225a7" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225a7">
+<script src="../../assets/v2/pizarra-clase.js?v=20261225a8" defer></script>
+<script src="pau/datos.js?v=20261225a8" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=20261225a8" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225a8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225a8">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-3" data-tema="Programación lineal" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -42,7 +42,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Plantear el problema</span></nav><a class="volver" href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a>
   <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button><a class="boton fino" href="https://educacionadistancia.juntadeandalucia.es/centros/malaga/mod/forum/view.php?f=8346" target="_blank" rel="noopener" title="Foro de dudas de Matemáticas (Moodle Centros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.2v.1"/></svg><span class="txt">Dudas</span></a></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261225a7"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261225a8"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -66,7 +66,7 @@
 </div>
 <div class="tarjeta-tipo c1" id="ficha-traducir"><span id="ej-futbol"></span>
   <h3>Del enunciado a la inecuación</h3>
-<div class="desliza"><table class="tabla"><thead><tr><th>El enunciado dice</th><th>Se escribe</th></tr></thead><tbody><tr><td>como máximo, hasta, no más de, dispone de</td><td>$\le$</td></tr><tr><td>como mínimo, al menos, no menos de</td><td>$\ge$</td></tr><tr><td>más de 30 en total (si son enteros, $\ge 31$)</td><td>$x+y>30$</td></tr><tr><td>entre 900 y 2400 en total</td><td>$x+y\ge 900$ y $x+y\le 2400$</td></tr><tr><td>$y$ no supera el doble de $x$</td><td>$y\le 2x$</td></tr><tr><td>$x$ es al menos la mitad de $y$</td><td>$x\ge\dfrac{y}{2}\ \to\ 2x\ge y$</td></tr><tr><td>por cada $y$, como mínimo dos $x$</td><td>$x\ge 2y$</td></tr><tr><td>al menos 7 $x$ más que $y$</td><td>$x\ge y+7$</td></tr><tr><td>exactamente 20 en total</td><td>$x+y=20$</td></tr><tr><td>al menos tantos $x$ como $y$</td><td>$x\ge y$</td></tr><tr><td>$x$ no supera los dos tercios de $y$</td><td>$x\le\dfrac{2}{3}y\ \to\ 3x\le 2y$</td></tr><tr><td>por cada 3 de $x$, al menos 2 de $y$</td><td>$\dfrac{y}{x}\ge\dfrac{2}{3}\ \to\ 3y\ge 2x$</td></tr><tr><td>$y$ no supera a $x$ en más de 10</td><td>$y-x\le 10$</td></tr><tr><td>$x$ es al menos el 30 % del total</td><td>$x\ge 0{,}3\,(x+y)\ \to\ 7x\ge 3y$</td></tr><tr><td>$x$ no pasa de la cuarta parte del total</td><td>$x\le\dfrac{x+y}{4}\ \to\ 3x\le y$</td></tr></tbody></table></div><p>Dilo con las letras antes de escribirlo. Si las corbatas son el doble que los pañuelos, el número de corbatas es dos veces el de pañuelos: $y=2x$.</p>
+  <div class="dos-col"><div><div class="desliza"><table class="tabla"><thead><tr><th>El enunciado dice</th><th>Se escribe</th></tr></thead><tbody><tr><td>como máximo, hasta, no más de, dispone de</td><td>$\le$</td></tr><tr><td>como mínimo, al menos, no menos de</td><td>$\ge$</td></tr><tr><td>más de 30 en total (si son enteros, $\ge 31$)</td><td>$x+y>30$</td></tr><tr><td>entre 900 y 2400 en total</td><td>$900\le x+y\le 2400$</td></tr><tr><td>$y$ no supera el doble de $x$</td><td>$y\le 2x$</td></tr><tr><td>$x$ es al menos la mitad de $y$</td><td>$x\ge\dfrac{y}{2}\ \to\ 2x\ge y$</td></tr><tr><td>por cada $y$, como mínimo dos $x$</td><td>$x\ge 2y$</td></tr><tr><td>al menos 7 $x$ más que $y$</td><td>$x\ge y+7$</td></tr></tbody></table></div></div><div><div class="desliza"><table class="tabla"><thead><tr><th>El enunciado dice</th><th>Se escribe</th></tr></thead><tbody><tr><td>exactamente 20 en total</td><td>$x+y=20$</td></tr><tr><td>al menos tantos $x$ como $y$</td><td>$x\ge y$</td></tr><tr><td>$x$ no supera los dos tercios de $y$</td><td>$x\le\dfrac{2}{3}y\ \to\ 3x\le 2y$</td></tr><tr><td>por cada 3 de $x$, al menos 2 de $y$</td><td>$\dfrac{y}{x}\ge\dfrac{2}{3}\ \to\ 3y\ge 2x$</td></tr><tr><td>$y$ no supera a $x$ en más de 10</td><td>$y-x\le 10$</td></tr><tr><td>$x$ es al menos el 30 % del total</td><td>$x\ge 0{,}3\,(x+y)\ \to\ 7x\ge 3y$</td></tr><tr><td>$x$ no pasa de la cuarta parte del total</td><td>$x\le\dfrac{x+y}{4}\ \to\ 3x\le y$</td></tr><tr><td>el doble de $y$ que de $x$</td><td>$y=2x$</td></tr></tbody></table></div></div></div>
   <div class="ppau" data-n="60 69 85 9 202 241 318"></div>
 </div>
 <div class="tarjeta-tipo c2" id="ficha-cuentas"><span id="ej-suplementos"></span>
@@ -83,7 +83,7 @@
   <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
   <p><a href="../../pizarra.html">¿No se ve bien en tu pizarra? Prueba de compatibilidad</a></p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261225a7" defer></script>
-<script src="../../assets/v2/marco.js?v=20261225a7" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261225a8" defer></script>
+<script src="../../assets/v2/marco.js?v=20261225a8" defer></script>
 </body>
 </html>

@@ -31,7 +31,8 @@ TEMA.registrar({
   ],
   casa: [
     { nivel:"Básico", enun:"Dos números suman 44 y su diferencia es 8. ¿Cuáles son?", pasos:[S("x + y = 44","x - y = 8"), R`Sumo: $2x = 52 \;\Rightarrow\; x = 26$`, R`$y = 44 - 26 = 18$`], res:"Los números son <b>26</b> y <b>18</b>." },
-    { nivel:"Básico", enun:"En una granja se han contado 35 cabezas y 116 patas entre conejos y gallinas. ¿Cuántos hay de cada clase?", pasos:[R`Conejos: $x$. Gallinas: $y$`, S("x + y = 35","4x + 2y = 116"), R`$y = 35 - x \;\Rightarrow\; 4x + 2(35 - x) = 116$`, R`$2x = 46 \;\Rightarrow\; x = 23$`, R`$y = 35 - 23 = 12$`], res:"Hay <b>23 conejos</b> y <b>12 gallinas</b>." },
+    { nivel:"Básico", enun:"En una granja se han contado 35 cabezas y 116 patas entre conejos y gallinas. ¿Cuántos hay de cada clase?", pasos:[R`Conejos: $x$. Gallinas: $y$`, S("x + y = 35","4x + 2y = 116"), R`$y = 35 - x \;\Rightarrow\; 4x + 2(35 - x) = 116$`, R`$2x = 46 \;\Rightarrow\; x = 23$`, R`$y = 35 - 23 = 12$`,
+             String.raw`<b>Otra forma:</b> por reducción. Primera por $-2$: $-2x - 2y = -70$. Sumo con la segunda: $2x = 46 \;\Rightarrow\; x = 23$, $\;y = 12$`], res:"Hay <b>23 conejos</b> y <b>12 gallinas</b>." },
     { nivel:"Consolidación", enun:"La diferencia de dos números es 16 y el doble del menor sobrepasa en cinco unidades al mayor. ¿Cuáles son?", pasos:[R`Mayor: $x$. Menor: $y$`, S("x - y = 16","2y = x + 5"), R`$x = y + 16 \;\Rightarrow\; 2y = y + 16 + 5 \;\Rightarrow\; y = 21$`, R`$x = 21 + 16 = 37$`], res:"Los números son <b>37</b> y <b>21</b>." },
     { nivel:"Consolidación", enun:"Entre Pedro y yo tenemos 12 €. Si yo le diera 1,70 €, él tendría el doble que yo. ¿Cuánto tenemos cada uno?", pasos:[R`Yo: $x$. Pedro: $y$`, R`Después de darle 1,70 €: yo tengo $x - 1{,}70$ y él, $y + 1{,}70$`, S("x + y = 12","y + 1{,}70 = 2(x - 1{,}70)"), R`$y = 12 - x \;\Rightarrow\; 13{,}70 - x = 2x - 3{,}40$`, R`$-3x = -17{,}10 \;\Rightarrow\; x = 5{,}70$`, R`$y = 12 - 5{,}70 = 6{,}30$`], res:"Yo tengo <b>5,70 €</b> y Pedro, <b>6,30 €</b>." },
     { nivel:"Problema", enun:"Un frutero pone a la venta 80 kg de cerezas. Gana 1 € por cada kilo que vende y pierde 2 € por cada kilo que tiene que retirar. Si en total ha ganado 56 €, ¿cuántos kilos ha vendido y cuántos ha retirado?", pasos:[R`Vendidos: $x$. Retirados: $y$`, S("x + y = 80","x - 2y = 56"), R`Resto: $3y = 24 \;\Rightarrow\; y = 8$`, R`$x = 80 - 8 = 72$`], res:"Ha vendido <b>72 kg</b> y ha retirado <b>8 kg</b>." },
@@ -41,7 +42,8 @@ TEMA.registrar({
     { portada:true, cuerpo:[{html:`<p class="gancho">Dos preguntas, dos incógnitas, dos ecuaciones.</p>`}] },
     { titulo:"Cantidades y dinero", cuerpo:[
       {ej:{enun:"Para una función se venden 60 entradas, unas de 5 € y otras de 8 €. Se recaudan 390 €. ¿Cuántas se han vendido de cada clase?",
-        pasos:[R`De 5 €: $x$. De 8 €: $y$`, R`Entradas y dinero: ${S("x + y = 60","5x + 8y = 390")}`, R`Despejo: $x = 60 - y$. Sustituyo: $5(60 - y) + 8y = 390$`, R`$300 + 3y = 390 \;\Rightarrow\; y = 30$`, R`$x = 60 - 30 = 30$`], res:"Se han vendido <b>30</b> entradas de cada clase.",
+        pasos:[R`De 5 €: $x$. De 8 €: $y$`, R`Entradas y dinero: ${S("x + y = 60","5x + 8y = 390")}`, R`Despejo: $x = 60 - y$. Sustituyo: $5(60 - y) + 8y = 390$`, R`$300 + 3y = 390 \;\Rightarrow\; y = 30$`, R`$x = 60 - 30 = 30$`,
+             String.raw`<b>Otra forma:</b> por reducción. Primera por $-5$: $-5x - 5y = -300$. Sumo con la segunda: $3y = 90 \;\Rightarrow\; y = 30$, $\;x = 30$`], res:"Se han vendido <b>30</b> entradas de cada clase.",
         clave:"Una ecuación de cantidades y otra de dinero. No se pueden sumar entradas con euros."}}
     ]},
     { titulo:"Los cuatro pasos", cuerpo:[

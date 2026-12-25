@@ -158,7 +158,7 @@ TEMA.registrar({
       {estudio:[
         {comp:{q:"Datos: 2, 3, 2, 1, 2, 3. ¿Cuál es la $n_i$ del 2?", sol:3, explic:"El 2 sale 3 veces.", pista:"Cuenta cuántas veces sale el 2."}},
         {comp:{q:"Un valor sale 5 veces de 20 datos. $f_i =$", sol:0.25, explic:"$f_i = \\dfrac{5}{20} = 0,25$", pista:"Divide $n_i$ entre $N$."}},
-        {comp:{q:"$f_i = 0,4$. ¿Qué porcentaje es?", sol:40, unidad:"%", explic:"$0,4 \\cdot 100 = 40\\,\\%$", pista:"Multiplica por 100."}},
+        {comp:{q:"$f_i = 0,4$. ¿Qué porcentaje es?", sol:40, unidad:"%", explic:"$0,4 \\cdot 100 = 40$", pista:"Multiplica por 100."}},
         {comp:{q:"Las $n_i$ son 4, 6 y 5. ¿Cuánto vale la $N_i$ del tercer valor?", sol:15, explic:"$4 + 6 + 5 = 15$", pista:"Suma las $n_i$ hasta ese valor."}}
       ]}
     ]}

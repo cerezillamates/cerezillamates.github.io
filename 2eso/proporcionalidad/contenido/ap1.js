@@ -57,9 +57,9 @@ TEMA.registrar({
       pasos:[R`En cruz: $4 \cdot 15 = 60$ y $10 \cdot 6 = 60$ → <span class="si">sí</span>`, R`Constante: el valor de cada razón: $4 : 10 = 0,4$ y $6 : 15 = 0,4$`],
       res:"<b>Sí</b> forman proporción y la constante es <b>0,4</b>." },
     { nivel:"Consolidación",
-      enun:R`<b>a)</b> Una varilla mide 80 cm y otra 2 m. ¿Cuántas veces es más larga la segunda?<br><b>b)</b> La razón de dos números es $\dfrac{3}{4}$. Si el mayor es 28, ¿cuál es el menor?`,
+      enun:R`<b>a)</b> Una varilla mide 80 cm y otra 2 m. ¿Cuántas veces cabe la primera en la segunda?<br><b>b)</b> La razón de dos números es $\dfrac{3}{4}$. Si el mayor es 28, ¿cuál es el menor?`,
       pasos:[R`<b>a)</b> Misma unidad: 2 m = 200 cm → $\dfrac{200}{80} = 2,5$ veces`, R`<b>b)</b> $\dfrac{3}{4} = \dfrac{x}{28} \;\Rightarrow\; 4x = 84 \;\Rightarrow\; x = 21$`],
-      res:"a) La segunda varilla es <b>2,5 veces</b> más larga.<br>b) El menor es <b>21</b>." },
+      res:"a) La segunda varilla mide <b>2,5 veces</b> lo que la primera.<br>b) El menor es <b>21</b>." },
     { nivel:"Problema",
       enun:"Una foto de 9 cm de ancho y 12 cm de alto se amplía sin deformarla. Si en la ampliación el ancho mide 15 cm, ¿cuánto mide el alto?",
       pasos:[R`Mismo orden (ancho / alto): $\dfrac{9}{12} = \dfrac{15}{x}$`, R`En cruz: $9x = 12 \cdot 15 = 180 \;\Rightarrow\; x = 20$`],
@@ -105,8 +105,8 @@ TEMA.registrar({
 
     { titulo:"Regla 2: la misma unidad", cuerpo:[
       {prop:["<b>2. Si son de lo mismo, en la misma unidad.</b>"], etq:"Regla 2"},
-      {ej:{enun:"Una varilla mide 80 cm y otra 2 m. ¿Cuántas veces es más larga la segunda?",
-        pasos:[R`2 m = 200 cm → $\dfrac{200}{80} = 2,5$`], res:"La segunda varilla es <b>2,5 veces</b> más larga."}},
+      {ej:{enun:"Una varilla mide 80 cm y otra 2 m. ¿Cuántas veces cabe la primera en la segunda?",
+        pasos:[R`2 m = 200 cm → $\dfrac{200}{80} = 2,5$`], res:"La segunda varilla mide <b>2,5 veces</b> lo que la primera."}},
       {aviso:[R`Si no pasas a cm: $\dfrac{2}{80} = 0,025$, ¡como si la varilla de 2 m fuera más corta!`]}
     ]},
 
