@@ -43,8 +43,6 @@ function conv(e){
 }
 const COLS = [["M", "Modelo"], ["J", "Ordinaria"], ["X", "Extraord."], ["R1", "Reserva 1"], ["R2", "Reserva 2"], ["R3", "Reserva 3"], ["R4", "Reserva 4"], ["S", "Suplentes y reservas"]];
 
-/* La impresión está preparada pero apagada hasta que Mercedes decida cómo se da el permiso a sus alumnos */
-const IMPRIMIR = false;
 let L, TIPOS, DENTRO, FUERA, resalte = null, vista = "and";
 const chip = (e, d) => `<button type="button" class="tp-ej" data-n="${esc(e.n)}" data-k="${esc(codigos(e).join(" "))}" title="${esc(nombre(e) + ": " + codigos(e).map(k => TIPOS.find(t => t.k === k).t).join(", "))}">${codigos(e).map(k => `<b>${k}</b>`).join(" ")}${d ? `<small>${d}</small>` : ""}</button>`;
 const anos = xs => [...new Set(xs.map(v => v.e.y))].sort((a, b) => b - a);
@@ -80,25 +78,27 @@ function monta(){
   const marcar = {"programacion-lineal": "tabla.html", analisis: "#funciones"}[TEMA_];
   s.innerHTML = `<div class="m-fila tp-fila"><h2 class="m-tit"><span>${YO[1]}: tabla PAU</span></h2><button type="button" class="m-voltea" data-tp="detras">Ejercicios</button></div>
     <div class="tp-mandos"><span class="tp-dos" role="group" aria-label="Tabla"><button type="button" data-vista="and">Andalucía</button><button type="button" data-vista="resto">Otras comunidades</button></span>
-      ${IMPRIMIR ? '<button type="button" class="boton fino solo-profe" data-tp="tabla">Imprimir la tabla</button>' : ""}${marcar ? `<a href="${marcar}">Marcar los hechos</a>` : ""}<span class="tp-nota"></span></div>
+      <button type="button" class="boton fino" data-tp="tabla">Imprimir la tabla</button>${marcar ? `<a href="${marcar}">Marcar los hechos</a>` : ""}<span class="tp-nota"></span></div>
     <div class="tp-ley" role="group" aria-label="Tipos de ejercicio">${TIPOS.map(t => `<button type="button" data-k="${t.k}" aria-pressed="false"><b>${t.k}</b> ${esc(t.t)}</button>`).join("")}</div>
     <div class="tp-caja" tabindex="0" role="region" aria-label="Tabla PAU"></div>
     ${FUERA.size ? `<p class="tp-fuera">Fuera de la tabla: ${[...FUERA].map(([k, v], i) => `<button type="button" data-f="${i}">${esc(k)} (${v.n})</button>`).join(", ")}</p>` : ""}`;
   papel.prepend(s);
   /* detrás: volver a la tabla e imprimir los enunciados */
   const fila = $("#pau-limpia").parentNode;
-  fila.insertAdjacentHTML("beforeend", (IMPRIMIR ? `<details class="tp-imp solo-profe"><summary class="boton fino">Imprimir enunciados</summary><div>
+  fila.insertAdjacentHTML("beforeend", `<details class="tp-imp"><summary class="boton fino">Imprimir enunciados</summary><div>
       <button type="button" data-imp="a5">Uno por hoja A5, con espacio para escribir</button><button type="button" data-imp="a4">Dos hojas A5 en cada A4, para recortar</button>
-      <button type="button" data-imp="seguidos">Seguidos, en A4</button></div></details><span class="tp-eleg solo-profe" aria-live="polite"></span>` : "") + `<button type="button" class="m-voltea" data-tp="delante">Tabla PAU</button>`);
+      <button type="button" data-imp="seguidos">Seguidos, en A4</button></div></details><span class="tp-eleg" aria-live="polite"></span><button type="button" class="m-voltea" data-tp="delante">Tabla PAU</button>`);
   document.body.style.setProperty("--tema", YO[2]);
-  if(IMPRIMIR){ new MutationObserver(casillas).observe($("#pau-lista"), {childList: true}); casillas(); }
-  pintaTabla();
+  new MutationObserver(casillas).observe($("#pau-lista"), {childList: true});
+  pintaTabla(); casillas();
 
   const q = new URLSearchParams(location.search);
   pon(!(["a", "s", "t", "c", "y", "desde"].some(k => q.has(k)) || /^#(?!tabla$)./.test(location.hash)));
   addEventListener("hashchange", () => pon(!/^#(?!tabla$)./.test(location.hash)));
   /* Análisis: las dos tablas para marcar los hechos (pau.js) */
-  const vt = $("#v-tabla"); if(vt) vt.insertAdjacentHTML("afterbegin", '<p class="tp-mandos"><a href="#funciones">Funciones y derivadas</a><a href="#integrales">Integrales</a><a href="#tabla">Volver a la tabla PAU</a></p>');
+  const vt = $("#v-tabla");
+  if(vt) $$("#pau-imp-blanco, #pau-imp-mios").forEach(b => { const f = b.cloneNode(true); f.removeAttribute("id"); b.style.display = "none"; b.after(f); f.onclick = () => conClave(() => b.click()); });
+  if(vt) vt.insertAdjacentHTML("afterbegin", '<p class="tp-mandos"><a href="#funciones">Funciones y derivadas</a><a href="#integrales">Integrales</a><a href="#tabla">Volver a la tabla PAU</a></p>');
 
   s.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if(!b) return;
@@ -107,14 +107,14 @@ function monta(){
     else if(b.dataset.k){ resalte = resalte === b.dataset.k ? null : b.dataset.k; resalta(); }
     else if(b.dataset.f){ L.filtra([...FUERA.values()][b.dataset.f].f); voltea(false); }
     else if(b.dataset.tp === "detras"){ if(resalte) L.filtra(delTipo()); voltea(false); }
-    else if(b.dataset.tp === "tabla") imprimeTabla();
+    else if(b.dataset.tp === "tabla") conClave(imprimeTabla);
     else if(b.dataset.c || b.dataset.y){ L.filtra(Object.assign(delTipo(), {c: b.dataset.c, y: b.dataset.y})); voltea(false); }
   });
   fila.addEventListener("click", ev => {
     if(ev.target.closest("[data-tp=delante]")) voltea(true);
     if(ev.target.closest(".tp-quita")){ ELEG.clear(); casillas(); }
-    const b = ev.target.closest("[data-imp]"); if(b){ $(".tp-imp").open = false; imprimeEnunciados(b.dataset.imp); } });
-  if(IMPRIMIR) document.addEventListener("click", ev => { const d = $(".tp-imp"); if(d.open && !d.contains(ev.target)) d.open = false; });
+    const b = ev.target.closest("[data-imp]"); if(b){ $(".tp-imp").open = false; conClave(() => imprimeEnunciados(b.dataset.imp)); } });
+  document.addEventListener("click", ev => { const d = $(".tp-imp"); if(d.open && !d.contains(ev.target)) d.open = false; });
 }
 const delTipo = () => { const t = TIPOS.find(x => x.k === resalte); return t ? {a: t.a, s: t.s} : {}; };
 function pintaTabla(){
@@ -139,7 +139,7 @@ function voltea(delante){
 const ELEG = new Set(), num = li => li.dataset.n || li.dataset.proy;
 function casillas(){
   $$("#pau-lista .pau-carta").forEach(li => { let b = $(".tp-cas", li); const n = num(li);
-    if(!b){ b = document.createElement("label"); b.className = "tp-cas solo-profe"; b.title = "Elegir para imprimir"; b.innerHTML = '<input type="checkbox" aria-label="Elegir para imprimir">'; li.append(b);
+    if(!b){ b = document.createElement("label"); b.className = "tp-cas"; b.title = "Elegir para imprimir"; b.innerHTML = '<input type="checkbox" aria-label="Elegir para imprimir">'; li.append(b);
       ["click", "keydown"].forEach(t => b.addEventListener(t, ev => ev.stopPropagation()));
       b.firstChild.addEventListener("change", ev => { ev.target.checked ? ELEG.add(n) : ELEG.delete(n); cuenta(); }); }
     b.firstChild.checked = ELEG.has(n); });
@@ -148,6 +148,29 @@ function casillas(){
 function cuenta(){ $(".tp-eleg").innerHTML = ELEG.size ? `${ELEG.size} ${ELEG.size === 1 ? "elegido" : "elegidos"} <button type="button" class="tp-quita">Quitar</button>` : ""; }
 
 /* ---------- imprimir ---------- */
+/* Solo imprime quien tiene la clave de clase (y la profesora, profe.js). La clave no está aquí: solo su huella (PBKDF2, 600 000 vueltas).
+   Vale con mayúsculas o minúsculas y con o sin tildes, y el navegador la recuerda. Para cambiarla se cambian SAL y HUELLA. */
+const SAL = "be0a2006beb71742eff78167ff871e34", HUELLA = "13c4b110505c58b2dd8926b831080d0c0d45bf2f92f77ede1c4e15170db179fa", GUARDA = "mates:clave-imprimir";
+const llana = t => t.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+async function vale(clave){
+  if(!clave || !(window.crypto && crypto.subtle)) return false;
+  const T = new TextEncoder(), k = await crypto.subtle.importKey("raw", T.encode(llana(clave)), "PBKDF2", false, ["deriveBits"]);
+  const b = await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: T.encode(SAL), iterations: 600000}, k, 256);
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("") === HUELLA;
+}
+let abierto = false;
+async function conClave(haz){
+  if(abierto || document.documentElement.classList.contains("profe")){ haz(); return; }
+  let g = null; try{ g = localStorage.getItem(GUARDA); }catch(e){}
+  if(await vale(g)){ abierto = true; haz(); return; }
+  const d = document.createElement("dialog"); d.className = "tp-clave";
+  d.innerHTML = `<form><label for="tp-cl">Clave de clase para imprimir</label><input id="tp-cl" type="password" autocomplete="off" autocapitalize="none" required><p role="alert"></p><div><button type="button" class="boton fino">Cancelar</button><button class="boton azul">Imprimir</button></div></form>`;
+  document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+  $(".fino", d).onclick = () => d.close();
+  $("form", d).onsubmit = async ev => { ev.preventDefault(); const i = $("input", d), a = $("[role=alert]", d); a.textContent = "";
+    if(await vale(i.value)){ abierto = true; try{ localStorage.setItem(GUARDA, llana(i.value)); }catch(e){} d.close(); haz(); }
+    else { a.textContent = "Esa clave no es. Pídesela a Mercedes."; i.select(); } };
+}
 function papel(html, hoja, clase){
   const v = $("#pau-imprime"); if(v) v.remove();
   const d = document.createElement("div"); d.id = "pau-imprime"; d.className = "tp-papel " + clase; d.style.setProperty("--tema", YO[2]); d.innerHTML = `<style>@page{size:${hoja}}</style>` + html;

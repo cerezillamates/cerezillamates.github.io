@@ -53,6 +53,12 @@
   .tp-imp{position:static}.tp-imp>div{left:0;right:0;width:auto;max-width:none}
   .tp-fila .m-tit{font-size:1.5rem}
 }
+.tp-clave{width:min(22rem,90vw);padding:18px 20px;border:2px solid var(--tema);border-radius:12px;box-shadow:0 12px 40px rgba(20,28,50,.35)}
+.tp-clave::backdrop{background:rgba(20,28,50,.35)}
+.tp-clave label{font-weight:700}
+.tp-clave input{box-sizing:border-box;width:100%;min-height:44px;margin:8px 0 0;padding:6px 10px;border:1.5px solid #8d98ae;border-radius:6px;font:400 1.1rem var(--f-texto)}
+.tp-clave [role=alert]{min-height:1.4em;margin:4px 0 8px;color:var(--b-rojo,#cb1d2b);font-size:.92rem}
+.tp-clave form>div{display:flex;justify-content:flex-end;gap:10px}
 /* papel */
 #pau-imprime.tp-papel{position:absolute;left:-400vw;top:0;color:#000;background:#fff}
 .tp-hoja{width:210mm;box-sizing:border-box;padding:8mm 10mm 7mm 21mm}
