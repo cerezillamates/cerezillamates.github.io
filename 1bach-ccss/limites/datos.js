@@ -39,7 +39,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Límites y continuidad", "Límit
  [R`Calcula $${li("2",R`\dfrac{x^3 - 3x - 2}{x - 2}`)}$.`, ["Ruffini con 2." + ALG.ruffini([1,0,-3,-2],2), R`$$${li("2","(x^2 + 2x + 1)")} = 9$$`]],
  I("Calcula:", [["$" + li("+\\infty",R`\dfrac{3x - 7}{6x + 1}`) + "$",R`$\dfrac{3}{6} = \dfrac{1}{2}$`],["$" + li("+\\infty",R`\dfrac{x^2 + 1}{x^4}`) + "$","$0$"],["$" + li("+\\infty",R`\dfrac{2x^2}{1 - x}`) + "$",R`$-\infty$`]]),
  [R`Calcula $${li("1",R`\dfrac{x - 1}{\sqrt{x + 3} - 2}`)}$.`, [R`Conjugado: $\sqrt{x + 3} + 2$.$$${li("1",R`\dfrac{(x - 1)(\sqrt{x + 3} + 2)}{x + 3 - 4}`)} = ${li("1",R`(\sqrt{x + 3} + 2)`)} = 4$$`]],
- [R`Calcula $${li("1",R`\dfrac{x^2 + 1}{x^2 - x}`)}$.`, [R`Sale $\dfrac{2}{0}$: no es indeterminación, es infinito. Laterales, con $x(x - 1)$ abajo:$$${li("1^-",R`\dfrac{x^2 + 1}{x^2 - x}`)} = -\infty$$$$${li("1^+",R`\dfrac{x^2 + 1}{x^2 - x}`)} = +\infty$$No existe.`]],
+ [R`Calcula $\lim\limits_{x \to +\infty} (\sqrt{x^2 + 10x} - x)$.`, [R`Sale $[\infty - \infty]$. Por el conjugado:$$\lim\limits_{x \to +\infty} \dfrac{x^2 + 10x - x^2}{\sqrt{x^2 + 10x} + x}$$`, R`$$\lim\limits_{x \to +\infty} \dfrac{10x}{\sqrt{x^2 + 10x} + x} = \dfrac{10}{1 + 1} = 5$$`]],
  [R`El coste medio de fabricar $x$ unidades es $C(x) = \dfrac{3x^2 + 500}{x^2 + 20}$ euros. ¿A cuánto se acerca si se fabrican muchísimas?`, [R`Mismo grado.$$${li("+\\infty",R`\dfrac{3x^2 + 500}{x^2 + 20}`)} = 3$$Se acerca a <b>3 €</b> por unidad.`]]]},
 {t:"Asíntotas", d:"Las rectas a las que se acerca la gráfica.",
  f:[
@@ -56,7 +56,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Límites y continuidad", "Límit
  [R`Halla la asíntota de $f(x) = 2^x + 5$ y la de $g(x) = \ln (x - 1)$.`, [R`$$${li("-\\infty","(2^x + 5)")} = 5$$Horizontal: $y = 5$.`, R`$$\lim\limits_{x \to 1^+} \ln (x - 1) = -\infty$$Vertical: $x = 1$.`]],
  ["Escribe las asíntotas de la función de la gráfica.", ["Vertical: <b>$x = -1$</b>. Horizontal: <b>$y = -2$</b>."], {x:[-7,5,1],y:[-7,4,1],e:[["f",x=>3/(x+1)-2,-7,-1.6],["f",x=>3/(x+1)-2,-.5,5]]}],
  [R`Halla $a$ para que $f(x) = \dfrac{ax + 3}{2x - 1}$ tenga la asíntota horizontal $y = 4$.`, [R`$$\dfrac{a}{2} = 4$$$$a = 8$$`]],
- [R`Un virus infecta a $f(t) = \dfrac{900t}{t + 5}$ personas a los $t$ días. ¿Cuál es la asíntota horizontal y qué quiere decir?`, [R`$$\lim\limits_{t \to +\infty} \dfrac{900t}{t + 5} = 900$$$y = 900$: con el tiempo, el número de infectados se acerca a <b>900</b>, sin llegar.`]]]},
+ [R`Un virus infecta a $f(t) = \dfrac{900t}{t + 5}$ personas a los $t$ días. ¿Cuál es la asíntota horizontal y qué quiere decir? ¿La curva va por encima o por debajo?`, [R`$$\lim\limits_{t \to +\infty} \dfrac{900t}{t + 5} = 900$$$y = 900$: con el tiempo, el número de infectados se acerca a <b>900</b>, sin llegar.`, R`$$f(t) - 900 = \dfrac{-4500}{t + 5} \to 0^-$$Va por <b>debajo</b>.`]]]},
 {t:"Continuidad", d:"Cuándo la gráfica no se corta, y los tipos de discontinuidad.",
  f:[
  ["Las tres condiciones", R`<p>$f$ es <b>continua en $x = a$</b> si:</p><ol class='tc-pasosf'><li>Existe $f(a)$.</li><li>Existe $${li("a","f(x)")}$: los dos laterales son iguales.</li><li>Son iguales.</li></ol><div class='tc-reg'>$$${li("a","f(x) = f(a)")}$$</div><p>Las funciones elementales son continuas en su dominio. En las de <b>trozos</b> hay que mirar cada trozo y los puntos donde cambia.</p>`],

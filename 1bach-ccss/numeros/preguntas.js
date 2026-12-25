@@ -4,7 +4,7 @@ var B = K.bat, R = String.raw;
 B(1,R`$[-1, 4) \cap (2, 7]$ es…`,["Lo común: del 2, que no entra, al 4, que tampoco."],"Intersección",["$(2, 4)$","$[-1, 7]$","$[2, 4]$"],"","En los dos.");
 B(1,"El entorno $E(-1, 4)$ es el intervalo…",["$(-1 - 4, -1 + 4) = (-5, 3)$"],"Entornos",["$(-5, 3)$","$(-1, 4)$","$(-5, 5)$"],"","Centro menos radio, centro más radio.");
 B(1,"¿Cuál es la mayor solución de $|x - 5| = 8$?",["$x = 13$ o $x = -3$."],"Valor absoluto",13,"","Dos casos.");
-B(1,R`La solución de $|x + 4| < 1$ es…`,["$$-1 < x + 4 < 1$$$$-5 < x < -3$$"],"Valor absoluto",["$(-5, -3)$","$(3, 5)$",R`$(-\infty, -5) \cup (-3, +\infty)$`],"","Entre −1 y 1.");
+B(1,R`$\sqrt{x^2 - 16}$ existe para…`,[R`$x^2 - 16 \ge 0$: fuera de las raíces, $-4$ y $4$.`],"Cuándo existe la raíz",[R`$(-\infty, -4] \cup [4, +\infty)$`,"$[-4, 4]$",R`$[4, +\infty)$`],"","Lo de dentro no puede ser negativo.");
 B(1,"¿Qué distancia hay entre −7 y 5?",["$$|{-7} - 5| = 12$$"],"Distancia",12,"","Resta y quita el signo.");
 B(1,"Una medida real de 250 g se da como 245 g. ¿Cuál es el error relativo, en %?",[R`$$\dfrac{5}{250} = 0,02 = 2 \%$$`],"Error relativo",2,"%","Error absoluto entre valor real.");
 B(1,R`La solución de $|x - 2| \ge 6$ es…`,[R`$x - 2 \le -6$ o $x - 2 \ge 6$.`],"Valor absoluto",[R`$(-\infty, -4] \cup [8, +\infty)$`,"$[-4, 8]$",R`$[8, +\infty)$`],"","Lejos del 2, a 6 o más.");

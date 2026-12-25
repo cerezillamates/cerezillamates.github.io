@@ -18,7 +18,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Ecuaciones y sistemas", "Ecuacio
  [R`Resuelve: $\;x^3 = x^2 + 12x$`, [R`$$x(x^2 - x - 12) = 0$$Una solución es 0.`, L.ec2(1,-1,-12)]],
  [R`Resuelve: $\;x^3 - 7x + 6 = 0$`, [A.ruffini([1,0,-7,6],1), "$$(x - 1)(x^2 + x - 6) = 0$$" + L.ec2(1,1,-6), "Soluciones: <b>1, 2 y −3</b>."]],
  [R`Resuelve: $\;\dfrac{x + 2}{x} = \dfrac{x}{x - 1}$`, [R`En cruz.$$(x + 2)(x - 1) = x^2$$$$x^2 + x - 2 = x^2$$$$x = 2$$`]],
- [R`Resuelve: $\;\dfrac{3}{x} + \dfrac{x}{3} = \dfrac{5}{2}$`, [R`mcm: $6x$.$$18 + 2x^2 = 15x$$`, L.ec2(2,-15,18)]],
+ ["Una foto de 10 cm por 15 cm lleva un marco igual de ancho por todas partes. Con el marco ocupa 336 cm². ¿Qué ancho tiene el marco?", [R`$x$: ancho del marco, en cm.$$(10 + 2x)(15 + 2x) = 336$$$$4x^2 + 50x - 186 = 0$$`, "Divido entre 2." + L.ec2(2,25,-93), "El ancho no es negativo: <b>3 cm</b>."]],
  [R`Resuelve: $\;x + \sqrt{25 - x^2} = 7$`, [R`$$\sqrt{25 - x^2} = 7 - x$$$$25 - x^2 = 49 - 14x + x^2$$$$2x^2 - 14x + 24 = 0$$Divido entre 2.` + L.ec2(1,-7,12), R`Con 4: $4 + 3 = 7$ ✓. Con 3: $3 + 4 = 7$ ✓. Valen <b>las dos</b>.`]],
  [R`Resuelve: $\;\sqrt{2x - 1} + \sqrt{x + 4} = 6$`, [R`$$\sqrt{2x - 1} = 6 - \sqrt{x + 4}$$$$2x - 1 = 36 - 12\sqrt{x + 4} + x + 4$$`, R`$$12\sqrt{x + 4} = 41 - x$$$$144(x + 4) = 1681 - 82x + x^2$$`, L.ec2(1,-226,1105), R`Con 5: $3 + 3 = 6$ ✓. Con 221: $21 + 15 = 36$ ✗.<br>La solución es <b>5</b>.`]],
  ["Varios amigos pagan entre todos un regalo de 180 €. Si fueran 3 más, cada uno pagaría 5 € menos. ¿Cuántos son?", [R`$$\dfrac{180}{x} - 5 = \dfrac{180}{x + 3}$$`, R`mcm: $x(x + 3)$.$$180(x + 3) - 5x(x + 3) = 180x$$$$5x^2 + 15x - 540 = 0$$Divido entre 5.` + L.ec2(1,3,-108), "Son <b>9 amigos</b>."]]]},
@@ -26,7 +26,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Ecuaciones y sistemas", "Ecuacio
  f:[
  ["Cómo se resuelven", R`<p><b>Exponenciales</b></p><ul><li>Misma base: igualo exponentes.</li><li>Con sumas: cambio $a^x = t$.</li><li>Sin base común: tomo logaritmos.</li></ul><p><b>Logarítmicas</b></p><ul><li>Un solo logaritmo a cada lado e igualo lo de dentro.</li><li>Compruebo: no hay logaritmo de 0 ni de negativos.</li></ul><div class='tc-ej'>$$a^{x+n} = a^x \cdot a^n \qquad a^{x-n} = \dfrac{a^x}{a^n}$$</div>`]],
  e:[
- ["Cambio de variable", R`Resuelve: $\;3^{2x} - 4 \cdot 3^{x+1} + 27 = 0$`, [R`$3^x = t$, $3^{2x} = t^2$ y $3^{x+1} = 3t$.` + L.ec2(1,-12,27,"t"), R`$$3^x = 9 \qquad x = 2$$$$3^x = 3 \qquad x = 1$$`]],
+ ["Cambio de variable", R`Resuelve:<br>$3^{2x} - 4 \cdot 3^{x+1} + 27 = 0$`, [R`$3^x = t$, $3^{2x} = t^2$ y $3^{x+1} = 3t$.` + L.ec2(1,-12,27,"t"), R`$$3^x = 9 \qquad x = 2$$$$3^x = 3 \qquad x = 1$$`]],
  ["Con logaritmos", R`Resuelve: $\;5 \cdot 2^x = 60$`, [R`$$2^x = 12$$`, R`$$x = \dfrac{\log 12}{\log 2} \approx 3,58$$`]],
  ["Logarítmica", R`Resuelve: $\;2\log x - \log (x + 6) = \log 2$`, [R`$$\log \dfrac{x^2}{x + 6} = \log 2$$`, R`$$x^2 = 2x + 12$$` + L.ec2(1,-2,-12), R`$1 - \sqrt{13}$ es negativo: no vale. La solución es $x = 1 + \sqrt{13} \approx 4,61$.`]]],
  o:[[1,2,3]],
