@@ -24,7 +24,7 @@ K.tema("4.º ESO", "4eso.html", "Estadística", "Tablas, media y desviación tí
  c:[
  ["Calcula la media, la mediana y la moda de: 4, 7, 5, 7, 9, 3, 7", [R`$$\bar{x} = \dfrac{42}{7} = 6$$`, "Ordenados: 3, 4, 5, 7, 7, 7, 9. El del medio es el 7: <b>mediana 7</b>. El que más se repite: <b>moda 7</b>."]],
  ["Las notas de 20 estudiantes son:" + TABLA([["Nota",4,5,6,7,8],["Estudiantes",3,5,6,4,2]]) + "Calcula la media.", [W.tabla, W.media]],
- ["Con las notas del ejercicio anterior, calcula la desviación típica.", [W.desv]],
+ ["Las notas de 20 estudiantes son:" + TABLA([["Nota",4,5,6,7,8],["Estudiantes",3,5,6,4,2]]) + "La media es 5,85. Calcula la desviación típica.", [W.desv]],
  ["Calcula la media y la desviación típica de: 2, 4, 6, 8", [R`$$\bar{x} = \dfrac{20}{4} = 5$$`, R`$$\sigma = \sqrt{\dfrac{4 + 16 + 36 + 64}{4} - 5^2} = \sqrt{30 - 25} = \sqrt{5} \approx 2,24$$`]],
  ["El tiempo que tardan 40 personas en ir al trabajo, en minutos:" + TABLA([["Tiempo","[0, 10)","[10, 20)","[20, 30)","[30, 40)"],["Personas",8,14,12,6]]) + "Calcula la media.", ["Marcas de clase: 5, 15, 25 y 35." + Q.tabla, Q.media + "Tardan, de media, <b>" + n(Q.m, 2).replace("{,}", ",") + " minutos</b>."]],
  ["La media de cinco números es 12. Cuatro de ellos son 9, 14, 10 y 15. ¿Cuál es el quinto?", [R`Los cinco suman $5 \cdot 12 = 60$.$$60 - 9 - 14 - 10 - 15 = 12$$El quinto es <b>12</b>.`]],

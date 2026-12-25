@@ -66,17 +66,19 @@ L.int = function(A, B, I){ var W = 640, u = (W - 60) / (B - A), X = function(v){
 /* ---------- formato de 2.º de Bachillerato: una ficha por tipo de problema (tipos.js de cada tema) ----------
    K.fl(["paso","paso"], "final", "nota") procedimiento con flechas · K.co(["título","html"], …) columnas con su título
    K.ra(["condición","consecuencia","v|r|a"], …) casos en paralelo · K.ob("html") aviso
-   K.tipos(apartado, [[título, html, gráfica, "e1 c2 c3"], …], {ojo:[…], truco:[…]}) reorganiza el apartado: e = ejercicios de ficha, c = de clase */
+   K.tipos(apartado, [[título, html, gráfica, "e1 e2", ejercicios nuevos], …], {ojo:[…], truco:[…]}) reorganiza el apartado */
 K.fl = function(P, F){ return '<div class="cmapa cm-sin-raiz b-fl">' + (P && P.length ? '<div class="cm-fila">' + P.map(function(x){ return '<div class="cm-n">' + x + "</div>"; }).join('<span class="cm-fl" aria-hidden="true">→</span>') + "</div>" : "") + (F ? '<div class="b-ab" aria-hidden="true">↓</div><div class="b-fin">' + F + "</div>" : "") + "</div>"; };
 K.co = function(){ var C = [].slice.call(arguments); return '<div class="b-co n' + C.length + '">' + C.map(function(c){ return "<div>" + (c[0] ? '<h3 class="b-t">' + c[0] + "</h3>" : "") + "<div>" + c[1] + "</div></div>"; }).join("") + "</div>"; };
 K.ra = function(){ var C = [].slice.call(arguments); return '<div class="b-ra n' + C.length + '">' + C.map(function(c){ return '<div class="b-' + (c[2] || "a") + '"><b>' + c[0] + "</b><div>" + c[1] + "</div></div>"; }).join("") + "</div>"; };
 K.ob = function(h){ return '<p class="tc-ojo">' + h + "</p>"; };
 /* $x$$$…$$ seguido: separa la fórmula de la línea de la que va aparte */
 function junto(h){ var r = "", i = 0, j; while(i < h.length){ if(h[i] !== "$"){ r += h[i++]; continue; } var d = h[i + 1] === "$" ? "$$" : "$"; j = h.indexOf(d, i + d.length); if(j < 0) throw new Error("fórmula sin cerrar: " + h.slice(i, i + 60)); r += h.slice(i, j + d.length) + (h[j + d.length] === "$" ? " " : ""); i = j + d.length; } return r; }
-K.tipos = function(a, T, o){ var A = window.TEMA.apartados[a - 1], E = A.ejercicios, C = A.clase || [], N = [], D = [];
-  A.fichas = sen(T.map(function(t){ return [t[0], junto(t[1]), t[2], t[3]]; })).map(function(t){ D.push(t[3].split(" ").map(function(r){ var i = +r.slice(1) - 1, x = r[0] === "e" ? E[i] : C[i] && {t: "", en: C[i][0], p: C[i][1], g: C[i][2]}; if(!x) throw new Error(A.t + ": no existe " + r); x.r = r; N.push(x); return N.length; })); return {t: t[0], h: t[1], g: t[2] || undefined}; });
-  var hay = N.map(function(x){ return x.r; }); E.forEach(function(_, i){ if(hay.indexOf("e" + (i + 1)) < 0) (window.FALTAN = window.FALTAN || []).push(A.t + " e" + (i + 1)); }); C.forEach(function(_, i){ if(hay.indexOf("c" + (i + 1)) < 0) (window.FALTAN = window.FALTAN || []).push(A.t + " c" + (i + 1)); });
-  A.ejercicios = N; A.detras = D; A.tipos = true; A.ojo = sen(o || {}); if(!/^4eso/.test(window.TEMA.pagina)) A.clase = []; };
+K.tipos = function(a, T, o){ var A = window.TEMA.apartados[a - 1], E = A.ejercicios, N = [], D = [], u = {};
+  /* detrás de cada ficha, los que se explican: los e de datos.js y los nuevos (quinto dato: [[título, enunciado, pasos, gráfica], …]). Los c son los 8 de clase, para hacerlos ellos al final */
+  A.fichas = sen(T.map(function(t){ return [t[0], junto(t[1]), t[2]]; })).map(function(t, k){ var d = []; (T[k][3] || "").split(" ").forEach(function(r){ if(r[0] !== "e") return; var x = E[+r.slice(1) - 1]; if(!x) throw new Error(A.t + ": no existe " + r); u[r] = 1; N.push(x); d.push(N.length); });
+    sen(T[k][4] || []).forEach(function(x){ N.push({t: x[0], en: x[1], p: x[2], g: x[3]}); d.push(N.length); }); D.push(d); if(!d.length) (window.FALTAN = window.FALTAN || []).push(A.t + ": " + t[0]); return {t: t[0], h: t[1], g: t[2] || undefined}; });
+  E.forEach(function(_, i){ if(!u["e" + (i + 1)]) (window.FALTAN = window.FALTAN || []).push(A.t + " e" + (i + 1)); });
+  A.ejercicios = N; A.detras = D; A.tipos = true; A.ojo = sen(o || {}); };
 window.L = L;
 /* \\sen y \\tg se escriben en español en todo el tema, y la prima de f' se separa un poco de la letra de boli */
 function sen(x){ if(typeof x === "string") return x.replace(/\\(sen|tg|arctg|arcsen)(?![a-z])/g, "\\operatorname{$1}").replace(/\$\$?[^$]+\$\$?/g, function(t){ return t.replace(/([a-zA-Z])'/g, "$1\\kern.14em{}'"); }); if(Array.isArray(x)) return x.map(sen); if(x && typeof x === "object"){ var r = {}; for(var k in x) r[k] = sen(x[k]); return r; } return x; }
