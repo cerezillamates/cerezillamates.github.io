@@ -1,0 +1,23 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+B(1,R`Resuelve: $\;6x - 4 = 2x + 12$`,["$$4x = 16$$$$x = 4$$"],"Primer grado",4,"","Las $x$ a un lado.");
+B(1,R`Resuelve: $\;5(x - 2) = 3x - 4$`,["$$5x - 10 = 3x - 4$$$$2x = 6$$$$x = 3$$"],"Con paréntesis",3,"","Quita el paréntesis.");
+B(1,R`Resuelve: $\;\dfrac{x}{2} - \dfrac{x}{6} = 5$`,["mcm: 6.$$3x - x = 30$$$$x = 15$$"],"Con denominadores",15,"","Multiplica todo por 6.");
+B(1,R`Al multiplicar $\dfrac{x + 1}{3} - 2 = \dfrac{x}{2}$ por 6 sale…`,["El 2 también se multiplica por 6."],"Con denominadores",["$2(x + 1) - 12 = 3x$","$2(x + 1) - 2 = 3x$","$2x + 1 - 12 = 3x$"],"","Todos los términos por 6.");
+B(1,"La ecuación $2x + 3 = 2x - 1$…",["$$0 = -4$$Es imposible."],"¿Cuántas soluciones?",["no tiene solución","tiene infinitas","tiene una, $x = 0$"],"","¿Qué queda al quitar las $x$?");
+B(2,"¿Cuál es la solución mayor de $x^2 - 9x + 20 = 0$?",[L.ec2(1,-9,20)],"Completa",5,"","Usa la fórmula.");
+B(2,"¿Cuál es la solución positiva de $4x^2 - 36 = 0$?",[R`$$x^2 = 9 \qquad x = \pm 3$$`],"Incompleta",3,"","Despeja $x^2$.");
+B(2,"Las soluciones de $x^2 - 6x = 0$ son…",["$$x(x - 6) = 0$$"],"Incompleta",["$0$ y $6$","solo $6$","$6$ y $-6$"],"","Factor común.");
+B(2,"¿Cuántas soluciones tiene $x^2 + x + 3 = 0$?",["$$1 - 12 = -11$$La raíz de un negativo no existe: <b>0</b>."],"¿Cuántas?",0,"","Mira lo de dentro de la raíz.");
+B(2,"Las soluciones de $(x - 2)(x + 7) = 0$ son…",["Cada factor, igual a 0."],"Producto",["$2$ y $-7$","$-2$ y $7$","$2$ y $7$"],"","¿Qué anula cada paréntesis?");
+B(3,"El triple de un número menos 7 es 20. ¿Qué número es?",["$$3x - 7 = 20$$$$x = 9$$"],"Problema",9,"","$3x - 7$");
+B(3,"Dos hermanos se llevan 6 años y sus edades suman 30. ¿Cuántos años tiene el menor?",["$$x + x + 6 = 30$$$$x = 12$$"],"Edades",12,"años","El mayor tiene $x + 6$.");
+B(3,"«La mitad de un número más su doble» se escribe…",["La mitad, entre 2; el doble, por 2."],"Traducir",[R`$\dfrac{x}{2} + 2x$`,R`$\dfrac{x + 2x}{2}$`,R`$\dfrac{x}{2} + x^2$`],"","Los dos hablan del mismo número.");
+B(3,"Un rectángulo mide 4 m más de largo que de ancho y tiene 60 m² de área. ¿Cuántos metros mide el ancho?",["$$x(x + 4) = 60$$$$x^2 + 4x - 60 = 0$$$$x = 6$$"],"Área",6,"m","$x$ por $x + 4$.");
+B(3,"Un número positivo por su siguiente es 56. ¿Qué número es?",["$$x(x + 1) = 56$$$$x^2 + x - 56 = 0$$$$x = 7$$"],"Problema",7,"","$x$ por $x + 1$.");
+B(4,"La solución de $-3x < 12$ es…",["Divido por −3: el signo se da la vuelta."],"Resolver",["$x > -4$","$x < -4$","$x > 4$"],"","¿Divides por un negativo?");
+B(4,R`La solución de $4x + 1 \le 13$ es…`,["$$4x \\le 12$$$$x \\le 3$$"],"Intervalo",[R`$(-\infty, 3]$`,R`$(-\infty, 3)$`,R`$[3, +\infty)$`],"","El 3 entra.");
+B(4,R`¿Cuál es el menor número entero que cumple $2x > 7$?`,["$$x > 3,5$$El <b>4</b>."],"Enteros",4,"","Mayor que 3,5.");
+B(4,R`La solución de $x > 1$ y $x \le 6$, a la vez, es…`,["Lo que cumple las dos."],"Sistema",["$(1, 6]$","$[1, 6)$",R`$(1, +\infty)$`],"","El 1 no entra y el 6 sí.");
+B(4,"Tengo 50 €. Una entrada cuesta 14 € y cada viaje, 3 €. ¿Cuántos viajes puedo hacer como mucho?",["$$14 + 3x \\le 50$$$$x \\le 12$$"],"Problema",12,"viajes","Lo que te queda, entre 3.");
+})();
