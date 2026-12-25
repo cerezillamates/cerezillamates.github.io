@@ -3,7 +3,8 @@
    pasaHoja({hoja, papel, hay, ir, libre, fuera}):
      hoja   el elemento con las anillas · papel  el que lleva lo escrito (se copia para la hoja que se mueve)
      hay(d) ¿hay ficha a ese lado? (d = 1 o −1) · ir(d) la pinta y devuelve la función que lo deshace
-     fuera(d) dirección del apartado de al lado, o "" · libre() falso mientras se escribe en la pizarra */
+     fuera(d) dirección del apartado de al lado, o "" · libre() falso mientras se escribe en la pizarra
+     hecho() se llama cuando la hoja ha quedado pasada (no si se suelta y vuelve a su sitio) */
 window.pasaHoja = function(o){
   var hoja = o.hoja, W = 1, g = null, quieto = window.matchMedia("(prefers-reduced-motion:reduce)");
   var esq = document.createElement("button"); esq.type = "button"; esq.className = "m-esquina"; esq.setAttribute("aria-label", "Pasar la hoja"); hoja.appendChild(esq);
@@ -27,10 +28,10 @@ window.pasaHoja = function(o){
   function limpia(){ [].forEach.call(hoja.querySelectorAll(".m-suelta"), function(x){ x.remove(); }); hoja.classList.remove("m-tapada", "m-vacia"); g = null; }
   function acaba(pasa){ if(!g || g.fin) return; g.fin = true;
     var k = g, desde = k.a, hasta = (k.d > 0) === pasa ? 1 : 0, t0 = 0, T = Math.max(140, 380 * Math.abs(hasta - desde));
-    function fin(){ if(pasa && k.q === 2){ location.href = o.fuera(k.d); return; } if(!pasa && k.deshaz) k.deshaz(); limpia(); }
+    function fin(){ if(pasa && k.q === 2){ location.href = o.fuera(k.d); return; } if(!pasa && k.deshaz) k.deshaz(); limpia(); if(pasa && o.hecho) o.hecho(); }
     requestAnimationFrame(function paso(t){ if(!t0) t0 = t; var x = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - x, 2.4); k.a = desde + (hasta - desde) * e; pon(); if(x < 1) requestAnimationFrame(paso); else fin(); }); }
   function pasa(d){ if(g || !o.libre()) return false; var q = puede(d); if(!q) return false;
-    if(quieto.matches){ if(q === 2) location.href = o.fuera(d); else o.ir(d); return true; }
+    if(quieto.matches){ if(q === 2) location.href = o.fuera(d); else { o.ir(d); if(o.hecho) o.hecho(); } return true; }
     empieza(d); acaba(true); return true; }
   function mueve(dx){ g.a = g.d > 0 ? -dx / W : 1 - dx / W; pon(); }
   /* lo que no se puede arrastrar: laboratorios, controles y lo que se desplaza de lado */

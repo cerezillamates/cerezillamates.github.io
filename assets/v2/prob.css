@@ -57,3 +57,5 @@ html.profe .pp-cerrado{display:none}
 .gp-ent input{width:4.6em;font:inherit;padding:6px;border:1px solid var(--linea,#d9dee8);border-radius:4px;text-align:center}
 .gp-ent>p{text-align:center;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .gp-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17em,100%),1fr));gap:0 14px}
+/* oración solución: cierra el problema, a todo el ancho */
+.mano .r>p.os{grid-column:1/-1;margin-top:.5rem}

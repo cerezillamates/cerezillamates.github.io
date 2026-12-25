@@ -193,8 +193,8 @@ function pinta(){
   reparte(0); pinCrono(); alto(); piz.cambia(clave(u)); document.title = (A.bateria ? A.t : u.d.t) + " · " + D.tema + " · " + D.curso;
 }
 /* lo escrito, repartido en hojas (pasa-hoja.js): nunca se baja */
-var H = {n: 1, i: 0}, vigila = vigilaHojas(function(){ return el(".tc-rollo .m-flujo"); }, function(){ reparte(H.i); });
-function reparte(i){ var f = el(".tc-rollo .m-flujo"), R = el(".tc-rollo"); if(!f){ H = {n: 1, i: 0}; return; } alto(); vigila(); H = S && TODO[S.n].tipo !== "j" ? creceHoja(f) : reparteHojas(f); H.pon(i); R.classList.toggle("m-sigue", H.i < H.n - 1); if(hojas) hojas.esquina(); asomaSeparador(); }
+var H = {n: 1, i: 0}, vigila = vigilaHojas(function(){ return el(".tc-rollo .m-flujo"); }, function(){ reparte(); }), META = 0;
+function reparte(i){ if(i !== undefined) META = i; var f = el(".tc-rollo .m-flujo"), R = el(".tc-rollo"); if(!f){ H = {n: 1, i: 0}; return; } alto(); vigila(); H = S && TODO[S.n].tipo !== "j" ? creceHoja(f) : reparteHojas(f); H.pon(META); R.classList.toggle("m-sigue", H.i < H.n - 1); if(hojas) hojas.esquina(); asomaSeparador(); }
 /* los separadores: las fichas del apartado y, al final, los ejercicios de clase */
 function separadores(u, A){
   el(".m-seps").innerHTML = TODO.filter(function(v){ return v.a === u.a && v.tipo !== "r"; }).map(function(v){
@@ -202,13 +202,15 @@ function separadores(u, A){
 }
 /* pasar la hoja: de ficha a ficha; los ejercicios de una ficha están detrás de ella */
 function vecina(d){ if(!S) return -1; var n = S.n - (TODO[S.n].tipo === "r" ? 1 : 0) + d; while(TODO[n] && TODO[n].tipo === "r") n += d; return !TODO[n] || vetada(n) ? -1 : n; }
-function pon(n){ S = {n: n, vuelve: false}; history.replaceState(null, "", "#" + clave(TODO[n])); pinta(); }
+function pon(n){ S = {n: n, vuelve: false}; pinta(); }
+/* volver atrás (atras.js): se apuntan la ficha y la hoja, y al volver se enseñan las mismas */
+function anota(){ if(!S) return; META = H.i; ATRAS.anota("#" + clave(TODO[S.n]), {h: H.i}, D.tema); }
 function alto(){ var R = el(".tc-rollo"); if(R) R.style.setProperty("--rh", Math.max(280, R.clientHeight - 36) + "px"); }
-window.addEventListener("resize", function(){ alto(); reparte(H.i); });
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ reparte(H.i); });
+window.addEventListener("resize", function(){ alto(); reparte(); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ reparte(); });
 /* ¿la gráfica es parte del enunciado o solo de la solución? */
 function seVe(g){ return typeof g === "string" || Array.isArray(g) || (g.e || []).some(function(e){ var o = e[e.length - 1]; return !(o && typeof o === "object" && !Array.isArray(o) && o.k); }); }
-function ve(d){ var u = TODO[S.n + d]; if(u && !vetada(S.n + d)){ VUELVE = d < 0 && TODO[S.n].tipo === "r"; location.replace("#" + clave(u)); } }   /* pasar de pantalla no llena el historial: la flecha atrás del navegador vuelve al índice */
+function ve(d){ var u = TODO[S.n + d]; if(u && !vetada(S.n + d)){ VUELVE = d < 0 && TODO[S.n].tipo === "r"; location.hash = clave(u); } }
 var VUELVE = false;   /* se vuelve del reverso a la ficha: gira */
 
 /* ---------- portada del tema y todas las fichas ---------- */
@@ -229,6 +231,7 @@ function repaso(){
   reparte(0);
 }
 var hojas = null;
+if("scrollRestoration" in history) history.scrollRestoration = "manual";   /* la hoja la pone ruta() */
 var espera = 0;   /* el modo profesora se comprueba un instante después de cargar */
 function ruta(){
   var h = location.hash.slice(1), m = /^(\d+)-(ficha|detras|clase|actividades|ejercicio|corregir|tarea)-(\d+)$/.exec(h);
@@ -242,7 +245,7 @@ function ruta(){
     if(A && m[2] === "tarea" && A.tareas && A.tareas[i]){ m[2] = "ejercicio"; i = A.tareas[i] - 1; }
     if(A && m[2] === "ejercicio") A.fichas.forEach(function(_, k){ var j = detras(A, k).indexOf(i + 1); if(j >= 0){ q = {a: a, tipo: "r", i: k}; pinchado = j; } });
     var n = A ? donde(q) : -1; if(n >= 0 && vetada(n)){ if(!espera){ espera = 1; setTimeout(ruta, 500); } return portada(); }
-    if(n >= 0){ S = {n: n, vuelve: VUELVE}; VUELVE = false; document.body.classList.add("sin-indice"); el('[data-h="indice"]').setAttribute("aria-expanded", "false"); el(".m-mas").open = false; pinta(); if(pinchado >= 0 && lista(TODO[n])[pinchado]) abre(pinchado); return; } }
+    if(n >= 0){ S = {n: n, vuelve: VUELVE}; VUELVE = false; document.body.classList.add("sin-indice"); el('[data-h="indice"]').setAttribute("aria-expanded", "false"); el(".m-mas").open = false; var s = ATRAS.sitio(); pinta(); if(s) reparte(s.h); anota(); if(s) META = s.h; if(pinchado >= 0 && !s && lista(TODO[n])[pinchado]) abre(pinchado); return; } }
   portada();
 }
 
@@ -298,7 +301,7 @@ var piz = (function(){
 
 function entera(){ var d = document, e = d.documentElement; if(d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { var f = e.requestFullscreen || e.webkitRequestFullscreen; if(f) f.call(e); } }
 var HACE = { indice: function(b){ if(document.body.classList.contains("v-cuatro")){ document.body.classList.toggle("con-indice"); document.body.classList.remove("sin-indice"); return; } var no = document.body.classList.toggle("sin-indice"); b.setAttribute("aria-expanded", !no); }, menos: function(){ letra = Math.max(.7, Math.round((letra - .1) * 10) / 10); letraPon(); }, mas: function(){ letra = Math.min(2, Math.round((letra + .1) * 10) / 10); letraPon(); },
-  entera: entera, pizarra: function(){ piz.alterna(); }, ant: function(){ ve(-1); }, sig: function(){ ve(1); }, crono: crono, tmas: function(){ cronoMas(1); }, tmenos: function(){ cronoMas(-1); }, imprime: function(){ window.print(); }, rev: function(){ var r = TODO[S.n].tipo === "r"; S = {n: S.n + (r ? -1 : 1), vuelve: r}; history.replaceState(null, "", "#" + clave(TODO[S.n])); pinta(); } };
+  entera: entera, pizarra: function(){ piz.alterna(); }, ant: function(){ ve(-1); }, sig: function(){ ve(1); }, crono: crono, tmas: function(){ cronoMas(1); }, tmenos: function(){ cronoMas(-1); }, imprime: function(){ window.print(); }, rev: function(){ var r = TODO[S.n].tipo === "r"; S = {n: S.n + (r ? -1 : 1), vuelve: r}; pinta(); anota(); } };
 armazon(); letraPon();
 document.addEventListener("click", function(ev){ var x = ev.target.closest("[data-e]"); if(x) return abre(+x.dataset.e); var b = ev.target.closest("button"); if(!b) return; if(b.dataset.h && HACE[b.dataset.h]) HACE[b.dataset.h](b); else if(b.dataset.z) piz.pulsa(b.dataset.z); });
 document.addEventListener("fullscreenchange", function(){ var on = !!document.fullscreenElement; el('[data-h="entera"]').textContent = on ? "Salir" : "Pantalla completa";  });
@@ -309,7 +312,7 @@ document.addEventListener("keydown", function(ev){ if(!S || TEMA.pizarra.abierta
   if(ev.key === " "){ ev.preventDefault(); hojas.pasa(1); } else if(ev.key === "p" || ev.key === "P") piz.alterna(); });
 window.addEventListener("hashchange", ruta); ruta();
 hojas = pasaHoja({hoja: el(".m-hoja"), papel: function(){ return el(".tc-rollo"); }, hay: function(d){ var j = H.i + d; return j >= 0 && j < H.n || vecina(d) >= 0; }, fuera: function(){ return ""; },
-  ir: function(d){ var n = S && S.n, j = H.i, k = j + d; if(k >= 0 && k < H.n){ reparte(k); return function(){ reparte(j); }; } pon(vecina(d)); if(d < 0) reparte(999); return function(){ pon(n); reparte(j); }; }, libre: function(){ return !piz.abierta() && !TEMA.pizarra.abierta; }});
+  ir: function(d){ var n = S && S.n, j = H.i, k = j + d; if(k >= 0 && k < H.n){ reparte(k); return function(){ reparte(j); }; } pon(vecina(d)); if(d < 0) reparte(999); return function(){ pon(n); reparte(j); }; }, hecho: anota, libre: function(){ return !piz.abierta() && !TEMA.pizarra.abierta; }});
 document.addEventListener("click", function(ev){ var m = el(".m-mas"); if(m.open && !ev.target.closest("summary")) m.open = false; });
 window.TC = {todo: TODO, clave: clave};
 })();

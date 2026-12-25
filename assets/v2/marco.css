@@ -225,3 +225,5 @@ body.marco .cm-dec>.m-salto{grid-column:1/-1}
 body.marco .pl-hoja>p{margin:0 0 .5em}
 body.marco .pl-trampas{padding-left:1.5em}body.marco .pl-trampas li{margin:0 0 .35em}
 @media (min-width:900px){body.marco .pl-trampas.dos{columns:2;column-gap:40px}body.marco .pl-trampas.dos li{break-inside:avoid}}
+/* el signo de k/0, escrito en la hoja y no en una caja */
+body.marco .sk{background:none;border:0;padding:0}

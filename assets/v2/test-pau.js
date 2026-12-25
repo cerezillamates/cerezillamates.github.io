@@ -68,7 +68,7 @@ if(basicos.length){
 }
 /* una fila con las tarjetas de la página, para ir directo a cada una */
 { const teo = document.getElementById("teoria"), ts = $$(".tarjeta-tipo[id]", teo || document);
-  if(teo && ts.length > 1){ const nav = document.createElement("nav"); nav.className = "tarjetas-nav"; nav.setAttribute("aria-label", "Tarjetas de esta página");
+  if(teo && ts.length > (document.body.classList.contains("marco") ? 0 : 1)){ const nav = document.createElement("nav"); nav.className = "tarjetas-nav"; nav.setAttribute("aria-label", "Tarjetas de esta página");
     /* data-con: la tarjeta va dentro del subapartado de otra (una sola ficha arriba; se pasa con las flechas) */
     nav.innerHTML = ts.map(t => { if(t.dataset.con) return ""; if(t.dataset.nav) return `<a href="#${t.id}">${esc(t.dataset.nav)}</a>`; const h = t.querySelector("h3"); if(!h) return ""; const c = h.cloneNode(true); c.querySelectorAll(".katex-mathml").forEach(x => x.remove());
       const n = c.textContent.trim(), k = h.querySelector(".katex") && n.indexOf(":"); return `<a href="#${t.id}">${k > 0 ? n.slice(0, k) : n}</a>`; }).join("");
@@ -142,7 +142,7 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
   const botonVista = txt => { const b = document.createElement("button"); b.type = "button"; b.className = "vista-boton"; b.textContent = txt;
     b.addEventListener("click", () => { try { localStorage.setItem("mates:vista", seguido ? "fichas" : "seguido"); } catch(err) {} location.reload(); }); return b; };
   if(nav && grupos.length > 1 && seguido) nav.append(botonVista("Ver en fichas"));
-  if(nav && grupos.length > 1 && !seguido){
+  if(nav && grupos.length > (document.body.classList.contains("marco") ? 0 : 1) && !seguido){
     document.body.classList.add("por-pantallas");
     { const bar = document.querySelector("header.barra"), fija = () => { if(bar) document.documentElement.style.setProperty("--alto-barra", bar.getBoundingClientRect().height + "px"); }; fija(); window.addEventListener("resize", fija); }
     grupos.forEach(g => { if(g.t.tagName === "DETAILS" && !nav.querySelector(`a[href="#${g.t.id}"]`)) nav.insertAdjacentHTML("beforeend", `<a href="#${g.t.id}">${esc(nomG(g))}</a>`); });
@@ -202,17 +202,17 @@ if(!window.PAU_GENERANDO){ const teo = document.getElementById("teoria"), nav = 
       return PAGS.findIndex(P => P.g.els.some(dentro)); };
     const desdeHash = () => { const id = decodeURIComponent(location.hash.slice(1)), i = deId(id); if(i >= 0){ muestra(i, false); const el = document.getElementById(id); if(el !== PAGS[i].g.t) requestAnimationFrame(() => el.scrollIntoView()); else coloca(PAGS[i]); } };
     nav.addEventListener("click", ev => { const a = ev.target.closest("a[href^='#']"); if(!a) return; const id = a.getAttribute("href").slice(1), i = PAGS.findIndex(P => P.g.t.id === id); if(i < 0) return;
-      ev.preventDefault(); history.replaceState(null, "", "#" + id); muestra(i, true); });
+      ev.preventDefault(); if(!MARCO) history.replaceState(null, "", "#" + id); muestra(i, true); });
     document.addEventListener("click", ev => { const b = ev.target.closest(".pantalla-pie button[data-p]"); if(!b) return; const i = +b.dataset.p, P = PAGS[i];
       history.replaceState(null, "", "#" + P.g.t.id); muestra(i, true); });
     window.addEventListener("hashchange", desdeHash);
     /* pasar las fichas: flechas del teclado y deslizar el dedo */
-    const pasa = d => { const i = act + d; if(i < 0 || i >= PAGS.length) return false; history.replaceState(null, "", "#" + PAGS[i].g.t.id); muestra(i, true); return true; };
+    const pasa = d => { const i = act + d; if(i < 0 || i >= PAGS.length) return false; if(!MARCO) history.replaceState(null, "", "#" + PAGS[i].g.t.id); muestra(i, true); return true; };
     document.addEventListener("keydown", ev => { if(MARCO) return; if(ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || document.body.classList.contains("pizarra")) return;
       if(ev.target.closest && ev.target.closest("input, textarea, select, [contenteditable], dialog, .lab, canvas")) return; if(document.querySelector("dialog[open]")) return;
       if(ev.key === "ArrowRight" && pasa(1)) ev.preventDefault(); if(ev.key === "ArrowLeft" && pasa(-1)) ev.preventDefault(); });
     /* en la carpeta de papel las hojas las pasa pasa-hoja.js */
-    if(MARCO) window.FICHAS = {hay: d => !!PAGS[act + d], ir: d => { const n = act; pasa(d); return () => pasa(n - act); }, libre: () => !document.body.classList.contains("pizarra") && !(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta)};
+    if(MARCO) window.FICHAS = {hay: d => !!PAGS[act + d], ir: d => { const n = act; pasa(d); return () => pasa(n - act); }, ve: id => muestra(id === "fin" ? PAGS.length - 1 : Math.max(0, deId(id)), false), libre: () => !document.body.classList.contains("pizarra") && !(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta)};
     let tx = null, ty = 0;
     teo.addEventListener("touchstart", ev => { if(MARCO || ev.touches.length !== 1 || ev.target.closest(".lab, canvas, svg, .desliza, input, .dgrid")) { tx = null; return; } tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; }, {passive: true});
     teo.addEventListener("touchend", ev => { if(tx === null) return; const t = ev.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
@@ -751,6 +751,7 @@ function monta(){
   /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
   function corredor(caja, alSalir){
     let cola = [], i = 0, nombre = "", piz = false, lienzo = null;
+    const sal = () => { pizarraFuera(); cola = []; alSalir(); };
     function pizarraFuera(){
       piz = false; if(lienzo){ lienzo.para(); lienzo = null; }
       caja.classList.remove("tpau-pizarra"); document.documentElement.classList.remove("con-pizarra-pau");
@@ -943,7 +944,7 @@ function monta(){
       else if(acc === "bien") marca(true);
       else if(acc === "mal") marca(false);
       else if(acc === "repetir"){ cola = cola.filter(esMal); i = 0; pinta(); arriba(caja); }
-      else if(acc === "salir"){ pizarraFuera(); cola = []; alSalir(); arriba(caja); }
+      else if(acc === "salir"){ sal(); arriba(caja); ATRAS.quita(); }
     });
     caja.addEventListener("click", ev => {
       const c = ev.target.closest(".piz-color, .piz-goma"); if(!c || !lienzo) return;
@@ -953,13 +954,13 @@ function monta(){
     document.addEventListener("keydown", ev => {
       if(!piz || ev.target.closest && ev.target.closest("input, textarea")) return;
       if((ev.ctrlKey || ev.metaKey) && ev.key === "z" && lienzo){ ev.preventDefault(); lienzo.deshaz(); return; }
-      if(ev.key === "Escape" && !document.fullscreenElement){ pizarraFuera(); cola = []; alSalir(); }
+      if(ev.key === "Escape" && !document.fullscreenElement){ sal(); ATRAS.quita(); }
       else if(ev.key === "ArrowRight" || ev.key === "PageDown"){ ev.preventDefault(); i++; pinta(); }
       else if((ev.key === "ArrowLeft" || ev.key === "PageUp") && i){ ev.preventDefault(); i--; pinta(); }
     });
     document.addEventListener("fullscreenchange", () => { if(piz && !document.fullscreenElement && lienzo) lienzo.ajusta(); });
     return { empieza(xs, desde, nom, conPizarra){ cola = xs; i = desde || 0; nombre = nom || "";
-      if(conPizarra && !piz){ piz = true; caja.classList.add("tpau-pizarra"); document.documentElement.classList.add("con-pizarra-pau");
+      if(conPizarra && !piz){ piz = true; ATRAS.capa(sal); caja.classList.add("tpau-pizarra"); document.documentElement.classList.add("con-pizarra-pau");
         if(caja.requestFullscreen) caja.requestFullscreen().catch(() => {}); }
       else if(!conPizarra && piz) pizarraFuera();
       if(piz){ pinta(); return; }
