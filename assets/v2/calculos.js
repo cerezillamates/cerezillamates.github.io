@@ -120,7 +120,7 @@ K.barras = function(B){ var h = 84, W = 700, s = ""; B.forEach(function(b, i){ v
   return svg(W, B.length * h + 4, s, "Fracciones dibujadas en barras: " + B.map(function(b){ return b[2] || b[0] + "/" + b[1]; }).join(", ")); };
 /* recta numérica de a hasta b con cada unidad partida en d trozos; M = [[valor, etiqueta]] */
 K.recta = function(a, b, d, M){ var W = 760, x0 = 34, u = (W - 68) / (b - a), s = '<line class="tc-eje" x1="8" x2="752" y1="86" y2="86"/>', i; function X(v){ return x0 + (v - a) * u; }
-  for(i = 0; i <= (b - a) * d + .01; i++){ var v = a + i / d, en = i % d === 0; s += '<line class="tc-eje" x1="' + X(v) + '" x2="' + X(v) + '" y1="' + (en ? 74 : 80) + '" y2="' + (en ? 98 : 92) + '"/>'; if(en) s += txt(X(v), 126, String(v).replace("-", "−"), "middle", "", 24); }
+  for(i = 0; i <= (b - a) * d + .01; i++){ var v = a + i / d, en = i % d === 0; s += '<line class="tc-eje" x1="' + X(v) + '" x2="' + X(v) + '" y1="' + (en ? 74 : 80) + '" y2="' + (en ? 98 : 92) + '"/>'; if(en && !(b - a > 14 && v % 2)) s += txt(X(v), 126, String(v).replace("-", "−"), "middle", "", 24).replace('class="tc-b"', b - a > 8 && v % 2 ? 'class="tc-b im"' : 'class="tc-b"'); }
   (M || []).forEach(function(m, k){ s += '<circle cx="' + X(m[0]) + '" cy="86" r="8" fill="' + COL[k % 4] + '"/>' + frS(X(m[0]), 32, m[1], COL[k % 4]); });
   return svg(W, 140, s, "Recta numérica con " + (M || []).map(function(m){ return m[1]; }).join(", ")); };
 /* cuadrado de n por n */

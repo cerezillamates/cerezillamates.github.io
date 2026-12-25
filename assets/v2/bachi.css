@@ -1,15 +1,7 @@
 /* Añadidos de 4.º ESO y 1.º Bachillerato (sobre tema-clase.css y eso-fichas.css) */
-.tc-figura{max-height:min(var(--rh,60vh),360px)}.tc-detras .tc-figura{max-height:10.5em}.pzc-graf .tc-figura{max-height:34vh}
-.pzc-pasos .tc-figura{display:block;width:min(100%,360px);max-height:none}
 .katex svg{max-width:none}
-.tc-cuatro .tc-figura[aria-label^="Ejes"] text[font-size="16"],.tc-detras .tc-figura[aria-label^="Ejes"] text[font-size="16"]{font-size:24px}
-/* la prima de m′ y f′(x), legible con la letra de boli */
-@font-face{font-family:"Prima";src:url(../katex/fonts/KaTeX_Main-Regular.woff2) format("woff2");unicode-range:U+2032}
-body.tc.tc,body.btt.btt{--boli:"Prima","Caveat","Kalam",KaTeX_Main,"Segoe Print",cursive}
 @media (max-width:480px){.tc-texto .katex:has(.arraycolsep){font-size:.84em}}
-.tc-enun .tc-tabla{display:block;width:fit-content;max-width:100%}
 /* cada fórmula mide lo suyo: si no, una larga hace encoger a las cortas de su mismo cuadro */
-.tc-rollo .tc-formula>.katex-display{width:fit-content}
 /* ---------- formato de 2.º de Bachillerato (K.fl, K.co, K.ra) ---------- */
 .b-fl{margin:0 0 .5em;text-align:center}.b-fl .cm-fila{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center}
 .b-fl .cm-n{flex:0 1 auto;max-width:none;background:none;border:0;padding:0 .3em;text-align:center;line-height:1.3}

@@ -56,4 +56,4 @@ K.tema("1.º ESO", "1eso.html", "Potencias y raíces", "Qué es una potencia, c�
  ["Se colocan 225 sillas formando un cuadrado. ¿Cuántas sillas hay en cada fila?", ["Busco el número que al cuadrado da 225.$$\\sqrt{225} = 15$$Hay <b>15 sillas</b> en cada fila."]]]}
 ]);
 })();
-window.TEMA.num = 3;   /* número del tema en el curso */
+window.TEMA.num = 5;   /* número del tema en el curso */

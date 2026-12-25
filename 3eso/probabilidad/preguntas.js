@@ -1,0 +1,25 @@
+/* Batería de 20 para el examen */
+(function(){
+var B = K.bat, f = (a, b) => `$${K.fr(a,b)}$`;
+var T = TABLA([["","Fútbol","Tenis","Total"],["Chicas",15,10,25],["Chicos",20,5,25],["Total",35,15,50]]);
+B(1,"Se lanza un dado. $A = \\{2, 4, 6\\}$ y $B = \\{4, 5, 6\\}$. ¿Cuál es $A \\cap B$?",["Los que están en los dos: $\\{4, 6\\}$."],"Intersección",["$\\{4, 6\\}$","$\\{2, 4, 5, 6\\}$","$\\{2, 5\\}$"],"","La intersección es lo común.");
+B(1,"Con los mismos sucesos, $A = \\{2, 4, 6\\}$ y $B = \\{4, 5, 6\\}$, ¿cuál es $\\overline{A \\cup B}$?",["$$A \\cup B = \\{2, 4, 5, 6\\}$$","Lo que falta hasta $E$: $\\{1, 3\\}$."],"Contrario",["$\\{1, 3\\}$","$\\{1, 2, 3, 5\\}$","$\\{4, 6\\}$"],"","Haz la unión y toma lo que falta.");
+B(1,"Al sacar una carta de una baraja española, ¿qué sucesos son incompatibles?",["Una carta no puede ser de dos palos."],"Incompatibles",["«Oros» y «bastos»","«Oros» y «as»","«Figura» y «rey»"],"","No pueden ocurrir a la vez.");
+B(1,"De 40 personas, 22 beben café, 15 té y 7 las dos cosas. ¿Cuántas no beben ninguna?",["$$22 + 15 - 7 = 30$$$$40 - 30 = 10$$"],"Contar",10,"personas","Resta las que has contado dos veces.");
+B(2,"Se elige al azar un número del 1 al 20. ¿Qué probabilidad hay de que sea múltiplo de 3 o de 5?",["Múltiplos de 3: 6. De 5: 4. De 15: 1.$$P = \\dfrac{6 + 4 - 1}{20} = \\dfrac{9}{20}$$"],"Unión",[f(9,20),f(1,2),f(11,20)],"","El 15 está en los dos.");
+B(2,"$P(A) = 0,7$, $P(B) = 0,25$ y $P(A \\cap B) = 0,1$. ¿Cuánto vale $P(A \\cup B)$?",["$$0,7 + 0,25 - 0,1 = 0,85$$"],"Unión",.85,"","Suma y resta la intersección.");
+B(2,"$P(A) = 0,55$. ¿Cuánto vale $P(\\overline{A})$?",["$$1 - 0,55 = 0,45$$"],"Contrario",.45,"","Suman 1.");
+B(2,"Se lanzan dos dados. ¿Qué probabilidad hay de que la suma sea 8?",["2+6, 3+5, 4+4, 5+3 y 6+2.$$P = \\dfrac{5}{36}$$"],"Laplace",[f(5,36),f(1,6),f(1,12)],"","Cuenta las casillas de la tabla.");
+B(2,"En una ruleta, $P(\\text{rojo}) = 0,5$ y $P(\\text{azul}) = 0,3$. El resto es verde. ¿Cuánto vale $P(\\text{verde})$?",["$$1 - 0,5 - 0,3 = 0,2$$"],"Suman 1",.2,"","Las tres suman 1.");
+B(2,"En una urna, $P(A) = 0,4$, $P(B) = 0,5$ y $P(A \\cup B) = 0,9$. ¿Cómo son $A$ y $B$?",["$$P(A \\cap B) = 0,4 + 0,5 - 0,9 = 0$$No tienen ningún resultado en común: son <b>incompatibles</b>. No son contrarios, porque $0,4 + 0,5$ no es 1."],"Incompatibles",["Incompatibles","Compatibles","Contrarios"],"","Calcula la intersección.");
+B(3,"Una urna tiene 4 bolas blancas y 6 negras. Se sacan dos sin devolución. ¿Qué probabilidad hay de que las dos sean blancas?",["$$\\dfrac{4}{10} \\cdot \\dfrac{3}{9} = \\dfrac{12}{90} = \\dfrac{2}{15}$$"],"Sin devolución",[f(2,15),f(4,25),f(7,19)],"","En la segunda queda una blanca menos y una bola menos.");
+B(3,"La misma urna, 4 blancas y 6 negras, con devolución. ¿Qué probabilidad hay de sacar una de cada color?",["$$\\dfrac{4}{10} \\cdot \\dfrac{6}{10} + \\dfrac{6}{10} \\cdot \\dfrac{4}{10} = \\dfrac{48}{100} = \\dfrac{12}{25}$$"],"Con devolución",[f(12,25),f(6,25),f(8,15)],"","Hay dos caminos: BN y NB.");
+B(3,"Un arquero acierta el 80 % de las veces y los tiros son independientes. ¿Qué probabilidad hay de que acierte los dos tiros?",["$$0,8 \\cdot 0,8 = 0,64$$"],"Independientes",.64,"","Multiplica.");
+B(3,"El mismo arquero (acierta el 80 %) tira dos veces. ¿Qué probabilidad hay de que acierte al menos uno?",["Fallar los dos: $0,2 \\cdot 0,2 = 0,04$.$$1 - 0,04 = 0,96$$"],"Al menos uno",.96,"","Usa el contrario.");
+B(3,"Se lanza una moneda tres veces. ¿Qué probabilidad hay de que salga exactamente una cara?",["CXX, XCX y XXC.$$\\dfrac{3}{8}$$"],"Árbol",[f(3,8),f(1,8),f(1,3)],"","Hay 8 resultados igual de probables.");
+B(3,"Se elige una de dos cajas al azar. La primera tiene 1 bola roja y 3 azules; la segunda, 3 rojas y 1 azul. Se saca una bola. ¿Qué probabilidad hay de que sea roja?",["$$\\dfrac{1}{2} \\cdot \\dfrac{1}{4} + \\dfrac{1}{2} \\cdot \\dfrac{3}{4} = \\dfrac{1}{8} + \\dfrac{3}{8} = \\dfrac{1}{2}$$"],"Dos urnas",[f(1,2),f(3,8),f(3,4)],"","Suma los dos caminos.");
+B(4,T+"Se elige una persona al azar. ¿Qué probabilidad hay de que sea un chico que prefiere el tenis?",["$$P = \\dfrac{5}{50} = \\dfrac{1}{10}$$"],"Leer la tabla",[f(1,10),f(1,5),f(1,3)],"","Es de las 50 personas.");
+B(4,T+"¿Qué probabilidad hay de que prefiera el fútbol, sabiendo que es chica?",["Solo las 25 chicas.$$P = \\dfrac{15}{25} = \\dfrac{3}{5}$$"],"Condicionada",[f(3,5),f(3,10),f(3,7)],"","Mira solo la fila de las chicas.");
+B(4,"En un club hay 12 socios adultos y 18 jóvenes. Practican natación 9 adultos y 6 jóvenes. ¿Qué probabilidad hay de que sea adulto un socio que practica natación?",["Solo los $9 + 6 = 15$ que practican natación.$$P = \\dfrac{9}{15} = \\dfrac{3}{5}$$"],"Condicionada",[f(3,5),f(3,4),f(3,10)],"","Mira solo a los que practican natación.");
+B(4,"De 80 clientes, 50 pagan con tarjeta. Compran por internet 35 de los que pagan con tarjeta y 10 de los demás. ¿Cuántos no compran por internet?",["Compran $35 + 10 = 45$.$$80 - 45 = 35$$"],"Construir la tabla",35,"clientes","Haz la tabla.");
+})();
