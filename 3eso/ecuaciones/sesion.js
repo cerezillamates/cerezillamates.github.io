@@ -22,9 +22,9 @@ m: [
 {e: [
  ["Escribe con letras: el cuadrado de un número, más ese número.", "$x^2 + x$"],
  ["Un rectángulo mide $x$ de ancho y 3 más de largo. ¿Cuál es su área?", "$x \\cdot (x + 3)$"],
- ["¿Qué distancia recorre un coche a 90 km/h en $t$ horas?", "$90t$"],
+ ["¿Qué distancia recorre un coche a 90 km/h en $t$ horas?", "$90t$"],
  ["Resuelve $x^2 = 49$", "$x = \\pm 7$"]],
 m: [
- ["Un rectángulo tiene 40 cm² de área y el largo mide 3 cm más que el ancho. Halla el ancho.", ["$x^2 + 3x - 40 = 0$", "$x = 5 \\quad \\text{y} \\quad x = -8$", "Mide 5 cm o −8 cm."], 3, ["Mide 5 cm."], "Una longitud no puede ser negativa."],
- ["Dos coches están a 320 km y salen a la vez, uno hacia el otro, a 90 y a 70 km/h. ¿Cuándo se cruzan?", ["$90t = 70t$", "$t = 0$"], 1, ["$90t + 70t = 320$", "$t = 2$: a las 2 horas."], "Entre los dos recorren los 320 km."]]}
+ ["Un rectángulo tiene 40 cm² de área y el largo mide 3 cm más que el ancho. Halla el ancho.", ["$x^2 + 3x - 40 = 0$", "$x = 5 \\quad \\text{y} \\quad x = -8$", "Mide 5 cm o −8 cm."], 3, ["Mide 5 cm."], "Una longitud no puede ser negativa."],
+ ["Dos coches están a 320 km y salen a la vez, uno hacia el otro, a 90 y a 70 km/h. ¿Cuándo se cruzan?", ["$90t = 70t$", "$t = 0$"], 1, ["$90t + 70t = 320$", "$t = 2$: a las 2 horas."], "Entre los dos recorren los 320 km."]]}
 ];

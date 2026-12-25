@@ -4,11 +4,11 @@ window.SESION = [
 {e: [
  ["¿Es 117 múltiplo de 9?", "Sí: $1 + 1 + 7 = 9$"],
  ["Factoriza 84", "$84 = 2^2 \\cdot 3 \\cdot 7$"],
- ["¿Cuántos centímetros son 1,35 m?", "135 cm"],
+ ["¿Cuántos centímetros son 1,35 m?", "135 cm"],
  ["¿Es primo 51?", "No: $51 = 3 \\cdot 17$"]],
 m: [
  ["Halla el MCD de 60 y 84", ["$60 = 2^2 \\cdot 3 \\cdot 5$", "$84 = 2^2 \\cdot 3 \\cdot 7$", "$\\text{MCD} = 2^2 \\cdot 3 \\cdot 5 \\cdot 7 = 420$"], 3, ["$\\text{MCD} = 2^2 \\cdot 3 = 12$"], "420 es el mcm. En el MCD solo van los factores que están en los dos."],
- ["Una pared de 1,2 m por 0,9 m se cubre con azulejos cuadrados iguales, los mayores posibles. ¿Cuánto mide el lado?", ["El MCD de 12 y 9 es 3.", "Mide 3 cm."], 1, ["Son 120 cm y 90 cm.", "El MCD de 120 y 90 es 30: mide 30 cm."], "Primero, las dos medidas en centímetros."]]},
+ ["Una pared de 1,2 m por 0,9 m se cubre con azulejos cuadrados iguales, los mayores posibles. ¿Cuánto mide el lado?", ["El MCD de 12 y 9 es 3.", "Mide 3 cm."], 1, ["Son 120 cm y 90 cm.", "El MCD de 120 y 90 es 30: mide 30 cm."], "Primero, las dos medidas en centímetros."]]},
 /* 2. Operaciones combinadas */
 {e: [
  ["Calcula $\\dfrac{2}{3} - \\dfrac{3}{4}$", "$\\dfrac{8 - 9}{12} = -\\dfrac{1}{12}$"],

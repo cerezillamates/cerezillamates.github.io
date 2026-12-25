@@ -12,7 +12,7 @@ m: [
 /* 2. Problemas con sistemas */
 {e: [
  ["Hay $x$ gallinas e $y$ conejos. ¿Cuántas patas hay?", "$2x + 4y$"],
- ["3 cafés y 2 zumos cuestan 8 €. Escribe la ecuación.", "$3x + 2y = 8$"],
+ ["3 cafés y 2 zumos cuestan 8 €. Escribe la ecuación.", "$3x + 2y = 8$"],
  ["Resuelve $2x + 3 = 15$", "$x = 6$"],
  ["Dos números suman 9 y uno es el doble del otro. ¿Cuáles son?", "6 y 3"]],
 m: [
