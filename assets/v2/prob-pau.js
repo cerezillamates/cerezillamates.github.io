@@ -98,7 +98,7 @@ function tabla(){
   const rc = c => c === "Andalucía" ? 2 : c.startsWith("Ponencia") ? 1 : 0, si = v => [v, v];
   opts(fa, "Todos", Object.keys(AP).map(k => [k, k + ". " + AP[k][0]]));
   opts(fc, "Todas", [...new Set(D.ex.map(e => e.c))].sort((a, b) => rc(b) - rc(a) || a.localeCompare(b, "es")).map(si));
-  opts(fy, "Todos", [...new Set(D.ex.map(e => e.y))].sort((a, b) => b - a).map(si));
+  opts(fy, "Todos", [...new Set(D.ex.map(e => e.y).filter(Boolean))].sort((a, b) => b - a).map(si));
   const llenaS = () => { opts(fs, fa.value ? "Todos" : "Elige el tipo", fa.value ? D.subtipos[fa.value].map(si) : []); fs.disabled = !fa.value; };
   if(AP[q.get("a")]) fa.value = q.get("a");
   llenaS(); if(q.get("s") && !fs.disabled) fs.value = q.get("s");
