@@ -76,7 +76,7 @@ TEMA.registrar({
     { nivel:"Problema", min:7,
       enun:"Diagrama de sectores de cómo vienen 120 alumnos. ¿Cuántos grados mide «coche»? Haz la tabla con $n_i$ y %."+EST.datos([["Transporte","Andando","Autobús","Coche","Bici"],["Grados","150°","120°","?","30°"]]),
       pasos:[EST.desliza({cab:["Transporte","Grados","$n_i$","%"],
-        filas:[[["Andando",1],["150°",1],["$150 : 3 = 50$",3],["$\\frac{50}{120} \\cdot 100 = 41,67$ %",6]],
+        filas:[[["Andando",1],["150°",1],["$150 : 3 = 50$",3],["$\\frac{50}{120} \\cdot 100 \\approx 41,67$ %",6]],
                [["Autobús",1],["120°",1],["40",4],["33,33 %",7]],
                [["Coche",1],["$360 - 300 = 60°$",2,"dz-hueco"],["20",4],["16,67 %",7]],
                [["Bici",1],["30°",1],["10",4],["8,33 %",7]]],

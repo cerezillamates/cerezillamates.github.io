@@ -21,7 +21,7 @@ window.FICHAS = {
   ojo:"Si me dan porcentajes, el 1 % son 3,6°"}],
 4: [{t:"Media, mediana y moda", ini:"¿Qué calculo?",
   r:[["Media", R`Sumo todos y divido entre N.<br>Con tabla: $\bar{x} = \dfrac{\sum x_i \cdot n_i}{N}$`], ["Mediana", "<b>Ordeno.</b><br>N impar: el del centro.<br>N par: la media de los dos del centro."], ["Moda", "El que más se repite."]],
-  ojo:"Con palabras solo hay moda"}],
+  ojo:"Con palabras sin orden solo hay moda"}],
 5: [{t:"¿Qué medida elijo?", ini:"¿Cómo son los datos?",
   r:[["Son palabras", "Moda"], ["Hay un dato muy raro", "Mediana"], ["No hay datos raros", "Media"]],
   ojo:"Un dato atípico cambia mucho la media y casi nada la mediana"},

@@ -121,7 +121,7 @@ TEMA.registrar({
         [{html:EST.barras(["a pie","bus","coche","bici"],[9,5,4,2],{resalta:0, titulo:"transporte"})}]
       ]},
       {p:"Si dos datos empatan, hay dos modas: es <b>bimodal</b>. Si no se repite ninguno, no hay moda."},
-      {p:"En una variable cualitativa (palabras) no se puede sumar ni ordenar: solo hay moda."}
+      {p:"En una variable cualitativa (palabras) no se puede sumar: no hay media. Si las palabras no tienen orden, solo hay moda; si lo tienen, también mediana."}
     ]},
     { titulo:"Con una tabla de frecuencias", cuerpo:[
       {p:"Personas que viven en 25 viviendas. Cada valor $x_i$ sale $n_i$ veces."},
@@ -168,7 +168,7 @@ TEMA.registrar({
     { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Media: suma de los datos entre $N$. Con tabla, $\\dfrac{\\sum x_i \\cdot n_i}{N}$.",
         "Mediana: ordeno. $N$ impar: lugar $\\dfrac{N + 1}{2}$. $N$ par: media de los dos del centro.",
-        "Moda: el que más se repite. En cualitativas, solo hay moda.",
+        "Moda: el que más se repite. En cualitativas sin orden, solo hay moda.",
         "Ponderada: cada dato por su peso en decimal, y sumo.",
         "Con datos atípicos, mejor la mediana."]}]},
       {estudio:[

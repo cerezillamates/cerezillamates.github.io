@@ -1,7 +1,7 @@
 /* Batería de 20 para el examen: apartado, enunciado, pasos, tipo, respuesta (número, o lista con la buena la primera), unidad, pista */
 (function(){
 var B = K.bat, M = (a, b) => `${K.vmcd(a,b)} y ${K.vmcm(a,b)}`;
-B(1,"¿Cuál de estos números es divisor de 42?",["$42 : 7 = 6$, exacta. $42 : 8$ y $42 : 5$ no lo son: es el <b>7</b>."],"Divisores",["7","8","84"],"","Un divisor hace que la división sea exacta.");
+B(1,"¿Cuál de estos números es divisor de 42?",["$42 : 7 = 6$, exacta. $42 : 8$ y $42 : 84$ no lo son: es el <b>7</b>."],"Divisores",["7","8","84"],"","Un divisor hace que la división sea exacta.");
 B(1,"¿Cuántos divisores tiene 20?",["Por parejas: $1 \\cdot 20$, $2 \\cdot 10$ y $4 \\cdot 5$.","Son 1, 2, 4, 5, 10 y 20: <b>6 divisores</b>."],"Divisores",6,"","Búscalos por parejas y no olvides el 1 ni el 20.");
 B(1,"¿Cuál es divisible entre 9?",["$5 + 6 + 7 = 18$, múltiplo de 9: es <b>567</b>. Los otros suman 10 y 15."],"Criterios",["567","703","348"],"","Suma las cifras.");
 B(1,"¿Cuál es el mayor múltiplo de 7 menor que 60?",["$7 \\cdot 8 = 56$ y $7 \\cdot 9 = 63$, que ya se pasa: es el <b>56</b>."],"Múltiplos",56,"","Repasa la tabla del 7.");

@@ -120,7 +120,7 @@ TEMA.registrar({
       {def:["La <b>moda</b> $Mo$ es el dato que más se repite."], etq:"Definición"},
       {ej:{enun:"Plazas libres en una estación de bicis, contadas 11 veces a lo largo del día: 1, 2, 2, 3, 4, 5, 6, 7, 7, 7, 8. ¿Cuál es la moda?",
         pasos:["El 7 sale 3 veces, más que ningún otro."+EST.fila([1,2,2,3,4,5,6,7,7,7,8],[7,8,9])], res:"$Mo = 7$ plazas", lineal:true}},
-      {p:"Si dos datos empatan, hay dos modas: es <b>bimodal</b>. Si no se repite ninguno, no hay moda. Con palabras (transporte, color del contenedor) solo hay moda."}
+      {p:"Si dos datos empatan, hay dos modas: es <b>bimodal</b>. Si no se repite ninguno, no hay moda. Con palabras que no tienen orden (transporte, color del contenedor) solo hay moda."}
     ]},
     { titulo:"Con una tabla de frecuencias", cuerpo:[
       {p:"Árboles por calle en 20 calles. Cada valor $x_i$ sale $n_i$ veces."},
@@ -153,7 +153,7 @@ TEMA.registrar({
     { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Media: sumo todos y divido entre $N$. Con tabla, $\\dfrac{\\sum x_i \\cdot n_i}{N}$.",
         "Mediana: ordeno. $N$ impar: el del centro. $N$ par: la media de los dos del centro.",
-        "Moda: el que más se repite. Con palabras, solo hay moda.",
+        "Moda: el que más se repite. Con palabras sin orden, solo hay moda.",
         "El dato que falta: media · $N$ = suma."]}]},
       {estudio:[
         {comp:{q:"Kilos de basura: 4, 6, 8, 10. Media =", sol:7, explic:"$\\dfrac{28}{4} = 7$", pista:"Suma y divide entre 4."}},
