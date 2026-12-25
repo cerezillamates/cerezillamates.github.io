@@ -35,7 +35,7 @@ html.con-pzc,html.con-pzc body{overflow:hidden}
 .pzc-medio{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
 .pzc.con-sol .pzc-medio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .pzc-sol{display:flex;flex-direction:column;overflow:hidden;border-left:2px solid #e35b61;padding:1.2vh 2vw;min-height:0}
-.pzc-res{flex:1 1 auto;overflow:auto;min-height:0}
+.pzc-res{flex:1 1 auto;overflow:auto;min-height:0;padding-top:.45em}   /* que no se corte la primera fracción */
 .pzc-res .pasos{margin:0}
 .pzc-sol .oculto{visibility:hidden}
 .pzc-sol .paso.nuevo{animation:se-escribe .9s linear}
