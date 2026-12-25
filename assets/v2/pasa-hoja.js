@@ -84,7 +84,7 @@ window.reparteHojas = function(f){
     for(j = 0; j < 4 && w > h + 1; j++){ s *= Math.max(.7, h / w * .99); x.style.fontSize = s + "px"; w = Math.max(t ? x.getBoundingClientRect().width : 0, x.scrollWidth); } });
   var y0 = f.getBoundingClientRect().top;
   function caja(x){ var r = x.getBoundingClientRect(); return {a: r.top - y0, b: r.bottom - y0, h: r.height}; }
-  var ENTERO = "p,li,.bt-op,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.katex-display,.tc-reg,.tc-seguidas", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.cm-raiz,.tpau-mas-t,.tpau-mas-ay";
+  var ENTERO = "p,li,.bt-op,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.tc-lab,.katex-display,.tc-reg,.tc-seguidas", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.cm-raiz,.tpau-mas-t,.tpau-mas-ay";
   function salta(x, a){ /* x pasa a la hoja siguiente, con el rótulo que lleve justo encima, si caben juntos */
     var b0 = caja(x).b, h0 = b0 - a; for(;;){ var p = x.previousElementSibling, q = x.parentNode;
       if(p){ if(!(p.matches(TITULO) || p.tagName === "P" && /:\s*$/.test(p.textContent)) || Math.floor((caja(p).a + 1) / H) !== Math.floor((a + 1) / H) || caja(p).a % H <= 2 || h0 <= H && b0 - caja(p).a > H) break; x = p; a = caja(p).a; }

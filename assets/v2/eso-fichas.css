@@ -51,3 +51,5 @@ table.t{border-collapse:collapse;margin:.3em 0;font-size:1em}table.t th,table.t 
 @media (max-width:900px){.marco .tc-trabajo .dz-cuerpo{flex-direction:column}}
 @media (max-width:600px){.tc-cuerpo code{font-size:.66em}.marco .tc-trabajo .dz-ctl{font-size:.8em}}
 @media (max-width:600px){.tc-cuerpo table.t code{font-size:.6em}.tc-cuerpo table.t :is(th,td):has(code){padding:.12em .1em}}
+/* la tabla que se construye: lo que se explica ocupa lo que queda libre; con gráfico al lado, va debajo de los dos */
+@media (min-width:901px){.marco .tc-trabajo .dz-msgs{flex:1 1 337px;max-width:none;width:auto}.marco .tc-trabajo .dz-cuerpo:has(>.dz-lado) .dz-msgs{order:1;flex-basis:100%}.marco .tc-trabajo .dz-cuerpo:has(>.dz-lado) .dz-msg::after{display:none}}
