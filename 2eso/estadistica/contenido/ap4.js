@@ -46,7 +46,7 @@ TEMA.registrar({
     { nivel:"Práctica", min:6,
       enun:"Personas que viven en cada casa de una calle. Calcula la media, la mediana y la moda."+EST.datos([["Personas $x_i$",1,2,3,4,5],["Casas $n_i$",4,6,5,3,2]]),
       pasos:[EST.tablaFrec({valores:[1,2,3,4,5], ns:[4,6,5,3,2], cols:["n","N","xn"], X:"personas que viven en cada casa", nombre:"casas",
-        menos:["con 1 persona","con 2 personas o menos","con 3 o menos","con 4 o menos","en total"],
+        menos:["tienen 1 persona","tienen 2 personas o menos","tienen 3 o menos","tienen 4 o menos","en total"],
         fin:["Media: $\\bar{x} = \\frac{53}{20} = 2,65$ personas",
              "Mediana: $N = 20$ es par → lugares 10.º y 11.º. Hasta el 2 llego al 10 y hasta el 3, al 15: el 10.º es un 2 y el 11.º un 3. $Me = \\frac{2 + 3}{2} = 2,5$",
              "Moda: la $n_i$ más grande es 6, la del 2: $Mo = 2$"]})],

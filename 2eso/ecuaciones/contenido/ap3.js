@@ -55,7 +55,7 @@ TEMA.registrar({
     ]},
     { titulo:"Si falta el número: factor común", cuerpo:[
       {prop:[R`Si un producto es 0, alguno de los factores es 0: $\;A \cdot B = 0 \;\Rightarrow\; A = 0$ o $B = 0$.`], etq:"Producto cero"},
-      {ej:{enun:R`Resuelve $\;x^2 - 4x = 0$`, pasos:[R`Factor común: $x(x - 4) = 0$`, R`Primer factor: $x = 0$`, R`Segundo factor: $x - 4 = 0 \;\Rightarrow\; x = 4$`], res:R`Las soluciones son $x_1 = 0$ y $x_2 = 4$.`,
+      {ej:{enun:R`Resuelve $\;x^2 - 4x = 0$`, pasos:[R`Factor común: $x(x - 4) = 0$`, R`Producto cero. Primer factor: $x = 0$`, R`Segundo factor: $x - 4 = 0 \;\Rightarrow\; x = 4$`], res:R`Las soluciones son $x_1 = 0$ y $x_2 = 4$.`,
         clave:R`Una de las dos soluciones es siempre $x = 0$.`}}
     ]},
     { titulo:"Completa: la fórmula", cuerpo:[

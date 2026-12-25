@@ -49,8 +49,8 @@ K.tema("2.º ESO", "2eso.html", "Potencias y raíces", "Potencias con base negat
  I("¿Está en notación científica? Si no, arréglalo.", [["$12 \\cdot 10^4$","No, $12 > 10$: $1,2 \\cdot 10^5$"],["$7,5 \\cdot 10^9$","<b>Sí</b>."],["$0,3 \\cdot 10^6$","No, $0,3 < 1$: $3 \\cdot 10^5$"]]),
  I("Calcula en notación científica:", [["$\\left(2 \\cdot 10^4\\right) \\cdot \\left(3 \\cdot 10^5\\right)$","$6 \\cdot 10^9$"],["$\\left(8 \\cdot 10^9\\right) : \\left(4 \\cdot 10^3\\right)$","$2 \\cdot 10^6$"]]),
  I("¿Cuál es mayor?", [["$3 \\cdot 10^7$ o $9 \\cdot 10^6$","Mayor exponente: $3 \\cdot 10^7$."],["$2,5 \\cdot 10^4$ o $2,08 \\cdot 10^4$","Mismo exponente: comparo $2,5$ y $2,08$. Es mayor $2,5 \\cdot 10^4$."]]),
- ["España tiene unos 48 millones de habitantes. Escríbelo en notación científica.", ["$$48\\,000\\,000 = 4,8 \\cdot 10^7$$"]],
- ["Un corazón late unas $10^5$ veces al día. ¿Cuántas veces late en 300 días?", ["$$300 = 3 \\cdot 10^2$$","$$10^5 \\cdot 3 \\cdot 10^2 = 3 \\cdot 10^7 \\text{ latidos}$$"]],
+ ["España tiene unos 48 millones de habitantes. Escríbelo en notación científica.", ["$$48\\,000\\,000 = 4,8 \\cdot 10^7$$", "España tiene unos $4,8 \\cdot 10^7$ habitantes."]],
+ ["Un corazón late unas $10^5$ veces al día. ¿Cuántas veces late en 300 días?", ["$$300 = 3 \\cdot 10^2$$","$$10^5 \\cdot 3 \\cdot 10^2 = 3 \\cdot 10^7 \\text{ latidos}$$", "En 300 días late unas $3 \\cdot 10^7$ veces."]],
  ["Una empresa fabrica $6 \\cdot 10^6$ tornillos y los mete en cajas de $2 \\cdot 10^3$. ¿Cuántas cajas llena?", ["$$\\left(6 \\cdot 10^6\\right) : \\left(2 \\cdot 10^3\\right) = 3 \\cdot 10^3$$Llena <b>3 000 cajas</b>."]]]},
 {t:"Raíces y operaciones combinadas", d:"Raíz cuadrada, raíz cúbica y el orden de las operaciones.",
  f:[
@@ -67,7 +67,7 @@ K.tema("2.º ESO", "2eso.html", "Potencias y raíces", "Potencias con base negat
  I("Calcula, si se puede:", [["$\\sqrt{-49}$","<b>No existe</b>: ningún cuadrado es negativo."],["$-\\sqrt{49}$","El menos está fuera: <b>−7</b>"],["$\\sqrt{\\dfrac{4}{81}}$","$\\dfrac{2}{9}$"]]),
  ["Calcula $\\sqrt{784}$ factorizando.", [...K.desc(784), "$$\\sqrt{2^4 \\cdot 7^2} = 2^2 \\cdot 7 = 28$$"]],
  K.una("Calcula:", "3^2 - 4*(2-5)"), K.una("Calcula:", "√100 : 5 + (-3)^3"), K.una("Calcula:", "(-4)^2 : 2 - 3*√16"), K.una("Calcula:", "[5 - (2-6)^2] * 2 + √121"),
- ["Un terreno cuadrado tiene 625 m² de área. ¿Cuánto cuesta vallarlo a 8 € el metro?", ["Lado:$$\\sqrt{625} = 25 \\text{ m}$$","Perímetro:$$4 \\cdot 25 = 100 \\text{ m}$$","$$100 \\cdot 8 = 800 \\text{ €}$$"]]]}
+ ["Un terreno cuadrado tiene 625 m² de área. ¿Cuánto cuesta vallarlo a 8 € el metro?", ["Lado:$$\\sqrt{625} = 25 \\text{ m}$$","Perímetro:$$4 \\cdot 25 = 100 \\text{ m}$$","$$100 \\cdot 8 = 800 \\text{ €}$$", "Vallarlo cuesta <b>800 €</b>."]]]}
 ]);
 })();
 window.TEMA.num = 3;   /* número del tema en el curso */

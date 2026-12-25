@@ -82,7 +82,7 @@ TEMA.registrar({
     { nivel:"Práctica", min:6,
       enun:"Edad de 40 usuarios del carril bici. Haz la tabla con el % acumulado, dibuja el histograma y el polígono. ¿Qué porcentaje tiene menos de 30 años?"+EST.datos([["Edad $I_i$","[10, 20)","[20, 30)","[30, 40)","[40, 50)","[50, 60)"],["$n_i$",8,12,10,6,4]]),
       pasos:[EST.tablaFrec({intervalos:[[10,20],[20,30],[30,40],[40,50],[50,60]], ns:[8,12,10,6,4], cols:["n","%","F%"], xi:"Edad $I_i$", X:"edad de los usuarios del carril bici", nombre:"usuarios",
-        menos:["tiene menos de 20 años","tiene menos de 30 años","tiene menos de 40","tiene menos de 50","en total"],
+        menos:["tienen menos de 20 años","tienen menos de 30 años","tienen menos de 40","tienen menos de 50","en total"],
         fin:"Menos de 30 años: la $F_i$ de [20, 30), el <b>50 %</b>.", lado:EST.histo(["10","20","30","40","50","60"],[8,12,10,6,4],{poligono:true, titulo:"edad (años)"})})],
       res:"El <b>50 %</b> tiene menos de 30 años." },
     { nivel:"Práctica", min:6,

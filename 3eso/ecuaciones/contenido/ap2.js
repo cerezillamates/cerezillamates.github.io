@@ -48,7 +48,7 @@ TEMA.registrar({
     { portada:true, cuerpo:[{html:R`<p class="gancho">Dos soluciones, una o ninguna. Se sabe antes de terminar.</p>`}] },
     { titulo:"Incompletas", cuerpo:[
       {cols:[
-        [{ej:{etq:R`Falta el número`, enun:R`$2x^2 - 7x = 0$`, sinMarca:true, pasos:[R`Factor común: $x(2x - 7) = 0$`, R`$x = 0$`, R`$2x - 7 = 0 \;\Rightarrow\; x = \dfrac{7}{2}$`]}}],
+        [{ej:{etq:R`Falta el número`, enun:R`$2x^2 - 7x = 0$`, sinMarca:true, pasos:[R`Factor común: $x(2x - 7) = 0$`, R`Producto cero: $x = 0$`, R`$2x - 7 = 0 \;\Rightarrow\; x = \dfrac{7}{2}$`]}}],
         [{ej:{etq:R`Falta la $x$`, enun:R`$25x^2 - 9 = 0$`, sinMarca:true, pasos:[R`Despejo: $x^2 = \dfrac{9}{25}$`, R`Hago la raíz: $x = \pm\dfrac{3}{5}$`]}}]
       ]}
     ], clave:R`Si dividieras $2x^2 = 7x$ entre $x$, perderías la solución $x = 0$.` },

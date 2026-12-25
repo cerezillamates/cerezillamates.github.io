@@ -55,7 +55,7 @@ TEMA.registrar({
       pasos:[R`<b>a)</b> La parte es 3 y el total, 7: $\dfrac{3}{7} \cdot 100 = \dfrac{300}{7} \approx 42,86\,\%$`,
              "<b>b)</b> Lo pruebo con 100 personas: adultos, el 60 % de 100 = 60 personas.",
              R`Jubilados: el 25 % de 60 $= 0,25 \cdot 60 = 15$ personas`,
-             R`$\dfrac{15}{100} \cdot 100 = 15$ del pueblo`],
+             R`$\dfrac{15}{100} \cdot 100 = 15$ % del pueblo`],
       res:"a) Se dan cuenta aproximadamente el <b>42,86 %</b> de los alumnos.<br>b) Está jubilado el <b>15 %</b> del pueblo." }
   ],
 

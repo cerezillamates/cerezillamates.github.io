@@ -15,10 +15,10 @@ B(3,"¿Cuánto suman los números del 1 al 40?",["$$S_{40} = \\dfrac{(1 + 40) \\
 B(3,"Una progresión aritmética tiene $a_1 = 7$ y $a_{16} = 52$. ¿Cuánto vale $S_{16}$?",["$$S_{16} = \\dfrac{(7 + 52) \\cdot 16}{2} = 472$$"],"Suma",472,"","Ya tienes el primero y el último.");
 B(3,"Suma los 10 primeros términos de $6, 13, 20\\ldots$",["$$a_{10} = 6 + 9 \\cdot 7 = 69$$","$$S_{10} = \\dfrac{(6 + 69) \\cdot 10}{2} = 375$$"],"Suma",375,"","Calcula antes el décimo término.");
 B(3,"¿Cuántos múltiplos de 4 hay entre 1 y 90?",["El último es $88 = 4 \\cdot 22$: hay <b>22</b>."],"¿Cuántos hay?",22,"","Busca el último múltiplo de 4 antes de 90.");
-B(3,"Un corredor hace 3 km el primer día y cada día aumenta 0,5 km. ¿Cuántos kilómetros hace en total en 11 días?",["$$a_{11} = 3 + 10 \\cdot 0,5 = 8$$","$$S_{11} = \\dfrac{(3 + 8) \\cdot 11}{2} = 60,5$$"],"Problema",60.5,"km","Calcula lo que corre el día 11 y suma.");
+B(3,"Un corredor hace 3 km el primer día y cada día aumenta 0,5 km. ¿Cuántos kilómetros hace en total en 11 días?",["$$a_{11} = 3 + 10 \\cdot 0,5 = 8$$","$$S_{11} = \\dfrac{(3 + 8) \\cdot 11}{2} = 60,5$$", "En 11 días hace <b>60,5 km</b>."],"Problema",60.5,"km","Calcula lo que corre el día 11 y suma.");
 B(4,"¿Cuál es una progresión geométrica?",["$4, 12, 36, 108$: multiplica siempre por 3."],"Reconocerla",["$4, 12, 36, 108\\ldots$","$4, 12, 20, 28\\ldots$","$4, 12, 24, 40\\ldots$"],"","Divide cada término entre el anterior.");
 B(4,"¿Cuál es la razón de $96, 48, 24, 12\\ldots$?",["$$r = 48 : 96 = \\dfrac{1}{2}$$"],"Razón",["$\\dfrac{1}{2}$","$2$","$-48$"],"","Un término entre el anterior.");
 B(4,"Si $a_n = 5 \\cdot 2^{n-1}$, ¿cuánto vale $a_6$?",["$$a_6 = 5 \\cdot 2^5 = 5 \\cdot 32 = 160$$"],"Un término",160,"","Primero la potencia.");
 B(4,"En una progresión geométrica, $a_1 = 2$ y $a_4 = 250$. ¿Cuánto vale la razón?",["$$250 = 2 \\cdot r^3$$$$r^3 = 125$$$$r = 5$$"],"Hallar la razón",5,"","Del primero al cuarto se multiplica tres veces.");
-B(4,"Una hoja de papel mide 0,1 mm de grueso. Si se dobla por la mitad 6 veces, ¿cuántos milímetros mide?",["Cada doblez multiplica por 2.$$0,1 \\cdot 2^6 = 0,1 \\cdot 64 = 6,4 \\text{ mm}$$"],"Problema",6.4,"mm","Se duplica 6 veces.");
+B(4,"Una hoja de papel mide 0,1 mm de grueso. Si se dobla por la mitad 6 veces, ¿cuántos milímetros mide?",["Cada doblez multiplica por 2.$$0,1 \\cdot 2^6 = 0,1 \\cdot 64 = 6,4 \\text{ mm}$$", "La hoja doblada mide <b>6,4 mm</b> de grueso."],"Problema",6.4,"mm","Se duplica 6 veces.");
 })();

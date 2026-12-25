@@ -41,7 +41,7 @@ TEMA.registrar({
     { nivel:"Práctica", min:6,
       enun:"Calidad del aire en 30 días. Haz la tabla con $n_i$, $N_i$, $f_i$, % y $F_i$. ¿Qué % de días fue regular o peor? ¿Y buena o mejor?"+EST.datos([["Calidad","Muy mala","Mala","Regular","Buena","Muy buena"],["Días $n_i$",1,3,5,9,12]]),
       pasos:[EST.tablaFrec({valores:["Muy mala","Mala","Regular","Buena","Muy buena"], ns:[1,3,5,9,12], cols:["n","N","f","%","F%"], xi:"Calidad", X:"calidad del aire (ordinal: la ordeno de peor a mejor)", nombre:"días",
-        menos:["muy mala","mala o peor","regular o peor","buena o peor","en total"],
+        menos:["tienen calidad muy mala","tienen calidad mala o peor","tienen calidad regular o peor","tienen calidad buena o peor","en total"],
         fin:["«Regular o peor»: la $F_i$ de regular, el <b>30 %</b>.", "«Buena o mejor» es el resto: $100 - 30 = 70$ %"]})],
       res:"Regular o peor, el <b>30 %</b>; buena o mejor, el <b>70 %</b>." },
     { nivel:"Práctica", min:6,

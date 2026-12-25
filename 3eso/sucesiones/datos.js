@@ -67,7 +67,7 @@ K.tema("3.º ESO", "3eso.html", "Sucesiones", "Listas de números que siguen una
  ["Suma los 25 primeros números impares.", ["Son 1, 3, 5… con $d = 2$.", ...sa(1,2,25), "Sale $25^2$: la suma de los $n$ primeros impares es siempre $n^2$."]],
  ["Suma los múltiplos de 5 que hay entre 1 y 101.", ["5, 10… hasta 100.$$5n = 100$$$$n = 20$$","$$S_{20} = \\dfrac{(5 + 100) \\cdot 20}{2} = 1\\,050$$"]],
  ["Ahorro 5 € la primera semana, 7 € la segunda, 9 € la tercera… ¿Cuánto he ahorrado en 10 semanas?", ["$$a_1 = 5 \\qquad d = 2$$", ...sa(5,2,10), "He ahorrado <b>140 €</b>."]],
- ["Se apilan troncos: 20 en la fila de abajo, 19 en la siguiente… y 6 en la de arriba. ¿Cuántos troncos hay?", ["Filas: de 20 a 6 hay $20 - 6 + 1 = 15$.","$$S_{15} = \\dfrac{(20 + 6) \\cdot 15}{2} = 195 \\text{ troncos}$$"]],
+ ["Se apilan troncos: 20 en la fila de abajo, 19 en la siguiente… y 6 en la de arriba. ¿Cuántos troncos hay?", ["Filas: de 20 a 6 hay $20 - 6 + 1 = 15$.","$$S_{15} = \\dfrac{(20 + 6) \\cdot 15}{2} = 195 \\text{ troncos}$$", "Hay <b>195 troncos</b>."]],
  ["Una progresión aritmética tiene $a_1 = 4$ y $S_{10} = 265$. ¿Cuánto vale $a_{10}$?", ["$$\\dfrac{(4 + a_{10}) \\cdot 10}{2} = 265$$","$$(4 + a_{10}) \\cdot 5 = 265$$$$4 + a_{10} = 53$$$$a_{10} = 49$$"]]]},
 {t:"Progresiones geométricas", d:"Se multiplica siempre por el mismo número: la razón.",
  f:[
@@ -87,8 +87,8 @@ K.tema("3.º ESO", "3eso.html", "Sucesiones", "Listas de números que siguen una
  ["Escribe los cinco primeros términos si $a_1 = 81$ y $r = \\dfrac{1}{3}$.", ["$$81, 27, 9, 3, 1$$"]],
  ["En una progresión geométrica, $a_1 = 6$ y $a_4 = 162$. ¿Cuál es la razón?", ["$$162 = 6 \\cdot r^3$$$$r^3 = 27$$$$r = 3$$"]],
  ["En la progresión $3, 6, 12\\ldots$ ¿qué lugar ocupa el 768?", ["$$3 \\cdot 2^{n-1} = 768$$$$2^{n-1} = 256 = 2^8$$","$$n - 1 = 8$$$$n = 9$$"]],
- ["Un vídeo tiene hoy 50 visitas y cada día se triplican. ¿Cuántas visitas tendrá dentro de 4 días?", ["$$50 \\cdot 3^4 = 50 \\cdot 81 = 4\\,050 \\text{ visitas}$$"]],
- ["Un coche cuesta 20 000 € y cada año vale el 80 % del anterior. ¿Cuánto vale dentro de 3 años?", ["Razón:$$80 \\% = 0,8$$","$$20\\,000 \\cdot 0,8^3 = 20\\,000 \\cdot 0,512 = 10\\,240 \\text{ €}$$"]],
+ ["Un vídeo tiene hoy 50 visitas y cada día se triplican. ¿Cuántas visitas tendrá dentro de 4 días?", ["$$50 \\cdot 3^4 = 50 \\cdot 81 = 4\\,050 \\text{ visitas}$$", "Dentro de 4 días tendrá <b>4 050 visitas</b>."]],
+ ["Un coche cuesta 20 000 € y cada año vale el 80 % del anterior. ¿Cuánto vale dentro de 3 años?", ["Razón:$$80 \\% = 0,8$$","$$20\\,000 \\cdot 0,8^3 = 20\\,000 \\cdot 0,512 = 10\\,240 \\text{ €}$$", "Dentro de 3 años vale <b>10 240 €</b>."]],
  ["Ampliación. Suma los 8 primeros términos de $1, 2, 4, 8\\ldots$", ["$$S_8 = \\dfrac{1 \\cdot (2^8 - 1)}{2 - 1} = 256 - 1 = 255$$"]]]}
 ]);
 })();
