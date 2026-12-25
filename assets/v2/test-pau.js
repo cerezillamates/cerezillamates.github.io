@@ -244,8 +244,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261224m9")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261224m9").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261225s1")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261225s1").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -981,8 +981,10 @@ function monta(){
     const zona = document.createElement("div"); zona.className = "tpau tpau-en-sub"; div.appendChild(zona);
     const pseudo = [], fijos = [];
     $$(".ejemplo", div).forEach(art => {
-      const tit = art.previousElementSibling; if(tit && tit.classList.contains("tpau-ejtit")) tit.remove();
-      art.remove(); art.hidden = true;
+      /* el ejemplo va dentro de un desplegable: se quita entero (si no, queda la etiqueta vacía en una hoja) */
+      const caja = art.parentElement && art.parentElement.closest("details.plegado"), fuera = caja && div.contains(caja) ? caja : art;
+      const tit = fuera.previousElementSibling; if(tit && tit.classList.contains("tpau-ejtit")) tit.remove();
+      art.remove(); art.hidden = true; if(fuera !== art) fuera.remove();
       const n = +art.dataset.n, ex = t.ex.find(e => e.n === n);
       if(ex){ EJ.set(n, art); fijos.push(ex); }
       else { const h = art.querySelector("header h3, header h4") || art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
@@ -1124,15 +1126,16 @@ function monta(){
       const enu = (e, k, attr, info) => `<li data-n="${e.n}" class="tpau-enu tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr} tabindex="0" role="button" title="Abrir en la pizarra${info ? " · " + info : ""}">
           <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${titulo(e)}${e.gr ? ` <span class="tpau-gr">Gráfica</span>` : ""}${marcaLista(e)}</p>
           <div class="tpau-enu-b">${sinCab(enunciado(e))}</div></li>`;
+      { const dentro = extras.filter(e => !lista.includes(e) && !tiempoL.includes(e)); extras.splice(0, extras.length, ...dentro); }
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>Ejercicios de la PAU</h4>
           <p class="tpau-meta">${hechos ? `<b class="tpau-ok">${hechos} te han salido</b> · ` : ""}<a href="${enlaceTabla(t)}">todos (${t.ex.length})</a></p></div>
         ${avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : ""}
-        ${lista.length ? `<ol class="tpau-enus">${lista.map((e, k) => enu(e, k, `data-l="${k}"`, e._prio !== undefined && tipos.includes(e) ? info(e) : (() => { const [fu, pr] = forma(e); return esc([fu, pr].filter(Boolean).join(" · ") || "lo básico"); })())).join("")}</ol>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
-        ${tiempoL.length ? `<h5 class="tpau-enus-t">Para practicar más</h5><ol class="tpau-enus tpau-enus-mas" start="${lista.length + 1}">${tiempoL.map((e, k) => enu(e, lista.length + k, `data-t="${k}"`, "")).join("")}</ol>` : ""}
+        ${lista.length + tiempoL.length + extras.length ? `<ol class="tpau-enus">${lista.map((e, k) => enu(e, k, `data-l="${k}"`, e._prio !== undefined && tipos.includes(e) ? info(e) : (() => { const [fu, pr] = forma(e); return esc([fu, pr].filter(Boolean).join(" · ") || "lo básico"); })())).join("")}${tiempoL.map((e, k) => enu(e, lista.length + k, `data-t="${k}"`, "")).join("")}${extras.map((e, k) => { const en = e.pseudoEj && e.ejemplo.querySelector(".enunciado"), h = en ? en.cloneNode(true) : null; if(h) h.querySelectorAll(".tenue").forEach(x => x.remove());
+          return `<li class="tpau-enu tpau-nb" data-x="${k}" tabindex="0" role="button" title="Abrir en la pizarra: resuelto paso a paso"><p class="tpau-enu-cab"><b class="tpau-enu-n">${lista.length + tiempoL.length + k + 1}</b> ${e.pseudoEj ? esc(((e.ejemplo.querySelector("header .fuente") || {}).textContent || e.c).trim()) : titulo(e)}</p>${h ? `<div class="tpau-enu-b">${h.innerHTML}</div>` : ""}</li>`; }).join("")}</ol>` : `<p class="tpau-ayuda">Todo lo de este tipo sale ya en ejercicios hechos en otros apartados.</p>`}
         ${ya.length ? `<p class="tpau-ya">Ya hechos en otro apartado: ${ya.map(e => `<button type="button" class="tpau-abre" data-y="${ya.indexOf(e)}" title="${esc(NOMPAG[yaHecho(e)] || yaHecho(e))}">${titulo(e)}</button>`).join(" ")}</p>` : ""}
         <p class="tpau-mini">${t.ex.some(esMal) ? `<button type="button" class="tpau-link" data-ir="repasar">Los que tengo que repasar</button> · ` : ""}<button type="button" class="tpau-link" data-ir="pdf" title="Todo lo que has escrito en la pizarra en esta página">PDF de lo escrito</button></p>
-        ${extras.length ? `<p class="tpau-o">Más ejemplos resueltos:</p><ul class="tpau-extra">${extras.map((e, k) => `<li><button type="button" class="tpau-abre" data-x="${k}">${e.pseudoEj ? esc(e.c) : titulo(e)}</button></li>`).join("")}</ul>` : ""}`;
+        `;
     }
     zona.addEventListener("keydown", ev => { const li = ev.target.closest && ev.target.closest(".tpau-enu"); if(li && ev.target === li && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); li.click(); } });
     zona.addEventListener("click", ev => {

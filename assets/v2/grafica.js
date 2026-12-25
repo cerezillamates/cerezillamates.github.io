@@ -557,6 +557,24 @@ const ESTATICAS = {
     g.curva(x=>x*x-4,-3.4,3.4); g.punto(-2,0); g.punto(2,0);
     g.texto(-3.3,1.2,"+","etq mano","middle"); g.texto(0,-2.2,"−","etq mano","middle"); g.texto(3.3,1.2,"+","etq mano","middle");
     g.texto(1.2,4.8,"y = x² − 4","etq","start"); g.pinta(); },
+  /* signo de un 2.º grado: boceto de la parábola con sus cortes; en el eje, en verde, donde se cumple la desigualdad.
+     data-a: 1 (∪) o -1 (∩); data-r: los dos cortes separados por ";"; data-c: > ≥ < ≤ (de la expresión frente a 0) */
+  signo2(svg){ const a = +(svg.dataset.a || 1) > 0 ? 1 : -1, r = (svg.dataset.r || "a;b").split(";"), c = svg.dataset.c || ">";
+    const W = 260, H = 96, ye = a > 0 ? 66 : 30, x1 = 88, x2 = 172, P = u => { const t = (u - 130) / 42; return ye - a * (t * t - 1) * 20; };
+    let d = ""; for(let u = 48; u <= 212; u += 4) d += (d ? "L" : "M") + u + " " + P(u).toFixed(1);
+    const dentro = (c === "<" || c === "≤") === (a > 0), cerr = c === "≥" || c === "≤";
+    const tramo = (u, v) => `<line class="sol-eje" x1="${u}" x2="${v}" y1="${ye}" y2="${ye}"/>`;
+    let s = `<line class="eje" x1="16" x2="${W - 16}" y1="${ye}" y2="${ye}"/>` + (dentro ? tramo(x1, x2) : tramo(20, x1) + tramo(x2, W - 20)) + `<path class="curva" d="${d}"/>`;
+    const yr = a > 0 ? ye + 22 : ye - 10;
+    s += `<text class="marca-eje" style="font-size:17px" x="${x1 - 5}" y="${yr}" text-anchor="end">${r[0]}</text><text class="marca-eje" style="font-size:17px" x="${x2 + 5}" y="${yr}" text-anchor="start">${r[1]}</text>`;
+    [x1, x2].forEach(u => { s += `<circle class="${cerr ? "lleno" : "hueco"}" cx="${u}" cy="${ye}" r="5"/>`; });
+    const fuera = a > 0 ? ["+", ye - 9] : ["−", ye + 21], medio = a > 0 ? ["−", ye + 16] : ["+", ye - 5];
+    s += [[62, fuera], [198, fuera], [130, medio]].map(([u, [t, y]]) => `<text class="etq mano" style="font-size:34px;font-weight:700" x="${u}" y="${y + 6}" text-anchor="middle">${t}</text>`).join("");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.classList.add("graf", "signo2"); svg.innerHTML = s; },
+  expLim(svg){ const g = Graf(svg,{x:[-4.2,2.4],y:[-0.8,6.4],alto:260}).ejes({px:1,py:1});
+    g.recta(-4.2,0,2.4,0,"prohibida"); g.curva(Math.exp,-4.2,1.86,"",300); g.punto(0,1);
+    g.texto(0.9,3.4,"y = eˣ","etq mano","end"); g.texto(1.7,6.0,"+∞ ↑","etq mano","end");
+    g.texto(-4.0,0.5,"← A.H. y = 0","etq mano","start"); g.pinta(); },
   limPar1(svg){ const g = Graf(svg,{x:[-3,3],y:[-2,5],alto:230}).ejes({px:1,py:1});
     g.curva(x=>x*x-1,-2.4,2.4); g.punto(-1,0); g.punto(1,0);
     g.texto(-2.3,0.8,"+","etq mano","middle"); g.texto(0,-0.6,"−","etq mano","middle"); g.texto(2.3,0.8,"+","etq mano","middle");
