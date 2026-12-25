@@ -37,7 +37,7 @@ TEMA.registrar({
     { nivel:"Consolidación", enun:R`Divide: $\;(4x^5 - 12x^4 - 7x^2 - 12x - 3) : (x^2 - 3x - 1)$`,
       pasos:[A.division([4,-12,0,-7,-12,-3],[1,-3,-1])], res:R`$C(x) = 4x^3 + 4x + 5$ y $R(x) = 7x + 2$` },
     { nivel:"Consolidación", enun:R`Sin dividir, halla el resto de $P(x) = 4x^3 + 2x - 3$ entre $x - 2$ y entre $x + 2$.`,
-      pasos:[R`$P(2) = 32 + 4 - 3 = 33$`, R`$P(-2) = -32 - 4 - 3 = -39$`], res:R`Los restos son 33 y $-39$.` },
+      pasos:[R`Teorema del resto: $P(2) = 32 + 4 - 3 = 33$`, R`$P(-2) = -32 - 4 - 3 = -39$`], res:R`Los restos son 33 y $-39$.` },
     { nivel:"Problema", enun:R`Halla $k$ para que $\;x^4 - 2x^3 - x^2 + kx + 6\;$ sea divisible por $x + 3$.`,
       pasos:[R`Divisible quiere decir resto 0: $P(-3) = 0$`, R`$81 + 54 - 9 - 3k + 6 = 0$`, R`$132 = 3k \;\Rightarrow\; k = 44$`], res:R`$k = 44$.` },
     { nivel:"Para pensar", enun:R`En una división, el divisor es $x^2 + 1$, el cociente $2x - 3$ y el resto $x + 5$. ¿Cuál es el dividendo?`,
@@ -60,7 +60,7 @@ TEMA.registrar({
     ]},
     { titulo:"Teorema del resto", cuerpo:[
       {prop:[R`El resto de dividir $P(x)$ entre $x - a$ es $P(a)$.`], etq:"Teorema del resto"},
-      {ej:{enun:R`Halla, sin dividir, el resto de $\;(2x^3 - 5x^2 + 3) : (x - 2)$`, sinMarca:true, pasos:[R`$P(2) = 2 \cdot 2^3 - 5 \cdot 2^2 + 3$`, R`$P(2) = 16 - 20 + 3 = -1$`], res:R`El resto es $-1$, igual que con Ruffini.`,
+      {ej:{enun:R`Halla, sin dividir, el resto de $\;(2x^3 - 5x^2 + 3) : (x - 2)$`, sinMarca:true, pasos:[R`Teorema del resto: $P(2) = 2 \cdot 2^3 - 5 \cdot 2^2 + 3$`, R`$P(2) = 16 - 20 + 3 = -1$`], res:R`El resto es $-1$, igual que con Ruffini.`,
         clave:R`Si $P(a) = 0$, entonces $a$ es raíz, la división es exacta y $x - a$ es un factor.`}},
       {comp:{q:R`¿Cuál es el resto de $(x^2 - 3x + 1) : (x - 4)$?`, sol:5, explic:R`$16 - 12 + 1 = 5$`, pista:R`Calcula $P(4)$.`}}
     ]},

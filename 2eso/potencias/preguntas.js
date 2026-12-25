@@ -18,5 +18,5 @@ B(3,"¿Cuál es el mayor?",["Miro primero el exponente: $1,2 \\cdot 10^8$."],"Co
 B(4,"Calcula $\\sqrt{256}$.",["$16^2 = 256$: <b>16</b>. O factorizando: $256 = 2^8$ y $\\sqrt{2^8} = 2^4 = 16$."],"Raíz cuadrada",16,"","Factoriza y divide el exponente entre 2.");
 B(4,"¿Cuánto vale $\\sqrt[3]{-64}$?",["$(-4)^3 = -64$: vale <b>−4</b>."],"Raíz cúbica",["$-4$","No existe","$-8$"],"","Busca un número que al cubo dé $-64$.");
 for(const [s, r] of [["√64 - 3*(-2)^2",["$-4$","$20$","$44$"]],["(7-10)^3 + 5*6",3],["[4^2 - (3+5)] : 2 + √9",7]]) B(4,"Calcula "+K.tex(s),K.op(s),"Operaciones combinadas",r,"","Paréntesis, potencias y raíces, multiplicaciones y divisiones, sumas y restas.");
-B(4,"Una plaza cuadrada tiene 900 m². ¿Cuántos metros mide su contorno?",["Lado:$$\\sqrt{900} = 30 \\text{ m}$$","Contorno:$$4 \\cdot 30 = 120 \\text{ m}$$"],"Problema",120,"m","Primero el lado.");
+B(4,"Una plaza cuadrada tiene 900 m². ¿Cuántos metros mide su contorno?",["Lado:$$\\sqrt{900} = 30 \\text{ m}$$","Contorno:$$4 \\cdot 30 = 120 \\text{ m}$$", "El contorno mide <b>120 m</b>."],"Problema",120,"m","Primero el lado.");
 })();

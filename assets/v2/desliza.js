@@ -207,7 +207,7 @@ EST.tablaFrec = function(o){
     if(c==="n"){
       C.n = [];
       if(o.datos) valores.forEach((v,i)=>{ const k = o.intervalos ? nuevo(`Cuento los datos de ${v}: desde ${F(o.intervalos[i][0])} hasta menos de ${F(o.intervalos[i][1])}. Son <b>${ns[i]}</b>.`, i)
-          : nuevo(`Cuento los ${vx(v)}: salen <b>${ns[i]}</b> veces. Es su <b>frecuencia absoluta</b> $n_i$.`, v); filas[i].push(C.n[i] = [String(ns[i]), k, "", []]); });
+          : nuevo(`Cuento los ${vx(v)}: ${ns[i]===1 ? "sale <b>1</b> vez" : `salen <b>${ns[i]}</b> veces`}. Es su <b>frecuencia absoluta</b> $n_i$.`, v); filas[i].push(C.n[i] = [String(ns[i]), k, "", []]); });
       else valores.forEach((v,i)=>filas[i].push(C.n[i] = [String(ns[i]), kx, "", []]));
       const k = nuevo(`Sumo la columna: $${ns.join(" + ")} = ${N}$. Es $N$, el total de ${nom}.`); total.push(C.nT = [`$N = ${N}$`, k, "", []]);
       C.n.forEach(c=>c[3].push(k));
@@ -219,7 +219,7 @@ EST.tablaFrec = function(o){
     else if(c==="N"){
       acumula("N", "n", Ns, v=>String(v),
         `$N_i$: voy sumando las $n_i$. La primera es igual: <b>${Ns[0]}</b>.`,
-        (i,v)=>`$${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$: hay ${Ns[i]} ${nom} ${menos(i,v)}.`,
+        (i,v)=>`$${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$: hay ${Ns[i]} ${nom} ${/^con /.test(menos(i,v)) ? "" : "que "}${menos(i,v)}.`,
         i=>`Última: $${Ns[i-1]} + ${ns[i]} = ${Ns[i]}$. Sale $N$ ✓`);
     }
     else if(c==="f"){
@@ -235,7 +235,7 @@ EST.tablaFrec = function(o){
       const ok = Math.abs(Ps[Ps.length-1]-100) < 1e-9 && pegado("%","F%");
       if(ok) acumula("F%", "%", Ps, v=>F(v,2)+" %",
         `$F_i$ en %: voy sumando los %, igual que la $N_i$. La primera es igual: <b>${F(Ps[0],2)} %</b>.`,
-        (i,v)=>`$${F(Ps[i-1],2)} + ${F(pc[i],2)} = ${F(Ps[i],2)}$ %: el ${F(Ps[i],2)} % de los ${nom} ${o.menos ? o.menos[i] : "tiene valor "+vx(v)+" o menos"}.`,
+        (i,v)=>`$${F(Ps[i-1],2)} + ${F(pc[i],2)} = ${F(Ps[i],2)}$ %: el ${F(Ps[i],2)} % de ${/^(viviendas|calles|casas|ciudades|familias|personas)$/.test(nom) ? "las" : "los"} ${nom} ${o.menos ? o.menos[i] : "tiene valor "+vx(v)+" o menos"}.`,
         i=>`Última: $${F(Ps[i-1],2)} + ${F(pc[i],2)} = 100$ % ✓`);
       else { const [k1] = simple("F%", i=>F(Ns[i]/N*100,2)+" %", `$F_i$ en %: cada $N_i$ entre ${N}, por 100. Primera fila: ${F(Ns[0]/N*100,2)} %`, `Igual en el resto. La última es 100 % ✓`); luz(C.N && C.N[0], k1); }
     }

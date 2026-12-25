@@ -64,7 +64,7 @@ TEMA.registrar({
     { nivel:"Básico",
       enun:"Para la excursión, si van 12 alumnos cada uno paga 15 € del autobús. ¿Cuánto pagará cada uno si van 20?",
       pasos:["Más alumnos → menos paga cada uno: <b>I</b>.", R`$\dfrac{12}{20} = \dfrac{x}{15} \;\Rightarrow\; 20 \cdot x = 12 \cdot 15 \;\Rightarrow\; x = \dfrac{180}{20} = 9$`,
-             String.raw`<b>Otra forma:</b> con la constante. el autobús cuesta $12 \cdot 15 = 180$ €; $180 : 20 = 9$ €`],
+             String.raw`<b>Otra forma:</b> con la constante. El autobús cuesta $12 \cdot 15 = 180$ €; $180 : 20 = 9$ €`],
       res:"Cada uno pagará <b>9 €</b>." },
     { nivel:"Consolidación",
       enun:"Con 6 cajas abiertas, la cola del súper se atiende en 20 minutos. ¿Cuánto tardaría con 8 cajas abiertas?",

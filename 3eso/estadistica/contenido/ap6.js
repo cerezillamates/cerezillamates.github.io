@@ -23,7 +23,7 @@ TEMA.registrar({
     { nivel:"Práctica", min:6,
       enun:"Días a la semana que vienen andando 20 compañeros. Calcula los cuartiles y el percentil 40 con la columna del % acumulado, comprueba $Q_1$ con los lugares y dibuja la caja."+EST.datos([["Días $x_i$",0,1,2,3,4,5],["Alumnos $n_i$",3,2,4,3,2,6]]),
       pasos:[EST.tablaFrec({valores:[0,1,2,3,4,5], ns:[3,2,4,3,2,6], cols:["n","N","%","F%"], X:"días a la semana que viene andando", nombre:"alumnos",
-        menos:["no vienen nunca","vienen 1 día o menos","2 días o menos","3 o menos","4 o menos","en total"],
+        menos:["no vienen nunca","vienen 1 día o menos","vienen 2 días o menos","vienen 3 o menos","vienen 4 o menos","en total"],
         fin:["$Q_1$: el 25 % es <b>justo</b> el del 1 → media del 1 y el 2: $Q_1 = 1,5$. Con lugares: $20 \\cdot 0,25 = 5$; los datos 5.º y 6.º son 1 y 2 ✓",
              "$Me$: el primero que llega al 50 % es el 60 % → $Me = 3$. $Q_3$: el primero que llega al 75 % es el 100 % → $Q_3 = 5$",
              "$P_{40}$: el primero que llega al 40 % es el 45 % → $P_{40} = 2$"], lado:EST.caja(0,1.5,3,5,5,{titulo:"días andando"})})],
@@ -54,7 +54,7 @@ TEMA.registrar({
     { nivel:"Problema", min:8,
       enun:"Horas de móvil al día de 200 alumnos. Calcula $P_{20}$, $Me$ y $P_{80}$ con el % acumulado. Pedro usa el móvil 4 horas: ¿entre qué percentiles está?"+EST.datos([["Horas $x_i$",1,2,3,4,5],["Alumnos $n_i$",30,50,60,40,20]]),
       pasos:[EST.tablaFrec({valores:[1,2,3,4,5], ns:[30,50,60,40,20], cols:["n","%","F%"], X:"horas de móvil al día", nombre:"alumnos",
-        menos:["usa el móvil 1 h","usa 2 h o menos","usa 3 h o menos","usa 4 h o menos","en total"],
+        menos:["usan el móvil 1 h","usan 2 h o menos","usan 3 h o menos","usan 4 h o menos","en total"],
         fin:["$P_{20}$: el primero que llega al 20 % es el 40 % → 2 h. $Me$: el primero que llega al 50 % es el 70 % → 3 h. $P_{80}$: el 90 % → 4 h",
              "Con 3 h o menos está el 70 %; con 4 h o menos, el 90 %: Pedro está entre el percentil 70 y el 90."]})],
       res:"$P_{20} = 2$ h, $Me = 3$ h y $P_{80} = 4$ h. Pedro, entre los percentiles 70 y 90." }

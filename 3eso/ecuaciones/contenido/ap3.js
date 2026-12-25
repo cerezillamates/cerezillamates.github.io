@@ -58,7 +58,7 @@ TEMA.registrar({
     { titulo:"De geometría", cuerpo:[
       {cols:[
         [{html:A.rect("x + 2","x",{diag:"10"})}],
-        [{ej:{enun:"La base de un rectángulo mide 2 cm más que la altura y la diagonal, 10 cm. ¿Cuánto miden los lados?", pasos:[R`$x^2 + (x + 2)^2 = 10^2$`, R`$2x^2 + 4x - 96 = 0 \;\Rightarrow\; x^2 + 2x - 48 = 0$`, R`$x = \dfrac{-2 \pm 14}{2}$: sale $6$ y $-8$`], res:"La altura mide <b>6 cm</b> y la base, <b>8 cm</b>.",
+        [{ej:{enun:"La base de un rectángulo mide 2 cm más que la altura y la diagonal, 10 cm. ¿Cuánto miden los lados?", pasos:[R`Teorema de Pitágoras: $x^2 + (x + 2)^2 = 10^2$`, R`$2x^2 + 4x - 96 = 0 \;\Rightarrow\; x^2 + 2x - 48 = 0$`, R`$x = \dfrac{-2 \pm 14}{2}$: sale $6$ y $-8$`], res:"La altura mide <b>6 cm</b> y la base, <b>8 cm</b>.",
           clave:"Diagonal en un rectángulo: teorema de Pitágoras."}}]
       ]}
     ]},
