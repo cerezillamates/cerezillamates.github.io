@@ -209,6 +209,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .er-dos p{margin:0 0 .28em}.er-dos p>span{position:relative;display:inline-block}
 .er-por{color:var(--b-rojo)}
 .visto .er-no>span::after{content:"";position:absolute;left:-.25em;right:-.25em;top:52%;height:0;border-top:3px solid var(--b-rojo);border-radius:3px;transform:rotate(-5deg)}
+.visto .er-texto>span{text-decoration:line-through;text-decoration-color:var(--b-rojo);text-decoration-thickness:3px}.visto .er-texto>span::after{display:none}.visto .er-texto .katex{background:linear-gradient(var(--b-rojo),var(--b-rojo)) 0 58%/100% 3px no-repeat}
 .visto .er-sigue{opacity:.38}
 .v-empezar .tc-crono{right:calc(var(--fuera) + var(--filo) + 330px)!important}
 @media (max-width:820px){.v-empezar .tc-crono{display:none}.er-dos{grid-template-columns:minmax(0,1fr)}.er-bien{margin-top:.2em}}

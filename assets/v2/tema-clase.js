@@ -189,7 +189,7 @@ function ojo(A){ var b = el('[data-h="ojo"]'), o = A && A.ojo || {}; b.hidden = 
 function repasa(u, A){ var Z = SES[u.a], e = u.tipo === "i", L = e ? Z.e : Z.m, tapa = '<article class="tc-texto" role="button" tabindex="0" data-r>';
   return '<div class="tc-ficha"><div class="m-fila"><h2 class="m-tit"><span>' + u.d.t + '</span></h2><button type="button" class="m-voltea" data-h="todas">' + (e ? "Respuestas" : "Corregir") + '</button></div><div class="m-flujo"><div class="tc-cuatro ' + (e ? "tc-empezar" : "tc-error") + '">' + L.map(function(x, j){
     return tapa + '<span class="tc-num">' + (j + 1) + "</span><div>" + texto(x[0]) + (e ? '<div class="tc-resp">' + texto(x[1]) + "</div>"
-      : '<div class="er-dos"><div class="er-mal">' + x[1].map(function(l, i){ return '<p class="' + (i === x[2] - 1 ? "er-no" : i >= x[2] ? "er-sigue" : "") + '"><span>' + texto(l) + "</span></p>"; }).join("") + '</div><div class="er-bien">' + x[3].map(function(l){ return "<p>" + texto(l) + "</p>"; }).join("") + '<p class="er-por">' + texto(x[4]) + "</p></div></div>") + "</div></article>"; }).join("") + "</div></div></div>"; }
+      : '<div class="er-dos"><div class="er-mal">' + x[1].map(function(l, i){ return '<p class="' + (i === x[2] - 1 ? /^\$[^$]*\$$/.test(l) ? "er-no" : "er-no er-texto" : i >= x[2] ? "er-sigue" : "") + '"><span>' + texto(l) + "</span></p>"; }).join("") + '</div><div class="er-bien">' + x[3].map(function(l){ return "<p>" + texto(l) + "</p>"; }).join("") + '<p class="er-por">' + texto(x[4]) + "</p></div></div>") + "</div></article>"; }).join("") + "</div></div></div>"; }
 function destapa(L, si){ L.forEach(function(x){ x.classList.toggle("visto", si); }); }
 
 function pinta(){
