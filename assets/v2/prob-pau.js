@@ -63,7 +63,7 @@ const DETRAS = 12;
 function tipos(){
   $$(".ppau[data-a][data-s]").forEach(div => {
     const a = +div.dataset.a, s = div.dataset.s, enClase = e => e.clase && e.a === a && e.s === s;
-    const todos = P().ex.filter(e => esta(e, a, s))
+    const todos = P().ex.filter(e => !e.arch && esta(e, a, s))   // arch: solo en el archivador
       .sort((x, y) => (enClase(y) - enClase(x)) || (!!y.sol - !!x.sol) || (prio(y) - prio(x)) || (y.y - x.y));
     const ex = todos.slice(0, Math.max(DETRAS, todos.filter(enClase).length));
     div.innerHTML = !ex.length ? "" : `<div class="tpau tpau-en-sub"><ol class="tpau-enus">${ex.map((e, k) => `<li class="tpau-enu tpau-nb" id="ej-${e.n}" data-n="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
