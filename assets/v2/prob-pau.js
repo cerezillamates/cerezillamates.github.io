@@ -65,7 +65,8 @@ function tipos(){
     const a = +div.dataset.a, s = div.dataset.s, enClase = e => e.clase && e.a === a && e.s === s;
     const todos = P().ex.filter(e => !e.arch && esta(e, a, s))   // arch: solo en el archivador
       .sort((x, y) => (enClase(y) - enClase(x)) || (!!y.sol - !!x.sol) || (prio(y) - prio(x)) || (y.y - x.y));
-    const ex = todos.slice(0, Math.max(DETRAS, todos.filter(enClase).length));
+    const corte = Math.max(DETRAS, todos.filter(enClase).length);
+    const ex = todos.filter((e, i) => i < corte || e.dist);   // dist: aporta algo distinto y sale siempre
     div.innerHTML = !ex.length ? "" : `<div class="tpau tpau-en-sub"><ol class="tpau-enus">${ex.map((e, k) => `<li class="tpau-enu tpau-nb" id="ej-${e.n}" data-n="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
       <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.c)} · ${esc(e.cv)}${e.pon ? "" : " " + e.y}</p>
       <div class="tpau-enu-b">${enunciado(e)}</div></li>`).join("")}</ol>${ex.length < todos.length ? `<p class="pp-mas"><a href="selectividad.html?a=${a}&amp;s=${encodeURIComponent(s)}">Todos los de este tipo</a></p>` : ""}</div>`;
