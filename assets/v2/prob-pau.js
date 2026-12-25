@@ -84,7 +84,8 @@ function pizarra(){
     abre(li.dataset.n, $$(".tpau-enu", li.parentNode).map(x => x.dataset.n)); };
   document.addEventListener("click", pulsa); document.addEventListener("keydown", pulsa);
   /* enlace a un ejercicio: #ej-47 */
-  const hash = () => { const m = location.hash.match(/^#ej-(\w+)$/); if(m){ const li = document.getElementById("ej-" + m[1]); abre(m[1], li && li.matches(".tpau-enu") ? $$(".tpau-enu", li.parentNode).map(x => x.dataset.n) : [m[1]]); } };
+  let ENTRA = location.hash; // marco.js cambia la dirección al colocar la ficha: se guarda con la que se ha entrado
+  const hash = () => { const m = (ENTRA || location.hash).match(/^#ej-(\w+)$/); if(m){ const li = document.getElementById("ej-" + m[1]); abre(m[1], li && li.matches(".tpau-enu") ? $$(".tpau-enu", li.parentNode).map(x => x.dataset.n) : [m[1]]); } ENTRA = ""; };
   if(document.readyState === "complete") hash(); else addEventListener("load", hash);
   addEventListener("hashchange", hash);
 }

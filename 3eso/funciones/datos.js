@@ -46,8 +46,8 @@ apartados:[
   p:["Pendiente entre $A$ y $B$:$$m = \\frac{1 - (-5)}{1 - (-2)} = \\frac{6}{3} = 2$$","Pendiente entre $B$ y $C$:$$m = \\frac{5 - 1}{3 - 1} = \\frac{4}{2} = 2$$","Las dos pendientes son iguales y comparten el punto $B$: <b>están alineados</b>."]}]},
 
 { t:"Ecuación de la recta", d:"Con un punto y la pendiente, con dos puntos, y las rectas paralelas.", fichas:[
- {t:"Con un punto y la pendiente", h:"<p><b>Ecuación punto-pendiente</b> de la recta que pasa por $P(x_0, y_0)$ con pendiente $m$:</p>$$y - y_0 = m(x - x_0)$$<p>Por $P(2, 1)$ con $m = 3$:</p>$$y - 1 = 3(x - 2)$$$$y - 1 = 3x - 6$$$$y = 3x - 5$$<p><b>Compruebo</b> con el punto, $x = 2$:</p>$$y = 3 \\cdot 2 - 5 = 1$$",
-  g:{x:[-3,6,1],y:[-6,5,1],e:[["r",3,-5],["e",2,1,3,4,{c:"rojo"}],["p",2,1,"P(2, 1)",{d:"o"}],["p",0,-5,"(0, −5)",{c:"verde",d:"no"}]]}},
+ {t:"Con un punto y la pendiente", h:"<p><b>Ecuación punto-pendiente</b> de la recta que pasa por $P(x_0, y_0)$ con pendiente $m$:</p>$$y - y_0 = m(x - x_0)$$<p>Por $P(2, 3)$ con $m = -2$:</p>$$y - 3 = -2(x - 2)$$$$y - 3 = -2x + 4$$$$y = -2x + 7$$<p><b>Compruebo</b> con el punto, $x = 2$:</p>$$y = -2 \\cdot 2 + 7 = 3$$",
+  g:{x:[-3,6,1],y:[-2,8,1],e:[["r",-2,7],["e",2,3,3,1,{c:"rojo"}],["p",2,3,"P(2, 3)",{d:"so"}],["p",0,7,"(0, 7)",{c:"verde",d:"ne"}]]}},
  {t:"Con dos puntos", h:"<p>Por $A(1, 3)$ y $B(3, 7)$.</p><ol class='tc-pasosf'><li>Calculo la <b>pendiente</b>:$$m = \\frac{7 - 3}{3 - 1} = \\frac{4}{2} = 2$$</li><li>Uso la ecuación <b>punto-pendiente</b> con uno de los dos, el que quiera:$$y - 3 = 2(x - 1)$$$$y = 2x + 1$$</li><li><b>Compruebo</b> con el otro punto, $x = 3$:$$y = 2 \\cdot 3 + 1 = 7$$</li></ol>",
   g:{x:[-4,6,1],y:[-2,8,1],e:[["r",2,1],["e",1,3,3,7,{c:"rojo"}],["p",1,3,"A(1, 3)",{d:"o"}],["p",3,7,"B(3, 7)",{d:"o"}]]}},
  {t:"Tres formas de escribir la misma recta", h:"<p><b>Punto-pendiente</b>: se ven un punto, $(1, 3)$, y la pendiente, 2.</p>$$y - 3 = 2(x - 1)$$<p><b>Explícita</b>: la $y$ despejada. Se ven $m$ y $n$.</p>$$y = 2x + 1$$<p><b>General</b>: todo en un lado, igualado a 0 y sin denominadores.</p>$$2x - y + 1 = 0$$<p>Para dibujar la recta o saber su pendiente, la paso a explícita.</p>",

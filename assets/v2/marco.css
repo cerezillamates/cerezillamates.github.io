@@ -149,7 +149,7 @@ body.marco .cm-col::before,body.marco .cm-raiz::after,body.marco .cm-col>*+*::be
 body.marco #teoria .cm-n{padding:0 4px!important;text-align:center}
 body.marco .cm-col{--p:var(--b-morado)}body.marco .cm-col:nth-child(2){--p:var(--b-turquesa)}body.marco .cm-col:nth-child(3){--p:var(--b-naranja)}body.marco .cm-col:nth-child(4){--p:var(--b-lima)}
 body.marco #teoria .cm-n.cm-t{color:var(--p,var(--b-morado))!important;font-size:1.1em;text-decoration:underline;text-decoration-thickness:1.6px;text-underline-offset:4px}
-body.marco #teoria .cm-fin>.cm-n,body.marco #teoria .m-clave{width:fit-content;margin:4px auto;padding:5px 20px!important;color:var(--b-verde);border:1.8px solid var(--b-verde)!important;border-radius:255px 18px 225px 16px/16px 225px 18px 255px!important}
+body.marco #teoria .cm-fin>.cm-n,body.marco #teoria .m-clave{width:fit-content;margin:4px auto;padding:0!important;color:var(--b-verde);border:0!important}
 body.marco .cm-op.no,body.marco .cm-op.no b,body.marco .nota.roja,body.marco .cm-pie{color:var(--b-rojo)!important}body.marco .cm-op.si,body.marco .cm-op.si b{color:var(--b-verde)!important}
 body.marco #teoria .nota.roja{font-size:1em}
 body.marco #teoria mark:not(.dorso *){background:linear-gradient(transparent 12%,#fff07a 12%,#fff07a 88%,transparent 88%)}
@@ -178,7 +178,7 @@ body.tc.marco{background:#e8e4dc}
 .marco .tc-ficha .tc-cuerpo li:nth-child(2) b{color:var(--b-turquesa)}.marco .tc-ficha .tc-cuerpo li:nth-child(3) b{color:var(--b-naranja)}.marco .tc-ficha .tc-cuerpo li:nth-child(4) b{color:var(--b-lima)}
 .marco .tc-ficha .tc-cuerpo .katex{font-size:1em}
 .marco .tc-ficha .tc-cuerpo .katex :is(.mathnormal,.mord,.mbin,.mrel,.mpunct,.mopen,.mclose,.mop,.mathrm,.text,.textrm):not(.delimsizing):not(.delimsizing *):not(.op-symbol){font-family:var(--boli);font-weight:600}
-.marco .tc-ficha .tc-cuerpo .tc-der>.tc-formula:first-child{width:fit-content;padding:4px 22px;color:var(--b-verde);border:1.8px solid var(--b-verde);border-radius:255px 18px 225px 16px/16px 225px 18px 255px}
+.marco .tc-ficha .tc-cuerpo .tc-der>.tc-formula:first-child{width:fit-content;padding:0;color:var(--b-verde)}
 .marco .tc-ficha .tc-cuerpo .tc-ojo{background:none;padding:0;color:var(--b-rojo)}.marco .tc-ficha .tc-cuerpo .tc-ojo b{color:inherit}
 .marco .tc-ficha .tc-graf text{font-family:var(--boli);font-weight:700;font-size:1.15em}
 .marco .tc-ficha .tc-pizarrin{border:0;background:none;padding:0}
