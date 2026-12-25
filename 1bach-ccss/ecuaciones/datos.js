@@ -76,4 +76,4 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Ecuaciones y sistemas", "Ecuacio
  ["Una fábrica gasta en agua, luz y gas 900 € al mes. La luz cuesta el triple que el agua, y el gas, 100 € menos que la luz. ¿Cuánto paga de cada?", [S3("x + y + z = 900","y = 3x","z = y - 100"), R`$$x + 3x + 3x - 100 = 900$$$$7x = 1000$$$$x \approx 142,86$$`, "De agua, <b>142,86 €</b>; de luz, <b>428,57 €</b>, y de gas, <b>328,57 €</b>."]]]}
 ]);
 })();
-window.TEMA.num = 3;
+window.TEMA.num = 4;

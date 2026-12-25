@@ -1,5 +1,5 @@
 /* bateria.js — batería tipo test para preparar el trabajo final.
-   · El alumno escribe su nombre y hace las preguntas de una en una. Si no sabe una, puede saltarla (0 puntos).
+   · El alumno escribe su nombre y hace las preguntas de una en una. Si no sabe una, primero sale una pista (cuenta como intento) y solo después puede ver la solución (0 puntos).
    · Si sale de la pantalla (otra pestaña, otra ventana u otra aplicación) o la recarga, empieza de nuevo.
    · Si falla: retroalimentación de esa respuesta (o una pista); al segundo fallo, una pista más clara.
    · Puntos: 0,5 a la primera, 0,25 a la segunda y 0 después. Al terminar: nota sobre 10 y un CÓDIGO
@@ -104,7 +104,7 @@ function pregunta(){
     <div class="bt-q">${tx(p.q)}</div>
     ${campo}
     <div class="bt-fb" id="fb" hidden></div>
-  </section>`, vecinas(i) + `<button class="bt-b" id="nolase">${practica ? "Ver la solución" : "No la sé, sigo"}</button>`);
+  </section>`, vecinas(i) + `<button class="bt-b" id="nolase">${E.intentos[i] ? "Ver la solución" : "No la sé: una pista"}</button>`);
   document.getElementById("nolase").onclick = salta;
   if(p.opciones) raiz.querySelectorAll(".bt-op").forEach(b=>b.onclick = () => responde(+b.dataset.k === p.ok, +b.dataset.k, b));
   else {
@@ -118,9 +118,11 @@ function pregunta(){
 function vecinas(i){ return practica && i + 1 === T.test.length ? `<a class="bt-b" href="#">Hacer la batería</a>` : ""; }
 function sigue(i){ pie.innerHTML = practica ? vecinas(i) : `<button class="bt-b main" id="sig">${i+1 < T.test.length ? "Siguiente" : "Ver mi nota"}</button>`;
   const b = document.getElementById("sig"); if(b){ b.onclick = () => { E.i++; guarda(); E.i < T.test.length ? pregunta() : final(); }; b.focus({preventScroll:true}); } }
+function verSolucion(){ const b = document.getElementById("nolase"); if(b) b.textContent = "Ver la solución"; }
 function salta(){
   const i = E.i, p = T.test[i];
   if(E.hecho[i]) return;
+  if(!E.intentos[i]){ E.intentos[i] = 1; guarda(); verSolucion(); fb("mal", `<b>Inténtalo antes de ver la solución.</b> <div class="bt-pista"><b>Pista:</b> ${tx(p.pista)}</div>${practica ? "" : "<small>Si la aciertas ahora: 0,25 puntos.</small>"}`); return; }   // nunca la solución a la primera
   E.cuartos[i] = 0; E.hecho[i] = true; E.saltada[i] = true; guarda();
   raiz.querySelectorAll(".bt-op").forEach(b=>{ b.disabled = true; if(+b.dataset.k === p.ok) b.classList.add("bien"); });
   const inp = document.getElementById("r"); if(inp){ inp.disabled = true; inp.value = String(p.sol).replace(".", ","); document.getElementById("comp").disabled = true; }
@@ -144,7 +146,7 @@ function responde(bien, k, boton){
     fb("bien", `<b>${n===1 ? "Bien, a la primera." : "Ahora sí."}</b>${practica ? "" : ` <span class="bt-pts">+${notaTxt(q)}</span>`}
       <div class="bt-ex">${tx(p.explic)}</div>`);
   } else {
-    guarda();
+    guarda(); verSolucion();
     if(boton){ boton.classList.add("mal"); boton.disabled = true; }
     const n = E.intentos[i];
     const r = (k!=null && p.retro && p.retro[k]) ? p.retro[k] : null;

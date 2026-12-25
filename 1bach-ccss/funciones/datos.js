@@ -77,4 +77,4 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Funciones", "Dominio, composici�
  ["Una ciudad tenía 80 000 habitantes en 2010 y 92 000 en 2020. ¿Cuántos tendrá en 2060 si sigue igual? ¿Es fiable?", [R`$$m = \dfrac{12\,000}{10} = 1200$$$$80\,000 + 1200 \cdot 50 = 140\,000$$Salen <b>140 000</b>, pero está muy lejos de los datos: <b>no es fiable</b>.`]]]}
 ]);
 })();
-window.TEMA.num = 5;
+window.TEMA.num = 6;

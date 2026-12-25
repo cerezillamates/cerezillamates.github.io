@@ -57,4 +57,4 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Probabilidad", "Sucesos, combina
  ["Tres autobuses, A, B y C, llevan a la mitad, a un tercio y a un sexto de los estudiantes. Llegan tarde con probabilidad $0,1$, $0,15$ y $0,3$. Si un estudiante ha llegado tarde, ¿qué autobús es más probable que haya cogido?", [R`Cada uno pone $0,05$ de los $0,15$:$$\dfrac{0,05}{0,15} = \dfrac{1}{3}$$Los tres son <b>igual de probables</b>.`]]]}
 ]);
 })();
-window.TEMA.num = 9;
+window.TEMA.num = 10;
