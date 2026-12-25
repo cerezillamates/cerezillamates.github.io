@@ -97,7 +97,7 @@ TEMA.registrar({
       res:"a) sectores o barras, b) polígono, c) histograma y d) barras." },
     { nivel:"Problema", min:4,
       enun:"En una encuesta a 80 vecinos, el sector «voy en bici» mide 54°. ¿Cuántos vecinos van en bici? ¿Qué porcentaje es?",
-      pasos:["Qué parte del círculo es: $\\dfrac{54}{360} = 0,15$", "Vecinos: $0,15 \\cdot 80 = 12$", "Porcentaje: $0,15 \\cdot 100 = 15\\,\\%$"],
+      pasos:["Qué parte del círculo es: $\\dfrac{54}{360} = 0,15$", "Vecinos: $0,15 \\cdot 80 = 12$", "Porcentaje: $0,15 \\cdot 100 = 15$"],
       res:"<b>12 vecinos</b>, el <b>15 %</b>." },
     { nivel:"Reto", min:5,
       enun:"El Ayuntamiento publica los viajeros del autobús urbano en dos meses con el eje vertical desde 9000:"+engana([9200,9800],9000,10000,["mayo","junio"])+" Dice: «¡Los viajeros se han cuadruplicado!». ¿Es verdad? ¿Cuánto han subido en %?",

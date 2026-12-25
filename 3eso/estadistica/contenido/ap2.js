@@ -187,7 +187,7 @@ TEMA.registrar({
         {comp:{q:"Contenedores: 2, 3, 2, 1, 2, 3. ¿Cuál es la $n_i$ del 2?", sol:3, explic:"El 2 sale 3 veces.", pista:"Cuenta cuántas veces sale el 2."}},
         {comp:{q:"Un valor sale 6 veces de 24 datos. $f_i =$", sol:0.25, explic:"$f_i = \\dfrac{6}{24} = 0,25$", pista:"Divide $n_i$ entre $N$."}},
         {comp:{q:"Las $n_i$ son 3, 5 y 4 ($N = 12$). $F_i$ del segundo valor =", sol:0.6667, tol:0.005, explic:"$N_i = 8$ y $\\dfrac{8}{12} \\approx 0,67$", pista:"Suma hasta ese valor y divide entre $N$."}},
-        {comp:{q:"$F_i = 0,35$. ¿Qué porcentaje de datos es menor o igual que ese valor?", sol:35, unidad:"%", explic:"$0,35 \\cdot 100 = 35\\,\\%$", pista:"Multiplica por 100."}}
+        {comp:{q:"$F_i = 0,35$. ¿Qué porcentaje de datos es menor o igual que ese valor?", sol:35, unidad:"%", explic:"$0,35 \\cdot 100 = 35$", pista:"Multiplica por 100."}}
       ]}
     ]}
   ]

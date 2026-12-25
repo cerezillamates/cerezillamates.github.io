@@ -12,7 +12,7 @@ const pct = (mag, total, parte) => cuadro(mag, "Porcentaje (%)", [total, "100"],
 // la fórmula del tipo 3 con fracción horizontal
 const FORM = R`\% = \dfrac{\text{parte}}{\text{total}} \cdot 100`;
 const FORMV = R`\% = \dfrac{\text{lo que sube o baja}}{\text{lo de antes}} \cdot 100`;
-const pc = (parte, total, res) => R`$\% = \dfrac{${parte}}{${total}} \cdot 100 = ${res}\,\%$`;
+const pc = (parte, total, res) => R`$\% = \dfrac{${parte}}{${total}} \cdot 100 = ${res}$`;
 TEMA.registrar({
   num: "6.3",
   titulo: "Porcentajes · Tipo 3: calcular el % dadas la cantidad inicial y la final",
@@ -29,19 +29,19 @@ TEMA.registrar({
     { nivel:"Práctica", min:6,
       enun:"En un hotel hay 325 personas: 39 italianas, 117 francesas, 78 alemanas y el resto rusas. ¿Qué porcentaje representa cada grupo?",
       pasos:["El total son las 325 personas. Una fórmula para cada grupo:",
-             R`Italianas: $\dfrac{39}{325} \cdot 100 = 12\,\%$`,
-             R`Francesas: $\dfrac{117}{325} \cdot 100 = 36\,\%$`,
-             R`Alemanas: $\dfrac{78}{325} \cdot 100 = 24\,\%$`,
-             R`Rusas: $325 - 39 - 117 - 78 = 91$ → $\dfrac{91}{325} \cdot 100 = 28\,\%$`,
+             R`Italianas: $\dfrac{39}{325} \cdot 100 = 12$`,
+             R`Francesas: $\dfrac{117}{325} \cdot 100 = 36$`,
+             R`Alemanas: $\dfrac{78}{325} \cdot 100 = 24$`,
+             R`Rusas: $325 - 39 - 117 - 78 = 91$ → $\dfrac{91}{325} \cdot 100 = 28$`,
              "Compruebo: 12 + 36 + 24 + 28 = 100 % ✓"],
       res:"Hay un <b>12 %</b> de italianas, un <b>36 %</b> de francesas, un <b>24 %</b> de alemanas y un <b>28 %</b> de rusas." },
     { nivel:"Práctica", min:5,
       enun:"Una caja tiene 40 globos: 14 rojos, 10 azules, 6 verdes y el resto amarillos. Halla el porcentaje de globos de cada color.",
       pasos:["Amarillos: 40 − 14 − 10 − 6 = 10. El total son los 40 globos.",
-             R`Rojos: $\dfrac{14}{40} \cdot 100 = 35\,\%$`,
-             R`Azules: $\dfrac{10}{40} \cdot 100 = 25\,\%$`,
-             R`Verdes: $\dfrac{6}{40} \cdot 100 = 15\,\%$`,
-             R`Amarillos: $\dfrac{10}{40} \cdot 100 = 25\,\%$`,
+             R`Rojos: $\dfrac{14}{40} \cdot 100 = 35$`,
+             R`Azules: $\dfrac{10}{40} \cdot 100 = 25$`,
+             R`Verdes: $\dfrac{6}{40} \cdot 100 = 15$`,
+             R`Amarillos: $\dfrac{10}{40} \cdot 100 = 25$`,
              "Compruebo: 35 + 25 + 15 + 25 = 100 % ✓"],
       res:"Hay un <b>35 %</b> de globos rojos, un <b>25 %</b> azules, un <b>15 %</b> verdes y un <b>25 %</b> amarillos." },
     { nivel:"Práctica", min:5,
@@ -55,22 +55,22 @@ TEMA.registrar({
       pasos:[R`<b>a)</b> La parte es 3 y el total, 7: $\dfrac{3}{7} \cdot 100 = \dfrac{300}{7} \approx 42,86\,\%$`,
              "<b>b)</b> Lo pruebo con 100 personas: adultos, el 60 % de 100 = 60 personas.",
              R`Jubilados: el 25 % de 60 $= 0,25 \cdot 60 = 15$ personas`,
-             R`$\dfrac{15}{100} \cdot 100 = 15\,\%$ del pueblo`],
+             R`$\dfrac{15}{100} \cdot 100 = 15$ del pueblo`],
       res:"a) Se dan cuenta aproximadamente el <b>42,86 %</b> de los alumnos.<br>b) Está jubilado el <b>15 %</b> del pueblo." }
   ],
 
   casa: [
     { nivel:"Básico", enun:"Mi hermana tiene rotuladores: 10 azules, 5 amarillos, 15 verdes y 20 morados. ¿Qué porcentaje tiene de cada color?",
       pasos:["Total: 10 + 5 + 15 + 20 = 50 rotuladores.",
-             R`Azules: $\dfrac{10}{50} \cdot 100 = 20\,\%$`, R`Amarillos: $\dfrac{5}{50} \cdot 100 = 10\,\%$`,
-             R`Verdes: $\dfrac{15}{50} \cdot 100 = 30\,\%$`, R`Morados: $\dfrac{20}{50} \cdot 100 = 40\,\%$`],
+             R`Azules: $\dfrac{10}{50} \cdot 100 = 20$`, R`Amarillos: $\dfrac{5}{50} \cdot 100 = 10$`,
+             R`Verdes: $\dfrac{15}{50} \cdot 100 = 30$`, R`Morados: $\dfrac{20}{50} \cdot 100 = 40$`],
       res:"Tiene un <b>20 %</b> azules, un <b>10 %</b> amarillos, un <b>30 %</b> verdes y un <b>40 %</b> morados." },
     { nivel:"Básico", enun:"Otra caja de rotuladores tiene 9 azules, 24 amarillos y 27 morados. ¿Qué porcentaje hay de cada color?",
-      pasos:["Total: 9 + 24 + 27 = 60", R`Azules: $\dfrac{9}{60} \cdot 100 = 15\,\%$`, R`Amarillos: $\dfrac{24}{60} \cdot 100 = 40\,\%$`, R`Morados: $\dfrac{27}{60} \cdot 100 = 45\,\%$`],
+      pasos:["Total: 9 + 24 + 27 = 60", R`Azules: $\dfrac{9}{60} \cdot 100 = 15$`, R`Amarillos: $\dfrac{24}{60} \cdot 100 = 40$`, R`Morados: $\dfrac{27}{60} \cdot 100 = 45$`],
       res:"Hay un <b>15 %</b> de azules, un <b>40 %</b> de amarillos y un <b>45 %</b> de morados." },
     { nivel:"Consolidación", enun:"En un hotel hay 120 personas: 24 portuguesas, 36 alemanas y el resto españolas. Calcula el porcentaje de cada nacionalidad.",
-      pasos:[R`Portuguesas: $\dfrac{24}{120} \cdot 100 = 20\,\%$`, R`Alemanas: $\dfrac{36}{120} \cdot 100 = 30\,\%$`,
-             R`Españolas: $120 - 24 - 36 = 60$ → $\dfrac{60}{120} \cdot 100 = 50\,\%$ (y 20 + 30 + 50 = 100 ✓)`],
+      pasos:[R`Portuguesas: $\dfrac{24}{120} \cdot 100 = 20$`, R`Alemanas: $\dfrac{36}{120} \cdot 100 = 30$`,
+             R`Españolas: $120 - 24 - 36 = 60$ → $\dfrac{60}{120} \cdot 100 = 50$ (y 20 + 30 + 50 = 100 ✓)`],
       res:"Hay un <b>20 %</b> de portugueses, un <b>30 %</b> de alemanes y un <b>50 %</b> de españoles." },
     { nivel:"Consolidación", enun:"En un centro de 680 alumnos han aprobado matemáticas 476. ¿Qué porcentaje ha aprobado?",
       pasos:[pc("476", "680", "70")],
@@ -92,7 +92,7 @@ TEMA.registrar({
       {def:["Divido la <b>parte</b> entre el <b>total</b> y multiplico por 100.", {formula:FORM}], etq:"La fórmula"},
       {ej:{etq:"🏨 Problema de examen", enun:"En un hotel hay 120 personas y 24 son portuguesas. ¿Qué porcentaje son?",
         pasos:["La parte son las 24 portuguesas; el total, las 120 personas.",
-               R`$\% = \dfrac{24}{120} \cdot 100 = 0,2 \cdot 100 = 20\,\%$`],
+               R`$\% = \dfrac{24}{120} \cdot 100 = 0,2 \cdot 100 = 20$`],
         res:"El <b>20 %</b> son portuguesas."}},
       {aviso:["El resultado se da en <b>porcentaje</b>: 20 %, no 0,2."]}
     ]},
@@ -106,8 +106,8 @@ TEMA.registrar({
     { titulo:"Los porcentajes de un grupo", cuerpo:[
       {ej:{etq:"🖍️ Problema de examen", enun:"Mi hermana tiene 10 rotuladores azules, 5 amarillos, 15 verdes y 20 morados. ¿Qué porcentaje tiene de cada color?",
         pasos:["Total: 10 + 5 + 15 + 20 = 50",
-               R`Azules: $\dfrac{10}{50} \cdot 100 = 20\,\%$`, R`Amarillos: $\dfrac{5}{50} \cdot 100 = 10\,\%$`,
-               R`Verdes: $\dfrac{15}{50} \cdot 100 = 30\,\%$`, R`Morados: $\dfrac{20}{50} \cdot 100 = 40\,\%$`],
+               R`Azules: $\dfrac{10}{50} \cdot 100 = 20$`, R`Amarillos: $\dfrac{5}{50} \cdot 100 = 10$`,
+               R`Verdes: $\dfrac{15}{50} \cdot 100 = 30$`, R`Morados: $\dfrac{20}{50} \cdot 100 = 40$`],
         res:"Tiene un <b>20 %</b> azules, un <b>10 %</b> amarillos, un <b>30 %</b> verdes y un <b>40 %</b> morados."}},
       {html:barra([[20,"20 %","a"],[10,"10 %","r"],[30,"30 %","v"],[40,"40 %","z"]],"Todos juntos suman el 100 %")},
       {truco:["Los porcentajes de todos los grupos <b>suman 100 %</b>: así compruebas, y el último sale restando."], etq:"🪄 Truco"}
@@ -143,9 +143,9 @@ TEMA.registrar({
         "Compruebo: los porcentajes de todos los grupos suman 100 %."
       ]}]},
       {estudio:[
-        {comp:{q:"En un grupo de 80 personas, 12 son zurdas. ¿Qué porcentaje?", sol:15, unidad:"%", explic:"12 : 80 · 100 = 15 %", pista:"La parte entre el total, por 100."}},
-        {comp:{q:"Un precio pasa de 40 € a 46 €. ¿Qué porcentaje sube?", sol:15, unidad:"%", explic:"Sube 6 €. 6 : 40 · 100 = 15 %", pista:"Primero resta: ¿cuánto ha subido?"}},
-        {comp:{q:"Unas zapatillas pasan de 60 € a 48 €. ¿Qué descuento es?", sol:20, unidad:"%", explic:"Baja 12 €. 12 : 60 · 100 = 20 %", pista:"El total es el precio de antes."}}
+        {comp:{q:"En un grupo de 80 personas, 12 son zurdas. ¿Qué porcentaje?", sol:15, unidad:"%", explic:"12 : 80 · 100 = 15", pista:"La parte entre el total, por 100."}},
+        {comp:{q:"Un precio pasa de 40 € a 46 €. ¿Qué porcentaje sube?", sol:15, unidad:"%", explic:"Sube 6 €. 6 : 40 · 100 = 15", pista:"Primero resta: ¿cuánto ha subido?"}},
+        {comp:{q:"Unas zapatillas pasan de 60 € a 48 €. ¿Qué descuento es?", sol:20, unidad:"%", explic:"Baja 12 €. 12 : 60 · 100 = 20", pista:"El total es el precio de antes."}}
       ]}
     ]}
   ]
