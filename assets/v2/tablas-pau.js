@@ -43,6 +43,8 @@ function conv(e){
 }
 const COLS = [["M", "Modelo"], ["J", "Ordinaria"], ["X", "Extraord."], ["R1", "Reserva 1"], ["R2", "Reserva 2"], ["R3", "Reserva 3"], ["R4", "Reserva 4"], ["S", "Suplentes y reservas"]];
 
+/* La impresión está preparada pero apagada hasta que Mercedes decida cómo se da el permiso a sus alumnos */
+const IMPRIMIR = false;
 let L, TIPOS, DENTRO, FUERA, resalte = null, vista = "and";
 const chip = (e, d) => `<button type="button" class="tp-ej" data-n="${esc(e.n)}" data-k="${esc(codigos(e).join(" "))}" title="${esc(nombre(e) + ": " + codigos(e).map(k => TIPOS.find(t => t.k === k).t).join(", "))}">${codigos(e).map(k => `<b>${k}</b>`).join(" ")}${d ? `<small>${d}</small>` : ""}</button>`;
 const anos = xs => [...new Set(xs.map(v => v.e.y))].sort((a, b) => b - a);
@@ -78,19 +80,19 @@ function monta(){
   const marcar = {"programacion-lineal": "tabla.html", analisis: "#funciones"}[TEMA_];
   s.innerHTML = `<div class="m-fila tp-fila"><h2 class="m-tit"><span>${YO[1]}: tabla PAU</span></h2><button type="button" class="m-voltea" data-tp="detras">Ejercicios</button></div>
     <div class="tp-mandos"><span class="tp-dos" role="group" aria-label="Tabla"><button type="button" data-vista="and">Andalucía</button><button type="button" data-vista="resto">Otras comunidades</button></span>
-      <button type="button" class="boton fino solo-profe" data-tp="tabla">Imprimir la tabla</button>${marcar ? `<a href="${marcar}">Marcar los hechos</a>` : ""}<span class="tp-nota"></span></div>
+      ${IMPRIMIR ? '<button type="button" class="boton fino solo-profe" data-tp="tabla">Imprimir la tabla</button>' : ""}${marcar ? `<a href="${marcar}">Marcar los hechos</a>` : ""}<span class="tp-nota"></span></div>
     <div class="tp-ley" role="group" aria-label="Tipos de ejercicio">${TIPOS.map(t => `<button type="button" data-k="${t.k}" aria-pressed="false"><b>${t.k}</b> ${esc(t.t)}</button>`).join("")}</div>
     <div class="tp-caja" tabindex="0" role="region" aria-label="Tabla PAU"></div>
     ${FUERA.size ? `<p class="tp-fuera">Fuera de la tabla: ${[...FUERA].map(([k, v], i) => `<button type="button" data-f="${i}">${esc(k)} (${v.n})</button>`).join(", ")}</p>` : ""}`;
   papel.prepend(s);
   /* detrás: volver a la tabla e imprimir los enunciados */
   const fila = $("#pau-limpia").parentNode;
-  fila.insertAdjacentHTML("beforeend", `<details class="tp-imp solo-profe"><summary class="boton fino">Imprimir enunciados</summary><div>
+  fila.insertAdjacentHTML("beforeend", (IMPRIMIR ? `<details class="tp-imp solo-profe"><summary class="boton fino">Imprimir enunciados</summary><div>
       <button type="button" data-imp="a5">Uno por hoja A5, con espacio para escribir</button><button type="button" data-imp="a4">Dos hojas A5 en cada A4, para recortar</button>
-      <button type="button" data-imp="seguidos">Seguidos, en A4</button></div></details><span class="tp-eleg solo-profe" aria-live="polite"></span><button type="button" class="m-voltea" data-tp="delante">Tabla PAU</button>`);
+      <button type="button" data-imp="seguidos">Seguidos, en A4</button></div></details><span class="tp-eleg solo-profe" aria-live="polite"></span>` : "") + `<button type="button" class="m-voltea" data-tp="delante">Tabla PAU</button>`);
   document.body.style.setProperty("--tema", YO[2]);
-  new MutationObserver(casillas).observe($("#pau-lista"), {childList: true});
-  pintaTabla(); casillas();
+  if(IMPRIMIR){ new MutationObserver(casillas).observe($("#pau-lista"), {childList: true}); casillas(); }
+  pintaTabla();
 
   const q = new URLSearchParams(location.search);
   pon(!(["a", "s", "t", "c", "y", "desde"].some(k => q.has(k)) || /^#(?!tabla$)./.test(location.hash)));
@@ -112,7 +114,7 @@ function monta(){
     if(ev.target.closest("[data-tp=delante]")) voltea(true);
     if(ev.target.closest(".tp-quita")){ ELEG.clear(); casillas(); }
     const b = ev.target.closest("[data-imp]"); if(b){ $(".tp-imp").open = false; imprimeEnunciados(b.dataset.imp); } });
-  document.addEventListener("click", ev => { const d = $(".tp-imp"); if(d.open && !d.contains(ev.target)) d.open = false; });
+  if(IMPRIMIR) document.addEventListener("click", ev => { const d = $(".tp-imp"); if(d.open && !d.contains(ev.target)) d.open = false; });
 }
 const delTipo = () => { const t = TIPOS.find(x => x.k === resalte); return t ? {a: t.a, s: t.s} : {}; };
 function pintaTabla(){
