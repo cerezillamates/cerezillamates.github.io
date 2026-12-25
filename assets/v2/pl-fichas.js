@@ -134,6 +134,8 @@ ul.addEventListener("keydown", ev => { if(ev.key === "Enter" || ev.key === " "){
 document.addEventListener("keydown", ev => { if(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta || ev.target.closest("input, select, textarea")) return;
   if(ev.key === "ArrowRight" || ev.key === "PageDown") pasa(1); if(ev.key === "ArrowLeft" || ev.key === "PageUp") pasa(-1); });
 let reloj; addEventListener("resize", () => { clearTimeout(reloj); reloj = setTimeout(() => { const y = hoja * por; pinta(); hoja = Math.floor(y / por); pinta(); }, 120); });
+/* para la tabla PAU que va delante (tablas-pau.js) */
+window.PAULISTA = {ex: EX, xs: () => XS, abre: (n, l) => abrir(+n, l && l.map(Number)), enun: enunciado, pinta, filtra: o => { F.forEach(x => x.value = ""); ft.value = o.a || ""; fc.value = o.c || ""; fy.value = o.y || ""; fq.value = o.q || ""; filtra(); }};
 /* #e38: un ejercicio; #t7: los de un tipo */
 const ruta = () => { const m = location.hash.match(/^#([et])(\d+)$/); if(m && m[1] === "t" && TIP[m[2]]){ F.forEach(x => x.value = ""); ft.value = m[2]; filtra(); } if(m && m[1] === "e") abrir(+m[2], XS.map(e => e.n)); };
 filtra(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(pinta);
