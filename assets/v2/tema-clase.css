@@ -142,6 +142,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .tc-cuatro article{display:grid;grid-template-columns:2.3em minmax(0,1fr);grid-gap:0 10px;align-content:start;padding:14px 0;border-top:1px solid var(--linea);font-size:calc(1.02em*var(--letra,1));line-height:1.42}
 .tc-cuatro article:nth-child(-n+2){border-top:0;padding-top:2px}
 .tc-cuatro article.cg{grid-template-columns:2.3em minmax(0,1fr) minmax(0,1.25fr)}
+.tc-cuatro article.cp{grid-template-columns:2.3em minmax(0,.62fr) minmax(0,1.63fr)}
 .tc-cuatro .tc-num{display:flex;align-items:center;justify-content:center;width:2em;height:2em;border:2px solid var(--azul);border-radius:50%;color:var(--azul);font:700 1em var(--f-titulo);text-decoration:none}
 .tc-cuatro .tc-num:hover{background:var(--azul);color:#fff}
 .tc-cuatro ol{list-style:none;margin:.2em 0 0;padding:0}
@@ -149,7 +150,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .v-cuatro:not(.con-indice) .tc-indice{display:none}
 .tc-cuatro .tc-varias{grid-gap:6px}
 .tc-cuatro .tc-tabla{font-size:.86em;margin:.3em 0 .4em}
-@media (max-width:820px){.tc-cuatro{display:block}.tc-cuatro .tc-num+div::before{content:"";float:right;width:18px;height:1em}.tc-cuatro article.cg{grid-template-columns:2.3em minmax(0,1fr)}.tc-cuatro .cg .tc-fig,.tc-cuatro .cg .tc-varias{grid-column:1/-1}.tc-cuatro .tc-graf{max-height:none}}
+@media (max-width:820px){.tc-cuatro{display:block}.tc-cuatro .tc-num+div::before{content:"";float:right;width:18px;height:1em}.tc-cuatro article.cg,.tc-cuatro article.cp{grid-template-columns:2.3em minmax(0,1fr)}.tc-cuatro .cg .tc-fig,.tc-cuatro .cg .tc-varias{grid-column:1/-1}.tc-cuatro .tc-graf{max-height:none}}
 
 /* ---------- la ficha y su reverso, como en papel de cuadros ---------- */
 .tc{--banda:#2f7d4f}

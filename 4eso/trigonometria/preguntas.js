@@ -1,13 +1,13 @@
 /* Batería de 20 para el examen */
 (function(){
 var B = K.bat, R = String.raw;
-function T(b, c, N, a, o){ return G.f([["p", [[0,0],[b,0],[0,c]], {lados: N}], ["r", [0,0],[b,0],[0,c]]].concat(a ? [["g", [b,0],[0,0],[0,c], a, {sep: o || 26}]] : [])); }
+function T(b, c, N, a, o){ return G.f([["p", [[0,0],[b,0],[0,c]], {lados: N}], ["r", [0,0],[b,0],[0,c]]].concat(a ? [["g", [b,0],[0,0],[0,c], a, o ? {sep: o} : {}]] : [])); }
 B(1,R`¿Cuánto vale $\sen \alpha$?`,[R`$$\sen \alpha = \dfrac{3}{5}$$`],"Definición",[R`$\dfrac{3}{5}$`,R`$\dfrac{4}{5}$`,R`$\dfrac{3}{4}$`],"","Opuesto entre hipotenusa.",T(4,3,["4","5","3"],"α"));
 B(1,R`Si $\cos \alpha = 0,6$ y $\alpha$ es agudo, ¿cuánto vale $\sen \alpha$?`,[R`$$\sen \alpha = \sqrt{1 - 0,36} = 0,8$$`],"Relación fundamental",0.8,"",R`$\sen^2 \alpha + \cos^2 \alpha = 1$`);
 B(1,R`Si $\sen \alpha = \dfrac{1}{2}$ y $\alpha$ es agudo, $\tg \alpha$ vale…`,["Es el ángulo de 30°."],"Ángulos de 30°, 45° y 60°",[R`$\dfrac{\sqrt{3}}{3}$`,R`$\sqrt{3}$`,"$1$"],"","¿Qué ángulo es?");
 B(1,R`¿Qué ángulo agudo tiene $\tg \alpha = 1$? Da los grados.`,["45°"],"Ángulos de 30°, 45° y 60°",45,"°","Los dos catetos son iguales.");
 B(1,"¿Cuál de estos números no puede ser el seno de un ángulo?",["El seno está entre −1 y 1."],"Valores posibles",["$1,3$","$0,99$",R`$\dfrac{2}{3}$`],"","La hipotenusa es el lado mayor.");
-B(2,"¿Cuánto mide $x$, en cm? Redondea a las décimas.",[R`$$x = 20 \cdot \sen 30^\circ = 10$$`],"Hallar un lado",10,"cm","Opuesto e hipotenusa: seno.",T(17.32,10,["","20 cm","x"],"30°",32));
+B(2,"¿Cuánto mide $x$, en cm? Redondea a las décimas.",[R`$$x = 20 \cdot \sen 30^\circ = 10$$`],"Hallar un lado",10,"cm","Opuesto e hipotenusa: seno.",T(17.32,10,["","20 cm","x"],"30°"));
 B(2,"Para hallar $x$ hago…",[R`Contiguo e hipotenusa: coseno.$$x = 15 \cdot \cos 42^\circ$$`],"Elegir la razón",[R`$15 \cdot \cos 42^\circ$`,R`$15 \cdot \sen 42^\circ$`,R`$\dfrac{15}{\cos 42^\circ}$`],"","¿$x$ es el opuesto o el contiguo?",T(11.15,10.04,["x","15",""],"42°"));
 B(2,"Los catetos miden 6 cm y 8 cm. ¿Cuánto mide el ángulo opuesto al de 6? Da los grados redondeados a las unidades.",[R`$$\tg \alpha = \dfrac{6}{8} = 0,75$$$$\alpha \approx 36,87^\circ$$Redondeado, <b>37°</b>.`],"Hallar un ángulo",37,"°","Opuesto entre contiguo.");
 B(2,"Un ángulo agudo de un triángulo rectángulo mide 28,5°. ¿Cuánto mide el otro?",[R`$$90^\circ - 28,5^\circ = 61,5^\circ$$`],"Ángulos",61.5,"°","Suman 90°.");
