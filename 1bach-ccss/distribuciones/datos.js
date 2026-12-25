@@ -74,4 +74,4 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables a
  ["¿Por qué no se usa la normal para $B(6; 0,3)$? ¿Qué se hace entonces?", [R`$np = 1,8$, menor que 5: se parecen poco.`, "Con $n$ pequeño se usa la <b>fórmula de la binomial</b>, que es exacta."]]]}
 ]);
 })();
-window.TEMA.num = 10;
+window.TEMA.num = 11;

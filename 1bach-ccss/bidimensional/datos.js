@@ -56,4 +56,4 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Estadística bidimensional", "Do
  ["Con $r = 0,15$, alguien usa la recta de regresión para estimar. ¿Qué le dices?", ["Que no sirve de mucho: la correlación es muy <b>débil</b> y los puntos están lejos de la recta."]]]}
 ]);
 })();
-window.TEMA.num = 8;
+window.TEMA.num = 9;

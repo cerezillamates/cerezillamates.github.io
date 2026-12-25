@@ -61,4 +61,4 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Inecuaciones y sistemas de inecu
  ["Escribe la inecuación de la zona pintada.", [R`La recta pasa por $(0, 3)$ y $(3, 0)$: $x + y = 3$.`, R`El $(0, 0)$ no está pintado, así que:$$x + y \ge 3$$`], {x:[-2,6,1],y:[-2,6,1],e:[["q",[[-4,7],[7,-4],[7,7]],{c:"verde"}],["r",-1,3,{c:"rojo"}]]}]]}
 ]);
 })();
-window.TEMA.num = 4;
+window.TEMA.num = 5;

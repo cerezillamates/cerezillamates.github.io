@@ -1,0 +1,23 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+B(1,"$(3x - 2)^2$ es igual a…",["$$9x^2 - 12x + 4$$"],"Identidades",["$9x^2 - 12x + 4$","$9x^2 - 4$","$9x^2 - 6x + 4$"],"","No olvides el doble producto.");
+B(1,"¿Qué polinomio hay que sumar a $x^2 - 3x$ para obtener $2x^2 + 1$?",["$$2x^2 + 1 - x^2 + 3x$$$$x^2 + 3x + 1$$"],"Restar",["$x^2 + 3x + 1$","$x^2 - 3x + 1$","$3x^2 - 3x + 1$"],"","Resta el primero.");
+B(1,"¿Cuál es el resto de $(x^3 - 2x + 5) : (x - 2)$?",[window.ALG.ruffini([1,0,-2,5],2)],"Ruffini",9,"","Pon un 0 en la $x^2$.");
+B(1,"El cociente de $(2x^3 + 3x^2 - 4) : (x + 1)$ es…",[window.ALG.ruffini([2,3,0,-4],-1)],"Ruffini",["$2x^2 + x - 1$","$2x^2 + 5x + 5$","$2x^2 + x - 4$"],"","A la izquierda, $-1$.");
+B(1,"El divisor es $x - 3$, el cociente, $x + 2$ y el resto, 7. El dividendo es…",["$$(x - 3)(x + 2) + 7$$$$x^2 - x + 1$$"],"Prueba de la división",["$x^2 - x + 1$","$x^2 - x - 6$","$x^2 - x + 13$"],"","Divisor por cociente, más resto.");
+B(2,"Si $P(x) = 2x^3 - x + 4$, ¿cuánto vale $P(-2)$?",["$$-16 + 2 + 4 = -10$$"],"Valor numérico",-10,"","Paréntesis en los negativos.");
+B(2,"¿Cuál es el resto de $(x^{15} + 3x^2 - 1) : (x + 1)$?",["$$P(-1) = -1 + 3 - 1 = 1$$"],"Resto",1,"","No dividas: $P(-1)$.");
+B(2,"Halla $k$ para que $x^2 + kx - 12$ sea divisible entre $x - 3$.",["$$9 + 3k - 12 = 0$$$$k = 1$$"],"Parámetro",1,"","$P(3) = 0$");
+B(2,"Halla $m$ para que el resto de $(x^3 + mx + 2) : (x - 1)$ sea 8.",["$$1 + m + 2 = 8$$$$m = 5$$"],"Parámetro",5,"","$P(1) = 8$");
+B(2,"Si $P(5) = 0$, entonces $P(x)$ es divisible entre…",["Teorema del factor."],"Teorema del factor",["$x - 5$","$x + 5$","$5x$"],"","5 es una raíz.");
+B(3,"$x^2 - 49$ es igual a…",["$$(x + 7)(x - 7)$$"],"Identidades",["$(x + 7)(x - 7)$","$(x - 7)^2$","$(x + 7)^2$"],"","Suma por diferencia.");
+B(3,"$2x^2 + 2x - 12$ es igual a…",["$$2(x^2 + x - 6)$$$$2(x - 2)(x + 3)$$"],"Grado 2",["$2(x - 2)(x + 3)$","$(x - 2)(x + 3)$","$2(x + 2)(x - 3)$"],"","Factor común primero.");
+B(3,"¿Cuál es la raíz mayor de $x^3 - 6x^2 + 11x - 6$?",[window.ALG.ruffini([1,-6,11,-6],1)+"$$x^2 - 5x + 6 = 0$$$$x = 2 \\qquad x = 3$$"],"Ruffini",3,"","Los coeficientes suman 0: empieza por 1.");
+B(3,"¿Qué raíces tiene $x(x - 4)(x + 1)^2$?",["Cada factor, igual a 0."],"Raíces",["0, 4 y −1","4 y −1","0, −4 y 1"],"","La $x$ sola también es un factor.");
+B(3,"Un polinomio de segundo grado tiene raíces 2 y 3 y $P(0) = 18$. ¿Cuál es el coeficiente de $x^2$?",["$$a(0 - 2)(0 - 3) = 6a = 18$$$$a = 3$$"],"Me dan las raíces",3,"","$a(x - 2)(x - 3)$");
+B(4,R`$\dfrac{x^2 - 4}{x + 2}$ es igual a…`,[R`$$\dfrac{(x + 2)(x - 2)}{x + 2} = x - 2$$`],"Simplificar",["$x - 2$","$x + 2$","$x - 4$"],"","Factoriza arriba.");
+B(4,"¿Cuál se puede simplificar?",[R`$$\dfrac{x^2 + x}{x} = \dfrac{x(x + 1)}{x} = x + 1$$`],"Simplificar",[R`$\dfrac{x^2 + x}{x}$`,R`$\dfrac{x + 1}{x}$`,R`$\dfrac{x + 3}{x + 1}$`],"","Busca un factor común.");
+B(4,R`$\dfrac{1}{x} + \dfrac{1}{x + 1}$ es igual a…`,[R`$$\dfrac{x + 1 + x}{x(x + 1)}$$`],"Sumar",[R`$\dfrac{2x + 1}{x(x + 1)}$`,R`$\dfrac{2}{2x + 1}$`,R`$\dfrac{2}{x(x + 1)}$`],"","Denominador común: $x(x + 1)$.");
+B(4,R`$\dfrac{x - 1}{x} : \dfrac{x - 1}{x^3}$ es igual a…`,[R`$$\dfrac{(x - 1)x^3}{x(x - 1)} = x^2$$`],"Dividir",["$x^2$",R`$\dfrac{1}{x^2}$`,R`$\dfrac{(x - 1)^2}{x^4}$`],"","Dale la vuelta a la segunda.");
+B(4,R`Simplifica $\dfrac{x^2 + 3x}{x^2 - 9}$ y calcula su valor para $x = 5$.`,[R`$$\dfrac{x(x + 3)}{(x + 3)(x - 3)} = \dfrac{x}{x - 3}$$$$\dfrac{5}{2} = 2,5$$`],"Valor numérico",2.5,"","Primero simplifica.");
+})();

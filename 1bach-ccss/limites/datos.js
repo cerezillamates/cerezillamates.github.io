@@ -77,4 +77,4 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Límites y continuidad", "Límit
  ["Una imprenta cobra 0,10 € por copia hasta 100 copias y 0,07 € por copia, todas, si son más de 100. ¿Es continua la función del precio? ¿Qué ocurre entre 90 y 110 copias?", [R`$$${TR(["0,1x","0 \\le x \\le 100"],["0,07x","x > 100"])}$$`, R`En 100 pasa de 10 € a 7 €: <b>salto finito</b>. Cuestan 9 € 90 copias y 7,70 € 110: sale más barato pedir <b>algo más de 100</b>.`]]]}
 ]);
 })();
-window.TEMA.num = 6;
+window.TEMA.num = 7;
