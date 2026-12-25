@@ -21,17 +21,17 @@
 <meta property="og:description" content="Intervalo de confianza para la proporción para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía, con ejercicios de la PAU.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225b9">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261225b9">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225c1">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261225c1">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
-<script src="../../assets/v2/atras.js?v=20261225b9"></script>
+<script src="../../assets/v2/atras.js?v=20261225c1"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261225b9" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261225b9" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225b9" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261225b9" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225b9">
+<script src="pau/datos.js?v=20261225c1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261225c1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261225c1" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c1" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225c1">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-6" data-tema="Inferencia" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -40,7 +40,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-6">Inferencia</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Intervalo para la proporción</span></nav><a class="volver" href="../../2bach-ccss.html#tema-6">Inferencia</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261225b9"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261225c1"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -59,18 +59,17 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Calcular el intervalo</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$\hat p=\dfrac{\text{casos}}{n}$, $\hat q=1-\hat p$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$z_{\alpha/2}$: busca $1-\frac\alpha2$ en la tabla</div></div></div>
-  <div class="recuadro def"><span class="tit">Intervalo de confianza</span><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\qquad\big(\hat p-E,\;\hat p+E\big) $$</div><table class="tabla"><tbody><tr><td>$1-\alpha$</td><td>$0{,}90$</td><td>$0{,}95$</td><td>$0{,}97$</td><td>$0{,}99$</td></tr><tr><td>$z_{\alpha/2}$</td><td>$1{,}645$</td><td>$1{,}96$</td><td>$2{,}17$</td><td>$2{,}575$</td></tr></tbody></table><p>Con una confianza del $95\,\%$, $p\in(\dots,\;\dots)$.</p></div>
+  <div class="recuadro def"><span class="tit">Intervalo de confianza</span><p>$\hat p=\dfrac{\text{casos}}{n}$, $\;\hat q=1-\hat p$</p><p>$n\ge30$: por el Teorema Central del Límite, $\hat P\approx N\big(p;\,\sqrt{pq/n}\big)$.</p><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\qquad\big(\hat p-E,\;\hat p+E\big) $$</div><p>Con un $95\,\%$: $P(-z_{\alpha/2}\le Z\le z_{\alpha/2})=0{,}95$</p><p>$\alpha=0{,}05\iff$ $\alpha/2=0{,}025$ en cada cola</p><p>$P(Z\le z_{\alpha/2})=$ $1-0{,}025=0{,}975\iff$ $z_{\alpha/2}=1{,}96$ (fila $1{,}9$, columna $0{,}06$)</p><p>Con un $90\,\%$: $0{,}95$ está entre $0{,}9495$ ($1{,}64$) y $0{,}9505$ ($1{,}65$) $\Rightarrow$ $z_{\alpha/2}=1{,}645$</p><p>Con una confianza del $95\,\%$, $p\in(\dots,\;\dots)$</p></div>
   <div class="ppau" data-a="4" data-s="Calcular el intervalo"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Tamaño mínimo de la muestra</h3>
-  <div class="recuadro def"><span class="tit">Tamaño mínimo</span><div class="formula">$$ n\ge\frac{z_{\alpha/2}^2\;\hat p\,\hat q}{E^2} $$</div><p>Sin estimación previa: $\hat p=\hat q=0{,}5$ (el caso más desfavorable). Redondea hacia arriba.</p></div>
+  <div class="recuadro def"><span class="tit">Tamaño mínimo</span><div class="formula">$$ n\ge\frac{z_{\alpha/2}^2\;\hat p\,\hat q}{E^2} $$</div><p>Sin estimación previa: $\hat p=\hat q=0{,}5$ (el caso más desfavorable). Redondea hacia arriba.</p><p>$z_{\alpha/2}$ se justifica igual: $\;P(Z\le z_{\alpha/2})=1-\alpha/2$</p></div>
   <div class="ppau" data-a="4" data-s="Tamaño mínimo de la muestra"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Dado el intervalo: proporción, error, n o confianza</h3>
-  <div class="recuadro def"><span class="tit">Del intervalo $(a,\,b)$ a los datos</span><div class="formula">$$ \hat p=\frac{a+b}{2}\qquad E=\frac{b-a}{2} $$</div><p>De $E=z_{\alpha/2}\sqrt{\dfrac{\hat p\,\hat q}{n}}$ se despeja $n$ o $z_{\alpha/2}$. Casos en la muestra: $\hat p\cdot n$.</p></div>
+  <div class="recuadro def"><span class="tit">Del intervalo $(a,\,b)$ a los datos</span><div class="formula">$$ \hat p=\frac{a+b}{2}\qquad E=\frac{b-a}{2} $$</div><p>De $E=z_{\alpha/2}\sqrt{\dfrac{\hat p\,\hat q}{n}}$ se despeja $n$ o $z_{\alpha/2}$. Casos en la muestra: $\hat p\cdot n$.</p><p>$P(Z\le2{,}05)=0{,}9798=$ $1-\alpha/2\iff$ $\alpha/2=0{,}0202\iff$ $\alpha=0{,}0404\iff$ $1-\alpha=0{,}9596$: el $95{,}96\,\%$</p></div>
   <div class="ppau" data-a="4" data-s="Dado el intervalo: proporción, error, n o confianza"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
@@ -86,7 +85,7 @@
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
   <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261225b9" defer></script>
-<script src="../../assets/v2/marco.js?v=20261225b9" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261225c1" defer></script>
+<script src="../../assets/v2/marco.js?v=20261225c1" defer></script>
 </body>
 </html>
