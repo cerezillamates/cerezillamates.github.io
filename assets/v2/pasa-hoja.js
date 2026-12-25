@@ -78,8 +78,8 @@ window.reparteHojas = function(f){
   var giro = f.closest(".gira"), giros = giro && giro.getAnimations ? giro.getAnimations().map(function(x){ var t = x.currentTime; x.currentTime = x.effect.getComputedTiming().endTime; return [x, t]; }) : [];
   /* una tabla o una fórmula algo más ancha que la hoja se escribe un poco más pequeña, para verla entera */
   var tope = f.getBoundingClientRect().left + W - 2;
-  todos(".katex-display,table,.tpau-enu-b .katex", function(x){ if(x.dataset.k){ x.style.fontSize = ""; delete x.dataset.k; } });
-  todos(".katex-display,table,.tpau-enu-b .katex", function(x){ if(x.closest(".katex-display,table") !== (x.matches(".katex") ? null : x) || x.closest(".lab,.tc-lab") || x.closest(".tpau") && !x.closest(".tpau-enu")) return; var b = x.getBoundingClientRect(), t = x.tagName === "TABLE", w = Math.max(b.width, x.scrollWidth), h = Math.min(tope, x.parentNode.getBoundingClientRect().right + 1) - b.left, j;
+  todos(".katex-display,table,.tpau-enu-b .katex,.ejemplo .katex", function(x){ if(x.dataset.k){ x.style.fontSize = ""; delete x.dataset.k; } });
+  todos(".katex-display,table,.tpau-enu-b .katex,.ejemplo .katex", function(x){ if(x.closest(".katex-display,table") !== (x.matches(".katex") ? null : x) || x.closest(".lab,.tc-lab") || x.closest(".tpau") && !x.closest(".tpau-enu")) return; var b = x.getBoundingClientRect(), t = x.tagName === "TABLE", w = Math.max(b.width, x.scrollWidth), h = Math.min(tope, x.parentNode.getBoundingClientRect().right + 1) - b.left, j;
     if(!b.width || w <= h + 3) return; var s = parseFloat(getComputedStyle(x).fontSize); x.dataset.k = 1;
     for(j = 0; j < 4 && w > h + 1; j++){ s *= Math.max(.7, h / w * .99); x.style.fontSize = s + "px"; w = Math.max(t ? x.getBoundingClientRect().width : 0, x.scrollWidth); } });
   var y0 = f.getBoundingClientRect().top;
