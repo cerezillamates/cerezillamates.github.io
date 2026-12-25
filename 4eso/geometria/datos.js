@@ -1,7 +1,7 @@
 /* 4.º ESO · Vectores y rectas */
 (function(){
 var R = String.raw, I = K.it, S = window.ALG.sis;
-K.tema("4.º ESO", "4eso.html", "Vectores y rectas", "Vectores, distancia y punto medio, las ecuaciones de la recta y cómo se colocan dos rectas.", [
+K.tema("4.º ESO B", "4eso.html", "Vectores y rectas", "Vectores, distancia y punto medio, las ecuaciones de la recta y cómo se colocan dos rectas.", [
 {t:"Vectores", d:"Coordenadas, módulo, operaciones, distancia y punto medio.",
  f:[
  ["Vector entre dos puntos", R`<p>Extremo menos origen. De $A(1, 1)$ a $B(4, 3)$:</p><div class='tc-reg'>$$\overrightarrow{AB} = B - A$$</div>$$\overrightarrow{AB} = (4 - 1, 3 - 1) = (3, 2)$$<p>Avanza 3 y sube 2.</p><p><b>Módulo</b>: lo que mide, con Pitágoras. Es la <b>distancia</b> entre A y B.</p>$$|\overrightarrow{AB}| = \sqrt{3^2 + 2^2} = \sqrt{13}$$<p>Dos vectores son <b>iguales</b> si tienen las mismas coordenadas, aunque estén en otro sitio.</p>`, {x:[-1,6,1],y:[-1,5,1],e:[["l",[[1,1],[4,1],[4,3]],{dis:1}],["t",2.5,.45,"3"],["t",4.3,1.9,"2"],["a",[1,1],[4,3],{c:"rojo"}],["p",1,1,"A(1, 1)",{c:"tinta",d:"n"}],["p",4,3,"B(4, 3)",{c:"tinta",d:"n"}]]}],

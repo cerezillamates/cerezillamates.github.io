@@ -1,7 +1,7 @@
 /* 4.º ESO · Potencias, radicales y logaritmos */
 (function(){
 var R = String.raw, I = K.it;
-K.tema("4.º ESO", "4eso.html", "Potencias, radicales y logaritmos", "Propiedades de las potencias, operaciones con raíces, racionalizar y logaritmos.", [
+K.tema("4.º ESO B", "4eso.html", "Potencias, radicales y logaritmos", "Propiedades de las potencias, operaciones con raíces, racionalizar y logaritmos.", [
 {t:"Potencias", d:"Exponentes enteros y las propiedades para simplificar.",
  f:[
  ["Propiedades de las potencias", R`<div class='tc-par'><div class='tc-reg'>$$a^m \cdot a^n = a^{m+n}$$$$a^m : a^n = a^{m-n}$$$$(a^m)^n = a^{m \cdot n}$$</div><div class='tc-reg'>$$(a \cdot b)^n = a^n \cdot b^n$$$$a^0 = 1$$$$a^{-n} = \dfrac{1}{a^n}$$</div></div><p>El exponente negativo da la vuelta a la fracción:</p>$$\left(\dfrac{2}{3}\right)^{-2} = \left(\dfrac{3}{2}\right)^2 = \dfrac{9}{4}$$<p class='tc-ojo'>$(-3)^2 = 9$, pero $-3^2 = -9$</p>`],

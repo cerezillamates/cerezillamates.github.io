@@ -1,7 +1,7 @@
 /* 4.º ESO · Polinomios y fracciones algebraicas */
 (function(){
 var R = String.raw, I = K.it, A = window.ALG;
-K.tema("4.º ESO", "4eso.html", "Polinomios y fracciones algebraicas", "Operar, dividir, factorizar y simplificar fracciones con letras.", [
+K.tema("4.º ESO B", "4eso.html", "Polinomios y fracciones algebraicas", "Operar, dividir, factorizar y simplificar fracciones con letras.", [
 {t:"Operaciones y Ruffini", d:"Producto, identidades, división y teorema del resto.",
  f:[
  ["Productos e identidades notables", R`<div class='tc-reg'>$$(a + b)^2 = a^2 + 2ab + b^2$$$$(a - b)^2 = a^2 - 2ab + b^2$$$$(a + b)(a - b) = a^2 - b^2$$</div><p>Primero los productos, después los paréntesis y al final junto semejantes.</p><div class='tc-ej'>$$(2x - 1)^2 - 3x(x - 2)$$$$4x^2 - 4x + 1 - 3x^2 + 6x$$$$x^2 + 2x + 1$$</div><p class='tc-ojo'>Un menos delante de un paréntesis cambia todos sus signos.</p>`],

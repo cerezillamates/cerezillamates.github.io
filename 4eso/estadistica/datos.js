@@ -11,7 +11,7 @@ function caja(a, b, paso, C){ var W = 640, X = function(v){ return 40 + (v - a) 
   s += '<path d="M' + X(C[0]) + " 60H" + X(C[1]) + "M" + X(C[3]) + " 60H" + X(C[4]) + "M" + X(C[0]) + " 44v32M" + X(C[4]) + ' 44v32" stroke="#1c3dc2" stroke-width="3.4" fill="none"/><rect x="' + X(C[1]) + '" y="28" width="' + (X(C[3]) - X(C[1])) + '" height="64" fill="#1c3dc2" fill-opacity=".16" stroke="#1c3dc2" stroke-width="3.4"/><line x1="' + X(C[2]) + '" x2="' + X(C[2]) + '" y1="28" y2="92" stroke="#c81e25" stroke-width="4"/>';
   return '<svg class="tc-graf tc-dibujo" viewBox="0 0 ' + W + ' 164" role="img" aria-label="Diagrama de caja: mínimo ' + C[0] + ", primer cuartil " + C[1] + ", mediana " + C[2] + ", tercer cuartil " + C[3] + " y máximo " + C[4] + '">' + s + "</svg>"; }
 var D1 = L.dos([2,3,5,6,9],[3,4,6,5,7]), D2 = L.dos([1,2,3,4,5],[9,8,6,5,2]);
-K.tema("4.º ESO", "4eso.html", "Estadística", "Tablas, media y desviación típica, cuartiles, diagrama de caja y nubes de puntos.", [
+K.tema("4.º ESO B", "4eso.html", "Estadística", "Tablas, media y desviación típica, cuartiles, diagrama de caja y nubes de puntos.", [
 {t:"Tablas, media y desviación típica", d:"Resumir muchos datos en dos números.",
  f:[
  ["Tabla y media", R`<p><b>Frecuencia absoluta</b>, $f_i$: cuántas veces sale el dato. <b>Relativa</b>, $h_i$: la absoluta entre el total.</p><div class='tc-reg'>$$\bar{x} = \dfrac{\text{suma de } x_i \cdot f_i}{N}$$</div>` + A.tabla + A.media + R`<p>Con <b>intervalos</b>, $x_i$ es la <b>marca de clase</b>: el punto medio.</p>`],

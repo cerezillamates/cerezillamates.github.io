@@ -1,7 +1,7 @@
 /* 4.º ESO · Números reales */
 (function(){
 var R = String.raw, I = K.it;
-K.tema("4.º ESO", "4eso.html", "Números reales", "Racionales e irracionales, intervalos, redondeos y errores.", [
+K.tema("4.º ESO B", "4eso.html", "Números reales", "Racionales e irracionales, intervalos, redondeos y errores.", [
 {t:"Números reales", d:"De qué tipo es cada número y cómo se representa.",
  f:[
  ["Qué tipo de número es", R`<ul><li><b>Naturales</b>, $\mathbb{N}$: 0, 1, 2, 3…</li><li><b>Enteros</b>, $\mathbb{Z}$: los naturales y los negativos.</li><li><b>Racionales</b>, $\mathbb{Q}$: los que se pueden escribir como fracción. Sus decimales son exactos o periódicos.</li><li><b>Irracionales</b>, $\mathbb{I}$: tienen infinitos decimales no periódicos.</li><li><b>Reales</b>, $\mathbb{R}$: todos juntos.</li></ul><p>Son irracionales $\pi$ y las raíces que no salen exactas:</p>$$\sqrt{2} = 1,41421\ldots$$<p class='tc-ojo'>Primero simplifica: $\sqrt{9} = 3$ y $\dfrac{6}{2} = 3$ son naturales.</p>`],
