@@ -1,0 +1,5 @@
+/* Añadidos de 4.º ESO y 1.º Bachillerato (sobre tema-clase.css y eso-fichas.css) */
+.tc-figura{max-height:min(var(--rh,60vh),360px)}.tc-detras .tc-figura{max-height:10.5em}.pzc-graf .tc-figura{max-height:34vh}
+.pzc-pasos .tc-figura{display:block;width:min(100%,360px);max-height:none}
+.katex svg{max-width:none}
+.tc-cuatro .tc-figura[aria-label^="Ejes"] text[font-size="16"],.tc-detras .tc-figura[aria-label^="Ejes"] text[font-size="16"]{font-size:24px}

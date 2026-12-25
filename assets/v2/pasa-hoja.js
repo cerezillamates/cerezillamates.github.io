@@ -134,7 +134,7 @@ window.creceHoja = function(f){
 };
 
 /* el filo de la ficha y los separadores: color de cada tema, el mismo que en la carpeta del curso */
-window.COLOR_TEMA = function(curso, n){ return ({"1eso": ["#b3261e", "#8a6100", "#5b35a5", "#0b6a80"], "2eso": ["#b3261e", "#8a6100", "#5b35a5", "#44506b", "#0f6b4f", "#1d3fbf", "#a8480f", "#0b6a80", "#a3275c"], "3eso": ["#8a6100", "#5b35a5", "#44506b", "#0f6b4f", "#1d3fbf", "#a8480f", "#7b2d8b", "#0b6a80", "#a3275c"], "2bach-ccss": ["#0f6b4f", "#a8480f", "#1d3fbf", "#5b35a5", "#a3275c", "#0b6a80"]}[curso] || [])[n - 1] || "#1d3fbf"; };
+window.COLOR_TEMA = function(curso, n){ return ({"1eso": ["#b3261e", "#8a6100", "#5b35a5", "#0b6a80"], "2eso": ["#b3261e", "#8a6100", "#5b35a5", "#44506b", "#0f6b4f", "#1d3fbf", "#a8480f", "#0b6a80", "#a3275c"], "3eso": ["#8a6100", "#5b35a5", "#44506b", "#0f6b4f", "#1d3fbf", "#a8480f", "#7b2d8b", "#0b6a80", "#a3275c"], "4eso": ["#8a6100", "#5b35a5", "#0f6b4f", "#1d3fbf", "#a8480f", "#7b2d8b", "#b3261e", "#0b6a80", "#a3275c", "#44506b"], "1bach-ccss": ["#8a6100", "#44506b", "#1d3fbf", "#a8480f", "#0b6a80", "#5b35a5", "#7b2d8b", "#a3275c", "#0f6b4f", "#b3261e"], "2bach-ccss": ["#0f6b4f", "#a8480f", "#1d3fbf", "#5b35a5", "#a3275c", "#0b6a80"]}[curso] || [])[n - 1] || "#1d3fbf"; };
 /* el nombre de cada separador va en su etiqueta; al cambiar de ficha se enseña un momento */
 window.etiquetaSeparadores = function(nav){ [].forEach.call(nav.querySelectorAll("a"), function(a){ if(a.querySelector(":scope>span")) return; var s = document.createElement("span"); while(a.firstChild) s.appendChild(a.firstChild); a.appendChild(s); }); };
 /* en el móvil los separadores van arriba, en fila: que se vea el de la hoja abierta */
