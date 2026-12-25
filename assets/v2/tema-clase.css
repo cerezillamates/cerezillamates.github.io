@@ -198,6 +198,7 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .tc-resp{margin-top:.3em;color:var(--b-verde)}
 .marco :is(.tc-resp,.er-dos) .katex{font-size:1em}
 .marco :is(.tc-resp,.er-dos) .katex :is(.mathnormal,.mord,.mbin,.mrel,.mpunct,.mopen,.mclose,.mop,.mathrm,.text,.textrm):not(.delimsizing):not(.delimsizing *):not(.op-symbol){font-family:var(--boli);font-weight:600}
+.marco :is(.tc-resp,.er-dos,.tc-ficha .tc-cuerpo) .katex .mrel .rlap>.inner{left:-.15em}   /* la raya de ≠, centrada en el = de boli */
 .tc-resp,.er-bien{visibility:hidden}.visto :is(.tc-resp,.er-bien){visibility:visible}
 /* el cuaderno del alumno, a la izquierda; al corregirlo, la línea mala tachada y lo correcto a la derecha */
 .tc-empezar,.tc-error{padding-top:10px}
