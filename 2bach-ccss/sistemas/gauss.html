@@ -21,18 +21,18 @@
 <meta property="og:description" content="Resolver y clasificar en la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225b5">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261225b5">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225b6">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261225b6">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
-<script src="../../assets/v2/atras.js?v=20261225b5"></script>
+<script src="../../assets/v2/atras.js?v=20261225b6"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261225b5" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261225b5" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225b5" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261225b5" defer></script>
+<script src="pau/datos.js?v=20261225b6" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261225b6" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261225b6" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225b6" defer></script>
 <script src="../../assets/v2/gauss-paso.js?v=20261224e" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225b5">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225b6">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-2" data-tema="Sistemas" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -41,7 +41,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-2">Sistemas</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Resolver y clasificar</span></nav><a class="volver" href="../../2bach-ccss.html#tema-2">Sistemas</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261225b5"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261225b6"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -69,7 +69,7 @@
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Clasificar: S.C.D., S.C.I. o S.I.</h3>
-  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Última fila</th><th>Rouché</th><th>Tipo</th><th>Soluciones</th></tr></thead><tbody><tr><td>$0\ \ 0\ \ a\ |\ b$, con $a\ne0$</td><td>$\operatorname{rg}A=\operatorname{rg}A^*=n$</td><td><b>S.C.D.</b></td><td>Una única</td></tr><tr><td>$0\ \ 0\ \ 0\ |\ 0$</td><td>$\operatorname{rg}A=\operatorname{rg}A^*&lt;n$</td><td><b>S.C.I.</b></td><td>Infinitas</td></tr><tr><td>$0\ \ 0\ \ 0\ |\ k$, con $k\ne0$</td><td>$\operatorname{rg}A\ne\operatorname{rg}A^*$</td><td><b>S.I.</b></td><td>Ninguna</td></tr></tbody></table></div><p>$n$ es el número de incógnitas.</p><div class="recuadro def"><span class="tit">Si es S.C.I.</span><p>Llama $t$ a una incógnita y despeja las demás:</p><div class="mz-fila"><div class="formula">$$ \left\{\begin{aligned}x+y-z&amp;=1\\y-z&amp;=0\end{aligned}\right. $$</div><div class="formula">$$ z=t\iff y=t,\ x=1 $$</div></div><p>Solución: $(1,\,t,\,t)$, con $t\in\mathbb R$.</p></div><p class="nota">Con menos ecuaciones que incógnitas nunca puede ser S.C.D.</p>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Última fila</th><th>Rouché</th><th>El sistema es</th></tr></thead><tbody><tr><td>$0\ \ 0\ \ a\ |\ b$, con $a\ne0$</td><td>$\operatorname{rg}A=\operatorname{rg}A^*=n$</td><td><b>S.C.D.</b>: una única solución</td></tr><tr><td>$0\ \ 0\ \ 0\ |\ 0$</td><td>$\operatorname{rg}A=\operatorname{rg}A^*&lt;n$</td><td><b>S.C.I.</b>: infinitas soluciones</td></tr><tr><td>$0\ \ 0\ \ 0\ |\ k$, con $k\ne0$</td><td>$\operatorname{rg}A\ne\operatorname{rg}A^*$</td><td><b>S.I.</b>: no tiene solución, no se resuelve</td></tr></tbody></table></div><p>$n$ es el número de incógnitas.</p><div class="recuadro def"><span class="tit">Si es S.C.I.</span><p>Usa dos ecuaciones que no sean proporcionales, llama $t$ a una incógnita y haz reducción con las otras dos:</p><div class="mz-fila"><div class="formula">$$ \left\{\begin{aligned}x+y-z&amp;=1\\x-y+3z&amp;=5\end{aligned}\right.\qquad z=t\Rightarrow\left\{\begin{aligned}x+y&amp;=1+t\\x-y&amp;=5-3t\end{aligned}\right. $$</div><div class="formula">$$ \begin{aligned}E_1+E_2:\ 2x&amp;=6-2t\iff x=3-t\\y&amp;=1+t-(3-t)=2t-2\end{aligned} $$</div></div><p>Solución: $(3-t,\,2t-2,\,t)$, con $t\in\mathbb R$.</p></div><p class="nota">Con menos ecuaciones que incógnitas nunca puede ser S.C.D.</p>
   <div class="ppau" data-a="2" data-s="Clasificar: S.C.D., S.C.I. o S.I."></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
@@ -91,7 +91,7 @@
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
   <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261225b5" defer></script>
-<script src="../../assets/v2/marco.js?v=20261225b5" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261225b6" defer></script>
+<script src="../../assets/v2/marco.js?v=20261225b6" defer></script>
 </body>
 </html>
