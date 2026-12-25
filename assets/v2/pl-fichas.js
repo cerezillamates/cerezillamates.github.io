@@ -59,7 +59,7 @@ const DETRAS = 12, puestos = new Set();
 document.querySelectorAll(".ppau[data-n]").forEach(d => {
   /* data-asi: en el orden en que están escritos (el repaso, de menos a más difícil) */
   const t = +d.dataset.tipo, ns = numeros(d.dataset.n).map(n => POR.get(n)).filter(Boolean), xs = d.hasAttribute("data-asi") ? ns : orden(ns);
-  const mios = t ? orden(EX.filter(e => !xs.includes(e) && e.T.includes(t) && !puestos.has(e.n))) : [];
+  const mios = t ? orden(EX.filter(e => !e.arch && !xs.includes(e) && e.T.includes(t) && !puestos.has(e.n))) : [];
   const otros = mios.slice(0, Math.max(0, DETRAS - xs.length)); otros.forEach(e => puestos.add(e.n));
   d.innerHTML = lista(xs.concat(otros), 0) + (t && EX.filter(e => e.T.includes(t)).length > xs.length + otros.length ? `<p class="pl-todos"><a href="selectividad.html#t${t}">Todos los de este tipo</a></p>` : "");
 });
