@@ -110,7 +110,7 @@ const desayuno = `${CSS}
     [["Energía","31 kcal","155 kcal"],["Grasas","1,2 g","6 g"],["de las cuales saturadas","0,2 g","1 g",1],
      ["Azúcares","1,3 g","6,5 g"],["Sal","0,05 g","0,25 g"]],"5 galletas","galletas",`La etiqueta ya da <b>1 galleta</b><br>Azúcar: 1,3 · 5 = <b>6,5 g</b><br><span class="mini">aquí no hace falta regla de tres</span>`)}
 </div>
-<p style="font-size:.9em;margin-top:.4em">👉 Las galletas traen la columna <b>por galleta</b>: ahí solo hay que <b>multiplicar por 5</b>. En las otras dos hay que pasar <b>de 100 a mi ración</b>. La leche trae además <b>calcio</b>: 110 mg por 100 ml, que es el <b>14 % del VRN</b>.</p>`;
+<p style="font-size:.9em;margin-top:.4em">La leche trae además <b>calcio</b>: 110 mg por 100 ml, que es el <b>14 % del VRN</b>.</p>`;
 
 const merienda = `${CSS}
 <div class="sa2-comida">🥪 Mi merienda: una torta de aceite con mantequilla y un vaso de leche</div>
