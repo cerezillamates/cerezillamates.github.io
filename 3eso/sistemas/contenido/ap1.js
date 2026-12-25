@@ -40,11 +40,13 @@ TEMA.registrar({
   laminas: [
     { portada:true, cuerpo:[{html:`<p class="gancho">Tres métodos y la misma solución. Lo importante es elegir el más corto.</p>`}] },
     { titulo:"Sustitución", cuerpo:[
-      {ej:{enun:R`Resuelve $\;$ ${S("3x + y = 5","2x - 3y = 7")}`, sinMarca:true, pasos:[R`Despejo la $y$ de la primera: $y = 5 - 3x$`, R`Sustituyo en la segunda: $2x - 3(5 - 3x) = 7$`, R`$2x - 15 + 9x = 7 \;\Rightarrow\; 11x = 22 \;\Rightarrow\; x = 2$`, R`$y = 5 - 3 \cdot 2 = -1$`], res:R`La solución es $x = 2$, $y = -1$.`,
+      {ej:{enun:R`Resuelve $\;$ ${S("3x + y = 5","2x - 3y = 7")}`, sinMarca:true, pasos:[R`Despejo la $y$ de la primera: $y = 5 - 3x$`, R`Sustituyo en la segunda: $2x - 3(5 - 3x) = 7$`, R`$2x - 15 + 9x = 7 \;\Rightarrow\; 11x = 22 \;\Rightarrow\; x = 2$`, R`$y = 5 - 3 \cdot 2 = -1$`,
+             String.raw`<b>Otra forma:</b> por reducción. Primera por 3: $9x + 3y = 15$. Sumo con la segunda: $11x = 22 \;\Rightarrow\; x = 2$, y de la primera $6 + y = 5 \;\Rightarrow\; y = -1$`], res:R`La solución es $x = 2$, $y = -1$.`,
         clave:R`Elígelo cuando haya una letra con coeficiente $1$ o $-1$.`}}
     ]},
     { titulo:"Igualación", cuerpo:[
-      {ej:{enun:R`Resuelve $\;$ ${S("x + 3y = 7","x + y = 3")}`, sinMarca:true, pasos:[R`Despejo la $x$ en las dos: $x = 7 - 3y \quad$ y $\quad x = 3 - y$`, R`Igualo: $7 - 3y = 3 - y$`, R`$-2y = -4 \;\Rightarrow\; y = 2$`, R`$x = 3 - 2 = 1$`], res:R`La solución es $x = 1$, $y = 2$.`,
+      {ej:{enun:R`Resuelve $\;$ ${S("x + 3y = 7","x + y = 3")}`, sinMarca:true, pasos:[R`Despejo la $x$ en las dos: $x = 7 - 3y \quad$ y $\quad x = 3 - y$`, R`Igualo: $7 - 3y = 3 - y$`, R`$-2y = -4 \;\Rightarrow\; y = 2$`, R`$x = 3 - 2 = 1$`,
+             String.raw`<b>Otra forma:</b> por reducción. Resto la segunda a la primera: $2y = 4 \;\Rightarrow\; y = 2$, y de la segunda $x = 3 - 2 = 1$`], res:R`La solución es $x = 1$, $y = 2$.`,
         clave:"Elígelo cuando la misma letra se despeje fácil en las dos ecuaciones."}}
     ]},
     { titulo:"Reducción", cuerpo:[

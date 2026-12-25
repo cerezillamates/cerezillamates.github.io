@@ -36,7 +36,7 @@ TEMA.registrar({
       enun:"Unos ahorros de 5000 € han producido 450 € en 3 años. ¿A qué rédito (porcentaje anual) estaban?",
       pasos:[R`<b>Paso 1. El interés de 1 año</b>: en 3 años, 450 € → en 1 año $450 : 3 = 150$ €`,
              "<b>Paso 2. ¿Qué % de 5000 € son 150 €?</b> Es un tipo 3:",
-             R`$\% = \dfrac{\text{parte}}{\text{total}} \cdot 100 = \dfrac{150}{5000} \cdot 100 = 3\,\%$`],
+             R`$\% = \dfrac{\text{parte}}{\text{total}} \cdot 100 = \dfrac{150}{5000} \cdot 100 = 3$`],
       res:"Estaban al <b>3 %</b> anual." },
     { nivel:"Práctica", min:6,
       enun:"¿Cuántos años tengo que dejar 1500 € al 4 % para ganar 180 € de intereses?",
@@ -79,7 +79,7 @@ TEMA.registrar({
       res:"El interés es de <b>630 €</b>." },
     { nivel:"Consolidación", enun:"Unos ahorros de 3000 € han producido 360 € en 4 años. ¿A qué rédito?",
       pasos:[R`1 año: $360 : 4 = 90$ €`,
-             R`¿Qué % de 3000 son 90? $\dfrac{90}{3000} \cdot 100 = 3\,\%$`],
+             R`¿Qué % de 3000 son 90? $\dfrac{90}{3000} \cdot 100 = 3$`],
       res:"Estaban al <b>3 %</b>." },
     { nivel:"Consolidación", enun:"¿Cuánto tiempo deben estar 8000 € al 5 % para ganar 600 €? Da el resultado en años y en meses.",
       pasos:[R`1 año: $0,05 \cdot 8000 = 400$ €`,
@@ -133,7 +133,7 @@ TEMA.registrar({
 
     { titulo:"Busco el rédito (el %)", cuerpo:[
       {ej:{enun:"5000 € han producido 450 € en 3 años. ¿A qué rédito estaban?",
-        pasos:[R`<b>1 año:</b> $450 : 3 = 150$ €`, "¿Qué % de 5000 € son 150 €? Es un <b>tipo 3</b>:", R`$\dfrac{150}{5000} \cdot 100 = 3\,\%$`],
+        pasos:[R`<b>1 año:</b> $450 : 3 = 150$ €`, "¿Qué % de 5000 € son 150 €? Es un <b>tipo 3</b>:", R`$\dfrac{150}{5000} \cdot 100 = 3$`],
         res:"Estaban al <b>3 %</b>."}},
       {nota:["El rédito es el % que da el banco en <b>1 año</b>: primero saco el interés de 1 año."]}
     ]},

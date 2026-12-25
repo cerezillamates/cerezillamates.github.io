@@ -43,12 +43,12 @@ TEMA.registrar({
              R`Se <b>suma</b> al precio: $15 + 3,15 = 18,15$ €`,
              R`<b>b)</b> El descuento es el 25 % de 24 €: $0,25 \cdot 24 = 6$ €`,
              R`Se <b>resta</b>: $24 - 6 = 18$ €`,
-             R`🪄 Más rápido: pago el $100 - 25 = 75\,\%$ → $0,75 \cdot 24 = 18$ €`],
+             R`🪄 <b>Otra forma:</b> pago el $100\,\% - 25\,\% = 75\,\%$ → $0,75 \cdot 24 = 18$ €`],
       res:"a) Con IVA, la camiseta cuesta <b>18,15 €</b>.<br>b) Por el balón pago <b>18 €</b>." },
     { nivel:"Práctica", min:4,
       enun:"En un curso de baile hay 60 personas. Al mes siguiente se apuntan un 20 % más. ¿Cuántas personas hay ahora?",
       pasos:[R`Lo que sube: el 20 % de 60 $= 0,20 \cdot 60 = 12$ personas`, R`Se suma: $60 + 12 = 72$`,
-             R`🪄 Más rápido: hay el $100 + 20 = 120\,\%$ → $1,20 \cdot 60 = 72$`],
+             R`🪄 <b>Otra forma:</b> hay el $100\,\% + 20\,\% = 120\,\%$ → $1,20 \cdot 60 = 72$`],
       res:"Ahora hay <b>72 personas</b> en el curso de baile." },
     { nivel:"Problema", min:5,
       enun:"En un instituto de 480 alumnos, el 35 % viene en autobús y el 15 % en bici. El resto viene andando. ¿Cuántos alumnos vienen de cada forma?",
@@ -61,12 +61,12 @@ TEMA.registrar({
       pasos:[R`a) $90 \cdot 0,30 = 27$`, R`b) $240 \cdot 0,05 = 12$`, R`c) $60 \cdot 0,75 = 45$`, R`d) $3500 \cdot 0,01 = 35$`], res:"a) 27 b) 12 c) 45 d) 35" },
     { nivel:"Básico", enun:"Un ordenador cuesta 1200 € sin IVA. ¿Cuánto cuesta con el 21 % de IVA?",
       pasos:[R`IVA: el 21 % de 1200 $= 0,21 \cdot 1200 = 252$ €`, R`$1200 + 252 = 1452$ €`,
-             R`🪄 Más rápido: el $121\,\%$ → $1,21 \cdot 1200 = 1452$ €`], res:"Con IVA, el ordenador cuesta <b>1452 €</b>." },
+             R`🪄 <b>Otra forma:</b> el $121\,\%$ → $1,21 \cdot 1200 = 1452$ €`], res:"Con IVA, el ordenador cuesta <b>1452 €</b>." },
     { nivel:"Básico", enun:"En una clase de 30 alumnos, el 40 % lleva gafas. ¿Cuántos alumnos llevan gafas?",
       pasos:[R`$C_I = 30$ e $I_V = 0,40$`, R`$C_F = I_V \cdot C_I = 30 \cdot 0,40 = 12$`], res:"Llevan gafas <b>12 alumnos</b>." },
     { nivel:"Consolidación", enun:"Un patinete de 250 € tiene un 30 % de descuento. ¿Cuánto pago?",
       pasos:[R`Descuento: el 30 % de 250 $= 0,30 \cdot 250 = 75$ €`, R`$250 - 75 = 175$ €`,
-             R`🪄 Más rápido: pago el $70\,\%$ → $0,70 \cdot 250 = 175$ €`], res:"Por el patinete pago <b>175 €</b>." },
+             R`🪄 <b>Otra forma:</b> pago el $70\,\%$ → $0,70 \cdot 250 = 175$ €`], res:"Por el patinete pago <b>175 €</b>." },
     { nivel:"Problema", enun:"El año pasado sobró comida de Navidad para 6 días y éramos 30 personas. Este año somos un 20 % más de personas. ¿Para cuántos días sobrará comida si se compra la misma cantidad?",
       pasos:[R`Lo que sube: el 20 % de 30 $= 6$ personas → este año somos $30 + 6 = 36$`, cuadro("Personas","Días",["30","6"],["36","x"]),
              "Más personas → la comida dura menos: <b>I</b>.", R`Le damos la vuelta: $\dfrac{30}{36} = \dfrac{x}{6}$`, R`En cruz: $36 \cdot x = 30 \cdot 6 \;\Rightarrow\; x = \dfrac{180}{36} = 5$`],
@@ -114,7 +114,8 @@ TEMA.registrar({
       {prop:["<b>Paso 1.</b> Calculo el % (lo que sube o lo que me descuentan).", "<b>Paso 2.</b> Lo <b>sumo</b> si sube y lo <b>resto</b> si baja."], etq:"Dos pasos"},
       {cols:[
         [{ej:{etq:"📉 Rebaja", enun:"Unas zapatillas de 60 € tienen un 25 % de descuento. ¿Cuánto pagas?", pasos:[R`Descuento: el 25 % de 60 $= 0,25 \cdot 60 = 15$ €`, R`Se resta: $60 - 15 = 45$ €`], res:"Pagas <b>45 €</b> por las zapatillas."}}],
-        [{ej:{etq:"📈 Subida", enun:"La entrada al parque acuático cuesta 20 € y sube un 10 %. ¿Cuánto cuesta ahora?", pasos:[R`Sube: el 10 % de 20 $= 2$ €`, R`Se suma: $20 + 2 = 22$ €`], res:"La entrada cuesta ahora <b>22 €</b>."}}]
+        [{ej:{etq:"📈 Subida", enun:"La entrada al parque acuático cuesta 20 € y sube un 10 %. ¿Cuánto cuesta ahora?", pasos:[R`Sube: el 10 % de 20 $= 2$ €`, R`Se suma: $20 + 2 = 22$ €`,
+             String.raw`<b>Otra forma:</b> con el índice de variación. Pago el $110\,\%$: $1{,}10 \cdot 20 = 22$ €`], res:"La entrada cuesta ahora <b>22 €</b>."}}]
       ]}
     ]},
     { titulo:"🪄 Truco para ir más rápido: el índice", cuerpo:[
@@ -122,7 +123,7 @@ TEMA.registrar({
               "Ese porcentaje en decimal es el <b>índice de variación</b> $I_V$, y con él sale todo <b>de una vez</b>."], etq:"🪄 Truco"},
       {html:R`<div class="ivs"><div><b class="t">📊 El % de una cantidad</b><span class="f">$I_V = $ el % en decimal</span><small>El 40 %: $I_V = 0,40$</small></div><div class="sube"><b class="t">📈 Sube un 21 %</b><span class="f">pago el $121\,\%$</span><small>$I_V = 1 + 0,21 = 1,21$</small></div><div class="baja"><b class="t">📉 Baja un 20 %</b><span class="f">pago el $80\,\%$</span><small>$I_V = 1 - 0,20 = 0,80$</small></div></div>`},
       {ej:{enun:"Unas zapatillas de 60 € con un 25 % de descuento.",
-        pasos:[R`Pago el $100 - 25 = 75\,\%$ → $I_V = 0,75$`, R`$C_F = I_V \cdot C_I = 0,75 \cdot 60 = 45$ €`, "Sale lo mismo que restando, pero en un solo paso."],
+        pasos:[R`Pago el $100\,\% - 25\,\% = 75\,\%$ → $I_V = 0,75$`, R`$C_F = I_V \cdot C_I = 0,75 \cdot 60 = 45$ €`, "Sale lo mismo que restando, pero en un solo paso."],
         res:"Pago <b>45 €</b>."}},
       {nota:["Sube: aumento, IVA, ganancia, se apuntan más. Baja: descuento, rebaja, pérdida, se van."]}
     ]},
@@ -130,7 +131,7 @@ TEMA.registrar({
       {def:["El <b>IVA</b> es un impuesto que se suma al precio. El general es del <b>21 %</b> (en alimentos básicos y medicinas es menor)."], etq:"IVA"},
       {ej:{enun:"Un portátil cuesta 450 € sin IVA. ¿Cuánto pago con el 21 %?",
         pasos:[R`IVA: el 21 % de 450 $= 0,21 \cdot 450 = 94,50$ €`, R`$450 + 94,50 = 544,50$ €`,
-               R`🪄 Más rápido: pago el $121\,\%$ → $1,21 \cdot 450 = 544,50$ €`], res:"Con IVA pago <b>544,50 €</b>."}},
+               R`🪄 <b>Otra forma:</b> pago el $121\,\%$ → $1,21 \cdot 450 = 544,50$ €`], res:"Con IVA pago <b>544,50 €</b>."}},
       {html:flecha(["450 €","+ 94,50 €","544,50 €"])}
     ]},
     { titulo:"Problema: el coche reduce un 40 %", cuerpo:[
@@ -138,10 +139,10 @@ TEMA.registrar({
         pasos:[R`Lo que baja: el 40 % de 80 $= 32$ km/h → nueva velocidad $80 - 32 = 48$ km/h`,
                cuadro("Velocidad (km/h)","Horas",["80","5"],["48","x"]),
                R`Menos velocidad → más tiempo: <b>I</b>. Le damos la vuelta: $\dfrac{80}{48} = \dfrac{x}{5}$`,
-               R`En cruz: $48 \cdot x = 80 \cdot 5 \;\Rightarrow\; x = \dfrac{400}{48} \approx 8,33$ h`,
-               R`$0,33$ h $\approx 0,33 \cdot 60 = 20$ min`],
+               R`En cruz: $48 \cdot x = 80 \cdot 5 \;\Rightarrow\; x = \dfrac{400}{48} = \dfrac{25}{3} = 8 + \dfrac{1}{3}$ h`,
+               R`$\dfrac{1}{3}$ de hora $= \dfrac{60}{3} = 20$ min`],
         res:"El coche tardará <b>8 h 20 min</b>."}},
-      {aviso:["8,33 h <b>no</b> son 8 h 33 min: 0,33 h son unos 20 min."]}
+      {aviso:["La calculadora da 8,33 h, que <b>no</b> son 8 h 33 min: son 8 h 20 min."]}
     ]},
     { titulo:"🪄 Trucos para ir más rápido", cuerpo:[
       {truco:["<b>El 10 % es mover la coma</b> un lugar a la izquierda: 10 % de 350 = 35."], etq:"🪄 Truco 1"},

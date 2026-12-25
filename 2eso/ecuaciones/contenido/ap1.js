@@ -69,7 +69,7 @@ TEMA.registrar({
     ]},
     { titulo:"¿Y si se van las x?", cuerpo:[
       {cols:[
-        [{ej:{etq:"No tiene solución", enun:R`$2x + 1 = 2x + 7$`, pasos:[R`$2x - 2x = 7 - 1$`, R`$0 = 6$, y eso es falso`]}}],
+        [{ej:{etq:"No tiene solución", enun:R`$2x + 1 = 2x + 7$`, pasos:[R`$2x - 2x = 7 - 1$`, R`$0 = 6$, y eso es falso: la ecuación no tiene solución.`]}}],
         [{ej:{etq:"Tiene infinitas soluciones", enun:R`$2(x + 1) = 2x + 2$`, pasos:[R`$2x - 2x = 2 - 2$`, R`$0 = 0$, y eso es siempre verdad`]}}]
       ]}
     ], clave:R`$0 = 6$ no significa que $x = 0$ ni que $x = 6$: significa que ningún número la cumple.` },

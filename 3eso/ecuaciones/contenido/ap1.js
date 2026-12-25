@@ -56,7 +56,7 @@ TEMA.registrar({
     ]},
     { titulo:"¿Cuántas soluciones puede tener?", cuerpo:[
       {cols:[
-        [{ej:{etq:"Ninguna", enun:R`$3(x - 1) = 3x + 2$`, sinMarca:true, pasos:[R`$3x - 3 = 3x + 2$`, R`$0 = 5$, falso`]}}],
+        [{ej:{etq:"Ninguna", enun:R`$3(x - 1) = 3x + 2$`, sinMarca:true, pasos:[R`$3x - 3 = 3x + 2$`, R`$0 = 5$, falso: la ecuación no tiene solución.`]}}],
         [{ej:{etq:"Infinitas", enun:R`$\dfrac{4x - 2}{2} = 2x - 1$`, sinMarca:true, pasos:[R`$4x - 2 = 4x - 2$`, R`$0 = 0$, verdad siempre`]}}]
       ]}
     ], clave:R`Si queda $5x = 0$, sí hay solución: $x = 0$. No es lo mismo que $0 = 5$.` },
