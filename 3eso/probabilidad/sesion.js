@@ -31,7 +31,7 @@ m: [
 {e: [
  ["De 32 personas, 10 llevan gafas. ¿Qué probabilidad hay de elegir a una con gafas?", "$\\dfrac{10}{32} = \\dfrac{5}{16}$"],
  ["De 40 personas, 24 van en tren. ¿Cuántas no?", "16"],
- ["¿Cuánto es el 30 % de 40?", "12"],
+ ["¿Cuánto es el 30 % de 40?", "12"],
  ["Simplifica $\\dfrac{24}{34}$", "$\\dfrac{12}{17}$"]],
 m: [
  ["Llevan gafas 6 de las 16 chicas y 4 de los 16 chicos. Si es chica, ¿qué probabilidad hay de que lleve gafas?", ["$\\dfrac{6}{32} = \\dfrac{3}{16}$"], 1, ["$\\dfrac{6}{16} = \\dfrac{3}{8}$"], "Ya sé que es chica: solo cuento las 16 chicas."],

@@ -26,5 +26,5 @@ m: [
  ["Escribe un múltiplo de 5 y de 7 entre 50 y 100.", "70"]],
 m: [
  ["Un autobús pasa cada 12 minutos y otro cada 18. Han salido juntos a las 9:00. ¿Cuándo vuelven a coincidir?", ["$\\text{MCD}(12, 18) = 6$", "Coinciden a las 9:06."], 1, ["$\\text{mcm}(12, 18) = 36$", "Coinciden a las 9:36."], "A las 9:06 no ha pasado ninguno. La respuesta es mayor que 12 y que 18: es el mcm."],
- ["Se cortan dos cuerdas de 40 cm y 60 cm en trozos iguales, los más largos posibles, sin que sobre nada. ¿Cuántos trozos salen?", ["$\\text{MCD}(40, 60) = 20$", "Salen 20 trozos."], 2, ["Cada trozo mide 20 cm.", "$40 : 20 + 60 : 20 = 2 + 3 = 5$", "Salen 5 trozos."], "El MCD es lo que mide cada trozo, no cuántos hay."]]}
+ ["Se cortan dos cuerdas de 40 cm y 60 cm en trozos iguales, los más largos posibles, sin que sobre nada. ¿Cuántos trozos salen?", ["$\\text{MCD}(40, 60) = 20$", "Salen 20 trozos."], 2, ["Cada trozo mide 20 cm.", "$40 : 20 + 60 : 20 = 2 + 3 = 5$", "Salen 5 trozos."], "El MCD es lo que mide cada trozo, no cuántos hay."]]}
 ];

@@ -52,6 +52,6 @@ m: [
  ["Halla la $x$ del vértice de $y = -x^2 + 4x + 5$.", "$\\dfrac{-4}{-2} = 2$"],
  ["¿El vértice es máximo o mínimo si $a < 0$?", "Es un máximo"]],
 m: [
- ["Una pelota sube según $h = -t^2 + 6t$, en metros y segundos. ¿Cuál es la altura máxima?", ["$t = \\dfrac{-6}{-2} = 3$", "La altura máxima es 3 m."], 2, ["$h = -9 + 18 = 9$", "La altura máxima es 9 m."], "3 es el tiempo, la $x$ del vértice. La altura es la $y$."],
+ ["Una pelota sube según $h = -t^2 + 6t$, en metros y segundos. ¿Cuál es la altura máxima?", ["$t = \\dfrac{-6}{-2} = 3$", "La altura máxima es 3 m."], 2, ["$h = -9 + 18 = 9$", "La altura máxima es 9 m."], "3 es el tiempo, la $x$ del vértice. La altura es la $y$."],
  ["Con la misma pelota, ¿cuándo cae al suelo?", ["$t = 0$", "A los 0 segundos."], 1, ["$-t^2 + 6t = 0$", "$t = 0 \\quad \\text{o} \\quad t = 6$", "A los 6 segundos."], "En $t = 0$ es cuando sale."]]}
 ];

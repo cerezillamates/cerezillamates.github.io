@@ -5,7 +5,7 @@ window.SESION = [
  ["¿En qué cuadrante está el punto $(-3, 2)$?", "En el segundo"],
  ["Calcula el doble de $-4$, más 1.", "$-8 + 1 = -7$"],
  ["Halla el valor de $2x + 1$ para $x = 3$", "$7$"],
- ["Un kilo de tomates cuesta 2 €. ¿Cuánto cuestan 3,5 kg?", "7 €"]],
+ ["Un kilo de tomates cuesta 2 €. ¿Cuánto cuestan 3,5 kg?", "7 €"]],
 m: [
  ["¿Qué punto está 2 cuadros a la izquierda del origen y 3 hacia arriba?", ["$(3, -2)$"], 1, ["$(-2, 3)$"], "Primero la $x$, en horizontal; después la $y$, en vertical."],
  ["A cada número le corresponden los que al cuadrado dan ese número. ¿Es una función?", ["Al 9 le corresponden 3 y −3.", "Es una función."], 2, ["No es una función."], "A cada $x$ le tiene que corresponder un solo valor de $y$."]]},
@@ -30,7 +30,7 @@ m: [
 /* 4. Función de proporcionalidad */
 {e: [
  ["Simplifica $\\dfrac{6}{4}$", "$\\dfrac{3}{2}$"],
- ["2 kg cuestan 5 € y 4 kg, 10 €. ¿Son proporcionales?", "Sí: doble, doble"],
+ ["2 kg cuestan 5 € y 4 kg, 10 €. ¿Son proporcionales?", "Sí: doble, doble"],
  ["Halla el valor de $-2x$ para $x = 3$", "$-6$"],
  ["¿Qué le pasa a la $y$ si la gráfica es creciente?", "Aumenta cuando aumenta la $x$"]],
 m: [
@@ -49,11 +49,11 @@ m: [
 {e: [
  ["¿Qué pendiente tiene $y = 5x + 10$?", "$5$"],
  ["Resuelve $2x + 3 = 11$", "$x = 4$"],
- ["Un taxi cobra 3 € al subir y 1 € por kilómetro. ¿Cuánto cuestan 6 km?", "$3 + 6 = 9$ €"],
+ ["Un taxi cobra 3 € al subir y 1 € por kilómetro. ¿Cuánto cuestan 6 km?", "$3 + 6 = 9$ €"],
  ["Resuelve $2x = x + 4$", "$x = 4$"]],
 m: [
- ["Un gimnasio cobra 20 € de matrícula y 30 € al mes. Escribe el precio según los meses.", ["$y = 20x + 30$"], 1, ["$y = 30x + 20$"], "Lo que se repite cada mes multiplica a la $x$. Lo fijo va suelto."],
- ["Un taxi cobra 3 € al subir y 2 € por kilómetro. He pagado 15 €. ¿Cuántos kilómetros he hecho?", ["$y = 2 \\cdot 15 + 3$", "$y = 33$"], 1, ["$15 = 2x + 3$", "$x = 6$", "He hecho 6 km."], "15 € es el precio, la $y$."]]},
+ ["Un gimnasio cobra 20 € de matrícula y 30 € al mes. Escribe el precio según los meses.", ["$y = 20x + 30$"], 1, ["$y = 30x + 20$"], "Lo que se repite cada mes multiplica a la $x$. Lo fijo va suelto."],
+ ["Un taxi cobra 3 € al subir y 2 € por kilómetro. He pagado 15 €. ¿Cuántos kilómetros he hecho?", ["$y = 2 \\cdot 15 + 3$", "$y = 33$"], 1, ["$15 = 2x + 3$", "$x = 6$", "He hecho 6 km."], "15 € es el precio, la $y$."]]},
 /* 7. ¿Recta o parábola? */
 {e: [
  ["Calcula $(-3)^2$ y $-3^2$.", "$9$ y $-9$"],

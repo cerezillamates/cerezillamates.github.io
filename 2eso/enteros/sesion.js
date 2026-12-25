@@ -21,10 +21,10 @@ m: [
 /* 3. Problemas */
 {e: [
  ["Calcula $-4 \\cdot 5 + 12$", "$-20 + 12 = -8$"],
- ["Hay 3 °C y baja 8 grados. ¿Qué temperatura queda?", "$-5$ °C"],
+ ["Hay 3 °C y baja 8 grados. ¿Qué temperatura queda?", "$-5$ °C"],
  ["¿Qué distancia hay entre $-6$ y $9$ en la recta?", "$15$"],
  ["Calcula $-30 : (-5)$", "$6$"]],
 m: [
- ["Tengo 35 €. Pago 3 entradas de 14 € y me devuelven 5 €. ¿Cuánto tengo?", ["$35 - 3 \\cdot 14 + 5$", "$32 \\cdot 14 + 5$", "$453$"], 2, ["$35 - 42 + 5$", "$-2$", "Debo 2 €."], "Primero la multiplicación. Y si tenía 35 €, no puedo acabar con 453."],
- ["Un termómetro marca $-4$ °C después de subir 6 grados. ¿Cuánto marcaba antes?", ["$-4 + 6 = 2$", "Marcaba 2 °C."], 1, ["$-4 - 6 = -10$", "Marcaba −10 °C."], "Si ha subido hasta $-4$, antes estaba más abajo. Hacia atrás, la operación contraria."]]}
+ ["Tengo 35 €. Pago 3 entradas de 14 € y me devuelven 5 €. ¿Cuánto tengo?", ["$35 - 3 \\cdot 14 + 5$", "$32 \\cdot 14 + 5$", "$453$"], 2, ["$35 - 42 + 5$", "$-2$", "Debo 2 €."], "Primero la multiplicación. Y si tenía 35 €, no puedo acabar con 453."],
+ ["Un termómetro marca $-4$ °C después de subir 6 grados. ¿Cuánto marcaba antes?", ["$-4 + 6 = 2$", "Marcaba 2 °C."], 1, ["$-4 - 6 = -10$", "Marcaba −10 °C."], "Si ha subido hasta $-4$, antes estaba más abajo. Hacia atrás, la operación contraria."]]}
 ];
