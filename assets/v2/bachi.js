@@ -64,4 +64,7 @@ L.int = function(A, B, I){ var W = 640, u = (W - 60) / (B - A), X = function(v){
   I.forEach(function(q, i){ var c = C[q[4] || "azul"], y = 44 - i * 15, a = q[0] === null ? 4 : X(q[0]), b = q[1] === null ? 636 : X(q[1]); s += '<line x1="' + a + '" x2="' + b + '" y1="' + y + '" y2="' + y + '" stroke="' + c + '" stroke-width="7" stroke-opacity=".75"/>'; [[q[0], a, q[2]], [q[1], b, q[3]]].forEach(function(e){ if(e[0] !== null) s += '<circle cx="' + e[1] + '" cy="' + y + '" r="8" fill="' + (e[2] ? c : "#fff") + '" stroke="' + c + '" stroke-width="3.4"/>'; }); });
   return '<svg class="tc-graf tc-dibujo" viewBox="0 0 ' + W + ' 94" role="img" aria-label="Intervalo en la recta real">' + s + "</svg>"; };
 window.L = L;
+/* \\sen y \\tg se escriben en español en todo el tema */
+function sen(x){ if(typeof x === "string") return x.replace(/\\(sen|tg|arctg|arcsen)(?![a-z])/g, "\\operatorname{$1}"); if(Array.isArray(x)) return x.map(sen); if(x && typeof x === "object"){ var r = {}; for(var k in x) r[k] = sen(x[k]); return r; } return x; }
+var te = K.tema, ba = K.bat; K.tema = function(a, b, c, d, A){ te(a, b, c, d, sen(A)); }; K.bat = function(){ ba.apply(null, sen([].slice.call(arguments))); };
 })();

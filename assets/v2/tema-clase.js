@@ -89,6 +89,8 @@ function grafica(g, paso){
     if(e[0] === "r"){ P = [[x0 - dx, e[1]*(x0 - dx) + e[2]], [x1 + dx, e[1]*(x1 + dx) + e[2]]]; if(o.a !== undefined) P[0] = [o.a, e[1]*o.a + e[2]]; if(o.b !== undefined) P[1] = [o.b, e[1]*o.b + e[2]]; h = via(P, o); }
     else if(e[0] === "f"){ P = []; for(j = 0; j <= 160; j++){ a = e[2] + (e[3] - e[2]) * j / 160; P.push([a, e[1](a)]); } h = via(P, o); }
     else if(e[0] === "l") h = via(e[1], o);
+    else if(e[0] === "q") h = '<polygon clip-path="url(#' + id + ')" fill="' + col + '" opacity="' + (o.o || .2) + '" points="' + e[1].map(function(p){ return X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ") + '"/>';      /* zona pintada */
+    else if(e[0] === "a"){ var ax0 = X(e[1][0]), ay0 = Y(e[1][1]), ax1 = X(e[2][0]), ay1 = Y(e[2][1]), an = Math.atan2(ay1 - ay0, ax1 - ax0); h = '<path class="tc-linea" stroke="' + col + '" d="M' + ax0 + " " + ay0 + "L" + ax1 + " " + ay1 + "M" + (ax1 - 18 * Math.cos(an - .45)) + " " + (ay1 - 18 * Math.sin(an - .45)) + "L" + ax1 + " " + ay1 + "L" + (ax1 - 18 * Math.cos(an + .45)) + " " + (ay1 - 18 * Math.sin(an + .45)) + '"/>'; }      /* vector */
     else if(e[0] === "s") h = via(suave(e[1]), o);
     else if(e[0] === "g"){ h = '<path class="tc-guia" stroke="' + col + '" d="M' + ox + " " + Y(e[2]) + "H" + X(e[1]) + "V" + oy + '"/>'; }
     else if(e[0] === "v") h = '<path class="tc-guia" stroke="' + col + '" d="M' + X(e[1]) + " " + ar + "V" + (ar + cy*ny) + '"/>';
