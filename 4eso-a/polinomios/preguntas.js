@@ -1,0 +1,23 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+B(1,"Si $P(x) = x^2 - 4x + 1$, ¿cuánto vale $P(3)$?",["$$9 - 12 + 1 = -2$$"],"Valor numérico",-2,"","Cambia la $x$ por 3.");
+B(1,"$(4x^2 - x) - (x^2 - 5x)$ es…",["$$4x^2 - x - x^2 + 5x = 3x^2 + 4x$$"],"Restar",["$3x^2 + 4x$","$3x^2 - 6x$","$5x^2 - 6x$"],"","El menos cambia los dos signos.");
+B(1,"$(x + 5)^2$ es…",["$$x^2 + 10x + 25$$"],"Identidades",["$x^2 + 10x + 25$","$x^2 + 25$","$x^2 + 5x + 25$"],"","Falta el doble del primero por el segundo.");
+B(1,"$(3x - 2)(3x + 2)$ es…",["$$9x^2 - 4$$"],"Identidades",["$9x^2 - 4$","$9x^2 + 4$","$3x^2 - 4$"],"","Suma por diferencia.");
+B(1,"En $(2x - 5)^2 = 4x^2 + ax + 25$, ¿cuánto vale $a$?",[R`$$-2 \cdot 2x \cdot 5 = -20x$$`],"Identidades",-20,"","Doble del primero por el segundo.");
+B(1,"¿Qué grado tiene $(x^3 + 1)(x^2 - x)$?",["$$3 + 2 = 5$$"],"Multiplicar",5,"","Los grados se suman.");
+B(1,"$x(x - 3) - (x - 1)^2$ es…",["$$x^2 - 3x - x^2 + 2x - 1 = -x - 1$$"],"Combinadas",["$-x - 1$","$-5x + 1$","$-x + 1$"],"","Paréntesis al restar el cuadrado.");
+B(2,"Al dividir $x^3 + 2x - 1$ entre $x - 1$, ¿cuál es el resto?",["$$P(1) = 1 + 2 - 1 = 2$$"],"Resto",2,"","Sustituye $x = 1$.");
+B(2,"Para dividir entre $x + 5$ con Ruffini se pone…",["$x + 5 = x - (-5)$"],"Ruffini",["$-5$","$5$","$1$"],"","El número que anula el divisor.");
+B(2,"¿Qué coeficientes se ponen en Ruffini para $2x^3 - 7x + 4$?",["Falta el de $x^2$: un 0."],"Ruffini",["$2, 0, -7, 4$","$2, -7, 4$","$2, -7, 0, 4$"],"","¿Falta algún grado?");
+B(2,"El cociente de $(x^2 + 3x - 10) : (x - 2)$ es…",[ALG.ruffini([1,3,-10],2)],"Dividir",["$x + 5$","$x - 5$","$x + 1$"],"","Haz Ruffini con 2.");
+B(2,"$x^2 + 2x + k$ es divisible entre $x + 3$. ¿Cuánto vale $k$?",["$$9 - 6 + k = 0$$$$k = -3$$"],"Parámetro",-3,"","$P(-3) = 0$");
+B(2,"Si el divisor es $x + 1$, el cociente, $x - 2$ y el resto, 7, el dividendo es…",["$$(x + 1)(x - 2) + 7 = x^2 - x + 5$$"],"Dividendo",["$x^2 - x + 5$","$x^2 - x - 2$","$x^2 + x + 5$"],"","Divisor por cociente más resto.");
+B(3,"$12x^3 + 8x^2$ con factor común es…",["$$4x^2(3x + 2)$$"],"Factor común",["$4x^2(3x + 2)$","$4x(3x^2 + 2)$","$8x^2(4x + 1)$"],"","Lo más grande que se repita.");
+B(3,"$x^2 - 14x + 49$ es…",["$$(x - 7)^2$$"],"Identidades",["$(x - 7)^2$","$(x + 7)(x - 7)$","$(x + 7)^2$"],"","$14 = 2 \\cdot 7$");
+B(3,"Las raíces de $x^2 - x - 12$ son 4 y…",["$$(x - 4)(x + 3)$$"],"Segundo grado",-3,"","Multiplicadas dan −12.");
+B(3,"$2x^2 - 18$ factorizado es…",["$$2(x^2 - 9) = 2(x + 3)(x - 3)$$"],"Los dos pasos",["$2(x + 3)(x - 3)$","$(2x + 3)(x - 6)$","$2(x - 9)^2$"],"","Primero, factor común.");
+B(3,"¿Qué factor tiene un polinomio con raíz $-6$?",["$x - (-6)$"],"Raíz y factor",["$x + 6$","$x - 6$","$6x$"],"","Cambia el signo.");
+B(3,"¿Cuántas raíces distintas tiene $x(x - 1)(x + 4)$?",["0, 1 y −4."],"Raíces",3,"","Cada factor da una.");
+B(3,R`$\dfrac{x^2 - 9}{x + 3}$ simplificada es…`,[R`$$\dfrac{(x + 3)(x - 3)}{x + 3} = x - 3$$`],"Simplificar",["$x - 3$","$x + 3$","$x - 9$"],"","Factoriza arriba.");
+})();
