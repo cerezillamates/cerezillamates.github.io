@@ -75,7 +75,7 @@ function crear(){
     cv.addEventListener("touchstart", e=>cada(e, baja)); cv.addEventListener("touchmove", e=>cada(e, mueve)); cv.addEventListener("touchend", e=>cada(e, sube));
     cv.addEventListener("mousedown", e=>baja("m", e)); addEventListener("mousemove", e=>mueve("m", e)); addEventListener("mouseup", ()=>sube("m"));
   }
-  addEventListener("resize", ()=>P.abierta && letraSol());
+  addEventListener("resize", ()=>{ if(P.abierta){ estrecha($(".pzc-enun")); letraSol(); } });
   if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", ()=>P.abierta && letraSol());
   if(window.ResizeObserver) new ResizeObserver(medir).observe($(".pzc-zona")); else addEventListener("resize", medir);
 }
@@ -157,12 +157,19 @@ function letraSol(){
   const no = () => r.scrollHeight > r.clientHeight+1 || r.scrollWidth > r.clientWidth+1, min = innerWidth < 700 ? 13 : 17;
   let f = Math.min(40, Math.max(19, innerWidth/42));   // la mitad de la pizarra queda siempre para escribir: si no cabe, se desliza
   do s.style.fontSize = f+"px"; while(no() && (f -= 1) >= min);
-  while(r.scrollWidth > r.clientWidth+1 && f > 12) s.style.fontSize = (f -= 1)+"px";
+  estrecha(r);
+  while(r.scrollWidth > r.clientWidth+1 && f > 12){ s.style.fontSize = (f -= 1)+"px"; estrecha(r); }
+}
+/* una cuenta que no cabe a lo ancho se escribe un poco más pequeña, para verla entera sin deslizar */
+function estrecha(r){
+  const q = getComputedStyle(r), R = r.getBoundingClientRect().left + r.clientWidth - parseFloat(q.paddingRight), L = [...r.querySelectorAll("p,.katex-display")].filter(x => x.offsetParent && x.querySelector(".base") && !x.closest("table,.dz,.zz-w") && !x.querySelector("p,.katex-display"));
+  L.forEach(x => { x.style.fontSize = ""; });
+  for(let i = 0; i < 3; i++) L.forEach(x => { const a = x.getBoundingClientRect().left, m = Math.max(...[...x.querySelectorAll(".base")].map(e => e.getBoundingClientRect().right)); if(m > R + 1) x.style.fontSize = Math.max(9.5, parseFloat(getComputedStyle(x).fontSize) * Math.max(.6, (R - a) / (m - a) * .99)) + "px"; });
 }
 const salvar = () => guarda("piz:"+location.pathname+":"+o.id, trazos);
 function deshacer(){ if(trazos.length) trazos.pop(); else if(rehacer.length) trazos = rehacer; rehacer = []; pinta(); salvar(); estado(); }
 function limpiar(){ if(!trazos.length) return; rehacer = trazos; trazos = []; pinta(); salvar(); }   // «Deshacer» lo recupera
-function tam(d){ letra = Math.max(.6, Math.min(1.8, letra + d*.15)); guarda("piz:letra", letra); caja.style.setProperty("--letra", letra); }
+function tam(d){ letra = Math.max(.6, Math.min(1.8, letra + d*.15)); guarda("piz:letra", letra); caja.style.setProperty("--letra", letra); estrecha($(".pzc-enun")); }
 function estado(){
   caja.querySelectorAll(".pzc-c").forEach(b=>b.classList.toggle("on", !goma && +b.dataset.c===color));
   caja.querySelectorAll(".pzc-w").forEach(b=>b.classList.toggle("on", !goma && +b.dataset.w===grosor));
@@ -186,7 +193,7 @@ P.abrir = function(op){
   caja.style.setProperty("--letra", letra);
   if(window.ATRAS) ATRAS.capa(quita);
   P.abierta = true; caja.hidden = false; document.documentElement.classList.add("con-pzc");
-  grafica(0); medir(); estado();
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(letraSol);
+  grafica(0); estrecha($(".pzc-enun")); medir(); estado();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { estrecha($(".pzc-enun")); letraSol(); });
 };
 })();

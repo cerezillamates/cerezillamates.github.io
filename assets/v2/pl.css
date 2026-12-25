@@ -282,7 +282,7 @@ main .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .pl-otras{margin:4px 0 10px}
 .pl-otras>summary{cursor:pointer;font-weight:700;color:var(--azul);padding:6px 0}
 .tpau-enu-b img{height:auto;max-height:15em;width:auto!important}
-.tpau-enu-b svg.figex{height:11em!important}
+.tpau-enu-b svg.figex{height:15em!important}
 .tpau-enu-b .formula{margin:.3em 0;overflow-x:auto}
 .tarjeta-tipo .pl svg.plot{display:block;max-width:440px;margin:0 auto}
 .tarjeta-tipo .pl .tryit{align-items:center}

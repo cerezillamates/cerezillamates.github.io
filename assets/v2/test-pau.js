@@ -103,8 +103,8 @@ if(!window.PAU_GENERANDO) $$(".sub-tarjeta, .tarjeta-tipo").forEach(st => {
   if(!sub || st.classList.contains("solo-ej")) return;
   const tit = st.querySelector(":scope > h4:not(.tpau-h4), :scope > h3");
   let resto = [...st.children].filter(x => !subs.includes(x) && x !== tit && !(st.matches(".tarjeta-tipo") && x.matches(".sub-tarjeta")));
-  /* si toda la teoría está en sus subapartados, van ellos delante */
-  if(!resto.length) resto = [...st.children].filter(x => x.matches(".sub-tarjeta") && !x.hidden && !x.matches(".con-volteo"));
+  /* si toda la teoría está en sus subapartados (o hay solo un ancla además), van ellos delante */
+  if(resto.every(x => x.matches("span[id]") && !x.textContent.trim())) resto = [...st.children].filter(x => x.matches(".sub-tarjeta") && !x.hidden && !x.matches(".con-volteo"));
   if(!resto.length) return;
   const v = document.createElement("div"); v.className = "volteo";
   const fr = document.createElement("div"); fr.className = "cara frente";
