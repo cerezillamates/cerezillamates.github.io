@@ -1,0 +1,24 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+var T = TABLA([["","Pizza","Pasta","Total"],["Niños",18,6,24],["Niñas",12,14,26],["Total",30,20,50]]);
+B(1,"Hay 4 bocadillos, 3 bebidas y 2 postres. ¿Cuántos menús hay?",[R`$$4 \cdot 3 \cdot 2 = 24$$`],"Producto",24,"menús","Multiplica las opciones.");
+B(1,"¿Cuántas claves de 3 cifras hay, si se pueden repetir?",[R`$$10 \cdot 10 \cdot 10 = 1000$$`],"Con repetición",1000,"","Cada cifra, 10 opciones.");
+B(1,"¿De cuántas formas se pueden repartir oro, plata y bronce entre 5 corredores?",[R`$$5 \cdot 4 \cdot 3 = 60$$`],"Importa el orden",60,"","Cada vez queda uno menos.");
+B(1,"¿De cuántas formas se pueden sentar 3 amigos en 3 sillas?",[R`$$3 \cdot 2 \cdot 1 = 6$$`],"Ordenar todos",6,"","$3!$");
+B(1,"¿Cuántas parejas se pueden hacer con 7 personas?",[R`$$\dfrac{7 \cdot 6}{2} = 21$$`],"Grupos",21,"parejas","No importa el orden: entre 2.");
+B(1,"¿En qué caso importa el orden?",["Primero y segundo no es lo mismo que segundo y primero."],"¿Importa el orden?",["el podio de una carrera","elegir 2 libros para un viaje","un equipo de 5 jugadores"],"","Si cambio el orden, ¿cambia algo?");
+B(2,"Se lanza un dado. La probabilidad de sacar más de 4 es…",[R`5 y 6:$$\dfrac{2}{6} = \dfrac{1}{3}$$`],"Laplace",[R`$\dfrac{1}{3}$`,R`$\dfrac{1}{2}$`,R`$\dfrac{2}{3}$`],"","El 4 no entra.");
+B(2,"Una bolsa tiene 3 bolas rojas y 9 verdes. ¿Qué probabilidad hay de sacar una roja? Da el resultado con decimales.",[R`$$\dfrac{3}{12} = 0,25$$`],"Laplace",0.25,"","Entre las 12.");
+B(2,"La probabilidad de ganar es 0,15. ¿Cuál es la de no ganar?",["$$1 - 0,15 = 0,85$$"],"Contrario",0.85,"","Suman 1.");
+B(2,"Con dos dados, la probabilidad de que la suma sea 12 es…",[R`Solo $(6, 6)$.`],"Dos dados",[R`$\dfrac{1}{36}$`,R`$\dfrac{1}{12}$`,R`$\dfrac{1}{6}$`],"","¿Cuántas formas hay?");
+B(2,R`$P(A) = 0,4$, $P(B) = 0,5$ y $P(A \cap B) = 0,2$. ¿Cuánto vale $P(A \cup B)$?`,["$$0,4 + 0,5 - 0,2 = 0,7$$"],"Unión",0.7,"","Resta lo común.");
+B(2,"Una moneda trucada sale cara 320 veces de 500. ¿Qué probabilidad le das a la cara?",[R`$$\dfrac{320}{500} = 0,64$$`],"Frecuencias",0.64,"","Entre el total de veces.");
+B(2,"La probabilidad de un suceso imposible es…",["No puede ocurrir: 0."],"Sucesos",0,"","Como sacar un 7 con un dado.");
+B(3,"Una urna tiene 2 bolas rojas y 3 azules. Se sacan dos sin devolver. La probabilidad de que sean las dos rojas es…",[R`$$\dfrac{2}{5} \cdot \dfrac{1}{4} = \dfrac{1}{10}$$`],"Sin devolver",[R`$\dfrac{1}{10}$`,R`$\dfrac{4}{25}$`,R`$\dfrac{2}{5}$`],"","En la segunda quedan 4.");
+B(3,"Se lanza una moneda dos veces. ¿Qué probabilidad hay de sacar dos caras?",[R`$$\dfrac{1}{2} \cdot \dfrac{1}{2} = 0,25$$`],"Árbol",0.25,"","Multiplica por el camino.");
+B(3,"La probabilidad de aprobar Lengua es 0,8 y la de aprobar Inglés, 0,5, independientes. ¿Cuál es la de aprobar las dos?",[R`$$0,8 \cdot 0,5 = 0,4$$`],"Independientes",0.4,"","Multiplica.");
+B(3,"Con esos datos (0,8 y 0,5), ¿cuál es la de aprobar al menos una?",[R`$$1 - 0,2 \cdot 0,5 = 0,9$$`],"Al menos una",0.9,"","1 menos suspender las dos.");
+B(3,"En un árbol, las ramas que salen del mismo punto suman…",["Alguna de ellas tiene que ocurrir."],"Árbol",1,"","Es seguro que pasa alguna.");
+B(3,"Sabiendo que es niño, ¿qué probabilidad hay de que prefiera pizza?"+T,[R`$$\dfrac{18}{24} = 0,75$$`],"Sabiendo que",0.75,"","Solo los 24 niños.");
+B(3,"Sabiendo que prefiere pizza, ¿qué probabilidad hay de que sea niña?"+T,[R`$$\dfrac{12}{30} = 0,4$$`],"Sabiendo que",0.4,"","Solo los 30 de la pizza.");
+})();

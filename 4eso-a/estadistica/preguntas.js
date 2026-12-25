@@ -1,0 +1,24 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+var T1 = TABLA([["$x_i$",1,2,3],["$f_i$",5,3,2]]), T2 = TABLA([["","Sí","No","Total"],["A",12,8,20],["B",6,24,30],["Total",18,32,50]]);
+B(1,"De 25 personas, 10 van en bici. ¿Cuál es la frecuencia relativa?",[R`$$\dfrac{10}{25} = 0,4$$`],"Frecuencias",0.4,"","Entre el total.");
+B(1,"En un diagrama de sectores, ¿cuántos grados tiene el 25 %?",[R`$$0,25 \cdot 360 = 90$$`],"Sectores",90,"°","Una cuarta parte de la vuelta.");
+B(1,"¿Cuál es la media?"+T1,[R`$$\dfrac{5 + 6 + 6}{10} = 1,7$$`],"Media",1.7,"","Multiplica cada dato por su frecuencia.");
+B(1,"¿Cuál es la moda?"+T1,["El que más se repite es el <b>1</b>."],"Moda",1,"","La frecuencia más alta.");
+B(1,"¿Cuál es la marca de clase del intervalo $[20, 30)$?",[R`$$\dfrac{20 + 30}{2} = 25$$`],"Intervalos",25,"","El punto medio.");
+B(1,"La media de 6, 8 y otro número es 9. ¿Cuál es el otro?",[R`$$3 \cdot 9 = 27$$$$27 - 14 = 13$$`],"Media",13,"","¿Cuánto suman los tres?");
+B(1,R`Si $\dfrac{\text{suma de } x_i^2 \cdot f_i}{N} = 29$ y $\bar{x} = 5$, ¿cuánto vale $\sigma$?`,[R`$$\sqrt{29 - 25} = 2$$`],"Desviación típica",2,"","Resta la media al cuadrado y haz la raíz.");
+B(1,"Dos grupos tienen la misma media. Es más regular el que tiene…",["Los datos están más juntos."],"Desviación típica",["menor desviación típica","mayor desviación típica","más datos"],"","¿Qué mide la desviación?");
+B(2,"¿Cuál es la mediana de 7, 3, 9, 5, 4?",["Ordenados: 3, 4, 5, 7, 9. La del centro: <b>5</b>."],"Mediana",5,"","Primero, ordena.");
+B(2,"¿Cuál es la mediana de 2, 6, 8, 11?",[R`$$\dfrac{6 + 8}{2} = 7$$`],"Mediana",7,"","Media de los dos del centro.");
+B(2,"¿Cuál es $Q_3$ de 1, 2, 4, 6, 7, 9, 12?",["Mediana: 6. La mitad de arriba es 7, 9, 12: <b>9</b>."],"Cuartiles",9,"","El centro de la mitad de arriba.");
+B(2,"¿Qué tanto por ciento de los datos está dentro de la caja?",["De $Q_1$ a $Q_3$: dos cuartas partes, el 50 %."],"Diagrama de caja",50,"%","De $Q_1$ a $Q_3$.");
+B(2,"¿Cuál es la mediana?",["La raya de dentro de la caja está en 6."],"Diagrama de caja",6,"","La raya de dentro.",L.caja(0,10,1,[1,4,6,7,9]));
+B(2,"¿Cuál es el recorrido intercuartílico?",["$$7 - 4 = 3$$"],"Diagrama de caja",3,"","$Q_3 - Q_1$",L.caja(0,10,1,[1,4,6,7,9]));
+B(3,"¿Qué tanto por ciento del grupo A ha dicho que sí?"+T2,[R`$$\dfrac{12}{20} = 60 \%$$`],"Doble entrada",60,"%","Entre los 20 de A.");
+B(3,"De los que han dicho que no, ¿qué tanto por ciento es de B?"+T2,[R`$$\dfrac{24}{32} = 75 \%$$`],"Doble entrada",75,"%","Entre los 32 que han dicho que no.");
+B(3,"¿Qué correlación hay entre los kilómetros de un coche y su precio de segunda mano?",["Más kilómetros, menos precio."],"Correlación",["negativa","positiva","ninguna"],"","Al subir una, ¿qué hace la otra?");
+B(3,"¿Qué valor de $r$ indica una relación más fuerte?",["El más cercano a 1 o a −1."],"Correlación",["$-0,9$","$0,5$","$0,1$"],"","El signo no importa.");
+B(3,"Con la recta $y = 3x + 10$, ¿cuánto se estima para $x = 6$?",["$$3 \\cdot 6 + 10 = 28$$"],"Estimar",28,"","Sustituye.");
+B(3,"Una muestra es buena si…",["Tiene que parecerse a toda la población."],"Muestras",["se elige al azar entre toda la población","son todos amigos","son los primeros que llegan"],"","¿Representa a todos?");
+})();
