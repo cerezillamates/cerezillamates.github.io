@@ -66,3 +66,7 @@ table.t{border-collapse:collapse;margin:.3em 0;font-size:1em}table.t th,table.t 
 body.tc.tc,body.btt.btt{--boli:"Prima","Caveat","Kalam",KaTeX_Main,"Segoe Print",cursive}
 /* la letra inclinada que acaba justo en el borde no se corta */
 .marco .tc-ficha>.m-flujo{margin-right:-10px;padding-right:10px}@media (max-width:820px){.marco .tc-ficha>.m-flujo{margin-right:-6px;padding-right:6px}}
+/* los nombres de las figuras, con borde blanco: ninguna línea los tapa */
+.tc-halo text{paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
+/* en los ejercicios de clase la figura es pequeña: los nombres, más grandes */
+.tc-cuatro .tc-figura{overflow:visible}.marco .tc-cuatro .tc-figura .tc-halo text[font-size="25"]{font-size:38px}.marco .tc-cuatro .tc-figura .tc-halo text[font-size="22"]{font-size:32px}
