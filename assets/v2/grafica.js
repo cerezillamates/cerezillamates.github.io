@@ -575,18 +575,22 @@ const ESTATICAS = {
     g.recta(-4.2,0,2.4,0,"prohibida"); g.curva(Math.exp,-4.2,1.86,"",300); g.punto(0,1);
     g.texto(0.9,3.4,"y = eˣ","etq mano","end"); g.texto(1.7,6.0,"+∞ ↑","etq mano","end");
     g.texto(-4.0,0.5,"← A.H. y = 0","etq mano","start"); g.pinta(); },
-  expCrec(svg){ const g = Graf(svg,{x:[-4.2,3.2],y:[-0.8,6.4],alto:240}).ejes({px:1,py:1});
+  expCrec(svg){ const g = Graf(svg,{x:[-4.2,3.2],y:[-0.8,6.4],alto:190}).ejes({px:1,py:1});
     g.recta(-4.2,0,3.2,0,"prohibida"); g.curva(Math.exp,-4.2,1.86,"",300); g.curva(x=>Math.pow(2,x),-4.2,2.6,"b",300); g.punto(0,1);
     g.texto(1.75,6.0,"eˣ","etq mano","end"); g.texto(2.45,4.2,"2ˣ","etq mano","start",4,0); g.texto(0,1,"(0, 1)","etq","start",8,16);
     g.texto(-4.0,2.2,"A.H. y = 0 en −∞","etq mano","start"); g.pinta(); },
-  expDecr(svg){ const g = Graf(svg,{x:[-3.2,4.2],y:[-0.8,6.4],alto:240}).ejes({px:1,py:1});
+  expDecr(svg){ const g = Graf(svg,{x:[-3.2,4.2],y:[-0.8,6.4],alto:190}).ejes({px:1,py:1});
     g.recta(-3.2,0,4.2,0,"prohibida"); g.curva(x=>Math.exp(-x),-1.86,4.2,"",300); g.curva(x=>Math.pow(0.5,x),-2.6,4.2,"b",300); g.punto(0,1);
     g.texto(-1.75,6.0,"e⁻ˣ","etq mano","start"); g.texto(-2.45,4.2,"(½)ˣ","etq mano","end",-4,0); g.texto(0,1,"(0, 1)","etq","end",-8,-8);
     g.texto(4.0,2.2,"A.H. y = 0 en +∞","etq mano","end"); g.pinta(); },
-  lnX(svg){ const g = Graf(svg,{x:[-1.2,6.2],y:[-3.4,2.4],alto:240}).ejes({px:1,py:1});
+  lnX(svg){ const g = Graf(svg,{x:[-1.2,6.2],y:[-3.4,2.4],alto:190}).ejes({px:1,py:1});
     g.recta(0,-3.4,0,2.4,"prohibida"); g.curva(Math.log,0.035,6.2,"",300); g.punto(1,0);
     g.texto(5.9,1.75,"ln x","etq mano","end",0,-10); g.texto(1,0,"(1, 0)","etq","start",8,18);
     g.texto(0,-3.0,"A.V. x = 0 (por la derecha)","etq mano","start",8,0); g.pinta(); },
+  lnX2(svg){ const g = Graf(svg,{x:[-0.6,8.2],y:[-3.4,2.6],alto:190}).ejes({px:1,py:1});
+    g.recta(2,-3.4,2,2.6,"prohibida"); g.curva(x=>Math.log(x-2),2.035,8.2,"",300); g.punto(3,0);
+    g.texto(8.0,1.8,"ln(x − 2)","etq mano","end",0,-8); g.texto(3,0,"(3, 0)","etq","start",8,18);
+    g.texto(2,-3.0,"A.V. x = 2","etq mano","start",8,0); g.pinta(); },
   limPar1(svg){ const g = Graf(svg,{x:[-3,3],y:[-2,5],alto:230}).ejes({px:1,py:1});
     g.curva(x=>x*x-1,-2.4,2.4); g.punto(-1,0); g.punto(1,0);
     g.texto(-2.3,0.8,"+","etq mano","middle"); g.texto(0,-0.6,"−","etq mano","middle"); g.texto(2.3,0.8,"+","etq mano","middle");
