@@ -67,7 +67,7 @@ TEMA.registrar({
       {p:"Son muchos valores distintos: los agrupo de 10 en 10."},
       {html:EST.tablaFrec({datos:MIN, intervalos:[[0,10],[10,20],[20,30],[30,40]], cols:["n","N","%"], xi:"Minutos", X:"minutos hasta el instituto (continua)", nombre:"compañeros",
         lado:EST.histo(["0","10","20","30","40"],[3,8,6,3],{poligono:true, titulo:"minutos hasta el instituto"}),
-        fin:"Intervalo modal: [10, 20). Intervalo mediano: también [10, 20), porque $N_i$ pasa de 10 en esa fila. Las barras van pegadas; el polígono une las marcas de clase."})}
+        fin:"Intervalo modal: [10, 20). Mediano, el mismo: en esa fila $N_i$ pasa de 10. El polígono une las marcas de clase."})}
     ]},
     { titulo:"Los minutos: la tabla para la media y la desviación", cuerpo:[
       {html:EST.tablaFrec({intervalos:[[0,10],[10,20],[20,30],[30,40]], ns:[3,8,6,3], cols:["n","m","xn","x2n"], xi:"Minutos", X:"minutos hasta el instituto", nombre:"compañeros",
@@ -105,9 +105,9 @@ TEMA.registrar({
                "Media: la suma de $x_i \\cdot n_i$ entre $N$.",
                "Moda: el valor que más se repite.",
                "Mediana: $N = 20$; busco los lugares 10.º y 11.º en la columna $N_i$: el 3 llega hasta el 12.º.",
-               "Cuartiles: $\\frac{20}{4} = 5$; $Q_1$ entre los lugares 5.º (1) y 6.º (2). $Q_3$ entre el 15.º y el 16.º, los dos 5.",
+               "Cuartiles: $20 : 4 = 5$. $Q_1$, entre un 1 y un 2; $Q_3$, entre dos 5.",
                "Varianza y su raíz.",
-               "CV 0,63: dispersión grande. Hay mucha diferencia entre unos y otros: 6 vienen andando los 5 días y 3 ninguno."]})}
+               "CV 0,63, dispersión grande: 6 vienen los 5 días y 3 ninguno."]})}
     ]},
     { titulo:"Los días andando: barras y caja", cuerpo:[
       {cols:[[{html:EST.barras(["0","1","2","3","4","5"],[3,2,4,3,2,6],{titulo:"días andando"})}],[{html:EST.caja(0,1.5,3,5,5,{titulo:"días andando"})}]]},

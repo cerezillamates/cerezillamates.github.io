@@ -170,9 +170,8 @@ TEMA.registrar({
       {p:"La mediana andando es 12 min y en bus 25. La caja del bus está entera a la derecha: <b>tres de cada cuatro</b> que vienen en bus tardan más de 20 minutos. <small>Datos de ejemplo.</small>"}
     ]},
     { titulo:"Más gráficos del concurso: mapa con línea de tiempo", cuerpo:[
-      {p:"Grupo 4: qué se ha puesto nuevo en el barrio, <b>dónde</b> y <b>cuándo</b>. Mueve el deslizador y aparecen los puntos mes a mes."},
+      {p:"Grupo 4: qué se ha puesto nuevo en el barrio, <b>dónde</b> y <b>cuándo</b>. Con Instamaps, Datawrapper, Tableau o GeoGebra. <small>Datos de ejemplo.</small>"},
       {html:mapaTiempo()},
-      {p:"Se hacen con Datawrapper, Tableau o GeoGebra; los mapas, con Instamaps. <small>Esquema con datos de ejemplo.</small>"}
     ]},
     { titulo:"Leer datos reales: la vivienda en España", cuerpo:[
       {p:"Datos del manual del concurso (INE). Viviendas principales (donde vive alguien todo el año) y no principales (segundas residencias y vacías), en millones."},
