@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora · Programación lineal · 2.º Bach CCSS</title>
+<meta name="description" content="La calculadora en programación lineal: resolver el sistema de un vértice, calcular F en los vértices y buscar puntos enteros.">
+<meta name="mates:pagina" content="Programación lineal apartado 4: Calculadora">
+<meta name="mates:curso" content="2.º Bach CCSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ccss/programacion-lineal/calculadora.html">
+<meta property="og:title" content="Calculadora · Programación lineal · 2.º Bach CCSS">
+<meta property="og:description" content="La calculadora en programación lineal: resolver el sistema de un vértice, calcular F en los vértices y buscar puntos enteros.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225a1">
+<link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225a1">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/mates.js?v=20261221a" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="../../assets/v2/pl-graf.js?v=20261225a1" defer></script>
+<script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261225a1" defer></script>
+<script src="pau/datos.js?v=20261225a1" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=20261225a1" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225a1" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225a1">
+</head>
+<body class="marco" data-volver="../../2bach-ccss.html#tema-3" data-tema="Programación lineal" style="--tapa:#232c55">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Calculadora</span></nav><a class="volver" href="../../2bach-ccss/programacion-lineal/index.html">Programación lineal</a>
+  <div class="acciones"><button type="button" class="boton fino" data-pizarra aria-pressed="false" title="Letra grande y pasos con las flechas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span class="txt">Pizarra</span></button><button type="button" class="boton fino" data-imprimir title="Imprimir o guardar en PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span class="txt">Imprimir</span></button><a class="boton fino" href="https://educacionadistancia.juntadeandalucia.es/centros/malaga/mod/forum/view.php?f=8346" target="_blank" rel="noopener" title="Foro de dudas de Matemáticas (Moodle Centros)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.2v.1"/></svg><span class="txt">Dudas</span></a></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20261225a1"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Programación lineal</p>
+  <h1>Calculadora</h1>
+  <p class="entrada">Casio fx-991SP CW. Las cuentas se escriben; la calculadora sirve para comprobarlas.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>En el examen se escriben el sistema, cómo se resuelve y las cuentas de F.</li><li>Los nombres de los menús pueden variar un poco de una calculadora a otra.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="ficha-sistema">
+  <h3>El sistema de un vértice</h3>
+  <p>Con las ecuaciones ordenadas, $ax+by=c$. Si falta una letra, su coeficiente es 0.</p>
+  <p>$$ C:\ \left\{\begin{array}{l}2x+3y=60\\ 2x+y=28\end{array}\right. $$</p>
+  <ol><li><kbd>HOME</kbd>, <b>Ecuación</b>, <kbd>OK</kbd>.</li><li><b>Sist ec lineal</b>, <kbd>OK</kbd>, <b>2 incógnitas</b>, <kbd>OK</kbd>.</li><li>Los coeficientes, cada uno con <kbd>EXE</kbd>: 2, 3, 60, 2, 1, 28.</li><li><kbd>EXE</kbd>: $x=6$. <kbd>EXE</kbd>: $y=16$. El vértice es $C(6,\ 16)$.</li></ol>
+  <p>Si sale sin solución o infinitas soluciones, las rectas son paralelas o coincidentes: ahí no hay vértice.</p>
+  <div class="ppau" data-n="62 5 46 4 60"></div>
+</div>
+<div class="tarjeta-tipo c1" id="ficha-matrices">
+  <h3>F en todos los vértices</h3>
+  <p>Multiplico la matriz de los vértices, uno en cada fila, por la columna de los coeficientes de F. Con $F(x,y)=4x+6y$:</p>
+  <p>$$ \begin{pmatrix}14&0\\30&0\\6&16\end{pmatrix}\cdot\begin{pmatrix}4\\6\end{pmatrix}=\begin{pmatrix}56\\120\\120\end{pmatrix}\ \begin{matrix}F(A)\\F(B)\\F(C)\end{matrix} $$</p>
+  <ol><li><kbd>HOME</kbd>, <b>Matriz</b>, <kbd>OK</kbd>.</li><li><kbd>TOOLS</kbd>, <b>MatA</b>: 3 filas y 2 columnas. Los elementos, cada uno con <kbd>EXE</kbd>, y <kbd>BACK</kbd>.</li><li>Igual con <b>MatB</b>: 2 filas y 1 columna.</li><li><kbd>CATALOG</kbd>, <b>Matriz</b>, <b>MatA</b>, <kbd>×</kbd>, <kbd>CATALOG</kbd>, <b>Matriz</b>, <b>MatB</b>, <kbd>EXE</kbd>.</li></ol>
+  <p>Como máximo, 4 filas: con más vértices, en dos veces. Si F lleva un número suelto, se suma al final.</p>
+  <div class="ppau"><ol class="tpau-enus" data-enun="Lotes de papel"><li class="tpau-enu tpau-nb" id="papel" data-piz tabindex="0" role="button" title="Abrir en la pizarra"><div class="tpau-enu-b pl"><p>Una papelería quiere liquidar hasta 78 kg de papel reciclado y hasta 138 kg de papel normal. Hace dos tipos de lotes: los lotes A tienen 1 kg de papel reciclado y 3 kg de papel normal, y los lotes B, 2 kg de cada clase. Cada lote A se vende a 0,90 € y cada lote B a 1 €. ¿Cuántos lotes de cada tipo debe vender para maximizar sus ingresos? ¿A cuánto ascienden?</p></div><template><div class="pl pl-piz mano paso oculto"><div class="r"><p><b>Planteamiento</b></p><p>x = n.º de lotes A;  y = n.º de lotes B</p><p>Función objetivo (ingresos en €): F(x, y) = 0,9x + y</p><p>Restricciones:</p><p>x + 2y ≤ 78 (papel reciclado)</p><p>3x + 2y ≤ 138 (papel normal)</p><p>x ≥ 0,  y ≥ 0</p><p>Rectas: r1: x + 2y = 78 → (0, 39), (78, 0);  r2: 3x + 2y = 138 → (0, 69), (46, 0)</p><p>Semiplanos: (0, 0) en r1: 0 ≤ 78 ✓;  en r2: 0 ≤ 138 ✓</p></div><div class="r"><div style="flex:1 1 100%;max-width:26em"><svg data-solplot='{"xmax": 85, "ymax": 75, "step": 10, "poly": [[0, 0], [46, 0], [30, 24], [0, 39]], "lines": [[1, 2, 78, "var(--r1)", 0, "r₁: x + 2y = 78", 44, 20, "start", 12, 33, -1], [3, 2, 138, "var(--r2)", 0, "r₂: 3x + 2y = 138", 8, 64, "start", 10, 54, -1]], "R": [16, 13], "dots": [[0, 0, "O", 0], [46, 0, "A", 0], [30, 24, "B", 0], [0, 39, "C", 0]]}'></svg></div></div><div class="r"><p>R = región factible acotada.</p><p><b>Vértices</b></p><p>O: { x = 0 ; y = 0 } → O(0, 0)</p><p>A: { 3x + 2y = 138 ; y = 0 } → 3x = 138 ⇔ x = 46 → A(46, 0)</p><p>B: { 3x + 2y = 138 ; x + 2y = 78 } → restando, 2x = 60 ⇔ x = 30;  30 + 2y = 78 ⇔ y = 24 → B(30, 24)</p><p>C: { x + 2y = 78 ; x = 0 } → 2y = 78 ⇔ y = 39 → C(0, 39)</p><p><b>Óptimo</b></p><p>R es acotada: por el teorema fundamental, el máximo se alcanza en al menos uno de los vértices.</p><p>F(O) = 0,9 · 0 + 0 = 0</p><p>F(A) = 0,9 · 46 + 0 = 41,4</p><p>F(B) = 0,9 · 30 + 24 = 51</p><p>F(C) = 0,9 · 0 + 39 = 39</p><p><b>Debe vender 30 lotes A y 24 lotes B. Los ingresos máximos son de 51 €.</b></p></div></div></template></li></ol></div>
+</div>
+<div class="tarjeta-tipo c2" id="ficha-tabla">
+  <h3>Puntos enteros de un lado</h3>
+  <p>En el lado BC despejo la $y$. La $x$ va de 6 a 30, de un vértice al otro.</p>
+  <p>$$ y=\frac{60-2x}{3} $$</p>
+  <ol><li><kbd>HOME</kbd>, <b>Tabla</b>, <kbd>OK</kbd>.</li><li>Escribo $f(x)=\frac{60-2x}{3}$ y <kbd>EXE</kbd>.</li><li><kbd>TOOLS</kbd>, <b>Rango tabla</b>: inicio 6, final 30, paso 1. <b>Ejecutar</b>.</li><li>Me quedo con las filas en las que $f(x)$ es entero: $(6,\ 16)$, $(9,\ 14)$, $(12,\ 12)$… hasta $(30,\ 0)$.</li></ol>
+  <p>Con la tabla también salen los puntos para dibujar una recta.</p>
+  <div class="ppau" data-n="45 2 38"></div>
+</div>
+<div class="tarjeta-tipo c3" id="simulador">
+  <h3>Simulador</h3>
+  <div class="pl"><div id="calcsim"></div></div>
+  <div class="ppau" data-n="38"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="nivel.html"><small>Anterior</small><b>C4. Valor medio y líneas de nivel</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Todos los ejercicios de la PAU</b></a></nav>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+  <p><a href="../../pizarra.html">¿No se ve bien en tu pizarra? Prueba de compatibilidad</a></p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20261225a1" defer></script>
+<script src="../../assets/v2/marco.js?v=20261225a1" defer></script>
+</body>
+</html>
