@@ -10,6 +10,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const TEMAS = [["matrices", "Matrices", "#0f6b4f"], ["sistemas", "Sistemas", "#a8480f"], ["programacion-lineal", "Programación lineal", "#1d3fbf"],
   ["analisis", "Análisis", "#5b35a5"], ["probabilidad", "Probabilidad", "#a3275c"], ["inferencia", "Inferencia", "#0b6a80"]];
+/* andalucia-antes.html: el mismo archivador con los exámenes de Andalucía de antes de la LOMLOE (pau/antes.js) */
+const ANTES = /andalucia-antes/.test(location.pathname), PAG = ANTES ? "andalucia-antes.html" : "selectividad.html";
 const TEMA_ = location.pathname.split("/").slice(-2)[0], YO = TEMAS.find(t => t[0] === TEMA_) || TEMAS[0];
 
 /* Los tipos. En Matrices, las letras de la tabla de clase; en los demás temas, el número del tipo en los filtros */
@@ -70,15 +72,15 @@ function monta(){
   /* separadores: un tema en cada uno */
   $$(".m-seps", pau).forEach(n => n.remove());
   const nav = document.createElement("nav"); nav.className = "m-seps tp-seps"; nav.setAttribute("aria-label", "Tablas PAU de los demás temas");
-  nav.innerHTML = TEMAS.map(t => `<a href="../${t[0]}/selectividad.html" style="--c:${t[2]}"${t === YO ? ' class="actual" aria-current="page"' : ""}><span>${t[1]}</span></a>`).join("");
+  nav.innerHTML = TEMAS.map(t => `<a href="../${t[0]}/${PAG}" style="--c:${t[2]}"${t === YO ? ' class="actual" aria-current="page"' : ""}><span>${t[1]}</span></a>`).join("");
   pau.append(nav);
 
   /* delante, la tabla */
   const s = document.createElement("section"); s.className = "tp"; s.id = "tp";
   const marcar = {"programacion-lineal": "tabla.html", analisis: "#funciones"}[TEMA_];
-  s.innerHTML = `<div class="m-fila tp-fila"><h2 class="m-tit"><span>${YO[1]}: tabla PAU</span></h2><button type="button" class="m-voltea" data-tp="detras">Ejercicios</button></div>
-    <div class="tp-mandos"><span class="tp-dos" role="group" aria-label="Tabla"><button type="button" data-vista="and">Andalucía</button><button type="button" data-vista="resto">Otras comunidades</button></span>
-      <button type="button" class="boton fino" data-tp="tabla">Imprimir la tabla</button>${marcar ? `<a href="${marcar}">Marcar los hechos</a>` : ""}<span class="tp-nota"></span></div>
+  s.innerHTML = `<div class="m-fila tp-fila"><h2 class="m-tit"><span>${YO[1]}: ${ANTES ? "Andalucía antes de la LOMLOE" : "tabla PAU"}</span></h2><button type="button" class="m-voltea" data-tp="detras">Ejercicios</button></div>
+    <div class="tp-mandos">${ANTES ? "" : `<span class="tp-dos" role="group" aria-label="Tabla"><button type="button" data-vista="and">Andalucía</button><button type="button" data-vista="resto">Otras comunidades</button></span>`}
+      <button type="button" class="boton fino" data-tp="tabla">Imprimir la tabla</button>${marcar && !ANTES ? `<a href="${marcar}">Marcar los hechos</a>` : ""}<a href="${ANTES ? "selectividad.html" : "andalucia-antes.html"}">${ANTES ? "Archivador desde 2017" : "Andalucía antes de la LOMLOE"}</a><span class="tp-nota"></span></div>
     <div class="tp-ley" role="group" aria-label="Tipos de ejercicio">${TIPOS.map(t => `<button type="button" data-k="${t.k}" aria-pressed="false"><b>${t.k}</b> ${esc(t.t)}</button>`).join("")}</div>
     <div class="tp-caja" tabindex="0" role="region" aria-label="Tabla PAU"></div>
     ${FUERA.size ? `<p class="tp-fuera">Fuera de la tabla: ${[...FUERA].map(([k, v], i) => `<button type="button" data-f="${i}">${esc(k)} (${v.n})</button>`).join(", ")}</p>` : ""}`;
@@ -185,7 +187,7 @@ async function manda(d){
 }
 function imprimeTabla(){
   const ley = `<p class="tp-pley">${TIPOS.map(t => `<span><b>${t.k}</b> ${esc(t.t)}</span>`).join(" ")}</p>`;
-  manda(papel(`<h1>${YO[1]}: tabla PAU</h1>${ley}<h2>Andalucía</h2>${tablaAnd()}<h2>Otras comunidades <small>${CLAVE_J}</small></h2>${tablaResto()}`, "A4 landscape;margin:9mm", "tp-p-tabla"));
+  manda(papel(`<h1>${YO[1]}: ${ANTES ? "Andalucía antes de la LOMLOE" : "tabla PAU"}</h1>${ley}<h2>Andalucía</h2>${tablaAnd()}${ANTES ? "" : `<h2>Otras comunidades <small>${CLAVE_J}</small></h2>${tablaResto()}`}`, "A4 landscape;margin:9mm", "tp-p-tabla"));
 }
 function imprimeEnunciados(modo){
   const xs = ELEG.size ? L.ex.filter(e => ELEG.has(String(e.n))) : L.xs(); if(!xs.length) return;
