@@ -1774,3 +1774,24 @@ body.marco #pau .pau-vista:not([hidden]){display:flex;flex-direction:column;min-
 @media (max-width:760px){#pau .pau-filtros-c{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}#pau .pau-filtros-c>label{font-size:.78rem}#pau .pau-filtros-c select,#pau .pau-filtros-c input[type=search]{min-height:36px;max-width:none;width:100%}#pau .pau-filtros-c>label.ancho{grid-column:1/-1}#pau .pau-fila{margin:0 0 6px}#pau .pau-fila .boton{min-height:36px}.pau-cartas{grid-auto-rows:118px}.pau-carta .pc-t{-webkit-line-clamp:1;max-height:1.25em}body.marco #pau .m-papel{padding:10px 12px 20px 34px}}
 #pau .pau-filtros-c select{max-width:12em}#pau .pau-filtros-c>label.ancho{flex:1 1 9em}
 body.marco #pau .pau-vistas{border:0}body.marco #pau .pau-vistas a,body.marco #pau .pau-vistas a[aria-current="page"]{padding:0;border:0;background:none;color:#fff;border-radius:0}
+
+/* signo de un 2.º grado: boceto de la parábola (grafica.js signo2) */
+.graf .sol-eje{stroke:#2e8b57;stroke-width:6;stroke-linecap:round;opacity:.75}
+figure.signo2-f{margin:6px auto;max-width:300px}
+.graf.signo2 .curva{stroke-width:3}
+@media (max-width:760px){.dom-par .cm-op:nth-child(2){grid-column:1/-1;order:-1}}
+.exp-lim{display:grid;grid-template-columns:auto minmax(0,420px);gap:12px;align-items:center;justify-content:center}
+.exp-lim figure.hoja-graf{margin:0;max-width:420px}
+.exp-lim .graf .etq{font-size:19px}
+.exp-lim .formula{font-size:1.3em}
+@media (max-width:760px){.exp-lim{grid-template-columns:1fr}}
+/* laboratorios en la ficha: que quepan enteros en una hoja (si no, la hoja los parte y el dibujo se va a la siguiente) */
+@media (min-width:900px){
+  body.marco .lab{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"l h" "l m" "l r";grid-template-rows:auto auto 1fr;column-gap:18px;align-items:start}
+  body.marco .lab>header{grid-area:h}
+  body.marco .lab>.lienzo{grid-area:l;align-self:center}
+  body.marco .lab>.mandos{grid-area:m}
+  body.marco .lab>.lectura{grid-area:r}
+}
+body.marco .lab .lienzo svg{max-height:calc(100vh - 190px)}
+@media (max-width:899px){body.marco .lab .lienzo svg{max-height:calc(100vh - 620px);min-height:190px}body.marco .lab>header p,body.marco .frente .lab>header p{font-size:14px;line-height:1.3;margin:2px 0}body.marco .lab>header{padding-bottom:4px}}
