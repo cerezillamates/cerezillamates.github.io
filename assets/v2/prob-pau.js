@@ -133,6 +133,8 @@ function tabla(){
   document.addEventListener("keydown", ev => { if(window.TEMA && TEMA.pizarra && TEMA.pizarra.abierta || ev.target.closest("input, select, textarea")) return;
     if(ev.key === "ArrowRight" || ev.key === "PageDown") pasa(1); if(ev.key === "ArrowLeft" || ev.key === "PageUp") pasa(-1); });
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { const y = hoja * por; pinta(); hoja = Math.floor(y / por); pinta(); }, 120); });
+  /* para la tabla PAU que va delante (tablas-pau.js) */
+  window.PAULISTA = {ex: D.ex, xs: () => XS, abre, enun: enunciado, pinta, filtra: o => { [fa, fc, fy, fq].forEach(x => x.value = ""); fa.value = o.a || ""; llenaS(); fs.value = o.s || ""; fc.value = o.c || ""; fy.value = o.y || ""; fq.value = o.q || ""; filtra(); }};
   filtra(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(pinta);
 }
 
