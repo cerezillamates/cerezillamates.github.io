@@ -1,7 +1,7 @@
 /* 4.º ESO · Combinatoria y probabilidad */
 (function(){
 var R = String.raw, I = K.it, C = L.comb;
-K.tema("4.º ESO", "4eso.html", "Combinatoria y probabilidad", "Contar sin escribirlo todo, la regla de Laplace, los árboles y la probabilidad condicionada.", [
+K.tema("4.º ESO B", "4eso.html", "Combinatoria y probabilidad", "Contar sin escribirlo todo, la regla de Laplace, los árboles y la probabilidad condicionada.", [
 {t:"Combinatoria", d:"Cuántas formas hay de elegir y de ordenar.",
  f:[
  ["Tres preguntas", R`<ol class='tc-pasosf'><li><b>¿Importa el orden?</b> Si no importa, son <b>combinaciones</b>.</li><li><b>¿Están todos los elementos?</b> Si están todos y se ordenan, son <b>permutaciones</b>. Si solo algunos, <b>variaciones</b>.</li><li><b>¿Se pueden repetir?</b></li></ol><p>Ante la duda, el <b>principio del producto</b>: multiplico las opciones de cada paso.</p><div class='tc-ej'><p>3 camisas y 4 pantalones:</p>$$3 \cdot 4 = 12 \text{ formas de vestirse}$$</div>`],

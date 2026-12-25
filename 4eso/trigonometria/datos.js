@@ -3,7 +3,7 @@
 var R = String.raw, I = K.it;
 /* triángulo rectángulo: cateto horizontal b, vertical c; N = [horizontal, hipotenusa, vertical]; a = nombre del ángulo de la derecha */
 function T(b, c, N, a, o){ return G.f([["p", [[0,0],[b,0],[0,c]], {lados: N}], ["r", [0,0],[b,0],[0,c]]].concat(a ? [["g", [b,0],[0,0],[0,c], a, {sep: o || 26}]] : []), {mx: N.join("").length > 20 ? 112 : 76}); }
-K.tema("4.º ESO", "4eso.html", "Trigonometría", "Seno, coseno y tangente, resolver triángulos y medir alturas y distancias.", [
+K.tema("4.º ESO B", "4eso.html", "Trigonometría", "Seno, coseno y tangente, resolver triángulos y medir alturas y distancias.", [
 {t:"Razones trigonométricas", d:"Seno, coseno y tangente de un ángulo agudo.",
  f:[
  ["Seno, coseno y tangente", R`<p>En un triángulo rectángulo, para el ángulo $\alpha$:</p><div class='tc-reg'>$$\sen \alpha = \dfrac{\text{cateto opuesto}}{\text{hipotenusa}}$$$$\cos \alpha = \dfrac{\text{cateto contiguo}}{\text{hipotenusa}}$$$$\tg \alpha = \dfrac{\text{cateto opuesto}}{\text{cateto contiguo}}$$</div><p>No dependen del tamaño del triángulo, solo del ángulo.</p><p class='tc-ojo'>El opuesto es el que está enfrente del ángulo. Si cambio de ángulo, cambian los catetos.</p>`, T(4,3,["contiguo","hipotenusa","opuesto"],"α")],

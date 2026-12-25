@@ -1,7 +1,7 @@
 /* 4.º ESO · Ecuaciones */
 (function(){
 var R = String.raw, I = K.it, A = window.ALG;
-K.tema("4.º ESO", "4eso.html", "Ecuaciones", "Bicuadradas, por factorización, racionales, con radicales, exponenciales y logarítmicas.", [
+K.tema("4.º ESO B", "4eso.html", "Ecuaciones", "Bicuadradas, por factorización, racionales, con radicales, exponenciales y logarítmicas.", [
 {t:"Bicuadradas y por factorización", d:"De grado mayor que 2: cambio de variable o producto igualado a cero.",
  f:[
  ["Ecuaciones bicuadradas", R`<p>Solo tienen $x^4$, $x^2$ y número.</p><div class='tc-reg'>$$ax^4 + bx^2 + c = 0$$</div><ol class='tc-pasosf'><li>Cambio $x^2 = t$, y $x^4 = t^2$.</li><li>Resuelvo la de segundo grado en $t$.</li><li>Deshago el cambio: $x = \pm\sqrt{t}$.</li></ol><div class='tc-ej'>$$x^4 - 5x^2 + 4 = 0$$$$t^2 - 5t + 4 = 0$$$$t = 4 \qquad x = \pm 2$$$$t = 1 \qquad x = \pm 1$$</div><p class='tc-ojo'>Si $t$ sale negativo, ahí no hay solución.</p>`],

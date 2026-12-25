@@ -1,0 +1,23 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+B(1,"¿Cuál de estos números es irracional?",["$\\sqrt{12}$ no es exacta."],"Clasificar",[R`$\sqrt{12}$`,R`$\sqrt{16}$`,R`$2,\overline{5}$`],"","¿Cuál no se puede escribir como fracción?");
+B(1,R`Escribe $1,\overline{2}$ como fracción.`,[R`$$\dfrac{12 - 1}{9} = \dfrac{11}{9}$$`],"A fracción",[R`$\dfrac{11}{9}$`,R`$\dfrac{12}{10}$`,R`$\dfrac{12}{9}$`],"","Un 9 abajo y, arriba, resta la parte entera.");
+B(1,"$0,35$ como fracción irreducible es…",[R`$$\dfrac{35}{100} = \dfrac{7}{20}$$`],"A fracción",[R`$\dfrac{7}{20}$`,R`$\dfrac{35}{10}$`,R`$\dfrac{3}{5}$`],"","Es exacto: entre 100 y simplifica.");
+B(1,"¿Cuál es el mayor?",[R`$\sqrt{5} \approx 2,236$`],"Ordenar",[R`$\sqrt{5}$`,"$2,2$",R`$\dfrac{20}{9}$`],"","Pásalos a decimales.");
+B(1,R`$-1 \le x < 5$ se escribe…`,["El −1 entra y el 5 no."],"Intervalos",["$[-1, 5)$","$(-1, 5]$","$[-1, 5]$"],"","Corchete si entra.");
+B(1,"¿Cuántos números enteros hay en $(-2, 3]$?",["−1, 0, 1, 2 y 3: <b>5</b>."],"Intervalos",5,"","El −2 no entra.");
+B(2,"Redondea $6,4783$ a las centésimas.",["La primera cifra que quito es 8: sumo 1.$$6,48$$"],"Redondear",6.48,"","Mira la tercera cifra decimal.");
+B(2,"Redondea $83\\,512$ a los miles.",["La primera cifra que quito es 5: sumo 1.$$84\\,000$$"],"Redondear",84000,"","Mira las centenas.");
+B(2,"El valor real es 50 y el aproximado, 48. ¿Cuál es el error absoluto?",["$$|50 - 48| = 2$$"],"Error absoluto",2,"","Resta.");
+B(2,"El valor real es 50 y el aproximado, 48. ¿Cuál es el error relativo, en %?",[R`$$\dfrac{2}{50} = 0,04 = 4 \%$$`],"Error relativo",4,"%","El absoluto entre el real, y por 100.");
+B(2,"Para saber cuál de dos medidas distintas es mejor, se compara…",["El relativo tiene en cuenta el tamaño de lo que se mide."],"Comparar",["el error relativo","el error absoluto","el número de decimales"],"","No es igual equivocarse en 1 cm al medir una mesa que una calle.");
+B(2,"Un reloj marca 61 segundos en vez de 60. Redondeado a las décimas, ¿qué error relativo tiene, en %?",[R`$$\dfrac{1}{60} \approx 0,0167 = 1,67 \%$$$$1,7 \%$$`],"Error relativo",1.7,"%","1 entre 60.");
+B(3,"$0,0052$ en notación científica es…",["La coma se mueve 3 lugares."],"Escribir",[R`$5,2 \cdot 10^{-3}$`,R`$5,2 \cdot 10^{3}$`,R`$52 \cdot 10^{-4}$`],"","Número pequeño: exponente negativo.");
+B(3,R`Escribe $3,4 \cdot 10^4$ con todas las cifras.`,["La coma se mueve 4 lugares a la derecha.$$34\\,000$$"],"Leer",34000,"","Es un número grande.");
+B(3,R`$(2 \cdot 10^5) \cdot (4 \cdot 10^3)$ es…`,[R`$$8 \cdot 10^8$$`],"Multiplicar",[R`$8 \cdot 10^8$`,R`$8 \cdot 10^{15}$`,R`$6 \cdot 10^8$`],"","Los exponentes se suman.");
+B(3,R`$(6 \cdot 10^9) : (2 \cdot 10^4)$ es…`,[R`$$3 \cdot 10^5$$`],"Dividir",[R`$3 \cdot 10^5$`,R`$3 \cdot 10^{13}$`,R`$4 \cdot 10^5$`],"","Los exponentes se restan.");
+B(3,R`$5 \cdot 10^3 + 2 \cdot 10^2$ es…`,[R`$$5 \cdot 10^3 + 0,2 \cdot 10^3 = 5,2 \cdot 10^3$$`],"Sumar",[R`$5,2 \cdot 10^3$`,R`$7 \cdot 10^5$`,R`$7 \cdot 10^3$`],"","El mismo exponente en los dos.");
+B(3,"¿Cuál está bien escrito en notación científica?",["Una sola cifra antes de la coma, que no sea 0."],"Escribir",[R`$7,05 \cdot 10^{-8}$`,R`$70,5 \cdot 10^{-9}$`,R`$0,705 \cdot 10^{-7}$`],"","Una cifra del 1 al 9.");
+B(3,"Una célula mide $2 \\cdot 10^{-5}$ m. ¿Cuántas caben en fila en 1 m?",[R`$$\dfrac{1}{2 \cdot 10^{-5}} = 0,5 \cdot 10^5 = 50\,000$$`],"Problema",50000,"","1 entre lo que mide una.");
+B(3,"La Tierra está a $1,5 \\cdot 10^8$ km del Sol y Neptuno, a $4,5 \\cdot 10^9$ km. ¿Cuántas veces más lejos está Neptuno?",[R`$$\dfrac{4,5 \cdot 10^9}{1,5 \cdot 10^8} = 3 \cdot 10 = 30$$`],"Problema",30,"","Divide las distancias.");
+})();

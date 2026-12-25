@@ -1,7 +1,7 @@
 /* 4.º ESO · Sistemas e inecuaciones */
 (function(){
 var R = String.raw, I = K.it, A = window.ALG, S = A.sis, inf = "+\\infty";
-K.tema("4.º ESO", "4eso.html", "Sistemas e inecuaciones", "Sistemas no lineales, inecuaciones de primer y segundo grado y sistemas de inecuaciones.", [
+K.tema("4.º ESO B", "4eso.html", "Sistemas e inecuaciones", "Sistemas no lineales, inecuaciones de primer y segundo grado y sistemas de inecuaciones.", [
 {t:"Sistemas no lineales", d:"Alguna ecuación tiene cuadrados, productos o raíces.",
  f:[
  ["Repaso: sistemas lineales", R`<ul><li><b>Sustitución</b>: despejo una incógnita y la pongo en la otra ecuación.</li><li><b>Igualación</b>: despejo la misma en las dos e igualo.</li><li><b>Reducción</b>: multiplico para que al sumar se vaya una.</li></ul><div class='tc-ej'><p>${S("2x + 3y = 7","x - y = 1")} Multiplico la segunda por 3 y sumo:</p>$$5x = 10$$$$x = 2 \qquad y = 1$$</div><p>En la gráfica, la solución es el <b>punto de corte</b> de las rectas.</p>`, {x:[-2,5,1],y:[-2,5,1],e:[["r",-2/3,7/3],["r",1,-1,{c:"rojo"}],["p",2,1,"(2, 1)",{c:"tinta",d:"e"}]]}],

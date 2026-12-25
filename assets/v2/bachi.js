@@ -44,6 +44,13 @@ L.dos = function(X, Y){ var N = X.length, S = function(f){ var s = 0; X.forEach(
   o.reg = "$$y - " + q(o.my) + " = \\dfrac{" + q(o.cov) + "}{" + q(o.vx) + "} \\cdot (x - " + q(o.mx) + ")$$$$y" + (ig(o.b) === " = " && ig(o.a) === " = " ? " = " : " \\approx ") + q(o.b) + "x" + (o.a < 0 ? " - " : " + ") + q(Math.abs(o.a)) + "$$";
   o.g = function(xl, yl, x, y, con, k){ var e = X.map(function(v, i){ return ["p", v, Y[i], ""]; }); if(con) e.push(["r", o.b, o.a, {c: "rojo", k: k || 0}]); return {x: x, y: y, xl: xl, yl: yl, e: e}; };
   return o; };
+/* tabla de frecuencias con sus cuentas, y diagrama de caja C = [mín, Q1, Me, Q3, máx] */
+L.est = function(X, F, xn){ var N = 0, s = 0, q = 0; X.forEach(function(x, i){ N += F[i]; s += x * F[i]; q += x * x * F[i]; }); var m = s / N, v = q / N - m * m, d = Math.sqrt(v); function ig(a){ return Math.abs(a - +a.toFixed(2)) < 1e-9 ? " = " : " \\approx "; }
+  return {N: N, m: m, d: d, tabla: TABLA([[xn || "$x_i$", "$f_i$", "$x_i \\cdot f_i$", "$x_i^2 \\cdot f_i$"]].concat(X.map(function(x, i){ return ["$" + n(x) + "$", F[i], "$" + n(x * F[i]) + "$", "$" + n(x * x * F[i]) + "$"]; }), [["Suma", "<b>" + N + "</b>", "<b>$" + n(s) + "$</b>", "<b>$" + n(q) + "$</b>"]])),
+    media: "$$\\bar{x} = \\dfrac{" + n(s) + "}{" + N + "}" + ig(m) + n(m, 2) + "$$", desv: "$$\\sigma = \\sqrt{\\dfrac{" + n(q) + "}{" + N + "} - " + n(m, 2) + "^2}" + ig(d) + n(d, 2) + "$$"}; };
+L.caja = function(a, b, paso, C){ var W = 640, X = function(v){ return 40 + (v - a) / (b - a) * 560; }, s = '<line x1="30" x2="610" y1="120" y2="120" stroke="#1b2130" stroke-width="2.4"/>', v; for(v = a; v <= b; v += paso) s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="114" y2="126" stroke="#1b2130" stroke-width="2"/><text x="' + X(v) + '" y="152" text-anchor="middle" font-size="24" class="tc-b">' + v + "</text>";
+  s += '<path d="M' + X(C[0]) + " 60H" + X(C[1]) + "M" + X(C[3]) + " 60H" + X(C[4]) + "M" + X(C[0]) + " 44v32M" + X(C[4]) + ' 44v32" stroke="#1c3dc2" stroke-width="3.4" fill="none"/><rect x="' + X(C[1]) + '" y="28" width="' + (X(C[3]) - X(C[1])) + '" height="64" fill="#1c3dc2" fill-opacity=".16" stroke="#1c3dc2" stroke-width="3.4"/><line x1="' + X(C[2]) + '" x2="' + X(C[2]) + '" y1="28" y2="92" stroke="#c81e25" stroke-width="4"/>';
+  return '<svg class="tc-graf tc-dibujo" viewBox="0 0 ' + W + ' 164" role="img" aria-label="Diagrama de caja: mínimo ' + C[0] + ", primer cuartil " + C[1] + ", mediana " + C[2] + ", tercer cuartil " + C[3] + " y máximo " + C[4] + '">' + s + "</svg>"; };
 L.fact = function(k){ return k < 2 ? 1 : k * L.fact(k - 1); };
 L.C = function(a, b){ return Math.round(L.fact(a) / L.fact(b) / L.fact(a - b)); };
 L.comb = function(a, b){ var s = [], i; for(i = 0; i < b; i++) s.push(a - i); var t = []; for(i = b; i > 1; i--) t.push(i); return "\\dbinom{" + a + "}{" + b + "} = " + (t.length ? "\\dfrac{" + s.join(" \\cdot ") + "}{" + t.join(" \\cdot ") + "} = " : "") + n(L.C(a, b)); };
@@ -82,5 +89,7 @@ K.tipos = function(a, T, o){ var A = window.TEMA.apartados[a - 1], E = A.ejercic
 window.L = L;
 /* \\sen y \\tg se escriben en español en todo el tema, y la prima de f' se separa un poco de la letra de boli */
 function sen(x){ if(typeof x === "string") return x.replace(/\\(sen|tg|arctg|arcsen)(?![a-z])/g, "\\operatorname{$1}").replace(/\$\$?[^$]+\$\$?/g, function(t){ return t.replace(/([a-zA-Z])'/g, "$1\\kern.14em{}'"); }); if(Array.isArray(x)) return x.map(sen); if(x && typeof x === "object"){ var r = {}; for(var k in x) r[k] = sen(x[k]); return r; } return x; }
-var te = K.tema, ba = K.bat; K.tema = function(a, b, c, d, A){ te(a, b, c, d, sen(A)); }; K.bat = function(){ ba.apply(null, sen([].slice.call(arguments))); };
+var te = K.tema, ba = K.bat; K.tema = function(a, b, c, d, A){ A = sen(A); te(a, b, c, d, A.map(function(x){ return x.tp ? {t: x.t, d: x.d, videos: x.videos, f: [], e: [], o: [], c: x.c} : x; }));
+  /* un apartado puede darse ya por tipos: tp = [[título, html, gráfica, [[título, enunciado, pasos, gráfica], …]], …] */
+  A.forEach(function(x, i){ if(x.tp) K.tipos(i + 1, x.tp.map(function(t){ return [t[0], t[1], t[2], "", t[3]]; }), x.ojo); }); }; K.bat = function(){ ba.apply(null, sen([].slice.call(arguments))); };
 })();

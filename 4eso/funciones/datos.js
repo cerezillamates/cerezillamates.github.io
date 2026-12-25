@@ -1,7 +1,7 @@
 /* 4.º ESO · Funciones */
 (function(){
 var R = String.raw, I = K.it;
-K.tema("4.º ESO", "4eso.html", "Funciones", "Dominio y características, parábolas, funciones a trozos, proporcionalidad inversa, exponenciales y logarítmicas.", [
+K.tema("4.º ESO B", "4eso.html", "Funciones", "Dominio y características, parábolas, funciones a trozos, proporcionalidad inversa, exponenciales y logarítmicas.", [
 {t:"Dominio y características", d:"Qué valores se pueden poner y cómo se comporta la función.",
  f:[
  ["El dominio con la fórmula", R`<p><b>Dominio</b>: los valores de $x$ para los que se puede calcular $f(x)$.</p><ul><li><b>Polinomios</b>: todo $\mathbb{R}$.</li><li><b>Cocientes</b>: todo $\mathbb{R}$ menos lo que anula el denominador.</li><li><b>Raíces cuadradas</b>: donde lo de dentro es $\ge 0$.</li><li><b>Logaritmos</b>: donde lo de dentro es $> 0$.</li></ul><div class='tc-ej'>$$f(x) = \dfrac{3}{x^2 - 4} \qquad \text{Dom } f = \mathbb{R} - \{-2, 2\}$$$$g(x) = \sqrt{x - 5} \qquad \text{Dom } g = [5, +\infty)$$</div>`],
