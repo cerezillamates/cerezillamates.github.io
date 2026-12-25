@@ -7,3 +7,4 @@
 @font-face{font-family:"Prima";src:url(../katex/fonts/KaTeX_Main-Regular.woff2) format("woff2");unicode-range:U+2032}
 body.tc.tc,body.btt.btt{--boli:"Prima","Caveat","Kalam",KaTeX_Main,"Segoe Print",cursive}
 @media (max-width:480px){.tc-texto .katex:has(.arraycolsep){font-size:.84em}}
+.tc-enun .tc-tabla{display:block;width:fit-content;max-width:100%}
