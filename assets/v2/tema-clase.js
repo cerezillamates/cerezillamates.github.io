@@ -173,7 +173,7 @@ function lab(f){
 /* ejercicios de una pantalla, para abrirlos en la pizarra */
 function lista(u){ var A = D.apartados[u.a];
   return u.tipo === "r" ? detras(A, u.i).map(function(n, j){ var x = A.ejercicios[n-1]; return {id: "e" + n, n: j + 1, tit: u.d.t + " · Ejercicio " + (j + 1), en: x.en, p: x.p, g: x.g}; })
-    : u.tipo === "c" ? A.clase.slice(u.i*4, u.i*4 + 4).map(function(x, j){ var n = u.i*4 + j + 1; return {id: "c" + n, n: n, tit: (A.profe || A.bateria ? "Batería para el examen" : "Ejercicios de clase") + " · " + n + " de " + A.clase.length, en: x[0], p: x[1], g: x[2]}; }) : []; }
+    : u.tipo === "c" ? A.clase.slice(u.i*4, u.i*4 + 4).map(function(x, j){ var n = u.i*4 + j + 1; return {id: "c" + n, n: n, tit: (A.profe ? "Batería para el examen" : A.bateria ? A.t : "Ejercicios de clase") + " · " + n + " de " + A.clase.length, en: x[0], p: x[1], g: x[2]}; }) : []; }
 function abre(j){ var u = TODO[S.n], L = lista(u), x = L[j];
   TEMA.pizarra.abrir({id: u.a + x.id, tit: x.tit, enun: '<div class="tc-texto tc-enun">' + texto(x.en) + "</div>",
     sol: '<ol class="pzc-pasos">' + x.p.map(function(p){ return '<li class="paso oculto"><div>' + texto(p) + "</div></li>"; }).join("") + "</ol>",

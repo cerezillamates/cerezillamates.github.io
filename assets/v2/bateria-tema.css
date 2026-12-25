@@ -51,3 +51,4 @@ body.btt{--bg:#fff;--ink:var(--tinta);--line:var(--linea);--rose:var(--rojo);--r
 .btt .bt-card:not(.m-parte)>.bt-q>:is(.tc-fig,svg,.tc-varias) .tc-graf{max-height:calc(var(--alto-hoja,600px) - 5em)!important}
 .btt .bt-ops:has(.tc-graf){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .btt .bt-op .tc-graf{max-height:calc(var(--alto-hoja,600px)*.42)!important}}
+.btt .m-hoja:has(.bt-pie>*)::before{left:auto;right:calc(var(--filo) + 74px)}   /* la firma, a la derecha: a la izquierda están los botones */
