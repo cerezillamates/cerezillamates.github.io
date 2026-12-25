@@ -171,7 +171,7 @@ function arranca(){
   function tabla(){
     const cuenta = t => EX.filter(e => e.T.includes(t)).length;
     const li = t => `<li><button type="button" data-res="t${t}" aria-pressed="false"><b>${t}</b> ${esc(TIP[t][0])} <small>(${cuenta(t)})</small></button></li>`;
-    $("#pau-leyenda").innerHTML = `<p class="pau-ayuda"><b>Los números son los problemas tipo.</b> Son los mismos de la página <a href="problemas-tipo.html">Problemas tipo</a>. Toca uno para resaltar sus ejercicios:</p>
+    $("#pau-leyenda").innerHTML = `<p class="pau-ayuda"><b>Los números son los problemas tipo.</b> Toca uno para resaltar sus ejercicios:</p>
       <p class="pl-tipos-grupo">El ejercicio</p><ul class="pau-ley">${[1,2,3].map(li).join("")}</ul>
       <p class="pl-tipos-grupo">La solución</p><ul class="pau-ley">${[4,5,6].map(li).join("")}</ul>
       <p class="pl-tipos-grupo">Lo que te preguntan además</p><ul class="pau-ley">${[7,8,9,10,11,12,13,14,15,16,17].map(li).join("")}</ul>
