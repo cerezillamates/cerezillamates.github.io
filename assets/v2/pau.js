@@ -316,6 +316,9 @@ function arranca(){
     if(vista === "ej"){ abre(+m[1]); const pp = $(".m-papel"); if(pp) pp.scrollTop = 0; }
   }
   window.addEventListener("hashchange", ruta);
+  /* para la tabla PAU que va delante (tablas-pau.js) */
+  window.PAULISTA = {ex: EX, xs: () => XS.length ? XS : filtrados(), abre: (n, l) => proyecta(+n, l && l.map(Number)), enun: e => e.b, monta: compone, pinta: () => { if(!$("#v-lista").hidden) pintaHoja(); },
+    filtra: o => { IDS.forEach(i => { const el = $("#"+i); if(el.type === "checkbox") el.checked = false; else el.value = ""; }); $("#f-a").value = o.a || ""; subtipos(); $("#f-s2").value = o.s || ""; $("#f-c").value = o.c || ""; $("#f-y").value = o.y || ""; $("#f-q").value = o.q || ""; pintaLista(true); }};
   ruta(); progreso();
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
