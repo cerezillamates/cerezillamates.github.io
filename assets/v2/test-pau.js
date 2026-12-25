@@ -828,11 +828,9 @@ function monta(){
     function pinta(){
       if(i >= cola.length) return final();
       const e = cola[i], t = tipoDe(e);
-      const ap = e.suelto ? e.ap : AP.get(e.n);
-      const solAp = ap && ap.sol ? `<div class="tpau-solap"><p class="tpau-nota">Resuelto en los apuntes (${esc(ap.origen)}):</p>${ap.b !== e.b && !e.suelto ? `<div class="tpau-enunap">${ap.b}</div>` : ""}${ap.sol}</div>` : "";
       const sol = e.sol
-        ? `<article class="hojaex">${procesa(filtraSol(e, e.sol))}</article>${solAp ? `<details class="tpau-mas"><summary>Cómo se resuelve en los apuntes</summary>${solAp}</details>` : ""}`
-        : solAp || `<p class="tpau-sinsol">Este ejercicio no está resuelto en la web.</p>`;
+        ? `<article class="hojaex">${procesa(filtraSol(e, e.sol))}</article>`   /* sin apuntes: solo la solución de la pizarra */
+        : `<p class="tpau-sinsol">Este ejercicio no está resuelto en la web.</p>`;
       const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
       const aviso = (avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : "")
         + (e.av ? `<p class="recuadro aviso">${esc(e.av)}</p>` : "")
@@ -993,7 +991,7 @@ function monta(){
       else { const h = art.querySelector("header h3, header h4") || art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
     });
     const posibles = POSIBLES.filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${k}`, suelto:true, posible:true, _t:t,
-      c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:"", f:[], L:[], ap:{origen:"apuntes de clase", b:x.b, sol:x.sol}}));
+      c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:x.sol, f:[], L:[]}));
     posibles.forEach(e => e._prio = 3);
     const ya = t.ex.filter(e => !e.suelto && !e._termina && yaHecho(e));
     /* el ejercicio para explicar el subapartado: primero los de 2026; entre ellos, el de más nivel y el más completo (lo más típico del subtipo y lo que más pregunta) */
