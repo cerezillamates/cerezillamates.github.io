@@ -1289,7 +1289,7 @@ details.plegado[open]>summary{margin-bottom:8px}
   .cm-col+.cm-col{margin-top:6px}
 }
 /* marca de los ejercicios que piden la gráfica */
-.tpau-gr{display:inline-block;margin-left:7px;font-size:.68em;font-weight:700;letter-spacing:.02em;color:#16756f;background:#e3f5f3;border:1.5px solid #8fcfc8;border-radius:6px;padding:0 5px;line-height:1.5;vertical-align:2px}
+.tpau-gr{display:inline-block;margin-left:7px;font-size:.8em;font-weight:700;letter-spacing:.02em;color:#16756f;background:#e3f5f3;border:1.5px solid #8fcfc8;border-radius:6px;padding:0 5px;line-height:1.5;vertical-align:2px}
 /* aviso al entrar: los pasos */
 dialog.aviso-entrada{--o:#6a3fb5;width:min(1000px,94vw);max-height:92vh;border:0;border-radius:18px;padding:16px 26px 20px;background:#f4efff;box-shadow:0 24px 70px rgba(20,20,50,.35)}
 dialog.aviso-entrada::backdrop{background:rgba(20,25,45,.5)}
@@ -1346,7 +1346,7 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
 .cmapa>.cm-raiz+.cm-dec{margin-top:16px}
 /* mapas en una columna estrecha: las ramas se apilan */
 .cmapa{container-type:inline-size}
-@container (max-width:560px){
+@container (max-width:720px){
   .cm-ramas{grid-template-columns:minmax(0,1fr)!important;margin-top:20px}
   .cm-ramas::before,.cm-junta::after,.cm-junta>.cm-col::after{display:none}
   .cm-alinea>.cm-col{grid-row:auto;grid-template-rows:none;display:flex}
@@ -1355,7 +1355,7 @@ dialog.aviso-entrada .cm-h4{margin-top:10px}
   .cm-col>*+*::before{top:-11px;height:5px}.cm-col>*+*::after{top:-8px}
   .cm-fila{flex-direction:column}.cm-fila>.cm-n{max-width:none;flex:0 0 auto}.cm-fl{transform:rotate(90deg);padding:0}
 }
-@container (max-width:560px){
+@container (max-width:720px){
   .cm-ramas{row-gap:8px}
   .cm-ramas>.cm-col,.cm-alinea>.cm-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:20px;align-items:stretch}
   .cm-ramas>.cm-col>*{margin-top:0}
@@ -1569,7 +1569,7 @@ body.por-pantallas .cabeza-postit>.pinchado{font-size:.78rem}
 .piz-asa .piz-letra+.piz-plegar{margin-left:6px}
 .piz-asa>span{margin-right:auto}
 /* pasos en el móvil: cada paso en vertical (título arriba, texto debajo), sin cajas altas y vacías */
-@container (max-width:560px){
+@container (max-width:720px){
   :is(.cpasos,.aviso-entrada) .cm-ramas>.cm-col{display:flex;flex-direction:column}
   :is(.cpasos,.aviso-entrada) .cm-ramas>.cm-col>*+*{margin-top:12px}
   :is(.cpasos,.aviso-entrada) .cm-ramas>.cm-col>*:nth-child(n+2)::before{display:block;top:-11px;left:50%;height:5px;width:0;border-top:0;border-left:2px solid var(--l)}
@@ -1801,7 +1801,7 @@ body.marco .lab .lienzo svg{max-height:calc(100vh - 190px)}
 .exp-esb .graf .etq{font-size:17px}
 .exp-esb p{margin:2px 0}
 .exp-esb .exp-tit{font-weight:700}
-@media (max-width:760px){.exp-esb{grid-template-columns:1fr}}
+@media (max-width:900px){.exp-esb{grid-template-columns:1fr}}
 .exp-dos .recuadro p{margin:3px 0}
 .exp-dos .formula{margin:4px 0}
 .ln-ej{display:grid;grid-template-columns:minmax(0,230px) auto;gap:8px;align-items:center;justify-content:center}

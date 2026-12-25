@@ -128,7 +128,7 @@ window.EST = {
 .sa-d i{font-style:normal;margin-top:auto;font-size:.8em;color:var(--rose);font-weight:800}
 .sa-mano{font-family:"Caveat","Comic Sans MS",cursive;font-size:1.25em;color:#1d4ed8;line-height:1.15;transform:rotate(-.6deg);margin:.25em 0}
 .sa-mano s{color:#b91c1c}
-@media (max-width:700px){.sa-flujo{flex-direction:column}.sa-flujo>em{transform:rotate(90deg)}.sa-diapos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.sa-flujo{flex-direction:column}.sa-flujo>div{display:grid;grid-template-columns:1.8em minmax(0,1fr);column-gap:.4em}.sa-flujo>div b{grid-row:span 2}.sa-flujo>em{display:none}.sa-diapos{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.sa-diapos{grid-template-columns:minmax(0,1fr)}.sa-d{aspect-ratio:auto;border-width:0 0 1px;border-radius:0}}
 /* bocadillos sobre una tabla: la teoría encima del ejercicio */
 .tnota{border-collapse:separate;border-spacing:0}
 .tnota tr.bocr td{background:none!important;border:0!important;padding:.15em .25em!important;white-space:normal!important;text-align:center!important}

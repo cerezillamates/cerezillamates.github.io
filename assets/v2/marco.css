@@ -213,7 +213,7 @@ body.marco .tarjeta-tipo.cuatro .cm-col>*+*:not(.cm-ramas)::after{top:-8px}}
 /* cada caso, centrado debajo de su flecha; las gráficas, sobre la cuadrícula */
 body.marco #teoria .cmapa .cm-op{text-align:center}
 body.marco #teoria .cmapa .hoja-graf{background:none!important}
-@media (max-width:760px){body.marco #teoria .cm-ramas>.cm-col>:only-child{grid-column:1/-1}}
+@media (max-width:900px){body.marco #teoria .cm-ramas>.cm-col>:only-child{grid-column:1/-1}}
 /* en el móvil las fórmulas largas siguen en la línea de abajo, sin recortar el último símbolo */
 @media (max-width:600px){body.marco .tarjeta-tipo .m{display:inline-block;overflow:visible;max-width:100%}
 body.marco .tarjeta-tipo :not(.formula)>.m>.katex{white-space:normal}}
@@ -221,7 +221,7 @@ body.marco .tarjeta-tipo :not(.formula)>.m>.katex{white-space:normal}}
 body.marco #teoria .cmapa .cm-dec{row-gap:4px}}
 body.marco .cm-dec>.m-salto{grid-column:1/-1}
 /* una tabla ancha de un enunciado cabe entera en el móvil */
-@media (max-width:600px){body.marco .tpau-enu-b table.tabla{font-size:.74em;max-width:100%}body.marco .tpau-enu-b table.tabla :is(th,td){padding:3px 4px;white-space:normal;min-width:0}}
+@media (max-width:600px){body.marco .tpau-enu-b table.tabla{font-size:.74em;max-width:100%}body.marco .tpau-enu-b table.tabla :is(th,td){font-size:1em;padding:3px 4px;white-space:normal;min-width:0}}
 body.marco .pl-hoja>p{margin:0 0 .5em}
 body.marco .pl-trampas{padding-left:1.5em}body.marco .pl-trampas li{margin:0 0 .35em}
 @media (min-width:900px){body.marco .pl-trampas.dos{columns:2;column-gap:40px}body.marco .pl-trampas.dos li{break-inside:avoid}}
@@ -231,3 +231,7 @@ body.marco .sk{background:none;border:0;padding:0}
 .m-hoja::before{content:"Cerezilla Mates";position:absolute;z-index:5;left:calc(var(--filo) + 46px);bottom:calc(var(--filo) + 7px);font:600 1.1rem/1.2 var(--boli);color:#7b849a;pointer-events:none}
 @media (max-width:760px){.m-hoja::before{left:calc(var(--filo) + 34px);bottom:calc(var(--filo) + 5px);font-size:1rem}}
 @media print{.m-hoja::before{display:none}}
+/* en el móvil una cuenta larga sigue en la línea de abajo */
+@media (max-width:600px){.marco .tc-nw:has(.base:nth-child(5)),.marco .tc-nw:has(.base:nth-child(5)) .katex{white-space:normal}}
+@media (max-width:900px){body.marco #teoria .formula.chica{font-size:.78em}body.marco #teoria .frente .ramas:not(.en-paso){grid-template-columns:minmax(0,2fr) 1.6em minmax(0,3fr)}}
+@media (max-width:600px){body.marco #teoria .formula.chica{font-size:.52em}}
