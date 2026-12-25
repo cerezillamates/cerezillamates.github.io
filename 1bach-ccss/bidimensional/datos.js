@@ -17,7 +17,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Estadística bidimensional", "Do
  ["Completa la tabla y escribe la distribución marginal del transporte:" + TABLA([["","Bus","Coche","A pie","Total"],["Mañana",12,8,"?",30],["Tarde","?",6,4,"?"],["Total",20,"?","?",48]]), [TABLA([["","Bus","Coche","A pie","Total"],["Mañana",12,8,"<b>10</b>",30],["Tarde","<b>8</b>",6,4,"<b>18</b>"],["Total",20,"<b>14</b>","<b>14</b>",48]]), "Marginal: 20 en bus, 14 en coche y 14 a pie."]],
  ["Con la tabla anterior, ¿qué tanto por ciento de los de la tarde va en bus? ¿Y de los que van en bus, cuántos son de la tarde?", [R`$$\dfrac{8}{18} \approx 0,444 = 44,4 \%$$`, R`$$\dfrac{8}{20} = 0,4 = 40 \%$$`]],
  ["Halla las medias y la covarianza:" + datos("$x$",[1,3,5,7],"$y$",[10,14,16,20]), [C.tabla, C.medias, C.covar]],
- ["Con los datos del ejercicio 3, halla las desviaciones típicas.", [C.desv]],
+ ["Halla las medias y las desviaciones típicas:" + datos("$x$",[1,3,5,7],"$y$",[10,14,16,20]), [C.tabla, C.medias, C.desv]],
  ["Halla la covarianza. ¿Qué dice su signo?" + datos("$x$",[2,4,6,8,10],"$y$",[9,8,6,5,2]), [B.tabla, B.medias, B.covar + "Negativa: al subir $x$, baja $y$."]],
  [R`Con 10 pares de datos, $\sum x = 50$, $\sum y = 80$ y $\sum xy = 430$. Halla la covarianza.`, [R`$$\bar{x} = 5 \qquad \bar{y} = 8$$$$\sigma_{xy} = \dfrac{430}{10} - 5 \cdot 8 = 3$$`]],
  [R`Con 5 pares de datos, $\sum x = 30$ y $\sum x^2 = 200$. Halla $\bar{x}$ y $\sigma_x$.`, [R`$$\bar{x} = 6 \qquad \sigma_x = \sqrt{\dfrac{200}{5} - 6^2} = \sqrt{4} = 2$$`]],
@@ -47,7 +47,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Estadística bidimensional", "Do
  o:[[1,2]],
  c:[
  ["Halla la recta de regresión de $y$ sobre $x$:" + datos("$x$",[1,3,5,7],"$y$",[10,14,16,20]), [C.tabla, C.medias, C.covar + R`$$\sigma_x^2 = \dfrac{84}{4} - 4^2 = 5$$`, C.reg]],
- ["Con la recta anterior, estima $y$ para $x = 4$ y para $x = 30$. ¿Cuál es más fiable?", [est(C, 4) + est(C, 30), "La de <b>$x = 4$</b>: está entre los datos. 30 está muy lejos."]],
+ ["Con datos de $x = 1$ a $x = 7$ ha salido la recta $y = " + n(+C.b.toFixed(2)) + "x" + L.mas(+C.a.toFixed(2)) + "$, con $r \\approx " + n(+C.r.toFixed(2)) + "$. Estima $y$ para $x = 4$ y para $x = 30$. ¿Cuál es más fiable?", [est(C, 4) + est(C, 30), "La de <b>$x = 4$</b>: está entre los datos. 30 está muy lejos."]],
  ["Precio de un producto, $x$ (€), y unidades vendidas, $y$ (cientos):" + datos("$x$",[20,30,40,50],"$y$",[7,6,4,3]) + "Halla la recta y estima las ventas a 45 €.", [E.tabla, E.medias, E.covar + R`$$\sigma_x^2 = \dfrac{5400}{4} - 35^2 = 125$$`, E.reg, est(E, 45) + "Unas <b>360 unidades</b>."]],
  [R`$\bar{x} = 10$, $\bar{y} = 25$, $\sigma_x = 2$ y $\sigma_{xy} = 6$. Escribe la recta de regresión de $y$ sobre $x$.`, [R`$$y - 25 = \dfrac{6}{4}(x - 10)$$$$y = 1,5x + 10$$`]],
  ["La recta de regresión es $y = -2x + 50$. ¿Qué signo tiene $r$? Si $\\bar{x} = 12$, ¿cuánto vale $\\bar{y}$?", [R`La pendiente tiene el signo de la covarianza: $r$ es <b>negativo</b>.`, R`Pasa por $(\bar{x}, \bar{y})$.$$\bar{y} = -2 \cdot 12 + 50 = 26$$`]],

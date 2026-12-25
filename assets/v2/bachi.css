@@ -26,3 +26,5 @@ body.tc.tc,body.btt.btt{--boli:"Prima","Caveat","Kalam",KaTeX_Main,"Segoe Print"
 .b-mapa li{counter-increment:none!important;display:block!important;padding:0!important;margin:0!important}.b-mapa li::before{content:none!important}.b-mapa{list-style:none;margin:.1em 0 .4em;padding:0;font-size:.72em;line-height:1.35}.b-mapa a{color:var(--tinta);text-decoration:none}.b-mapa a:hover{text-decoration:underline}
 .m-dialogo.tc-texto h2{margin:.2em 0 .3em;font-size:1.15em}
 @media (max-width:820px){.b-co,.b-co.n3,.b-ra,.b-ra.n3,.b-ra.n4{grid-template-columns:1fr}.b-fl .cm-fila{flex-direction:column}.b-fl .cm-fl{transform:rotate(90deg)}.b-cuatro{min-height:0}}
+.b-cuatro.b-cuatro.b-mas article{font-size:calc(1.42em*var(--letra,1))}
+@media (max-width:820px){.b-cuatro.b-cuatro article{font-size:calc(1.05em*var(--letra,1))}}

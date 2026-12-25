@@ -48,13 +48,13 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Probabilidad", "Sucesos, combina
  o:[[],[1,2,3]],
  c:[
  ["El 70 % de los días hay clase. Cuando hay clase, Eva madruga el 90 % de los días; cuando no, el 20 %. ¿Qué probabilidad hay de que madrugue un día cualquiera?", [R`$$0,7 \cdot 0,9 + 0,3 \cdot 0,2 = 0,63 + 0,06 = 0,69$$`]],
- ["Con esos datos, si un día ha madrugado, ¿qué probabilidad hay de que haya clase?", [R`$$\dfrac{0,63}{0,69} \approx 0,91$$`]],
+ ["El 70 % de los días hay clase. Cuando hay clase, Eva madruga el 90 % de los días; cuando no, el 20 %. Si un día ha madrugado, ¿qué probabilidad hay de que haya clase?", [R`Madruga:$$0,7 \cdot 0,9 + 0,3 \cdot 0,2 = 0,69$$`, R`$$\dfrac{0,63}{0,69} \approx 0,91$$`]],
  ["En una clase, el 60 % son chicas. Aprueba el 80 % de las chicas y el 75 % de los chicos. ¿Qué tanto por ciento aprueba? Si alguien ha suspendido, ¿qué probabilidad hay de que sea chico?", [R`$$0,6 \cdot 0,8 + 0,4 \cdot 0,75 = 0,78$$Aprueba el <b>78 %</b>.`, R`Suspenden $1 - 0,78 = 0,22$.$$\dfrac{0,4 \cdot 0,25}{0,22} = \dfrac{0,1}{0,22} \approx 0,45$$`]],
  ["Hay dos cajas. La A tiene 4 bombones de licor y 6 normales. La B, 1 de licor y 9 normales. Se elige una caja al azar y se coge un bombón. ¿Qué probabilidad hay de que sea de licor?", [R`$$\dfrac{1}{2} \cdot \dfrac{4}{10} + \dfrac{1}{2} \cdot \dfrac{1}{10} = \dfrac{5}{20} = \dfrac{1}{4}$$`]],
- ["El bombón es de licor. ¿Qué probabilidad hay de que sea de la caja A?", [R`$$\dfrac{\dfrac{4}{20}}{\dfrac{5}{20}} = \dfrac{4}{5}$$`]],
+ ["La caja A tiene 4 bombones de licor y 6 normales. La B, 1 de licor y 9 normales. Se elige una caja al azar y se coge un bombón, que es de licor. ¿Qué probabilidad hay de que sea de la caja A?", [R`De licor:$$\dfrac{1}{2} \cdot \dfrac{4}{10} + \dfrac{1}{2} \cdot \dfrac{1}{10} = \dfrac{5}{20}$$`, R`$$\dfrac{\dfrac{4}{20}}{\dfrac{5}{20}} = \dfrac{4}{5}$$`]],
  ["Un filtro de correo marca como spam el 98 % del spam y el 1 % de los correos buenos. El 40 % de los correos es spam. ¿Qué probabilidad hay de que un correo marcado sea bueno?", [R`Marcados:$$0,4 \cdot 0,98 + 0,6 \cdot 0,01 = 0,392 + 0,006 = 0,398$$`, R`$$\dfrac{0,006}{0,398} \approx 0,015$$`]],
  ["Tres autobuses, A, B y C, llevan a la mitad, a un tercio y a un sexto de los estudiantes. Llegan tarde con probabilidad $0,1$, $0,15$ y $0,3$. ¿Qué probabilidad hay de que un estudiante llegue tarde?", [R`$$\dfrac{1}{2} \cdot 0,1 + \dfrac{1}{3} \cdot 0,15 + \dfrac{1}{6} \cdot 0,3 = 0,05 + 0,05 + 0,05 = 0,15$$`]],
- ["Si un estudiante ha llegado tarde, ¿qué autobús es más probable que haya cogido?", [R`Cada uno pone $0,05$ de los $0,15$:$$\dfrac{0,05}{0,15} = \dfrac{1}{3}$$Los tres son <b>igual de probables</b>.`]]]}
+ ["Tres autobuses, A, B y C, llevan a la mitad, a un tercio y a un sexto de los estudiantes. Llegan tarde con probabilidad $0,1$, $0,15$ y $0,3$. Si un estudiante ha llegado tarde, ¿qué autobús es más probable que haya cogido?", [R`Cada uno pone $0,05$ de los $0,15$:$$\dfrac{0,05}{0,15} = \dfrac{1}{3}$$Los tres son <b>igual de probables</b>.`]]]}
 ]);
 })();
 window.TEMA.num = 9;
