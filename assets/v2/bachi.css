@@ -3,3 +3,6 @@
 .pzc-pasos .tc-figura{display:block;width:min(100%,360px);max-height:none}
 .katex svg{max-width:none}
 .tc-cuatro .tc-figura[aria-label^="Ejes"] text[font-size="16"],.tc-detras .tc-figura[aria-label^="Ejes"] text[font-size="16"]{font-size:24px}
+/* la prima de m′ y f′(x), legible con la letra de boli */
+@font-face{font-family:"Prima";src:url(../katex/fonts/KaTeX_Main-Regular.woff2) format("woff2");unicode-range:U+2032}
+body.tc.tc,body.btt.btt{--boli:"Prima","Caveat","Kalam",KaTeX_Main,"Segoe Print",cursive}
