@@ -41,7 +41,7 @@ html.profe .pp-cerrado{display:none}
 
 /* Sistemas: cada ejercicio se abre en la pizarra */
 .pzc-enun p{margin:.2em 0}
-.pzc-enun .pp-img{max-height:24vh;width:auto}
+.pzc-enun .pp-img{width:min(100%,calc(860px*var(--letra,1)))}   /* en imagen, al ancho en que se lee; si no cabe, el enunciado se desliza */
 .pzc-enun .katex-display{margin:.25em 0}
 .pzc-res>.paso{margin:0;padding:0;border:0}
 .pzc-res .mano,.pzc-impr .mano{--tinta-boli:#1f3aa8;padding:0;background:none;font-size:1em;line-height:1.45}
