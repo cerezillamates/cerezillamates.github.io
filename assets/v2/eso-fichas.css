@@ -53,3 +53,16 @@ table.t{border-collapse:collapse;margin:.3em 0;font-size:1em}table.t th,table.t 
 @media (max-width:600px){.tc-cuerpo table.t code{font-size:.6em}.tc-cuerpo table.t :is(th,td):has(code){padding:.12em .1em}}
 /* la tabla que se construye: lo que se explica ocupa lo que queda libre; con gráfico al lado, va debajo de los dos */
 @media (min-width:901px){.marco .tc-trabajo .dz-msgs{flex:1 1 337px;max-width:none;width:auto}.marco .tc-trabajo .dz-cuerpo:has(>.dz-lado) .dz-msgs{order:1;flex-basis:100%}.marco .tc-trabajo .dz-cuerpo:has(>.dz-lado) .dz-msg::after{display:none}}
+/* figuras de geometría y de probabilidad (figuras.js): cada rótulo con su tamaño, un poco mayor con la letra de boli */
+.tc-figura{max-height:min(var(--rh,60vh),360px)}.tc-detras .tc-figura{max-height:10.5em}.pzc-graf .tc-figura{max-height:34vh}
+.pzc-pasos .tc-figura{display:block;width:min(100%,360px);max-height:none}
+.marco .tc-ficha .tc-graf text[font-size="16"]{font-size:18px}.marco .tc-ficha .tc-graf text[font-size="18"]{font-size:20px}.marco .tc-ficha .tc-graf text[font-size="19"]{font-size:21px}.marco .tc-ficha .tc-graf text[font-size="20"]{font-size:21px}.marco .tc-ficha .tc-graf text[font-size="21"]{font-size:23px}.marco .tc-ficha .tc-graf text[font-size="22"]{font-size:24px}.marco .tc-ficha .tc-graf text[font-size="24"]{font-size:26px}.marco .tc-ficha .tc-graf text[font-size="25"]{font-size:28px}.marco .tc-ficha .tc-graf text[font-size="26"]{font-size:29px}
+.tc-cuatro .tc-figura[aria-label^="Ejes"] text[font-size="16"],.tc-detras .tc-figura[aria-label^="Ejes"] text[font-size="16"]{font-size:20px}
+.tc-cuatro .tc-dibujo .im,.tc-detras .tc-dibujo .im{display:none}
+.tc-enun .tc-tabla{display:block;width:fit-content;max-width:100%}
+.tc-rollo .tc-formula>.katex-display{width:fit-content}
+/* la prima de P′, f′(x) y los minutos, separada de lo que lleva delante */
+@font-face{font-family:"Prima";src:url(prima.woff2) format("woff2");unicode-range:U+2032}
+body.tc.tc,body.btt.btt{--boli:"Prima","Caveat","Kalam",KaTeX_Main,"Segoe Print",cursive}
+/* la letra inclinada que acaba justo en el borde no se corta */
+.marco .tc-ficha>.m-flujo{margin-right:-10px;padding-right:10px}@media (max-width:820px){.marco .tc-ficha>.m-flujo{margin-right:-6px;padding-right:6px}}

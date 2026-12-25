@@ -75,4 +75,4 @@ K.tema("1.º ESO", "1eso.html", "Fracciones", "Qué significa una fracción, có
  I("Escribe la operación y calcula:", [["Un tercio de $\\dfrac{6}{7}$",K.cad("1/3 * 6/7")],["Cuántas veces cabe $\\dfrac{1}{8}$ en $\\dfrac{3}{4}$",K.cad("3/4 : 1/8")]])]}
 ]);
 })();
-window.TEMA.num = 2;   /* número del tema en el curso */
+window.TEMA.num = 3;   /* número del tema en el curso */

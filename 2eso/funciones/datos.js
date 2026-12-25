@@ -4,7 +4,7 @@ var T = TABLA, X = "$x$", Y = "$y$";
 function circ(cx, cy, r){ var P = [], i; for(i = 0; i <= 72; i++) P.push([cx + r * Math.cos(i * Math.PI / 36), cy + r * Math.sin(i * Math.PI / 36)]); return P; }
 function sg(v){ return v < 0 ? " - " + String(-v).replace(".", ",") : " + " + String(v).replace(".", ","); }
 function co(m){ return m === 1 ? "" : m === -1 ? "-" : String(m).replace(".", ","); }
-window.TEMA = { curso:"2.º ESO", pagina:"2eso.html", num:8, tema:"Funciones",
+window.TEMA = { curso:"2.º ESO", pagina:"2eso.html", num:11, tema:"Funciones",
 intro:"Qué es una función, cómo se estudia su gráfica y las que se dibujan con una recta. Al final, las primeras parábolas.",
 apartados:[
 { t:"Qué es una función", d:"Variable independiente y dependiente, y las cuatro formas de dar una función.", fichas:[

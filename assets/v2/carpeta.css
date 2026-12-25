@@ -1,6 +1,6 @@
 /* Página de un curso como la carpeta de fichas A5: un separador por tema, con la pestaña de su color (los mismos de los
    separadores de papel) y, dentro, la historia y las fichas. En el móvil, las pestañas van una debajo de otra.
-   En la portada, una carpeta cerrada por curso (.cerrada); al pinchar, el navegador la agranda hasta la página del curso
+   En la portada, un archivador por curso (.cerrada), visto por el lomo; al pinchar, el navegador la agranda hasta la página del curso
    porque las dos llevan el mismo view-transition-name (carpeta-2eso…). Al volver atrás, se encoge.
    Marcado: .carpeta > .c-bloque (nombre del bloque) y .c-tema#tema-N[style=--c:color] > .c-pest + .c-hoja */
 @view-transition{navigation:auto}
@@ -60,18 +60,20 @@ body.ancha .portada-pag.c-cab{display:flex;align-items:center;justify-content:sp
 @media (max-width:360px){.c-fichas{grid-template-columns:1fr!important}}
 /* lo que va debajo de la carpeta, plegado */
 .cuerpo .c-mas{max-width:1340px;margin:0;padding:0;border:0;border-bottom:1px solid var(--linea)}.c-mas>summary{cursor:pointer;padding:12px 2px;font:700 1.1rem/1.3 var(--f-titulo)}.c-mas[open]{padding-bottom:16px}
-/* la portada: las carpetas cerradas */
-.cuerpo .c-cursos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px}
-.c-portada{max-width:1180px;padding:26px 0 10px}.c-portada h1{font-size:2.4rem;letter-spacing:-.03em;margin:0 0 20px}
-.c-cursos li{margin:0}
-.cerrada{container-type:inline-size;position:relative;display:block;height:clamp(196px,calc(50vh - 126px),250px);margin-right:20px;padding:26px 18px 0 40px;background:var(--tapa);border-radius:8px 6px 6px 8px;color:var(--tinta);text-decoration:none;box-shadow:inset 22px 0 0 rgba(0,0,0,.22),0 8px 20px rgba(20,28,50,.2)}
-.cerrada:hover{box-shadow:inset 22px 0 0 rgba(0,0,0,.22),0 12px 28px rgba(20,28,50,.32)}
+/* con más de once temas, las pestañas van más juntas */
+@media (min-width:981px){.c-larga .c-bloque{margin:4px 0 2px;font-size:.82rem;line-height:1.1}.cuerpo .c-larga .c-pest{margin-bottom:3px;font-size:1.2rem}.c-larga .c-pest a{min-height:clamp(28px,4.4vh,40px);padding-top:1px;padding-bottom:1px}.c-larga .c-pest b{font-size:1rem}}
+/* la portada: los archivadores en la estantería, vistos por el lomo. Al elegir uno se agranda hasta ser la carpeta abierta */
+.c-portada{max-width:1180px;padding:26px 0 10px}.c-portada h1{font-size:2.4rem;letter-spacing:-.03em;margin:0 0 26px}
+.cuerpo .c-cursos{list-style:none;margin:0;padding:0 14px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;border-bottom:16px solid #b98d5b;box-shadow:0 5px 0 #8f6a3f}
+.c-cursos li{margin:0;min-width:0}
+.cerrada{position:relative;display:flex;flex-direction:column;align-items:center;height:clamp(340px,calc(100vh - 330px),500px);padding:16px 12px 20px;background:var(--tapa);border-radius:5px 5px 0 0;color:var(--tinta);text-decoration:none;box-shadow:inset 7px 0 0 rgba(255,255,255,.13),inset -9px 0 0 rgba(0,0,0,.22);transition:transform .2s ease-out}
+.cerrada .rotulo{flex:1;min-height:0;width:100%;max-width:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;writing-mode:vertical-rl;transform:rotate(180deg);background:#fff;border-radius:3px;padding:14px 4px;text-align:center}
+.cerrada b{font:800 clamp(1.35rem,2.5vw,2.1rem)/1.05 var(--f-titulo);letter-spacing:-.03em;white-space:nowrap}
+.cerrada small{font-size:.92rem;line-height:1.2;color:var(--tinta-2)}
+/* el agujero para sacarlo con el dedo */
+.cerrada::after{content:"";flex:none;width:38px;height:38px;margin-top:20px;border-radius:50%;background:rgba(0,0,0,.42);border:4px solid #c9ced6}
+.cerrada:hover,.cerrada:focus-visible{transform:translateY(-16px)}
 .cerrada:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
-.cerrada .rotulo{display:block;background:#fff;border-radius:3px;padding:14px 14px 12px}
-.cerrada b{display:block;font:800 clamp(.85rem,13cqw,1.7rem)/1.05 var(--f-titulo);letter-spacing:-.03em}
-.cerrada small{display:block;margin-top:4px;font-size:.88rem;line-height:1.25;color:var(--tinta-2)}
-.cerrada .lomos{position:absolute;left:100%;top:12px;display:grid;gap:2px}
-.cerrada i{display:block;width:20px;height:19px;border-radius:0 5px 5px 0;background:var(--c);color:#fff;font:700 .78rem/19px var(--f-titulo);text-align:center}
-a.cerrada{cursor:pointer}.vacia b{color:var(--tinta-2)}
-.c-otros{display:flex;flex-wrap:wrap;gap:2px 24px;margin:14px 0 0!important}.c-otros a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-@media (max-width:680px){.cuerpo .c-cursos{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.cerrada{margin-right:18px}.cerrada{height:200px;padding:20px 10px 0 24px;box-shadow:inset 13px 0 0 rgba(0,0,0,.22),0 6px 14px rgba(20,28,50,.2)}.cerrada .rotulo{padding:10px 7px}.cerrada small{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.cerrada{transition:none}}
+.c-otros{display:flex;flex-wrap:wrap;gap:2px 24px;margin:26px 0 0!important}.c-otros a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media (max-width:680px){.cuerpo .c-cursos{gap:3px;padding:0 3px;border-bottom-width:11px}.cerrada{height:clamp(300px,58vh,420px);padding:9px 5px 13px;box-shadow:inset 4px 0 0 rgba(255,255,255,.13),inset -4px 0 0 rgba(0,0,0,.22)}.cerrada .rotulo{padding:8px 0;gap:0}.cerrada b{font-size:1.35rem}.cerrada small{font-size:.74rem;line-height:1.05}.cerrada::after{width:24px;height:24px;border-width:3px;margin-top:12px}}

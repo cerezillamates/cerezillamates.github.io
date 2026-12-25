@@ -1,0 +1,24 @@
+/* Batería de 20 para el examen */
+(function(){
+var B = K.bat, P = G.pi, f = (a, b) => `$${K.fr(a,b)}$`;
+B(1,"¿Cuánto mide la diagonal de un ortoedro de 2, 3 y 6 cm?",["$$D = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7 \\text{ cm}$$"],"Diagonal",7,"cm","Raíz de la suma de los tres cuadrados.",G.caja(6,3,2,["6 cm","3 cm","2 cm"]));
+B(1,"El área total de un cono de 5 cm de radio y 12 cm de altura es…",[G.hip(5,12,"cm","g"),"$$A_T = 65 \\pi + 25 \\pi = "+P(90,"cm^2")+"$$"],"Cono",["$90 \\pi$ cm²","$65 \\pi$ cm²","$85 \\pi$ cm²"],"","Necesitas la generatriz.");
+B(1,"Una pirámide regular de base cuadrada tiene 18 cm de lado y 12 cm de altura. ¿Cuál es su área lateral?",["Apotema."+G.hip(12,9,"cm"),"$$A_L = \\dfrac{4 \\cdot 18 \\cdot 15}{2} = 540 \\text{ cm}^2$$"],"Pirámide",540,"cm²","Halla antes la apotema con medio lado.");
+B(1,"El área de una esfera es $64 \\pi$ cm². ¿Cuánto mide el radio?",["$$4 \\pi r^2 = 64 \\pi$$$$r^2 = 16$$$$r = 4 \\text{ cm}$$"],"Esfera",4,"cm","Iguala la fórmula y despeja.");
+B(1,"Una pirámide regular hexagonal tiene 5 cm de lado de la base y 12 cm de altura. ¿Cuánto mide la arista lateral?",["El radio de la base es 5 cm, como el lado."+G.hip(12,5,"cm","x")],"Base hexagonal",13,"cm","En el hexágono regular el radio es igual al lado.");
+B(1,"El área lateral de un cilindro es $48 \\pi$ cm² y el radio, 4 cm. ¿Cuánto mide la altura?",["$$2 \\pi \\cdot 4 \\cdot h = 48 \\pi$$$$h = 6 \\text{ cm}$$"],"Cilindro",6,"cm","Iguala y despeja la altura.");
+B(2,"El volumen de un cono de 9 cm de radio y 15 cm de generatriz es…",["Altura."+G.cat(15,9,"cm","h"),"$$V = \\dfrac{\\pi \\cdot 81 \\cdot 12}{3} = "+P(324,"cm^3")+"$$"],"Cono",["$324 \\pi$ cm³","$405 \\pi$ cm³","$972 \\pi$ cm³"],"","Halla antes la altura.");
+B(2,"Un cubo tiene 729 cm³ de volumen. ¿Cuánto mide la arista?",["$$\\sqrt[3]{729} = 9 \\text{ cm}$$"],"Hacia atrás",9,"cm","Raíz cúbica.");
+B(2,"El volumen de una esfera de 6 cm de diámetro es…",["Radio: 3 cm.$$V = \\dfrac{4}{3} \\pi \\cdot 27 = "+P(36,"cm^3")+"$$"],"Esfera",["$36 \\pi$ cm³","$288 \\pi$ cm³","$27 \\pi$ cm³"],"","Primero el radio.");
+B(2,"Una pirámide de base cuadrada de 9 cm de lado tiene 270 cm³. ¿Cuánto mide su altura?",["$$\\dfrac{81 \\cdot h}{3} = 270$$$$27h = 270$$$$h = 10 \\text{ cm}$$"],"Hacia atrás",10,"cm","Sustituye en la fórmula y despeja.");
+B(2,"De un cilindro de 3 cm de radio y 8 cm de altura se quita un cono con la misma base y la misma altura. El volumen que queda es…",["Cilindro: $72 \\pi$. Cono: $24 \\pi$.$$72 \\pi - 24 \\pi = "+P(48,"cm^3")+"$$"],"Compuesto",["$48 \\pi$ cm³","$24 \\pi$ cm³","$36 \\pi$ cm³"],"","El cono es la tercera parte.");
+B(2,"¿Cuántos litros caben en un depósito de base cuadrada de 80 cm de lado y 1,5 m de altura?",["En decímetros: 8, 8 y 15.$$V = 8 \\cdot 8 \\cdot 15 = 960 \\text{ dm}^3$$"],"Capacidad",960,"litros","Pasa a decímetros.");
+B(2,"Una semiesfera de 3 cm de radio está sobre un cilindro del mismo radio y 5 cm de altura. El volumen total es…",["$$\\text{Semiesfera: } \\dfrac{2}{3} \\pi \\cdot 27 = 18 \\pi$$$$\\text{Cilindro: } 9 \\cdot 5 \\pi = 45 \\pi$$","$$18 \\pi + 45 \\pi = "+P(63,"cm^3")+"$$"],"Compuesto",["$63 \\pi$ cm³","$81 \\pi$ cm³","$54 \\pi$ cm³"],"","Media esfera más el cilindro.");
+B(3,"Se multiplican por 4 las aristas de un prisma. ¿Por cuánto se multiplica el volumen?",["$$4^3 = 64$$"],"Semejanza",64,"","El volumen va con el cubo de la razón.");
+B(3,"Dos cuerpos semejantes tienen volúmenes de 8 cm³ y 216 cm³. ¿Cuál es la razón de semejanza?",["$$k^3 = \\dfrac{216}{8} = 27$$$$k = 3$$"],"Semejanza",3,"","Raíz cúbica de la razón de los volúmenes.");
+B(3,"Dos jarras semejantes miden 10 cm y 20 cm de alto. La pequeña contiene 0,25 litros. ¿Cuántos litros contiene la grande?",["$$k = 2$$$$0,25 \\cdot 2^3 = 2 \\text{ litros}$$"],"Semejanza",2,"litros","No es el doble.");
+B(3,"Dos cuerpos semejantes tienen áreas de 50 cm² y 200 cm². El volumen del pequeño es 60 cm³. ¿Cuál es el del grande?",["$$k^2 = \\dfrac{200}{50} = 4$$$$k = 2$$","$$60 \\cdot 2^3 = 480 \\text{ cm}^3$$"],"Semejanza",480,"cm³","Halla k con las áreas.");
+B(3,"Un punto está a 40° N y otro del mismo meridiano a 20° S. ¿Cuántos grados de arco los separan?",["Están a los dos lados del ecuador.$$40 + 20 = 60$$"],"Coordenadas",60,"°","¿Están en el mismo hemisferio?");
+B(3,"Dos puntos del mismo meridiano están separados 18°. ¿Qué distancia hay entre ellos? (Radio: 6 371 km)",["$$\\dfrac{2 \\pi \\cdot 6371 \\cdot 18}{360} \\approx 2002 \\text{ km}$$"],"Coordenadas",["Unos 2 002 km","Unos 1 001 km","Unos 4 003 km"],"","18° es la veinteava parte de la circunferencia.");
+B(3,"En un punto a 45° E son las 15:00 (hora solar). ¿Qué hora es en otro a 15° O?",["$$45 + 15 = 60 \\text{ grados}$$$$60 : 15 = 4 \\text{ horas}$$","Más al oeste, más temprano: las <b>11:00</b>."],"Husos",["Las 11:00","Las 19:00","Las 13:00"],"","15 grados son una hora.");
+})();
