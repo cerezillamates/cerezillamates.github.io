@@ -831,7 +831,7 @@ function monta(){
       const ap = e.suelto ? e.ap : AP.get(e.n);
       const solAp = ap && ap.sol ? `<div class="tpau-solap"><p class="tpau-nota">Resuelto en los apuntes (${esc(ap.origen)}):</p>${ap.b !== e.b && !e.suelto ? `<div class="tpau-enunap">${ap.b}</div>` : ""}${ap.sol}</div>` : "";
       const sol = e.sol
-        ? `<article class="hojaex">${procesa(filtraSol(e, e.sol))}</article>${solAp ? `<details class="tpau-mas"><summary>Cómo se resuelve en los apuntes</summary>${solAp}</details>` : ""}`
+        ? `<article class="hojaex">${procesa(filtraSol(e, e.sol))}</article>`   /* sin apuntes: solo la solución de la pizarra */
         : solAp || `<p class="tpau-sinsol">Este ejercicio no está resuelto en la web.</p>`;
       const otro = e.u ? `<a class="pau-otro" href="${esc(e.u)}" target="_blank" rel="noopener">Solución de otro profe <span class="vh">(PDF, se abre en otra pestaña)</span></a>` : "";
       const aviso = (avisoTipo(t.s) ? `<p class="recuadro aviso">${avisoTipo(t.s)}</p>` : "")
