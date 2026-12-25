@@ -31,19 +31,33 @@
   function ficha(){ return els("#teoria>.tarjeta-tipo, #teoria>details, #selectividad", flujo).filter(function(t){ return !t.classList.contains("oculta-pant"); })[0]; }
   function pinta(i){ var t = ficha(); if(!t) return; var h = t.querySelector("h3,h2,summary"), v = t.querySelector(":scope>.titulo-volteo>.voltea");
     arriba.innerHTML = '<h2 class="m-tit"><span>' + (t === sel ? "Selectividad" : h.innerHTML) + "</span></h2>"; els("[id]", arriba).forEach(function(x){ x.removeAttribute("id"); });
-    if(v){ var b = nuevo("button", "m-voltea", v.classList.contains("al-dorso") ? "Ver la ficha" : "Ejercicios"); b.type = "button"; b.onclick = function(){ v.click(); pinta(0); }; arriba.append(b); }
-    vigila(); flujo.style.removeProperty("--letra"); hojas = t !== sel && !t.querySelector(":scope>.volteo.vuelta") ? creceHoja(flujo) : reparteHojas(flujo); hojas.pon(i === undefined ? hojas.i : i); papel.classList.toggle("m-sigue", hojas.i < hojas.n - 1); if(giro) giro.esquina(); asomaSeparador(); }
-  var giro = null, vigila = vigilaHojas(function(){ return flujo; }, function(){ pinta(hojas.i); });
-  nav.addEventListener("click", function(){ setTimeout(function(){ pinta(0); }, 0); });
-  window.addEventListener("hashchange", function(){ pinta(0); });
-  var espera = 0; window.addEventListener("resize", function(){ clearTimeout(espera); espera = setTimeout(function(){ pinta(hojas.i); }, 80); });
+    if(v){ var b = nuevo("button", "m-voltea", v.classList.contains("al-dorso") ? "Ver la ficha" : "Ejercicios"); b.type = "button"; b.onclick = function(){ vistas[clave()] = hojas.i; v.click(); pinta(vistas[clave()] || 0); anota(); }; arriba.append(b); }
+    if(i !== undefined) meta = i; vigila(); flujo.style.removeProperty("--letra"); hojas = t !== sel && !t.querySelector(":scope>.volteo.vuelta") ? creceHoja(flujo) : reparteHojas(flujo); hojas.pon(meta); papel.classList.toggle("m-sigue", hojas.i < hojas.n - 1); if(giro) giro.esquina(); asomaSeparador(); }
+  /* volver atrás (atras.js): en el historial se apuntan la ficha, el lado y la hoja, y al volver se enseñan los mismos */
+  if("scrollRestoration" in history) history.scrollRestoration = "manual";   /* la hoja la pone repon() */
+  function clave(){ var t = ficha(); return t.id + (alDorso(t) ? "/d" : ""); }
+  function alDorso(t){ return !!t.querySelector(":scope>.volteo.vuelta"); }
+  function anota(){ var t = ficha(); meta = hojas.i; ATRAS.anota("#" + t.id, {h: hojas.i, v: alDorso(t) ? 1 : 0}, tit.textContent); }
+  function repon(s){ var id = decodeURIComponent(location.hash.slice(1)); FICHAS.ve(id); var t = ficha(), v = t.querySelector(":scope>.titulo-volteo>.voltea"); if(v && alDorso(t) !== !!s.v) v.click(); pinta(s.h); if(meta === s.h) insiste(s.h, 12); }
+  /* los ejercicios de detrás llegan un poco después: se espera a que esté su hoja */
+  function insiste(h, q){ if(hojas.i < h && q) setTimeout(function(){ if(meta === h){ pinta(); insiste(h, q - 1); } }, 300); }
+  function llega(){ var id = decodeURIComponent(location.hash.slice(1)), s = ATRAS.sitio(), e = id && document.getElementById(id), t;
+    if(s && window.FICHAS){ repon(s); ATRAS.anota("#" + ficha().id, {h: s.h, v: s.v}, tit.textContent); return; }
+    if(id === "fin" && window.FICHAS){ FICHAS.ve(id); pinta(999); anota(); meta = 999; return; }
+    pinta(0); t = ficha(); if(e && e !== t && t.contains(e) && e.getClientRects().length) pinta(hojaDe(e)); anota(); }
+  function hojaDe(e){ return Math.floor((e.getBoundingClientRect().top + 2 - flujo.getBoundingClientRect().top + flujo.scrollTop) / flujo.clientHeight); }
+  var giro = null, meta = 0, vistas = {}, vigila = vigilaHojas(function(){ return flujo; }, function(){ pinta(); });
+  nav.addEventListener("click", function(ev){ if(ev.target.closest("a[href^='#']")) setTimeout(function(){ pinta(0); anota(); }, 0); });
+  window.addEventListener("popstate", function(ev){ if(ev.state && ev.state.sitio) repon(ev.state); });
+  window.addEventListener("hashchange", function(){ if(!(history.state && history.state.sitio)) llega(); });
+  var espera = 0; window.addEventListener("resize", function(){ clearTimeout(espera); espera = setTimeout(function(){ pinta(); }, 80); });
   /* al abrir un desplegable (un laboratorio, un ejemplo) se va a la hoja en la que queda */
-  flujo.addEventListener("toggle", function(ev){ pinta(hojas.i); var c = ev.target.open && ev.target.lastElementChild; if(c && c.getClientRects().length){ var k = Math.floor((c.getBoundingClientRect().top + 2 - flujo.getBoundingClientRect().top + flujo.scrollTop) / flujo.clientHeight); if(k !== hojas.i) pinta(k); } }, true);
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ pinta(hojas.i); });
-  if(window.FICHAS && window.pasaHoja){ var lado = function(d){ var a = document.querySelector("nav.siguiente a" + (d > 0 ? ".sig" : ":not(.sig)")); return a ? a.getAttribute("href") : ""; };
-    giro = pasaHoja({hoja: hoja, papel: function(){ return papel; }, libre: FICHAS.libre, fuera: lado, hay: function(d){ var j = hojas.i + d; return j >= 0 && j < hojas.n || FICHAS.hay(d); },
+  flujo.addEventListener("toggle", function(ev){ pinta(); var c = ev.target.open && ev.target.lastElementChild; if(c && c.getClientRects().length){ var k = hojaDe(c); if(k !== hojas.i) pinta(k); } }, true);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ pinta(); });
+  if(window.FICHAS && window.pasaHoja){ var lado = function(d){ var a = document.querySelector("nav.siguiente a" + (d > 0 ? ".sig" : ":not(.sig)")); var h = a ? a.getAttribute("href") : ""; return d > 0 || !h ? h : /^index\.html/.test(h) ? B.dataset.volver : h.replace(/#.*$/, "") + "#fin"; };
+    giro = pasaHoja({hoja: hoja, papel: function(){ return papel; }, libre: FICHAS.libre, hecho: anota, fuera: lado, hay: function(d){ var j = hojas.i + d; return j >= 0 && j < hojas.n || FICHAS.hay(d); },
       ir: function(d){ var j = hojas.i, k = j + d, v = null; if(k >= 0 && k < hojas.n) pinta(k); else { v = FICHAS.ir(d); pinta(d > 0 ? 0 : 999); } return function(){ if(v) v(); pinta(j); }; }}); }
-  pinta(0);
+  llega();
   dispatchEvent(new Event("resize"));
   function els(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 })();

@@ -112,14 +112,15 @@ function arranca(){
     $("#pp-sol").hidden = !SOL[e.n]; $("#pp-sol").textContent = VER;
     const o = $("#pp-otro"); o.hidden = !e.u; if(e.u) o.href = e.u;
     compone($("#pp-b"));
-    P.hidden = false; document.documentElement.classList.add("pau-proyectando"); $("#pp-cerrar").focus();
+    ATRAS.capa(quita); P.hidden = false; document.documentElement.classList.add("pau-proyectando"); $("#pp-cerrar").focus();
   }
   const listaP = () => PLISTA || EX.map(e => e.n);
   const mueve = d => { const l = listaP(); const i = l.indexOf(PCUR); const m = l[(i + d + l.length) % l.length]; if(m) proyecta(m); };
   $("#pp-ant").onclick = () => mueve(-1); $("#pp-sig").onclick = () => mueve(1);
   $("#pp-sol").onclick = () => { const h = $("#pp-hoja"); if(!h) return; solLlena(h, PCUR); h.hidden = !h.hidden; $("#pp-sol").textContent = h.hidden ? VER : QUITA; };
   $("#pp-full").onclick = () => { if(document.fullscreenElement) document.exitFullscreen(); else if(P.requestFullscreen) P.requestFullscreen(); };
-  const cierra = () => { para(); P.hidden = true; document.documentElement.classList.remove("pau-proyectando"); if(document.fullscreenElement) document.exitFullscreen(); if(PFOCO && PFOCO.focus) PFOCO.focus(); };
+  const quita = () => { para(); P.hidden = true; document.documentElement.classList.remove("pau-proyectando"); if(document.fullscreenElement) document.exitFullscreen(); if(PFOCO && PFOCO.focus) PFOCO.focus(); };
+  const cierra = () => { quita(); ATRAS.quita(); };
   $("#pp-cerrar").onclick = cierra;
   document.addEventListener("keydown", ev => { if(P.hidden) return; if(ev.key === "Escape") cierra(); if(ev.key === "ArrowRight") mueve(1); if(ev.key === "ArrowLeft") mueve(-1); });
   document.addEventListener("click", ev => { const b = ev.target.closest("[data-piz]"); if(!b) return; const n = +b.dataset.piz; if(window.PLPiz) PLPiz.abrir(n, LISTA_ACTUAL || EX.map(e => e.n)); else proyecta(n, LISTA_ACTUAL || null); });

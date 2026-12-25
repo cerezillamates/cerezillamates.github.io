@@ -176,13 +176,15 @@ function estado(){
   a("amplia").textContent = caja.classList.contains("toda") ? "A la derecha" : "Pantalla completa";
   $(".pzc-zona").classList.toggle("cuad", cuad); cv.style.cursor = goma ? "cell" : "crosshair";
 }
-function cerrar(){ if(!P.abierta) return; P.abierta = false; caja.hidden = true; document.documentElement.classList.remove("con-pzc"); }
+function quita(){ if(!P.abierta) return; P.abierta = false; caja.hidden = true; document.documentElement.classList.remove("con-pzc"); }
+function cerrar(){ quita(); if(window.ATRAS) ATRAS.quita(); }
 P.cerrar = cerrar;
 P.abrir = function(op){
   if(!caja) crear();
   o = op; trazos = lee("piz:"+location.pathname+":"+o.id, []); rehacer = [];
   $(".pzc-tit").textContent = o.tit || ""; $(".pzc-enun").innerHTML = o.enun; $(".pzc-res").innerHTML = o.sol || ""; $(".pzc-sol").hidden = true; caja.classList.remove("con-sol","toda"); $(".pzc-res").scrollTop = 0;
   caja.style.setProperty("--letra", letra);
+  if(window.ATRAS) ATRAS.capa(quita);
   P.abierta = true; caja.hidden = false; document.documentElement.classList.add("con-pzc");
   grafica(0); medir(); estado();
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(letraSol);
