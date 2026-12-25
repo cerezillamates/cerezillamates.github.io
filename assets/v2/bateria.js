@@ -10,6 +10,7 @@
    Datos: contenido/ap21.js → TEMA.registrar({ test:[ {sec, q, opciones?, ok?, sol?, tol?, unidad?, retro?, pista, pista2?, explic} ] }) */
 (function(){
 const info = TEMA.info, B = info.bateria || null;   // B: batería de otro tema {k, h1, intro, pista}; sin B, la de Estadística de siempre
+/* B.mezcla: repaso de varios temas (repaso.js); en cada pregunta, url es la ficha de su tema */
 const AMBITO = info.curso + (B ? "|" + info.tema : ""), CLAVE = "bateria-" + AMBITO;
 const SAL = "cerezo-mates-2026";
 let T = null;
@@ -37,8 +38,8 @@ let E = null;   // {nombre, i, intentos:[], cuartos:[], hecho:[]}
 
 const raiz = document.getElementById("bat");
 const curso = (location.pathname.match(/([1-4]eso(?:-a)?|1bach-ccss)\/[^/]*\/[^/]*$/) || [])[1];
-document.body.classList.add("marco"); document.body.style.setProperty("--tema", COLOR_TEMA(curso, (TEMA.info && TEMA.info.num) || TEMA.num));
-raiz.innerHTML = `<header class="m-cab"><a class="m-volver" href="index.html">${info.tema}</a></header><div class="m-carpeta"><div class="m-hoja"><main class="m-papel"><div class="m-flujo"></div><div class="bt-pie"></div></main></div></div>`;
+document.body.classList.add("marco"); document.body.style.setProperty("--tema", info.color || COLOR_TEMA(curso, (TEMA.info && TEMA.info.num) || TEMA.num));
+raiz.innerHTML = `<header class="m-cab"><a class="m-volver" href="${info.vuelve || "index.html"}">${info.tema}</a></header><div class="m-carpeta"><div class="m-hoja"><main class="m-papel"><div class="m-flujo"></div><div class="bt-pie"></div></main></div></div>`;
 const flujo = raiz.querySelector(".m-flujo"), pie = raiz.querySelector(".bt-pie"), papel = raiz.querySelector(".m-papel");
 let H = {n:1, i:0, pon(){}}, practica = false;
 const vigila = vigilaHojas(() => flujo, () => reparte(H.i));
@@ -54,6 +55,8 @@ function pinta(h, botones){ flujo.innerHTML = h; pie.innerHTML = botones || ""; 
 /* lo que se acaba de escribir puede haber quedado en otra hoja */
 function ensena(x){ reparte(H.i); const f = flujo.getBoundingClientRect(), y = x.getBoundingClientRect().top - f.top + flujo.scrollTop; const k = Math.floor((y + 2) / flujo.clientHeight); if(k !== H.i){ H.pon(k); papel.classList.toggle("m-sigue", H.i < H.n - 1); hojas.esquina(); } }
 
+/* lo que vale una pregunta a la primera, en cuartos de punto: 2 si son 20 y 4 si son 10 */
+const vale = () => 40 / T.test.length;
 const nuevo = nombre => ({nombre, i:0, intentos:T.test.map(()=>0), cuartos:T.test.map(()=>0), hecho:T.test.map(()=>false), saltada:T.test.map(()=>false)});
 
 /* ---------- si sale de la pantalla, empieza de nuevo ---------- */
@@ -75,7 +78,7 @@ function inicio(){
   practica = false;
   pinta(`<section class="bt-card">
     <h1 class="m-tit"><span>${B ? B.k : "Batería para el trabajo final"}</span></h1>
-    <p>${info.curso}, ${info.tema}. Son ${T.test.length} preguntas de 0,5 puntos. ${B ? "Ten a mano papel y calculadora. " : ""}Si fallas, lee la pista: a la segunda vale 0,25.</p>
+    <p>${B && B.mezcla ? B.mezcla : info.curso + ", " + info.tema}. Son ${T.test.length} preguntas de ${notaTxt(vale())} punto${vale() === 4 ? "" : "s"}. ${B ? "Ten a mano papel y calculadora. " : ""}Si fallas, lee la pista: a la segunda vale ${notaTxt(vale()/2)}.</p>
     <p>Al final sale tu nota y un <b>código</b> para la tarea de Moodle.</p>
     <p class="bt-regla">No salgas de esta pantalla: si cambias de pestaña o recargas, empiezas de nuevo.</p>
     ${ult ? `<p class="bt-ult">${esc(ult.n)}, tu última nota: <b>${notaTxt(ult.t)}</b>. Código: <b>${codigo(ult.n, ult.t)}</b></p>` : ""}
@@ -102,7 +105,7 @@ function pregunta(){
     ? `<div class="bt-ops">${orden(p).map(k=>`<button class="bt-op" data-k="${k}">${tx(p.opciones[k])}</button>`).join("")}</div>`
     : `<div class="bt-num"><input id="r" inputmode="decimal" autocomplete="off" placeholder="tu resultado">${p.unidad?`<span>${p.unidad}</span>`:""}<button class="bt-b main" id="comp">Comprobar</button></div>`;
   pinta(`<section class="bt-card">
-    <div class="bt-cab"><span class="bt-sec">${p.sec}</span><span class="bt-cont">Pregunta ${i+1} de ${N}${practica ? "" : ` · llevas ${notaTxt(total)} puntos`}</span></div>
+    <div class="bt-cab"><span class="bt-sec">${p.sec}</span><span class="bt-cont">Pregunta ${i+1} de ${N}${practica ? "" : ` · llevas ${notaTxt(total)} punto${total === 4 ? "" : "s"}`}</span></div>
     <div class="bt-q">${tx(p.q)}</div>
     ${campo}
     <div class="bt-fb" id="fb" hidden></div>
@@ -124,7 +127,7 @@ function verSolucion(){ const b = document.getElementById("nolase"); if(b) b.tex
 function salta(){
   const i = E.i, p = T.test[i];
   if(E.hecho[i]) return;
-  if(!E.intentos[i]){ E.intentos[i] = 1; guarda(); verSolucion(); fb("mal", `<b>Inténtalo antes de ver la solución.</b> <div class="bt-pista"><b>Pista:</b> ${tx(p.pista)}</div>${practica ? "" : "<small>Si la aciertas ahora: 0,25 puntos.</small>"}`); return; }   // nunca la solución a la primera
+  if(!E.intentos[i]){ E.intentos[i] = 1; guarda(); verSolucion(); fb("mal", `<b>Inténtalo antes de ver la solución.</b> <div class="bt-pista"><b>Pista:</b> ${tx(p.pista)}</div>${practica ? "" : `<small>Si la aciertas ahora: ${notaTxt(vale()/2)} puntos.</small>`}`); return; }   // nunca la solución a la primera
   E.cuartos[i] = 0; E.hecho[i] = true; E.saltada[i] = true; guarda();
   raiz.querySelectorAll(".bt-op").forEach(b=>{ b.disabled = true; if(+b.dataset.k === p.ok) b.classList.add("bien"); });
   const inp = document.getElementById("r"); if(inp){ inp.disabled = true; inp.value = String(p.sol).replace(".", ","); document.getElementById("comp").disabled = true; }
@@ -139,7 +142,7 @@ function responde(bien, k, boton){
   if(E.hecho[i]) return;
   E.intentos[i]++;
   if(bien){
-    const n = E.intentos[i], q = n===1 ? 2 : n===2 ? 1 : 0;     // en cuartos de punto: 0,5 · 0,25 · 0
+    const n = E.intentos[i], q = n===1 ? vale() : n===2 ? vale()/2 : 0;     // en cuartos de punto
     E.cuartos[i] = q; E.hecho[i] = true; guarda();
     if(boton) boton.classList.add("bien");
     raiz.querySelectorAll(".bt-op").forEach(b=>b.disabled = true);
@@ -153,7 +156,7 @@ function responde(bien, k, boton){
     const n = E.intentos[i];
     const r = (k!=null && p.retro && p.retro[k]) ? p.retro[k] : null;
     const pista = n >= 2 && p.pista2 ? p.pista2 : p.pista;
-    fb("mal", `<b>Todavía no.</b> ${r ? tx(r)+" " : ""}<div class="bt-pista"><b>Pista:</b> ${tx(pista)}</div>${practica ? "" : `<small>Si la aciertas ahora: ${n===1 ? "0,25 puntos" : "0 puntos"}.</small>`}`);
+    fb("mal", `<b>Todavía no.</b> ${r ? tx(r)+" " : ""}<div class="bt-pista"><b>Pista:</b> ${tx(pista)}</div>${practica ? "" : `<small>Si la aciertas ahora: ${n===1 ? notaTxt(vale()/2) : 0} puntos.</small>`}`);
     const inp = document.getElementById("r"); if(inp){ inp.select(); }
   }
 }
@@ -163,19 +166,19 @@ function final(){
   const total = E.cuartos.reduce((a,b)=>a+b,0), cod = codigo(E.nombre, total); try { localStorage.setItem(CLAVE + "-ult", JSON.stringify({n: E.nombre, t: total})); } catch(e){}
   /* cada parte, con su ficha y las preguntas que no han salido a la primera, para repetirlas */
   const lista = L => L.length < 2 ? L.join("") : L.slice(0,-1).join(", ") + " y " + L[L.length-1];
-  const secs = [...new Set(T.test.map(p=>p.sec))].map(s=>{ const idx = T.test.map((p,k)=>p.sec===s?k:-1).filter(k=>k>=0), m = B && /^(\d+)\. ([\s\S]*)/.exec(s), mal = idx.filter(k=>E.cuartos[k] < 2);
-    return `<tr><td>${m ? `<a href="index.html#${m[1]}-ficha-1">${s}</a>` : s}${mal.length ? `<small>Repite la ${lista(mal.map(k=>`<a href="#${k+1}">${k+1}</a>`))}</small>` : ""}</td><td>${notaTxt(idx.reduce((a,k)=>a+E.cuartos[k],0))} de ${notaTxt(idx.length*2)}</td></tr>`; }).join("");
+  const secs = [...new Set(T.test.map(p=>p.sec))].map(s=>{ const idx = T.test.map((p,k)=>p.sec===s?k:-1).filter(k=>k>=0), m = B && /^(\d+)\. ([\s\S]*)/.exec(s), mal = idx.filter(k=>E.cuartos[k] < vale()), url = T.test[idx[0]].url || (m ? "index.html#" + m[1] + "-ficha-1" : "");
+    return `<tr><td>${url ? `<a href="${url}">${s}</a>` : s}${mal.length ? `<small>Repite la ${lista(mal.map(k=>`<a href="#${k+1}">${k+1}</a>`))}</small>` : ""}</td><td>${notaTxt(idx.reduce((a,k)=>a+E.cuartos[k],0))} de ${notaTxt(idx.length*vale())}</td></tr>`; }).join("");
   pinta(`<section class="bt-card bt-fin">
     <p class="bt-k">${esc(E.nombre)}</p>
     <h1 class="m-tit"><span>Tu nota: ${notaTxt(total)} sobre 10</span></h1>
-    <table class="bt-t">${secs}</table>
+    <table class="bt-t${B && B.mezcla ? " bt-t2" : ""}">${secs}</table>
     <div class="bt-cod"><span>Tu código</span><b id="cod">${cod}</b><button class="bt-b" id="copiar">Copiar</button></div>
     <p>Pega en la tarea de Moodle esta línea:</p>
     <p class="bt-linea" id="linea">${esc(E.nombre)} · ${notaTxt(total)} · ${cod}</p>
-    <p class="bt-peq">El código solo vale para tu nombre y tu nota. Si repites la batería, te saldrá otro código con la nota nueva.</p>
-  </section>`, `<button class="bt-b" id="rep">Repetir la batería</button><a class="bt-b main" href="index.html">Volver al tema</a>`);
+    <p class="bt-peq">El código solo vale para tu nombre y tu nota. Si ${B && B.mezcla ? "haces otro repaso" : "repites la batería"}, te saldrá otro código con la nota nueva.</p>
+  </section>`, `<button class="bt-b" id="rep">${B && B.mezcla ? "Otras preguntas" : "Repetir la batería"}</button><a class="bt-b main" href="${info.vuelve || "index.html"}">${B && B.mezcla ? "Volver al curso" : "Volver al tema"}</a>`);
   document.getElementById("copiar").onclick = () => { const t = document.getElementById("linea").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>{ document.getElementById("copiar").textContent = "Copiado"; }).catch(()=>{}); };
-  document.getElementById("rep").onclick = () => { E = nuevo(E.nombre); guarda(); pregunta(); };
+  document.getElementById("rep").onclick = () => { if(B && B.mezcla){ history.replaceState(null, "", location.pathname); location.reload(); return; } E = nuevo(E.nombre); guarda(); pregunta(); };
 }
 
 /* ---------- comprobación para la profesora (solo se ve en modo profesora) ---------- */
