@@ -14,7 +14,7 @@ body.tc{--ind:#1f45b5;--ink:#262932;--rose:#cb1d2b;--ok:#0b7a3e;--muted:#545b68;
 .tc-res{font-weight:700}
 /* en la ficha: rosa el ejemplo, dos columnas cuando son dos casos */
 .marco .tc-ficha .tc-cuerpo .tc-ej{color:var(--b-rosa)}.marco .tc-ficha .tc-cuerpo .tc-ej b{color:inherit}
-.marco .tc-ficha .tc-cuerpo .tc-reg{width:fit-content;padding:4px 22px;color:var(--b-verde);border:1.8px solid var(--b-verde);border-radius:255px 18px 225px 16px/16px 225px 18px 255px}
+.marco .tc-ficha .tc-cuerpo .tc-reg{width:fit-content;padding:0;color:var(--b-verde)}
 .tc-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:.2em 2em;align-items:start}
 .marco .tc-ficha .tc-cuerpo .tc-par>div:nth-child(1)>b:first-child{color:var(--b-morado)}.marco .tc-ficha .tc-cuerpo .tc-par>div:nth-child(2)>b:first-child{color:var(--b-turquesa)}.marco .tc-ficha .tc-cuerpo .tc-par>div:nth-child(3)>b:first-child{color:var(--b-naranja)}.marco .tc-ficha .tc-cuerpo .tc-par>div:nth-child(4)>b:first-child{color:var(--b-lima)}
 /* las actividades, escritas en la hoja */

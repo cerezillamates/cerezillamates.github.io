@@ -21,17 +21,17 @@
 <meta property="og:description" content="Ecuaciones matriciales para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225a2">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261225a2">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225a4">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261225a4">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
-<script src="../../assets/v2/atras.js?v=20261225a2"></script>
+<script src="../../assets/v2/atras.js?v=20261225a4"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261225a2" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261225a2" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225a2" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261225a2" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225a2">
+<script src="pau/datos.js?v=20261225a4" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261225a4" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261225a4" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225a4" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225a4">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-1" data-tema="Matrices" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -40,7 +40,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-1">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Ecuaciones matriciales</span></nav><a class="volver" href="../../2bach-ccss.html#tema-1">Matrices</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261225a2"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261225a4"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -65,12 +65,12 @@
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Primero se aísla: AX + B = C</h3>
-  <div class="recuadro def"><span class="tit">Lo que suma pasa restando</span><div class="mz-fila"><div class="formula">$$ \begin{aligned}&amp;A\,X+B=C \\ &amp;A\,X=C-B \\ &amp;\underbrace{A^{-1}\,A}_{\textstyle I}\,X=A^{-1}\textcolor{#c0392b}{(}C-B\textcolor{#c0392b}{)} \\ &amp;X=A^{-1}\textcolor{#c0392b}{(}C-B\textcolor{#c0392b}{)}\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp; X\,A-B=C \\ &amp;X\,A=C+B \\ &amp;X\,\underbrace{A\,A^{-1}}_{\textstyle I}=\textcolor{#c0392b}{(}C+B\textcolor{#c0392b}{)}A^{-1} \\ &amp;X=\textcolor{#c0392b}{(}C+B\textcolor{#c0392b}{)}A^{-1}\end{aligned} $$</div></div></div><div class="recuadro def"><span class="tit">Simplifica con letras</span><div class="mz-fila"><div class="formula">$$ \begin{aligned}&amp;A\,X+B=A^2C \\ &amp;A\,X=A^2C-B \\ &amp;\underbrace{A^{-1}\,A}_{\textstyle I}\,X=A^{-1}(A^2C-B) \\ &amp;X=\underbrace{A^{-1}\,A}_{\textstyle I}\,A\,C-A^{-1}B \\ &amp;X=A\,C-A^{-1}B\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp; B\,X+B^2=I \\ &amp;B\,X=I-B^2 \\ &amp;\underbrace{B^{-1}\,B}_{\textstyle I}\,X=B^{-1}(I-B^2) \\ &amp;X=B^{-1}-\underbrace{B^{-1}\,B}_{\textstyle I}\,B \\ &amp;X=B^{-1}-B\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp; A^2+3X=A \\ &amp;3X=A-A^2 \\ &amp;X=\tfrac13(A-A^2)\end{aligned} $$</div></div></div>
+  <div class="recuadro def"><span class="tit">Lo que suma pasa restando</span><div class="mz-fila"><div class="formula">$$ \begin{aligned}&amp;A\,X+B=C \\ &amp;A\,X=C-B \\ &amp;\underbrace{A^{-1}\,A}_{\textstyle I}\,X=A^{-1}\textcolor{#c0392b}{(}C-B\textcolor{#c0392b}{)} \\ &amp;X=A^{-1}\textcolor{#c0392b}{(}C-B\textcolor{#c0392b}{)}\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp; X\,A-B=C \\ &amp;X\,A=C+B \\ &amp;X\,\underbrace{A\,A^{-1}}_{\textstyle I}=\textcolor{#c0392b}{(}C+B\textcolor{#c0392b}{)}A^{-1} \\ &amp;X=\textcolor{#c0392b}{(}C+B\textcolor{#c0392b}{)}A^{-1}\end{aligned} $$</div></div></div><div class="recuadro def"><span class="tit">Simplifica con letras</span><div class="mz-fila"><div class="formula">$$ \begin{aligned}&amp;A\,X+B=A^2C \\ &amp;A\,X=A^2C-B \\ &amp;\underbrace{A^{-1}\,A}_{\textstyle I}\,X=A^{-1}(A^2C-B) \\ &amp;X=\underbrace{A^{-1}\,A}_{\textstyle I}\,A\,C-A^{-1}B \\ &amp;X=A\,C-A^{-1}B\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp; A^2+3X=A \\ &amp;3X=A-A^2 \\ &amp;X=\tfrac13(A-A^2)\end{aligned} $$</div></div></div>
   <div class="ppau" data-a="5" data-s="Primero se aísla: AX + B = C"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Sacar factor común</h3>
-  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Con dos $X$</th><th>Factor común</th><th>Solución</th></tr></thead><tbody><tr><td>$A\,X+X=B$</td><td>$(A+I)\,X=B$</td><td>$X=(A+I)^{-1}B$</td></tr><tr><td>$X\,A+X=B$</td><td>$X\,(A+I)=B$</td><td>$X=B\,(A+I)^{-1}$</td></tr><tr><td>$A\,X=B\,X+C$</td><td>$(A-B)\,X=C$</td><td>$X=(A-B)^{-1}C$</td></tr><tr><td>$X\,A-3X=B$</td><td>$X\,(A-3I)=B$</td><td>$X=B\,(A-3I)^{-1}$</td></tr></tbody></table></div><div class="formula">$$ \begin{aligned}&amp;(A+I)\,X=B \\ &amp;\underbrace{(A+I)^{-1}\,(A+I)}_{\textstyle I}\,X=(A+I)^{-1}B \\ &amp;X=(A+I)^{-1}B\end{aligned} $$</div><div class="recuadro def"><span class="tit">Si aparece $X^2$, desarrolla</span><div class="formula">$$ \begin{aligned}&amp;(X+A)^2=X^2+XA+I \\ &amp;X^2+XA+AX+A^2\\ &amp;\quad=X^2+XA+I \\ &amp;A\,X=I-A^2 \\ &amp;\underbrace{A^{-1}\,A}_{\textstyle I}\,X=A^{-1}(I-A^2) \\ &amp;X=A^{-1}-\underbrace{A^{-1}\,A}_{\textstyle I}\,A \\ &amp;X=A^{-1}-A\end{aligned} $$</div></div><p class="nota">$A\,X+X\,B$: la $X$ está a los dos lados, no se puede sacar factor común.</p>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Con dos $X$</th><th>Factor común</th><th>Solución</th></tr></thead><tbody><tr><td>$A\,X+X=B$</td><td>$(A+I)\,X=B$</td><td>$X=(A+I)^{-1}B$</td></tr><tr><td>$X\,A+X=B$</td><td>$X\,(A+I)=B$</td><td>$X=B\,(A+I)^{-1}$</td></tr><tr><td>$A\,X=B\,X+C$</td><td>$(A-B)\,X=C$</td><td>$X=(A-B)^{-1}C$</td></tr><tr><td>$X\,A-3X=B$</td><td>$X\,(A-3I)=B$</td><td>$X=B\,(A-3I)^{-1}$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Si aparece $X^2$, desarrolla</span><div class="formula">$$ (X+A)^2=X^2+X\,A+A\,X+A^2 $$</div><p>Al pasar todo a un lado, $X^2$ se va.</p></div><p class="nota">$A\,X+X\,B$: la $X$ está a los dos lados, no se puede sacar factor común.</p>
   <div class="ppau" data-a="5" data-s="Sacar factor común"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
@@ -92,7 +92,7 @@
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
   <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261225a2" defer></script>
-<script src="../../assets/v2/marco.js?v=20261225a2" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261225a4" defer></script>
+<script src="../../assets/v2/marco.js?v=20261225a4" defer></script>
 </body>
 </html>
