@@ -134,7 +134,7 @@ function armazon(){
   document.body.className = "tc marco";
   document.body.innerHTML =
   '<header class="m-cab"><a class="tc-sal m-volver"></a><h1 class="tc-ap"></h1><span class="m-hueco"></span><span class="tc-crono" hidden></span>' +
-  '<details class="m-mas"><summary title="Más">Más</summary><div class="m-menu"><button type="button" class="tc-piz" data-h="pizarra" aria-pressed="false">Pizarra</button><button type="button" data-h="indice" hidden aria-expanded="false">Apartados del tema</button><button type="button" data-h="menos">Letra más pequeña</button><button type="button" data-h="mas">Letra más grande</button>' +
+  '<details class="m-mas"><summary title="Más">Más</summary><div class="m-menu"><button type="button" data-h="ojo" hidden>Ojo y truco</button><button type="button" class="tc-piz" data-h="pizarra" aria-pressed="false">Pizarra</button><button type="button" data-h="indice" hidden aria-expanded="false">Apartados del tema</button><button type="button" data-h="menos">Letra más pequeña</button><button type="button" data-h="mas">Letra más grande</button>' +
   '<button type="button" data-h="entera">Pantalla completa</button></div></details></header>' +
   '<div class="tc-medio"><nav class="tc-indice" aria-label="Índice del tema"></nav><div class="m-carpeta"><div class="m-tapas"></div><div class="m-hoja"><main class="tc-escena"></main></div><nav class="m-seps" aria-label="Fichas del apartado"></nav></div></div>' +
   '<div class="tc-tizas" hidden></div><footer class="tc-pie" hidden></footer>';
@@ -174,15 +174,21 @@ function abre(j){ var u = TODO[S.n], L = lista(u), x = L[j];
     graf: x.g ? function(n){ return n || seVe(x.g) ? grafica(x.g, n) : ""; } : null,
     ant: j ? function(){ abre(j - 1); } : null, sig: j < L.length - 1 ? function(){ abre(j + 1); } : null}); }
 
+/* apartados por tipos de problema (K.tipos): los ejercicios de detrás, de cuatro en cuatro, como en 2.º de Bachillerato */
+function deCuatro(L, abrible){ var r = ""; for(var i = 0; i < L.length; i += 4) r += '<div class="tc-cuatro b-cuatro n' + Math.min(4, L.length - i) + '">' + L.slice(i, i + 4).map(function(x, k){ var g = x.g && seVe(x.g) ? grafica(grande(x.g), 0) : ""; return '<article class="tc-texto' + (g ? " cg" : "") + '"' + abrible(i + k) + '><span class="tc-num">' + x.n + "</span><div>" + texto(x.en) + "</div>" + g + "</article>"; }).join("") + "</div>"; return r; }
+function ojo(A){ var b = el('[data-h="ojo"]'), o = A && A.ojo || {}; b.hidden = !(o.ojo || o.truco); b.onclick = function(){ var d = document.createElement("dialog"); d.className = "m-dialogo tc-texto"; function li(t, v){ return v ? "<h2>" + t + "</h2><ul>" + v.map(function(x){ return "<li>" + texto(x) + "</li>"; }).join("") + "</ul>" : ""; }
+  d.innerHTML = li("Ojo", o.ojo) + li("Truco", o.truco) + '<button type="button" class="cerrar">Cerrar</button>'; document.body.appendChild(d); el(".m-mas").open = false; d.onclick = function(e){ if(e.target === d || e.target.className === "cerrar") d.close(); }; d.onclose = function(){ d.remove(); }; d.showModal(); }; }
+
 function pinta(){
   var u = TODO[S.n], E = el(".tc-escena"), A = D.apartados[u.a], cua = u.tipo === "c", L = lista(u);
   salida(); document.body.classList.remove("tc-ini", "tc-rep"); document.body.classList.toggle("v-cuatro", cua);
-  separadores(u, A);
+  separadores(u, A); ojo(A);
   E.innerHTML = '<div class="tc-cab">' + (cua ? '<p class="tc-que">' + (A.profe || A.bateria ? A.t : "Ejercicios de clase") + "<span>" + pantallas(A)[u.i] + " de " + A.clase.length + "</span></p>"
       : '<p class="tc-que">Ficha ' + (u.i + 1) + " de " + A.fichas.length + (u.tipo === "r" ? "<span>Ejercicios</span>" : "") + "</p><h1>" + u.d.t + "</h1>") + '</div><div class="tc-rollo"></div><canvas class="tc-lienzo" aria-label="Pizarra para escribir"></canvas>';
   function abrible(j){ return ' role="button" tabindex="0" data-e="' + j + '"'; }
   if(cua) el(".tc-rollo").innerHTML = '<div class="tc-ficha"><div class="m-flujo"><div class="tc-cuatro' + (L.some(function(x){ return x.g && seVe(x.g); }) ? "" : " amplio") + '">' + L.map(function(x, j){ var g = x.g && seVe(x.g) ? grafica(grande(x.g), 0) : ""; return '<article class="tc-texto' + (g ? " cg" : "") + '"' + abrible(j) + '><span class="tc-num">' + x.n + "</span><div>" + texto(x.en) + "</div>" + g + "</article>"; }).join("") + "</div></div></div>";
   else if(u.tipo === "j"){ el(".tc-rollo").innerHTML = '<div class="tc-ficha"><div class="m-fila"><h2 class="m-tit"><span>Actividades</span></h2></div><div class="m-flujo"><div class="tc-juegos"></div></div></div>'; RETO.sesion(D.dir[0], D.dir[1], A.juegos, [1, 2, 3], el(".tc-juegos")); }
+  else if(u.tipo === "r" && A.tipos) el(".tc-rollo").innerHTML = '<div class="tc-ficha gira"><div class="m-fila"><h2 class="m-tit"><span>' + u.d.t + '</span></h2><button type="button" class="m-voltea" data-h="rev">Ver la ficha</button></div><div class="m-flujo">' + deCuatro(L, abrible) + "</div></div>";
   else if(u.tipo === "r") el(".tc-rollo").innerHTML = '<div class="tc-ficha gira"><div class="m-fila"><h2 class="m-tit"><span>' + u.d.t + '</span></h2><button type="button" class="m-voltea" data-h="rev">Ver la ficha</button></div><div class="m-flujo"><ol class="tc-detras">' + L.map(function(x, j){ return '<li class="tc-texto tc-enun"' + abrible(j) + "><b>" + x.n + "</b><div>" + texto(x.en) + "</div>" + (x.g && seVe(x.g) ? grafica(x.g, 0) : "") + "</li>"; }).join("") + '</ol></div></div>';
   else { el(".tc-rollo").innerHTML = '<div class="tc-ficha' + (S.vuelve ? " gira" : "") + '"><div class="m-fila"><h2 class="m-tit"><span>' + u.d.t + "</span></h2>" + (detras(A, u.i).length ? '<button type="button" class="m-voltea" data-h="rev">Ejercicios</button>' : "") + "</div><div class=\"m-flujo\">" + fichaHTML(u.d, true) + "</div>" + "</div>"; if(u.d.lab) lab(u.d); }
   el(".tc-ap").textContent = A.t;
@@ -220,7 +226,7 @@ function portada(){
   S = null; piz.cierra(); salida(true); document.body.classList.add("tc-ini"); document.body.classList.remove("tc-rep"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "";
   document.title = D.tema + " · " + D.curso + " · Seño Mercedes Cerezo";
   el(".tc-escena").innerHTML = '<div class="tc-rollo"><div class="tc-ficha"><div class="m-fila"><h1 class="m-tit"><span>' + D.tema + '</span></h1></div><div class="m-flujo"><ol class="m-indice">' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
-    return '<li><a href="#' + (a+1) + (A.fichas.length ? '-ficha-1">' : '-clase-1">') + A.t + "</a></li>"; }).join("") + '</ol><ul class="m-indice m-otros">' + (D.control ? '<li><a href="bateria.html">Batería para el examen</a></li><li class="solo-profe"><a href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></li>' : "") + (D.enlaces || []).map(function(v){ return '<li><a href="' + v[1] + '">' + v[0] + "</a></li>"; }).join("") + '<li><a href="#fichas">Todas las fichas</a></li>' +
+    return '<li><a href="#' + (a+1) + (A.fichas.length ? '-ficha-1">' : '-clase-1">') + A.t + "</a>" + (A.tipos ? '<ul class="b-mapa">' + A.fichas.map(function(f, i){ return '<li><a href="#' + (a+1) + "-ficha-" + (i+1) + '">' + f.t + "</a></li>"; }).join("") + "</ul>" : "") + "</li>"; }).join("") + '</ol><ul class="m-indice m-otros">' + (D.control ? '<li><a href="bateria.html">Batería para el examen</a></li><li class="solo-profe"><a href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></li>' : "") + (D.enlaces || []).map(function(v){ return '<li><a href="' + v[1] + '">' + v[0] + "</a></li>"; }).join("") + '<li><a href="#fichas">Todas las fichas</a></li>' +
     ((D.videos || []).length > 4 ? '<li><a href="#videos">Vídeos</a></li>' : videos()) + "</ul></div></div></div>";
   reparte(0);
 }
