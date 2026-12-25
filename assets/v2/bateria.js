@@ -71,12 +71,14 @@ window.addEventListener("pagehide", salir);
 function inicio(){
   enCurso = false;
   const prev = lee(), salio = !!(prev && (prev.salio || (prev.i>0 && prev.i<T.test.length)));
+  let ult = null; try { ult = JSON.parse(localStorage.getItem(CLAVE + "-ult")); } catch(e){}   // la última nota, por si se cerró antes de copiar el código
   practica = false;
   pinta(`<section class="bt-card">
     <h1 class="m-tit"><span>${B ? B.k : "Batería para el trabajo final"}</span></h1>
     <p>${info.curso}, ${info.tema}. Son ${T.test.length} preguntas de 0,5 puntos. ${B ? "Ten a mano papel y calculadora. " : ""}Si fallas, lee la pista: a la segunda vale 0,25.</p>
     <p>Al final sale tu nota y un <b>código</b> para la tarea de Moodle.</p>
     <p class="bt-regla">No salgas de esta pantalla: si cambias de pestaña o recargas, empiezas de nuevo.</p>
+    ${ult ? `<p class="bt-ult">${esc(ult.n)}, tu última nota: <b>${notaTxt(ult.t)}</b>. Código: <b>${codigo(ult.n, ult.t)}</b></p>` : ""}
     ${salio ? `<p class="bt-aviso">Saliste de la pantalla durante la batería: empiezas de nuevo.</p>` : ""}
     <label class="bt-l">Nombre y apellidos <input id="nom" autocomplete="name" value="${prev&&prev.nombre?esc(prev.nombre):""}"></label>
     <p class="bt-aviso" id="av" hidden>Escribe tu nombre y tus apellidos: el código va unido a tu nombre.</p>
@@ -158,9 +160,11 @@ function responde(bien, k, boton){
 
 function final(){
   enCurso = false;
-  const total = E.cuartos.reduce((a,b)=>a+b,0), cod = codigo(E.nombre, total);
-  const secs = [...new Set(T.test.map(p=>p.sec))].map(s=>{ const idx = T.test.map((p,k)=>p.sec===s?k:-1).filter(k=>k>=0);
-    return `<tr><td>${s}</td><td>${notaTxt(idx.reduce((a,k)=>a+E.cuartos[k],0))} de ${notaTxt(idx.length*2)}</td></tr>`; }).join("");
+  const total = E.cuartos.reduce((a,b)=>a+b,0), cod = codigo(E.nombre, total); try { localStorage.setItem(CLAVE + "-ult", JSON.stringify({n: E.nombre, t: total})); } catch(e){}
+  /* cada parte, con su ficha y las preguntas que no han salido a la primera, para repetirlas */
+  const lista = L => L.length < 2 ? L.join("") : L.slice(0,-1).join(", ") + " y " + L[L.length-1];
+  const secs = [...new Set(T.test.map(p=>p.sec))].map(s=>{ const idx = T.test.map((p,k)=>p.sec===s?k:-1).filter(k=>k>=0), m = B && /^(\d+)\. ([\s\S]*)/.exec(s), mal = idx.filter(k=>E.cuartos[k] < 2);
+    return `<tr><td>${m ? `<a href="index.html#${m[1]}-ficha-1">${s}</a>` : s}${mal.length ? `<small>Repite la ${lista(mal.map(k=>`<a href="#${k+1}">${k+1}</a>`))}</small>` : ""}</td><td>${notaTxt(idx.reduce((a,k)=>a+E.cuartos[k],0))} de ${notaTxt(idx.length*2)}</td></tr>`; }).join("");
   pinta(`<section class="bt-card bt-fin">
     <p class="bt-k">${esc(E.nombre)}</p>
     <h1 class="m-tit"><span>Tu nota: ${notaTxt(total)} sobre 10</span></h1>

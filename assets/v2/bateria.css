@@ -37,3 +37,4 @@ body.bt{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);fo
 .bt-regla{border-radius:8px;padding:.5em .8em;background:rgba(192,57,43,.06)}
 .bt-salta{justify-content:flex-end;margin-top:.6em}
 .bt-salta .bt-b{font-size:.9em;opacity:.85}
+.bt-t td:last-child{white-space:nowrap}.bt-t small{display:block;font-weight:400;font-size:.92em;color:var(--rose)}.bt-t small a{display:inline-block;padding:2px 5px;color:inherit}.bt-t a{color:inherit;text-underline-offset:3px}
