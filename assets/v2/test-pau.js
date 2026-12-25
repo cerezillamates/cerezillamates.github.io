@@ -244,8 +244,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261225s1")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261225s1").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=20261225s3")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261225s3").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -986,8 +986,10 @@ function monta(){
       const caja = art.parentElement && art.parentElement.closest("details.plegado"), fuera = caja && div.contains(caja) ? caja : art;
       const tit = fuera.previousElementSibling; if(tit && tit.classList.contains("tpau-ejtit")) tit.remove();
       art.remove(); art.hidden = true; if(fuera !== art) fuera.remove();
-      const n = +art.dataset.n, ex = t.ex.find(e => e.n === n);
-      if(ex){ EJ.set(n, art); fijos.push(ex); }
+      /* si el ejemplo es un ejercicio de la PAU, se usa el ejercicio (enunciado y solución de la pizarra), no la versión antigua por pasos */
+      const n = +art.dataset.n, otro = !t.ex.some(e => e.n === n) && n ? (window.PAU.ex || []).find(e => e.n === n && e.sol) : null;
+      const ex = t.ex.find(e => e.n === n) || (otro ? Object.assign({}, otro, {_t:t}) : null);
+      if(ex) fijos.push(ex);
       else { const h = art.querySelector("header h3, header h4") || art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
     });
     const posibles = POSIBLES.filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${k}`, suelto:true, posible:true, _t:t,
