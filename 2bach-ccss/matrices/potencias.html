@@ -21,17 +21,17 @@
 <meta property="og:description" content="Potencias de una matriz para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225a2">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261225a2">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225a3">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261225a3">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
-<script src="../../assets/v2/atras.js?v=20261225a2"></script>
+<script src="../../assets/v2/atras.js?v=20261225a3"></script>
 <script src="../../assets/v2/mates.js?v=20261221a" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=20261225a2" defer></script>
-<script src="../../assets/v2/pizarra-clase.js?v=20261225a2" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225a2" defer></script>
-<script src="../../assets/v2/fichas.js?v=20261225a2" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225a2">
+<script src="pau/datos.js?v=20261225a3" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20261225a3" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261225a3" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225a3" defer></script>
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225a3">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-1" data-tema="Matrices" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -40,7 +40,7 @@
   <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html">2.º Bach CCSS</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ccss.html#tema-1">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Potencias de una matriz</span></nav><a class="volver" href="../../2bach-ccss.html#tema-1">Matrices</a>
   <div class="acciones"></div>
 </div></header>
-<script src="../../assets/v2/cuenta-pau.js?v=20261225a2"></script>
+<script src="../../assets/v2/cuenta-pau.js?v=20261225a3"></script>
 <div class="hoja">
   <aside class="margen" aria-label="En esta página"></aside>
   <main class="cuerpo" id="contenido">
@@ -65,12 +65,12 @@
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Potencias que se repiten</h3>
-  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Si…</th><th>se llama</th><th>y las potencias son</th></tr></thead><tbody><tr><td>$A^2=I$</td><td>involutiva</td><td>$A^{n}=\begin{cases}I&amp;\text{si }n\text{ es par}\\ A&amp;\text{si }n\text{ es impar}\end{cases}$ $\;A^{-1}=A$</td></tr><tr><td>$A^2=A$</td><td>idempotente</td><td>$A^n=A\quad\forall\,n\ge1$</td></tr><tr><td>$A^k=0$</td><td>nilpotente</td><td>$A^n=0\quad\forall\,n\ge k$</td></tr><tr><td>$A^3=I$</td><td>se repite de 3 en 3</td><td>$A^n=A^{r}$, con $r$ el resto de $n:3$</td></tr></tbody></table></div><div class="formula">$$ \begin{aligned}&amp;A^{\textcolor{#1f4fd8}{99}}=A^{\textcolor{#1f4fd8}{98}}\cdot A \\ &amp;\phantom{A^{99}}=(A^2)^{49}\cdot A \\ &amp;\phantom{A^{99}}=I^{49}\cdot A=A\end{aligned} $$</div>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Si…</th><th>se llama</th><th>y las potencias son</th></tr></thead><tbody><tr><td>$A^2=I$</td><td>involutiva</td><td>$A^{n}=\begin{cases}I&amp;\text{si }n\text{ es par}\\ A&amp;\text{si }n\text{ es impar}\end{cases}$ $\;A^{-1}=A$</td></tr><tr><td>$A^2=A$</td><td>idempotente</td><td>$A^n=A\quad\forall\,n\ge1$</td></tr><tr><td>$A^k=0$</td><td>nilpotente</td><td>$A^n=0\quad\forall\,n\ge k$</td></tr><tr><td>$A^3=I$</td><td>se repite de 3 en 3</td><td>$A^n=A^{r}$, con $r$ el resto de $n:3$</td></tr></tbody></table></div>
   <div class="ppau" data-a="2" data-s="Potencias que se repiten: A² = I, A² = A, A³ = 0"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>A partir de una igualdad</h3>
-  <div class="recuadro def"><span class="tit">Sustituye y vuelve a sustituir</span><div class="formula">$$ \begin{aligned}&amp;A^2=k\,A \\ &amp;A^3=A^2\cdot A=k\,A\cdot A=k^2A \\ &amp;A^n=k^{\,n-1}A\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp;A^2=A+2I \\ &amp;A^4=(A^2)^2=(A+2I)^2 \\ &amp;\phantom{A^4}=A^2+4A+4I=5A+6I\end{aligned} $$</div><p>Con $I$ sí vale el cuadrado de una suma, porque $A\cdot I=I\cdot A$.</p></div><div class="recuadro def"><span class="tit">Con una matriz de paso</span><div class="formula">$$ A=P\,J\,P^{-1}\Rightarrow A^n=P\,J^{\,n}\,P^{-1} $$</div><p>Los $P^{-1}\cdot P=I$ de en medio desaparecen.</p></div>
+  <div class="recuadro def"><span class="tit">Sustituye y vuelve a sustituir</span><div class="formula">$$ \begin{aligned}&amp;A^2=k\,A \\ &amp;A^3=A^2\cdot A=k\,A\cdot A=k^2A \\ &amp;A^n=k^{\,n-1}A\end{aligned} $$</div><div class="formula">$$ A^4=(A^2)^2\qquad(A+k\,I)^2=A^2+2k\,A+k^2\,I $$</div><p>Con $I$ sí vale el cuadrado de una suma, porque $A\cdot I=I\cdot A$.</p></div><div class="recuadro def"><span class="tit">Con una matriz de paso</span><div class="formula">$$ A=P\,J\,P^{-1}\Rightarrow A^n=P\,J^{\,n}\,P^{-1} $$</div><p>Los $P^{-1}\cdot P=I$ de en medio desaparecen.</p></div>
   <div class="ppau" data-a="2" data-s="A partir de una igualdad"></div>
 </div>
 </section>
@@ -82,7 +82,7 @@
   <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
   <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261225a2" defer></script>
-<script src="../../assets/v2/marco.js?v=20261225a2" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261225a3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261225a3" defer></script>
 </body>
 </html>
