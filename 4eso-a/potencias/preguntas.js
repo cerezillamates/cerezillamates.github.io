@@ -1,0 +1,23 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+B(1,"¿Cuánto vale $(-2)^5$?",["Exponente impar: negativo.$$-32$$"],"Calcular",-32,"","¿Par o impar?");
+B(1,"¿Cuánto vale $-3^2$?",["El menos no está elevado.$$-9$$"],"Calcular",-9,"","No hay paréntesis.");
+B(1,"$2^{-3}$ es…",[R`$$\dfrac{1}{2^3} = \dfrac{1}{8}$$`],"Exponente negativo",[R`$\dfrac{1}{8}$`,"$-8$","$-6$"],"","Dale la vuelta.");
+B(1,R`¿Cuánto vale $\left(\dfrac{1}{3}\right)^{-2}$?`,["$$3^2 = 9$$"],"Exponente negativo",9,"","Dale la vuelta a la fracción.");
+B(1,R`$5^4 \cdot 5^{-1}$ es…`,["$$5^{4 - 1} = 5^3$$"],"Una sola potencia",["$5^3$","$5^{-4}$","$25^3$"],"","Suma los exponentes.");
+B(1,"$(7^2)^3$ es…",["$$7^{2 \\cdot 3} = 7^6$$"],"Una sola potencia",["$7^6$","$7^5$","$7^8$"],"","Multiplica los exponentes.");
+B(1,R`$4^5 \cdot 5^5$ es…`,["Mismo exponente: multiplico las bases.$$20^5$$"],"Mismo exponente",["$20^5$","$20^{10}$","$9^5$"],"","El exponente se queda.");
+B(1,"$2^{10} : 2^7 = 2^x$. ¿Cuánto vale $x$?",["$$10 - 7 = 3$$"],"Dividir",3,"","Resta los exponentes.");
+B(1,R`Calcula $\;\dfrac{9^3}{3^4}$.`,[R`$$\dfrac{3^6}{3^4} = 3^2 = 9$$`],"Factorizar la base",9,"","$9 = 3^2$");
+B(1,R`Calcula $\;\dfrac{6^4}{2^4 \cdot 3^2}$.`,[R`$$\dfrac{2^4 \cdot 3^4}{2^4 \cdot 3^2} = 3^2 = 9$$`],"Factorizar la base",9,"","$6 = 2 \\cdot 3$");
+B(2,R`¿Cuánto vale $\sqrt[3]{27}$?`,["$$3^3 = 27$$"],"Calcular",3,"","¿Qué número por sí mismo tres veces da 27?");
+B(2,R`¿Cuánto vale $49^{\frac{1}{2}}$?`,[R`$$\sqrt{49} = 7$$`],"Exponente en fracción",7,"","Es una raíz.");
+B(2,R`$\sqrt[4]{a^3}$ es…`,["Índice abajo y exponente arriba."],"De raíz a potencia",[R`$a^{\frac{3}{4}}$`,R`$a^{\frac{4}{3}}$`,"$a^{12}$"],"","El índice va abajo.");
+B(2,R`$\sqrt{32}$ es igual a…`,[R`$$\sqrt{2^5} = 2^2\sqrt{2} = 4\sqrt{2}$$`],"Sacar factores",[R`$4\sqrt{2}$`,R`$2\sqrt{4}$`,R`$16\sqrt{2}$`],"","$32 = 2^5$");
+B(2,R`$\sqrt{63} = a\sqrt{7}$. ¿Cuánto vale $a$?`,[R`$$\sqrt{3^2 \cdot 7} = 3\sqrt{7}$$`],"Sacar factores",3,"","Factoriza 63.");
+B(2,R`$4\sqrt{3}$ es igual a…`,[R`$$\sqrt{16 \cdot 3} = \sqrt{48}$$`],"Meter factores",[R`$\sqrt{48}$`,R`$\sqrt{12}$`,R`$\sqrt{144}$`],"","El 4 entra al cuadrado.");
+B(2,R`¿Cuánto vale $\sqrt{8} \cdot \sqrt{2}$?`,[R`$$\sqrt{16} = 4$$`],"Multiplicar",4,"","Una sola raíz.");
+B(2,R`$7\sqrt{5} - 2\sqrt{5}$ es…`,[R`$$(7 - 2)\sqrt{5} = 5\sqrt{5}$$`],"Restar",[R`$5\sqrt{5}$`,"$5$",R`$25$`],"","Resta los de fuera.");
+B(2,R`$\sqrt{12} + \sqrt{3} = a\sqrt{3}$. ¿Cuánto vale $a$?`,[R`$$2\sqrt{3} + \sqrt{3} = 3\sqrt{3}$$`],"Sumar",3,"",R`Saca factores de $\sqrt{12}$.`);
+B(2,"Un cubo tiene 216 cm³ de volumen. ¿Cuánto mide la arista?",[R`$$\sqrt[3]{216} = 6 \text{ cm}$$`],"Problema",6,"cm","Raíz cúbica.");
+})();

@@ -1,0 +1,17 @@
+/* Polinomios: una ficha por tipo de problema */
+(function(){
+var R = String.raw, F = K.fl, C = K.co, A = K.ra, O = K.ob, T = TEMA.apartados;
+K.tipos(1, [
+["Operaciones combinadas", F(["Productos e identidades", "Quito paréntesis", "Junto los términos iguales"]) + C(["Identidades notables", R`$$(a + b)^2 = a^2 + 2ab + b^2$$$$(a - b)^2 = a^2 - 2ab + b^2$$$$(a + b)(a - b) = a^2 - b^2$$`], ["Así", R`$$(x + 3)^2 - (2x - 1)(x + 2)$$$$x^2 + 6x + 9 - (2x^2 + 3x - 2)$$$$-x^2 + 3x + 11$$`]) + O("Un menos delante de un paréntesis cambia <b>todos</b> los signos."), 0, "e1 c1 c2"],
+["Dividir", F(["Ordeno y pongo los 0 que falten", "¿Divido entre $x - a$?", "Ruffini. Si no, en caja"]) + C(["Ruffini", "$(x^3 - 4x + 1) : (x - 2)$" + ALG.ruffini([1, 0, -4, 1], 2)], ["Se lee", R`Cociente: $x^2 + 2x$. Resto: $1$.$$D = d \cdot c + r$$`]) + O("Entre $x + 2$ se pone $-2$."), 0, "e2 e3 c3 c4 c8"],
+["Teorema del resto y parámetros", F(["Resto de $P(x) : (x - a)$", "Es $P(a)$"], "Divisible: $P(a) = 0$") + C(["Un parámetro", R`$P(x) = x^2 + kx - 6$, divisible entre $x - 2$:$$4 + 2k - 6 = 0$$$$k = 1$$`], ["Dos parámetros", "Una ecuación por cada dato y un sistema."]) + O("Divisible entre $x + 1$: $P(-1) = 0$."), 0, "e4 e5 c5 c6 c7"]],
+{ojo:["$(x + 3)^2$ no es $x^2 + 9$."], truco:["En Ruffini el último número tiene que ser igual que $P(a)$: compruébalo."]});
+K.tipos(2, [
+["Factor común, identidades y grado 2", F(["Factor común", "¿Dos o tres términos?", "Identidad o ecuación"]) + C(["Según lo que quede", TABLA([["$a^2 - b^2$","$(a + b)(a - b)$"],[R`$a^2 \pm 2ab + b^2$`,R`$(a \pm b)^2$`],["$ax^2 + bx + c$","$a(x - x_1)(x - x_2)$"]])], ["Así", R`$$3x^3 - 12x = 3x(x^2 - 4)$$$$3x(x + 2)(x - 2)$$`]) + O("En las de grado 2, no olvides el coeficiente $a$ delante."), 0, "e1 e2 c1 c2 c3 c4"],
+["Con Ruffini", F(["Factor común", "Pruebo divisores del término independiente", "Hasta que quede grado 2", "Ecuación"]) + C(["Así", "$x^3 - 7x + 6$" + ALG.ruffini([1, 0, -7, 6], 1) + "$$x^2 + x - 6 = 0$$$$x = 2 \\qquad x = -3$$"], ["", R`$$(x - 1)(x - 2)(x + 3)$$Raíces: 1, 2 y −3.<br>Si no hay término independiente, primero el factor común.`]) + O("La raíz $-3$ da el factor $(x + 3)$."), 0, "e3 e4 e5 c5 c6 c7 c8"]],
+{ojo:["$x^2 + 4$ no se puede factorizar: no tiene raíces reales."], truco:["Multiplica los números de los factores: tiene que salir el término independiente."]});
+K.tipos(3, [
+["Simplificar, multiplicar y dividir", F(["Factorizo todo", "Dividir: le doy la vuelta a la segunda", "Quito los factores iguales"]) + C(["Simplificar", R`$$\dfrac{x^2 - 9}{x^2 + 3x} = \dfrac{(x + 3)(x - 3)}{x(x + 3)}$$$$\dfrac{x - 3}{x}$$`], ["Dividir", R`$$\dfrac{x}{x - 1} : \dfrac{x^2}{x^2 - 1}$$$$\dfrac{x(x + 1)(x - 1)}{(x - 1)x^2} = \dfrac{x + 1}{x}$$`]) + O(R`Se quitan <b>factores</b>, no sumandos: en $\dfrac{x + 3}{x}$ no se va nada.`), 0, "e1 e2 c1 c2 c3 c4"],
+["Sumar y restar", F(["Factorizo los denominadores", "mcm", "Cada numerador, por lo que falta", "Opero y simplifico"]) + C(["Así", R`$$\dfrac{1}{x - 1} - \dfrac{2}{x^2 - 1}$$$$\dfrac{x + 1 - 2}{(x + 1)(x - 1)}$$$$\dfrac{x - 1}{(x + 1)(x - 1)} = \dfrac{1}{x + 1}$$`], ["El mcm", "Todos los factores, cada uno con su mayor exponente."]) + O("Si se resta, el numerador va entre paréntesis."), 0, "e3 e4 c5 c6 c7 c8"]],
+{ojo:["No se quitan los denominadores: eso es solo en las ecuaciones."], truco:["Al terminar, factoriza el numerador: muchas veces se simplifica algo más."]});
+})();

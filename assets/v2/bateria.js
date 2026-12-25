@@ -36,7 +36,7 @@ const guarda = () => { if(practica) return; try { localStorage.setItem(CLAVE, JS
 let E = null;   // {nombre, i, intentos:[], cuartos:[], hecho:[]}
 
 const raiz = document.getElementById("bat");
-const curso = (location.pathname.match(/([123]eso)\/[^/]*\/[^/]*$/) || [])[1];
+const curso = (location.pathname.match(/([1-4]eso(?:-a)?|1bach-ccss)\/[^/]*\/[^/]*$/) || [])[1];
 document.body.classList.add("marco"); document.body.style.setProperty("--tema", COLOR_TEMA(curso, (TEMA.info && TEMA.info.num) || TEMA.num));
 raiz.innerHTML = `<header class="m-cab"><a class="m-volver" href="index.html">${info.tema}</a></header><div class="m-carpeta"><div class="m-hoja"><main class="m-papel"><div class="m-flujo"></div><div class="bt-pie"></div></main></div></div>`;
 const flujo = raiz.querySelector(".m-flujo"), pie = raiz.querySelector(".bt-pie"), papel = raiz.querySelector(".m-papel");

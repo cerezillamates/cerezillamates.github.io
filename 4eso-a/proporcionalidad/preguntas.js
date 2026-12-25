@@ -1,0 +1,23 @@
+/* Batería de 20 para el examen */
+(function(){ var B = K.bat, R = String.raw;
+B(1,"5 entradas cuestan 40 €. ¿Cuántos euros cuestan 8?",[R`$$\dfrac{40}{5} \cdot 8 = 64$$`],"Directa",64,"€","Halla lo que cuesta una.");
+B(1,"Con 4 obreros una obra dura 15 días. ¿Cuántos días dura con 6?",[R`$$\dfrac{4 \cdot 15}{6} = 10$$`],"Inversa",10,"días","Más obreros, menos días.");
+B(1,"¿Qué dos magnitudes son inversamente proporcionales?",["Al doble de velocidad, la mitad de tiempo."],"¿Directa o inversa?",["velocidad y tiempo de un viaje","litros y precio","lado y perímetro de un cuadrado"],"","Al doble de una, la mitad de la otra.");
+B(1,"2 máquinas hacen 300 piezas en 3 horas. ¿Cuántas hacen 5 máquinas en 4 horas?",[R`Una máquina en una hora:$$300 : 6 = 50$$$$50 \cdot 5 \cdot 4 = 1000$$`],"Compuesta",1000,"piezas","Halla lo que hace una máquina en una hora.");
+B(1,"6 caballos comen 90 kg de heno en 5 días. ¿Cuántos kilos comen 8 caballos en 10 días?",[R`Un caballo en un día:$$90 : 30 = 3$$$$3 \cdot 8 \cdot 10 = 240$$`],"Compuesta",240,"kg","Halla lo que come un caballo en un día.");
+B(2,"Se reparten 480 € de forma directamente proporcional a 3 y 5. ¿Cuántos euros le tocan al que más recibe?",[R`$$480 : 8 = 60$$$$60 \cdot 5 = 300$$`],"Reparto directo",300,"€","Divide entre 3 + 5.");
+B(2,"Se reparten 900 € entre 2, 3 y 4 partes. ¿Cuántos euros le tocan al que menos recibe?",[R`$$900 : 9 = 100$$$$100 \cdot 2 = 200$$`],"Reparto directo",200,"€","Suma las partes.");
+B(2,"Se reparten 60 de forma inversamente proporcional a 1 y 2. ¿Cuánto le toca al primero?",[R`Directo a 2 y 1:$$60 : 3 = 20$$$$20 \cdot 2 = 40$$`],"Reparto inverso",40,"","Al del 1 le toca el doble.");
+B(2,"Repartir de forma inversamente proporcional a 2 y 3 es igual que repartir directamente a…",[R`$$\dfrac{1}{2} = \dfrac{3}{6} \qquad \dfrac{1}{3} = \dfrac{2}{6}$$`],"Reparto inverso",["3 y 2","2 y 3","5 y 1"],"","Da la vuelta a los números.");
+B(3,"¿Cuál es el índice de variación de una bajada del 6 %?",["$$1 - 0,06 = 0,94$$"],"Índice",0.94,"","Uno menos el porcentaje en decimal.");
+B(3,"Un juego de 50 € tiene un 30 % de descuento. ¿Cuántos euros cuesta?",[R`$$50 \cdot 0,7 = 35$$`],"Bajar",35,"€","Multiplica por 0,7.");
+B(3,"Tras subir un 25 %, un producto cuesta 100 €. ¿Cuántos euros costaba?",[R`$$\dfrac{100}{1,25} = 80$$`],"Cantidad inicial",80,"€","Divide entre el índice.");
+B(3,"Un precio pasa de 40 € a 46 €. ¿Qué tanto por ciento sube?",[R`$$\dfrac{46}{40} = 1,15$$Un 15 %.`],"Hallar el %",15,"%","Divide la final entre la inicial.");
+B(3,"Un precio sube un 50 % y luego baja un 50 %. Al final…",[R`$$1,5 \cdot 0,5 = 0,75$$`],"Encadenados",["baja un 25 %","se queda igual","sube un 25 %"],"","Multiplica los índices.");
+B(3,"Dos descuentos seguidos, del 10 % y del 20 %, son un descuento total del…",[R`$$0,9 \cdot 0,8 = 0,72$$$$1 - 0,72 = 0,28$$`],"Encadenados",28,"%","No es un 30 %.");
+B(4,"¿Cuántos euros de interés simple dan 1000 € al 6 % en 3 años?",[R`$$1000 \cdot 0,06 \cdot 3 = 180$$`],"Interés simple",180,"€","Interés de un año por el tiempo.");
+B(4,"¿Cuántos euros de interés simple dan 2400 € al 5 % en 6 meses?",[R`$$2400 \cdot 0,05 \cdot \dfrac{6}{12} = 60$$`],"Interés simple",60,"€","6 meses son medio año.");
+B(4,"2000 € al 10 % compuesto. ¿Cuántos euros hay a los 2 años?",[R`$$2000 \cdot 1,1^2 = 2420$$`],"Interés compuesto",2420,"€","Multiplica dos veces por 1,1.");
+B(4,"En el interés compuesto…",["Por eso crece cada vez más deprisa."],"Interés compuesto",["los intereses también producen intereses","cada año se gana lo mismo","se gana menos que en el simple, con el mismo interés"],"","¿Qué pasa con los intereses del primer año?");
+B(4,"Una bici de 450 € se paga en 10 cuotas de 48 €. ¿Cuántos euros se pagan de más?",[R`$$10 \cdot 48 = 480$$$$480 - 450 = 30$$`],"A plazos",30,"€","Suma todas las cuotas.");
+})();
