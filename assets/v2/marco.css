@@ -227,3 +227,7 @@ body.marco .pl-trampas{padding-left:1.5em}body.marco .pl-trampas li{margin:0 0 .
 @media (min-width:900px){body.marco .pl-trampas.dos{columns:2;column-gap:40px}body.marco .pl-trampas.dos li{break-inside:avoid}}
 /* el signo de k/0, escrito en la hoja y no en una caja */
 body.marco .sk{background:none;border:0;padding:0}
+/* el nombre, pequeño, en la esquina de abajo a la izquierda, en el margen donde no se escribe */
+.m-hoja::before{content:"Cerezilla Mates";position:absolute;z-index:5;left:calc(var(--filo) + 46px);bottom:calc(var(--filo) + 7px);font:600 1.1rem/1.2 var(--boli);color:#7b849a;pointer-events:none}
+@media (max-width:760px){.m-hoja::before{left:calc(var(--filo) + 34px);bottom:calc(var(--filo) + 5px);font-size:1rem}}
+@media print{.m-hoja::before{display:none}}

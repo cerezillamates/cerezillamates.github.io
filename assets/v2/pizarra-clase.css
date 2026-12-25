@@ -97,3 +97,6 @@ html.con-pzc,html.con-pzc body{overflow:hidden}
 .pzc-res .dz-msg.boc,.marco .dz-msg.boc{background:none;border:0;padding:0;color:#c81e25;max-width:none;box-shadow:none}
 .pzc-enun svg.est-g{max-height:22vh;width:auto!important;max-width:100%!important}
 @media (max-width:700px){.pzc-res .sim-cuerpo{flex-direction:column-reverse}}
+/* el nombre, pequeño, arriba a la derecha */
+.pzc-lin .sp{text-align:right}
+.pzc-lin .sp::after{content:"Cerezilla Mates";font:600 1.35em/1 var(--f-m);color:#7b849a;white-space:nowrap}

@@ -216,7 +216,7 @@ var VUELVE = false;   /* se vuelve del reverso a la ficha: gira */
 /* ---------- portada del tema y todas las fichas ---------- */
 function portada(){
   S = null; piz.cierra(); salida(true); document.body.classList.add("tc-ini"); document.body.classList.remove("tc-rep"); el(".tc-pie").hidden = true; el(".tc-ap").textContent = "";
-  document.title = D.tema + " · " + D.curso + " · Mercedes Cerezo";
+  document.title = D.tema + " · " + D.curso + " · Seño Mercedes Cerezo";
   el(".tc-escena").innerHTML = '<div class="tc-rollo"><div class="tc-ficha"><div class="m-fila"><h1 class="m-tit"><span>' + D.tema + '</span></h1></div><div class="m-flujo"><ol class="m-indice">' + D.apartados.filter(function(A){ return !A.profe; }).map(function(A, a){
     return '<li><a href="#' + (a+1) + (A.fichas.length ? '-ficha-1">' : '-clase-1">') + A.t + "</a></li>"; }).join("") + '</ol><ul class="m-indice m-otros">' + (D.control ? '<li><a href="bateria.html">Batería para el examen</a></li><li class="solo-profe"><a href="#' + (NCTL + 1) + '-clase-1">Batería resuelta (solo la ves tú)</a></li>' : "") + (D.enlaces || []).map(function(v){ return '<li><a href="' + v[1] + '">' + v[0] + "</a></li>"; }).join("") + '<li><a href="#fichas">Todas las fichas</a></li>' +
     ((D.videos || []).length > 4 ? '<li><a href="#videos">Vídeos</a></li>' : videos()) + "</ul></div></div></div>";

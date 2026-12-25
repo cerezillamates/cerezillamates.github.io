@@ -1809,3 +1809,6 @@ body.marco .lab .lienzo svg{max-height:calc(100vh - 190px)}
 .ln-ej .graf .etq{font-size:17px}
 @media (max-width:760px){.ln-ej{grid-template-columns:1fr}}
 @media (min-width:1000px){body.marco .tarjeta-tipo.cuatro .cuatro-cols:is(.tres,:has(>.sub-tarjeta:nth-child(3):last-child)){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px}}
+/* Análisis: el nombre, pequeño, al pie del ejercicio */
+.pp-pie::before{content:"Cerezilla Mates";font:600 1.15rem/1 "Caveat",cursive;color:#7b849a;white-space:nowrap}
+@media (max-width:640px){.pp-pie::before{flex:1 0 100%}}
