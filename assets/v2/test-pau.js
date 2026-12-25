@@ -244,7 +244,7 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261225r9")
+    window.PAU ? null : script("pau/datos.js?v=202612251556")
   ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261225s9").catch(() => null));
   return cargando;
 }
@@ -310,7 +310,7 @@ function monta(){
   const palabras = b => b.replace(/<[^>]+>/g, " ").replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, " ").toLowerCase();
   /* «Representar a trozos» va en Gráficas, antes de Continuidad */
   const GRAF = "Representar a trozos", enGraf = e => e.a === 2 && e.s === GRAF;
-  const entra = e => !e.ne && (pagina === "graficas" ? enGraf(e) : pagina === "continuidad" && enGraf(e) ? false
+  const entra = e => !e.arch && !e.ne && (pagina === "graficas" ? enGraf(e) : pagina === "continuidad" && enGraf(e) ? false
     : Array.isArray(REGLA) ? REGLA.includes(e.a) : REGLA.test(palabras(e.b)));
   const aps = Array.isArray(REGLA) ? REGLA : [...new Set(P.ex.filter(entra).map(e => e.a))].sort((a,b) => a-b);
   /* segunda clasificación dentro de cada subtipo: qué te preguntan */
@@ -492,7 +492,7 @@ function monta(){
     const ya = new Set(TIPOS.flatMap(t => t.ex).map(e => e.n));
     /* el mismo examen guardado dos veces (en dos apartados): ya está si está su texto */
     const yaTxt = new Set(TIPOS.flatMap(t => t.ex).map(clave));
-    const sin = P.ex.filter(e => !ya.has(e.n) && !yaTxt.has(clave(e)) && mainPg(e) && idx(mainPg(e)) >= 0 && idx(mainPg(e)) < IPAG2
+    const sin = P.ex.filter(e => !e.arch && !ya.has(e.n) && !yaTxt.has(clave(e)) && mainPg(e) && idx(mainPg(e)) >= 0 && idx(mainPg(e)) < IPAG2
         && !(e.pend || []).some(q => (P.paginas[q.a] || "").replace(/\.html$/, "") === pagina)
         && partes(e).some(q => q.pg === pagina))
       .map(e => Object.assign({}, e, {_sinAcabar:true, _parcial:true, _de:e.a, _partes:null})).sort(porRecientes);
