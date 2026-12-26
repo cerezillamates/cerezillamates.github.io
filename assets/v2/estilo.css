@@ -380,6 +380,7 @@ a.parada:hover{background:var(--azul-claro)}
 @media (max-width:600px){ .f-ancha{display:none}.f-estrecha{display:block} .formula{padding:6px 0} }
 .formula{scrollbar-width:thin}
 .tabla .katex{white-space:nowrap}
+.m-nw,.m-nw .katex-html{white-space:nowrap}.m-nw wbr{white-space:normal}
 /* Mandos de los laboratorios que no desbordan */
 .campo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;width:min(440px,100%)}
 input[type=range]{width:100%;min-width:0;height:44px}

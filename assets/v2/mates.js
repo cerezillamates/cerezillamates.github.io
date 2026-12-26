@@ -43,8 +43,23 @@ function formulas(raiz){
     });
     n.parentNode.replaceChild(frag, n);
   });
+  pega(raiz);
 }
-window.Mates = {tex, formulas};
+/* el punto, la coma o el paréntesis que toca a una fórmula no se queda solo en otro renglón: van juntos, y la fórmula sigue pudiendo partirse */
+function pega(raiz){
+  $$(".katex", raiz).forEach(k => {
+    if(k.closest(".katex-display,.m-nw,svg")) return;
+    let e = k; while(e.parentNode && e.parentNode !== raiz && e.parentNode.tagName === "SPAN" && e.parentNode.childNodes.length === 1) e = e.parentNode;
+    const s = e.nextSibling, a = e.previousSibling, m = s && s.nodeType === 3 && /^[)\].,;:!?»”…%]+/.exec(s.data), n = a && a.nodeType === 3 && /[(¿¡«“]$/.exec(a.data);
+    if(!m && !n) return;
+    const w = document.createElement("span"); w.className = "m-nw"; e.before(w);
+    if(n){ w.append(n[0]); a.data = a.data.slice(0, -1); }
+    w.append(e);
+    if(m){ w.append(m[0]); s.data = s.data.slice(m[0].length); }
+    $$(".katex-html>.base:not(:last-child)", e).forEach(b => b.after(document.createElement("wbr")));
+  });
+}
+window.Mates = {tex, formulas, pega};
 
 /* ---------- 2. Ejemplos con pasos que se destapan ---------- */
 function ejemplos(){
@@ -262,7 +277,7 @@ function puentes(){
 }
 
 document.addEventListener("DOMContentLoaded", ()=>{
-  formulas(document.body);
+  formulas(document.body); if(!window.katex) pega(document.body);
   ejemplos();
   if(location.hash){ const ancla = () => { const d = document.getElementById(location.hash.slice(1)); if(d){ if(d.tagName === "DETAILS") d.open = true; if(!d.closest(".m-flujo")) d.scrollIntoView({block:"start"}); } };   /* en las hojas de la carpeta, la hoja la lleva marco.js */
     document.addEventListener("lab:listo", ancla, true); addEventListener("load", ()=>setTimeout(ancla, 50)); }

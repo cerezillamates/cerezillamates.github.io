@@ -248,6 +248,8 @@ body.marco #teoria .katex .mtable>.col-align-c:first-child{padding-left:.1em}bod
 body.marco #teoria .en-fila{display:flex;flex-wrap:wrap;gap:0 2.6em}
 body.marco #teoria .en-fila .formula{margin:.1em 0;padding:0}
 /* las gráficas pequeñas ocupan el ancho de su columna: se leen desde el fondo de la clase */
+body.marco #teoria .frente .pl svg.plot text{font-size:15.5px}
+body.marco #teoria .frente .pl svg.plot text[font-size="10"]{font-size:13.5px}
 body.marco #teoria .cm-col>figure.hoja-graf{width:100%;max-width:360px;justify-self:center;margin-top:6px}
 body.marco #teoria :is(.cm-col,.dos-col,.curv-3>div)>figure.hoja-graf:not(.dorso *)>svg.graf{width:100%;height:auto}
 body.marco #teoria :is(.cm-col,.curv-3>div)>figure.hoja-graf .etq{font-size:17px}
@@ -292,6 +294,8 @@ body.marco #teoria :is(.cm-col,.curv-3>div)>figure.hoja-graf .marca-eje{font-siz
   body.marco #teoria .frente .dfl .dej{font-size:.74em}
   body.marco #teoria .frente .drot{font-size:.86em}
   body.marco #teoria .frente .pl table.t{font-size:.74em}
-  body.marco #teoria .frente .pl .tryit svg.plot{max-width:clamp(360px,27vw,540px)}
+  body.marco #teoria .frente .pl .tryit svg.plot{max-width:clamp(360px,30vw,600px)}
+  body.marco #teoria .frente .dos-col .pl svg.plot{max-width:clamp(440px,36vw,700px)}
+  body.marco #teoria .frente .dos-col .tabla td:first-child{min-width:0}
   body.marco #teoria .lab :is(header p,.lectura,.lectura *,.campo,.campo output,.segmentado button,.opciones button):not(.katex *,.dorso *){font-size:1em}
 }
