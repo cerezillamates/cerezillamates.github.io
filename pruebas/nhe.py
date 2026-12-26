@@ -13,4 +13,4 @@ with sync_playwright() as p:
             pg.evaluate("h=>{location.hash=h}",h); pg.wait_for_timeout(110); R[t+"#"+h]=pg.evaluate(JS)
         if er: print("ERROR",t,er[:2],flush=True)
         pg.close()
-json.dump(R,open("/tmp/nhe_%s_%d.json"%(P,W),"w")); print(P,W,len(R))
+json.dump(R,open("/tmp/nhe_%s_%d_%s.json"%(P,W,sys.argv[4].split("/")[0]),"w")); print(P,W,len(R))

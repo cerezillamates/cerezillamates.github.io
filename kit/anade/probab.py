@@ -29,6 +29,17 @@ p.ficha("tipo-2",dos(rec("Regla del producto",F(r"P(A\cap B)=P(B)\cdot P(A\,|\,B
 p.ficha("tipo-3",dos(rec("Independientes",F(r"P(A\cap B)=P(A)\cdot P(B)\iff P(A\,|\,B)=P(A)"),cuadro(.6,.5,"Cuadrado partido por A y por B: B ocupa la misma parte dentro que fuera de A",r"$B$ ocupa la misma parte dentro y fuera de $A$"),P(r"También lo son $\bar A$ y $\bar B$.")),
       rec("Incompatibles",F(r"A\cap B=\emptyset\iff P(A\cap B)=0"),separados("Dos conjuntos separados","No ocurren a la vez"),P(r"Si $P(A),P(B)>0$, no son independientes.")))+'<p class="nota">Concluye: $0{,}12\\ne0{,}3\\cdot0{,}5\\iff A$ y $B$ no son independientes.</p>')
 p.guarda()
+# ================= 4 Tablas
+def cont(c,F): return '<table class="tabla tabla-cont"><thead><tr><th></th>%s</tr></thead><tbody>%s</tbody></table>'%("".join("<th>%s</th>"%x for x in c),"".join("<tr><th>%s</th>%s</tr>"%(f[0],"".join('<td class="cal">%s</td>'%x[1:] if x[0]=="*" else "<td>%s</td>"%x for x in f[1:])) for f in F))
+p=Pag("probabilidad/tablas.html")
+p.ficha("tipo-1",dos(rec("La tabla",cont((r"$B$",r"$\bar B$","Total"),((r"$A$",r"$P(A\cap B)$",r"$P(A\cap\bar B)$",r"$P(A)$"),(r"$\bar A$",r"$P(\bar A\cap B)$",r"$P(\bar A\cap\bar B)$",r"$P(\bar A)$"),("Total",r"$P(B)$",r"$P(\bar B)$","$1$"))),
+    P(r"Cada fila y cada columna suman su total: con una casilla y los totales se completa.",r"«De los que tienen $B$, tienen $A$» es $P(A\,|\,B)$. La casilla es $P(A\cap B)=P(B)\cdot P(A\,|\,B)$.")),
+  rec("Ejemplo",P(r"El 60 % tiene perro ($A$), el 50 % tiene gato ($B$) y el 20 %, los dos:"),cont((r"$B$",r"$\bar B$","Total"),((r"$A$","0,2","*0,4","0,6"),(r"$\bar A$","*0,3","*0,1","*0,4"),("Total","0,5","*0,5","1"))),
+    P("En azul, lo que se calcula restando."),F(r"P(\bar A\cap\bar B)=0{,}1\qquad P(A\,|\,B)=\frac{0{,}2}{0{,}5}=0{,}4"))))
+p.ficha("tipo-3",dos(rec("Recuentos",F(r"P(A)=\frac{n(A)}{n}"),F(r"P(A\,|\,B)=\frac{n(A\cap B)}{n(B)}"),P("Si la tabla viene dada, añade los totales que falten y lee. Con números, divide al final.")),
+  rec("Ejemplo",P("De 120 alumnos, 72 vienen en autobús. De los 50 de 1.º, 35 vienen en autobús:"),cont(("1.º","2.º","Total"),(("Autobús","35","*37","72"),("Andando","*15","*33","*48"),("Total","50","*70","120"))),
+    F(r"P(\text{bus})=\tfrac{72}{120}=0{,}6"),F(r"P(\text{bus}\,|\,\text{1.º})=\tfrac{35}{50}=0{,}7"),F(r"P(\text{1.º}\,|\,\text{bus})=\tfrac{35}{72}\approx0{,}4861"))))
+p.guarda()
 # ================= 5 Árboles
 p=Pag("probabilidad/arboles.html")
 p.ficha("tipo-1",flechas("Las ramas de cada nudo suman $1$",r"Un camino: $\times$","Varios caminos: $+$")+
