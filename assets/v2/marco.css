@@ -239,6 +239,11 @@ body.marco .sk{background:none;border:0;padding:0}
 body.marco #teoria .tarjeta-tipo .frente h4:not(.dorso *),body.marco #teoria .tarjeta-tipo:not(.con-volteo) h4:not(.dorso *){font-size:1.1em;line-height:1.2;color:var(--b-turquesa);margin:.6em 0 .1em}
 body.marco #teoria .tarjeta-tipo .frente>h4:first-child:not(.dorso *){margin-top:.1em}
 body.marco #teoria .frente :is(.dt,.dfl) .dfo{background:none}
+/* el sombrero de p̂ va encima de la letra */
+body.marco #teoria .katex .accent-body>.mord{font-family:KaTeX_Main!important;font-weight:400!important}
+/* la última letra de una fórmula sobresale un poco, y las cifras no tocan las barras del determinante */
+body.marco #teoria .formula:not(.dorso *){padding-right:.22em}
+body.marco #teoria .katex .mtable>.col-align-c:first-child{padding-left:.1em}body.marco #teoria .katex .mtable>.col-align-c:last-child{padding-right:.16em}
 /* fórmulas cortas, una al lado de otra */
 body.marco #teoria .en-fila{display:flex;flex-wrap:wrap;gap:0 2.6em}
 body.marco #teoria .en-fila .formula{margin:.1em 0;padding:0}
@@ -272,6 +277,10 @@ body.marco #teoria :is(.cm-col,.curv-3>div)>figure.hoja-graf .marca-eje{font-siz
   body.marco #teoria .pl-lab :is(input[type=number],select,.pl-lab-t,.pl-lab-k){font-size:1em}
   body.marco #teoria .pl-lab-t{color:var(--b-turquesa);text-transform:none;letter-spacing:0;margin:.15em 0}
   body.marco #teoria .pl-lab-r{font-family:inherit;margin:0 0 4px}
+  /* Sarrus: el dibujo grande, con la cuenta al lado */
+  body.marco #teoria .recuadro:has(>.sarrus){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 26px;align-items:center}
+  body.marco #teoria .recuadro:has(>.sarrus)>.tit{grid-column:1/-1;justify-self:start}
+  body.marco #teoria .recuadro>.sarrus{max-width:none;width:100%;margin:0}
   /* tabla de derivadas y laboratorio de programación lineal */
   body.marco #teoria .frente :is(.dt,.dfl) b{font-size:.76em}
   body.marco #teoria .frente .dfl .gira{font-size:.62em;top:2px;right:0}

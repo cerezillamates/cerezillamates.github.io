@@ -16,8 +16,10 @@ const guarda = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }cat
 const lee = (k) => { try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
 
 /* ---------- 1. Fórmulas creadas en el navegador ---------- */
+/* 3,5 es un decimal; en (3,5), [0,10], \\{1,2\\} o 1,2,3 la coma separa: es un punto, un intervalo o una lista, y lleva su espacio */
+const comas = s => s.replace(/([\[(]\s*-?|\\\{\s*)?(\d+(?:,\d+)+)(?=(\s*[\])]|\s*\\\})?)/g, (m, a, n, c) => n.split(",").length > 2 || (a && c) ? m : (a || "") + n.replace(",", "{,}"));
 function tex(src, display){
-  const s = src.replace(/(\d),(\d)/g, "$1{,}$2");
+  const s = comas(src);
   if(!window.katex) return src;
   try{ return katex.renderToString(s, {displayMode:display, throwOnError:false, strict:false, output:"htmlAndMathml"}); }
   catch(e){ return src; }
