@@ -46,13 +46,14 @@
     if(id === "fin" && window.FICHAS){ FICHAS.ve(id); pinta(999); anota(); meta = 999; return; }
     pinta(0); t = ficha(); if(e && e !== t && t.contains(e) && e.getClientRects().length) pinta(hojaDe(e)); anota(); }
   function hojaDe(e){ return Math.floor((e.getBoundingClientRect().top + 2 - flujo.getBoundingClientRect().top + flujo.scrollTop) / flujo.clientHeight); }
-  var giro = null, meta = 0, vistas = {}, vigila = vigilaHojas(function(){ return flujo; }, function(){ pinta(); });
+  var giro = null, meta = 0, vistas = {}, abierto = null, hasta = 0, vigila = vigilaHojas(function(){ return flujo; }, function(){ pinta(); alAbierto(); });
   nav.addEventListener("click", function(ev){ if(ev.target.closest("a[href^='#']")) setTimeout(function(){ pinta(0); anota(); }, 0); });
   window.addEventListener("popstate", function(ev){ if(ev.state && ev.state.sitio) repon(ev.state); });
   window.addEventListener("hashchange", function(){ if(!(history.state && history.state.sitio)) llega(); });
   var espera = 0; window.addEventListener("resize", function(){ clearTimeout(espera); espera = setTimeout(function(){ pinta(); }, 80); });
   /* al abrir un desplegable (un laboratorio, un ejemplo) se va a la hoja en la que queda */
-  flujo.addEventListener("toggle", function(ev){ pinta(); var c = ev.target.open && ev.target.lastElementChild; if(c && c.getClientRects().length){ var k = hojaDe(c); if(k !== hojas.i) pinta(k); } }, true);
+  function alAbierto(){ var c = abierto && Date.now() < hasta && abierto.open && abierto.lastElementChild; if(c && c.getClientRects().length){ var k = hojaDe(c); if(k !== hojas.i) pinta(k); } }
+  flujo.addEventListener("toggle", function(ev){ abierto = ev.target; hasta = Date.now() + 1500; pinta(); alAbierto(); }, true);   /* el dibujo llega un poco después y puede mandarlo a otra hoja */
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ pinta(); });
   if(window.FICHAS && window.pasaHoja){ var lado = function(d){ var a = document.querySelector("nav.siguiente a" + (d > 0 ? ".sig" : ":not(.sig)")); var h = a ? a.getAttribute("href") : ""; return d > 0 || !h ? h : /^index\.html/.test(h) ? B.dataset.volver : h.replace(/#.*$/, "") + "#fin"; };
     giro = pasaHoja({hoja: hoja, papel: function(){ return papel; }, libre: FICHAS.libre, hecho: anota, fuera: lado, hay: function(d){ var j = hojas.i + d; return j >= 0 && j < hojas.n || FICHAS.hay(d); },

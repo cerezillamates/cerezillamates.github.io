@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225c8">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
-<script src="../../assets/v2/mates.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/mates.js?v=20261226a4" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="../../assets/v2/pl-graf.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
@@ -33,7 +33,7 @@
 <script src="pau/datos.js?v=202612252252" defer></script>
 <script src="../../assets/v2/pl-fichas.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225c8">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a4">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-3" data-tema="Programación lineal" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -53,7 +53,7 @@
   <p class="entrada">Cada restricción es una recta y un semiplano. La zona común a todos los semiplanos es la región factible.</p>
 </header>
 <section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
-  <h2>Ojo</h2><ul><li>Rectas sin tabla de valores o semiplano elegido a ojo.</li><li>Probar el $(0,\ 0)$ si la recta pasa por él.</li><li>No cambiar el sentido al dividir entre un negativo: $-2y\le 4-x\iff y\ge\frac{x-4}{2}$.</li><li>No escribir $x=0$ e $y=0$ en los ejes.</li></ul>
+  <h2>Ojo</h2><ul><li>Rectas sin tabla de valores o semiplano elegido a ojo.</li><li>Probar el $(0,0)$ si la recta pasa por él.</li><li>No cambiar el sentido al dividir entre un negativo: $-2y\le 4-x\iff y\ge\frac{x-4}{2}$.</li><li>No escribir $x=0$ e $y=0$ en los ejes.</li></ul>
   <h3>Truco</h3><ul><li>Antes de dibujar los ejes, mira el número más grande de las tablas: tiene que caber.</li><li>Escribe la ecuación encima de cada recta.</li></ul>
 </section>
 </div>
@@ -61,7 +61,7 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="ficha-semiplano"><span id="metodo"></span><span id="tarjeta-pasos"></span><span id="ej-recinto"></span>
   <h3>La recta y el semiplano</h3>
-<div class="recuadro def"><p>La recta $ax+by=c$ divide el plano en dos semiplanos. Sustituyo en la inecuación un punto que no esté en la recta: si la cumple, la solución es su semiplano; si no, el otro.</p></div><div class="desliza"><table class="tabla"><thead><tr><th>Restricción</th><th>$x=0$</th><th>$y=0$</th><th>Sustituyo $(0,\ 0)$</th><th>Semiplano</th></tr></thead><tbody><tr><td>$r_1:\ 2x+3y\le 60$</td><td>$y=20$</td><td>$x=30$</td><td>$0\le 60$ ✓</td><td>el que contiene al $(0,\ 0)$</td></tr><tr><td>$r_2:\ 2x+y\ge 28$</td><td>$y=28$</td><td>$x=14$</td><td>$0\ge 28$ ✗</td><td>el que no lo contiene</td></tr><tr><td>$x\ge 0,\ y\ge 0$</td><td></td><td></td><td></td><td>primer cuadrante</td></tr></tbody></table></div><div class="pl"><div class="tryit"><svg class="plot" id="plot1" viewBox="0 0 400 330" role="img" aria-label="Construcción de la región factible"></svg>
+<div class="recuadro def"><p>La recta $ax+by=c$ divide el plano en dos semiplanos. Sustituyo en la inecuación un punto que no esté en la recta: si la cumple, la solución es su semiplano; si no, el otro.</p></div><div class="desliza"><table class="tabla"><thead><tr><th>Restricción</th><th>$x=0$</th><th>$y=0$</th><th>Sustituyo $(0,0)$</th><th>Semiplano</th></tr></thead><tbody><tr><td>$r_1:\ 2x+3y\le 60$</td><td>$y=20$</td><td>$x=30$</td><td>$0\le 60$ ✓</td><td>el que contiene al $(0,0)$</td></tr><tr><td>$r_2:\ 2x+y\ge 28$</td><td>$y=28$</td><td>$x=14$</td><td>$0\ge 28$ ✗</td><td>el que no lo contiene</td></tr><tr><td>$x\ge 0,\ y\ge 0$</td><td></td><td></td><td></td><td>primer cuadrante</td></tr></tbody></table></div><div class="pl"><div class="tryit"><svg class="plot" id="plot1" viewBox="0 0 400 330" role="img" aria-label="Construcción de la región factible"></svg>
 <div class="ctl"><p style="margin:0 0 6px">Quita y pon cada parte:</p>
 <label class="row"><input type="checkbox" id="s_r1" checked> Recta $r_1$ y su semiplano</label>
 <label class="row"><input type="checkbox" id="s_r2" checked> Recta $r_2$ y su semiplano</label>
@@ -77,12 +77,12 @@
 </div>
 <div class="tarjeta-tipo c2" id="ficha-especiales">
   <h3>Casos especiales</h3>
-<div class="desliza"><table class="tabla"><thead><tr><th>Si…</th><th>Hago…</th></tr></thead><tbody><tr><td>la recta pasa por el origen, como $y\le 2x$</td><td>Sustituyo otro punto, como $(1,\ 0)$: $0\le 2$ ✓. En la tabla de valores doy a $x$ otro número.</td></tr><tr><td>es $x\le k$ o $y\ge k$</td><td>Recta vertical $x=k$, paralela al eje Y, u horizontal $y=k$, paralela al eje X.</td></tr><tr><td>es estricta ($&lt;$ o $&gt;$)</td><td>Recta discontinua: sus puntos no valen. Si $x$ e $y$ son enteras, $x+y>30$ es lo mismo que $x+y\ge 31$.</td></tr><tr><td>no están $x\ge 0,\ y\ge 0$</td><td>Dibujo también los otros cuadrantes.</td></tr></tbody></table></div>
+<div class="desliza"><table class="tabla"><thead><tr><th>Si…</th><th>Hago…</th></tr></thead><tbody><tr><td>la recta pasa por el origen, como $y\le 2x$</td><td>Sustituyo otro punto, como $(1,0)$: $0\le 2$ ✓. En la tabla de valores doy a $x$ otro número.</td></tr><tr><td>es $x\le k$ o $y\ge k$</td><td>Recta vertical $x=k$, paralela al eje Y, u horizontal $y=k$, paralela al eje X.</td></tr><tr><td>es estricta ($&lt;$ o $&gt;$)</td><td>Recta discontinua: sus puntos no valen. Si $x$ e $y$ son enteras, $x+y>30$ es lo mismo que $x+y\ge 31$.</td></tr><tr><td>no están $x\ge 0,\ y\ge 0$</td><td>Dibujo también los otros cuadrantes.</td></tr></tbody></table></div>
   <div class="ppau" data-n="69 3 5 147 202 241"></div>
 </div>
 <div class="tarjeta-tipo c3" id="ficha-grafica"><span id="ej-grafica"></span>
   <h3>La región viene dibujada</h3>
-  <div class="dos-col"><div><p>Escribo la ecuación de cada recta con dos de sus puntos y elijo $\le$ o $\ge$ con un punto de la zona sombreada.</p><p>La recta pasa por $(30,\ 0)$ y $(0,\ 20)$:</p><div class="formula">$$ \frac{x}{30}+\frac{y}{20}=1\ \iff\ 2x+3y=60 $$</div><p>Sustituyo $(10,\ 5)$, que está en la zona sombreada:</p><div class="formula">$$ 2\cdot 10+3\cdot 5=35\le 60\ \Rightarrow\ 2x+3y\le 60 $$</div></div><div><div class="pl"><svg class="plot" data-plj='{"xmax": 35, "ymax": 25, "step": 5, "poly": [[0, 0], [30, 0], [0, 20]], "lines": [[2, 3, 60, "var(--r1)", 0, "", 0, 0, "start", 0, 0, 0]], "R": [5, 4], "dots": [[30, 0, "(30, 0)", 0, 30, 1.6], [0, 20, "(0, 20)", 0, 1, 21.2], [10, 5, "(10, 5)", 3]]}' viewBox="0 0 400 330" role="img" aria-label="Recta que pasa por (30, 0) y (0, 20) con la región sombreada"></svg></div></div></div>
+  <div class="dos-col"><div><p>Escribo la ecuación de cada recta con dos de sus puntos y elijo $\le$ o $\ge$ con un punto de la zona sombreada.</p><p>La recta pasa por $(30,0)$ y $(0,20)$:</p><div class="formula">$$ \frac{x}{30}+\frac{y}{20}=1\ \iff\ 2x+3y=60 $$</div><p>Sustituyo $(10,5)$, que está en la zona sombreada:</p><div class="formula">$$ 2\cdot 10+3\cdot 5=35\le 60\ \Rightarrow\ 2x+3y\le 60 $$</div></div><div><div class="pl"><svg class="plot" data-plj='{"xmax": 35, "ymax": 25, "step": 5, "poly": [[0, 0], [30, 0], [0, 20]], "lines": [[2, 3, 60, "var(--r1)", 0, "", 0, 0, "start", 0, 0, 0]], "R": [5, 4], "dots": [[30, 0, "(30, 0)", 0, 30, 1.6], [0, 20, "(0, 20)", 0, 1, 21.2], [10, 5, "(10, 5)", 3]]}' viewBox="0 0 400 330" role="img" aria-label="Recta que pasa por (30, 0) y (0, 20) con la región sombreada"></svg></div></div></div>
   <div class="ppau" data-n="9 31 18 8 115 223" data-tipo="3"></div>
 </div>
 </section>
@@ -94,7 +94,7 @@
   <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
   <p><a href="../../pizarra.html">¿No se ve bien en tu pizarra? Prueba de compatibilidad</a></p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261225h1" defer></script>
-<script src="../../assets/v2/marco.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
 </body>
 </html>
