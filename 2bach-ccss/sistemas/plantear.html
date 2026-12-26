@@ -22,12 +22,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226b1">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a7">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226b2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
 <script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=202612261613" defer></script>
+<script src="pau/datos.js?v=20261226b2" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261226a7" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
@@ -83,6 +83,12 @@
   <h3>Números, medias y unidades</h3>
   <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Frase</th><th>Ecuación</th></tr></thead><tbody><tr><td>Al <b>dividir</b> $x$ entre $z$, cociente 3 y resto 2</td><td>$x=3z+2$</td></tr><tr><td>La <b>media</b> de las tres notas es 6</td><td>$\dfrac{x+y+z}{3}=6\iff x+y+z=18$</td></tr><tr><td>Latas de 250 g, 500 g y 1 kg: pesan <b>10 kg</b></td><td>$0{,}25x+0{,}5y+z=10$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Prueba de la división</span><div class="formula">$$ D=d\cdot c+r $$</div><p>Dividendo = divisor por cociente, más el resto.</p></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Unidades</th><th>Pásalo todo a</th></tr></thead><tbody><tr><td>g y kg</td><td>$250\text{ g}=0{,}25\text{ kg}$</td></tr><tr><td>céntimos y euros</td><td>$3\text{ €}=300\text{ céntimos}$</td></tr><tr><td>horas y minutos</td><td>$1\text{ h }55\text{ min}=115\text{ min}$</td></tr></tbody></table></div>
   <div class="ppau" data-a="1" data-s="Números, medias y unidades"></div>
+</div>
+
+<div class="tarjeta-tipo c0" id="tipo-6">
+  <h3>Secuencias de figuras</h3>
+  <div class="mz-dos"><div class="recuadro def"><span class="tit">Primero, di qué es cada letra</span><svg class="palillos" viewBox="0 0 296 74" role="img" aria-label="Figuras 1, 2 y 3: uno, dos y tres cuadrados en fila hechos con palillos"><g fill="none" stroke="#a8480f" stroke-width="4.5" stroke-linecap="round"><path d="M11,12h28 M11,46h28"/><path d="M8,15v28"/><path d="M42,15v28"/><path d="M81,12h28 M81,46h28"/><path d="M115,12h28 M115,46h28"/><path d="M78,15v28"/><path d="M112,15v28"/><path d="M146,15v28"/><path d="M189,12h28 M189,46h28"/><path d="M223,12h28 M223,46h28"/><path d="M257,12h28 M257,46h28"/><path d="M186,15v28"/><path d="M220,15v28"/><path d="M254,15v28"/><path d="M288,15v28"/></g><text x="25" y="68" text-anchor="middle">n = 1</text><text x="112" y="68" text-anchor="middle">n = 2</text><text x="237" y="68" text-anchor="middle">n = 3</text></svg><p>$n$ = número de figura; $a_n$ = número de palillos de la figura $n$</p><div class="formula">$$ 4,\ 7,\ 10,\ \dots\quad a_n=4+(n-1)\cdot3=3n+1 $$</div><p>De una figura a la siguiente hay 3 palillos más: por eso $d=3$.</p></div><div class="recuadro def"><span class="tit">¿Hay una figura con 100 palillos? ¿Y con 200?</span><div class="formula">$$ 3n+1=100\iff n=33 $$</div><p>Sí, la figura 33.</p><div class="formula">$$ 3n+1=200\iff n=\tfrac{199}3 $$</div><p>No: $n$ tiene que ser un número natural.</p></div></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>De una figura a la siguiente…</th><th>Fórmula</th><th>Ejemplo</th></tr></thead><tbody><tr><td>se <b>suma</b> siempre lo mismo, $d$</td><td>$a_n=a_1+(n-1)\,d$</td><td>$4,\,7,\,10,\dots\ \ a_n=3n+1$</td></tr><tr><td>se <b>multiplica</b> siempre por lo mismo, $r$</td><td>$a_n=a_1\cdot r^{\,n-1}$</td><td>$3,\,6,\,12,\dots\ \ a_n=3\cdot2^{\,n-1}$</td></tr><tr><td>lo que se suma <b>crece</b> siempre lo mismo</td><td>$a_n=An^2+Bn+C$</td><td>$4,\,9,\,16,\dots\ \left\{\begin{aligned}A+B+C&amp;=4\\4A+2B+C&amp;=9\\9A+3B+C&amp;=16\end{aligned}\right.\ a_n=n^2+2n+1$</td></tr></tbody></table></div>
+  <div class="ppau" data-a="1" data-s="Secuencias de figuras"></div>
 </div>
 </section>
 <nav class="siguiente" aria-label="Apartados"><a href="index.html"><small>Anterior</small><b>Sistemas</b></a><a class="sig" href="gauss.html"><small>Siguiente</small><b>2. Gauss y clasificar</b></a></nav>
