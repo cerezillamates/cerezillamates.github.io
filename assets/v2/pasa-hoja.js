@@ -72,7 +72,7 @@ window.reparteHojas = function(f){
   R.pon = function(i){ R.i = Math.max(0, Math.min(R.n - 1, i)); f.scrollTop = f.dataset.y = R.i * H; return R; };
   if(!W || !H) return R;
   function todos(q, c){ [].forEach.call(f.querySelectorAll(q), c); }
-  todos(".m-salto", function(x){ x.remove(); }); todos(".m-parte,.m-todoancho", function(x){ x.classList.remove("m-parte", "m-todoancho"); });
+  todos(".m-salto", function(x){ x.remove(); }); todos(".m-renglones", function(x){ while(x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); }); todos(".m-parte,.m-todoancho", function(x){ x.classList.remove("m-parte", "m-todoancho"); });
   f.style.setProperty("--alto-hoja", H + "px"); f.scrollTop = 0;
   /* si la hoja está girando para enseñar el reverso, se mide como quedará al acabar el giro */
   var giro = f.closest(".gira"), giros = giro && giro.getAnimations ? giro.getAnimations().map(function(x){ var t = x.currentTime; x.currentTime = x.effect.getComputedTiming().endTime; return [x, t]; }) : [];
@@ -99,7 +99,7 @@ window.reparteHojas = function(f){
       if(Math.floor((a + 1) / H) !== Math.floor((b - 1.5) / H)){ if(b - a <= H) salta(L[i], a); else for(; i < k; i++) mira(L[i], 3); } } }
   /* el texto suelto entre fórmulas o listas se mete en su caja, para que pase entero a la otra hoja y no se corte un renglón */
   function renglones(x){ var L = [].slice.call(x.childNodes), t = [], N = []; function cierra(){ if(t.some(function(n){ return n.textContent.trim(); })){ var d = document.createElement("div"); d.className = "m-renglones"; x.insertBefore(d, t[0]); t.forEach(function(n){ d.appendChild(n); }); N.push(d); } t = []; }
-    L.forEach(function(n){ if(n.nodeType === 3 || n.nodeType === 1 && /^(SPAN|B|I|A|EM|STRONG|SMALL|BR|SUB|SUP)$/.test(n.tagName) && !n.matches(".katex-display,.oculto")) t.push(n); else if(n.nodeType === 1) cierra(); }); if(t.length && t.length < L.length) cierra(); return N; }
+    L.forEach(function(n){ if(n.nodeType === 3 || n.nodeType === 1 && /^(SPAN|B|I|A|EM|STRONG|SMALL|BR|SUB|SUP)$/.test(n.tagName) && !n.matches(TITULO + ",.katex-display,.oculto")) t.push(n); else if(n.nodeType === 1) cierra(); }); if(t.length && t.length < L.length) cierra(); return N; }
   function mira(x, hondo){ if(x.nodeType !== 1 || x.classList.contains("m-salto")) return; var c = caja(x); if(!c.h && !x.children.length) return;
     if(x.matches("article") && !x.closest(".tc-cuatro") && c.a % H > 2){ salta(x, c.a); c = caja(x); }
     /* un rótulo no se queda solo al final de la hoja */
