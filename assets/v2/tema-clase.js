@@ -15,7 +15,7 @@ function esc(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); 
 
 /* ---------- fórmulas: $…$ en la línea, $$…$$ en su propia línea ---------- */
 function mate(t, bloque){
-  t = t.replace(/(\d),(\d)/g, "$1{,}$2");
+  t = t.replace(/(\d),(\d)/g, "$1{,}$2").replace(/(\d),(?=\\overline)/g, "$1{,}");
   try { return katex.renderToString(t, {displayMode: !!bloque, throwOnError: true, strict: false}); }
   catch(e){ (window.ERRORES = window.ERRORES || []).push(t + " → " + e.message); return "<code>" + esc(t) + "</code>"; }
 }
@@ -24,7 +24,7 @@ function trozos(t){ var r = [""], h = 0, x = /\\qquad|\\begin|\\end|\\left|\\rig
   while((m = x.exec(t))){ var q = m[0]; if(q === "\\qquad" && !h){ r.push(""); continue; } if(q === "{" || q === "\\begin" || q === "\\left") h++; if(q === "}" || q === "\\end" || q === "\\right") h--; r[r.length - 1] += q; }
   return r.filter(function(q){ return q.trim(); }); }
 function texto(h){
-  return h.replace(/(\d) (?=\d{3}(?!\d))(?![^<]*>)/g, "$1\u00a0").replace(/(\d) (?=(ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))(?![^<]*>)/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ var L = trozos(t).map(function(q){ return '<div class="tc-formula">' + mate("\\displaystyle " + q, true) + "</div>"; }); return L.length > 1 ? '<div class="tc-seguidas">' + L.join("") + "</div>" : L[0]; })
+  return h.replace(/(\d) (?=\d{3}(?!\d))(?![^<]*>)/g, "$1\u00a0").replace(/(\d) (?=(%|ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))(?![^<]*>)/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ var L = trozos(t).map(function(q){ return '<div class="tc-formula">' + mate("\\displaystyle " + q, true) + "</div>"; }); return L.length > 1 ? '<div class="tc-seguidas">' + L.join("") + "</div>" : L[0]; })
           .replace(/\$([^$]+?)\$([.,;:?!)»]*)/g, function(_, t, z){ return z ? '<span class="tc-nw">' + mate(t) + z + "</span>" : mate(t); });
 }
 /* ---------- gráficas ----------

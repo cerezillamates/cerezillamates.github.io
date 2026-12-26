@@ -29,5 +29,15 @@ m: [
 m: [
  ["Algo pesa 50 kg y se anota 48 kg. Halla el error relativo.", ["$E_a = |50 - 48| = 2$", "$E_r$ es el 2 %."], 2, ["$E_r = \\dfrac{2}{50} = 0,04$", "$E_r$ es el 4 %."], "2 son los kilos de error. Para el relativo se divide entre el valor real."],
  ["Calcula $(6 \\cdot 10^5) : (8 \\cdot 10^{-3})$.", ["$0,75 \\cdot 10^{5 - 3}$", "$7,5 \\cdot 10^1$"], 1, ["$0,75 \\cdot 10^{5 - (-3)}$", "$7,5 \\cdot 10^7$"], "Los exponentes se restan con su signo: $5 - (-3) = 8$."],
- ["Calcula $8 \\cdot 10^4 - 5 \\cdot 10^3$.", ["Resto los números y los exponentes.", "$3 \\cdot 10^1$"], 1, ["$8 \\cdot 10^4 - 0,5 \\cdot 10^4$", "$7,5 \\cdot 10^4$"], "Para restar hace falta el mismo exponente, y ese se deja igual."]]}
+ ["Calcula $8 \\cdot 10^4 - 5 \\cdot 10^3$.", ["Resto los números y los exponentes.", "$3 \\cdot 10^1$"], 1, ["$8 \\cdot 10^4 - 0,5 \\cdot 10^4$", "$7,5 \\cdot 10^4$"], "Para restar hace falta el mismo exponente, y ese se deja igual."]]},
+/* 4. Porcentajes */
+{e: [
+ ["Escribe $0,07$ como porcentaje", "El 7 %"],
+ ["Calcula el 10 % de 45 €", "$4,50$ €"],
+ ["¿Qué tanto por ciento de 40 es 10?", "El 25 %"],
+ ["Resuelve $0,8x = 16$", "$x = 20$"]],
+m: [
+ ["Un libro rebajado un 20 % cuesta 16 €. ¿Cuánto costaba?", ["El 20 % de 16 es 3,2.", "16 + 3,2 = 19,20 €"], 1, ["16 € es el 80 % del precio.", "$\\dfrac{16}{0,8} = 20$ €"], "La rebaja era el 20 % del precio de antes, no de los 16 €."],
+ ["El 50 % de una clase hace deporte y, de ellos, el 40 % juega al fútbol. ¿Qué tanto por ciento de la clase juega al fútbol?", ["De los que hacen deporte, el 40 %.", "Juega el 40 %."], 2, ["$0,5 \\cdot 0,4 = 0,2$", "Juega el 20 %."], "El 40 % es de los que hacen deporte, no de toda la clase."],
+ ["Un precio baja un 10 % y después otro 10 %. ¿Cuánto baja en total?", ["$0,9 \\cdot 0,9 = 0,81$", "Baja un 81 %."], 2, ["Baja un 19 %."], "El 81 % es lo que queda. Baja lo que falta hasta el 100 %."]]}
 ];

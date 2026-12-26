@@ -1,7 +1,7 @@
 /* 4.º ESO · Números reales */
 (function(){
 var R = String.raw, I = K.it;
-K.tema("4.º ESO B", "4eso.html", "Números reales", "Racionales e irracionales, intervalos, redondeos y errores.", [
+K.tema("4.º ESO B", "4eso.html", "Números reales", "Racionales e irracionales, intervalos, errores y porcentajes.", [
 {t:"Números reales", d:"De qué tipo es cada número y cómo se representa.",
  f:[
  ["Qué tipo de número es", R`<ul><li><b>Naturales</b>, $\mathbb{N}$: 0, 1, 2, 3…</li><li><b>Enteros</b>, $\mathbb{Z}$: los naturales y los negativos.</li><li><b>Racionales</b>, $\mathbb{Q}$: los que se pueden escribir como fracción. Sus decimales son exactos o periódicos.</li><li><b>Irracionales</b>, $\mathbb{I}$: tienen infinitos decimales no periódicos.</li><li><b>Reales</b>, $\mathbb{R}$: todos juntos.</li></ul><p>Son irracionales $\pi$ y las raíces que no salen exactas:</p>$$\sqrt{2} = 1,41421\ldots$$<p class='tc-ojo'>Primero simplifica: $\sqrt{9} = 3$ y $\dfrac{6}{2} = 3$ son naturales.</p>`],
@@ -59,7 +59,18 @@ K.tema("4.º ESO B", "4eso.html", "Números reales", "Racionales e irracionales,
  I("Calcula en notación científica:", [[R`$(2,5 \cdot 10^4) \cdot (6 \cdot 10^3)$`,R`$15 \cdot 10^7 = 1,5 \cdot 10^8$`],[R`$(9 \cdot 10^{-3}) : (3 \cdot 10^2)$`,R`$3 \cdot 10^{-5}$`]]),
  [R`Calcula en notación científica: $\;8 \cdot 10^{-3} - 5 \cdot 10^{-4}$`, [R`Misma potencia, la mayor.$$5 \cdot 10^{-4} = 0,5 \cdot 10^{-3}$$`, R`$$(8 - 0,5) \cdot 10^{-3} = 7,5 \cdot 10^{-3}$$`]],
  [R`La luz recorre $3 \cdot 10^5$ km cada segundo. ¿Cuánto tarda en llegar la luz del Sol, que está a $1,5 \cdot 10^8$ km?`, [R`Tiempo es distancia entre velocidad.$$\dfrac{1,5 \cdot 10^8}{3 \cdot 10^5} = 0,5 \cdot 10^3 = 500$$`, "Tarda <b>500 segundos</b>, unos 8 minutos y 20 segundos."]],
- [R`Tres amigos pagan 20 € a partes iguales y cada uno pone 6,67 €. ¿Cuánto dinero sobra?`, [R`$$3 \cdot 6,67 = 20,01 \text{ €}$$Al redondear hacia arriba, sobra <b>1 céntimo</b>.`]]]}
+ [R`Tres amigos pagan 20 € a partes iguales y cada uno pone 6,67 €. ¿Cuánto dinero sobra?`, [R`$$3 \cdot 6,67 = 20,01 \text{ €}$$Al redondear hacia arriba, sobra <b>1 céntimo</b>.`]]]},
+{t:"Porcentajes", d:"Subir, bajar, encadenar cambios y volver al principio.",
+ f:[], e:[], o:[],
+ c:[
+ I("Escribe el índice de variación:", [["Sube un 3 %","$1,03$"],["Baja un 12 %","$0,88$"],["Sube un 110 %","$2,1$"]]),
+ ["Un alquiler de 650 € sube un 2,4 %. ¿De cuánto es ahora?", [R`$$650 \cdot 1,024 = 665,6$$Es de <b>665,60 €</b>.`]],
+ ["Una bici rebajada un 35 % cuesta 273 €. ¿Cuánto costaba?", [R`$$\dfrac{273}{0,65} = 420$$Costaba <b>420 €</b>.`]],
+ ["En una factura de ropa hay 10,50 € de IVA, que es el 21 % del precio. ¿Cuánto se paga en total?", [R`$$0,21 \cdot x = 10,5$$$$x = 50$$`, R`$$50 + 10,5 = 60,5$$Se pagan <b>60,50 €</b>.`]],
+ ["La cuenta de un restaurante es de 32 € y, con la tarjeta de socio, se pagan 27,20 €. ¿Qué descuento hace la tarjeta?", [R`$$\dfrac{27,2}{32} = 0,85$$Un <b>15 %</b>.`]],
+ ["El 70 % de los estudiantes de un instituto va a una excursión y, de ellos, el 20 % se marea en el autobús. ¿Qué tanto por ciento del instituto se marea?", [R`$$0,7 \cdot 0,2 = 0,14$$El <b>14 %</b>.`]],
+ ["El precio del aceite sube un 30 % y después baja un 30 %. ¿Se queda igual?", [R`$$1,3 \cdot 0,7 = 0,91$$No: en total, baja un <b>9 %</b>.`]],
+ ["Una tienda sube un 20 % lo que le cuesta cada cosa y después le suma el IVA del 21 %. ¿Cuánto le costó algo que vende a 43,56 €?", [R`$$1,2 \cdot 1,21 = 1,452$$`, R`$$\dfrac{43,56}{1,452} = 30$$Le costó <b>30 €</b>.`]]]}
 ]);
 })();
 window.TEMA.num = 1;

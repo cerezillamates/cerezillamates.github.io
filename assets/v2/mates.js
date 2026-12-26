@@ -47,6 +47,8 @@ function formulas(raiz){
 }
 /* el punto, la coma o el paréntesis que toca a una fórmula no se queda solo en otro renglón: van juntos, y la fórmula sigue pudiendo partirse */
 function pega(raiz){
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {acceptNode: n => /\d [%€]/.test(n.data) && !n.parentNode.closest("script,style,textarea,.katex") ? 1 : 2});
+  while(w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/(\d) (?=[%€])/g, "$1\u00a0");   // 23 % no se parte
   $$(".katex", raiz).forEach(k => {
     if(k.closest(".katex-display,.m-nw,svg")) return;
     let e = k; while(e.parentNode && e.parentNode !== raiz && e.parentNode.tagName === "SPAN" && e.parentNode.childNodes.length === 1) e = e.parentNode;
