@@ -61,9 +61,9 @@
 .rt-sol{border-top:1px solid #e1e4ea;margin-top:10px;padding-top:8px}
 .rt-v{margin:0;font-weight:700;color:#0f7a46}.mal .rt-v{color:#b91c1c}
 .rt-sol summary{cursor:pointer;color:#1c3dc2;font-weight:600;padding:6px}
-.rt-ps{list-style:none;margin:4px 0 0;padding:0;font:600 1.4rem/1.35 "Caveat","Segoe Print",cursive;color:#1f3aa8;overflow-x:auto;overflow-y:hidden}
+.rt-ps{list-style:none;margin:4px 0 0;padding:0;font:600 1.4rem/1.35 "Signos","Caveat","Segoe Print",cursive;color:#1f3aa8;overflow-x:auto;overflow-y:hidden}
 .rt-ps li{margin:0;padding:2px 0}
-.rt-ps .katex{font-size:1em;white-space:nowrap}.rt-ps .katex .mord,.rt-ps .katex .mrel{font-family:"Caveat","KaTeX_Main",cursive}.rt-ps .katex .mord.mathnormal{font-family:"Caveat","KaTeX_Math",cursive;font-style:italic}
+.rt-ps .katex{font-size:1em;white-space:nowrap}.rt-ps .katex .mord,.rt-ps .katex .mrel{font-family:"Signos","Caveat","KaTeX_Main",cursive}.rt-ps .katex .mord.mathnormal{font-family:"Caveat","KaTeX_Math",cursive;font-style:italic}
 .rt-ps table{margin:6px auto}
 .rt-fin{align-items:center;justify-content:center;text-align:center;gap:10px}
 .rt-fin h2{margin:0;font:800 2rem/1.1 "Schibsted Grotesk",Arial,sans-serif;color:#12151c}.rt-fin p{margin:0}.rt-fin .rt-n{font:700 4.6rem/1 "Caveat",cursive;color:#1f3aa8}

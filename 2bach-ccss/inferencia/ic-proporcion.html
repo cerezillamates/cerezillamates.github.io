@@ -21,7 +21,7 @@
 <meta property="og:description" content="Intervalo de confianza para la proporción para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía, con ejercicios de la PAU.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226b1">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226b4">
 <link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226b2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
@@ -31,7 +31,7 @@
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261226a7" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b3">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b4">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-6" data-tema="Inferencia" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -59,12 +59,12 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Calcular el intervalo</h3>
-  <div class="dos-col"><div class="recuadro def"><span class="tit">Intervalo de confianza</span><p>$\hat p=\dfrac{\text{casos}}n$, $\;\hat q=1-\hat p$</p><p>$n\ge30$, por el Teorema Central del Límite: $\;\hat P\approx N\big(p;\,\sqrt{pq/n}\big)$</p><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}n}\qquad\big(\hat p-E,\;\hat p+E\big) $$</div><p>Con una confianza del 95 %, $p\in(\dots,\,\dots)$</p></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>120 de 400 votan sí. Confianza del 95 %:</p><div class="formula">$$ \hat p=\frac{120}{400}=0{,}3\qquad\hat q=0{,}7 $$</div><p>$P(Z\le z_{\alpha/2})=0{,}975$: $\;z_{\alpha/2}=1{,}96$</p><div class="formula">$$ E=1{,}96\sqrt{\frac{0{,}3\cdot0{,}7}{400}}\approx0{,}0449 $$</div><div class="formula">$$ p\in(0{,}2551;\;0{,}3449) $$</div></div></div>
+  <div class="dos-col"><div><div class="recuadro def"><span class="tit">Estimación puntual de $p$</span><p>$\hat p=\dfrac{\text{casos}}n$, $\;\hat q=1-\hat p$</p></div><div class="recuadro def"><span class="tit">Intervalo de confianza</span><p>$n\ge30$, por el Teorema Central del Límite: $\;\hat P\approx N\big(p;\,\sqrt{pq/n}\big)$</p><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}n}\qquad\big(\hat p-E,\;\hat p+E\big) $$</div><p>Con una confianza del 95 %, $p\in(\dots,\,\dots)$</p></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>120 de 400 votan sí. Confianza del 95 %:</p><div class="formula">$$ \hat p=\frac{120}{400}=0{,}3\qquad\hat q=0{,}7 $$</div><p>$P(Z\le z_{\alpha/2})=0{,}975$: $\;z_{\alpha/2}=1{,}96$</p><div class="formula">$$ E=1{,}96\sqrt{\frac{0{,}3\cdot0{,}7}{400}}\approx0{,}0449 $$</div><div class="formula">$$ p\in(0{,}2551;\;0{,}3449) $$</div></div></div>
   <div class="ppau" data-a="4" data-s="Calcular el intervalo"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Tamaño mínimo de la muestra</h3>
-  <div class="dos-col"><div class="recuadro def"><span class="tit">Tamaño mínimo</span><div class="formula">$$ n\ge\frac{z_{\alpha/2}^2\;\hat p\,\hat q}{E^2} $$</div><p>Sin estimación previa: $\hat p=\hat q=0{,}5$, el caso más desfavorable.</p><p>Se redondea siempre hacia arriba.</p><p>$z_{\alpha/2}$ se justifica igual: $\,P(Z\le z_{\alpha/2})=1-\alpha/2$</p></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Error máximo del 3 %, confianza del 95 % y sin estimación previa:</p><div class="formula">$$ n\ge\frac{1{,}96^2\cdot0{,}5\cdot0{,}5}{0{,}03^2}\approx1067{,}1 $$</div><p>Hacen falta 1068 personas.</p></div></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Tamaño mínimo</span><div class="formula">$$ n\ge\frac{z_{\alpha/2}^2\;\hat p\,\hat q}{E^2} $$</div><p>Sin estimación previa: $\hat p=\hat q=0{,}5$, el caso más desfavorable.</p><p>Se redondea siempre hacia arriba. Si sale exacto, ese $n$ vale para un error «como máximo de $E$»; para uno «menor que $E$», el siguiente.</p><p>$z_{\alpha/2}$ se justifica igual: $\,P(Z\le z_{\alpha/2})=1-\alpha/2$</p></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Error máximo del 3 %, confianza del 95 % y sin estimación previa:</p><div class="formula">$$ n\ge\frac{1{,}96^2\cdot0{,}5\cdot0{,}5}{0{,}03^2}\approx1067{,}1 $$</div><p>Hacen falta 1068 personas.</p></div></div>
   <div class="ppau" data-a="4" data-s="Tamaño mínimo de la muestra"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">

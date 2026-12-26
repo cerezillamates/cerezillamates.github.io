@@ -15,6 +15,11 @@
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url("fuentes/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url("fuentes/atkinson-hyperlegible-next-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Caveat";src:url("fuentes/caveat.woff2") format("woff2");font-weight:400 700;font-display:swap}
+/* griegas, ∞, ∄, ∅ y € con el mismo grosor que la letra de mano (Caveat no las tiene y salían en negrita de otra letra) */
+@font-face{font-family:"Signos";src:url("../katex/fonts/KaTeX_Math-BoldItalic.woff2") format("woff2");font-weight:100 900;unicode-range:U+0391-03F5;size-adjust:82%;font-display:swap}
+@font-face{font-family:"Signos";src:url("../katex/fonts/KaTeX_Main-Regular.woff2") format("woff2");font-weight:100 900;unicode-range:U+2205,U+221E;font-display:swap}
+@font-face{font-family:"Signos";src:url("../katex/fonts/KaTeX_AMS-Regular.woff2") format("woff2");font-weight:100 900;unicode-range:U+2204;size-adjust:88%;font-display:swap}
+@font-face{font-family:"Signos";src:url("fuentes/kalam-latin-400-normal.woff2") format("woff2");font-weight:100 900;unicode-range:U+20AC;size-adjust:85%;font-display:swap}
 /* Cifras sin cero barrado (el cero barrado de Atkinson se confunde con ∅ en matemáticas) */
 @font-face{font-family:"Cifras";src:url("fuentes/cifras-400.woff2") format("woff2");font-weight:400 500;unicode-range:U+0030-0039;font-display:swap}
 @font-face{font-family:"Cifras";src:url("fuentes/cifras-700.woff2") format("woff2");font-weight:600 900;unicode-range:U+0030-0039;font-display:swap}
@@ -640,10 +645,10 @@ details.sol>.dentro.mano .formula{background:transparent;border-color:transparen
 .lab svg.graf{touch-action:pan-y}
 /* Letra a mano: el «1» con gancho (de Caveat) y, si Kalam no tiene un signo, KaTeX_Main antes que la fuente del sistema */
 @font-face{font-family:"ManoUno";src:url("fuentes/caveat.woff2") format("woff2");unicode-range:U+0031;size-adjust:128%;font-display:swap}
-.mano{font-family:"ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
+.mano{font-family:"Signos","ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
 .mano .katex .mathnormal,.mano .katex .mord,.mano .katex .mbin,.mano .katex .mpunct,
 .mano .katex .mopen,.mano .katex .mclose,.mano .katex .mop,.mano .katex .mathrm,.mano .katex .text,.mano .katex .textrm{
-  font-family:"ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
+  font-family:"Signos","ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
 .mano .graf .etq,.mano .graf .marca-eje,.hoja-mesa .graf .etq,.hoja-mesa .graf .marca-eje{font-family:"ManoUno","Kalam",cursive}
 /* La integral y los paréntesis grandes conservan sus fuentes de KaTeX */
 .mano .katex .mop.op-symbol.small-op{font-family:KaTeX_Size1}
@@ -1549,10 +1554,10 @@ body.por-pantallas #teoria>.tarjeta-tipo>h3,body.por-pantallas #teoria>.tarjeta-
 body.por-pantallas #teoria>.tarjeta-tipo .recuadro,body.por-pantallas #teoria>.tarjeta-tipo .dt,body.por-pantallas #teoria>.tarjeta-tipo .dfl>span{box-shadow:0 1px 3px rgba(0,0,0,.06)}
 
 /* en las fichas, todo escrito a mano (como si lo hubieran escrito ellos); los ejercicios de la PAU, detrás, con letra de imprenta */
-body.por-pantallas #teoria>.tarjeta-tipo{font-family:"ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
-body.por-pantallas #teoria>.tarjeta-tipo :is(h3,h4,h5,p,li,b,strong,em,summary,td,th,dt,dd,figcaption,.tit,.formula,.cm-raiz,.cm-hijo,.drot,.gira,.dej,.tarjeta-grupo):not(.katex *):not(.dorso *):not(.voltea){font-family:"ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
+body.por-pantallas #teoria>.tarjeta-tipo{font-family:"Signos","ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
+body.por-pantallas #teoria>.tarjeta-tipo :is(h3,h4,h5,p,li,b,strong,em,summary,td,th,dt,dd,figcaption,.tit,.formula,.cm-raiz,.cm-hijo,.drot,.gira,.dej,.tarjeta-grupo):not(.katex *):not(.dorso *):not(.voltea){font-family:"Signos","ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive}
 body.por-pantallas #teoria>.tarjeta-tipo :is(h3,h4,b,strong,.tit,summary):not(.katex *):not(.dorso *){font-weight:700}
-body.por-pantallas #teoria>.tarjeta-tipo .katex :is(.mathnormal,.mord,.mbin,.mpunct,.mopen,.mclose,.mop,.mathrm,.text,.textrm):not(.dorso *){font-family:"ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive;font-style:normal}
+body.por-pantallas #teoria>.tarjeta-tipo .katex :is(.mathnormal,.mord,.mbin,.mpunct,.mopen,.mclose,.mop,.mathrm,.text,.textrm):not(.dorso *){font-family:"Signos","ManoUno","Kalam",KaTeX_Main,"Segoe Print",cursive;font-style:normal}
 body.por-pantallas #teoria>.tarjeta-tipo .katex .mop.op-symbol.small-op:not(.dorso *){font-family:KaTeX_Size1}
 body.por-pantallas #teoria>.tarjeta-tipo .katex .mop.op-symbol.large-op:not(.dorso *){font-family:KaTeX_Size2}
 body.por-pantallas #teoria>.tarjeta-tipo .katex .frac-line{border-bottom-width:1.3px!important}

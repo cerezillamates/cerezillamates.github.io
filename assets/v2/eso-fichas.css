@@ -63,7 +63,7 @@ table.t{border-collapse:collapse;margin:.3em 0;font-size:1em}table.t th,table.t 
 .tc-rollo .tc-formula>.katex-display{width:fit-content}
 /* la prima de P′, f′(x) y los minutos, separada de lo que lleva delante */
 @font-face{font-family:"Prima";src:url(prima.woff2) format("woff2");unicode-range:U+2032}
-body.tc.tc,body.btt.btt{--boli:"Prima","Caveat","Kalam",KaTeX_Main,"Segoe Print",cursive}
+body.tc.tc,body.btt.btt{--boli:"Prima","Signos","Caveat","Kalam",KaTeX_Main,"Segoe Print",cursive}
 /* la letra inclinada que acaba justo en el borde no se corta */
 .marco .tc-ficha>.m-flujo{margin-right:-10px;padding-right:10px}@media (max-width:820px){.marco .tc-ficha>.m-flujo{margin-right:-6px;padding-right:6px}}
 /* los nombres de las figuras, con borde blanco: ninguna línea los tapa */
