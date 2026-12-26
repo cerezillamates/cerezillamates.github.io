@@ -21,7 +21,7 @@
 <meta property="og:description" content="Probabilidad condicionada e independencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226b1">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226b4">
 <link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226b2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
@@ -31,7 +31,7 @@
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261226a7" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b3">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b4">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -70,7 +70,7 @@
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>¿Independientes? ¿Incompatibles?</h3>
-  <div class="dos-col"><div class="recuadro def"><span class="tit">Independientes</span><div class="formula">$$ P(A\cap B)=P(A)\cdot P(B)\iff P(A\,|\,B)=P(A) $$</div><figure class="dpb hoja-graf cj"><svg viewBox="0 0 290 150" role="img" aria-label="Cuadrado partido por A y por B: B ocupa la misma parte dentro que fuera de A"><rect class="s1" x="180" y="84" width="100" height="60"/><rect class="s2" x="30" y="84" width="150" height="60"/><rect class="l" x="30" y="24" width="250" height="120"/><line class="l" x1="180" y1="24" x2="180" y2="144"/><line class="l" x1="30" y1="84" x2="280" y2="84"/><text x="105" y="17" text-anchor="middle" class="g">A</text><g class="ra"><text x="230" y="17" text-anchor="middle" class="g">A</text><line class="l m" x1="223" y1="1" x2="237" y2="1"/></g><text x="14" y="120" text-anchor="middle" class="g">B</text></svg><figcaption>$B$ ocupa la misma parte dentro y fuera de $A$</figcaption></figure><p>También lo son $\bar A$ y $\bar B$.</p></div><div class="recuadro def"><span class="tit">Incompatibles</span><div class="formula">$$ A\cap B=\emptyset\iff P(A\cap B)=0 $$</div><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 150" role="img" aria-label="Dos conjuntos separados"><path class="l f" d="M6,6 H294 V144 H6 Z"/><circle class="s1" cx="90" cy="78" r="48"/><circle class="s1" cx="210" cy="78" r="48"/><circle class="l" cx="90" cy="78" r="48"/><circle class="l" cx="210" cy="78" r="48"/><text x="90" y="85" text-anchor="middle" class="g">A</text><text x="210" y="85" text-anchor="middle" class="g">B</text></svg><figcaption>No ocurren a la vez</figcaption></figure><p>Si $P(A),P(B)>0$, no son independientes.</p></div></div><p class="nota">Concluye: $0{,}12\ne0{,}3\cdot0{,}5\iff A$ y $B$ no son independientes.</p>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Independientes</span><div class="formula">$$ P(A\cap B)=P(A)\cdot P(B) $$</div><p>Si $P(B)&gt;0$, es lo mismo que $P(A\,|\,B)=P(A)$.</p><figure class="dpb hoja-graf cj"><svg viewBox="0 0 290 150" role="img" aria-label="Cuadrado partido por A y por B: B ocupa la misma parte dentro que fuera de A"><rect class="s1" x="180" y="84" width="100" height="60"/><rect class="s2" x="30" y="84" width="150" height="60"/><rect class="l" x="30" y="24" width="250" height="120"/><line class="l" x1="180" y1="24" x2="180" y2="144"/><line class="l" x1="30" y1="84" x2="280" y2="84"/><text x="105" y="17" text-anchor="middle" class="g">A</text><g class="ra"><text x="230" y="17" text-anchor="middle" class="g">A</text><line class="l m" x1="223" y1="1" x2="237" y2="1"/></g><text x="14" y="120" text-anchor="middle" class="g">B</text></svg><figcaption>$B$ ocupa lo mismo dentro y fuera de $A$</figcaption></figure><p>También lo son $\bar A$ y $\bar B$, y $A$ y $\bar B$.</p></div><div class="recuadro def"><span class="tit">Incompatibles</span><div class="formula">$$ A\cap B=\emptyset\;\Rightarrow\;P(A\cap B)=0 $$</div><p>Si $P(A\cap B)\ne0$, no son incompatibles.</p><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 150" role="img" aria-label="Dos conjuntos separados"><path class="l f" d="M6,6 H294 V144 H6 Z"/><circle class="s1" cx="90" cy="78" r="48"/><circle class="s1" cx="210" cy="78" r="48"/><circle class="l" cx="90" cy="78" r="48"/><circle class="l" cx="210" cy="78" r="48"/><text x="90" y="85" text-anchor="middle" class="g">A</text><text x="210" y="85" text-anchor="middle" class="g">B</text></svg><figcaption>No ocurren a la vez</figcaption></figure><p>Con $P(A)&gt;0$ y $P(B)&gt;0$, dos incompatibles no son independientes.</p></div></div><p class="nota">Concluye: $0{,}12\ne0{,}3\cdot0{,}5\iff A$ y $B$ no son independientes.</p>
   <div class="ppau" data-a="3" data-s="¿Independientes? ¿Incompatibles?"></div>
 </div>
 </section>

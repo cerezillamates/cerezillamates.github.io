@@ -21,7 +21,7 @@
 <meta property="og:description" content="Probabilidad total y teorema de Bayes para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226b1">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226b4">
 <link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226b2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
@@ -31,7 +31,7 @@
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261226a7" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b3">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b4">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -60,7 +60,7 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Total y Bayes: el básico</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Primeras ramas: el reparto $A_1,A_2,\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Segundas ramas: la característica $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Las ramas de cada nudo suman $1$</div></div></div><div class="dos-col"><div><div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ P(B)=P(A_1)\,P(B\,|\,A_1)+P(A_2)\,P(B\,|\,A_2)+\dots $$</div><p>Suma de los caminos que acaban en $B$.</p></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\,P(B\,|\,A_i)}{P(B)} $$</div><p>Sabiendo que ha pasado $B$: su camino entre el total.</p></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Dos fábricas; $B$ es «defectuosa».</p><div class="arbol" data-arbol='[["A₁", "0{,}6", [["B", "0{,}02"], ["B’", "0{,}98"]]], ["A₂", "0{,}4", [["B", "0{,}05"], ["B’", "0{,}95"]]]]'></div><div class="formula">$$ P(B)=0{,}6\cdot0{,}02+0{,}4\cdot0{,}05=0{,}032 $$</div><div class="formula">$$ P(A_1\,|\,B)=\frac{0{,}6\cdot0{,}02}{0{,}032}=0{,}375 $$</div></div></div>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Primeras ramas: el reparto $A_1,A_2,\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Segundas ramas: la característica $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Las ramas de cada nudo suman $1$</div></div></div><div class="dos-col"><div><div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ P(B)=P(A_1)\,P(B\,|\,A_1)+P(A_2)\,P(B\,|\,A_2)+\dots $$</div><p>$A_1,A_2,\dots$ no ocurren a la vez y entre todos cubren $E$. Se suman los caminos que acaban en $B$.</p></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\,P(B\,|\,A_i)}{P(B)} $$</div><p>Sabiendo que ha pasado $B$: su camino entre el total.</p><p>De $A_1$ o de $A_3$: se suman. No de $A_1$: $1-P(A_1\,|\,B)$.</p></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Dos fábricas; $B$ es «defectuosa».</p><div class="arbol" data-arbol='[["A₁", "0{,}6", [["B", "0{,}02"], ["B’", "0{,}98"]]], ["A₂", "0{,}4", [["B", "0{,}05"], ["B’", "0{,}95"]]]]'></div><div class="formula">$$ P(B)=0{,}6\cdot0{,}02+0{,}4\cdot0{,}05=0{,}032 $$</div><div class="formula">$$ P(A_1\,|\,B)=\frac{0{,}6\cdot0{,}02}{0{,}032}=0{,}375 $$</div></div></div>
   <div class="ppau" data-a="6" data-s="Total y Bayes: el básico"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">

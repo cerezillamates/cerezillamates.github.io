@@ -1,6 +1,11 @@
 /* Pizarra de clase (pizarra-clase.js la carga sola). Sirve igual en 2.º y 3.º ESO, en Funciones y en Bachillerato. */
 @font-face{font-family:"Caveat";src:url("fuentes/caveat.woff2") format("woff2");font-weight:400 700;font-display:swap}
-.pzc{--ink:#12151c;--muted:#5a6270;--line:#e1e4ea;--suave:#f5f6f8;--ind:#1c3dc2;--ind-bg:#edf1fd;--boli:#1f3aa8;--f-d:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--f-m:"Caveat","Segoe Print",cursive}
+/* griegas, ∞, ∄, ∅ y € con el mismo grosor que la letra de mano (Caveat no las tiene y salían en negrita de otra letra) */
+@font-face{font-family:"Signos";src:url("../katex/fonts/KaTeX_Math-BoldItalic.woff2") format("woff2");font-weight:100 900;unicode-range:U+0391-03F5;size-adjust:82%;font-display:swap}
+@font-face{font-family:"Signos";src:url("../katex/fonts/KaTeX_Main-Regular.woff2") format("woff2");font-weight:100 900;unicode-range:U+2205,U+221E;font-display:swap}
+@font-face{font-family:"Signos";src:url("../katex/fonts/KaTeX_AMS-Regular.woff2") format("woff2");font-weight:100 900;unicode-range:U+2204;size-adjust:88%;font-display:swap}
+@font-face{font-family:"Signos";src:url("fuentes/kalam-latin-400-normal.woff2") format("woff2");font-weight:100 900;unicode-range:U+20AC;size-adjust:85%;font-display:swap}
+.pzc{--ink:#12151c;--muted:#5a6270;--line:#e1e4ea;--suave:#f5f6f8;--ind:#1c3dc2;--ind-bg:#edf1fd;--boli:#1f3aa8;--f-d:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--f-m:"Signos","Caveat","Segoe Print",cursive}
 html.con-pzc,html.con-pzc body{overflow:hidden}
 .pzc{position:fixed;inset:0;z-index:60;background:#fff;color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .pzc[hidden],.pzc [hidden]{display:none!important}
@@ -55,7 +60,7 @@ html.con-pzc,html.con-pzc body{overflow:hidden}
 .pzc-res .pzc-pasos p{margin:0 0 .2em}
 .pzc-res .pzc-pasos .katex{font-size:1em;white-space:nowrap}
 .pzc-res .pzc-pasos .katex-display{margin:.12em 0;text-align:left}.pzc-res .pzc-pasos .katex-display>.katex{text-align:left;font-size:1em}
-.pzc-res .pzc-pasos .katex .mord,.pzc-res .pzc-pasos .katex .mrel,.pzc-res .pzc-pasos .katex .mpunct{font-family:"Caveat","KaTeX_Main",cursive}
+.pzc-res .pzc-pasos .katex .mord,.pzc-res .pzc-pasos .katex .mrel,.pzc-res .pzc-pasos .katex .mpunct{font-family:"Signos","Caveat","KaTeX_Main",cursive}.pzc-res .pzc-pasos .katex .mord.mathbb{font-family:KaTeX_AMS;font-weight:400}.pzc-res .pzc-pasos .katex .mrel .rlap>.inner{left:-.15em}
 .pzc-res .pzc-pasos .katex .mord.mathnormal{font-family:"Caveat","KaTeX_Math",cursive;font-style:italic}
 .pzc-res .pzc-pasos table{border-collapse:collapse;font-size:.8em;margin:.2em 0}.pzc-res .pzc-pasos th,.pzc-res .pzc-pasos td{border:1.5px solid currentColor;background:none;color:inherit;padding:.1em .5em;font-family:inherit;text-align:center}
 @media (max-width:700px){.pzc .pb.paso-b{min-width:0}}
@@ -70,7 +75,7 @@ html.con-pzc,html.con-pzc body{overflow:hidden}
   .pzc{display:none!important}
   html.con-pzc,html.con-pzc body{overflow:visible!important;height:auto!important;background:#fff!important}
   html.con-pzc body>*{display:none!important}
-  html.con-pzc body>.pzc-impr{display:block!important;--boli:#1f3aa8;--f-m:"Caveat",cursive;color:#12151c;font-size:12pt;line-height:1.4}
+  html.con-pzc body>.pzc-impr{display:block!important;--boli:#1f3aa8;--f-m:"Signos","Caveat",cursive;color:#12151c;font-size:12pt;line-height:1.4}
   .pzc-impr h1{font-size:12pt;margin:0 0 6pt;color:#5a6270}.pzc-impr .pzc-res{font-size:13pt;border-top:1px solid #ccc;margin-top:8pt;padding-top:8pt}
   .pzc-impr li,.pzc-impr table,.pzc-impr svg{break-inside:avoid}.pzc-impr svg{max-height:7cm!important}.pzc-impr .pzc-enun{font-size:12pt}
   .pzc-impr *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
