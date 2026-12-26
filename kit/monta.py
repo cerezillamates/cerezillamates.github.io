@@ -1,7 +1,7 @@
 """monta.py: crea index/bateria de cada tema, la página del curso, la portada y el sitemap"""
 import json,re,os,sys
 R="/home/claude/cerezillamates.github.io/"; os.chdir(R)
-V="20261226a4"
+V="20261226a6"
 from temas import CURSOS
 T1=open("3eso/polinomios/index.html").read(); T2=open("3eso/sucesiones/bateria.html").read()
 def tema(c,C,i,t):
