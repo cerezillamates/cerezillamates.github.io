@@ -100,6 +100,8 @@ body.marco .titulo-volteo,body.marco #teoria>.tarjeta-tipo>h3,body.marco #select
 body.marco .volteo{display:block;perspective:none}body.marco .volteo>.cara{transform:none!important;backface-visibility:visible;max-height:none!important;overflow:visible!important}
 body.marco .volteo:not(.vuelta)>.dorso,body.marco .volteo.vuelta>.frente{display:none}
 @media (min-width:900px){body.marco .tarjeta-tipo .dos-col:not(.m-parte){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}}
+/* una tabla larga al lado de un recuadro */
+@media (min-width:900px){body.marco .tarjeta-tipo .dos-col.larga:not(.m-parte){grid-template-columns:minmax(0,9fr) minmax(0,5fr)}}
 body.marco .tpau-cabsub,body.marco .tpau-enus-t small{display:none}
 body.marco .tpau-sub{border:0;padding:0;margin:0}
 body.marco .tpau-enus{columns:auto;margin:0;padding:0}
@@ -246,7 +248,7 @@ body.marco #teoria .formula:not(.dorso *){padding-right:.22em}
 body.marco #teoria .katex .mtable>.col-align-c:first-child{padding-left:.1em}body.marco #teoria .katex .mtable>.col-align-c:last-child{padding-right:.16em}
 /* fórmulas cortas, una al lado de otra */
 body.marco #teoria .en-fila{display:flex;flex-wrap:wrap;gap:0 2.6em}
-body.marco #teoria .en-fila .formula{margin:.1em 0;padding:0}
+body.marco #teoria .en-fila .formula{margin:.1em 0;padding:0 .25em 0 0}
 /* las gráficas pequeñas ocupan el ancho de su columna: se leen desde el fondo de la clase */
 body.marco #teoria .frente .pl svg.plot text{font-size:15.5px}
 body.marco #teoria .frente .pl svg.plot text[font-size="10"]{font-size:13.5px}
