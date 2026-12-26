@@ -22,16 +22,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225c8">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a6">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
 <script src="../../assets/v2/mates.js?v=20261226a5" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261226a4" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261226a6" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a6">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -66,17 +66,17 @@
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Media y desviación típica</h3>
-  <div class="recuadro def"><span class="tit">Parámetros</span><div class="formula">$$ \mu=E(X)=n\,p\qquad\sigma=\sqrt{n\,p\,q} $$</div><p>Número esperado de éxitos $=\mu$. Si la incógnita es $n$: $n\,p\ge$ valor pedido $\iff n\ge\dots$</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Parámetros</span><div class="formula">$$ \mu=E(X)=n\,p\qquad\sigma=\sqrt{n\,p\,q} $$</div><p>Número esperado de éxitos: $\mu$.</p><p>Si la incógnita es $n$: $n\,p\ge$ valor pedido.</p></div><div class="recuadro def"><span class="tit">Ejemplo: test al azar</span><p>100 preguntas con 5 opciones: $p=0{,}2$</p><div class="formula">$$ \mu=100\cdot0{,}2=20\text{ aciertos} $$</div><div class="formula">$$ \sigma=\sqrt{100\cdot0{,}2\cdot0{,}8}=\sqrt{16}=4 $$</div><p>Para esperar 30: $0{,}2n\ge30\iff n\ge150$</p></div></div>
   <div class="ppau" data-a="7" data-s="Media y desviación típica"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Con probabilidad condicionada</h3>
-  <div class="recuadro def"><span class="tit">Condicionada con $X$</span><div class="formula">$$ P(X=4\,|\,X\ge2)=\frac{P(X=4\,\cap\,X\ge2)}{P(X\ge2)}=\frac{P(X=4)}{P(X\ge2)} $$</div><p>La intersección: los valores que cumplen las dos condiciones.</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Condicionada con $X$</span><div class="formula">$$ P(X=4\,|\,X\ge2)=\frac{P(X=4\,\cap\,X\ge2)}{P(X\ge2)}=\frac{P(X=4)}{P(X\ge2)} $$</div><p>La intersección: los valores que cumplen las dos condiciones.</p></div><div class="recuadro def"><span class="tit">Ejemplo: $X\sim B(5;\,0{,}5)$</span><figure class="dpb hoja-graf"><svg viewBox="0 0 300 46" role="img" aria-label="Valores del 0 al 5: del 2 al 5 los que cumplen la condición, y el 4"><rect class="s0 l1" x="1" y="6" width="48" height="34"/><text x="25" y="29" text-anchor="middle">0</text><rect class="s0 l1" x="51" y="6" width="48" height="34"/><text x="75" y="29" text-anchor="middle">1</text><rect class="s1 l1" x="101" y="6" width="48" height="34"/><text x="125" y="29" text-anchor="middle">2</text><rect class="s1 l1" x="151" y="6" width="48" height="34"/><text x="175" y="29" text-anchor="middle">3</text><rect class="s2 l1" x="201" y="6" width="48" height="34"/><text x="225" y="29" text-anchor="middle" class="b">4</text><rect class="s1 l1" x="251" y="6" width="48" height="34"/><text x="275" y="29" text-anchor="middle">5</text></svg><figcaption>La condición, del 2 al 5; dentro, el 4</figcaption></figure><div class="formula">$$ P(X=4)=\binom54\,0{,}5^5=0{,}15625 $$</div><div class="formula">$$ P(X\ge2)=1-6\cdot0{,}5^5=0{,}8125 $$</div><div class="formula">$$ P(X=4\,|\,X\ge2)=\frac{0{,}15625}{0{,}8125}\approx0{,}1923 $$</div></div></div>
   <div class="ppau" data-a="7" data-s="Con probabilidad condicionada"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Dentro de un problema más largo</h3>
-  <div class="recuadro def"><span class="tit">Primero $p$</span><p>$p$ sale de otro apartado: una condicionada, la probabilidad total, una tabla o la normal. Después $X\sim B(n;\,p)$.</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Primero $p$</span><p>$p$ sale de otro apartado: una condicionada, la probabilidad total, una tabla o la normal.</p><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Calculo $p$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$X\sim B(n;\,p)$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Lo que piden</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo: cajas de 10 piezas</span><p>Del árbol: $P(\text{defectuosa})=0{,}032$</p><div class="formula">$$ X\sim B(10;\,0{,}032) $$</div><div class="formula">$$ P(X=0)=0{,}968^{10}\approx0{,}7224 $$</div><div class="formula">$$ P(X\ge1)\approx1-0{,}7224=0{,}2776 $$</div></div></div>
   <div class="ppau" data-a="7" data-s="Dentro de un problema más largo"></div>
 </div>
 </section>

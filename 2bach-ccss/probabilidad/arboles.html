@@ -22,16 +22,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225c8">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a6">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
 <script src="../../assets/v2/mates.js?v=20261226a5" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261226a4" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261226a6" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a6">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -60,13 +60,12 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span><span id="tipo-3"></span>
   <h3>Extracciones: sin o con reemplazamiento</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Las ramas de cada nudo suman $1$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Un camino: $\times$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Varios caminos: $+$</div></div></div>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Sin reemplazamiento</span><p>Urna con 5 M y 3 H:</p><div class="formula">$$ P(MMM)=\frac58\cdot\frac47\cdot\frac36 $$</div><p>Cada vez, una menos arriba y abajo.</p></div><div class="recuadro def"><span class="tit">Con reemplazamiento</span><p>La urna no cambia: extracciones independientes.</p><div class="formula">$$ P(MMM)=\Big(\frac58\Big)^3 $$</div></div></div><p class="nota">Varios órdenes: $P(\text{2 M y 1 H})=3\cdot\frac58\cdot\frac47\cdot\frac36$ (MMH, MHM, HMM).</p>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Las ramas de cada nudo suman $1$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Un camino: $\times$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Varios caminos: $+$</div></div></div><div class="dos-col"><div class="recuadro def"><span class="tit">Sin reemplazamiento</span><p>Urna con 5 M y 3 H. Cada vez, una menos arriba y abajo.</p><div class="arbol" data-arbol='[["M", "5/8", [["M", "4/7"], ["H", "3/7"]]], ["H", "3/8", [["M", "5/7"], ["H", "2/7"]]]]'></div><div class="formula">$$ P(\text{una y una})=\tfrac58\cdot\tfrac37+\tfrac38\cdot\tfrac57=\tfrac{30}{56} $$</div></div><div><div class="recuadro def"><span class="tit">Con reemplazamiento</span><p>La urna no cambia: extracciones independientes.</p><div class="formula">$$ P(MMM)=\Big(\frac58\Big)^3 $$</div></div><div class="recuadro def"><span class="tit">Tres extracciones</span><div class="formula">$$ P(MMM)=\frac58\cdot\frac47\cdot\frac36 $$</div><div class="formula">$$ P(\text{2 M y 1 H})=3\cdot\frac58\cdot\frac47\cdot\frac36 $$</div><p>Tres órdenes: MMH, MHM, HMM.</p></div></div></div>
   <div class="ppau" data-a="5" data-s="Sin reemplazamiento"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Independientes: al menos uno</h3>
-  <div class="recuadro def"><span class="tit">Sucesos independientes</span><div class="formula">$$ P(A\cap B\cap C)=P(A)\cdot P(B)\cdot P(C) $$</div><div class="formula">$$ P(\text{al menos uno})=1-P(\bar A)\cdot P(\bar B)\cdot P(\bar C) $$</div></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Sucesos independientes</span><div class="formula">$$ P(A\cap B\cap C)=P(A)\cdot P(B)\cdot P(C) $$</div><div class="formula">$$ P(\text{al menos uno})=1-P(\bar A)\cdot P(\bar B)\cdot P(\bar C) $$</div></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Tres alarmas funcionan con probabilidades $0{,}9$, $0{,}8$ y $0{,}7$. ¿Y que funcione alguna?</p><div class="formula">$$ P(\text{ninguna})=0{,}1\cdot0{,}2\cdot0{,}3=0{,}006 $$</div><div class="formula">$$ P(\text{alguna})=1-0{,}006=0{,}994 $$</div></div></div>
   <div class="ppau" data-a="5" data-s="Independientes: al menos uno"></div>
 </div>
 </section>
