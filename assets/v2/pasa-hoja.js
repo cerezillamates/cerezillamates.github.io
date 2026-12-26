@@ -84,9 +84,10 @@ window.reparteHojas = function(f){
     for(j = 0; j < 4 && w > h + 1; j++){ s *= Math.max(.7, h / w * .99); x.style.fontSize = s + "px"; w = Math.max(t ? x.getBoundingClientRect().width : 0, x.scrollWidth); } });
   var y0 = f.getBoundingClientRect().top;
   function caja(x){ var r = x.getBoundingClientRect(); return {a: r.top - y0, b: r.bottom - y0, h: r.height}; }
-  var ENTERO = "p,li,.m-renglones,.bt-op,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.tc-lab,.katex-display,.tc-reg,.tc-seguidas", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.tpau-enu-cab,.cm-raiz,.tpau-mas-t,.tpau-mas-ay";
+  var ENTERO = "p,li,.m-renglones,.bt-op,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.tc-lab,.katex-display,.tc-reg,.tc-seguidas,details.plegado[open]", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.tpau-enu-cab,.cm-raiz,.drot,.tpau-mas-t,.tpau-mas-ay";
+  function nada(x){ return x.tagName === "STYLE" || /^(SPAN|A)$/.test(x.tagName) && !x.textContent.trim(); }   /* anclas vacías entre el rótulo y lo suyo */
   function salta(x, a){ /* x pasa a la hoja siguiente, con el rótulo que lleve justo encima, si caben juntos */
-    var b0 = caja(x).b, h0 = b0 - a; for(;;){ var p = x.previousElementSibling, q = x.parentNode;
+    var b0 = caja(x).b, h0 = b0 - a; for(;;){ var p = x.previousElementSibling, q = x.parentNode; while(p && nada(p)) p = p.previousElementSibling;
       if(p){ if(!(p.matches(TITULO) || p.tagName === "P" && /:\s*$/.test(p.textContent)) || Math.floor((caja(p).a + 1) / H) !== Math.floor((a + 1) / H) || caja(p).a % H <= 2 || h0 <= H && b0 - caja(p).a > H) break; x = p; a = caja(p).a; }
       else { if(q === f || !q.parentNode || caja(q).a % H <= 2 || a - caja(q).a > H * .12 || Math.floor((caja(q).a + 1) / H) !== Math.floor((a + 1) / H) || /grid|flex/.test(getComputedStyle(q.parentNode).display) || x.closest("table") || q.closest("svg")) break; x = q; a = caja(q).a; } }
     var fin = (Math.floor((a + 1) / H) + 1) * H, e = document.createElement(x.tagName === "LI" ? "li" : x.tagName === "TR" ? "tr" : "div"); e.className = "m-salto"; e.setAttribute("aria-hidden", "true"); e.style.height = Math.max(0, fin - a) + "px";
@@ -102,7 +103,7 @@ window.reparteHojas = function(f){
   function mira(x, hondo){ if(x.nodeType !== 1 || x.classList.contains("m-salto")) return; var c = caja(x); if(!c.h && !x.children.length) return;
     if(x.matches("article") && !x.closest(".tc-cuatro") && c.a % H > 2){ salta(x, c.a); c = caja(x); }
     /* un rótulo no se queda solo al final de la hoja */
-    var y = x.matches(TITULO) && x.nextElementSibling; if(y && !y.classList.contains("m-salto") && c.a % H > 2 && Math.floor((caja(y).a + 1) / H) > Math.floor((c.a + 1) / H)){ salta(x, c.a); return; }
+    var y = x.matches(TITULO) && x.nextElementSibling; while(y && nada(y)) y = y.nextElementSibling; if(y && !y.classList.contains("m-salto") && c.a % H > 2 && Math.floor((caja(y).a + 1) / H) > Math.floor((c.a + 1) / H)){ salta(x, c.a); return; }
     if(Math.floor((c.a + 1) / H) === Math.floor((c.b - 1.5) / H)) return;
     var pos = getComputedStyle(x), junto = /grid|flex/.test(pos.display); if(pos.position === "absolute" || pos.position === "fixed" || pos.display === "none") return;
     if(x.matches(".tpau-enus,.cuatro-cols,.tpau-cartas") && junto){ filas(x); return; }
@@ -120,6 +121,7 @@ window.reparteHojas = function(f){
   todos(".katex-display,.formula,.tabla-ancha,table,pre", function(x){ x.classList.toggle("m-ancha", x.scrollWidth > x.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(x).overflowX)); });
   var u = 0; [].forEach.call(f.children, function(x){ u = Math.max(u, caja(x).b); });
   R.n = Math.max(1, Math.ceil((u - 6) / H));
+  R.fin = (u - (R.n - 1) * H) / H;   /* cuánto ocupa la última hoja */
   var fin = document.createElement("div"); fin.className = "m-salto"; fin.style.height = Math.max(0, R.n * H - u) + "px"; f.appendChild(fin);
   giros.forEach(function(x){ x[0].currentTime = x[1] || 0; });
   return R;
@@ -128,7 +130,11 @@ window.reparteHojas = function(f){
 /* una ficha corta se escribe con la letra más grande que quepa en su hoja */
 window.creceHoja = function(f){
   f.style.removeProperty("--letra"); var R = reparteHojas(f), k, L = [1.5, 1.4, 1.3, 1.2, 1.1], c0;
-  if(R.n > 1 || !f.clientHeight) return R;
+  if(!f.clientHeight) return R;
+  /* si a la última hoja solo pasan un par de renglones, la letra baja un poco para no gastar otra hoja */
+  if(R.n > 1){ if(innerWidth < 821 || R.fin > .3) return R; var n = R.n;
+    for(k = 0; k < 3; k++){ f.style.setProperty("--letra", [.96, .92, .88][k]); R = reparteHojas(f); if(R.n < n) return R; }
+    f.style.removeProperty("--letra"); return reparteHojas(f); }
   /* en el móvil la letra solo crece si no parte más operaciones que antes */
   function partidas(){ return [].filter.call(f.querySelectorAll(".katex-html"), function(x){ var b = x.querySelectorAll(":scope>.base"), n = b.length; if(n < 2) return false; var p = b[0].getBoundingClientRect(), u = b[n - 1].getBoundingClientRect(); return u.left < p.left + 2 || u.top > p.bottom - 2; }).length; }
   c0 = partidas();

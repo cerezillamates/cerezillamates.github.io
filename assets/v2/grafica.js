@@ -13,7 +13,9 @@ const fmt = (v, d=2) => {                 // número con coma decimal y sin cero
 
 /* ---------- Lienzo ---------- */
 function Graf(svg, o){
-  const real = Math.round(svg.getBoundingClientRect().width) || 640;
+  /* en la pizarra, los números de los ejes de un laboratorio crecen con la letra de la hoja */
+  const lab = innerWidth > 820 && svg.closest(".m-flujo .lab"), crece = lab ? Math.max(1, Math.min(2, parseFloat(getComputedStyle(lab).fontSize)/15)) : 1;
+  const real = Math.round(svg.getBoundingClientRect().width / crece) || 640;
   const W = o.ancho || Math.max(300, Math.min(900, real)), H = Math.round((o.alto || 380) * Math.min(1.1, Math.max(0.8, W/640))), m = o.margen || {i:44, d:16, a:16, b:34};
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.classList.add("graf");
@@ -172,7 +174,7 @@ function labLupa(el){
     if(!en){
       const izq = x < a, y = izq ? c.fI(x) : c.fD(x), m = izq ? c.dI(x) : c.dD(x);
       tg(x, y, m, "tangente"); g.punto(x, y);
-      g.texto(c.x[0], c.y[1], `m = ${isFinite(m)?fmt(m,2):"+∞"}`, "etq mano", "start", 8, 22);
+      g.texto(c.x[1], c.y[0], `m = ${isFinite(m)?fmt(m,2):"+∞"}`, "etq mano", "end", -6, -10);
       g.pinta();
       L.lectura.innerHTML = tx(`$m=f'(${n(x)})=${n(m)}$. `) + "Pasa el punto de un trozo al otro y mira qué hace la tangente." + ` <span class="tenue">(${tx(c.nota)})</span>`;
     } else {
@@ -296,7 +298,7 @@ function labTangente(el){
 /* arrastrar sobre la gráfica: traduce la posición horizontal del puntero a la abscisa */
 function arrastre(svg, dameG, alMover){
   let activo = false, ini = null;
-  const x = e => { const g = dameG(), b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * g.W / b.width;
+  const x = e => { const g = dameG(), t = svg.getScreenCTM(), b = svg.getBoundingClientRect(), px = t ? (e.clientX - t.e) / t.a : (e.clientX - b.left) * g.W / b.width;   /* si el dibujo no llena su hueco, el punto sigue debajo del dedo */
     const m = g.X(g.x0), M = g.X(g.x1); return g.x0 + (px - m) / (M - m) * (g.x1 - g.x0); };
   /* Con ratón, el punto sigue al puntero desde el primer clic. Con el dedo, solo un gesto horizontal mueve el punto;
      un gesto vertical deja que la página haga scroll (touch-action: pan-y). */

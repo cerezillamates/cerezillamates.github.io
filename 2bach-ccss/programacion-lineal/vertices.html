@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225c8">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
-<script src="../../assets/v2/mates.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/mates.js?v=20261226a4" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="../../assets/v2/pl-graf.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
@@ -33,7 +33,7 @@
 <script src="pau/datos.js?v=202612252252" defer></script>
 <script src="../../assets/v2/pl-fichas.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261225c8">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a4">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-3" data-tema="Programación lineal" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -61,12 +61,12 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="ficha-sistemas"><span id="metodo"></span><span id="tarjeta-pasos"></span><span id="ej-pasteleria"></span><span id="ej-recinto"></span>
   <h3>Los sistemas</h3>
-  <p>Miro en el dibujo qué dos rectas se cortan y escribo su sistema entre llaves. Los ejes son $x=0$ (eje Y) e $y=0$ (eje X).</p><div class="dos-col"><div><div class="recuadro def"><span class="tit">Sustitución: una recta es un eje, $x=k$ o $y=k$</span><div class="formula">$$ A:\ \left\{\begin{array}{l}2x+y=28\\ y=0\end{array}\right. $$</div><p>Sustituyo $y=0$ en la primera:</p><div class="formula">$$ \begin{gathered}2x+0=28\iff x=\frac{28}{2}=14\\ A(14,\ 0)\end{gathered} $$</div><div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:1.2em"><div class="formula">$$ B:\ \left\{\begin{array}{l}2x+3y=60\\ y=0\end{array}\right. $$</div><div class="formula">$$ \begin{gathered}2x+0=60\iff x=\frac{60}{2}=30\\ B(30,\ 0)\end{gathered}\ \ $$</div></div></div></div><div><div class="recuadro def"><span class="tit">Reducción: las dos rectas tienen $x$ e $y$</span><div class="formula">$$ C:\ \left\{\begin{array}{l}2x+3y=60\\ 2x+y=28\end{array}\right. $$</div><p>Resto las dos ecuaciones:</p><div class="formula">$$ 2y=32\iff y=\frac{32}{2}=16 $$</div><p>Sustituyo $y=16$ en la segunda:</p><div class="formula">$$ 2x+16=28\iff 2x=12\iff x=6 $$</div><div class="formula">$$ C(6,\ 16) $$</div><p>Si la $x$ no tiene el mismo coeficiente en las dos, antes multiplico.</p></div></div></div>
+  <p>Miro en el dibujo qué dos rectas se cortan y escribo su sistema entre llaves. Los ejes son $x=0$ (eje Y) e $y=0$ (eje X).</p><div class="dos-col"><div><div class="recuadro def"><span class="tit">Sustitución: una recta es un eje, $x=k$ o $y=k$</span><div class="formula">$$ A:\ \left\{\begin{array}{l}2x+y=28\\ y=0\end{array}\right. $$</div><p>Sustituyo $y=0$ en la primera:</p><div class="formula">$$ \begin{gathered}2x+0=28\iff x=\frac{28}{2}=14\\ A(14,0)\end{gathered} $$</div><div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:1.2em"><div class="formula">$$ B:\ \left\{\begin{array}{l}2x+3y=60\\ y=0\end{array}\right. $$</div><div class="formula">$$ \begin{gathered}2x+0=60\iff x=\frac{60}{2}=30\\ B(30,0)\end{gathered}\ \ $$</div></div></div></div><div><div class="recuadro def"><span class="tit">Reducción: las dos rectas tienen $x$ e $y$</span><div class="formula">$$ C:\ \left\{\begin{array}{l}2x+3y=60\\ 2x+y=28\end{array}\right. $$</div><p>Resto las dos ecuaciones:</p><div class="formula">$$ 2y=32\iff y=\frac{32}{2}=16 $$</div><p>Sustituyo $y=16$ en la segunda:</p><div class="formula">$$ 2x+16=28\iff 2x=12\iff x=6 $$</div><div class="formula">$$ C(6,16) $$</div><p>Si la $x$ no tiene el mismo coeficiente en las dos, antes multiplico.</p></div></div></div>
   <div class="ppau" data-n="5 1 62 38 4 98 2 45 286"></div>
 </div>
 <div class="tarjeta-tipo c1" id="ficha-cortes">
   <h3>¿Todos los cortes son vértices?</h3>
-  <div class="dos-col"><div><p>No. Un vértice cumple <b>todas</b> las restricciones y está en <b>dos</b> rectas.</p><div class="desliza"><table class="tabla"><thead><tr><th>Punto</th><th>¿Cumple todas?</th><th>¿En dos rectas?</th><th>¿Vértice?</th></tr></thead><tbody><tr><td>$C(6,\ 16)$</td><td>$60\le 60$ ✓, $28\ge 28$ ✓</td><td>sí</td><td>sí</td></tr><tr><td>$(0,\ 20)$</td><td>$20\ge 28$ ✗</td><td>sí</td><td>no: está fuera</td></tr><tr><td>$(18,\ 8)$</td><td>$60\le 60$ ✓, $44\ge 28$ ✓</td><td>solo en $r_1$</td><td>no: está en un lado</td></tr></tbody></table></div></div><div><div class="pl"><svg class="plot" data-plj='{"xmax": 35, "ymax": 35, "step": 5, "poly": [[14, 0], [30, 0], [6, 16]], "lines": [[2, 3, 60, "var(--r1)", 0, "r₁: 2x + 3y = 60", 20, 10.5, "start", 10.5, 13, -1], [2, 1, 28, "var(--r2)", 0, "r₂: 2x + y = 28", 2.4, 24.4, "start", 9.5, 9, 1]], "R": [19, 3.2], "dots": [[14, 0, "A", 0], [30, 0, "B", 0], [6, 16, "C", 0], [0, 20, "(0, 20)", 2, 1.2, 21.2], [0, 28, "(0, 28)", 2, 1.2, 28.6], [18, 8, "(18, 8)", 3]]}' viewBox="0 0 400 330" role="img" aria-label="Cortes que son vértices y cortes que no"></svg></div></div></div>
+  <div class="dos-col"><div><p>No. Un vértice cumple <b>todas</b> las restricciones y está en <b>dos</b> rectas.</p><div class="desliza"><table class="tabla"><thead><tr><th>Punto</th><th>¿Cumple todas?</th><th>¿En dos rectas?</th><th>¿Vértice?</th></tr></thead><tbody><tr><td>$C(6,16)$</td><td>$60\le 60$ ✓, $28\ge 28$ ✓</td><td>sí</td><td>sí</td></tr><tr><td>$(0,20)$</td><td>$20\ge 28$ ✗</td><td>sí</td><td>no: está fuera</td></tr><tr><td>$(18,8)$</td><td>$60\le 60$ ✓, $44\ge 28$ ✓</td><td>solo en $r_1$</td><td>no: está en un lado</td></tr></tbody></table></div></div><div><div class="pl"><svg class="plot" data-plj='{"xmax": 35, "ymax": 35, "step": 5, "poly": [[14, 0], [30, 0], [6, 16]], "lines": [[2, 3, 60, "var(--r1)", 0, "r₁: 2x + 3y = 60", 20, 10.5, "start", 10.5, 13, -1], [2, 1, 28, "var(--r2)", 0, "r₂: 2x + y = 28", 2.4, 24.4, "start", 9.5, 9, 1]], "R": [19, 3.2], "dots": [[14, 0, "A", 0], [30, 0, "B", 0], [6, 16, "C", 0], [0, 20, "(0, 20)", 2, 1.2, 21.2], [0, 28, "(0, 28)", 2, 1.2, 28.6], [18, 8, "(18, 8)", 3]]}' viewBox="0 0 400 330" role="img" aria-label="Cortes que son vértices y cortes que no"></svg></div></div></div>
   <div class="ppau" data-n="8 9 223 184"></div>
 </div>
 <div class="tarjeta-tipo c2" id="ficha-fracciones">
@@ -84,7 +84,7 @@
   <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
   <p><a href="../../pizarra.html">¿No se ve bien en tu pizarra? Prueba de compatibilidad</a></p>
 </footer>
-<script src="../../assets/v2/pasa-hoja.js?v=20261225h1" defer></script>
-<script src="../../assets/v2/marco.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/pasa-hoja.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
 </body>
 </html>
