@@ -10,6 +10,7 @@
 .b-co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.2em 1.6em;align-items:start}.b-co.n1{grid-template-columns:1fr}.b-co.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .b-co h3.b-t{display:inline-block;margin:0 0 .25em;font:inherit;color:#0b7a83;border-bottom:1.5px solid #9fd0d3;border-radius:0 0 60% 40%/0 0 5px 3px;line-height:1.25}
 .b-ra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.3em 1.2em;text-align:center;margin:.1em 0 .5em}.b-ra.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.b-ra.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.b-ra .tc-formula .katex-display{margin:0 auto}.b-ra .tc-seguidas{justify-content:center}
 .b-ra>div>b{font-weight:inherit;display:block}.b-ra .b-v>b{color:#0f7a46!important}.b-ra .b-r>b{color:#c81e25!important}.b-ra .b-a>b{color:#1c3dc2!important}.b-co .tc-tabla,.b-ra .tc-tabla{margin:.1em 0}
 .b-co .tc-formula,.b-ra .tc-formula{margin:.3em 0}
 .b-cuatro{min-height:calc(var(--alto-hoja,500px) - 6px)}.b-cuatro.n1,.b-cuatro.n2{grid-auto-rows:auto;align-content:start}
