@@ -32,7 +32,7 @@ function sobra(r, pasos){ function limpia(s){ return String(s).replace(/<[^>]+>|
   var t = limpia(r), p = limpia(pasos.join("")); return !/[a-záéíóúñ]{4,}/i.test(t.replace(/\$[^$]*\$/g, "")) && t.split(/[a-f]\)/).every(function(x){ return p.indexOf(x.replace(/^\$|\$$/g, "")) >= 0; }); }
 function pasos(e){ var p = (e.pasos || []).slice(); if(e.res && !sobra(e.res, p)) p.push('<span class="tc-res">' + e.res + "</span>"); if(e.dicho) p.push(e.dicho); if(e.clave) p.push('<p class="tc-ojo">' + e.clave + "</p>"); return p; }
 /* a), b), c)…: cada uno sin partirse */
-function op(h){ return h.replace(/(<b>[a-h]\)<\/b>)\s*([\s\S]*?)\s*(?:\$\\;?\\?q?quad\$\s*)?(?=<br>|<b>[a-h]\)<\/b>|$)/g, '<span class="tc-op">$1 $2</span>').replace(/\$\\q?quad\$/g, " "); }
+function op(h){ return h.replace(/(<b>[a-h]\)<\/b>)\s*([\s\S]*?)\s*(?:\$\\;?\\?q?quad\$\s*)?(?=<br>|<b>[a-h]\)<\/b>|$)/g, '<span class="tc-op">$1 $2</span><span class="tc-dos">      </span>').replace(/\$\\q?quad\$/g, " "); }
 function enun(e){ return op(enun0(e)); }
 function enun0(e){ return !e.enun ? e.etq : /^\s*(\$[^$]*\$\s*)+$/.test(e.enun) ? (/=/.test(e.enun) ? "Resuelve: " : "Calcula: ") + e.enun : e.enun; }
 function ej(e, en, t){ return {t: t || "", en: en ? op(en) : enun(e), p: pasos(e)}; }

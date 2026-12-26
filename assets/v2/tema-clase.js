@@ -23,9 +23,24 @@ function mate(t, bloque){
 function trozos(t){ var r = [""], h = 0, x = /\\qquad|\\begin|\\end|\\left|\\right(?![a-z])|\\[a-zA-Z]+|\\.|[{}]|[^\\{}]+/g, m;
   while((m = x.exec(t))){ var q = m[0]; if(q === "\\qquad" && !h){ r.push(""); continue; } if(q === "{" || q === "\\begin" || q === "\\left") h++; if(q === "}" || q === "\\end" || q === "\\right") h--; r[r.length - 1] += q; }
   return r.filter(function(q){ return q.trim(); }); }
+/* una fórmula, cortada delante de los signos que están fuera de paréntesis, fracciones y raíces; con par, entre dos paréntesis que se multiplican */
+function sumandos(t, par){ var r = [""], h = 0, v = 0, u = "", tras = 0, S = /^(?:[-+=:<>]|\\(?:cdot|leq?|geq?|neq?|approx))$/, x = /\\(?:left|right)\s*(?:\\.|.)|\\[a-zA-Z]+|\\.|[\s\S]/g, m;
+  while((m = x.exec(t))){ var q = m[0], cierra = /^\\right/.test(q) || /^[)\]]$/.test(q), abre = /^\\left/.test(q) || /^[(\[]$/.test(q);
+    if(cierra || q === "\\end" || q === "}" || q === "|" && v) h--;
+    if(!h && u && (par ? abre && tras : S.test(q) && !S.test(u) && !/^[\^_]$/.test(u))) r.push("");
+    if(!h) tras = cierra || tras && (q === "^" || q === "}" || u === "^" || /^\s$/.test(q));
+    if(abre || q === "\\begin" || q === "{" || q === "|" && !v) h++;
+    if(q === "|") v = !v;
+    r[r.length - 1] += q; if(!/^(?:\s|\\[;, !])$/.test(q)) u = q; }
+  return r; }
+/* fórmula dentro del texto. La que va suelta («Simplifica: …») o es larga se escribe por sumandos:
+   si no cabe pasa entera al renglón siguiente y, si tampoco cabe allí, se parte delante de un signo (pasa-hoja.js la encoge si falta poco) */
+function linea(t, z, antes){ var s = t.replace(/^\\;|\\;$/g, ""), hueco = '<span class="tc-dos"> </span>';
+  if(!s.trim() || !(/^\\;/.test(t) || s.replace(/\\[a-zA-Z]+|[{}^_\s]/g, "").length > 14)) return z ? '<span class="tc-nw">' + mate(t) + z + "</span>" : mate(t);
+  return (/^\\;/.test(t) ? hueco : "") + '<span class="tc-solo' + (/(?:^|[\s>])[a-h]\)(?:<\/b>)?\s*$/.test(antes) ? " tras" : "") + '">' + sumandos(s).map(function(q, i, A){ return "<span>" + sumandos(q, 1).map(function(c, k, B){ var m = mate((i && !k ? "{}" : "") + c); return z && i === A.length - 1 && k === B.length - 1 ? '<span class="tc-nw">' + m + z + "</span>" : m; }).join("<wbr>") + "</span>"; }).join("<wbr>") + "</span>" + (/\\;$/.test(t) ? hueco : ""); }
 function texto(h){
   return h.replace(/(\d) (?=\d{3}(?!\d))(?![^<]*>)/g, "$1\u00a0").replace(/(\d) (?=(%|ºC|€|h|m|km|cm|min|litros|horas|minutos|cuadros|kg|L)(?![a-záéíóú]))(?![^<]*>)/g, "$1\u00a0").replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){ var L = trozos(t).map(function(q){ return '<div class="tc-formula">' + mate("\\displaystyle " + q, true) + "</div>"; }); return L.length > 1 ? '<div class="tc-seguidas">' + L.join("") + "</div>" : L[0]; })
-          .replace(/\$([^$]+?)\$([.,;:?!)»]*)/g, function(_, t, z){ return z ? '<span class="tc-nw">' + mate(t) + z + "</span>" : mate(t); });
+          .replace(/\$([^$]+?)\$([.,;:?!)»]*)/g, function(_, t, z, i, todo){ return linea(t, z, todo.slice(0, i)); });
 }
 /* ---------- gráficas ----------
    g = {x:[mín,máx,cada], y:[mín,máx,cada], xl, yl, e:[elementos], alto, pie}
