@@ -22,16 +22,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225c8">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a6">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
 <script src="../../assets/v2/mates.js?v=20261226a5" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261226a4" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261226a6" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a6">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -60,18 +60,17 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Ni… ni… (De Morgan)</h3>
-  <div class="recuadro def"><span class="tit">Leyes de De Morgan</span><div class="formula">$$ P(\bar A\cap\bar B)=P(\overline{A\cup B})=1-P(A\cup B) $$</div><div class="formula">$$ P(\bar A\cup\bar B)=P(\overline{A\cap B})=1-P(A\cap B) $$</div><div class="formula">$$ P(A\cup B)=P(A)+P(B)-P(A\cap B) $$</div><p>Ni $A$ ni $B$, ninguno: $\bar A\cap\bar B$. Al menos uno no ocurre: $\bar A\cup\bar B$.</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Ni $A$ ni $B$: ninguno</span><div class="formula">$$ P(\bar A\cap\bar B)=P(\overline{A\cup B})=1-P(A\cup B) $$</div><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 200" role="img" aria-label="Coloreado lo que queda fuera de A y de B"><path class="s2" fill-rule="evenodd" d="M6,6 H294 V194 H6 Z M150,48.8 A62,62 0 1 0 150,151.2 A62,62 0 1 0 150,48.8 Z"/><path class="l f" d="M6,6 H294 V194 H6 Z"/><circle class="l" cx="115" cy="100" r="62"/><circle class="l" cx="185" cy="100" r="62"/><text x="62" y="42" text-anchor="middle" class="g">A</text><text x="238" y="42" text-anchor="middle" class="g">B</text></svg></figure></div><div class="recuadro def"><span class="tit">Al menos uno no ocurre</span><div class="formula">$$ P(\bar A\cup\bar B)=P(\overline{A\cap B})=1-P(A\cap B) $$</div><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 200" role="img" aria-label="Coloreado todo menos la parte común"><path class="s2" fill-rule="evenodd" d="M6,6 H294 V194 H6 Z M150,48.8 A62,62 0 0 1 150,151.2 A62,62 0 0 1 150,48.8 Z"/><path class="l f" d="M6,6 H294 V194 H6 Z"/><circle class="l" cx="115" cy="100" r="62"/><circle class="l" cx="185" cy="100" r="62"/><text x="62" y="42" text-anchor="middle" class="g">A</text><text x="238" y="42" text-anchor="middle" class="g">B</text></svg></figure></div></div><p>Son las leyes de De Morgan. Y la unión: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.</p>
   <div class="ppau" data-a="2" data-s="Ni… ni… (De Morgan)"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2"><span id="tipo-3"></span>
   <h3>Solo A y solo uno de los dos</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Venn: primero $A\cap B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Después las lunas</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Fuera: $\bar A\cap\bar B$</div></div><div class="cm-fin"><div class="cm-n">Todo el rectángulo suma $1$</div></div></div>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Solo $A$ (la luna)</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><p>Solo $A$ $=A$ pero no $B$ $=A$ y no $B$.</p></div><div class="recuadro def"><span class="tit">Exactamente uno</span><div class="formula">$$ P(\text{solo uno})=P(A)+P(B)-2P(A\cap B) $$</div><p>Las dos lunas: $(A\cap\bar B)\cup(\bar A\cap B)$.</p><p> No más de uno $=\overline{A\cap B}$.</p></div></div>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Venn: primero $A\cap B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Después las lunas</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Fuera: $\bar A\cap\bar B$</div></div></div><div class="dos-col"><div class="recuadro def"><span class="tit">Solo $A$ (la luna)</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 200" role="img" aria-label="Coloreada la parte de A que no es de B"><path class="s2" d="M150,48.8 A62,62 0 1 0 150,151.2 A62,62 0 0 1 150,48.8 Z"/><path class="l f" d="M6,6 H294 V194 H6 Z"/><circle class="l" cx="115" cy="100" r="62"/><circle class="l" cx="185" cy="100" r="62"/><text x="62" y="42" text-anchor="middle" class="g">A</text><text x="238" y="42" text-anchor="middle" class="g">B</text><text x="86" y="107" text-anchor="middle">0,4</text><text x="150" y="107" text-anchor="middle">0,2</text></svg><figcaption>$P(A)=0{,}6$, $P(A\cap B)=0{,}2$</figcaption></figure></div><div class="recuadro def"><span class="tit">Exactamente uno</span><div class="formula">$$ P(\text{solo uno})=P(A)+P(B)-2P(A\cap B) $$</div><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 200" role="img" aria-label="Coloreadas las dos lunas"><path class="s2" d="M150,48.8 A62,62 0 1 0 150,151.2 A62,62 0 0 1 150,48.8 Z"/><path class="s2" d="M150,48.8 A62,62 0 1 1 150,151.2 A62,62 0 0 0 150,48.8 Z"/><path class="l f" d="M6,6 H294 V194 H6 Z"/><circle class="l" cx="115" cy="100" r="62"/><circle class="l" cx="185" cy="100" r="62"/><text x="62" y="42" text-anchor="middle" class="g">A</text><text x="238" y="42" text-anchor="middle" class="g">B</text><text x="86" y="107" text-anchor="middle">0,4</text><text x="150" y="107" text-anchor="middle">0,2</text><text x="214" y="107" text-anchor="middle">0,3</text><text x="270" y="182" text-anchor="middle">0,1</text></svg><figcaption>$P(B)=0{,}5$. Todo el rectángulo suma $1$</figcaption></figure></div></div><p>No más de uno: $\overline{A\cap B}$.</p>
   <h4 class="tpau-h4">Solo A</h4><div class="ppau" data-a="2" data-s="Solo A, A pero no B"></div><h4 class="tpau-h4">Solo uno de los dos</h4><div class="ppau" data-a="2" data-s="Solo uno de los dos"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Sucesos A y B: con fórmulas</h3>
-  <div class="recuadro def"><span class="tit">Unión</span><div class="formula">$$ P(A\cup B)=P(A)+P(B)-P(A\cap B) $$</div><p>$A,B$ incompatibles $\iff P(A\cap B)=0\iff P(A\cup B)=P(A)+P(B)$.</p><p>$A\cup B$: $A$ o $B$, al menos uno. $A\cap B$: $A$ y $B$, los dos.</p><p>Escribe la fórmula con los datos y despeja la incógnita.</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Unión</span><div class="formula">$$ P(A\cup B)=P(A)+P(B)-P(A\cap B) $$</div><p>$A\cup B$: $A$ o $B$, al menos uno.</p><p>$A\cap B$: $A$ y $B$, los dos.</p><p>Incompatibles: $P(A\cap B)=0$.</p></div><div class="recuadro def"><span class="tit">Ejemplo: despeja la que falta</span><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 200" role="img" aria-label="Coloreada la unión y, más oscura, la parte común"><path class="s1" d="M150,48.8 A62,62 0 1 0 150,151.2 A62,62 0 1 0 150,48.8 Z"/><path class="s2" d="M150,48.8 A62,62 0 0 1 150,151.2 A62,62 0 0 1 150,48.8 Z"/><path class="l f" d="M6,6 H294 V194 H6 Z"/><circle class="l" cx="115" cy="100" r="62"/><circle class="l" cx="185" cy="100" r="62"/><text x="62" y="42" text-anchor="middle" class="g">A</text><text x="238" y="42" text-anchor="middle" class="g">B</text></svg></figure><p>$P(A)=0{,}6$, $P(B)=0{,}5$, $P(A\cup B)=0{,}9$</p><div class="formula">$$ 0{,}9=0{,}6+0{,}5-P(A\cap B) $$</div><div class="formula">$$ P(A\cap B)=0{,}2 $$</div></div></div>
   <div class="ppau" data-a="2" data-s="Sucesos A y B: con fórmulas"></div>
 </div>
 </section>

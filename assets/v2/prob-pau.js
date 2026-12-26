@@ -27,23 +27,26 @@ function tex(raiz){
 /* fórmulas que vienen como texto dentro de HTML (enunciados y soluciones) */
 function conTex(html){ const d = document.createElement("div"); d.innerHTML = html; tex(d); arboles(d); return d.innerHTML; }
 
-/* Diagrama de árbol: [[rama, prob, [[subrama, prob], …]], …] */
+/* Diagrama de árbol: [[rama, prob, [[subrama, prob], …]], …]. La probabilidad va sobre su rama; las fracciones, con raya horizontal */
 function arboles(raiz){
   $$(".arbol[data-arbol]", raiz).forEach(el => {
     if(el.dataset.hecho) return; el.dataset.hecho = 1;
     let R; try{ R = JSON.parse(el.dataset.arbol); }catch(e){ return; }
-    const hojas = R.reduce((s, r) => s + Math.max(1, r[2].length), 0), fila = 40, alto = hojas * fila + 16;
-    const x0 = 10, x1 = 170, x2 = 350, W = 420; let y = 8, out = "";
-    const lbl = s => esc(String(s).replace(/\{,\}/g, ","));
-    const suc = s => /’$/.test(s) ? `<tspan text-decoration="overline">${lbl(s.slice(0, -1))}</tspan>` : lbl(s);
+    const lbl = s => esc(String(s).replace(/\{,\}/g, ",")), FR = /^(\d+)\/(\d+)$/;
+    const suc = s => /’$/.test(s) ? `<tspan text-decoration="overline">${lbl(s.slice(0, -1))}</tspan>` : lbl(s), largo = s => 5 * String(s).replace(/’$/, "").length;
+    const hojas = R.reduce((s, r) => s + Math.max(1, r[2].length), 0), fr = R.some(r => FR.test(r[1]) || r[2].some(h => FR.test(h[1]))), fila = fr ? 58 : 44, alto = hojas * fila + 8;
+    const movil = matchMedia("(max-width:820px)").matches, x0 = 6, x1 = movil ? 132 : 172, x2 = movil ? 268 : 352, W = Math.max(movil ? 300 : 412, x2 + 12 + 10 * Math.max(...R.flatMap(r => r[2].map(h => String(h[0]).length)), 1)); let y = 4, rayas = "", out = "";
+    /* la probabilidad, encima de la rama, a la mitad del camino */
+    const prob = (xa, ya, xb, yb, t, s) => { const x = xa + (xb - xa) * t, y = ya + (yb - ya) * t, q = FR.exec(s); rayas += `<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}"/>`;
+      out += q ? `<rect class="fo" x="${x-14}" y="${y-20}" width="28" height="40"/><text class="p" x="${x}" y="${y-5}" text-anchor="middle">${q[1]}</text><line class="fr" x1="${x-10}" y1="${y}" x2="${x+10}" y2="${y}"/><text class="p" x="${x}" y="${y+16}" text-anchor="middle">${q[2]}</text>`
+               : `<text class="p" x="${x}" y="${y+5}" text-anchor="middle">${lbl(s)}</text>`; };
     R.forEach(([e, p, hijos]) => {
-      const n = Math.max(1, hijos.length), yc = y + n * fila / 2, ym = (alto/2 + yc) / 2;
-      out += `<line x1="${x0}" y1="${alto/2}" x2="${x1-18}" y2="${yc}"/><text class="p" x="${(x0+x1)/2-6}" y="${ym + (yc < alto/2 ? -7 : yc > alto/2 ? 17 : -7)}" text-anchor="middle">${lbl(p)}</text><text class="e" x="${x1-12}" y="${yc+5}">${suc(e)}</text>`;
-      hijos.forEach(([e2, p2], k) => { const yh = y + k * fila + fila / 2, mid = (yc + yh) / 2;
-        out += `<line x1="${x1+22}" y1="${yc}" x2="${x2-14}" y2="${yh}"/><text class="p" x="${(x1+x2)/2+6}" y="${mid + (yh < yc ? -7 : yh > yc ? 17 : -7)}" text-anchor="middle">${lbl(p2)}</text><text class="e" x="${x2-8}" y="${yh+5}">${suc(e2)}</text>`; });
+      const n = Math.max(1, hijos.length), yc = y + n * fila / 2, m = largo(e);
+      prob(x0, alto/2, x1 - m - 6, yc, .52, p); out += `<text class="e" x="${x1}" y="${yc+6}" text-anchor="middle">${suc(e)}</text>`;
+      hijos.forEach(([e2, p2], k) => { const yh = y + k * fila + fila / 2; prob(x1 + m + 6, yc, x2 - 6, yh, FR.test(p2) ? .74 : .58, p2); out += `<text class="e" x="${x2}" y="${yh+6}">${suc(e2)}</text>`; });
       y += n * fila;
     });
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${alto}" width="${W}" height="${alto}" role="img" aria-label="Diagrama de árbol">${out}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${alto}" width="${W}" height="${alto}" role="img" aria-label="Diagrama de árbol">${rayas}${out}</svg>`;
   });
 }
 

@@ -22,16 +22,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225c8">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a6">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
 <script src="../../assets/v2/mates.js?v=20261226a5" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261226a4" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261226a6" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a6">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -60,23 +60,22 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Total y Bayes: el básico</h3>
-  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Primeras ramas: el reparto $A_1,A_2,\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Segundas ramas: la característica $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Las ramas de cada nudo suman $1$</div></div></div>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ \begin{aligned}P(B)=\;&amp;P(A_1)\cdot P(B\,|\,A_1)\\ &amp;+P(A_2)\cdot P(B\,|\,A_2)+\dots\end{aligned} $$</div><p>Suma de los caminos que acaban en $B$.</p></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\cdot P(B\,|\,A_i)}{P(B)} $$</div><p>Sabiendo que ha pasado $B$: su camino entre $P(B)$.</p></div></div>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Primeras ramas: el reparto $A_1,A_2,\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Segundas ramas: la característica $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Las ramas de cada nudo suman $1$</div></div></div><div class="dos-col"><div><div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ P(B)=P(A_1)\,P(B\,|\,A_1)+P(A_2)\,P(B\,|\,A_2)+\dots $$</div><p>Suma de los caminos que acaban en $B$.</p></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\,P(B\,|\,A_i)}{P(B)} $$</div><p>Sabiendo que ha pasado $B$: su camino entre el total.</p></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Dos fábricas; $B$ es «defectuosa».</p><div class="arbol" data-arbol='[["A₁", "0{,}6", [["B", "0{,}02"], ["B’", "0{,}98"]]], ["A₂", "0{,}4", [["B", "0{,}05"], ["B’", "0{,}95"]]]]'></div><div class="formula">$$ P(B)=0{,}6\cdot0{,}02+0{,}4\cdot0{,}05=0{,}032 $$</div><div class="formula">$$ P(A_1\,|\,B)=\frac{0{,}6\cdot0{,}02}{0{,}032}=0{,}375 $$</div></div></div>
   <div class="ppau" data-a="6" data-s="Total y Bayes: el básico"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Pregunta de una rama: unión o intersección</h3>
-  <div class="recuadro def"><span class="tit">Leer el árbol</span><p>$P(A_1\cap B)=P(A_1)\,P(B\,|\,A_1)$: un camino. $P(B\,|\,A_1)$: una rama, dato del árbol.</p><div class="formula">$$ P(A_1\cup B)=P(A_1)+P(B)-P(A_1\cap B) $$</div></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Leer el árbol</span><p>Un camino: $P(A_1\cap B)=P(A_1)\,P(B\,|\,A_1)$</p><p>Una rama: $P(B\,|\,A_1)$, dato del árbol.</p><div class="formula">$$ P(A_1\cup B)=P(A_1)+P(B)-P(A_1\cap B) $$</div></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="arbol" data-arbol='[["A₁", "0{,}6", [["B", "0{,}02"], ["B’", "0{,}98"]]], ["A₂", "0{,}4", [["B", "0{,}05"], ["B’", "0{,}95"]]]]'></div><p>$P(B\,|\,A_1)=0{,}02$</p><p>$P(A_1\cap B)=0{,}6\cdot0{,}02=0{,}012$</p><p>$P(B)=0{,}012+0{,}4\cdot0{,}05=0{,}032$</p><p>$P(A_1\cup B)=0{,}6+0{,}032-0{,}012=0{,}62$</p></div></div>
   <div class="ppau" data-a="6" data-s="Pregunta de una rama: unión o intersección"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Deducir un dato del enunciado (ecuación)</h3>
-  <div class="recuadro def"><span class="tit">El total como dato</span><p>Dan $P(B)$ y falta una rama, $P(B\,|\,A_2)=x$:</p><div class="formula">$$ P(A_1)\,P(B\,|\,A_1)+P(A_2)\,x=P(B)\;\iff\;x=\dots $$</div></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">El total como dato</span><p>Dan $P(B)$ y falta una rama, $P(B\,|\,A_2)=x$:</p><div class="formula">$$ P(A_1)\,P(B\,|\,A_1)+P(A_2)\,x=P(B) $$</div></div><div class="recuadro def"><span class="tit">Ejemplo: $P(B)=0{,}032$</span><div class="arbol" data-arbol='[["A₁", "0{,}6", [["B", "0{,}02"], ["B’", "0{,}98"]]], ["A₂", "0{,}4", [["B", "x"], ["B’", "1 − x"]]]]'></div><div class="formula">$$ 0{,}6\cdot0{,}02+0{,}4x=0{,}032 $$</div><div class="formula">$$ 0{,}4x=0{,}02\iff x=0{,}05 $$</div></div></div>
   <div class="ppau" data-a="6" data-s="Deducir un dato del enunciado (ecuación)"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Urnas y extracciones</h3>
-  <div class="recuadro def"><span class="tit">La urna cambia</span><p>Lo que sale en la primera extracción cambia la urna: escribe su composición en cada rama antes de la segunda.</p><div class="formula">$$ P(R_2)=P(R_1)\,P(R_2\,|\,R_1)+P(V_1)\,P(R_2\,|\,V_1) $$</div></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">La urna cambia</span><p>Lo que sale en la primera extracción cambia la urna: escribe su composición en cada rama antes de la segunda.</p><div class="formula">$$ P(R_2)=P(R_1)\,P(R_2\,|\,R_1)+P(V_1)\,P(R_2\,|\,V_1) $$</div></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>3 bolas rojas y 2 verdes, sin devolver la primera:</p><div class="arbol" data-arbol='[["R", "3/5", [["R", "2/4"], ["V", "2/4"]]], ["V", "2/5", [["R", "3/4"], ["V", "1/4"]]]]'></div><div class="formula">$$ P(R_2)=\tfrac35\cdot\tfrac24+\tfrac25\cdot\tfrac34=\tfrac{12}{20}=\tfrac35 $$</div></div></div>
   <div class="ppau" data-a="6" data-s="Urnas y extracciones"></div>
 </div>
 </section>

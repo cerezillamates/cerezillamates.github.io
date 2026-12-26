@@ -22,16 +22,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225c8">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a6">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
 <script src="../../assets/v2/mates.js?v=20261226a5" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261226a1" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261225c8" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261226a6" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a5">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a6">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-6" data-tema="Inferencia" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -59,22 +59,22 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Calcular el intervalo</h3>
-  <div class="recuadro def"><span class="tit">Intervalo de confianza</span><p>$\hat p=\dfrac{\text{casos}}{n}$, $\;\hat q=1-\hat p$</p><p>$n\ge30$: por el Teorema Central del Límite, $\hat P\approx N\big(p;\,\sqrt{pq/n}\big)$.</p><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}}\qquad\big(\hat p-E,\;\hat p+E\big) $$</div><p>Con un $95\,\%$: $P(-z_{\alpha/2}\le Z\le z_{\alpha/2})=0{,}95$</p><p>$\alpha=0{,}05\iff$ $\alpha/2=0{,}025$ en cada cola</p><p>$P(Z\le z_{\alpha/2})=$ $1-0{,}025=0{,}975\iff$ $z_{\alpha/2}=1{,}96$ (fila $1{,}9$, columna $0{,}06$)</p><p>Con un $90\,\%$: $0{,}95$ está entre $0{,}9495$ ($1{,}64$) y $0{,}9505$ ($1{,}65$) $\Rightarrow$ $z_{\alpha/2}=1{,}645$</p><p>Con una confianza del $95\,\%$, $p\in(\dots,\;\dots)$</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Intervalo de confianza</span><p>$\hat p=\dfrac{\text{casos}}n$, $\;\hat q=1-\hat p$</p><p>$n\ge30$, por el Teorema Central del Límite: $\;\hat P\approx N\big(p;\,\sqrt{pq/n}\big)$</p><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}n}\qquad\big(\hat p-E,\;\hat p+E\big) $$</div><p>Con una confianza del 95 %, $p\in(\dots,\,\dots)$</p></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>120 de 400 votan sí. Confianza del 95 %:</p><div class="formula">$$ \hat p=\frac{120}{400}=0{,}3\qquad\hat q=0{,}7 $$</div><p>$P(Z\le z_{\alpha/2})=0{,}975$: $\;z_{\alpha/2}=1{,}96$</p><div class="formula">$$ E=1{,}96\sqrt{\frac{0{,}3\cdot0{,}7}{400}}\approx0{,}0449 $$</div><div class="formula">$$ p\in(0{,}2551;\;0{,}3449) $$</div></div></div>
   <div class="ppau" data-a="4" data-s="Calcular el intervalo"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Tamaño mínimo de la muestra</h3>
-  <div class="recuadro def"><span class="tit">Tamaño mínimo</span><div class="formula">$$ n\ge\frac{z_{\alpha/2}^2\;\hat p\,\hat q}{E^2} $$</div><p>Sin estimación previa: $\hat p=\hat q=0{,}5$ (el caso más desfavorable). Redondea hacia arriba.</p><p>$z_{\alpha/2}$ se justifica igual: $\;P(Z\le z_{\alpha/2})=1-\alpha/2$</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Tamaño mínimo</span><div class="formula">$$ n\ge\frac{z_{\alpha/2}^2\;\hat p\,\hat q}{E^2} $$</div><p>Sin estimación previa: $\hat p=\hat q=0{,}5$, el caso más desfavorable.</p><p>Se redondea siempre hacia arriba.</p><p>$z_{\alpha/2}$ se justifica igual: $\,P(Z\le z_{\alpha/2})=1-\alpha/2$</p></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Error máximo del 3 %, confianza del 95 % y sin estimación previa:</p><div class="formula">$$ n\ge\frac{1{,}96^2\cdot0{,}5\cdot0{,}5}{0{,}03^2}\approx1067{,}1 $$</div><p>Hacen falta 1068 personas.</p></div></div>
   <div class="ppau" data-a="4" data-s="Tamaño mínimo de la muestra"></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
   <h3>Dado el intervalo: proporción, error, n o confianza</h3>
-  <div class="recuadro def"><span class="tit">Del intervalo $(a,\,b)$ a los datos</span><div class="formula">$$ \hat p=\frac{a+b}{2}\qquad E=\frac{b-a}{2} $$</div><p>De $E=z_{\alpha/2}\sqrt{\dfrac{\hat p\,\hat q}{n}}$ se despeja $n$ o $z_{\alpha/2}$. Casos en la muestra: $\hat p\cdot n$.</p><p>$P(Z\le2{,}05)=0{,}9798=$ $1-\alpha/2\iff$ $\alpha/2=0{,}0202\iff$ $\alpha=0{,}0404\iff$ $1-\alpha=0{,}9596$: el $95{,}96\,\%$</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Del intervalo $(a;\,b)$ a los datos</span><div class="formula">$$ \hat p=\frac{a+b}2\qquad E=\frac{b-a}2 $$</div><p>De $E=z_{\alpha/2}\sqrt{\dfrac{\hat p\,\hat q}n}$ se despeja $n$ o $z_{\alpha/2}$.</p><p>Casos en la muestra: $\hat p\cdot n$</p><p>Con $z_{\alpha/2}=2{,}05$: $\;1-\alpha/2=0{,}9798$, confianza del 95,96 %</p></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>$(0{,}26;\;0{,}34)$ con una confianza del 95 %:</p><figure class="dpb hoja-graf"><svg viewBox="0 0 300 74" role="img" aria-label="Intervalo de 0,26 a 0,34 con la proporción, 0,3, en el centro"><line class="l e" x1="6" y1="40" x2="294" y2="40"/><line class="in" x1="76.7" y1="40" x2="210.0" y2="40"/><circle class="h" cx="76.7" cy="40" r="5"/><text x="76.6667" y="66" text-anchor="middle">0,26</text><circle class="h" cx="210.0" cy="40" r="5"/><text x="210" y="66" text-anchor="middle">0,34</text><circle class="ok" cx="143.3" cy="40" r="5"/><text x="143.333" y="24" text-anchor="middle" class="v">0,3</text></svg></figure><div class="formula">$$ \hat p=0{,}3\qquad E=0{,}04 $$</div><div class="formula">$$ n=\frac{1{,}96^2\cdot0{,}3\cdot0{,}7}{0{,}04^2}\approx504 $$</div><p>Casos: $0{,}3\cdot504\approx151$</p></div></div>
   <div class="ppau" data-a="4" data-s="Dado el intervalo: proporción, error, n o confianza"></div>
 </div>
 <div class="tarjeta-tipo c3" id="tipo-4">
   <h3>Razonar: amplitud, confianza y «¿se puede admitir?»</h3>
-  <div class="cm-dec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18em,100%),1fr));gap:10px"><div class="recuadro def"><span class="tit">Qué le pasa al error</span><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}{n}} $$</div><p>$n\uparrow\Rightarrow E\downarrow$</p><p>$1-\alpha\uparrow\Rightarrow z_{\alpha/2}\uparrow\Rightarrow E\uparrow$</p><p>Amplitud $A=2E$</p><p>Menos error con la misma confianza $\Rightarrow$ aumenta $n$.</p></div><div class="recuadro def"><span class="tit">¿Se puede admitir que $p=0{,}64$?</span><p>$0{,}64\in(0{,}60;\;0{,}70)\iff$ se puede admitir $p=0{,}64$, con esa confianza.</p><p>Si el valor $\notin$ intervalo $\iff$ no se puede admitir.</p></div></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Qué le pasa al error</span><div class="formula">$$ E=z_{\alpha/2}\sqrt{\frac{\hat p\,\hat q}n} $$</div><p>$n\uparrow\;\Rightarrow\;E\downarrow$</p><p>$1-\alpha\uparrow\;\Rightarrow\;z_{\alpha/2}\uparrow\;\Rightarrow\;E\uparrow$</p><p>Amplitud: $A=2E$</p><p>Menos error con la misma confianza:&nbsp;más&nbsp;$n$.</p></div><div class="recuadro def"><span class="tit">¿Se puede admitir que $p=0{,}64$?</span><figure class="dpb hoja-graf"><svg viewBox="0 0 300 74" role="img" aria-label="Intervalo de 0,60 a 0,70: 0,64 está dentro y 0,75 está fuera"><line class="l e" x1="6" y1="40" x2="294" y2="40"/><line class="in" x1="76.7" y1="40" x2="210.0" y2="40"/><circle class="h" cx="76.7" cy="40" r="5"/><text x="76.6667" y="66" text-anchor="middle">0,6</text><circle class="h" cx="210.0" cy="40" r="5"/><text x="210" y="66" text-anchor="middle">0,7</text><circle class="ok" cx="130.0" cy="40" r="5"/><text x="130" y="24" text-anchor="middle" class="v">0,64</text><circle class="no" cx="276.7" cy="40" r="5"/><text x="276.667" y="24" text-anchor="middle" class="r">0,75</text></svg></figure><p>$0{,}64\in(0{,}60;\,0{,}70)$: se puede admitir, con esa confianza.</p><p>$0{,}75\notin(0{,}60;\,0{,}70)$: no se puede admitir.</p></div></div>
   <div class="ppau" data-a="4" data-s="Razonar: amplitud, confianza y «¿se puede admitir?»"></div>
 </div>
 </section><nav class="siguiente" aria-label="Apartados"><a href="ic-media.html"><small>Anterior</small><b>3. Intervalo para la media</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Tabla de selectividad</b></a></nav>

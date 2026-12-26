@@ -277,6 +277,11 @@ body.marco #teoria :is(.cm-col,.curv-3>div)>figure.hoja-graf .marca-eje{font-siz
   body.marco #teoria .pl-lab :is(input[type=number],select,.pl-lab-t,.pl-lab-k){font-size:1em}
   body.marco #teoria .pl-lab-t{color:var(--b-turquesa);text-transform:none;letter-spacing:0;margin:.15em 0}
   body.marco #teoria .pl-lab-r{font-family:inherit;margin:0 0 4px}
+  /* árboles y dibujos de Probabilidad e Inferencia: crecen con la pantalla */
+  body.marco #teoria .frente .arbol svg{width:100%;max-width:clamp(640px,42vw,820px)}
+  body.marco #teoria .frente figure:is(.dpb,.escalones){max-width:clamp(430px,33vw,640px)}
+  body.marco #teoria .frente .campanas svg{font-size:17px;font-weight:700}
+  body.marco #teoria .frente .escalones svg{font-size:16px;font-weight:700}
   /* Sarrus: el dibujo grande, con la cuenta al lado */
   body.marco #teoria .recuadro:has(>.sarrus){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 26px;align-items:center}
   body.marco #teoria .recuadro:has(>.sarrus)>.tit{grid-column:1/-1;justify-self:start}
