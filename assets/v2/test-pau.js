@@ -442,11 +442,16 @@ function monta(){
     const parcial = {}; if(e._termina) [...e._termina.l.matchAll(/(\S+) del ([a-z]\d?)\)/g)].forEach(m => parcial[m[2]] = m[1]);
     /* enunciado entero: lo que se hace aquí, resaltado; lo de otras páginas, en gris con dónde se hace */
     let estado = null, pgAct = "";
+    /* preguntas sueltas de un ejercicio de esta página o de una anterior: se resaltan solo esas */
+    let suel = e._termina && !(e._de !== e.a && idx(mainPg(e)) > IPAG2) ? e._termina.l.split(/\s*,\s*|\s+y\s+/).filter(Boolean) : [];
+    if(!suel.every(x => /^(?:\d(?:\.\d)+[A-D]?|[a-d]\d?\))$/.test(x))) suel = [];
     return e.b.replace(/<p>([\s\S]*?)<\/p>/g, (m, h) => { const t = h.replace(/<[^>]+>/g, " ");
       const k0 = RE_ETQ.exec(h) || RE_ETQ.exec(" " + t.trim() + " "), k = k0 && !cabecera(e, etq(k0)) ? k0 : null;
       const conCls = (c, extra) => m.replace(/^<p([^>]*)>/, (x, at) => /class="/.test(at) ? `<p${at.replace(/class="/, `class="${c} `)}>` : `<p${at} class="${c}">`).replace(/<\/p>$/, (extra || "") + "</p>");
-      if(k){ const l = norm(etq(k)); estado = l in o ? "otro" : "aqui"; pgAct = e._termina && deDespues(e) && estado === "otro" ? pgDe(e) : o[l]; }
-      if(estado === null) return m;
+      const suyo = suel.some(x => t.trim().replace(/^Tarea\s+/i, "").startsWith(x));
+      if(!k && suyo) return conCls("tpau-aqui");
+      if(k){ const l = norm(etq(k)); estado = l in o ? "otro" : suel.length && !suyo ? "nada" : "aqui"; pgAct = e._termina && deDespues(e) && estado === "otro" ? pgDe(e) : o[l]; }
+      if(estado === null || estado === "nada") return m;
       if(estado === "aqui" && k && parcial[norm(etq(k))]) estado = "parcial:" + parcial[norm(etq(k))];
       if(estado.startsWith("parcial:")){ const w = estado.slice(8); return m.replace(new RegExp(`(${w})`, "gi"), "<mark>$1</mark>"); }
       if(estado === "aqui") return conCls("tpau-aqui");
@@ -544,7 +549,7 @@ function monta(){
   const avisoSinAcabar = e => e._sinAcabar ? `<p class="recuadro aviso">Ejercicio sin acabar de ${esc(NOMPAG[mainPg(e)] || "otro apartado")}: aquí haces solo lo que toca en este apartado.</p>` : "";
   const pgDe = e => ((window.PAU.paginas || {})[e._de] || "").replace(/\.html$/, "");
   const deDespues = e => idx(pgDe(e)) > IPAG2;
-  const avisoTermina = e => !e._termina ? "" : deDespues(e)
+  const avisoTermina = e => !e._termina ? "" : pgDe(e) === pagina ? `<p class="recuadro aviso">Aquí, sobre todo: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>` : deDespues(e)
     ? `<p class="recuadro aviso">Este ejercicio es de ${esc(NOMPAG[pgDe(e)] || "otro apartado")}. Aquí haces solo: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>`
     : `<p class="recuadro aviso">Este ejercicio empezó en ${esc(NOMPAG[pgDe(e)] || "otro apartado")}. Aquí lo terminas: <b>${esc(e._termina.l.replace(/\.$/, ""))}</b>.</p>`;
   /* ejercicios con la misma comunidad y año en una misma tabla: se distinguen por convocatoria y, si hace falta, por su número en el examen */
@@ -1116,7 +1121,7 @@ function monta(){
       const fila = (f, j) => `<tr><th scope="row"><span class="tpau-prio p${f.e._prio ?? 3}">${PRIO[f.e._prio ?? 3]}</span><span class="tpau-tipo-et">${etiqueta(f.e)}</span></th>
           <td class="tpau-clase">${boton(f.e, `data-k="${j}"`)}${f.e.dt ? ` <span class="tpau-qp">${esc(f.e.dt.join(" y "))}</span>` : ""}${trampaAqui(f.e) ? `<span class="tpau-trampa">${esc(trampa(f.e))}</span>` : ""}${f.e._termina ? ` <span class="tpau-qp">${deDespues(f.e) ? "aquí solo" : "termínalo"}: ${esc(f.e._termina.l)}</span>` : ""}</td>
           ${celda(f.casa, 3)}${celda(f.casa, 2)}${celda(f.casa, 1)}</tr>`;
-      const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : "", e.ps && e.ps[pagina] ? "Paso distinto: " + e.ps[pagina] : ""].filter(Boolean).join(" · "));
+      const info = e => esc([PRIO[e._prio ?? 3], (e.dt || []).join(" y "), funcion(e).join(", "), trampaAqui(e) ? "Trampa: " + trampa(e) : "", e._termina ? (pgDe(e) === pagina ? "sobre todo: " : deDespues(e) ? "aquí solo: " : "termínalo: ") + e._termina.l : "", e.ps && e.ps[pagina] ? "Paso distinto: " + e.ps[pagina] : ""].filter(Boolean).join(" · "));
       lista = tipos.concat(casaL);
       const chip = (e, k, info) => `<button type="button" class="tpau-abre tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" data-l="${k}" title="${typeof e.n === "number" ? "nº " + e.n + " · " : ""}${info}"><b>${k + 1}</b><span>${corto(e)}${e.gr ? `<span class="tpau-gr">Gráfica</span>` : ""}</span></button>`;
       /* detrás de la ficha, cada ejercicio con su enunciado entero; al pinchar se abre en la pizarra.

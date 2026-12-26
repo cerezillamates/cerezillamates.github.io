@@ -211,6 +211,8 @@ function arranca(){
   const opts = (sel, arr) => { const v = sel.value; sel.innerHTML = arr.map(([v,t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(""); if(arr.some(x => x[0] === v)) sel.value = v; };
   opts($("#f-a"), [["","Todos"],["F","Funciones y derivadas (1-14)"],["I","Integrales (15-19)"], ...Object.keys(APT).map(a => [a, `${a}. ${APT[a]}`])]);
   const enAp = (e, a) => !a || (a==="F" ? FUN(e.a) : a==="I" ? !FUN(e.a) : e.a === +a);
+  /* de un tipo son también los ejercicios que tienen en él una pregunta suelta (pend), aunque sean de otro apartado */
+  const enTipo = (e, a, s) => enAp(e, a) && (!s || e.s === s) || !!s && (e.pend || []).some(q => q.a === +a && q.s === s);
   const subtipos = () => { const a = $("#f-a").value; const unico = a && a !== "F" && a !== "I";
     const ss = unico ? ((window.PAU.subtipos||{})[a] || [...new Set(EX.filter(e => enAp(e,a)).map(e => e.s).filter(Boolean))]) : [];
     opts($("#f-s2"), [["", unico ? "Todos" : "Elige antes el tipo"], ...ss.map(s => [s,s])]); $("#f-s2").disabled = !unico; };
@@ -228,7 +230,7 @@ function arranca(){
     const s = $("#f-s").checked, p = $("#f-p").checked, ne = $("#f-ne").checked;
     const ws = q.split(/\s+/).filter(Boolean);
     return EX.filter(e =>
-      enAp(e,a) && (!s2 || e.s === s2) && (!t || e.L.includes(t)) && (!fn || e.f.includes(fn)) && (!ctx || e.f.includes(ctx)) && (!lv || e.lv === +lv) &&
+      enTipo(e,a,s2) && (!t || e.L.includes(t)) && (!fn || e.f.includes(fn)) && (!ctx || e.f.includes(ctx)) && (!lv || e.lv === +lv) &&
       (!c || (c === "otras" ? e.c !== "Andalucía" : e.c === c)) && (!y || e.y === +y) &&
       (!v || (v==="SUP" ? SUP(e) : e.v === v && !e.x)) && (!s || e.sol) && (!p || !HECHOS.has(e.n)) && (ne || !e.ne) &&
       ws.every(w => TXT.get(e.n).includes(w)));
