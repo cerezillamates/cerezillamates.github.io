@@ -1,0 +1,8 @@
+/* todos los enunciados de un tema: fichas, ejercicios de detrás, de clase y batería */
+const fs=require("fs"),vm=require("vm"),R="/home/claude/cerezillamates.github.io/";
+for(const t of process.argv.slice(2)){ const d=R+t; const h=fs.readFileSync(d+"/index.html","utf8"); const w={location:{pathname:"/"+t+"/index.html"}}; w.window=w; w.console=console; w.document={createElement:()=>({}),head:{appendChild(){}}}; vm.createContext(w);
+ for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>|<script src="([^"?]+)[^"]*"/g)){ if(m[1]!==undefined){ try{ vm.runInContext(m[1],w);}catch(e){ console.log("ERR",e.message);} } else { const f=m[2]; if(/tema-clase|pasa-hoja|pizarra-clase|profe|atras|katex|desliza|sesion/.test(f)) continue; try{ vm.runInContext(fs.readFileSync(require("path").join(d,f),"utf8"),w,f);}catch(e){ console.log("ERR",f,e.message); } } }
+ const L=s=>typeof s!=="string"?"":s.replace(/<svg[\s\S]*?<\/svg>/g,"[dib]").replace(/<\/(p|li|tr|div|h\d)>/g," / ").replace(/<\/t[dh]>/g," | ").replace(/<[^>]+>/g,"").replace(/\\dfrac/g,"\\f").replace(/\s+/g," ").replace(/( \/ )+/g," / ").trim(); const N=+process.env.N||230;
+ console.log("#### "+t+" · "+w.TEMA.tema);
+ w.TEMA.apartados.forEach((A,a)=>{ console.log("## "+(a+1)+". "+A.t+"  ["+A.fichas.map(f=>f.t).join(" · ")+"]"); A.ejercicios.forEach((e,i)=>console.log("  e"+(i+1)+" "+L(Array.isArray(e)?e[0]:(e.en||e.q||JSON.stringify(e))).slice(0,N))); (A.clase||[]).forEach((e,i)=>console.log("  c"+(i+1)+" "+L(Array.isArray(e)?e[0]:(e.en||e.q||JSON.stringify(e))).slice(0,N))); });
+ if(process.env.C) (w.TEMA.control||[]).forEach((e,i)=>console.log("  b"+(i+1)+" "+L(Array.isArray(e)?e[0]:(e.en||e.q||JSON.stringify(e))).slice(0,N))); }

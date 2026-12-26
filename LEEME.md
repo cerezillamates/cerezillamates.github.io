@@ -11,10 +11,22 @@ Se usan desde fuera de la web: copia `kit/` en `/home/claude/kit`, `pruebas/` en
 - `kit/sesiones/<curso>-<tema>.txt` : «Para empezar» y «¿Dónde está el error?» de cada apartado. `sesion.py` los pasa a `sesion.js`.
 - `kit/repaso.py` : páginas «Repaso mezclado» de cada curso.
 - `kit/monta.py` y `kit/temas.py` : páginas de 4.º A, 4.º B y 1.º Bach. `kit/bateria.py` : página de una batería.
+- `kit/anade/` : fichas y ejercicios añadidos a 1.º Bach en diciembre de 2026 (ya están en la web; si se vuelven a ejecutar, se duplican).
 - `kit/eso.py` : ya se usó una vez para montar ESO. No volver a ejecutarlo.
+
+## 2.º de Bachillerato (las páginas llevan las fórmulas ya compuestas)
+- `kit/tarjeta.py` : para retocar una página. Se escribe ⟦tex⟧ y él compone la fórmula. `p = P("2bach-ccss/analisis/graficas.html"); p.cambia("antes","después"); p.guarda()`.
+- `kit/intervalos.py [--hazlo] archivos` : (0{,}2) escrito como decimal cuando es un intervalo o un punto pasa a (0, 2).
+- `kit/tildes.py` : las letras con tilde dentro de \text{…}, en las páginas ya compuestas. En las demás lo hace `assets/katex/katex.min.js` (al final del archivo).
 
 ## Comprobar (con `python3 -m http.server 8812` en la web)
 - `kit/comprueba.js` y `kit/comses.js` : fórmulas y cuentas de los datos y de las hojas de sesión.
 - `pruebas/revisa.sh curso/tema` : todas las hojas de un tema en una imagen y avisos.
 - `pruebas/zoom.py "curso/tema/index.html#1-clase-1" salida.png` : una hoja a tamaño de pizarra. `pruebas/mov.py` : en el móvil.
 - `pruebas/hojas.py` : hojas de sesión. `pruebas/rep.py curso` : hace el repaso entero. `pruebas/bat3.py` : hace una batería entera. `pruebas/cu.py` : que carguen las preguntas de todos los temas.
+- `pruebas/muestra.py prefijo 1366 768 3 4 páginas…` : láminas con todas las hojas de las tarjetas de 2.º Bach. `pruebas/labs.py` : lo mismo abriendo cada laboratorio.
+- `pruebas/todas.py salida.jpg ancho alto columnas "página#tarjeta" (+ al final para abrir los desplegables)` : todas las hojas de unas tarjetas.
+- `pruebas/chica.py 1920 1080 21 páginas…` y `pruebas/letrasvg.py 1366 9.5 páginas…` : letra demasiado pequeña para la pizarra, en el texto y en las gráficas.
+- `pruebas/nhojas.py puerto ancho alto páginas…` y `pruebas/nhe.py puerto ancho alto temas…` : cuántas hojas ocupa cada ficha (2.º Bach; ESO y 1.º Bach). Con dos servidores, uno con la versión publicada, `nhc.py ancho` dice qué cambia.
+- `pruebas/cortes.py` y `cortes2.py` : renglones partidos entre dos hojas en el móvil. `pruebas/kerr.py páginas…` : fórmulas sin componer. `pruebas/humo.py` : errores de una página.
+- `pruebas/piz.py` y `pruebas/z4.sh` : la pizarra con los pasos y varias hojas a tamaño real. `pruebas/lista.js` : todos los enunciados de un tema.
