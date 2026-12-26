@@ -75,3 +75,7 @@ html.profe .pp-cerrado{display:none}
 .gp-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17em,100%),1fr));gap:0 14px}
 /* oración solución: cierra el problema, a todo el ancho */
 .mano .r>p.os{grid-column:1/-1;margin-top:.5rem}
+/* Sistemas: las dos rectas de un sistema 2 × 2 y las secuencias de figuras */
+.dos-rectas{width:4.6em;height:auto;vertical-align:middle;margin-right:.4em}
+.palillos{display:block;width:min(100%,17em);height:auto;margin:.1em auto;font-family:inherit}
+.palillos text{font-size:18px;font-weight:700;fill:var(--tinta,#1c2430)}

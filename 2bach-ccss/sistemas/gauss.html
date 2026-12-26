@@ -22,12 +22,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226b1">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a7">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226b2">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
 <script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="pau/datos.js?v=202612261613" defer></script>
+<script src="pau/datos.js?v=20261226b2" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
 <script src="../../assets/v2/prob-pau.js?v=20261226a7" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
@@ -69,7 +69,7 @@
 </div>
 <div class="tarjeta-tipo c1" id="tipo-2">
   <h3>Clasificar: S.C.D., S.C.I. o S.I.</h3>
-  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Con determinantes</th><th>Con Gauss: última fila</th><th>Rouché</th></tr></thead><tbody><tr><td>$|A|\ne0\iff\operatorname{rg}A=\operatorname{rg}A^*=3$</td><td>$0\ \ 0\ \ a\ |\ b$, con $a\ne0$</td><td>S.C.D.: una única solución</td></tr><tr><td>$|A|=0$ y un menor de orden 2 $\ne0\Rightarrow\operatorname{rg}A=2$</td><td>$0\ \ 0\ \ 0\ |\ \dots$</td><td>Falta $\operatorname{rg}A^*$: orlo ese menor con los términos independientes</td></tr><tr><td>El orlado vale 0: $\operatorname{rg}A=\operatorname{rg}A^*=2$</td><td>$0\ \ 0\ \ 0\ |\ 0$</td><td>S.C.I.: infinitas soluciones</td></tr><tr><td>El orlado no vale 0: $\operatorname{rg}A=2\ne\operatorname{rg}A^*=3$</td><td>$0\ \ 0\ \ 0\ |\ k$, con $k\ne0$</td><td>S.I.: $\nexists$ solución, no se resuelve</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Si es S.C.I.</span><p>Usa las dos ecuaciones del menor distinto de 0, llama $t$ a la incógnita que no está en él y haz reducción:</p><div class="mz-fila"><div class="formula">$$ \left\{\begin{aligned}x+y-z&amp;=1\\x-y+3z&amp;=5\end{aligned}\right.\qquad z=t\Rightarrow\left\{\begin{aligned}x+y&amp;=1+t\\x-y&amp;=5-3t\end{aligned}\right. $$</div><div class="formula">$$ \begin{aligned}E_1+E_2:\ 2x&amp;=6-2t\iff x=3-t\\y&amp;=1+t-(3-t)=2t-2\end{aligned} $$</div></div><p>Solución: $(3-t,\,2t-2,\,t)$, con $t\in\mathbb R$.</p></div>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>3 ecuaciones y 3 incógnitas</th><th>Con Gauss: última fila</th><th>Rouché</th></tr></thead><tbody><tr><td>$|A|\ne0\iff\operatorname{rg}A=\operatorname{rg}A^*=3$</td><td>$0\ \ 0\ \ a\ |\ b$, con $a\ne0$</td><td>S.C.D.: una única solución</td></tr><tr><td>$|A|=0$ y un menor de orden 2 $\ne0\Rightarrow\operatorname{rg}A=2$</td><td>$0\ \ 0\ \ 0\ |\ \dots$</td><td>Falta $\operatorname{rg}A^*$: orlo ese menor con los términos independientes</td></tr><tr><td>El orlado vale 0: $\operatorname{rg}A=\operatorname{rg}A^*=2$</td><td>$0\ \ 0\ \ 0\ |\ 0$</td><td>S.C.I.: infinitas soluciones</td></tr><tr><td>El orlado no vale 0: $\operatorname{rg}A=2\ne\operatorname{rg}A^*=3$</td><td>$0\ \ 0\ \ 0\ |\ k$, con $k\ne0$</td><td>S.I.: $\nexists$ solución, no se resuelve</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Si es S.C.I.</span><p>Usa las dos ecuaciones del menor distinto de 0, llama $t$ a la incógnita que no está en él y haz reducción:</p><div class="mz-fila"><div class="formula">$$ \left\{\begin{aligned}x+y-z&amp;=1\\x-y+3z&amp;=5\end{aligned}\right.\qquad z=t\Rightarrow\left\{\begin{aligned}x+y&amp;=1+t\\x-y&amp;=5-3t\end{aligned}\right. $$</div><div class="formula">$$ \begin{aligned}E_1+E_2:\ 2x&amp;=6-2t\iff x=3-t\\y&amp;=1+t-(3-t)=2t-2\end{aligned} $$</div></div><p>Solución: $(3-t,\,2t-2,\,t)$, con $t\in\mathbb R$.</p></div><div class="recuadro def"><span class="tit">Si no hay tantas ecuaciones como incógnitas</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>2 ecuaciones y 3 incógnitas</td><td>$\operatorname{rg}A\le2&lt;3$: nunca es S.C.D.</td></tr><tr><td>3 ecuaciones y 2 incógnitas</td><td>$|A^*|\ne0\Rightarrow\operatorname{rg}A^*=3$ y $\operatorname{rg}A\le2$: S.I. Si $|A^*|=0$, compara los rangos.</td></tr></tbody></table></div></div>
   <div class="ppau" data-a="2" data-s="Clasificar: S.C.D., S.C.I. o S.I."></div>
 </div>
 <div class="tarjeta-tipo c2" id="tipo-3">
