@@ -1078,7 +1078,20 @@ document.addEventListener("mates:listo", ()=>{
   const anuncia = inp => { const o = inp.parentElement && inp.parentElement.querySelector("output"); if(o) inp.setAttribute("aria-valuetext", o.textContent.trim()); };
   document.addEventListener("input", e => { if(e.target.matches && e.target.matches(".lab input[type=range]")) anuncia(e.target); });
   document.addEventListener("lab:listo", e => e.target.querySelectorAll("input[type=range]").forEach(anuncia));
-  const pintaGrafs = (raiz=document) => raiz.querySelectorAll("svg[data-graf]:not([data-pintada])").forEach(svg=>{ const f = ESTATICAS[svg.dataset.graf]; if(f){ svg.dataset.pintada = "1"; f(svg); vigila(svg, ()=>f(svg)); } });
+  /* Gráficas de las soluciones: que ninguna etiqueta se salga ni pise a otra, y que los números del eje no queden debajo de una etiqueta ni pegados */
+  const acomoda = svg => { if(!svg.closest(".hoja-graf") || svg.dataset.graf === "signo2") return;
+    const vb = svg.viewBox.baseVal; if(!vb || !vb.width) return;
+    const caja = t => { const b = t.getBBox(); return {t, x:b.x, y:b.y + b.height*.18, w:b.width, h:b.height*.64}; };
+    const choca = (a, b, m) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m;
+    const mueve = (c, dx, dy) => { const t = c.t; if(!t.hasAttribute("x")) return; t.setAttribute("x", +t.getAttribute("x") + dx); t.setAttribute("y", +t.getAttribute("y") + dy); c.x += dx; c.y += dy; };
+    const ets = [...svg.querySelectorAll("text.etq")].filter(t => !t.hasAttribute("transform")).map(caja).filter(c => c.w);
+    ets.forEach(c => { const d = c.x < vb.x + 3 ? vb.x + 3 - c.x : c.x + c.w > vb.x + vb.width - 3 ? vb.x + vb.width - 3 - c.x - c.w : 0;
+      const e = c.y < vb.y + 3 ? vb.y + 3 - c.y : c.y + c.h > vb.y + vb.height - 3 ? vb.y + vb.height - 3 - c.y - c.h : 0; if(d || e) mueve(c, d, e); });
+    ets.forEach((c, i) => { const mal = dy => ets.some((o, j) => j < i && choca({...c, y:c.y + dy}, o, 0)) || c.y + dy < vb.y + 3 || c.y + dy + c.h > vb.y + vb.height - 3;
+      if(ets.some((o, j) => j < i && choca(c, o, 0))) for(let k = 2; k <= 34; k += 2){ if(!mal(-k)){ mueve(c, 0, -k); break; } if(!mal(k)){ mueve(c, 0, k); break; } } });
+    const ms = [...svg.querySelectorAll("text.marca-eje")].map(caja).filter(c => c.w), puestas = [];
+    ms.forEach(m => { if(ets.some(c => choca(m, c, 1)) || puestas.some(o => choca(m, o, 3))) m.t.setAttribute("visibility", "hidden"); else puestas.push(m); }); };
+  const pintaGrafs = (raiz=document) => raiz.querySelectorAll("svg[data-graf]:not([data-pintada])").forEach(svg=>{ const f = ESTATICAS[svg.dataset.graf]; if(f){ svg.dataset.pintada = "1"; const pon = ()=>{ f(svg); acomoda(svg); }; pon(); vigila(svg, pon); if(document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(pon); } });
   window.pintaGrafs = pintaGrafs;
   pintaGrafs();
 });
