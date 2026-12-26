@@ -78,10 +78,24 @@ window.reparteHojas = function(f){
   var giro = f.closest(".gira"), giros = giro && giro.getAnimations ? giro.getAnimations().map(function(x){ var t = x.currentTime; x.currentTime = x.effect.getComputedTiming().endTime; return [x, t]; }) : [];
   /* una tabla o una fórmula algo más ancha que la hoja se escribe un poco más pequeña, para verla entera */
   var tope = f.getBoundingClientRect().left + W - 2;
-  todos(".katex-display,table,.tpau-enu-b .katex,.ejemplo .katex", function(x){ if(x.dataset.k){ x.style.fontSize = ""; delete x.dataset.k; } });
-  todos(".katex-display,table,.tpau-enu-b .katex,.ejemplo .katex", function(x){ if(x.closest(".katex-display,table") !== (x.matches(".katex") ? null : x) || x.closest(".lab,.tc-lab") || x.closest(".tpau") && !x.closest(".tpau-enu")) return; var b = x.getBoundingClientRect(), t = x.tagName === "TABLE", w = Math.max(b.width, x.scrollWidth), h = Math.min(tope, x.parentNode.getBoundingClientRect().right + 1) - b.left, j;
+  todos(".katex-display,table,.tpau-enu-b .katex,.ejemplo .katex,.tc-solo .katex", function(x){ if(x.dataset.k){ x.style.fontSize = ""; delete x.dataset.k; } });
+  todos(".katex-display,table,.tpau-enu-b .katex,.ejemplo .katex,.tc-solo .katex", function(x){ if(x.closest(".katex-display,table") !== (x.matches(".katex") ? null : x) || x.closest(".lab,.tc-lab") || x.closest(".tpau") && !x.closest(".tpau-enu")) return; var b = x.getBoundingClientRect(), t = x.tagName === "TABLE", w = Math.max(b.width, x.scrollWidth), h = Math.min(tope, x.parentNode.getBoundingClientRect().right + 1) - b.left, j;
     if(!b.width || w <= h + 3) return; var s = parseFloat(getComputedStyle(x).fontSize); x.dataset.k = 1;
-    for(j = 0; j < 4 && w > h + 1; j++){ s *= Math.max(.7, h / w * .99); x.style.fontSize = s + "px"; w = Math.max(t ? x.getBoundingClientRect().width : 0, x.scrollWidth); } });
+    for(j = 0; j < 4 && w > h + 1; j++){ s *= Math.max(.7, h / w * .99); x.style.fontSize = s + "px"; w = Math.max(t || !x.scrollWidth ? x.getBoundingClientRect().width : 0, x.scrollWidth); } });
+  /* una fórmula de línea que se parte pasa entera al renglón siguiente; si allí falta poco, o si delante solo tiene «a)», se escribe algo más pequeña */
+  function letra(x){ return parseFloat(getComputedStyle(x).fontSize); }
+  todos(".m-junta", function(x){ x.classList.remove("m-junta"); }); todos("[data-j]", function(x){ x.style.fontSize = ""; delete x.dataset.j; });
+  function junta(q){ var J = []; todos(q, function(k){ var r = [].map.call(k.querySelectorAll(".katex-html>.base"), function(x){ return x.getBoundingClientRect(); }), p = k.parentNode, n = k.closest(".tc-nw,.m-nw"), f, c, d, o, w = 0, z = 0, e = 1;
+      if(!r.length || !r[0].width || k.closest(".katex-display") || k.matches(".tc-solo .katex")) return; f = letra(k.matches(".katex") ? k : k.querySelector(".katex"));
+      if(n && n !== k && n.lastChild.nodeType === 3) z = n.lastChild.data.length * f * .3;   /* el signo que lleva detrás */
+      while(/^inline/.test(getComputedStyle(p).display)) p = p.parentNode; c = getComputedStyle(p); o = p.getBoundingClientRect().left + parseFloat(c.paddingLeft); d = p.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - 4;
+      if(!r.some(function(x, i){ return i && x.left < r[i - 1].right - 2; }) && r[r.length - 1].right + z <= tope + 3) return;
+      r.forEach(function(x){ w += x.width; }); o = r[0].left - o; d -= z;
+      if(o > 4 && o < 50 && c.textAlign !== "center") e = Math.min(1, (d - o) / w); else if(w > d) e = d / w;
+      if(e === 1 || e >= Math.max(.7, 18 / f)) J.push([n || k, p, k, e]); });
+    J.forEach(function(x){ x[0].classList.add("m-junta"); if(x[3] < 1){ x[2].dataset.j = 1; x[2].style.fontSize = letra(x[2]) * x[3] + "px"; } });
+    J.forEach(function(x){ if(x[0].getBoundingClientRect().right > x[1].getBoundingClientRect().right + 1){ x[0].classList.remove("m-junta"); x[2].style.fontSize = ""; delete x[2].dataset.j; } }); }
+  junta(".tc-solo,.katex"); junta(".tc-solo:not(.m-junta)>span");
   var y0 = f.getBoundingClientRect().top;
   function caja(x){ var r = x.getBoundingClientRect(); return {a: r.top - y0, b: r.bottom - y0, h: r.height}; }
   var ENTERO = "p,li,.m-renglones,.bt-op,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.tc-lab,.katex-display,.tc-reg,.tc-seguidas,details.plegado[open]", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.tpau-enu-cab,.cm-raiz,.drot,.tpau-mas-t,.tpau-mas-ay";
@@ -136,9 +150,9 @@ window.creceHoja = function(f){
     for(k = 0; k < 3; k++){ f.style.setProperty("--letra", [.96, .92, .88][k]); R = reparteHojas(f); if(R.n < n) return R; }
     f.style.removeProperty("--letra"); return reparteHojas(f); }
   /* en el móvil la letra solo crece si no parte más operaciones que antes */
-  function partidas(){ return [].filter.call(f.querySelectorAll(".katex-html"), function(x){ var b = x.querySelectorAll(":scope>.base"), n = b.length; if(n < 2) return false; var p = b[0].getBoundingClientRect(), u = b[n - 1].getBoundingClientRect(); return u.left < p.left + 2 || u.top > p.bottom - 2; }).length; }
+  function partidas(){ return [].filter.call(f.querySelectorAll(".katex-html"), function(x){ var b = x.querySelectorAll(":scope>.base"), n = b.length; if(n < 2) return false; var p = b[0].getBoundingClientRect(), u = b[n - 1].getBoundingClientRect(); return u.left < p.left + 2 || u.top > p.bottom - 2; }).length + f.querySelectorAll("[data-j]").length; }
   c0 = partidas();
-  function cabe(){ var b = f.getBoundingClientRect().right + 2; return [].every.call(f.querySelectorAll(".katex-html,table,p,li"), function(x){ return x.getBoundingClientRect().right <= b; }); }
+  function cabe(){ var b = f.getBoundingClientRect().right + 2; return [].every.call(f.querySelectorAll(".katex-html,table,p,li,svg"), function(x){ return x.getBoundingClientRect().right <= b || x.closest(".m-ancha"); }); }
   for(k = 0; k < L.length; k++){ f.style.setProperty("--letra", L[k]); R = reparteHojas(f); if(R.n === 1 && cabe() && partidas() <= c0) return R; }
   f.style.removeProperty("--letra"); return reparteHojas(f);
 };
