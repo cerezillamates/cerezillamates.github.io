@@ -37,6 +37,7 @@ html.profe .pp-cerrado{display:none}
 .dpb text{font-size:17px;font-weight:700;fill:var(--tinta,#1c2430)}.dpb text.g{font-size:19px;fill:#1f4fd8}.dpb text.r{fill:#b3261e}.dpb text.v{fill:#1f6f3a}.dpb text.az{fill:#1f4fd8}
 .dpb .in{stroke:#1f4fd8;stroke-width:6;stroke-opacity:.35}.dpb .h{fill:#fff;stroke:#1f4fd8;stroke-width:2.2}.dpb .ok{fill:#1f6f3a}.dpb .no{fill:#b3261e}
 .dpb-p{display:block;width:min(100%,15em);height:auto}.dpb-p .d0{fill:none;stroke:#8b93a3;stroke-width:1.6}.dpb-p .d1{fill:#1f4fd8}.dpb-p .g1{stroke:#a8480f}.dpb-p .g2{stroke:#0f6b4f}
+.tabla-cont td.cal{color:#1f4fd8;font-weight:700}
 .dpb-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12em,100%),1fr));gap:0 14px;align-items:start}
 /* en el móvil: los conjuntos, más pequeños, y en la tabla de muestreos el dibujo debajo de su frase */
 @media (max-width:820px){.tarjeta-tipo figure.dpb.cj{max-width:225px;margin:4px auto}.dpb-t,.dpb-t tbody,.dpb-t tr{display:block}.dpb-t td{display:block;padding:0!important;border:0!important}.dpb-t tr{padding:.35em 0;border-bottom:1px solid #d8deea}.dpb-t .dpb-p{width:min(100%,12em);margin:.25em 0}}

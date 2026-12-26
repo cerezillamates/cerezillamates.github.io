@@ -23,6 +23,7 @@ function tex(raiz){
     }
     if(hay){ frag.append(t.slice(i)); n.replaceWith(frag); }
   });
+  if(window.Mates && Mates.pega) Mates.pega(raiz);
 }
 /* fórmulas que vienen como texto dentro de HTML (enunciados y soluciones) */
 function conTex(html){ const d = document.createElement("div"); d.innerHTML = html; tex(d); arboles(d); return d.innerHTML; }

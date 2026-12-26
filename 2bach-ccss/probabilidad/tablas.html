@@ -21,17 +21,17 @@
 <meta property="og:description" content="Tablas de contingencia para la PAU de Matemáticas Aplicadas a las CCSS II de Andalucía: teoría, pasos y ejercicios de la PAU resueltos a mano.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261225c8">
-<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a6">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261226a7">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=20261226a7">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
-<script src="../../assets/v2/mates.js?v=20261226a5" defer></script>
+<script src="../../assets/v2/mates.js?v=20261226a7" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
 <script src="pau/datos.js?v=20261226a4" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261225c8" defer></script>
-<script src="../../assets/v2/prob-pau.js?v=20261226a6" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=20261226a7" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
-<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a6">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226a7">
 </head>
 <body class="marco" data-volver="../../2bach-ccss.html#tema-5" data-tema="Probabilidad" style="--tapa:#232c55">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -60,13 +60,12 @@
   <h2>Teoría y ejercicios de la PAU</h2>
 <div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span><span id="tipo-2"></span>
   <h3>Con porcentajes: completar la tabla</h3>
-  <table class="tabla tabla-cont"><thead><tr><th></th><th>$B$</th><th>$\bar B$</th><th>Total</th></tr></thead><tbody><tr><th>$A$</th><td>$P(A\cap B)$</td><td>$P(A\cap\bar B)$</td><td>$P(A)$</td></tr><tr><th>$\bar A$</th><td>$P(\bar A\cap B)$</td><td>$P(\bar A\cap\bar B)$</td><td>$P(\bar A)$</td></tr><tr><th>Total</th><td>$P(B)$</td><td>$P(\bar B)$</td><td>$1$</td></tr></tbody></table><p>De los que tienen $B$, tienen $A$…: es $P(A\,|\,B)$, y la casilla es $P(A\cap B)=P(B)\cdot P(A\,|\,B)$.</p>
-  <div class="recuadro def"><span class="tit">Una intersección y los totales</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><p>Con una casilla y los totales se completa la tabla $2\times2$. Si el dato es el total ($P(F)=0{,}12$), la casilla que falta es el total menos lo conocido.</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">La tabla</span><table class="tabla tabla-cont"><thead><tr><th></th><th>$B$</th><th>$\bar B$</th><th>Total</th></tr></thead><tbody><tr><th>$A$</th><td>$P(A\cap B)$</td><td>$P(A\cap\bar B)$</td><td>$P(A)$</td></tr><tr><th>$\bar A$</th><td>$P(\bar A\cap B)$</td><td>$P(\bar A\cap\bar B)$</td><td>$P(\bar A)$</td></tr><tr><th>Total</th><td>$P(B)$</td><td>$P(\bar B)$</td><td>$1$</td></tr></tbody></table><p>Cada fila y cada columna suman su total: con una casilla y los totales se completa.</p><p>«De los que tienen $B$, tienen $A$» es $P(A\,|\,B)$. La casilla es $P(A\cap B)=P(B)\cdot P(A\,|\,B)$.</p></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>El 60 % tiene perro ($A$), el 50 % tiene gato ($B$) y el 20 %, los dos:</p><table class="tabla tabla-cont"><thead><tr><th></th><th>$B$</th><th>$\bar B$</th><th>Total</th></tr></thead><tbody><tr><th>$A$</th><td>0,2</td><td class="cal">0,4</td><td>0,6</td></tr><tr><th>$\bar A$</th><td class="cal">0,3</td><td class="cal">0,1</td><td class="cal">0,4</td></tr><tr><th>Total</th><td>0,5</td><td class="cal">0,5</td><td>1</td></tr></tbody></table><p>En azul, lo que se calcula restando.</p><div class="formula">$$ P(\bar A\cap\bar B)=0{,}1\qquad P(A\,|\,B)=\frac{0{,}2}{0{,}5}=0{,}4 $$</div></div></div>
   <h4 class="tpau-h4">El total como dato</h4><div class="ppau" data-a="4" data-s="El total como dato"></div><h4 class="tpau-h4">Completar dadas intersecciones</h4><div class="ppau" data-a="4" data-s="Completar dadas intersecciones"></div>
 </div>
 <div class="tarjeta-tipo c1" id="tipo-3"><span id="tipo-4"></span>
   <h3>Con números</h3>
-  <div class="recuadro def"><span class="tit">Recuentos</span><div class="formula">$$ P(A\,|\,B)=\frac{n(A\cap B)}{n(B)}\qquad P(A)=\frac{n(A)}{n} $$</div><p>Si la tabla viene dada, añade los totales que falten y lee. Con números, divide al final.</p></div>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Recuentos</span><div class="formula">$$ P(A)=\frac{n(A)}{n} $$</div><div class="formula">$$ P(A\,|\,B)=\frac{n(A\cap B)}{n(B)} $$</div><p>Si la tabla viene dada, añade los totales que falten y lee. Con números, divide al final.</p></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>De 120 alumnos, 72 vienen en autobús. De los 50 de 1.º, 35 vienen en autobús:</p><table class="tabla tabla-cont"><thead><tr><th></th><th>1.º</th><th>2.º</th><th>Total</th></tr></thead><tbody><tr><th>Autobús</th><td>35</td><td class="cal">37</td><td>72</td></tr><tr><th>Andando</th><td class="cal">15</td><td class="cal">33</td><td class="cal">48</td></tr><tr><th>Total</th><td>50</td><td class="cal">70</td><td>120</td></tr></tbody></table><div class="formula">$$ P(\text{bus})=\tfrac{72}{120}=0{,}6 $$</div><div class="formula">$$ P(\text{bus}\,|\,\text{1.º})=\tfrac{35}{50}=0{,}7 $$</div><div class="formula">$$ P(\text{1.º}\,|\,\text{bus})=\tfrac{35}{72}\approx0{,}4861 $$</div></div></div>
   <h4 class="tpau-h4">Datos numéricos</h4><div class="ppau" data-a="4" data-s="Datos numéricos (sin %)"></div><h4 class="tpau-h4">Dada la tabla</h4><div class="ppau" data-a="4" data-s="Dada la tabla"></div>
 </div>
 </section>

@@ -50,7 +50,7 @@ function draw0(){
   [[6,1],[5,0],[6,0],[4,2]].forEach(([x, y]) => p.el('text', {x:p.X(x), y:p.Y(y) + 4.5, 'text-anchor':'middle', 'font-size':13, 'font-weight':700, fill:'var(--r2)'}, '✗'));
   p.dot(5.5, .75, '(5,5; 0,75)', 'var(--amb)', 9, 4);
   p.el('circle', {cx:p.X(5), cy:p.Y(1), r:7.5, fill:'none', stroke:'var(--acc)', 'stroke-width':2.4});
-  p.dot(5, 1, '(5, 1): F = 13', 'var(--acc)', -34, -14);
+  p.dot(5, 1, '(5, 1): F = 13', 'var(--acc)', -8, -26);
 }
 function drawE(){
   const p = Plot($('#plotE'), 8, 4, 1);
@@ -98,7 +98,7 @@ function draw1(){
   if (rg) p.poly(TRI, 'var(--acc)', .45);
   if (r1) { p.line(2, 3, 60, 'var(--r1)'); p.text(17.5, 10.6, 'r₁: 2x + 3y = 60', 'var(--r1)'); p.arrow(24, 4, -1.1, -1.65, 'var(--r1)'); p.arrow(15, 10, -1.1, -1.65, 'var(--r1)'); }
   if (r2) { p.line(2, 1, 28, 'var(--r2)'); p.text(3.2, 24, 'r₂: 2x + y = 28', 'var(--r2)'); p.arrow(10, 8, 1.9, 0.95, 'var(--r2)'); p.arrow(6.5, 15, 1.9, 0.95, 'var(--r2)'); }
-  if (rg) { p.dot(14, 0, 'A(14, 0)', 'var(--ink)', -20, -10); p.dot(30, 0, 'B(30, 0)', 'var(--ink)', -8, -14); p.dot(6, 16, 'C(6, 16)'); }
+  if (rg) { p.dot(14, 0, 'A(14, 0)', 'var(--ink)', 7, -7); p.dot(30, 0, 'B(30, 0)', 'var(--ink)', -28, -30); p.dot(6, 16, 'C(6, 16)'); }
   if (cut) { p.dot(0, 20, '(0, 20) ✗', 'var(--r2)'); p.dot(0, 28, '(0, 28) ✗', 'var(--r2)'); }
   p.dot(0, 0, '', 'var(--vio)');
 }
@@ -133,7 +133,7 @@ function draw4(){
   if (a || b) p.line(a, b, k, 'var(--amb)', 3, '6 4');
   V.forEach(([n,x,y,f]) => p.dot(x, y, n + ': ' + f, f === mx ? 'var(--acc)' : 'var(--ink)', n === 'B' ? -14 : 6, n === 'B' ? -14 : -8));
   const st = k < mn ? 'no toca la región' : k > mx ? 'no toca la región (supera el máximo)' : k === mx ? 'toca la región solo en el óptimo' : k === mn ? 'toca la región en el mínimo' : 'corta la región';
-  p.text(1, 29, `F = ${k}: ${st}`, 'var(--amb)');
+  p.text(2.6, 29, `F = ${k}: ${st}`, 'var(--amb)');
 }
 if ($('#plot4')) ['#fa','#fb','#k4'].forEach(id => $(id).addEventListener('input', draw4));
 
@@ -365,13 +365,14 @@ function drawSol(svg, s){ const p = Plot(svg, s.xmax, s.ymax, s.step, s); p.poly
   /* las ecuaciones de los ejes, como se escriben en el examen */
   const eje = (x, y, t, an) => p.el('text', {x, y, 'font-size':10.5, 'font-weight':700, fill:'var(--ink)', 'text-anchor':an, 'paint-order':'stroke', stroke:'var(--hoja)', 'stroke-width':4, 'stroke-linejoin':'round'}, t);
   const es = (a, b) => s.lines.some(l => !l[2] && !l[a] && l[b]);
-  if (!es(0, 1)) eje(p.X(s.xmax) - 6, p.Y(0) - 6, 'y = 0', 'end');
-  if (!es(1, 0)) (s.ymin || 0) < 0 ? eje(p.X(0) + 5, p.Y(s.ymin) - 4, 'x = 0', 'start') : eje(p.X(0) + 20, p.Y(s.ymax) + 5, 'x = 0', 'start');
+  const F = svg.dataset && (svg.dataset.plj || svg.dataset.pl);   // en las fichas la letra es mayor: más hueco con la «y» y con el último vértice
+  if (!es(0, 1)) s.y0 != null ? eje(p.X(s.y0), p.Y(0) - 6, 'y = 0', 'start') : eje(p.X(s.xmax) + (F ? 4 : -6), p.Y(0) - (F ? 24 : 6), 'y = 0', 'end');
+  if (!es(1, 0)) (s.ymin || 0) < 0 ? eje(p.X(0) + 5, p.Y(s.ymin) - 4, 'x = 0', 'start') : eje(p.X(0) + (F ? 27 : 20), p.Y(s.ymax) + (F ? 6 : 5), 'x = 0', 'start');
   s.lines.forEach(l => p.text(l[6], l[7], l[5], l[3], l[8]));
   if (s.fline){ const f = s.fline; p.text(f[4], f[5], f[3], 'var(--ink)', f[6]); }
   p.el('text', {x:p.X(s.R[0]), y:p.Y(s.R[1]), 'font-size':18, 'font-weight':700, 'font-style':'italic', fill:'var(--acc)', 'text-anchor':'middle'}, 'R');
-  s.dots.forEach(d => { const lx = d[4] != null ? d[4] : d[0], ly = d[5] != null ? d[5] : d[1], an = d[6] || 'start',
-      txt = d[4] != null ? d[2] : '  ' + d[2];
+  s.dots.forEach(d => { const an = d[6] || 'start', lx = d[4] != null ? d[4] : d[0] + (an === 'end' ? -8 : 8) / sx, ly = d[5] != null ? d[5] : d[1] - (d[4] != null ? 0 : 4 / sy),
+      txt = d[2];
     if (d[3] === 2){ p.el('text', {x:p.X(d[0]), y:p.Y(d[1]) + 5, 'text-anchor':'middle', 'font-size':14, 'font-weight':700, fill:'var(--r2)'}, '✗'); p.text(lx, ly, txt, 'var(--r2)', an); }
     else if (d[3] === 1){ p.el('circle', {cx:p.X(d[0]), cy:p.Y(d[1]), r:4.5, fill:'var(--card)', stroke:'var(--r2)', 'stroke-width':2}); p.text(lx, ly, txt, 'var(--r2)', an); }
     else if (d[3] === 3){ p.el('circle', {cx:p.X(d[0]), cy:p.Y(d[1]), r:3.4, fill:'var(--acc)'}); if (d[2]) p.text(lx, ly, txt, 'var(--acc)', an); }
