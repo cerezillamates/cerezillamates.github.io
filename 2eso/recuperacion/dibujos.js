@@ -1,6 +1,7 @@
 /* Dibujos de la 3.ª prueba: cuerpos con las aristas de detrás a trazos y gráficas. Se carga detrás de figuras.js.
    DIB.cuerpo(base, h, s, rótulos): base = puntos [x, fondo]; s = tamaño de la tapa respecto a la base (1 prisma, 0 pirámide, 0,5 tronco)
-   DIB.graf({x:[a,b,paso], y:[a,b,paso], …, c:[curvas]}) · DIB.recta(m, n, p, q): la recta y = mx + n con los dos puntos que la dibujan */
+   DIB.graf({x:[a,b,paso], y:[a,b,paso], …, c:[curvas], cada una {l: puntos | s: puntos que suaviza, c: color, d: a trazos, f: color del relleno}, p:[[x, y, texto, dx, dy, color, hueco]]})
+   DIB.recta(m, n, p, q): la recta y = mx + n con los dos puntos que la dibujan */
 (function(){
 "use strict";
 var AZ = "#1c3dc2", RO = "#c81e25", VE = "#0f7a46", TI = "#1b2130";
@@ -36,8 +37,8 @@ function graf(o){ var W = o.w || 640, H = o.h || 330, i0 = o.i || 56, ar = o.a |
   var ex = Math.max(y[0], 0), ey = Math.max(x[0], 0); s += '<path d="M' + X(x[0]) + " " + Y(ex) + "H" + X(x[1]) + "M" + X(ey) + " " + Y(y[0]) + "V" + Y(y[1]) + '" stroke="' + TI + '" stroke-width="2.4" fill="none"/>';
   (o.xt || []).forEach(function(q){ var a = Array.isArray(q) ? q : [q, num(q)]; s += t(X(a[0]), Y(ex) + 21, a[1], "", "", o.z); }); (o.yt || []).forEach(function(q){ s += t(X(ey) - 8, Y(q) + 6, num(q), "", "end", o.z); });
   if(o.yl) s += t(6, 18, o.yl, "", "start"); if(o.xl) s += t(W - 8, H - 4, o.xl, "", "end");
-  o.c.forEach(function(c){ var Q = c.s ? suave(c.s) : c.l; s += '<polyline points="' + Q.map(function(p){ return X(p[0]) + "," + Y(p[1]); }).join(" ") + '" fill="none" stroke="' + (c.c || RO) + '" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'; });
-  (o.p || []).forEach(function(p){ s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5.5" fill="' + TI + '"/>' + (p[2] ? t(X(p[0]) + (p[3] || 0), Y(p[1]) + (p[4] || 0), p[2], p[5]) : ""); });
+  o.c.forEach(function(c){ var Q = c.s ? suave(c.s) : c.l; if(c.f){ s += '<polygon points="' + Q.map(function(p){ return X(p[0]) + "," + Y(p[1]); }).join(" ") + '" fill="' + c.f + '" fill-opacity=".2"/>'; return; } s += '<polyline points="' + Q.map(function(p){ return X(p[0]) + "," + Y(p[1]); }).join(" ") + '" fill="none" stroke="' + (c.c || RO) + '" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"' + (c.d ? ' stroke-dasharray="9 9"' : "") + '/>'; });
+  (o.p || []).forEach(function(p){ s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5.5" fill="' + (p[6] ? "#fff" : TI) + '"' + (p[6] ? ' stroke="' + TI + '" stroke-width="2.6"' : "") + '/>' + (p[2] ? t(X(p[0]) + (p[3] || 0), Y(p[1]) + (p[4] || 0), p[2], p[5]) : ""); });
   return '<svg class="tc-graf" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + o.alt + '">' + s + "</svg>"; }
 function recta(m, n, p, q, eq){ var L = 6, Z = []; [[-L, -L*m+n], [L, L*m+n]].concat(m ? [[(L-n)/m, L], [(-L-n)/m, -L]] : []).forEach(function(a){ if(Math.abs(a[0]) <= L + 1e-9 && Math.abs(a[1]) <= L + 1e-9 && !Z.some(function(b){ return Math.abs(b[0]-a[0]) + Math.abs(b[1]-a[1]) < 1e-6; })) Z.push(a); });
   return graf({w:300, h:300, i:8, a:8, b:8, x:[-6,6,1], y:[-6,6,1], xt:[-5,5], yt:[-5,5], z:17, c:[{l:Z, c:AZ}], p:[p, q], alt:"Recta " + eq + ", que pasa por (" + num(p[0]) + ", " + num(p[1]) + ") y (" + num(q[0]) + ", " + num(q[1]) + ")"}); }
