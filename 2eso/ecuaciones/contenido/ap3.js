@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {tabla:()=>"",rect:()=>""};
 TEMA.registrar({
   num: 3, titulo: "Ecuaciones de segundo grado",
+  videos: [{t:"Vídeo. Ecuaciones de segundo grado (Profesor10demates)", url:"https://www.youtube.com/watch?v=jTjjQXy2URs"}],
   clase: [
     { nivel:"Aplicación", min:5, enun:R`Resuelve, sin la fórmula:<br><b>a)</b> $x^2 = 49$ $\qquad$ <b>b)</b> $2x^2 - 50 = 0$ $\qquad$ <b>c)</b> $x^2 + 9 = 0$`,
       pasos:[R`<b>a)</b> $x = \pm\sqrt{49} = \pm 7$`, R`<b>b)</b> $2x^2 = 50 \;\Rightarrow\; x^2 = 25 \;\Rightarrow\; x = \pm 5$`, R`<b>c)</b> $x^2 = -9$. Ningún número al cuadrado da negativo: no tiene solución`],

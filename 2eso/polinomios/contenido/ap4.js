@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {area:()=>""};
 TEMA.registrar({
   num: 4, titulo: "Identidades notables y factor común",
+  videos: [{t:"Vídeo. Binomios al cuadrado (Profesor10demates)", url:"https://www.youtube.com/watch?v=JkiAV2vtwr0&t=3031s"}, {t:"Vídeo. Sacar factor común (Profesor10demates)", url:"https://www.youtube.com/watch?v=2yKQ-Uy2eH0"}],
   clase: [
     { nivel:"Aplicación", min:5, enun:R`Desarrolla:<br><b>a)</b> $(x + 4)^2$ $\qquad$ <b>b)</b> $(x - 3)^2$ $\qquad$ <b>c)</b> $(x - 3)(x + 3)$`,
       pasos:[R`<b>a)</b> $x^2 + 2 \cdot x \cdot 4 + 4^2 = x^2 + 8x + 16$`, R`<b>b)</b> $x^2 - 2 \cdot x \cdot 3 + 3^2 = x^2 - 6x + 9$`, R`<b>c)</b> $x^2 - 3^2 = x^2 - 9$`],

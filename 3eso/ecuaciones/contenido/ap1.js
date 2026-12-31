@@ -3,6 +3,7 @@
 const R = String.raw;
 TEMA.registrar({
   num: 1, titulo: "Ecuaciones de primer grado",
+  videos: [{t:"Vídeo. Ecuaciones con paréntesis y fracciones (Profesor10demates)", url:"https://www.youtube.com/watch?v=WTVrK2zeGQo"}],
   clase: [
     { nivel:"Aplicación", min:6, enun:R`Resuelve: $\;3(x + 1) - 2x = 7 - 2(x - 4) + 5(x + 2)$`,
       pasos:[R`Quito paréntesis: $3x + 3 - 2x = 7 - 2x + 8 + 5x + 10$`, R`Reduzco cada miembro: $x + 3 = 3x + 25$`, R`$x - 3x = 25 - 3 \;\Rightarrow\; -2x = 22$`, R`$x = \dfrac{22}{-2} = -11$`],

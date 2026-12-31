@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {tabla:()=>""};
 TEMA.registrar({
   num: 2, titulo: "Ecuaciones de segundo grado",
+  videos: [{t:"Vídeo. Ecuaciones de segundo grado completas (Profesor10demates)", url:"https://www.youtube.com/watch?v=jTjjQXy2URs"}, {t:"Vídeo. Ecuaciones de segundo grado incompletas (Profesor10demates)", url:"https://www.youtube.com/watch?v=ddUSNV8UX5A"}],
   clase: [
     { nivel:"Aplicación", min:6, enun:R`Resuelve sin la fórmula:<br><b>a)</b> $4x^2 - 5x = 0$ $\qquad$ <b>b)</b> $9x^2 - 4 = 0$ $\qquad$ <b>c)</b> $2x^2 + 18 = 0$`,
       pasos:[R`<b>a)</b> $x(4x - 5) = 0$: $\;x = 0 \;$ o $\; 4x - 5 = 0 \;\Rightarrow\; x = \dfrac{5}{4}$`, R`<b>b)</b> $x^2 = \dfrac{4}{9} \;\Rightarrow\; x = \pm\sqrt{\dfrac{4}{9}} = \pm\dfrac{2}{3}$`, R`<b>c)</b> $x^2 = -9$: no tiene solución`],

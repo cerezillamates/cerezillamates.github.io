@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {tabla:()=>"",sis:()=>""}, S = A.sis;
 TEMA.registrar({
   num: 2, titulo: "Problemas con sistemas",
+  videos: [{t:"Vídeo. Problema: billetes de 10 € y de 20 € (Profesor10demates)", url:"https://www.youtube.com/watch?v=ibhC36gfelc&t=638s"}, {t:"Vídeo. Problema de mezclas (Profesor10demates)", url:"https://www.youtube.com/watch?v=lLIclhQVtJc&t=2710s"}],
   clase: [
     { nivel:"Aplicación", min:6, enun:"En un garaje hay 44 vehículos entre coches y motos. En total suman 148 ruedas. ¿Cuántos hay de cada clase?",
       pasos:[R`Coches: $x$. Motos: $y$`, R`Vehículos y ruedas: ${S("x + y = 44","4x + 2y = 148")}`, R`Primera por $-2$: $-2x - 2y = -88$. Sumo con la segunda: $2x = 60 \;\Rightarrow\; x = 30$`, R`$30 + y = 44 \;\Rightarrow\; y = 14$`],

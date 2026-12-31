@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {ruffini:()=>""};
 TEMA.registrar({
   num: 4, titulo: "Factorización y fracciones algebraicas",
+  videos: [{t:"Vídeo. Factorizar un polinomio (Profesor10demates)", url:"https://www.youtube.com/watch?v=PMZkNgs8F3M&t=1996s"}],
   clase: [
     { nivel:"Aplicación", min:6, enun:R`Factoriza:<br><b>a)</b> $8x^5 + 4x^3$ $\qquad$ <b>b)</b> $3x^3 + 18x^2 + 27x$ $\qquad$ <b>c)</b> $5x^3 - 40x^2 + 80x$`,
       pasos:[R`<b>a)</b> $4x^3(2x^2 + 1)$. El paréntesis no se puede descomponer más`, R`<b>b)</b> $3x(x^2 + 6x + 9) = 3x(x + 3)^2$`, R`<b>c)</b> $5x(x^2 - 8x + 16) = 5x(x - 4)^2$`],

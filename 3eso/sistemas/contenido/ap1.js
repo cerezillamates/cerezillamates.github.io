@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {rectas:()=>"",sis:()=>"",tabla:()=>""}, S = A.sis;
 TEMA.registrar({
   num: 1, titulo: "Sistemas de ecuaciones",
+  videos: [{t:"Vídeo. Resolver un sistema por los tres métodos (Profesor10demates)", url:"https://www.youtube.com/watch?v=pWnZrFMX2bA"}, {t:"Vídeo. Reducción, paso a paso (Profesor10demates)", url:"https://www.youtube.com/watch?v=FrMSQA1OQ64"}],
   clase: [
     { nivel:"Aplicación", min:6, enun:R`Resuelve por sustitución: $\;$ ${S("2x + y = 1","3x - 2y = 12")}`,
       pasos:[R`Despejo la $y$ de la primera: $y = 1 - 2x$`, R`Sustituyo en la segunda: $3x - 2(1 - 2x) = 12$`, R`$3x - 2 + 4x = 12 \;\Rightarrow\; 7x = 14 \;\Rightarrow\; x = 2$`, R`$y = 1 - 2 \cdot 2 = -3$`],

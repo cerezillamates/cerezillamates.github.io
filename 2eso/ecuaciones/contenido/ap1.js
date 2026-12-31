@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {balanza:()=>""};
 TEMA.registrar({
   num: 1, titulo: "Ecuaciones de primer grado",
+  videos: [{t:"Vídeo. Ecuaciones con paréntesis (Profesor10demates)", url:"https://www.youtube.com/watch?v=9dLQXOwFd30"}],
   clase: [
     { nivel:"Aplicación", min:4, enun:R`Comprueba si el valor que se da es la solución:<br><b>a)</b> $3x - 7 = 20$, con $x = 9$ $\qquad$ <b>b)</b> $-5x - 4 = 11$, con $x = 2$`,
       pasos:[R`<b>a)</b> $3 \cdot 9 - 7 = 27 - 7 = 20$. Se cumple: sí`, R`<b>b)</b> $-5 \cdot 2 - 4 = -10 - 4 = -14$, y tenía que salir $11$: no`],
