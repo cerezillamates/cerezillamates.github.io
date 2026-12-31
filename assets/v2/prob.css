@@ -79,3 +79,5 @@ html.profe .pp-cerrado{display:none}
 .dos-rectas{width:4.6em;height:auto;vertical-align:middle;margin-right:.4em}
 .palillos{display:block;width:min(100%,17em);height:auto;margin:.1em auto;font-family:inherit}
 .palillos text{font-size:18px;font-weight:700;fill:var(--tinta,#1c2430)}
+/* el exponente de una matriz (A⁻¹, Aᵗ), despegado de la letra */
+body.marco #teoria .frente .katex .mathnormal+.msupsub{margin-left:.07em}
