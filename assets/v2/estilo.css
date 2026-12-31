@@ -1705,6 +1705,7 @@ body.por-pantallas .volteo:not(.vuelta)>.dorso,body.por-pantallas .volteo.vuelta
 .tpau-enus .tpau-enu{display:block;width:auto;text-align:left;color:var(--tinta,#1d2430);font-weight:400;break-inside:avoid;margin:0 0 12px;padding:8px 12px 6px;background:#fff;border:1px solid #c9d6f6;border-radius:8px;cursor:pointer;font-size:.95rem;line-height:1.45}
 .tpau-enu:hover,.tpau-enu:focus-visible{background:#f3f6fe;outline:2px solid #9fb4ea;outline-offset:1px}
 .tpau-enus .tpau-enu.hecho{background:#f2faf4;border-color:#9fd3ad}.tpau-enus .tpau-enu.mal{border-color:#e3a3a3}
+.tpau-dif{margin:0 0 6px;font-size:.92rem;font-style:italic;color:var(--tinta-2)}
 .tpau-enu-cab{margin:0 0 4px;font-weight:700;color:var(--azul);font-size:.92rem}
 .tpau-enu-n{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border-radius:50%;background:var(--azul);color:#fff;font-size:.85rem;margin-right:4px}
 .tpau-enu-b p{margin:0 0 .4em}
