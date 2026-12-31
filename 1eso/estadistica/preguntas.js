@@ -7,7 +7,7 @@ B(1,"¿Qué variable es cuantitativa continua?",["La temperatura puede tomar cua
 B(1,"Se pregunta a 30 de los 500 vecinos de un barrio. ¿Cuál es la muestra?",["Los 30 a los que se pregunta."],"Muestra",["Los 30 vecinos","Los 500 vecinos","Los 470 que faltan"],"","La muestra es la parte a la que se pregunta.");
 B(1,"En los datos 2, 5, 2, 3, 2, 5, 4, ¿cuál es la frecuencia absoluta del 2?",["Sale 3 veces."],"Absoluta",3,"","Cuenta cuántas veces sale.");
 B(1,"De 50 alumnos, 15 llevan gafas. ¿Cuál es la frecuencia relativa?",["$$\\dfrac{15}{50} = 0,3$$"],"Relativa",.3,"","Divide entre el total.");
-B(1,"De 80 personas, 36 leen a diario, 28 a veces y el resto nunca. ¿Cuántas no leen nunca?",["$$80 - 36 - 28 = 16$$"],"Completar",16,"personas","Todas las frecuencias suman 80.");
+B(1,"De 80 personas, 36 leen a diario, 28 a veces y el resto nunca. ¿Cuántas no leen nunca?",["$$80 - 36 - 28 = 16$$No leen nunca <b>16 personas</b>."],"Completar",16,"personas","Todas las frecuencias suman 80.");
 B(2,"¿Cuántos alumnos hay en total?",["$$3 + 5 + 4 + 3 = 15$$"],"Barras",15,"alumnos","Suma las alturas de las barras.",g);
 B(2,"¿Cuántos alumnos tienen al menos 2 mascotas?",["Dos o tres.$$4 + 3 = 7$$"],"Barras",7,"alumnos","Al menos 2: 2 o más.",g);
 B(2,"El 20 % de los datos, ¿cuántos grados ocupa en un diagrama de sectores?",["$$0,2 \\cdot 360° = 72°$$"],"Sectores",72,"°","El círculo tiene 360°.");

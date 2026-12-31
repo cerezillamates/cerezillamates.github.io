@@ -3,6 +3,8 @@
    Cambio pedido por la profesora (20-11-2026): sin la fórmula C_F = I_V · C_I (solo en el tipo 1). */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 const barra = (trozos, pie) => `<figure class="dib"><div class="barra-pct">${trozos.map(t=>`<span class="${t[2]||""}" style="flex:${t[0]}">${t[1]}</span>`).join("")}</div>${pie?`<figcaption>${pie}</figcaption>`:""}</figure>`;
 const cuadro = (m1, m2, a, b, t) => `<table class="t cuadro"><tr><th>${m1}</th><th class="fl">(${t||"D"}) ⟶</th><th>${m2}</th></tr><tr><td>${a[0]}</td><td></td><td>${a[1]}</td></tr><tr><td>${b[0]}</td><td></td><td class="x">${b[1]}</td></tr></table>`;
 const pct = (mag, pa, va) => cuadro("Porcentaje (%)", mag, [pa, va], ["100", "x"], "D");
@@ -67,11 +69,11 @@ TEMA.registrar({
              R`$\dfrac{70}{100} = \dfrac{63}{x} \;\Rightarrow\; x = \dfrac{100 \cdot 63}{70} = 90$ €`,
              String.raw`<b>Otra forma:</b> con la fórmula, $C_F = I_V \cdot C_I$. $63 = 0{,}70 \cdot x \;\Rightarrow\; x = \dfrac{63}{0{,}70} = 90$ €`],
       res:"El abrigo costaba <b>90 €</b>." },
-    { nivel:"Consolidación", enun:"Unas gafas cuestan 121 € con el 21 % de IVA incluido. ¿Cuánto cuestan sin IVA?",
-      pasos:[R`Con IVA pago $100\,\% + 21\,\% = 121\,\%$`, pct("Precio (€)", "121", "121"),
-             R`$\dfrac{121}{100} = \dfrac{121}{x} \;\Rightarrow\; x = \dfrac{100 \cdot 121}{121} = 100$ €`,
-             String.raw`<b>Otra forma:</b> con la fórmula, $C_F = I_V \cdot C_I$. $121 = 1{,}21 \cdot x \;\Rightarrow\; x = \dfrac{121}{1{,}21} = 100$ €`],
-      res:"Sin IVA, las gafas cuestan <b>100 €</b>." },
+    { nivel:"Consolidación", enun:"Unas gafas cuestan 96,80 € con el 21 % de IVA incluido. ¿Cuánto cuestan sin IVA?",
+      pasos:[R`Con IVA pago $100\,\% + 21\,\% = 121\,\%$`, pct("Precio (€)", "121", "96,80"),
+             R`$\dfrac{121}{100} = \dfrac{96{,}80}{x} \;\Rightarrow\; x = \dfrac{100 \cdot 96{,}80}{121} = \dfrac{9680}{121} = 80$ €`,
+             String.raw`<b>Otra forma:</b> con la fórmula, $C_F = I_V \cdot C_I$. $96{,}80 = 1{,}21 \cdot x \;\Rightarrow\; x = \dfrac{96{,}80}{1{,}21} = 80$ €`],
+      res:"Sin IVA, las gafas cuestan <b>80 €</b>." },
     { nivel:"Consolidación", enun:"Con un descuento del 20 % me ahorro 6 € en un libro. ¿Cuánto costaba? ¿Cuánto pago?",
       pasos:["Los 6 € son el 20 % (lo que me ahorro).", pct("Precio (€)", "20", "6"),
              R`$\dfrac{20}{100} = \dfrac{6}{x} \;\Rightarrow\; x = \dfrac{100 \cdot 6}{20} = 30$ €`, R`Pago: $30 - 6 = 24$ €`],
@@ -124,8 +126,8 @@ TEMA.registrar({
       {cols:[
         [{ej:{etq:"💸 Descuento", enun:"Me han descontado 6 €, que es el 20 % del precio. ¿Cuánto costaba?",
           pasos:[pct("Precio (€)", "20", "6"), R`$x = \dfrac{100 \cdot 6}{20} = 30$ €`], res:"Costaba <b>30 €</b>."}}],
-        [{ej:{etq:"🧾 IVA", enun:"El IVA (21 %) de una factura son 21 €. ¿Cuánto es sin IVA?",
-          pasos:[pct("Precio (€)", "21", "21"), R`$x = \dfrac{100 \cdot 21}{21} = 100$ €`], res:"Sin IVA son <b>100 €</b>."}}]
+        [{ej:{etq:"🧾 IVA", enun:"El IVA (21 %) de una factura son 42 €. ¿Cuánto es sin IVA?",
+          pasos:[pct("Precio (€)", "21", "42"), R`$x = \dfrac{100 \cdot 42}{21} = 200$ €`], res:"Sin IVA son <b>200 €</b>."}}]
       ]},
       {nota:["Si me dan <b>lo que pago</b>: 80 % o 121 %. Si me dan <b>el descuento o el IVA</b>: 20 % o 21 %."]}
     ]},
@@ -142,9 +144,9 @@ TEMA.registrar({
         "Paso 2: regla de tres directa y compruebo el resultado."
       ]}]},
       {estudio:[
-        {comp:{q:"El 25 % de una cantidad es 14. ¿Cuál es la cantidad?", sol:56, explic:"25 → 14; 100 → x = 100 · 14 : 25 = 56", pista:"El total es el 100 %."}},
+        {comp:{q:"El 25 % de una cantidad es 14. ¿Cuál es la cantidad?", sol:56, explic:R`$\dfrac{25}{100} = \dfrac{14}{x}$. En cruz: $x = \dfrac{100 \cdot 14}{25} = 56$`, pista:"El total es el 100 %."}},
         {comp:{q:"Con el 21 % de IVA pago 60,50 €. ¿Precio sin IVA?", sol:50, unidad:"€", explic:"121 → 60,50; 100 → x = 100 · 60,50 : 121 = 50 €", pista:"Con IVA pagas el 121 %."}},
-        {comp:{q:"Con una rebaja del 30 % pago 63 €. ¿Cuánto costaba?", sol:90, unidad:"€", explic:"70 → 63; 100 → x = 100 · 63 : 70 = 90 €", pista:"Con la rebaja pagas el 70 %."}}
+        {comp:{q:"El alquiler de un piso ha subido un 5 % y ahora es de 630 €. ¿Cuánto era antes?", sol:frase("Antes era de 600 €"), explic:R`630 € son el 105 % de lo de antes. $\dfrac{105}{100} = \dfrac{630}{x}$, así que $x = \dfrac{100 \cdot 630}{105} = 600$`, pista:"Si sube un 5 %, ahora es el 105 %."}}
       ]}
     ]}
   ]

@@ -4,6 +4,8 @@
    Los problemas con % (coche −40 %, comida de Navidad, bolígrafos +25 %) están en el apartado 6.1, después de los %. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 const tabla = (filas) => `<table class="t tprop">${filas.map(f=>`<tr>${f.map((c,k)=>k===0?`<th>${c}</th>`:(k%2===0?`<td class="op">${c}</td>`:`<td>${c}</td>`)).join("")}</tr>`).join("")}</table>`;
 const cuadro = (m1, m2, a, b, t) => `<table class="t cuadro"><tr><th>${m1}</th><th class="fl">(${t||"I"}) ⟶</th><th>${m2}</th></tr><tr><td>${a[0]}</td><td></td><td>${a[1]}</td></tr><tr><td>${b[0]}</td><td></td><td class="x">${b[1]}</td></tr></table>`;
 
@@ -76,10 +78,10 @@ TEMA.registrar({
       pasos:["<b>a)</b> Si estudio el doble, no veo justo la mitad de tele: <b>N</b>.", "<b>b)</b> Doble de páginas, doble de tiempo (leyendo igual de rápido): <b>D</b>.", "<b>c)</b> Doble de personas, la mitad de pizza cada una: <b>I</b>."],
       res:"a) Son <b>N</b>.<br>b) Son <b>D</b>.<br>c) Son <b>I</b>." },
     { nivel:"Problema",
-      enun:"Un barco tarda 4 horas en hacer un trayecto a 120 km/h. ¿Cuánto tardará si va a 100 km/h?",
+      enun:"Un tren tarda 4 horas en hacer un trayecto a 120 km/h. ¿Cuánto tardará si va a 100 km/h?",
       pasos:[R`I: $\dfrac{120}{100} = \dfrac{x}{4} \;\Rightarrow\; 100 \cdot x = 120 \cdot 4 \;\Rightarrow\; x = \dfrac{480}{100} = 4,8$ h`, R`$0,8$ h $= 0,8 \cdot 60 = 48$ min`,
              String.raw`<b>Otra forma:</b> con la constante. $120 \cdot 4 = 480$ km; $480 : 100 = 4{,}8$ h`],
-      res:"El barco tardará <b>4 h 48 min</b>." },
+      res:"El tren tardará <b>4 h 48 min</b>." },
     { nivel:"Problema",
       enun:"En un campamento, 15 scouts tienen comida para 8 días. ¿Para cuántos días tendrían comida si fueran 20 scouts?",
       pasos:[R`I: $\dfrac{15}{20} = \dfrac{x}{8} \;\Rightarrow\; 20 \cdot x = 15 \cdot 8 \;\Rightarrow\; x = \dfrac{120}{20} = 6$`,
@@ -98,7 +100,7 @@ TEMA.registrar({
 
     { titulo:"Cuando una sube, la otra baja", cuerpo:[
       {ej:{etq:"🎁 El regalo de cumpleaños", enun:"Un regalo cuesta 60 €. ¿Cuánto pone cada amigo si sois 2, 4 o 6?",
-        pasos:["2 amigos → 30 € cada uno", "4 amigos (el doble) → 15 € (la mitad)", "6 amigos (el triple) → 10 € (la tercera parte)"]}},
+        pasos:["2 amigos → 30 € cada uno", "4 amigos (el doble) → 15 € (la mitad)", "6 amigos (el triple) → 10 € (la tercera parte)"], res:"Si somos 2 ponemos <b>30 €</b> cada uno; si somos 4, <b>15 €</b>; y si somos 6, <b>10 €</b>."}},
       {html:tabla([["Amigos","2","×2 →","4","×3/2 →","6"],["€ cada uno","30",":2 →","15",":3/2 →","10"]])}
     ]},
 
@@ -110,8 +112,8 @@ TEMA.registrar({
 
     { titulo:"La constante: el producto", cuerpo:[
       {prop:["En una inversa, al <b>multiplicar</b> las dos cantidades sale <b>siempre el mismo número</b>: la <b>constante</b> (k).", {formula:R`2 \cdot 30 = 4 \cdot 15 = 6 \cdot 10 = 60`}], etq:"Constante"},
-      {ej:{enun:"Velocidad: 60, 80, 120 km/h. Tiempo: 4, 3, 2 h. ¿Son I?",
-        pasos:[R`$60 \cdot 4 = 240$ · $80 \cdot 3 = 240$ · $120 \cdot 2 = 240$`, "Siempre 240 → son <b>I</b>. La constante (240 km) es la distancia."], res:"<b>Sí</b> son inversamente proporcionales y la constante es <b>240</b>."}},
+      {ej:{enun:"Voy a llenar un álbum. Si pego 2, 3 o 6 fotos en cada página, necesito 18, 12 o 6 páginas. ¿Son inversamente proporcionales?",
+        pasos:[R`$2 \cdot 18 = 36$ · $3 \cdot 12 = 36$ · $6 \cdot 6 = 36$`, "Siempre 36 → son <b>I</b>. La constante es el número de fotos."], res:"<b>Sí</b> son inversamente proporcionales y la constante es <b>36</b> fotos."}},
       {truco:["<b>D</b> → el cociente es constante. <b>I</b> → el <b>producto</b> es constante."]}
     ]},
 
@@ -159,12 +161,12 @@ TEMA.registrar({
         res:"El pienso durará <b>40 días</b>"}}
     ]},
 
-    { titulo:"Problema: el barco más lento", cuerpo:[
-      {ej:{etq:"⛵ Problema de examen", enun:"Un barco tarda 5 horas en hacer un trayecto a 120 km/h. ¿Cuánto tardará si reduce su velocidad en 40 km/h?",
+    { titulo:"Problema: el tren más lento", cuerpo:[
+      {ej:{etq:"🚆 Problema de examen", enun:"Un tren tarda 5 horas en hacer un trayecto a 120 km/h. ¿Cuánto tardará si reduce su velocidad en 40 km/h?",
         pasos:["Nueva velocidad: 120 − 40 = 80 km/h", cuadro("Velocidad (km/h)","Horas",["120","5"],["80","x"]),
                "Menos velocidad → más tiempo: <b>I</b>.", R`Le damos la vuelta: $\dfrac{120}{80} = \dfrac{x}{5}$`, R`En cruz: $80 \cdot x = 120 \cdot 5 \;\Rightarrow\; x = \dfrac{600}{80} = 7,5$ h`,
              String.raw`<b>Otra forma:</b> con la constante. $120 \cdot 5 = 600$ km; $600 : 80 = 7{,}5$ h`],
-        res:"El barco tardará <b>7 h 30 min</b>."}}
+        res:"El tren tardará <b>7 h 30 min</b>."}}
     ]},
 
     { titulo:"🪄 Trucos para ir más rápido", cuerpo:[
@@ -186,9 +188,9 @@ TEMA.registrar({
         "Pregunta clave: si una se hace el doble, ¿la otra el doble (D), la mitad (I) o ninguna (N)?"
       ]}]},
       {estudio:[
-        {comp:{q:"6 obreros tardan 10 días. ¿Cuánto tardan 4 obreros?", sol:15, unidad:"días", explic:"I: 6/4 = x/10 → 4 · x = 60 → x = 15 días", pista:"Es inversa: dale la vuelta a la fracción de la x y multiplica en cruz."}},
+        {comp:{q:"Con el agua de un bidón lleno 12 botellas de 1,5 litros. ¿Cuántas botellas de 2 litros lleno?", sol:frase("Lleno 9 botellas"), explic:R`Botellas más grandes, menos botellas: es inversa. El bidón tiene $12 \cdot 1{,}5 = 18$ litros y $18 : 2 = 9$`, pista:"La cantidad de agua es siempre la misma."}},
         {comp:{q:"A 90 km/h tardo 2 h. ¿Cuánto tardo a 60 km/h?", sol:3, unidad:"h", explic:"I: 90/60 = x/2 → 60 · x = 180 → x = 3 h", pista:"Menos velocidad, más tiempo: dale la vuelta a la fracción de la x."}},
-        {comp:{q:"¿Las horas de sueño y las horas despierto en un día son I?", opciones:["Sí","No"], ok:1, explic:"Se mantiene la suma (24 h), no el producto: 8 → 16, 4 → 20.", pista:"Prueba con 8 h y 4 h de sueño."}}
+        {comp:{q:"Dos magnitudes son inversamente proporcionales. Cuando la primera vale 5, la segunda vale 12. ¿Cuánto vale la segunda si la primera vale 15?", sol:4, explic:R`$5 \cdot 12 = 60$ y $60 : 15 = 4$`, pista:"Al multiplicarlas sale siempre lo mismo."}}
       ]}
     ]}
   ]

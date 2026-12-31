@@ -155,15 +155,15 @@ TEMA.registrar({
     ]},
     { titulo:"El dato que falta", cuerpo:[
       {def:["Media · $N$ = suma de todos los datos. Calculo la suma que necesito y le resto la que ya tengo."], etq:"Método"},
-      {ej:{enun:"Un barrio ha reciclado 6, 7, 5 y 8 kg de papel en cuatro semanas. ¿Cuántos kilos tiene que reciclar la quinta para tener de media 7 kg?",
-        pasos:["Con 5 semanas y media 7, la suma tiene que ser $7 \\cdot 5 = 35$ kg.", "Ya lleva $6 + 7 + 5 + 8 = 26$ kg.", "Le faltan $35 - 26 = 9$ kg."],
-        res:"Necesita reciclar 9 kg."}}
+      {ej:{enun:"Los kilómetros de carril bici de cuatro pueblos tienen de media 9 km. En la tabla se leen tres: 5, 8 y 12 km. El cuarto está borrado. ¿Cuántos kilómetros tiene ese pueblo?",
+        pasos:["Son 4 pueblos y la media es 9: la suma es $9 \\cdot 4 = 36$ km.", "Los tres que se leen suman $5 + 8 + 12 = 25$ km.", "El que falta: $36 - 25 = 11$ km"],
+        res:"Ese pueblo tiene 11 km de carril bici."}}
     ]},
     { titulo:"¿Qué medida uso?", cuerpo:[
       {html:EST.tabla(["Si…","uso…"],[["la variable es cualitativa","la moda"],["hay datos muy distintos de los demás (atípicos)","la mediana"],["no hay datos raros","la media, que usa todos los datos"]], null, "tw")},
-      {ej:{enun:"Alquiler mensual de 7 pisos de una calle: 500, 550, 550, 600, 600, 650 y 2400 € (un ático). ¿Qué representa mejor lo que cuesta un piso, la media o la mediana?",
-        pasos:["Media: $\\dfrac{5850}{7} \\approx 835,71$ €: más que seis de los siete pisos.", "Mediana: el 4.º dato → $Me = 600$ €."+EST.fila([500,550,550,600,600,650,2400],[3])],
-        res:"Representa mejor lo que cuesta un piso normal la mediana (600 €)."}}
+      {ej:{enun:"¿Qué medida usarías: media, mediana o moda? <b>a)</b> La talla de camiseta que más hay que pedir para una tienda <b>b)</b> Lo que cobra un trabajador normal de una empresa en la que el dueño gana 20 veces más <b>c)</b> Los minutos que tarda el autobús, si todos los días tarda parecido",
+        pasos:["<b>a)</b> La talla que más se repite: la moda.", "<b>b)</b> El sueldo del dueño es un dato atípico y sube mucho la media: la mediana.", "<b>c)</b> No hay datos raros: la media, que usa todos los datos."],
+        res:"a) La moda, b) la mediana y c) la media."}}
     ]},
     { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["Media: suma de los datos entre $N$. Con tabla, $\\dfrac{\\sum x_i \\cdot n_i}{N}$.",
@@ -172,7 +172,7 @@ TEMA.registrar({
         "Ponderada: cada dato por su peso en decimal, y sumo.",
         "Con datos atípicos, mejor la mediana."]}]},
       {estudio:[
-        {comp:{q:"Kilos de basura: 4, 6, 8, 10. Media =", sol:7, explic:"$\\dfrac{28}{4} = 7$", pista:"Suma y divide entre 4."}},
+        {comp:{q:"Litros de lluvia por m² en 4 días: 12, 0, 5 y 3. Media =", sol:5, explic:"$\\dfrac{12 + 0 + 5 + 3}{4} = \\dfrac{20}{4} = 5$", pista:"El día sin lluvia también cuenta: divide entre 4."}},
         {comp:{q:"Datos: 3, 9, 5, 1, 7. Mediana =", sol:5, explic:"Ordenados: 1, 3, 5, 7, 9.", pista:"¡Ordena primero!"}},
         {comp:{q:"Datos: 2, 4, 6, 10. Mediana =", sol:5, explic:"$\\dfrac{4 + 6}{2} = 5$", pista:"$N$ par: media de los dos del centro."}},
         {comp:{q:"Un parque: limpieza 8 (cuenta el 70 %) y sombra 6 (el 30 %). Nota =", sol:7.4, explic:"$0,7 \\cdot 8 + 0,3 \\cdot 6 = 7,4$", pista:"Cada nota por su % en decimal."}}

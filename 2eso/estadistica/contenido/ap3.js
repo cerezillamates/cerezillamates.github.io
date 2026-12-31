@@ -72,7 +72,7 @@ TEMA.registrar({
                "El 1 % son $360° : 100 = 3,6°$. Orgánico: $40 \\cdot 3,6° = 144°$",
                "Igual en el resto: cada % por 3,6°.",
                "Compruebo: $144 + 72 + 54 + 36 + 54 = 360°$ ✓"], ladoK:4, lado:EST.sectores(["Orgánico","Papel","Envases","Vidrio","Otros"],[40,20,15,10,15])})],
-      res:"144°, 72°, 54°, 36° y 54°." },
+      res:"Orgánico 144°, papel 72°, envases 54°, vidrio 36° y otros 54°." },
     { nivel:"Problema", min:7,
       enun:"Diagrama de sectores de cómo vienen 120 alumnos. ¿Cuántos grados mide «coche»? Haz la tabla con $n_i$ y %."+EST.datos([["Transporte","Andando","Autobús","Coche","Bici"],["Grados","150°","120°","?","30°"]]),
       pasos:[EST.desliza({cab:["Transporte","Grados","$n_i$","%"],
@@ -145,7 +145,7 @@ TEMA.registrar({
       {p:"Partículas contaminantes PM10 en 2025, en dos estaciones de la Comunidad de Madrid."},
       {cols:[
         [{html:EST.barras(["Getafe","Puerto de Cotos"],[22,7],{eje:"µg/m³", titulo:"PM10 en 2025"})}],
-        [{ej:{enun:"¿Cuántas veces más partículas hay en Getafe?", pasos:["$\\dfrac{22}{7} \\approx 3,14$"], res:"Unas 3 veces más.", lineal:true}},
+        [{ej:{enun:"¿Cuántas veces más partículas hay en Getafe?", pasos:["$\\dfrac{22}{7} \\approx 3,14$"], res:"En Getafe hay unas 3 veces más partículas que en el Puerto de Cotos.", lineal:true}},
          {p:"Getafe está junto a carreteras y fábricas; el Puerto de Cotos, en la sierra."}]
       ]}
     ]},

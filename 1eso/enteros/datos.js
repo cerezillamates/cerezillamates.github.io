@@ -64,14 +64,14 @@ K.tema("1.º ESO", "1eso.html", "Números enteros", "", [
  ["Cambios que se repiten", "Lola tiene 60 € en su hucha. Gasta 15 € cada semana durante 3 semanas y después le regalan 20 €. ¿Cuánto tiene?", ["Tres gastos de 15 €.$$60 - 3 \\cdot 15 + 20$$","$$60 - 45 + 20 = 35$$Tiene <b>35 €</b>."]]],
  o:[[1,2],[3]],
  c:[
- ["Un ascensor está en el segundo sótano y sube 7 plantas. ¿A qué planta llega?", ["$$-2 + 7 = 5$$A la <b>quinta planta</b>."]],
- ["En Moscú hay $-11$ °C y en Málaga 14 °C. ¿Cuántos grados de diferencia hay?", ["$$14 - (-11) = 14 + 11 = 25$$<b>25 grados</b>."]],
+ ["Un ascensor está en el segundo sótano y sube 7 plantas. ¿A qué planta llega?", ["$$-2 + 7 = 5$$Llega a la <b>quinta planta</b>."]],
+ ["En Moscú hay $-11$ °C y en Málaga 14 °C. ¿Cuántos grados de diferencia hay?", ["$$14 - (-11) = 14 + 11 = 25$$Hay <b>25 grados</b> de diferencia."]],
  ["Tengo 18 € y debo 25 €. Si pago todo lo que puedo, ¿cómo me quedo?", ["$$18 - 25 = -7$$Todavía debo <b>7 €</b>."]],
- ["Una cámara frigorífica está a 6 °C y baja 4 grados cada hora. ¿Qué temperatura marca a las 3 horas?", ["$$6 - 3 \\cdot 4 = 6 - 12 = -6$$Marca <b>−6 °C</b>."]],
- ["El emperador Augusto nació en el año 63 a. C. y murió en el 14 d. C., un poco antes de su cumpleaños. No hubo año 0. ¿Con cuántos años murió?", ["Si hubiera año 0, habrían pasado:$$14 - (-63) = 77$$","Como no lo hubo, es uno menos: 76. Y aún no los había cumplido, así que murió con <b>75 años</b>."]],
- ["En un concurso se ganan 5 puntos por acierto y se pierden 3 por fallo. Marcos acierta 6 y falla 8. ¿Cuántos puntos tiene?", ["$$6 \\cdot 5 + 8 \\cdot (-3)$$","$$30 - 24 = 6$$Tiene <b>6 puntos</b>."]],
  ["Un submarino está a 90 m de profundidad. Sube 35 m y después baja 20 m. ¿A qué profundidad está?", ["$$-90 + 35 - 20$$","$$-55 - 20 = -75$$Está a <b>75 m de profundidad</b>."]],
- ["La temperatura ha pasado de 4 °C a $-8$ °C en 6 horas, bajando lo mismo cada hora. ¿Cuánto ha bajado cada hora?", ["Ha cambiado:$$-8 - 4 = -12$$","$$-12 : 6 = -2$$Ha bajado <b>2 grados</b> cada hora."]]]}
+ ["Una cámara frigorífica está a 6 °C y baja 4 grados cada hora. ¿Qué temperatura marca a las 3 horas?", ["$$6 - 3 \\cdot 4 = 6 - 12 = -6$$Marca <b>−6 °C</b>."]],
+ ["En un concurso se ganan 5 puntos por acierto y se pierden 3 por fallo. Marcos acierta 6 y falla 8. ¿Cuántos puntos tiene?", ["$$6 \\cdot 5 + 8 \\cdot (-3)$$","$$30 - 24 = 6$$Tiene <b>6 puntos</b>."]],
+ ["La temperatura ha pasado de 4 °C a $-8$ °C en 6 horas, bajando lo mismo cada hora. ¿Cuánto ha bajado cada hora?", ["Ha cambiado:$$-8 - 4 = -12$$","$$-12 : 6 = -2$$Ha bajado <b>2 grados</b> cada hora."]],
+ ["El emperador Augusto nació en el año 63 a. C. y murió en el 14 d. C., un poco antes de su cumpleaños. No hubo año 0. ¿Con cuántos años murió?", ["Si hubiera año 0, habrían pasado:$$14 - (-63) = 77$$","Como no lo hubo, es uno menos: 76. Y aún no los había cumplido, así que murió con <b>75 años</b>."]]]}
 ]);
 TEMA.num = 2;
 })();

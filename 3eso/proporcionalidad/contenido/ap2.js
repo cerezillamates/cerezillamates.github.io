@@ -144,9 +144,9 @@ TEMA.registrar({
       {prop:[R`Si a un valor $a$ le corresponde $b$, y a $c$ le corresponde $d$, el <b>cociente</b> siempre es el mismo:`,
              {formula:R`\frac{b}{a} = \frac{d}{c} = k`},
              "Ese número <b>k</b> es la <b>constante de proporcionalidad</b>."], etq:"Constante (D)"},
-      {ej:{enun:"Kilos: 2 y 4. Precio: 6 € y 12 €. ¿Cuál es la constante? ¿Qué significa?",
-        pasos:[R`$\dfrac{6}{2} = 3 \qquad \dfrac{12}{4} = 3$`, "La constante <b>siempre lleva unidades y significado</b>: 3 €/kg"],
-        res:"La constante es <b>3 €/kg</b>: cada kilo cuesta 3 €."}}
+      {ej:{enun:"Kilos: 2 y 5. Precio: 4,80 € y 12 €. ¿Cuál es la constante? ¿Qué significa?",
+        pasos:[R`$\dfrac{4,80}{2} = 2,40 \qquad \dfrac{12}{5} = 2,40$`, "La constante <b>siempre lleva unidades y significado</b>: 2,40 €/kg"],
+        res:"La constante es <b>2,40 €/kg</b>: cada kilo cuesta 2,40 €."}}
     ]},
 
     { titulo:"Magnitudes inversamente proporcionales (I)", cuerpo:[
@@ -159,10 +159,10 @@ TEMA.registrar({
     { titulo:"En una inversa, el producto es constante", cuerpo:[
       {prop:["Ahora lo que no cambia es el <b>producto</b>:",
              {formula:R`a \cdot b = c \cdot d = k`}], etq:"Constante (I)"},
-      {ej:{enun:"Obreros: 2, 4 y 8. Días: 12, 6 y 3. ¿Cuál es la constante? ¿Qué significa?",
-        pasos:[R`$2 \cdot 12 = 24 \qquad 4 \cdot 6 = 24 \qquad 8 \cdot 3 = 24$`, "Siempre 24: un solo obrero tardaría 24 días."],
-        res:"La constante es <b>24</b>: un obrero solo tardaría 24 días."}},
-      {aviso:["En una inversa <b>no</b> se comprueba con cocientes: 12 : 2 = 6 y 6 : 4 = 1,5 no coinciden. Hay que multiplicar."]}
+      {ej:{enun:"Pintores: 3, 6 y 9. Días: 12, 6 y 4. ¿Cuál es la constante? ¿Qué significa?",
+        pasos:[R`$3 \cdot 12 = 36 \qquad 6 \cdot 6 = 36 \qquad 9 \cdot 4 = 36$`, "Siempre 36: un solo pintor tardaría 36 días."],
+        res:"La constante es <b>36</b>: un pintor solo tardaría 36 días."}},
+      {aviso:["En una inversa <b>no</b> se comprueba con cocientes: 12 : 3 = 4 y 6 : 6 = 1 no coinciden. Hay que multiplicar."]}
     ]},
 
     { titulo:"Cuidado: no siempre son proporcionales (N)", cuerpo:[

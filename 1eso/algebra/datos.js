@@ -15,10 +15,10 @@ K.tema("1.º ESO", "1eso.html", "Álgebra y ecuaciones", "", [
  c:[
  I("Escribe en lenguaje algebraico:", [["El doble de un número, menos 1","$2x - 1$"],["El cuadrado de un número, más 3","$x^2 + 3$"],["El anterior de un número entero","$x - 1$"]]),
  I("Halla el valor numérico:", [["$5x - 2$ para $x = 3$","$5 \\cdot 3 - 2 = 13$"],["$x^2 + 1$ para $x = 4$","$4^2 + 1 = 17$"],["$10 - x$ para $x = -2$","$10 - (-2) = 10 + 2 = 12$"]]),
- I("Reduce:", [["$4x + 9x$","$13x$"],["$7x - 2 - 3x + 6$","$4x + 4$"],["$x + x + x$","$3x$"]]),
+ I("Reduce:", [["$4x + 9x$","$13x$"],["$x + x + x$","$3x$"],["$5x^2 + 3x - 2x^2 + x$","$3x^2 + 4x$"]]),
  I("Quita el paréntesis:", [["$4 \\cdot (x + 2)$","$4x + 8$"],["$5 \\cdot (3 - x)$","$15 - 5x$"],["$-2 \\cdot (x + 1)$","$-2x - 2$"]]),
- ["Una entrada de cine cuesta 7 € y unas palomitas 4 €. ¿Qué expresión da lo que cuestan $x$ entradas y unas palomitas? ¿Cuánto es con 5 entradas?", ["$$7x + 4$$","$$7 \\cdot 5 + 4 = 39 \\text{ €}$$"]],
- ["Escribe el perímetro de un rectángulo de base $2x$ y altura $x$. ¿Cuánto mide si $x = 3$ cm?", ["$$2x + x + 2x + x = 6x$$","$$6 \\cdot 3 = 18 \\text{ cm}$$"]],
+ ["Una entrada de cine cuesta 7 € y unas palomitas 4 €. ¿Qué expresión da lo que cuestan $x$ entradas y unas palomitas? ¿Cuánto es con 5 entradas?", ["$$7x + 4$$","$$7 \\cdot 5 + 4 = 39$$Con 5 entradas cuesta <b>39 €</b>."]],
+ ["Escribe el perímetro de un rectángulo de base $2x$ y altura $x$. ¿Cuánto mide si $x = 3$ cm?", ["$$2x + x + 2x + x = 6x$$","$$6 \\cdot 3 = 18$$El perímetro mide <b>18 cm</b>."]],
  I("¿Qué está mal?", [["$2x + 5 = 7x$","No son semejantes: $2x + 5$ se queda así."],["$3 \\cdot (x + 4) = 3x + 4$","Falta multiplicar el 4: es $3x + 12$."]]),
  ["Reduce y halla el valor para $x = 2$:$$3 \\cdot (x + 1) + 2x - 5$$", ["$$= 3x + 3 + 2x - 5$$$$= 5x - 2$$","$$5 \\cdot 2 - 2 = 8$$"]]]},
 {t:"Ecuaciones de primer grado", d:"Qué es resolver, pasar términos y paréntesis.",
@@ -35,7 +35,7 @@ K.tema("1.º ESO", "1eso.html", "Álgebra y ecuaciones", "", [
  c:[
  I("Resuelve:", [["$x + 6 = 15$","$x = 15 - 6 = 9$"],["$x - 7 = 2$","$x = 2 + 7 = 9$"],["$4 + x = 1$","$x = 1 - 4 = -3$"]]),
  I("Resuelve:", [["$6x = 48$","$x = \\dfrac{48}{6} = 8$"],["$-3x = 12$","$x = \\dfrac{12}{-3} = -4$"],["$\\dfrac{x}{5} = 3$","$x = 3 \\cdot 5 = 15$"]]),
- ["Resuelve:$$2x + 9 = 21$$", ["$$2x = 21 - 9$$$$2x = 12$$","$$x = 6$$"]],
+ I("Resuelve:", [["$2x + 9 = 21$","$2x = 21 - 9 = 12$, así que $x = \\dfrac{12}{2} = 6$"],["$\\dfrac{x}{3} - 2 = 4$","$\\dfrac{x}{3} = 4 + 2 = 6$, así que $x = 6 \\cdot 3 = 18$"]]),
  ["Resuelve:$$7x - 3 = 4x + 12$$", ["$$7x - 4x = 12 + 3$$$$3x = 15$$","$$x = 5$$"]],
  ["Resuelve:$$3 \\cdot (x + 2) = 24$$", ["$$3x + 6 = 24$$","$$3x = 24 - 6$$$$3x = 18$$","$$x = 6$$"]],
  ["Resuelve:$$8 - x = 2x - 1$$", ["$$8 + 1 = 2x + x$$$$9 = 3x$$","$$x = 3$$"]],
@@ -46,18 +46,18 @@ K.tema("1.º ESO", "1eso.html", "Álgebra y ecuaciones", "", [
  ["Los pasos", "<ol><li>Digo <b>qué es</b> $x$.</li><li>Escribo lo demás con $x$.</li><li>Planteo la ecuación.</li><li>Resuelvo.</li><li>Contesto a <b>lo que preguntan</b> y compruebo.</li></ol><p>Un número más su triple suman 48:</p>$$x + 3x = 48$$$$4x = 48$$$$x = 12$$<p>El número es 12, porque $12 + 36 = 48$.</p>"],
  ["Escribir lo demás con x", TABLA([["Lo que dice","Lo que escribo"],["Dos números seguidos","$x$ y $x + 1$"],["Ana tiene $x$ y Luis, 5 más: lo de Luis","$x + 5$"],["El ancho es $x$ y el largo, el doble: el largo","$2x$"],["Entre dos suman 30","$x$ y $30 - x$"]]) + "<p>Conviene llamar $x$ a la cantidad <b>más pequeña</b>.</p><p class='tc-ojo'>La solución de la ecuación no siempre es la respuesta: vuelve a leer la pregunta.</p>"]],
  e:[
- ["Números", "Si al doble de un número le resto 7, sale 15. ¿Qué número es?", ["Número: $x$.$$2x - 7 = 15$$","$$2x = 22$$$$x = 11$$","Compruebo.$$2 \\cdot 11 - 7 = 15$$"]],
+ ["Números", "Si al doble de un número le resto 7, sale 15. ¿Qué número es?", ["Número: $x$.$$2x - 7 = 15$$","$$2x = 22$$$$x = 11$$","Compruebo.$$2 \\cdot 11 - 7 = 15$$El número es el <b>11</b>."]],
  ["Reparto", "Entre Ana y Luis tienen 34 €. Luis tiene 6 € más que Ana. ¿Cuánto tiene cada uno?", ["Ana: $x$. Luis: $x + 6$.$$x + x + 6 = 34$$","$$2x = 28$$$$x = 14$$","Ana tiene <b>14 €</b> y Luis $14 + 6 = 20$, <b>20 €</b>."]],
- ["Geometría", "El largo de un rectángulo es el triple del ancho y el perímetro mide 40 cm. ¿Cuánto miden los lados?", ["Ancho: $x$. Largo: $3x$.$$x + 3x + x + 3x = 40$$","$$8x = 40$$$$x = 5$$","Ancho, <b>5 cm</b>. Largo, $3 \\cdot 5 = 15$, <b>15 cm</b>."], G.f([["p",[[0,0],[15,0],[15,5],[0,5]],{lados:["3x","x","",""]}]],{alto:220})]],
+ ["Geometría", "El largo de un rectángulo es el triple del ancho y el perímetro mide 40 cm. ¿Cuánto miden los lados?", ["Ancho: $x$. Largo: $3x$.$$x + 3x + x + 3x = 40$$","$$8x = 40$$$$x = 5$$","El ancho mide <b>5 cm</b> y el largo, $3 \\cdot 5 = 15$, <b>15 cm</b>."], G.f([["p",[[0,0],[15,0],[15,5],[0,5]],{lados:["3x","x","",""]}]],{alto:220})]],
  o:[[1],[2,3]],
  c:[
  ["La suma de dos números seguidos es 35. ¿Cuáles son?", ["Números: $x$ y $x + 1$.$$x + x + 1 = 35$$","$$2x = 34$$$$x = 17$$","Son <b>17</b> y <b>18</b>."]],
- ["Si al triple de un número le sumo 5, sale 32. ¿Qué número es?", ["$$3x + 5 = 32$$$$3x = 27$$","$$x = 9$$"]],
- ["Un libro y un cuaderno cuestan 18 €. El libro cuesta 5 veces lo que el cuaderno. ¿Cuánto cuesta cada uno?", ["Cuaderno: $x$. Libro: $5x$.$$x + 5x = 18$$","$$6x = 18$$$$x = 3$$","El cuaderno, <b>3 €</b>. El libro, <b>15 €</b>."]],
- ["En una clase de 27 alumnos hay 3 chicas más que chicos. ¿Cuántas chicas hay?", ["Chicos: $x$. Chicas: $x + 3$.$$x + x + 3 = 27$$","$$2x = 24$$$$x = 12$$","Chicas: $12 + 3 = 15$. Hay <b>15</b>."]],
- ["Un triángulo isósceles tiene 31 cm de perímetro. Los lados iguales miden cada uno 5 cm más que el desigual. ¿Cuánto miden los lados?", ["Desigual: $x$. Iguales: $x + 5$.$$x + x + 5 + x + 5 = 31$$","$$3x + 10 = 31$$$$3x = 21$$$$x = 7$$","Miden <b>7 cm</b>, <b>12 cm</b> y <b>12 cm</b>."]],
+ ["Si a la mitad de un número le sumo 4, sale 11. ¿Qué número es?", ["$$\\dfrac{x}{2} + 4 = 11$$$$\\dfrac{x}{2} = 7$$","$$x = 7 \\cdot 2 = 14$$El número es el <b>14</b>."]],
+ ["Un libro y un cuaderno cuestan 18 €. El libro cuesta 5 veces lo que el cuaderno. ¿Cuánto cuesta cada uno?", ["Cuaderno: $x$. Libro: $5x$.$$x + 5x = 18$$","$$6x = 18$$$$x = 3$$","El cuaderno cuesta <b>3 €</b> y el libro, <b>15 €</b>."]],
+ ["En una clase de 27 alumnos hay 3 chicas más que chicos. ¿Cuántas chicas hay?", ["Chicos: $x$. Chicas: $x + 3$.$$x + x + 3 = 27$$","$$2x = 24$$$$x = 12$$","Chicas: $12 + 3 = 15$. Hay <b>15 chicas</b>."]],
  ["Pago 23 € por 4 entradas iguales y una bebida de 3 €. ¿Cuánto cuesta cada entrada?", ["$$4x + 3 = 23$$$$4x = 20$$","$$x = 5$$Cada una cuesta <b>5 €</b>."]],
- ["Marta tiene 12 años y su padre 40. ¿Dentro de cuántos años el padre tendrá el doble que Marta?", ["Dentro de $x$ años: Marta, $12 + x$; el padre, $40 + x$.$$40 + x = 2 \\cdot (12 + x)$$","$$40 + x = 24 + 2x$$$$40 - 24 = 2x - x$$$$x = 16$$","Dentro de <b>16 años</b>: 28 y 56."]],
+ ["Un triángulo isósceles tiene 31 cm de perímetro. Los lados iguales miden cada uno 5 cm más que el desigual. ¿Cuánto miden los lados?", ["Desigual: $x$. Iguales: $x + 5$.$$x + x + 5 + x + 5 = 31$$","$$3x + 10 = 31$$$$3x = 21$$$$x = 7$$","Miden <b>7 cm</b>, <b>12 cm</b> y <b>12 cm</b>."]],
+ ["Marta tiene 12 años y su padre 40. ¿Dentro de cuántos años el padre tendrá el doble que Marta?", ["Dentro de $x$ años: Marta, $12 + x$; el padre, $40 + x$.$$40 + x = 2 \\cdot (12 + x)$$","$$40 + x = 24 + 2x$$$$40 - 24 = 2x - x$$$$x = 16$$","Será dentro de <b>16 años</b>: tendrán 28 y 56."]],
  ["Tres hermanos se reparten 50 €. El segundo recibe el doble que el primero, y el tercero, 10 € más que el primero. ¿Cuánto recibe cada uno?", ["Primero: $x$. Segundo: $2x$. Tercero: $x + 10$.$$x + 2x + x + 10 = 50$$","$$4x = 40$$$$x = 10$$","Reciben <b>10 €</b>, <b>20 €</b> y <b>20 €</b>."]]]}
 ]);
 TEMA.num = 7;

@@ -3,6 +3,8 @@
    Ejercicios basados en las fichas de 2.º y con contextos cercanos. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 const tabla = (filas) => `<table class="t tprop">${filas.map(f=>`<tr>${f.map((c,k)=>k===0?`<th>${c}</th>`:(k%2===0?`<td class="op">${c}</td>`:`<td>${c}</td>`)).join("")}</tr>`).join("")}</table>`;
 const cuadro = (m1, m2, a, b) => `<table class="t cuadro"><tr><th>${m1}</th><th class="fl">(D) ⟶</th><th>${m2}</th></tr><tr><td>${a[0]}</td><td></td><td>${a[1]}</td></tr><tr><td>${b[0]}</td><td></td><td class="x">${b[1]}</td></tr></table>`;
 
@@ -189,8 +191,8 @@ TEMA.registrar({
         "<b>Escala 1 : E</b>: mapa → realidad, multiplico; realidad → mapa, divido. <b>Divisas</b>: € → otra, multiplico; otra → €, divido."
       ]}]},
       {estudio:[
-        {comp:{q:"3 kg de manzanas cuestan 4,50 €. ¿Cuánto cuestan 7 kg?", sol:10.5, unidad:"€", explic:"1 kg = 1,50 € → 7 · 1,50 = 10,50 €", pista:"Calcula primero cuánto cuesta 1 kg."}},
-        {comp:{q:"En un mapa 1 : 100 000 hay 3 cm entre dos pueblos. ¿Cuántos km son?", sol:3, unidad:"km", explic:"3 · 100 000 = 300 000 cm = 3 km", pista:"1 : 100 000 → 1 cm = 1 km."}},
+        {comp:{q:"Con 4,50 € compro 3 kg de manzanas. ¿Cuántos kilos compro con 12 €?", sol:frase("Con 12 € compro 8 kg"), explic:R`Primero, lo que cuesta 1 kg: $4{,}50 : 3 = 1{,}50$ €. Después, $12 : 1{,}50 = 8$`, pista:"Ahora la x son los kilos."}},
+        {comp:{q:"En un mapa 1 : 100 000 hay 3 cm entre dos pueblos. ¿Cuántos km son?", sol:frase("Están a 3 km"), explic:"3 · 100 000 = 300 000 cm = 3 km", pista:"1 cm del mapa son 100 000 cm: 1 km."}},
         {comp:{q:"Un taxi cobra 3 € al subir y 1 € por km. ¿Son D los km y el precio?", opciones:["Sí","No"], ok:1, explic:"1 km → 4 €, 2 km → 5 €: doble de km pero no doble de precio.", pista:"Calcula lo que cuestan 1 km y 2 km."}}
       ]}
     ]}

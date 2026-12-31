@@ -3,6 +3,8 @@
    y al final se le da la vuelta. Decisión de la profesora (11-nov-2026): los MÓVILES se dejan para el tema de álgebra. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 // depósito dividido en n partes; llenas = [nº partes de A, nº partes de B]
 const deposito = (n, llenas, pie) => {
   const h = 200 / n; let s = "";
@@ -103,7 +105,7 @@ TEMA.registrar({
         "Horas en decimal a minutos: multiplico por 60 (0,25 h = 15 min)."
       ]}]},
       {estudio:[
-        {comp:{q:"Dos grifos llenan un depósito en 3 h y en 6 h. ¿Cuántas horas tardan juntos?", sol:2, unidad:"h", explic:"1/3 + 1/6 = 1/2 → 2 h", pista:"Suma lo que llenan en 1 hora."}},
+        {comp:{q:"Un grifo llena un depósito en 3 horas. Si abro también otro, lo llenan en 2 horas. ¿Cuánto tarda el segundo solo?", sol:frase("El segundo tarda 6 horas"), explic:R`En 1 hora llenan juntos $\dfrac12$ y el primero $\dfrac13$. El segundo llena lo que falta: $\dfrac12 - \dfrac13 = \dfrac16$. Le doy la vuelta.`, pista:"¿Qué parte llena el segundo en 1 hora?"}},
         {comp:{q:"Un grifo llena un depósito en 4 h y el desagüe lo vacía en 12 h. ¿Cuántas horas tarda en llenarse?", sol:6, unidad:"h", explic:"1/4 − 1/12 = 2/12 = 1/6 → 6 h", pista:"El desagüe resta."}}
       ]}
     ]}

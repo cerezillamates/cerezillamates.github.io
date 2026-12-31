@@ -11,6 +11,8 @@
    Clase, casa, autoevaluación, batería (repaso) y control 1 usan los mismos dos tipos de pregunta. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 // una flecha: % y los euros que se suman o se restan
 const sube = (p, e) => ({up:true, pct:`+${p} %`, op:`+ ${e} €`});
 const baja = (p, e) => ({up:false, pct:`−${p} %`, op:`− ${e} €`});
@@ -135,13 +137,12 @@ TEMA.registrar({
              "La tienda B descuenta un 32 %, no un 35 %.",
              String.raw`<b>Otra forma:</b> con el índice de variación. Tienda A: $0{,}65 \cdot 80 = 52$ €. Tienda B: $0{,}80 \cdot 0{,}85 = 0{,}68$; $0{,}68 \cdot 80 = 54{,}40$ €. Baja un $32\,\%$`],
       res:"a) En la tienda A cuestan <b>52 €</b> y en la B, <b>54,40 €</b>.<br>b) La tienda B descuenta un <b>32 %</b>: compro en la <b>tienda A</b>." },
-    { nivel:"Para pensar", enun:"Un artículo sube un 20 % y después baja un 20 %. ¿Vuelve a su precio? Pruébalo con 100 € y di qué porcentaje ha variado.",
-      pasos:[dia(["100 €","120 €","96 €"],[sube(20,"20"),baja(20,"24")]),
-             ...cambio("Subida","20","0,20","100","20",true,"120"),
-             ...cambio("Bajada","20","0,20","120","24",false,"96"),
-             ...variacion("100","96","4","4",false),
-             String.raw`<b>Otra forma:</b> con el índice de variación. $1{,}20 \cdot 0{,}80 = 0{,}96$: baja un $4\,\%$`],
-      res:"<b>No</b> vuelve a su precio: queda un <b>4 %</b> más barato." }
+    { nivel:"Consolidación", enun:"Un pueblo de 2000 habitantes pierde un 10 % de la población en 2024 y gana un 15 % en 2025.<br><b>a)</b> ¿Cuántos habitantes tiene al final?<br><b>b)</b> ¿Qué porcentaje ha variado la población en total?",
+      pasos:[R`<b>a)</b> 2024: el 10 % de 2000 $= 0,10 \cdot 2000 = 200$`, R`Se resta: $2000 - 200 = 1800$ habitantes`,
+             R`2025: el 15 % de 1800 $= 0,15 \cdot 1800 = 270$`, R`Se suma: $1800 + 270 = 2070$ habitantes`,
+             R`<b>b)</b> En total sube: $2070 - 2000 = 70$ habitantes`, R`$\% = \dfrac{70}{2000} \cdot 100 = 3,5\,\%$`, "¡No es el 5 %! No se resta 15 − 10.",
+             String.raw`<b>Otra forma:</b> con el índice de variación. $0{,}90 \cdot 1{,}15 = 1{,}035$; $1{,}035 \cdot 2000 = 2070$. Sube un $3{,}5\,\%$`],
+      res:"a) Al final tiene <b>2070 habitantes</b>.<br>b) La población ha <b>subido un 3,5 %</b>." }
   ],
 
   laminas: [
@@ -188,9 +189,9 @@ TEMA.registrar({
         "% de variación final: lo que ha subido o bajado en total entre el precio del principio, por 100 (tipo 3).",
         "Los porcentajes encadenados no se suman ni se restan."]}]},
       {estudio:[
-        {comp:{q:"Unos pantalones de 50 € tienen dos rebajas del 20 % y del 10 %. ¿Precio final?", sol:36, unidad:"€", explic:"20 % de 50 = 10 → 50 − 10 = 40 €; 10 % de 40 = 4 → 40 − 4 = 36 €", pista:"El 10 % se calcula sobre lo que queda tras la primera rebaja."}},
-        {comp:{q:"Un precio de 100 € sube un 10 % y luego otro 10 %. ¿Cuánto sube en total (%)?", sol:21, unidad:"%", explic:"100 → 110 → 121 €: sube 21 € de 100 € → 21 %", pista:"La segunda subida es el 10 % de 110."}},
-        {comp:{q:"Un precio de 100 € baja un 40 % y después otro 50 %. ¿Qué % baja en total?", sol:70, unidad:"%", explic:"100 → 60 → 30 €: baja 70 € de 100 € → 70 % (no un 90 %)", pista:"El 50 % se calcula sobre 60 €."}}
+        {comp:{q:"Unos pantalones de 50 € tienen dos rebajas seguidas, del 20 % y del 10 %. ¿Cuál es el precio final?", sol:frase("El precio final es 36 €"), explic:R`1.ª rebaja: $0{,}20 \cdot 50 = 10$ € y $50 - 10 = 40$ €. 2.ª rebaja: $0{,}10 \cdot 40 = 4$ € y $40 - 4 = 36$`, pista:"El 10 % se calcula sobre lo que queda tras la primera rebaja."}},
+        {comp:{q:"Una tienda hace un 20 % de descuento y añade el 21 % de IVA. ¿Da igual qué haga primero?", opciones:["Sí","No: es mejor primero el descuento","No: es mejor primero el IVA"], ok:0, explic:R`Con 100 €. Primero el descuento: $0{,}80 \cdot 100 = 80$ y $1{,}21 \cdot 80 = 96{,}80$ €. Primero el IVA: $1{,}21 \cdot 100 = 121$ y $0{,}80 \cdot 121 = 96{,}80$ €. Se multiplican los mismos números.`, pista:"Pruébalo con 100 € de las dos formas."}},
+        {comp:{q:"Un precio de 100 € baja un 40 % y después otro 50 %. ¿Qué porcentaje baja en total?", sol:frase("Baja un 70 %"), explic:R`$100 - 40 = 60$ €. El 50 % de 60 € son 30 €: $60 - 30 = 30$ €. Baja 70 € de 100 € (no un 90 %).`, pista:"El 50 % se calcula sobre 60 €."}}
       ]}
     ]}
   ]

@@ -16,7 +16,7 @@ K.tema("1.º ESO", "1eso.html", "Divisibilidad: MCD y mcm", "Múltiplos y diviso
  I("Escribe los cinco primeros múltiplos:", [["de 7","$7, 14, 21, 28, 35$"],["de 12","$12, 24, 36, 48, 60$"]]),
  I("Escribe todos los divisores:", [["de 18","$1, 2, 3, 6, 9, 18$"],["de 28","$1, 2, 4, 7, 14, 28$"]]),
  I("¿Verdadero o falso?", [["24 es múltiplo de 6","<b>Verdadero</b>: $24 : 6 = 4$."],["8 es divisor de 60","<b>Falso</b>: $60 : 8$ no es exacta, sobra 4."],["9 es múltiplo de 9","<b>Verdadero</b>: $9 : 9 = 1$."]]),
- I("¿Es divisible entre 3?", [["$582$","$5 + 8 + 2 = 15$: <b>sí</b>."],["$703$","$7 + 0 + 3 = 10$: <b>no</b>."],["$2\\,331$","$2 + 3 + 3 + 1 = 9$: <b>sí</b>."]]),
+ I("Contesta sin dividir:", [["¿Es 582 divisible entre 3?","$5 + 8 + 2 = 15$: <b>sí</b>."],["¿Es 703 divisible entre 9?","$7 + 0 + 3 = 10$: <b>no</b>."],["¿Es $3\\,718$ divisible entre 11?","$3 + 1 = 4$ y $7 + 8 = 15$. Resto: $15 - 4 = 11$: <b>sí</b>."]]),
  ["De estos números, ¿cuáles son divisibles entre 2 y entre 3 a la vez?$$54 \\qquad 75 \\qquad 128 \\qquad 210$$", ["Entre 2 acaban en cifra par: 54, 128 y 210.","De esos, suma de cifras múltiplo de 3: $5 + 4 = 9$ sí; $1 + 2 + 8 = 11$ no; $2 + 1 + 0 = 3$ sí.","Son el <b>54</b> y el <b>210</b>."]],
  ["¿Qué cifras puedo poner en el hueco para que 4▢2 sea divisible entre 3?", ["Sumo lo que tengo.$$4 + 2 = 6$$","6 ya es múltiplo de 3, así que la cifra tiene que ser múltiplo de 3: <b>0, 3, 6 o 9</b>."]],
  ["Una caja tiene 126 bombones. ¿Se pueden repartir en bolsas de 9 sin que sobre ninguno?", ["Suma de cifras.$$1 + 2 + 6 = 9$$","Es divisible entre 9: <b>sí</b>. Salen $126 : 9 = 14$ bolsas."]],
@@ -53,9 +53,9 @@ K.tema("1.º ESO", "1eso.html", "Divisibilidad: MCD y mcm", "Múltiplos y diviso
  ["De cabeza", ...I("Di el MCD y el mcm sin descomponer:", [["De 6 y 18","18 es múltiplo de 6: MCD $= 6$ y mcm $= 18$."],["De 5 y 9","No tienen factores comunes: MCD $= 1$ y mcm $= 45$."],["De 10 y 30","30 es múltiplo de 10: MCD $= 10$ y mcm $= 30$."]])]],
  o:[[4],[1,2,3],[5]],
  c:[
+ ["Escribe todos los números que dividen a la vez a 28 y a 42. ¿Cuál es su MCD?", ["Divisores de 28: 1, 2, 4, 7, 14 y 28.<br>Divisores de 42: 1, 2, 3, 6, 7, 14, 21 y 42.","Los comunes son <b>1, 2, 7 y 14</b>. El mayor es el MCD: <b>14</b>."]],
  ["Calcula el MCD y el mcm de 16 y 24.", K.ambos(16,24)],
  ["Calcula el MCD y el mcm de 30 y 45.", K.ambos(30,45)],
- ["Calcula el MCD y el mcm de 28 y 42.", K.ambos(28,42)],
  I("Hazlos de cabeza:", [["MCD y mcm de 6 y 24","24 es múltiplo de 6: MCD $= 6$ y mcm $= 24$."],["MCD y mcm de 7 y 10","No tienen factores comunes: MCD $= 1$ y mcm $= 70$."]]),
  ["Calcula el MCD de 60 y 84.", K.mcd(60,84)],
  ["Calcula el mcm de 15 y 25.", K.mcm(15,25)],
@@ -75,7 +75,7 @@ K.tema("1.º ESO", "1eso.html", "Divisibilidad: MCD y mcm", "Múltiplos y diviso
  ["Un faro se enciende cada 15 segundos y otro cada 20. Acaban de encenderse a la vez. ¿Cuánto tardan en volver a hacerlo?", ["Coincidir: <b>mcm</b>.", ...K.mcm(15,20), "Tardan <b>60 segundos</b>, 1 minuto."]],
  ["Una pared mide 240 cm de ancho y 180 cm de alto. Se cubre con azulejos cuadrados iguales, lo más grandes posible y sin cortar ninguno. ¿Cuánto mide el lado?", ["Partes iguales lo más grandes posible: <b>MCD</b>.", ...K.mcd(240,180), "El lado mide <b>60 cm</b>."]],
  I("¿MCD o mcm? No hace falta calcularlo.", [["Dos alarmas que suenan cada 10 y cada 25 minutos: ¿cuándo suenan juntas?","Coincidir: <b>mcm</b>."],["Cortar dos listones en trozos iguales lo más largos posible.","Partes iguales: <b>MCD</b>."]]),
- ["Las salchichas vienen en paquetes de 6 y los panes en bolsas de 8. ¿Cuántas salchichas, como mínimo, hay que comprar para que haya las mismas que panes?", ["Busco una cantidad que sea múltiplo de 6 y de 8, la menor: <b>mcm</b>.", ...K.mcm(6,8), "<b>24 salchichas</b>: 4 paquetes, y 3 bolsas de panes."]],
+ ["Las salchichas vienen en paquetes de 6 y los panes en bolsas de 8. ¿Cuántas salchichas, como mínimo, hay que comprar para que haya las mismas que panes?", ["Busco una cantidad que sea múltiplo de 6 y de 8, la menor: <b>mcm</b>.", ...K.mcm(6,8), "Hay que comprar <b>24 salchichas</b>: 4 paquetes, y 3 bolsas de panes."]],
  ["Tengo 32 cromos de fútbol y 48 de baloncesto. Quiero montones iguales, todos con cromos del mismo deporte y lo más grandes posible. ¿Cuántos cromos tiene cada montón?", ["Partes iguales lo más grandes posible: <b>MCD</b>.", ...K.mcd(32,48), "Cada montón tiene <b>16 cromos</b>: 2 montones de fútbol y 3 de baloncesto."]],
  ["Tres amigas van al mismo gimnasio cada 2, 3 y 4 días. Hoy han ido las tres. ¿Cuándo vuelven a coincidir?", ["Coincidir: <b>mcm</b>.", ...K.mcm(2,3,4), "Dentro de <b>12 días</b>."]]]}
 ]);

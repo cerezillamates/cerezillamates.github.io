@@ -178,7 +178,7 @@ TEMA.registrar({
       {cols:[
         [{html:EST.tabla(["","2001","2025"],[["Principales","14,15","19,52"],["No principales","6,84","7,52"],["% no principales","32,6 %","27,8 %"]])}],
         [{ej:{enun:"¿Hay menos viviendas no principales que en 2001?",
-          pasos:["Las principales suben un $\\dfrac{19,52}{14,15} \\approx 1,38$ → un 38 %.", "Las no principales también suben (de 6,84 a 7,52), pero menos: un 10 %.", "Por eso su <b>porcentaje</b> baja: $\\dfrac{7,52}{19,52 + 7,52} \\approx 27,8\\,\\%$."],
+          pasos:["De 6,84 a 7,52 millones: hay más. $\\dfrac{7,52}{6,84} \\approx 1,10$ → un 10 % más.", "Total de viviendas en 2001: $\\dfrac{6,84}{0,326} \\approx 21$ millones. En 2025: $\\dfrac{7,52}{0,278} \\approx 27$ millones.", "El total sube más, casi un 29 %. Por eso su <b>porcentaje</b> baja."],
           res:"No: hay más, pero pesan menos en el total.", lineal:true}}]
       ]},
       {aviso:["Un porcentaje que baja no quiere decir que el número baje. Mira siempre los dos."], etq:"Cuidado"}

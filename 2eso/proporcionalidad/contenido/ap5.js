@@ -5,6 +5,8 @@
    Problemas de sus exámenes: obreros y días, prima por horas extra, propinas, carrera del barrio, concurso, positivos. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 const COL = ["r","a","v","z"];
 // filas: [nombre, nº de partes, valor de una parte, total]
 const casillas = (filas, pie) => `<figure class="dib casillas reparto">${filas.map((f,k)=>`<div class="fila-c"><b>${f[0]}</b>${`<span class="c ${COL[k%4]}">${f[2]}</span>`.repeat(f[1])}<em>= ${f[3]}</em></div>`).join("")}${pie?`<figcaption>${pie}</figcaption>`:""}</figure>`;
@@ -150,8 +152,8 @@ TEMA.registrar({
         "Comprueba que la suma da el total."
       ]}]},
       {estudio:[
-        {comp:{q:"Reparte 90 € de forma directa a 1, 2 y 3. ¿Cuánto le toca al último?", sol:45, unidad:"€", explic:"6 partes → 15 € → 3 · 15 = 45 €", pista:"Suma las partes y divide."}},
-        {comp:{q:"Reparte 60 € de forma inversa a 2 y 3. ¿Cuánto le toca al que tiene 2?", sol:36, unidad:"€", explic:"1/2 y 1/3 → 3/6 y 2/6 → partes 3 y 2 → 60 : 5 = 12 → 3 · 12 = 36 €", pista:"Da la vuelta a los números y ponlos con el mismo denominador."}}
+        {comp:{q:"Reparte 90 € de forma directa a 1, 2 y 3. ¿Cuánto le toca al último?", sol:frase("Al último le tocan 45 €"), explic:R`$1 + 2 + 3 = 6$ partes. Cada una: $90 : 6 = 15$ €. $3 \cdot 15 = 45$`, pista:"Suma las partes y divide."}},
+        {comp:{q:"Reparte 60 € de forma inversa a 2 y 3. ¿Cuánto le toca al que tiene 2?", sol:frase("Le tocan 36 €"), explic:R`$\dfrac12 = \dfrac36$ y $\dfrac13 = \dfrac26$: 3 y 2 partes. Cada una: $60 : 5 = 12$ €. $3 \cdot 12 = 36$`, pista:"Da la vuelta a los números y ponlos con el mismo denominador."}}
       ]}
     ]}
   ]

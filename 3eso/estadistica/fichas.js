@@ -96,7 +96,7 @@ window.CLAVES = {
   "La raíz de un número nunca es negativa.",
   "Entre 3 y 7 minutos: cuento los días que caen ahí."],
 8: ["Lo primero que miro es n: tienen que ser 8.",
-  "Los datos van en x y las familias en Frec. n tiene que dar 20.",
+  "Los datos van en x y las viviendas en Frec. n tiene que dar 25.",
   "El CV se escribe con una división: no hay una función para él.",
   "n son 12 meses, no 5.",
   "Buscamos la de la población: DESVESTP.",
