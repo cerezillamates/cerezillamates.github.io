@@ -39,5 +39,14 @@ m: [
 m: [
  ["¿Se puede aproximar $B(40; 0,1)$ por una normal?", ["40 es un número grande.", "Sí se puede."], 2, ["$40 \\cdot 0,1 = 4$, menor que 5: no se puede."], "Tienen que llegar a 5 los dos: $n \\cdot p$ y $n \\cdot q$."],
  ["$\\mu = 20$ y la varianza es 16. Escribe la normal que aproxima.", ["$N(\\mu, \\sigma)$", "$N(20, 16)$"], 2, ["$N(20, 4)$"], "Se escribe con la desviación típica, que es la raíz de 16."],
- ["$X \\sim B(100; 0,5)$ se aproxima por $X\\kern.14em{}' \\sim N(50, 5)$. Halla $P(X \\ge 60)$.", ["$P(X\\kern.14em{}' \\ge 60) = P(Z \\ge 2)$", "$0,0228$"], 1, ["$P(X\\kern.14em{}' \\ge 59,5) = P(Z \\ge 1,9)$", "$0,0287$"], "Es la corrección de Yates: el 60 tiene que entrar entero, desde $59,5$."]]}
+ ["$X \\sim B(100; 0,5)$ se aproxima por $X\\kern.14em{}' \\sim N(50, 5)$. Halla $P(X \\ge 60)$.", ["$P(X\\kern.14em{}' \\ge 60) = P(Z \\ge 2)$", "$0,0228$"], 1, ["$P(X\\kern.14em{}' \\ge 59,5) = P(Z \\ge 1,9)$", "$0,0287$"], "Es la corrección de Yates: el 60 tiene que entrar entero, desde $59,5$."]]},
+/* 5. Muestreo y estimación */
+{e: [
+ ["Calcula el 15 % de 2000", "$300$"],
+ ["Calcula $\\dfrac{36}{240}$", "$0,15$"],
+ ["Halla la media de 4, 6, 7 y 9", "$6,5$"],
+ ["Se elige a 1 de cada 20 en una lista de 500. ¿Cuántos son?", "25"]],
+m: [
+ ["Hay 300 chicas y 100 chicos. Reparte una muestra de 40 con muestreo estratificado proporcional.", ["Hay dos grupos.", "$40 : 2 = 20$ de cada uno"], 2, ["$\\dfrac{40}{400} = 0,1$", "30 chicas y 10 chicos"], "Cada grupo tiene en la muestra la misma proporción que en la población."],
+ ["En una muestra de 50 personas, 20 usan gafas. Estima cuántas las usan en un pueblo de 3000.", ["$\\widehat{p} = \\dfrac{20}{50} = 0,4$", "$\\dfrac{3000}{0,4} = 7500$"], 2, ["$0,4 \\cdot 3000 = 1200$"], "No pueden usar gafas más personas de las que hay. La proporción se multiplica por el total."]]}
 ];

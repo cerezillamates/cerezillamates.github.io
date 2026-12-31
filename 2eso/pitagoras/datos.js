@@ -1,7 +1,7 @@
-/* 2.º ESO · Pitágoras y semejanza. Las figuras las dibuja G (assets/v2/figuras.js), a escala */
+/* 2.º ESO · Pitágoras, semejanza y movimientos. Las figuras las dibuja G (assets/v2/figuras.js), a escala */
 (function(){
-var I = K.it, n = G.n;
-K.tema("2.º ESO", "2eso.html", "Pitágoras y semejanza", "", [
+var I = K.it, n = G.n, AZ = {f:"azul",c:"azul"}, RO = {f:"rojo",c:"rojo"};
+K.tema("2.º ESO", "2eso.html", "Pitágoras, semejanza y movimientos", "", [
 {t:"El teorema de Pitágoras", d:"Hallar un lado de un triángulo rectángulo y saber si un triángulo es rectángulo.",
  f:[
  ["El teorema", "<p>En un triángulo <b>rectángulo</b>:</p><ul><li><b>Catetos</b>, $b$ y $c$: los lados que forman el ángulo recto.</li><li><b>Hipotenusa</b>, $a$: el lado de enfrente del ángulo recto. Es el <b>más largo</b>.</li></ul>$$a^2 = b^2 + c^2$$<p>El cuadrado de la hipotenusa es la suma de los cuadrados de los catetos.</p><p class='tc-ojo'>Solo vale en triángulos rectángulos.</p>", G.rect(4,3,["b","a","c"])],
@@ -81,7 +81,27 @@ K.tema("2.º ESO", "2eso.html", "Pitágoras y semejanza", "", [
  ["En un triángulo $ABC$, un segmento paralelo a $BC$ corta a $AB$ a 6 cm de $A$ y a $AC$ a 9 cm de $A$. Si $AB$ mide 10 cm, ¿cuánto mide $AC$?", ["$$\\dfrac{6}{10} = \\dfrac{9}{AC}$$","$$AC = \\dfrac{10 \\cdot 9}{6} = 15 \\text{ cm}$$"]],
  ["Un triángulo rectángulo tiene catetos de 6 y 8 cm. Otro semejante tiene la hipotenusa de 25 cm. ¿Cuánto miden sus catetos?", ["Hipotenusa del primero." + G.hip(6,8,"cm"), "$$k = \\dfrac{25}{10} = 2,5$$", "$$6 \\cdot 2,5 = 15 \\text{ cm}$$$$8 \\cdot 2,5 = 20 \\text{ cm}$$"]],
  ["Una rampa sube 45 cm en los primeros 3 m de suelo. Si sigue igual, ¿cuánto ha subido cuando se han recorrido 8 m de suelo?", ["$$\\dfrac{45}{3} = \\dfrac{x}{8}$$","$$x = \\dfrac{45 \\cdot 8}{3} = 120 \\text{ cm}$$Ha subido <b>1,20 m</b>."]],
- I("¿Verdadero o falso?", [["Dos cuadrados cualesquiera son semejantes.","<b>Verdadero</b>: ángulos rectos y lados proporcionales."],["Dos triángulos rectángulos cualesquiera son semejantes.","<b>Falso</b>: los otros ángulos pueden ser distintos."],["Dos triángulos con los tres ángulos iguales son semejantes.","<b>Verdadero</b>."]])]}
+ I("¿Verdadero o falso?", [["Dos cuadrados cualesquiera son semejantes.","<b>Verdadero</b>: ángulos rectos y lados proporcionales."],["Dos triángulos rectángulos cualesquiera son semejantes.","<b>Falso</b>: los otros ángulos pueden ser distintos."],["Dos triángulos con los tres ángulos iguales son semejantes.","<b>Verdadero</b>."]])]},
+{t:"Traslaciones, simetrías y giros", d:"Mover una figura sin cambiar su forma ni su tamaño.",
+ f:[
+ ["Traslación", "<p>La figura <b>se desliza</b>. Todos los puntos avanzan lo mismo y en el mismo sentido.</p><p>El <b>vector</b> dice cuánto: $(5, 2)$ es 5 a la derecha y 2 hacia arriba. Con signo menos, a la izquierda o hacia abajo.</p><p>Para trasladar un punto, <b>sumo</b>:</p>$$A(-4, -1) \\longrightarrow A\\kern.14em{}'(-4 + 5, -1 + 2)$$$$A\\kern.14em{}'(1, 1)$$", G.ejes(5,[["p",[[-4,-1],[-1,-1],[-4,1]],AZ],["p",[[1,1],[4,1],[1,3]],RO],["v",[-4,-1],[1,1],{c:"verde"}],["o",-4,-1,"A",-12,18],["o",1,1,"A'",14,18]])],
+ ["Simetría", "<p><b>Respecto de una recta</b>: es un espejo. Cada punto y su simétrico están a la misma distancia del <b>eje</b>, uno a cada lado.</p><ul><li>Eje Y: cambia el signo de la primera coordenada.</li><li>Eje X: cambia el signo de la segunda.</li></ul><p>El simétrico de $(4, 1)$ respecto del eje Y es $(-4, 1)$.</p><p>Una figura tiene un <b>eje de simetría</b> si al doblarla por él las dos partes coinciden.</p>", G.ejes(5,[["p",[[1,1],[4,1],[1,4]],AZ],["p",[[-1,1],[-4,1],[-1,4]],RO],["l",[[0,-5],[0,5]],{c:"verde",w:4}]])],
+ ["Giro", "<p>La figura <b>da vueltas</b> alrededor de un punto, el <b>centro</b>. Hacen falta tres datos: el centro, el ángulo y el sentido.</p><p>El sentido <b>positivo</b> es el contrario a las agujas del reloj.</p><p>En la figura, el triángulo azul gira 90° con centro en el origen: $(4, 0)$ pasa a $(0, 4)$.</p><p>Con un giro de 180° cambian los dos signos: $(4, 2)$ pasa a $(-4, -2)$.</p>", G.ejes(5,[["p",[[0,0],[4,0],[4,2]],AZ],["p",[[0,0],[0,4],[-2,4]],RO]])]],
+ e:[
+ ["Trasladar", "Traslada el triángulo de vértices $A(-3, 1)$, $B(0, 1)$ y $C(0, 4)$ con el vector $(4, -3)$. Dibuja los dos.", ["Sumo 4 a la primera coordenada y resto 3 a la segunda.$$A\\kern.14em{}'(-3 + 4, 1 - 3) = (1, -2)$$$$B\\kern.14em{}'(0 + 4, 1 - 3) = (4, -2)$$$$C\\kern.14em{}'(0 + 4, 4 - 3) = (4, 1)$$" + G.ejes(5,[["p",[[-3,1],[0,1],[0,4]],AZ],["p",[[1,-2],[4,-2],[4,1]],RO]])]],
+ ["Simétrico", "Dibuja el triángulo de vértices $A(1, 1)$, $B(5, 1)$ y $C(2, 3)$ y su simétrico respecto del eje X.", ["Cambia el signo de la segunda coordenada.$$A\\kern.14em{}'(1, -1) \\qquad B\\kern.14em{}'(5, -1)$$$$C\\kern.14em{}'(2, -3)$$" + G.ejes(5,[["p",[[1,1],[5,1],[2,3]],AZ],["p",[[1,-1],[5,-1],[2,-3]],RO],["l",[[-5,0],[5,0]],{c:"verde",w:4}]])]],
+ ["Ejes de simetría", ...I("¿Cuántos ejes de simetría tiene?", [["Un rectángulo que no es cuadrado","<b>2</b>: pasan por la mitad de los lados. Las diagonales no lo son."],["Un triángulo isósceles, no equilátero","<b>1</b>: la altura sobre el lado desigual."],["Un círculo","<b>Infinitos</b>: todas las rectas que pasan por el centro."]])],
+ ["Girar", ...I("¿Cuántos grados giran?", [["La aguja de los minutos en un cuarto de hora","Una vuelta son 360°.$$360 : 4 = 90$$Gira <b>90°</b>, en sentido negativo."],["La aguja de las horas en 2 horas","En 12 horas da una vuelta.$$360 : 12 = 30$$$$30 \\cdot 2 = 60$$Gira <b>60°</b>, en sentido negativo."]])]],
+ o:[[1],[2,3],[4]],
+ c:[
+ I("¿Es una traslación, una simetría o un giro?", [["Un ascensor que sube","<b>Traslación</b>."],["Tu mano derecha y la izquierda, palma con palma","<b>Simetría</b>."],["Las aspas de un molino","<b>Giro</b>."]]),
+ ["¿Con qué vector se pasa del cuadrado azul al rojo?", ["El vértice $(-4, 1)$ va a $(2, -4)$: 6 a la derecha y 5 hacia abajo.","El vector es <b>$(6, -5)$</b>."], G.ejes(5,[["p",[[-4,1],[-2,1],[-2,3],[-4,3]],AZ],["p",[[2,-4],[4,-4],[4,-2],[2,-2]],RO]])],
+ I("Traslada el punto $P(2, -1)$ con el vector:", [["$(3, 4)$","$P\\kern.14em{}'(5, 3)$"],["$(-6, 1)$","$P\\kern.14em{}'(-4, 0)$"]]),
+ I("Halla el simétrico de $M(-3, 5)$ respecto:", [["del eje X","$M\\kern.14em{}'(-3, -5)$"],["del eje Y","$M\\kern.14em{}'(3, 5)$"]]),
+ ["¿Cuál es el eje de simetría entre la figura azul y la roja?", ["$(-3, 2)$ y $(3, 2)$ están a la misma altura, a 3 del eje Y.","El eje de simetría es el <b>eje Y</b>."], G.ejes(5,[["p",[[-3,2],[-1,2],[-1,-3]],AZ],["p",[[3,2],[1,2],[1,-3]],RO]])],
+ I("¿Cuáles tienen al menos un eje de simetría vertical?", [["La letra A","<b>Sí</b>."],["La letra F","<b>No</b>."],["La letra T","<b>Sí</b>."],["La letra S","<b>No</b>. Coincide al girarla 180°, pero no tiene ejes."]]),
+ ["Gira 180°, con centro en el origen, el triángulo de vértices $A(1, 1)$, $B(4, 1)$ y $C(4, 3)$.", ["Cambian los dos signos.$$A\\kern.14em{}'(-1, -1) \\qquad B\\kern.14em{}'(-4, -1)$$$$C\\kern.14em{}'(-4, -3)$$" + G.ejes(5,[["p",[[1,1],[4,1],[4,3]],AZ],["p",[[-1,-1],[-4,-1],[-4,-3]],RO]])]],
+ ["Una noria tiene 12 cabinas a la misma distancia unas de otras. ¿Cuántos grados gira para que una cabina ocupe el sitio de la siguiente? ¿Y para avanzar 5 cabinas?", ["$$360 : 12 = 30$$","$$30 \\cdot 5 = 150$$Gira <b>30°</b> para avanzar una cabina y <b>150°</b> para avanzar 5."]]]}
 ]);
 TEMA.num = 9;
 })();

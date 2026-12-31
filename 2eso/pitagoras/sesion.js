@@ -35,5 +35,14 @@ m: [
  ["¿Cómo son dos rectas paralelas?", "No se cortan"]],
 m: [
  ["$B$ está en el lado $AD$ y $BC$ es paralelo a $DE$. Si $AB = 4$, $BD = 6$ y $BC = 3$, halla $DE$.", ["$\\dfrac{4}{6} = \\dfrac{3}{DE}$", "$DE = 4,5$"], 1, ["$\\dfrac{4}{10} = \\dfrac{3}{DE}$", "$DE = 7,5$"], "Los lados se miden desde $A$: $AD = 4 + 6 = 10$."],
- ["Un palo de 2 m da una sombra de 3 m. A la misma hora, un árbol da una de 12 m. ¿Cuánto mide el árbol?", ["$\\dfrac{2}{3} = \\dfrac{12}{x}$", "$x = 18 \\text{ m}$"], 1, ["$\\dfrac{2}{3} = \\dfrac{x}{12}$", "$x = 8 \\text{ m}$"], "Altura con altura y sombra con sombra."]]}
+ ["Un palo de 2 m da una sombra de 3 m. A la misma hora, un árbol da una de 12 m. ¿Cuánto mide el árbol?", ["$\\dfrac{2}{3} = \\dfrac{12}{x}$", "$x = 18 \\text{ m}$"], 1, ["$\\dfrac{2}{3} = \\dfrac{x}{12}$", "$x = 8 \\text{ m}$"], "Altura con altura y sombra con sombra."]]},
+/* 5. Traslaciones, simetrías y giros */
+{e: [
+ ["Calcula $-4 + 5$", "$1$"],
+ ["¿En qué cuadrante está el punto $(-3, 2)$?", "En el segundo"],
+ ["¿Cuántos grados tiene una vuelta completa? ¿Y media?", "360° y 180°"],
+ ["¿A qué distancia del eje Y está el punto $(-4, 1)$?", "A 4"]],
+m: [
+ ["Traslada $P(1, 5)$ con el vector $(3, -2)$.", ["$(1 + 3, 5 + 2)$", "$(4, 7)$"], 1, ["$(1 + 3, 5 - 2)$", "$(4, 3)$"], "El $-2$ es 2 hacia abajo: se resta."],
+ ["¿Es la diagonal un eje de simetría de un rectángulo de 6 cm por 3 cm?", ["Lo parte en dos triángulos iguales.", "Sí es un eje."], 2, ["Al doblar por la diagonal no coinciden: no lo es."], "No basta con que las partes sean iguales: tienen que coincidir al doblar."]]}
 ];
