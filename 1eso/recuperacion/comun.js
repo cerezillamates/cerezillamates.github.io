@@ -11,7 +11,8 @@ var R = String.raw, E = REL.E;
  "proporcionalidad/1|Razones y proporciones", "proporcionalidad/2|Proporcionalidad directa", "proporcionalidad/3|Porcentajes",
  "algebra/1|Lenguaje algebraico", "algebra/2|Ecuaciones de primer grado", "algebra/3|Problemas con ecuaciones",
  "figuras/1|Rectas y ángulos", "figuras/2|Triángulos y cuadriláteros", "figuras/3|Polígonos, circunferencia y simetría",
- "areas/1|Perímetro y unidades de superficie", "areas/2|Áreas de polígonos", "areas/3|Circunferencia, círculo y figuras compuestas"
+ "areas/1|Perímetro y unidades de superficie", "areas/2|Áreas de polígonos", "areas/3|Circunferencia, círculo y figuras compuestas",
+ "funciones/1|Coordenadas cartesianas", "funciones/2|Interpretar gráficas", "funciones/3|De la tabla a la gráfica", "funciones/4|Relaciones lineales"
 ].forEach(function(x){ x = x.split("|"); REL.fichas["1eso:" + x[0]] = x[1]; });
 REL.fichas["2eso:proporcionalidad/3"] = "Proporcionalidad inversa (2.º ESO)"; REL.fichas["2eso:pitagoras/1"] = "El teorema de Pitágoras (2.º ESO)"; REL.fichas["2eso:pitagoras/2"] = "Pitágoras en las figuras (2.º ESO)"; REL.fichas["2eso:ecuaciones/2"] = "Ecuaciones con denominadores (2.º ESO)";
 var D = function(t){ return R`$\displaystyle ${t}$`; };
