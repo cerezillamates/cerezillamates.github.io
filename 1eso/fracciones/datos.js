@@ -6,10 +6,10 @@ K.tema("1.º ESO", "1eso.html", "Fracciones", "Qué significa una fracción, có
  f:[
  ["Numerador y denominador", "$$\\dfrac{3}{4}$$<ul><li><b>Denominador</b> (abajo): en cuántas partes <b>iguales</b> divido la unidad.</li><li><b>Numerador</b> (arriba): cuántas partes cojo.</li></ul><p>También es una división:</p>$$\\dfrac{3}{4} = 3 : 4 = 0,75$$<p class='tc-ojo'>El denominador nunca puede ser 0.</p>", B([[3,4]])],
  ["¿Mayor o menor que 1?", "<ul><li>Numerador <b>menor</b> que el denominador: vale menos de 1 (<b>propia</b>).</li><li>Numerador <b>igual</b>: vale 1.</li><li>Numerador <b>mayor</b>: vale más de 1 (<b>impropia</b>). Se puede escribir como un entero más una fracción.</li></ul>$$\\dfrac{7}{4} = 1 + \\dfrac{3}{4}$$<p>Porque $7 : 4$ da 1 y sobran 3.</p>", K.recta(0,2,4,[[.5,"2/4"],[1.75,"7/4"]])],
- ["Fracción de una cantidad", "<p>Para calcular $\\dfrac{2}{3}$ de 18:</p><ol><li><b>Divido</b> entre el denominador: así sé cuánto vale una parte.</li><li><b>Multiplico</b> por el numerador: cojo las partes que quiero.</li></ol>$$18 : 3 = 6$$$$6 \\cdot 2 = 12$$", B([[2,3]])]],
+ ["Fracción de una cantidad", "<p>Para calcular $\\dfrac{2}{3}$ de 18:</p><ol><li><b>Divido</b> entre el denominador: así sé cuánto vale una parte.</li><li><b>Multiplico</b> por el numerador: cojo las partes que quiero.</li></ol>$$18 : 3 = 6$$$$6 \\cdot 2 = 12$$<p>Si sé la parte y busco el total, al revés. Si $\\dfrac{2}{3}$ de un número son 12:</p>$$12 : 2 = 6$$$$6 \\cdot 3 = 18$$", B([[2,3]])]],
  e:[
  ["Leer un dibujo", "¿Qué fracción está pintada? ¿Y sin pintar?", ["Cuento todas las partes: 8. Es el denominador.","Pintadas hay 5 y sin pintar 3.$$\\text{Pintada: } \\dfrac{5}{8} \\qquad \\text{Sin pintar: } \\dfrac{3}{8}$$"], B([[5,8,"?"]])],
- ["De fracción a decimal y a número mixto", ...I("Escribe como un entero más una fracción:", [["$\\dfrac{9}{4}$","$9 : 4$ da 2 y sobra 1: $\\dfrac{9}{4} = 2 + \\dfrac{1}{4}$"],["$\\dfrac{11}{3}$","$11 : 3$ da 3 y sobran 2: $\\dfrac{11}{3} = 3 + \\dfrac{2}{3}$"]])],
+ ["Un entero más una fracción", ...I("Escribe como un entero más una fracción:", [["$\\dfrac{9}{4}$","$9 : 4$ da 2 y sobra 1: $\\dfrac{9}{4} = 2 + \\dfrac{1}{4}$"],["$\\dfrac{11}{3}$","$11 : 3$ da 3 y sobran 2: $\\dfrac{11}{3} = 3 + \\dfrac{2}{3}$"]])],
  ["Fracción de una cantidad", "En una clase de 28 alumnos, $\\dfrac{3}{4}$ van andando al instituto. ¿Cuántos van andando? ¿Cuántos no?", ["Divido entre el denominador y multiplico por el numerador." + K.de(3,4,28,"alumnos"), "Los demás:$$28 - 21 = 7 \\text{ alumnos}$$Van andando <b>21</b> y no van andando <b>7</b>."]]],
  o:[[1],[2],[3]],
  c:[
@@ -17,10 +17,10 @@ K.tema("1.º ESO", "1eso.html", "Fracciones", "Qué significa una fracción, có
  I("¿Es mayor, menor o igual que 1?", [["$\\dfrac{5}{9}$","$5 < 9$: <b>menor</b> que 1."],["$\\dfrac{7}{7}$","<b>Igual</b> a 1."],["$\\dfrac{12}{5}$","$12 > 5$: <b>mayor</b> que 1."]]),
  I("Calcula:", [["$\\dfrac{2}{5}$ de 35","$35 : 5 = 7$ y $7 \\cdot 2 = 14$"],["$\\dfrac{3}{8}$ de 64","$64 : 8 = 8$ y $8 \\cdot 3 = 24$"]]),
  I("Escribe como un entero más una fracción:", [["$\\dfrac{7}{2}$","$7 : 2$ da 3 y sobra 1: $3 + \\dfrac{1}{2}$"],["$\\dfrac{13}{5}$","$13 : 5$ da 2 y sobran 3: $2 + \\dfrac{3}{5}$"]]),
- I("Escribe la fracción:", [["Medio kilo","$\\dfrac{1}{2}$"],["Tres cuartos de hora","$\\dfrac{3}{4}$"],["Dos tercios de la clase","$\\dfrac{2}{3}$"]]),
- ["¿Cuántos minutos son tres cuartos de hora?", ["Una hora son 60 minutos." + K.de(3,4,60,"minutos")]],
- ["Un cine tiene 500 butacas y se han llenado $\\dfrac{7}{10}$. ¿Cuántas quedan vacías?", ["Llenas:" + K.de(7,10,500), "Vacías:$$500 - 350 = 150 \\text{ butacas}$$"]],
- ["¿Qué fracción señala el punto?", ["Entre el 0 y el 1 hay 5 partes: el denominador es 5.","He avanzado 8 partes: $\\dfrac{8}{5}$, que es $1 + \\dfrac{3}{5}$."], K.recta(0,2,5,[[1.6,"?"]])]]},
+ I("Escribe como fracción y como decimal:", [["Medio kilo","$\\dfrac{1}{2} = 1 : 2 = 0,5$"],["Tres cuartos de hora","$\\dfrac{3}{4} = 3 : 4 = 0,75$"],["Dos quintos de la clase","$\\dfrac{2}{5} = 2 : 5 = 0,4$"]]),
+ ["Un cine tiene 500 butacas y se han llenado $\\dfrac{7}{10}$. ¿Cuántas quedan vacías?", ["Llenas:" + K.de(7,10,500), "Vacías:$$500 - 350 = 150$$Quedan vacías <b>150 butacas</b>."]],
+ ["¿Qué fracción señala el punto?", ["Entre el 0 y el 1 hay 5 partes: el denominador es 5.","He avanzado 8 partes: $\\dfrac{8}{5}$, que es $1 + \\dfrac{3}{5}$."], K.recta(0,2,5,[[1.6,"?"]])],
+ ["Los $\\dfrac{2}{7}$ de los alumnos de un curso van a clase de música. Son 24. ¿Cuántos alumnos hay en el curso?", [K.total(2,7,24,"alumnos") + "En el curso hay <b>84 alumnos</b>."]]]},
 {t:"Fracciones equivalentes", d:"Simplificar, reducir a común denominador y comparar.",
  f:[
  ["Fracciones equivalentes", "<p>Son las que <b>valen lo mismo</b>. Salen al multiplicar o dividir arriba y abajo por el <b>mismo</b> número.</p>$$\\dfrac{1}{2} = \\dfrac{2}{4} = \\dfrac{4}{8}$$<p>Para comprobarlo, multiplico <b>en cruz</b>:</p>$$\\dfrac{2}{4} = \\dfrac{4}{8}$$$$2 \\cdot 8 = 4 \\cdot 4$$", B([[1,2],[2,4],[4,8]])],
@@ -55,7 +55,7 @@ K.tema("1.º ESO", "1eso.html", "Fracciones", "Qué significa una fracción, có
  c:[
  I("Calcula:", ["3/8 + 2/8","7/9 - 4/9"]),
  K.sum("Calcula:", "1/2 + 1/5"), K.sum("Calcula:", "5/6 - 3/8"), K.sum("Calcula:", "3 + 1/4"), K.sum("Calcula y simplifica:", "7/10 - 1/6"), K.sum("Calcula:", "2/3 + 1/4 - 1/2"),
- ["He comido $\\dfrac{1}{4}$ de pizza y mi hermana $\\dfrac{3}{8}$. ¿Qué fracción queda?", ["Lo que hemos comido.$$\\dfrac{1}{4} + \\dfrac{3}{8} = \\dfrac{2}{8} + \\dfrac{3}{8} = \\dfrac{5}{8}$$","Lo que queda.$$1 - \\dfrac{5}{8} = \\dfrac{3}{8}$$"]],
+ ["He comido $\\dfrac{1}{4}$ de pizza y mi hermana $\\dfrac{3}{8}$. ¿Qué fracción queda?", ["Lo que hemos comido.$$\\dfrac{1}{4} + \\dfrac{3}{8} = \\dfrac{2}{8} + \\dfrac{3}{8} = \\dfrac{5}{8}$$","Lo que queda.$$1 - \\dfrac{5}{8} = \\dfrac{3}{8}$$Quedan $\\dfrac{3}{8}$ de pizza."]],
  ["Un alumno ha escrito $\\dfrac{1}{2} + \\dfrac{1}{3} = \\dfrac{2}{5}$. ¿Qué ha hecho mal?", ["Ha sumado los numeradores y también los denominadores. Eso no se hace.","Lo correcto:$$\\dfrac{1}{2} + \\dfrac{1}{3} = \\dfrac{3}{6} + \\dfrac{2}{6} = \\dfrac{5}{6}$$"]]]},
 {t:"Multiplicar y dividir fracciones", d:"Los productos, la división en cruz y problemas.",
  f:[
@@ -69,8 +69,8 @@ K.tema("1.º ESO", "1eso.html", "Fracciones", "Qué significa una fracción, có
  c:[
  I("Calcula:", ["2/5 * 3/7","1/4 * 8/3"]), I("Calcula:", ["4/5 : 2/3","1/6 : 1/2"]), I("Calcula y simplifica:", ["4 * 5/8","10 : 5/6"]),
  ["Calcula y simplifica: $\\dfrac{9}{10} \\cdot \\dfrac{5}{6}$", K.por(9,10,5,6)],
- ["¿Cuánto es la mitad de $\\dfrac{3}{4}$ de tarta?", ["«La mitad de» es multiplicar por $\\dfrac{1}{2}$.", ...K.por(1,2,3,4)]],
- ["Una jarra tiene 2 litros. ¿Cuántos vasos de $\\dfrac{1}{4}$ de litro se llenan?", ["$$2 : \\dfrac{1}{4} = \\dfrac{2 \\cdot 4}{1} = 8$$Se llenan <b>8 vasos</b>."]],
+ K.una("Calcula y simplifica. Primero, la multiplicación:", "1/2 + 3/4 * 2/5"),
+ ["Queda $\\dfrac{3}{4}$ de una tarta y me como la mitad de lo que queda. ¿Qué fracción de la tarta me como?", ["«La mitad de» es multiplicar por $\\dfrac{1}{2}$.", K.por(1,2,3,4)[0] + "Me como $\\dfrac{3}{8}$ de la tarta."]],
  ["Una botella tiene $\\dfrac{3}{4}$ de litro. ¿Cuántos litros hay en 12 botellas?", ["$$12 \\cdot \\dfrac{3}{4} = \\dfrac{36}{4} = 9$$Hay <b>9 litros</b>."]],
  I("Escribe la operación y calcula:", [["Un tercio de $\\dfrac{6}{7}$",K.cad("1/3 * 6/7")],["Cuántas veces cabe $\\dfrac{1}{8}$ en $\\dfrac{3}{4}$",K.cad("3/4 : 1/8")]])]}
 ]);

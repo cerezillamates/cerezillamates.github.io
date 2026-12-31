@@ -9,6 +9,8 @@
    Para buscar el tiempo: cuántas veces cabe el interés de 1 año. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 const cuadro = (m1, m2, a, b, t) => `<table class="t cuadro"><tr><th>${m1}</th><th class="fl">(${t||"D"}) ⟶</th><th>${m2}</th></tr><tr><td>${a[0]}</td><td></td><td>${a[1]}</td></tr><tr><td>${b[0]}</td><td></td><td class="x">${b[1]}</td></tr></table>`;
 
 TEMA.registrar({
@@ -170,8 +172,8 @@ TEMA.registrar({
         "Rédito: interés de 1 año y el % con el tipo 3. Capital: regla de tres con el 100 % (tipo 2). Tiempo: cuántas veces cabe el interés de 1 año."
       ]}]},
       {estudio:[
-        {comp:{q:"¿Qué interés dan 3000 € al 4 % durante 2 años?", sol:240, unidad:"€", explic:"1 año: 0,04 · 3000 = 120 €. 2 años: 120 · 2 = 240 €", pista:"Primero el interés de 1 año: el 4 % de 3000."}},
-        {comp:{q:"¿Y durante 6 meses?", sol:60, unidad:"€", explic:"1 mes: 120 : 12 = 10 €. 6 meses: 10 · 6 = 60 €", pista:"El de 1 año entre 12, y por 6."}}
+        {comp:{q:"¿Qué interés dan 3000 € al 4 % durante 2 años?", sol:frase("Dan 240 €"), explic:R`1 año: $0{,}04 \cdot 3000 = 120$ €. 2 años: $2 \cdot 120 = 240$`, pista:"Primero el interés de 1 año: el 4 % de 3000."}},
+        {comp:{q:"Con unos ahorros al 2 % he ganado 200 € en 4 años. ¿Cuánto dinero tenía ahorrado?", sol:frase("Tenía ahorrados 2500 €"), explic:R`1 año: $200 : 4 = 50$ €, que son el 2 %. $\dfrac{2}{100} = \dfrac{50}{x}$, así que $x = \dfrac{100 \cdot 50}{2} = 2500$`, pista:"Primero el interés de 1 año. El dinero es el 100 %."}}
       ]}
     ]}
   ]

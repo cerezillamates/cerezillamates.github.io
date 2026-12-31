@@ -2,6 +2,8 @@
    Nivel 2.º: desde cero, números sencillos, contextos cercanos. Ejercicios basados en las fichas de la profesora. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 TEMA.registrar({
   num: 1,
   titulo: "Razón y proporción",
@@ -58,7 +60,7 @@ TEMA.registrar({
       res:"<b>Sí</b> forman proporción y la constante es <b>0,4</b>." },
     { nivel:"Consolidación",
       enun:R`<b>a)</b> Una varilla mide 80 cm y otra 2 m. ¿Cuántas veces cabe la primera en la segunda?<br><b>b)</b> La razón de dos números es $\dfrac{3}{4}$. Si el mayor es 28, ¿cuál es el menor?`,
-      pasos:[R`<b>a)</b> Misma unidad: 2 m = 200 cm → $\dfrac{200}{80} = 2,5$ veces`, R`<b>b)</b> $\dfrac{3}{4} = \dfrac{x}{28} \;\Rightarrow\; 4x = 84 \;\Rightarrow\; x = 21$`],
+      pasos:[R`<b>a)</b> Misma unidad: 2 m = 200 cm → $\dfrac{200}{80} = 2,5$ veces`, R`<b>b)</b> El mayor tiene 4 partes: $28 : 4 = 7$ cada parte. El menor tiene 3: $3 \cdot 7 = 21$`],
       res:"a) La segunda varilla mide <b>2,5 veces</b> lo que la primera.<br>b) El menor es <b>21</b>." },
     { nivel:"Problema",
       enun:"Una foto de 9 cm de ancho y 12 cm de alto se amplía sin deformarla. Si en la ampliación el ancho mide 15 cm, ¿cuánto mide el alto?",
@@ -124,7 +126,7 @@ TEMA.registrar({
         [{ej:{etq:"✍️ ¿Forman proporción?", enun:R`$\dfrac{3}{5}$ y $\dfrac{9}{15}$`, pasos:[R`$3 \cdot 15 = 45$`, R`$5 \cdot 9 = 45$`], res:"<span class=\"si\">Sí</span> forman proporción ✓"}}],
         [{ej:{etq:"✍️ ¿Forman proporción?", enun:R`$\dfrac{2}{3}$ y $\dfrac{5}{6}$`, pasos:[R`$2 \cdot 6 = 12$`, R`$3 \cdot 5 = 15$`], res:"<span class=\"no\">No</span> forman proporción ✗"}}]
       ]},
-      {comp:{q:R`¿Forman proporción $\dfrac{2}{3}$ y $\dfrac{4}{6}$?`, opciones:["Sí","No"], ok:0, explic:R`$2 \cdot 6 = 12$ y $3 \cdot 4 = 12$.`, pista:"Multiplica en cruz y compara."}}
+      {comp:{q:"Con los números 3, 4, 9 y 12, ¿cuál es una proporción?", opciones:[R`$\dfrac{3}{4} = \dfrac{12}{9}$`, R`$\dfrac{3}{4} = \dfrac{9}{12}$`, R`$\dfrac{3}{12} = \dfrac{9}{4}$`], ok:1, explic:R`$3 \cdot 12 = 36$ y $4 \cdot 9 = 36$.`, pista:"Multiplica en cruz y compara."}}
     ]},
 
     { titulo:"El número que falta (cuarto proporcional)", cuerpo:[
@@ -132,7 +134,7 @@ TEMA.registrar({
       {ej:{enun:R`Calcula $x$: $\quad \dfrac{x}{4} = \dfrac{6}{8}$`,
         pasos:[R`En cruz: $x \cdot 8 = 4 \cdot 6$`, R`$8x = 24$`, R`$x = \dfrac{24}{8} = 3$`], res:R`El número que falta es $x = 3$.`}},
       {nota:[R`Comprueba: $\dfrac{3}{4} = 0,75$ y $\dfrac{6}{8} = 0,75$ ✓`]},
-      {comp:{q:R`Calcula $x$: $\dfrac{x}{6} = \dfrac{10}{4}$`, sol:15, explic:R`$4x = 60 \Rightarrow x = 15$`, pista:"En cruz: x · 4 = 6 · 10."}}
+      {comp:{q:R`Calcula $x$: $\dfrac{1{,}5}{x} = \dfrac{6}{10}$`, sol:2.5, explic:R`$6x = 1{,}5 \cdot 10 = 15 \Rightarrow x = \dfrac{15}{6} = 2{,}5$`, pista:"La x multiplica al 6."}}
     ]},
 
     { titulo:"Problema: el batido", cuerpo:[
@@ -168,7 +170,7 @@ TEMA.registrar({
         R`<b>Medio proporcional:</b> $x \cdot x = a \cdot b$ → $x = \pm\ldots$`
       ]}]},
       {estudio:[
-        {comp:{q:"4 kg de tomates cuestan 12 €. ¿Cuánto cuesta 1 kg?", sol:3, unidad:"€", explic:"12 : 4 = 3 € el kilo.", pista:"Divide el precio entre los kilos."}},
+        {comp:{q:"Un pueblo tiene 3000 habitantes y ocupa 25 km². ¿Cuántos habitantes hay por cada km²?", sol:frase("Hay 120 habitantes por km²"), explic:"$\\dfrac{3000}{25} = 120$", pista:"Habitantes arriba y km² abajo."}},
         {comp:{q:R`Calcula el medio proporcional positivo: $\dfrac{4}{x} = \dfrac{x}{25}$`, sol:10, explic:R`$x \cdot x = 100 \Rightarrow x = 10$`, pista:"x · x = 4 · 25."}}
       ]}
     ]}

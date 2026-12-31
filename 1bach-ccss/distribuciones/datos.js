@@ -3,12 +3,13 @@
 var R = String.raw, I = K.it, n = L.n, C = L.comb, phi = L.phi, pn = L.phiN;
 function b(N, P, k){ return "$$" + L.bin(N, P, k) + "$$"; }
 function f4(v){ return n(v, 4); }
+function pr(v){ return "La probabilidad es de <b>$" + f4(v) + "$</b>."; }
 K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables aleatorias, distribución binomial, distribución normal, cómo pasar de una a otra y muestreo.", [
 {t:"Variable aleatoria", d:"Un número para cada resultado, con su probabilidad.",
  f:[
  ["Variable aleatoria discreta", R`<p>Una <b>variable aleatoria</b>, $X$, da un número a cada resultado. Es <b>discreta</b> si se pueden contar sus valores y <b>continua</b> si toma todos los de un intervalo.</p><p>Número de caras al lanzar 2 monedas:</p>${TABLA([["$x_i$","0","1","2"],["$p_i$","$\\dfrac{1}{4}$","$\\dfrac{1}{2}$","$\\dfrac{1}{4}$"]])}<p class='tc-ojo'>Las probabilidades suman 1.</p><p><b>Media</b> o esperanza y <b>desviación típica</b>:</p><div class='tc-reg'>$$\mu = \sum x_i \cdot p_i$$$$\sigma = \sqrt{\sum x_i^2 \cdot p_i - \mu^2}$$</div>`]],
  e:[
- ["Media y desviación", "El número de averías de una máquina en una semana sigue esta tabla:" + TABLA([["$x_i$","0","1","2","3"],["$p_i$","0,4","0,3","$k$","0,1"]]) + "Halla $k$, la media, la desviación típica y la probabilidad de que haya al menos una avería.", [R`Suman 1.$$k = 1 - 0,4 - 0,3 - 0,1 = 0,2$$`, R`$$\mu = 0 + 0,3 + 0,4 + 0,3 = 1$$`, R`$$\sigma = \sqrt{0 + 0,3 + 0,8 + 0,9 - 1^2} = \sqrt{1} = 1$$`, R`$$P(X \ge 1) = 1 - 0,4 = 0,6$$`]],
+ ["Media y desviación", "El número de averías de una máquina en una semana sigue esta tabla:" + TABLA([["$x_i$","0","1","2","3"],["$p_i$","0,4","0,3","$k$","0,1"]]) + "Halla $k$, la media, la desviación típica y la probabilidad de que haya al menos una avería.", [R`Suman 1.$$k = 1 - 0,4 - 0,3 - 0,1 = 0,2$$`, R`$$\mu = 0 + 0,3 + 0,4 + 0,3 = 1$$`, R`$$\sigma = \sqrt{0 + 0,3 + 0,8 + 0,9 - 1^2} = \sqrt{1} = 1$$`, R`$$P(X \ge 1) = 1 - 0,4 = 0,6$$Hay $1$ avería de media, y al menos una con probabilidad <b>0,6</b>.`]],
  ["¿Es justo el juego?", "Pago 2 € por lanzar un dado. Si sale un 6 me dan 9 €; si sale un 5, 3 €; si no, nada. ¿Cuánto gano o pierdo de media en cada partida?", [R`Ganancias, quitando los 2 €: 7, 1 y −2.$$\mu = 7 \cdot \dfrac{1}{6} + 1 \cdot \dfrac{1}{6} - 2 \cdot \dfrac{4}{6} = \dfrac{7 + 1 - 8}{6} = 0$$`, "De media, ni gano ni pierdo: es un <b>juego justo</b>."]]],
  o:[[1,2]],
  c:[
@@ -16,7 +17,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables a
  ["¿Puede ser la tabla de una variable aleatoria?" + TABLA([["$x_i$",1,2,3],["$p_i$","0,5","0,3","0,3"]]), [R`$$0,5 + 0,3 + 0,3 = 1,1$$<b>No</b>: tienen que sumar 1.`]],
  ["Halla la media:" + TABLA([["$x_i$",10,20,50],["$p_i$","0,6","0,3","0,1"]]), [R`$$\mu = 6 + 6 + 5 = 17$$`]],
  ["Con la tabla anterior, halla la desviación típica.", [R`$$\sigma = \sqrt{100 \cdot 0,6 + 400 \cdot 0,3 + 2500 \cdot 0,1 - 17^2}$$`, R`$$\sigma = \sqrt{430 - 289} = \sqrt{141} \approx 11,87$$`]],
- ["Se lanza un dado. ¿Cuál es la media de los puntos?", [R`$$\mu = \dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = \dfrac{21}{6} = 3,5$$`]],
+ ["Se lanza un dado. ¿Cuál es la media de los puntos?", [R`$$\mu = \dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = \dfrac{21}{6} = 3,5$$La media es de <b>3,5 puntos</b>.`]],
  ["Haz la tabla del número de caras al lanzar 3 monedas y halla la media.", [TABLA([["$x_i$","0","1","2","3"],["$p_i$","$\\dfrac{1}{8}$","$\\dfrac{3}{8}$","$\\dfrac{3}{8}$","$\\dfrac{1}{8}$"]]), R`$$\mu = \dfrac{0 + 3 + 6 + 3}{8} = 1,5$$`]],
  ["En una rifa se venden 1000 papeletas a 2 €, con un premio de 500 €. ¿Cuánto se gana o se pierde de media con cada papeleta?", [R`$$500 \cdot \dfrac{1}{1000} - 2 = 0,5 - 2 = -1,5$$Se pierden, de media, <b>1,50 €</b>.`]],
  ["Una aseguradora cobra 300 € al año. Paga 5000 € con probabilidad $0,04$. ¿Cuánto gana de media con cada cliente?", [R`$$300 - 5000 \cdot 0,04 = 300 - 200 = 100$$Gana, de media, <b>100 €</b>.`]]]},
@@ -26,18 +27,18 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables a
  ["Al menos, como mucho", R`<ul><li>«<b>Exactamente</b> 3»: $P(X = 3)$</li><li>«<b>Como mucho</b> 2»: $P(X = 0) + P(X = 1) + P(X = 2)$</li><li>«<b>Al menos</b> 1»: $1 - P(X = 0)$</li><li>«<b>Más de</b> 1»: $1 - P(X = 0) - P(X = 1)$</li></ul><div class='tc-ej'><p>$B(5; 0,3)$, al menos 1 éxito:</p>$$1 - 0,7^5 \approx ` + f4(1 - Math.pow(.7, 5)) + R`$$</div><p class='tc-ojo'>Si hay que sumar muchos, mira si es más corto el contrario.</p>`]],
  e:[
  ["Calcular", "El 30 % de los clientes de una tienda paga en efectivo. Entran 6. Halla la probabilidad de que paguen en efectivo: <ol><li>a) exactamente 2</li><li>b) al menos 1</li><li>c) como mucho 1</li></ol>", [R`$X \sim B(6; 0,3)$.<br>a) ` + b(6,.3,2), R`b) $$1 - P(X = 0) = 1 - 0,7^6 \approx ` + f4(1 - Math.pow(.7, 6)) + "$$", R`c) ` + b(6,.3,0) + b(6,.3,1) + "$$" + f4(+L.pb(6,.3,0).toFixed(4)) + " + " + f4(+L.pb(6,.3,1).toFixed(4)) + " = " + f4(+L.pb(6,.3,0).toFixed(4) + +L.pb(6,.3,1).toFixed(4)) + "$$"]],
- ["Media y desviación", "Un test tiene 20 preguntas con 4 opciones. Si se contesta al azar, ¿cuántas se aciertan de media? ¿Y la desviación típica?", [R`$X \sim B(20; 0,25)$.$$\mu = 20 \cdot 0,25 = 5$$`, R`$$\sigma = \sqrt{20 \cdot 0,25 \cdot 0,75} = \sqrt{3,75} \approx 1,94$$`]],
+ ["Media y desviación", "Un test tiene 20 preguntas con 4 opciones. Si se contesta al azar, ¿cuántas se aciertan de media? ¿Y la desviación típica?", [R`$X \sim B(20; 0,25)$.$$\mu = 20 \cdot 0,25 = 5$$`, R`$$\sigma = \sqrt{20 \cdot 0,25 \cdot 0,75} = \sqrt{3,75} \approx 1,94$$Se aciertan <b>5</b> de media, con desviación típica <b>1,94</b>.`]],
  ["¿Cuántas veces?", "¿Cuántas veces hay que lanzar un dado para que la probabilidad de sacar algún 6 sea mayor que $0,9$?", [R`$$1 - \left(\dfrac{5}{6}\right)^n > 0,9$$$$\left(\dfrac{5}{6}\right)^n < 0,1$$`, R`$$n > \dfrac{\log 0,1}{\log \dfrac{5}{6}} \approx 12,63$$El signo se da la vuelta porque el logaritmo de abajo es negativo. Hacen falta <b>13</b>.`]]],
  o:[[2],[1,3]],
  c:[
  I("¿Es binomial? Si lo es, di $n$ y $p$.", [["Lanzar un dado 8 veces y contar los cincos",R`<b>Sí</b>: $B\left(8, \dfrac{1}{6}\right)$`],["Sacar 3 cartas sin devolver y contar los ases","<b>No</b>: la probabilidad cambia."],["Lanzar una moneda hasta que salga cara","<b>No</b>: no se sabe cuántas veces."]]),
  [R`Si $X \sim B(5; 0,4)$, calcula $P(X = 3)$.`, [b(5,.4,3)]],
- ["Una moneda se lanza 8 veces. ¿Qué probabilidad hay de sacar 4 caras?", [b(8,.5,4)]],
- ["El 10 % de las bombillas sale defectuosa. En una caja de 5, ¿qué probabilidad hay de que haya alguna defectuosa?", [R`$X \sim B(5; 0,1)$.$$1 - 0,9^5 \approx ` + f4(1 - Math.pow(.9, 5)) + "$$"]],
- ["En esa caja, ¿qué probabilidad hay de que haya más de una?", [R`$$1 - P(X = 0) - P(X = 1)$$` + b(5,.1,0) + b(5,.1,1), "$$1 - " + f4(+L.pb(5,.1,0).toFixed(4)) + " - " + f4(+L.pb(5,.1,1).toFixed(4)) + " = " + f4(1 - +L.pb(5,.1,0).toFixed(4) - +L.pb(5,.1,1).toFixed(4)) + "$$"]],
+ ["Una moneda se lanza 8 veces. ¿Qué probabilidad hay de sacar 4 caras?", [R`$X \sim B(8; 0,5)$.` + b(8,.5,4) + pr(L.pb(8,.5,4))]],
+ ["El 10 % de las bombillas sale defectuosa. En una caja de 5, ¿qué probabilidad hay de que haya alguna defectuosa?", [R`$X \sim B(5; 0,1)$.$$1 - 0,9^5 \approx ` + f4(1 - Math.pow(.9, 5)) + "$$" + pr(1 - Math.pow(.9, 5))]],
+ ["En esa caja, ¿qué probabilidad hay de que haya más de una?", [R`$$1 - P(X = 0) - P(X = 1)$$` + b(5,.1,0) + b(5,.1,1), "$$1 - " + f4(+L.pb(5,.1,0).toFixed(4)) + " - " + f4(+L.pb(5,.1,1).toFixed(4)) + " = " + f4(1 - +L.pb(5,.1,0).toFixed(4) - +L.pb(5,.1,1).toFixed(4)) + "$$" + pr(1 - +L.pb(5,.1,0).toFixed(4) - +L.pb(5,.1,1).toFixed(4))]],
  [R`Halla la media y la desviación típica de $B(100; 0,2)$.`, [R`$$\mu = 20 \qquad \sigma = \sqrt{100 \cdot 0,2 \cdot 0,8} = 4$$`]],
  [R`Una binomial tiene media 6 y desviación típica 2. Halla $n$ y $p$.`, [R`$$np = 6 \qquad npq = 4$$$$q = \dfrac{4}{6} = \dfrac{2}{3} \qquad p = \dfrac{1}{3}$$`, R`$$n = 6 : \dfrac{1}{3} = 18$$`]],
- ["Una jugadora mete el 75 % de los triples. Tira 4. ¿Qué probabilidad hay de que falle como mucho 1?", [R`Mete 3 o 4. $X \sim B(4; 0,75)$.` + b(4,.75,3) + b(4,.75,4), "$$" + f4(+L.pb(4,.75,3).toFixed(4)) + " + " + f4(+L.pb(4,.75,4).toFixed(4)) + " = " + f4(+L.pb(4,.75,3).toFixed(4) + +L.pb(4,.75,4).toFixed(4)) + "$$"]]]},
+ ["Una jugadora mete el 75 % de los triples. Tira 4. ¿Qué probabilidad hay de que falle como mucho 1?", [R`Mete 3 o 4. $X \sim B(4; 0,75)$.` + b(4,.75,3) + b(4,.75,4), "$$" + f4(+L.pb(4,.75,3).toFixed(4)) + " + " + f4(+L.pb(4,.75,4).toFixed(4)) + " = " + f4(+L.pb(4,.75,3).toFixed(4) + +L.pb(4,.75,4).toFixed(4)) + "$$" + pr(+L.pb(4,.75,3).toFixed(4) + +L.pb(4,.75,4).toFixed(4))]]]},
 {t:"Distribución normal", d:"La campana de Gauss y la tabla N(0, 1).",
  f:[
  ["La campana y la tabla", R`<p>$X \sim N(\mu, \sigma)$: campana simétrica respecto de la media. La probabilidad es el <b>área</b> bajo la curva, y toda el área vale 1.</p><p>La tabla da $P(Z \le z)$ para $Z \sim N(0, 1)$, con $z$ positivo:</p><div class='tc-reg'>$$P(Z > z) = 1 - P(Z \le z)$$$$P(Z \le -z) = 1 - P(Z \le z)$$$$P(Z > -z) = P(Z \le z)$$$$P(a < Z \le b) = P(Z \le b) - P(Z \le a)$$</div><p class='tc-ojo'>En una continua, $P(X = a) = 0$: da igual $<$ que $\le$.</p>`, L.camp(-4,1,[[1,"z"],[0,"0"]])],
@@ -52,7 +53,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables a
  [R`Si $Z \sim N(0, 1)$, calcula $P(0,5 < Z < 2)$.`, ["$$" + phi(2) + " - " + phi(.5) + " = " + f4(pn(2) - pn(.5)) + "$$"], L.camp(.5,2,[[.5,"0,5"],[2,"2"]])],
  [R`Si $X \sim N(20, 4)$, calcula $P(X \le 27)$.`, [R`$$P\left(Z \le \dfrac{27 - 20}{4}\right) = P(Z \le 1,75) = ` + phi(1.75) + "$$"]],
  [R`Si $X \sim N(100, 15)$, calcula $P(X > 130)$.`, [R`$$P(Z > 2) = 1 - ` + phi(2) + " = " + f4(1 - pn(2)) + "$$"]],
- ["El tiempo de un viaje en tren sigue una $N(60, 5)$, en minutos. ¿Qué probabilidad hay de que tarde entre 55 y 65?", [R`$$P(-1 < Z < 1) = 2 \cdot ` + phi(1) + " - 1 = " + f4(2 * pn(1) - 1) + "$$"]],
+ ["El tiempo de un viaje en tren sigue una $N(60, 5)$, en minutos. ¿Qué probabilidad hay de que tarde entre 55 y 65?", [R`$$P(-1 < Z < 1) = 2 \cdot ` + phi(1) + " - 1 = " + f4(2 * pn(1) - 1) + "$$" + pr(2 * pn(1) - 1)]],
  ["La altura de 500 personas sigue una $N(168, 10)$, en cm. ¿Cuántas miden más de 180 cm, aproximadamente?", [R`$$P(Z > 1,2) = 1 - ` + phi(1.2) + " = " + f4(1 - pn(1.2)) + "$$", "$$500 \\cdot " + f4(1 - pn(1.2)) + R` \approx ` + n(500 * +(1 - pn(1.2)).toFixed(4), 2) + "$$Unas <b>58 personas</b>."]],
  [R`Halla $k$ si $Z \sim N(0, 1)$ y $P(Z \le k) = 0,975$.`, [R`Busco $0,975$ dentro de la tabla: ` + phi(1.96) + R` está en $1,96$.$$k = 1,96$$`]],
  ["Una fábrica hace tornillos con longitud $N(5;\\ 0,02)$, en cm. Se tiran los que se alejan de 5 más de 0,05 cm. ¿Qué tanto por ciento se tira?", [R`$$P(4,95 < X < 5,05) = P(-2,5 < Z < 2,5) = 2 \cdot ` + phi(2.5) + " - 1 = " + f4(2 * pn(2.5) - 1) + "$$", "$$1 - " + f4(2 * pn(2.5) - 1) + " = " + f4(2 - 2 * pn(2.5)) + "$$Se tira el <b>" + n((2 - 2 * pn(2.5)) * 100, 2).replace("{,}", ",") + " %</b>."]]]},

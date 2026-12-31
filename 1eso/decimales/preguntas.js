@@ -13,10 +13,10 @@ B(2,"Calcula $9 : 0,3$",["$$90 : 3 = 30$$"],"Dividir",30,"","Multiplica los dos 
 B(2,"Calcula $4,2 : 1000$",["$$4,2 : 1000 = 0,0042$$"],"Unidad con ceros",["$0,0042$","$4200$","$0,042$"],"","La coma va a la izquierda.");
 B(2,"Calcula $10 - 3 \\cdot 1,5$",["$$10 - 4,5 = 5,5$$"],"Combinadas",5.5,"","Primero la multiplicación.");
 B(2,"Calcula $6,3 : 0,7 + 1,2$",["$$63 : 7 = 9$$$$9 + 1,2 = 10,2$$"],"Combinadas",10.2,"","Primero la división.");
-B(3,"El kilo de pescado cuesta 12,80 €. ¿Cuánto cuestan 0,75 kg?",["$$0,75 \\cdot 12,80 = 9,60 \\text{ €}$$"],"Compra",9.6,"€","Multiplica.");
-B(3,"Cinco entradas cuestan 32 €. ¿Cuánto cuesta una?",["$$32 : 5 = 6,40 \\text{ €}$$"],"Precio por unidad",6.4,"€","Divide.");
-B(3,"De una cinta de 3 m se cortan 4 trozos de 60 cm. ¿Cuántos metros quedan?",["60 cm son 0,6 m.$$4 \\cdot 0,6 = 2,4 \\text{ m}$$","$$3 - 2,4 = 0,6 \\text{ m}$$"],"Distinta unidad",.6,"m","Pasa todo a metros.");
-B(3,"¿Cuántas botellas de 0,75 L se llenan con 30 L?",["$$30 : 0,75 = 3000 : 75 = 40$$"],"Repartir",40,"botellas","Divide entre 0,75.");
+B(3,"El kilo de pescado cuesta 12,80 €. ¿Cuánto cuestan 0,75 kg?",["$$0,75 \\cdot 12,80 = 9,60 \\text{ €}$$Cuestan <b>9,60 €</b>."],"Compra",9.6,"€","Multiplica.");
+B(3,"Cinco entradas cuestan 32 €. ¿Cuánto cuesta una?",["$$32 : 5 = 6,40 \\text{ €}$$Cada entrada cuesta <b>6,40 €</b>."],"Precio por unidad",6.4,"€","Divide.");
+B(3,"De una cinta de 3 m se cortan 4 trozos de 60 cm. ¿Cuántos metros quedan?",["60 cm son 0,6 m.$$4 \\cdot 0,6 = 2,4 \\text{ m}$$","$$3 - 2,4 = 0,6 \\text{ m}$$Quedan <b>0,6 m</b>."],"Distinta unidad",.6,"m","Pasa todo a metros.");
+B(3,"¿Cuántas botellas de 0,75 L se llenan con 30 L?",["$$30 : 0,75 = 3000 : 75 = 40$$Se llenan <b>40 botellas</b>."],"Repartir",40,"botellas","Divide entre 0,75.");
 B(4,"¿Cuántos metros son 0,65 km?",["$$0,65 \\cdot 1000 = 650 \\text{ m}$$"],"Unidades",650,"m","Un kilómetro son 1 000 metros.");
 B(4,"¿Cuántos kilos son 85 g?",["$$85 : 1000 = 0,085 \\text{ kg}$$"],"Unidades",["0,085 kg","0,85 kg","8,5 kg"],"","Divide entre 1 000.");
 B(4,"Pasa 3 hm 5 m 2 dm a metros.",["$$300 + 5 + 0,2 = 305,2 \\text{ m}$$"],"Forma compleja",305.2,"m","Pasa cada parte a metros y suma.");

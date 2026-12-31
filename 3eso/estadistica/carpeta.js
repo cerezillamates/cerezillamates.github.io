@@ -31,7 +31,7 @@ window.CARPETA = {
  {t:"Diagrama de barras y polígono", d:"L5 E2",
   g:EST.barras(["0","1","2","3","4"],[3,6,5,4,2],{poligono:true, titulo:"líneas de autobús por calle"}),
   h:R`<ul><li><b>Barras</b>: una para cada valor, separadas. La altura es la $n_i$.</li><li><b>Polígono de frecuencias</b>: une las puntas de las barras.</li></ul><p>Título y nombre en los dos ejes.</p>`},
- {t:"Diagrama de sectores", d:"C13.1 E1 L3 E6",
+ {t:"Diagrama de sectores", d:"C13.1 E1 E6",
   g:EST.sectores(["Orgánico","Papel","Envases"],[10,6,4]),
   h:R`<p>El círculo entero, 360°, son todos los datos.</p><div class="tc-reg">$$\text{ángulo} = \frac{n_i}{N} \cdot 360°$$</div><div class="tc-par"><div><b>Busco el ángulo</b><div class="tc-ej"><p>6 familias de 20 tiran más papel:</p>$$\frac{6}{20} \cdot 360° = 108°$$</div></div><div><b>Busco cuántos son</b><div class="tc-ej"><p>Un sector de 72° con 20 familias:</p>$$\frac{72°}{360°} \cdot 20 = 4 \text{ familias}$$</div></div></div>`},
  {t:"Histograma", d:"C13.3 E3",
@@ -94,7 +94,7 @@ window.CARPETA = {
   h:R`<div class="tc-par"><div><b>Simétricos</b><p>Igual a los dos lados del centro.</p><p>Media y mediana, casi iguales.</p></div><div><b>Asimetría positiva</b><p>Unos pocos datos muy grandes.</p><p>La media es mayor que la mediana.</p></div><div><b>Asimetría negativa</b><p>Unos pocos datos muy pequeños.</p><p>La media es menor que la mediana.</p></div></div><p>La <b>curtosis</b> dice si están apiñados en el centro o repartidos.</p>`}],
 8: [
  {t:"Con la calculadora", d:"X1 X2 X3 X4 E1",
-  x:[{enun:"Con la calculadora nueva (la que tiene la tecla HOME): kilos de basura de 8 casas, 4, 5, 5, 6, 7, 7, 7, 9. Saca la media, la mediana y la desviación típica.", pasos:[EST.simCasio({modelo:"nueva", datos:"sueltos", curso:3})], res:""},
+  x:[{enun:"Una semana, 8 casas tiran estos kilos de basura: 4, 5, 5, 6, 7, 7, 7 y 9. Saca la media, la mediana y la desviación típica con la calculadora nueva (la de la tecla HOME) y calcula el CV.", pasos:[EST.simCasio({modelo:"nueva", datos:"sueltos", curso:3}), R`El CV no sale en la pantalla: $CV = \dfrac{\sigma}{\bar{x}} = \dfrac{1,48}{6,25} \approx 0,24$. Es menor que 0,30: dispersión pequeña.`], res:R`$\bar{x} = 6,25$, $Me = 6,5$, $\sigma \approx 1,48$ y $CV \approx 24\,\%$.`},
      {enun:"Con la calculadora nueva y la columna de frecuencias: coches en 20 familias." + H(["Coches $x_i$","0","1","2","3","4"],[["Familias $n_i$","3","9","5","2","1"]]), pasos:[EST.simCasio({modelo:"nueva", datos:"frec", curso:3})], res:""},
      {enun:"Con la calculadora antigua (la que tiene la tecla MENU): 4, 5, 5, 6, 7, 7, 7, 9. Saca la media, la mediana y la desviación típica.", pasos:[EST.simCasio({modelo:"antigua", datos:"sueltos", curso:3})], res:""},
      {enun:"Con la calculadora antigua y la columna de frecuencias: coches en 20 familias." + H(["Coches $x_i$","0","1","2","3","4"],[["Familias $n_i$","3","9","5","2","1"]]), pasos:[EST.simCasio({modelo:"antigua", datos:"frec", curso:3})], res:""}],

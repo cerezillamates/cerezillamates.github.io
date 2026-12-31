@@ -15,11 +15,11 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Funciones", "Dominio, composici�
  c:[
  I("Halla el dominio:", [[R`$f(x) = \dfrac{7}{x^2 - 25}$`,R`$\mathbb{R} - \{-5, 5\}$`],[R`$f(x) = \sqrt[3]{x - 1}$`,R`Índice impar: $\mathbb{R}$`],[R`$f(x) = \sqrt{4x - 12}$`,R`$[3, +\infty)$`]]),
  [R`Halla el dominio de $f(x) = \dfrac{\sqrt{x + 1}}{x - 2}$.`, [R`$$x \ge -1 \; \text{ y } \; x \neq 2$$$$[-1, 2) \cup (2, +\infty)$$`]],
- [R`Halla los cortes con los ejes y el signo de $f(x) = x^2 + 2x - 3$.`, ["Eje Y: $(0, -3)$. Eje X:" + L.ec2(1,2,-3), L.sg(["-3","1"],[["$f(x)$","+-+"]])]],
+ [R`Halla los cortes con los ejes y el signo de $f(x) = x^2 + 2x - 3$.`, ["Eje Y: $(0, -3)$. Eje X:" + L.ec2(1,2,-3) + "Son $(1, 0)$ y $(-3, 0)$.", R`La parábola se abre hacia arriba. Positiva en $(-\infty, -3)$ y en $(1, +\infty)$; negativa en $(-3, 1)$.`]],
  [R`Halla los cortes con los ejes de $f(x) = \dfrac{2x - 8}{x + 1}$.`, [R`$$f(0) = -8$$Eje Y: $(0, -8)$.`, R`Un cociente es 0 si lo es el numerador.$$2x - 8 = 0$$$$x = 4$$Eje X: $(4, 0)$.`]],
+ I("¿Par, impar o ninguna?", [["$f(x) = x^4 - 1$","<b>Par</b>"],[R`$f(x) = \dfrac{x}{x^2 + 1}$`,R`$f(-x) = -f(x)$: <b>impar</b>`],["$f(x) = 2^x$","<b>Ninguna</b>"]]),
  [R`Con $f(x) = 3x - 1$ y $g(x) = \sqrt{x}$, calcula $(g \circ f)(x)$ y $(f \circ g)(4)$.`, [R`$$g(f(x)) = \sqrt{3x - 1}$$`, R`$$f(g(4)) = f(2) = 5$$`]],
  I("Halla la función inversa:", [["$f(x) = 4x - 7$",R`$x = 4y - 7$: $f^{-1}(x) = \dfrac{x + 7}{4}$`],[R`$f(x) = \dfrac{5}{x}$`,R`$f^{-1}(x) = \dfrac{5}{x}$, la misma`],["$f(x) = 2^x$",R`$f^{-1}(x) = \log_2 x$`]]),
- I("¿Par, impar o ninguna?", [["$f(x) = x^4 - 1$","<b>Par</b>"],[R`$f(x) = \dfrac{x}{x^2 + 1}$`,R`$f(-x) = -f(x)$: <b>impar</b>`],["$f(x) = 2^x$","<b>Ninguna</b>"]]),
  [R`Un euro son 1,10 dólares, y una tienda online cobra 6 dólares de envío. Escribe el precio en dólares de algo que cuesta $x$ euros, con el envío, y la función inversa. ¿Para qué sirve?`, [R`$$f(x) = 1,1x + 6$$`, R`$$f^{-1}(x) = \dfrac{x - 6}{1,1}$$Dice el precio en euros sabiendo lo que se paga en dólares.`]]]},
 {t:"Funciones elementales", d:"Reconocerlas y dibujarlas moviendo una conocida.",
  f:[
@@ -69,12 +69,12 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Funciones", "Dominio, composici�
  c:[
  ["Un kilo de café costaba 9 € en 2018 y 12 € en 2024. Con interpolación lineal, ¿cuánto costaba en 2020?", [R`$$m = \dfrac{12 - 9}{6} = 0,5$$$$9 + 0,5 \cdot 2 = 10$$Costaba <b>10 €</b>.`]],
  [R`Halla la recta que pasa por $(2, 5)$ y $(6, 13)$, y el valor para $x = 3$.`, [R`$$m = \dfrac{13 - 5}{6 - 2} = 2$$$$y = 2x + 1$$Para $x = 3$ vale <b>7</b>.`]],
+ ["Una ciudad tenía 80 000 habitantes en 2010 y 92 000 en 2020. ¿Cuántos tendrá en 2060 si sigue igual? ¿Es fiable?", [R`$$m = \dfrac{12\,000}{10} = 1200$$$$80\,000 + 1200 \cdot 50 = 140\,000$$Salen <b>140 000</b>, pero está muy lejos de los datos: <b>no es fiable</b>.`]],
  [R`Halla la parábola que pasa por $(0, 1)$, $(1, 0)$ y $(2, 3)$.`, [R`$c = 1$.$$a + b = -1$$` + R`$$4a + 2b = 2$$`, R`La segunda entre 2, $2a + b = 1$, y resto: $a = 2$ y $b = -3$.$$y = 2x^2 - 3x + 1$$`]],
  ["Hacer pulseras cuesta 60 € de material fijo y 2 € por pulsera. Se venden a 5 €. ¿Cuántas hay que vender para cubrir gastos?", [R`$$5x = 60 + 2x$$$$x = 20$$Hay que vender <b>20 pulseras</b>.`]],
  [R`Una empresa ingresa $I(x) = 80x - x^2$ y gasta $C(x) = 20x + 500$ euros. Escribe el beneficio y di cuántas unidades lo hacen máximo.`, [R`$$B(x) = 80x - x^2 - 20x - 500 = -x^2 + 60x - 500$$`, R`$$x_v = \dfrac{-60}{-2} = 30 \qquad B(30) = 400$$Con <b>30 unidades</b> gana 400 €, el máximo.`]],
  ["Con esos datos, ¿entre cuántas unidades gana dinero?", [R`$$-x^2 + 60x - 500 = 0$$` , L.ec2(-1,60,-500), "Gana dinero <b>entre 10 y 50 unidades</b>."]],
- ["Alquilar un coche cuesta 40 € al día, o 25 € al día más 0,10 € por kilómetro. ¿Cuándo conviene cada opción, en un día?", [R`$$25 + 0,1x = 40$$$$x = 150$$Con <b>menos de 150 km</b> conviene la segunda; con más, la primera.`]],
- ["Una ciudad tenía 80 000 habitantes en 2010 y 92 000 en 2020. ¿Cuántos tendrá en 2060 si sigue igual? ¿Es fiable?", [R`$$m = \dfrac{12\,000}{10} = 1200$$$$80\,000 + 1200 \cdot 50 = 140\,000$$Salen <b>140 000</b>, pero está muy lejos de los datos: <b>no es fiable</b>.`]]]}
+ ["Alquilar un coche cuesta 40 € al día, o 25 € al día más 0,10 € por kilómetro. ¿Cuándo conviene cada opción, en un día?", [R`$$25 + 0,1x = 40$$$$x = 150$$Con <b>menos de 150 km</b> conviene la segunda; con más, la primera.`]]]}
 ]);
 })();
 window.TEMA.num = 6;

@@ -6,6 +6,8 @@
    2.º: datos directos y contextos sencillos. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 const barra = (trozos, pie) => `<figure class="dib"><div class="barra-pct">${trozos.map(t=>`<span class="${t[2]||""}" style="flex:${t[0]}">${t[1]}</span>`).join("")}</div>${pie?`<figcaption>${pie}</figcaption>`:""}</figure>`;
 // triángulo (solo como truco): C_F arriba; I_V × C_I abajo
 const tri = (tapa, pie) => {
@@ -162,9 +164,9 @@ TEMA.registrar({
         "🪄 Truco: $-20\\,\\%$ es pagar el $80\\,\\%$ ($I_V = 0,80$) y $+21\\,\\%$ es pagar el $121\\,\\%$ ($I_V = 1,21$): sale en un paso."
       ]}]},
       {estudio:[
-        {comp:{q:"¿Cuánto es el 40 % de 65?", sol:26, explic:"C_F = 65 · 0,40 = 26", pista:"Escribe el 40 % en decimal (0,40) y multiplica."}},
-        {comp:{q:"Una camiseta de 18 € tiene un 15 % de descuento. ¿Cuánto pago?", sol:15.3, unidad:"€", explic:"El 15 % de 18 es 2,70 €; 18 − 2,70 = 15,30 € (o 18 · 0,85)", pista:"Calcula el descuento y réstalo."}},
-        {comp:{q:"Un libro de 20 € con un 4 % de IVA. ¿Cuánto cuesta?", sol:20.8, unidad:"€", explic:"El 4 % de 20 es 0,80 €; 20 + 0,80 = 20,80 € (o 20 · 1,04)", pista:"Calcula el IVA y súmalo."}}
+        {comp:{q:"¿Cuánto es el 2,5 % de 800?", sol:20, explic:R`$C_F = 0{,}025 \cdot 800 = 20$`, pista:"2,5 % en decimal es 0,025."}},
+        {comp:{q:"El precio de la luz se multiplica por 1,08. ¿Qué le ha pasado?", opciones:["Ha subido un 8 %","Ha subido un 80 %","Ha bajado un 8 %"], ok:0, explic:R`$1{,}08 = 1 + 0{,}08$: sube, y $0{,}08$ es el 8 %.`, pista:"Es más que 1. ¿Cuánto más?"}},
+        {comp:{q:"Un libro cuesta 20 € sin IVA. ¿Cuánto cuesta con el 4 % de IVA?", sol:frase("Cuesta 20,80 €"), explic:R`IVA: $0{,}04 \cdot 20 = 0{,}80$ €. Lo sumo: $20 + 0{,}80 = 20{,}80$`, pista:"El 4 % en decimal es 0,04."}}
       ]}
     ]}
   ]

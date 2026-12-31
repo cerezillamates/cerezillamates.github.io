@@ -20,7 +20,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Polinomios y fracciones algebrai
  [R`Divide: $\;(3x^4 - 2x^3 + x - 5) : (x^2 - x + 2)$`, [P.division([3,-2,0,1,-5],[1,-1,2]), R`$$C(x) = 3x^2 + x - 5 \qquad R(x) = -6x + 5$$`]],
  [R`Divide por Ruffini: $\;(4x^3 - 5x^2 + 2) : (x - 1)$`, [P.ruffini([4,-5,0,2],1), R`$$C(x) = 4x^2 - x - 1 \qquad R = 1$$`]],
  [R`El divisor es $x^2 + 1$, el cociente, $3x - 2$ y el resto, $5x$. ¿Cuál es el dividendo?`, [R`$$(x^2 + 1)(3x - 2) + 5x$$$$3x^3 - 2x^2 + 3x - 2 + 5x$$$$3x^3 - 2x^2 + 8x - 2$$`]],
- [R`A un rectángulo de base $x + 4$ y altura $2x - 1$ se le recorta un cuadrado de lado $x$. ¿Qué área queda?`, [R`$$(x + 4)(2x - 1) - x^2$$$$2x^2 + 7x - 4 - x^2 = x^2 + 7x - 4$$`]],
+ [R`A un rectángulo de base $x + 4$ y altura $2x - 1$ se le recorta un cuadrado de lado $x$. ¿Qué área queda?`, [R`$$(x + 4)(2x - 1) - x^2$$$$2x^2 + 7x - 4 - x^2 = x^2 + 7x - 4$$Queda un área de <b>$x^2 + 7x - 4$</b>.`]],
  [R`Un prisma de base cuadrada, de lado $x + 1$, tiene de volumen $x^3 + 4x^2 + 5x + 2$. ¿Cuál es su altura?`, [R`Área de la base:$$(x + 1)^2 = x^2 + 2x + 1$$`, "Volumen entre área de la base." + P.division([1,4,5,2],[1,2,1]), "La altura es <b>$x + 2$</b>."]]]},
 {t:"Teorema del resto", d:"Saber el resto sin dividir y hallar parámetros.",
  tp:[

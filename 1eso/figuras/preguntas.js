@@ -15,7 +15,7 @@ B(2,"Los dos ángulos iguales de un triángulo isósceles miden 72°. ¿Cuánto 
 B(2,"Tres ángulos de un cuadrilátero convexo miden 90°, 85° y 120°. ¿Cuánto mide el cuarto?",["$$360° - 90° - 85° - 120° = 65°$$"],"Cuadrilátero",65,"°","Suman 360°.");
 B(2,"Un cuadrilátero tiene solo dos lados paralelos. ¿Qué es?",["Un <b>trapecio</b>."],"Cuadriláteros",["Un trapecio","Un romboide","Un rombo"],"","Los paralelogramos tienen dos pares.");
 B(2,"Un ángulo de un rombo mide 50°. ¿Cuánto mide cada uno de los dos ángulos obtusos?",["$$360° - 2 \\cdot 50° = 260°$$$$260° : 2 = 130°$$"],"Rombo",130,"°","Los opuestos son iguales y todos suman 360°.");
-B(3,"¿Cuántos lados tiene un eneágono?",["Nueve."],"Polígonos",9,"lados","Uno más que el octógono.");
+B(3,"¿Cuánto mide cada ángulo de un hexágono regular?",["Se parte en 4 triángulos.$$4 \\cdot 180° = 720°$$","$$720° : 6 = 120°$$"],"Polígonos",120,"°","Pártelo en triángulos desde un vértice.");
 B(3,"¿Cuántas diagonales tiene un octógono?",["$$\\dfrac{8 \\cdot (8 - 3)}{2} = 20$$"],"Diagonales",20,"diagonales","De cada vértice salen 5. No las cuentes dos veces.");
 B(3,"El diámetro de una circunferencia mide 17 cm. ¿Cuánto mide el radio?",["$$17 : 2 = 8,5 \\text{ cm}$$"],"Circunferencia",8.5,"cm","La mitad.");
 B(3,"Una recta está a 3 cm del centro de una circunferencia de 3 cm de radio. ¿Cómo es?",["La distancia es igual al radio: la toca en un punto."],"Posiciones",["Tangente","Secante","Exterior"],"","Compara la distancia con el radio.");

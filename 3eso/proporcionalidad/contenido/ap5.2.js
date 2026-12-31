@@ -73,13 +73,18 @@ TEMA.registrar({
       pasos:[R`Baja un 45 %: $I_V = 1 - 0,45 = 0,55$`, R`$C_F = I_V \cdot C_I$ ⇒ $9350 = 0,55 \cdot x$ ⇒ $x = \dfrac{9350}{0,55} = 17\,000$ €`],
       res:"El coche costó <b>17&nbsp;000 €</b> nuevo." },
     { nivel:"Problema",
-      enun:"Una factura de la luz es de 145,20 € con el 21 % de IVA incluido. ¿Cuánto es la factura sin IVA? ¿Cuántos euros se pagan de IVA?",
-      pasos:[R`Con IVA sube: $I_V = 1 + 0,21 = 1,21$`, R`$145,20 = 1,21 \cdot x$ ⇒ $x = \dfrac{145,20}{1,21} = 120$ €`, R`IVA: $145,20 - 120 = 25,20$ €`],
-      res:"Sin IVA la factura es de <b>120 €</b> y se pagan <b>25,20 €</b> de IVA." },
+      enun:"Una tienda vende unos auriculares por 52 €. Así gana un 30 % de lo que le costaron.<br><b>a)</b> ¿Cuánto le costaron a la tienda?<br><b>b)</b> ¿Cuántos euros gana?",
+      pasos:[R`<b>a)</b> Gana un 30 %: $I_V = 1 + 0,30 = 1,30$`,
+             R`$52 = 1,30 \cdot x$ ⇒ $x = \dfrac{52}{1,30} = 40$ €`,
+             R`<b>b)</b> $52 - 40 = 12$ €`],
+      res:"a) A la tienda le costaron <b>40 €</b>.<br>b) Gana <b>12 €</b>." },
     { nivel:"Para pensar",
-      enun:"Un patinete cuesta 242 € con el 21 % de IVA. Pablo calcula el precio sin IVA restando el 21 % de 242 €. ¿Le sale bien? ¿Por qué?",
-      pasos:[R`Lo que hace Pablo: $0,79 \cdot 242 = 191,18$ €`, R`Con la fórmula: $242 = 1,21 \cdot x$ ⇒ $x = \dfrac{242}{1,21} = 200$ €`, R`Comprueba: $1,21 \cdot 200 = 242$ ✓ y $1,21 \cdot 191,18 \approx 231,33$ ✗`, "El 21 % se calcula sobre el precio sin IVA (200 €), no sobre 242 €."],
-      res:"A Pablo <b>no</b> le sale bien: sin IVA el patinete cuesta <b>200 €</b>." }
+      enun:"Un patinete cuesta 484 € con el 21 % de IVA. Pablo calcula el precio sin IVA restando el 21 % de 484 €. ¿Le sale bien? ¿Por qué?",
+      pasos:[R`Lo que hace Pablo: $0,79 \cdot 484 = 382,36$ €`,
+             R`Con la fórmula: $484 = 1,21 \cdot x$ ⇒ $x = \dfrac{484}{1,21} = 400$ €`,
+             R`Comprueba: $1,21 \cdot 400 = 484$ ✓ y $1,21 \cdot 382,36 \approx 462,66$ ✗`,
+             R`El 21 % se calcula sobre el precio sin IVA (400 €), no sobre 484 €.`],
+      res:"A Pablo <b>no</b> le sale bien: sin IVA el patinete cuesta <b>400 €</b>." }
   ],
 
   laminas: [

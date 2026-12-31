@@ -3,6 +3,10 @@
 var R = String.raw, I = K.it, n = L.n;
 function eu(v){ return G.n(v, 2, v % 1 !== 0); }
 function f(v){ return Math.round(v * 100) / 100; }
+/* frase final con la cantidad en negrita */
+function fra(a, v, b){ return a + " <b>$" + eu(f(v)) + "$ €</b>" + (b || ".") ; }
+function vcap(a, i, t){ return a * (1 + i) * (Math.pow(1 + i, t) - 1) / i; }
+function vamo(D, i, t){ var q = Math.pow(1 + i, t); return D * i * q / (q - 1); }
 /* capital final con interés compuesto */
 function comp(C, i, t){ return "$$" + n(C) + R` \cdot ` + n(1 + i, 6) + "^{" + t + "}" + R` \approx ` + eu(f(C * Math.pow(1 + i, t))) + R` \text{ €}$$`; }
 /* capitalización (al principio de cada periodo) y amortización */
@@ -33,36 +37,36 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Matemática financiera", "Índic
  ["Pagos por meses y TAE", R`<p>Si se paga cada mes o cada trimestre, divido el interés anual y cuento los periodos.</p><div class='tc-ej'><p>6 % anual, 2 años:</p>$$\text{Mensual: } i = \dfrac{0,06}{12} = 0,005 \qquad t = 24$$$$\text{Trimestral: } i = \dfrac{0,06}{4} = 0,015 \qquad t = 8$$</div><p><b>TAE</b>: el interés anual que se gana de verdad.</p><div class='tc-ej'><p>6 % anual con pagos mensuales:</p>$$1,005^{12} \approx 1,0617$$<p>TAE del 6,17 %.</p></div>`]],
  e:[
  ["Simple", "¿Qué intereses producen 4500 € al 3 % anual de interés simple en 8 meses?", [R`8 meses son $\dfrac{8}{12}$ de año.$$I = 4500 \cdot 0,03 \cdot \dfrac{8}{12} = 90$$Producen <b>90 €</b>.`]],
- ["Compuesto", "Se depositan 8000 € al 4 % anual de interés compuesto durante 5 años. ¿Cuánto hay al final si los intereses se pagan cada año? ¿Y si se pagan cada mes?", ["Cada año:" + comp(8000,.04,5), R`Cada mes: $i = \dfrac{0,04}{12}$ y $t = 60$.$$8000 \cdot \left(1 + \dfrac{0,04}{12}\right)^{60} \approx ` + eu(f(8000 * Math.pow(1 + .04/12, 60))) + R` \text{ €}$$`]],
+ ["Compuesto", "Se depositan 8000 € al 4 % anual de interés compuesto durante 5 años. ¿Cuánto hay al final si los intereses se pagan cada año? ¿Y si se pagan cada mes?", ["Cada año:" + comp(8000,.04,5), R`Cada mes: $i = \dfrac{0,04}{12}$ y $t = 60$.$$8000 \cdot \left(1 + \dfrac{0,04}{12}\right)^{60} \approx ` + eu(f(8000 * Math.pow(1 + .04/12, 60))) + R` \text{ €}$$` + fra("Hay", 8000 * Math.pow(1.04, 5), " con pagos anuales y") + fra("", 8000 * Math.pow(1 + .04/12, 60), " con pagos mensuales.")]],
  ["Hallar el tiempo", "¿Cuántos años tarda en duplicarse un capital al 5 % anual compuesto?", [R`$$C \cdot 1,05^t = 2C$$$$1,05^t = 2$$`, R`Tomo logaritmos.$$t = \dfrac{\log 2}{\log 1,05} \approx 14,21$$Tarda <b>algo más de 14 años</b>.`]],
  ["Hallar el interés", "Unos ahorros de 2500 € son 2812,16 € a los 3 años. ¿A qué interés compuesto anual estaban?", [R`$$2500 \cdot (1 + i)^3 = 2812,16$$$$(1 + i)^3 = 1,124864$$`, R`$$1 + i = \sqrt[3]{1,124864} = 1,04$$Estaban al <b>4 %</b>.`]]],
  o:[[1,3,4],[2]],
  c:[
  ["¿Qué intereses dan 6000 € al 2 % anual de interés simple en 3 años?", [R`$$6000 \cdot 0,02 \cdot 3 = 360$$Dan <b>360 €</b>.`]],
- ["¿Cuánto son 3000 € al 3 % anual compuesto a los 6 años?", [comp(3000,.03,6)]],
- ["Unos ahorros al 2,5 % anual compuesto son 5000 € a los 4 años. ¿Cuánto se depositó?", [R`$$C = \dfrac{5000}{1,025^4} \approx ` + eu(f(5000 / Math.pow(1.025, 4))) + R` \text{ €}$$`]],
- ["Se depositan 10 000 € al 6 % anual, con pago trimestral. ¿Cuánto hay al cabo de un año?", [R`$$i = \dfrac{0,06}{4} = 0,015 \qquad t = 4$$` + comp(10000,.015,4)]],
+ ["¿Cuánto son 3000 € al 3 % anual compuesto a los 6 años?", [comp(3000,.03,6) + fra("Son", 3000 * Math.pow(1.03, 6))]],
+ ["Unos ahorros al 2,5 % anual compuesto son 5000 € a los 4 años. ¿Cuánto se depositó?", [R`$$C = \dfrac{5000}{1,025^4} \approx ` + eu(f(5000 / Math.pow(1.025, 4))) + R` \text{ €}$$` + fra("Se depositaron", 5000 / Math.pow(1.025, 4))]],
+ ["Un coche se devalúa un 18 % cada año. Si costó 22 000 €, ¿cuánto vale a los 3 años?", [R`Baja: el índice es $0,82$.$$22\,000 \cdot 0,82^3 \approx 12\,130,1$$Vale <b>12 130,10 €</b>.`]],
+ ["Se depositan 10 000 € al 6 % anual, con pago trimestral. ¿Cuánto hay al cabo de un año?", [R`$$i = \dfrac{0,06}{4} = 0,015 \qquad t = 4$$` + comp(10000,.015,4) + fra("Hay", 10000 * Math.pow(1.015, 4))]],
  ["Halla la TAE de un 12 % anual con pagos mensuales.", [R`$$i = \dfrac{0,12}{12} = 0,01$$$$1,01^{12} \approx 1,1268$$La TAE es del <b>12,68 %</b>.`]],
  ["¿Qué es mejor, un 5 % anual con pagos semestrales o un 5,1 % con pago anual?", [R`Semestral:$$1,025^2 = 1,050625$$TAE del 5,06 %.`, "Es mejor el <b>5,1 % anual</b>."]],
- ["¿Cuánto tardan 1000 € en ser 1300 € al 4 % anual compuesto?", [R`$$1,04^t = 1,3$$$$t = \dfrac{\log 1,3}{\log 1,04} \approx 6,69$$Hacen falta <b>7 años</b> enteros.`]],
- ["Un coche se devalúa un 18 % cada año. Si costó 22 000 €, ¿cuánto vale a los 3 años?", [R`Baja: el índice es $0,82$.$$22\,000 \cdot 0,82^3 \approx 12\,130,1$$Vale <b>12 130,10 €</b>.`]]]},
+ ["¿Cuánto tardan 1000 € en ser 1300 € al 4 % anual compuesto?", [R`$$1,04^t = 1,3$$$$t = \dfrac{\log 1,3}{\log 1,04} \approx 6,69$$Hacen falta <b>7 años</b> enteros.`]]]},
 {t:"Anualidades: ahorrar y devolver un préstamo", d:"Pagos iguales y seguidos.",
  f:[
  ["Capitalización: ahorrar", R`<p>Al <b>principio</b> de cada periodo se ingresa la misma cantidad, $a$. Cada ingreso produce intereses hasta el final.</p><p>Es la suma de una progresión geométrica:</p><div class='tc-reg'>$$C = \dfrac{a \cdot (1 + i) \cdot \left((1 + i)^t - 1\right)}{i}$$</div><div class='tc-ej'><p>1200 € cada año, 10 años, al 3 %:</p>` + cap(1200,.03,10) + R`</div><p class='tc-ojo'>Si los ingresos son mensuales, $i$ es el interés mensual y $t$, los meses.</p>`],
  ["Amortización: devolver un préstamo", R`<p>Se pide una cantidad $D$ y se devuelve con pagos iguales al <b>final</b> de cada periodo.</p><div class='tc-reg'>$$a = \dfrac{D \cdot i \cdot (1 + i)^t}{(1 + i)^t - 1}$$</div><div class='tc-ej'><p>6000 € al 6 % anual, en 3 años, con pagos mensuales: $i = 0,005$ y $t = 36$.</p>` + amo(6000,.005,36) + R`</div><p>Cada cuota paga primero los <b>intereses</b> de lo que se debe, y el resto quita deuda.</p>`]],
  e:[
- ["Plan de ahorro", "Una pareja ingresa 100 € al principio de cada mes en una cuenta al 3 % anual. ¿Cuánto tendrán a los 5 años?", [R`$$i = \dfrac{0,03}{12} = 0,0025 \qquad t = 60$$`, cap(100,.0025,60), R`Han puesto $100 \cdot 60 = 6000$ €. Lo demás son intereses.`]],
- ["Hipoteca", "Se pide una hipoteca de 120 000 € al 3 % anual para devolver en 20 años con pagos mensuales. ¿Cuánto se paga cada mes? ¿Cuánto se paga de intereses en total?", [R`$$i = 0,0025 \qquad t = 240$$`, amo(120000,.0025,240), (function(){ var q = Math.pow(1.0025, 240), a = f(120000 * .0025 * q / (q - 1)), T = f(a * 240); return "En total:$$" + eu(a) + R` \cdot 240 = ` + eu(T) + "$$De intereses:$$" + eu(T) + " - " + n(120000) + " = " + eu(f(T - 120000)) + R` \text{ €}$$`; })()]],
+ ["Plan de ahorro", "Una pareja ingresa 100 € al principio de cada mes en una cuenta al 3 % anual. ¿Cuánto tendrán a los 5 años?", [R`$$i = \dfrac{0,03}{12} = 0,0025 \qquad t = 60$$`, cap(100,.0025,60), R`Han puesto $100 \cdot 60 = 6000$ €. Lo demás son intereses.<br>` + fra("A los 5 años tendrán", vcap(100, .0025, 60))]],
+ ["Hipoteca", "Se pide una hipoteca de 120 000 € al 3 % anual para devolver en 20 años con pagos mensuales. ¿Cuánto se paga cada mes? ¿Cuánto se paga de intereses en total?", [R`$$i = 0,0025 \qquad t = 240$$`, amo(120000,.0025,240), (function(){ var q = Math.pow(1.0025, 240), a = f(120000 * .0025 * q / (q - 1)), T = f(a * 240); return "En total:$$" + eu(a) + R` \cdot 240 = ` + eu(T) + "$$De intereses:$$" + eu(T) + " - " + n(120000) + " = " + eu(f(T - 120000)) + R` \text{ €}$$` + fra("Se pagan", a, " al mes y") + fra("", T - 120000, " de intereses."); })()]],
  ["Cuadro de amortización", "Un préstamo de 3000 € al 10 % anual se devuelve en 3 pagos anuales. Halla la cuota y haz el cuadro de amortización.", [amo(3000,.1,3), (function(){ var q = Math.pow(1.1, 3), a = f(3000 * .1 * q / (q - 1)), D = 3000, r = [["Año","Cuota","Intereses","Amortiza","Queda"]], k; for(k = 1; k < 4; k++){ var it = f(D * .1), am = f(a - it), cu = a; if(k === 3){ am = D; cu = f(am + it); } D = f(D - am); r.push(["" + k, "$" + eu(cu) + "$", "$" + eu(it) + "$", "$" + eu(am) + "$", "$" + eu(D) + "$"]); } return "Los intereses son el 10 % de lo que se debe. Lo que queda de la cuota quita deuda." + TABLA(r) + "La última cuota se ajusta unos céntimos por los redondeos."; })()]]],
  o:[[1],[2,3]],
  c:[
- ["Se ingresan 2000 € al principio de cada año al 4 % anual. ¿Cuánto hay a los 8 años?", [cap(2000,.04,8)]],
- ["Se ingresan 50 € al principio de cada mes al 6 % anual durante 3 años. ¿Cuánto hay?", [R`$$i = 0,005 \qquad t = 36$$`, cap(50,.005,36)]],
- ["Se piden 9000 € al 5 % anual para devolver en 4 pagos anuales. ¿Cuánto es cada pago?", [amo(9000,.05,4)]],
- ["Un coche de 15 000 € se paga en 5 años con cuotas mensuales al 6 % anual. ¿Cuánto es cada cuota?", [R`$$i = 0,005 \qquad t = 60$$`, amo(15000,.005,60)]],
- ["Con los datos del ejercicio anterior, ¿cuánto se paga de más por comprarlo a plazos?", [(function(){ var q = Math.pow(1.005, 60), a = f(75 * q / (q - 1)); return "$$" + eu(a) + R` \cdot 60 = ` + eu(f(a * 60)) + "$$$$" + eu(f(a * 60)) + " - " + n(15000) + " = " + eu(f(a * 60 - 15000)) + R` \text{ €}$$`; })()]],
- ["¿Cuánto hay que ingresar al principio de cada año, al 3 %, para tener 10 000 € a los 6 años?", [R`Despejo $a$.$$a = \dfrac{10\,000 \cdot 0,03}{1,03 \cdot (1,03^6 - 1)} \approx ` + eu(f(300 / (1.03 * (Math.pow(1.03, 6) - 1)))) + R` \text{ €}$$`]],
- ["Con cuotas de 300 € al mes durante 10 años, al 3 % anual, ¿cuánto dinero se puede pedir?", [R`Despejo $D$. $i = 0,0025$ y $t = 120$.$$D = \dfrac{300 \cdot (1,0025^{120} - 1)}{0,0025 \cdot 1,0025^{120}} \approx ` + eu(f(300 * (Math.pow(1.0025, 120) - 1) / (.0025 * Math.pow(1.0025, 120)))) + R` \text{ €}$$`]],
+ ["Se ingresan 2000 € al principio de cada año al 4 % anual. ¿Cuánto hay a los 8 años?", [cap(2000,.04,8) + fra("Hay", vcap(2000, .04, 8))]],
+ ["Se ingresan 50 € al principio de cada mes al 6 % anual durante 3 años. ¿Cuánto hay?", [R`$$i = 0,005 \qquad t = 36$$`, cap(50,.005,36) + fra("Hay", vcap(50, .005, 36))]],
+ ["Se piden 9000 € al 5 % anual para devolver en 4 pagos anuales. ¿Cuánto es cada pago?", [amo(9000,.05,4) + fra("Cada pago es de", vamo(9000, .05, 4))]],
+ ["Un coche de 15 000 € se paga en 5 años con cuotas mensuales al 6 % anual. ¿Cuánto es cada cuota?", [R`$$i = 0,005 \qquad t = 60$$`, amo(15000,.005,60) + fra("Cada cuota es de", vamo(15000, .005, 60))]],
+ ["Con los datos del ejercicio anterior, ¿cuánto se paga de más por comprarlo a plazos?", [(function(){ var q = Math.pow(1.005, 60), a = f(75 * q / (q - 1)); return "$$" + eu(a) + R` \cdot 60 = ` + eu(f(a * 60)) + "$$$$" + eu(f(a * 60)) + " - " + n(15000) + " = " + eu(f(a * 60 - 15000)) + R` \text{ €}$$` + fra("Se pagan", a * 60 - 15000, " de más."); })()]],
+ ["¿Cuánto hay que ingresar al principio de cada año, al 3 %, para tener 10 000 € a los 6 años?", [R`Despejo $a$.$$a = \dfrac{10\,000 \cdot 0,03}{1,03 \cdot (1,03^6 - 1)} \approx ` + eu(f(300 / (1.03 * (Math.pow(1.03, 6) - 1)))) + R` \text{ €}$$` + fra("Hay que ingresar", 300 / (1.03 * (Math.pow(1.03, 6) - 1)), " cada año.")]],
+ ["Con cuotas de 300 € al mes durante 10 años, al 3 % anual, ¿cuánto dinero se puede pedir?", [R`Despejo $D$. $i = 0,0025$ y $t = 120$.$$D = \dfrac{300 \cdot (1,0025^{120} - 1)}{0,0025 \cdot 1,0025^{120}} \approx ` + eu(f(300 * (Math.pow(1.0025, 120) - 1) / (.0025 * Math.pow(1.0025, 120)))) + R` \text{ €}$$` + fra("Se pueden pedir", 300 * (Math.pow(1.0025, 120) - 1) / (.0025 * Math.pow(1.0025, 120)))]],
  ["En una hipoteca se deben 80 000 € al 3 % anual y la cuota de este mes es de 500 €. ¿Cuánto va a intereses y cuánto quita deuda?", [R`Interés mensual: 0,25 %.$$80\,000 \cdot 0,0025 = 200$$`, R`$$500 - 200 = 300$$Van <b>200 €</b> a intereses y <b>300 €</b> quitan deuda.`]]]}
 ]);
 })();

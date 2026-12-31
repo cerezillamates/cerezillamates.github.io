@@ -6,6 +6,8 @@
    Problemas de sus exámenes: hotel, rotuladores, globos. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 const barra = (trozos, pie) => `<figure class="dib"><div class="barra-pct">${trozos.map(t=>`<span class="${t[2]||""}" style="flex:${t[0]}">${t[1]}</span>`).join("")}</div>${pie?`<figcaption>${pie}</figcaption>`:""}</figure>`;
 const cuadro = (m1, m2, a, b, t) => `<table class="t cuadro"><tr><th>${m1}</th><th class="fl">(${t||"D"}) ⟶</th><th>${m2}</th></tr><tr><td>${a[0]}</td><td></td><td>${a[1]}</td></tr><tr><td>${b[0]}</td><td></td><td class="x">${b[1]}</td></tr></table>`;
 const pct = (mag, total, parte) => cuadro(mag, "Porcentaje (%)", [total, "100"], [parte, "x"], "D");
@@ -65,13 +67,13 @@ TEMA.registrar({
              R`Azules: $\dfrac{10}{50} \cdot 100 = 20$`, R`Amarillos: $\dfrac{5}{50} \cdot 100 = 10$`,
              R`Verdes: $\dfrac{15}{50} \cdot 100 = 30$`, R`Morados: $\dfrac{20}{50} \cdot 100 = 40$`],
       res:"Tiene un <b>20 %</b> azules, un <b>10 %</b> amarillos, un <b>30 %</b> verdes y un <b>40 %</b> morados." },
-    { nivel:"Básico", enun:"Otra caja de rotuladores tiene 9 azules, 24 amarillos y 27 morados. ¿Qué porcentaje hay de cada color?",
-      pasos:["Total: 9 + 24 + 27 = 60", R`Azules: $\dfrac{9}{60} \cdot 100 = 15$`, R`Amarillos: $\dfrac{24}{60} \cdot 100 = 40$`, R`Morados: $\dfrac{27}{60} \cdot 100 = 45$`],
-      res:"Hay un <b>15 %</b> de azules, un <b>40 %</b> de amarillos y un <b>45 %</b> de morados." },
+    { nivel:"Consolidación", enun:"En 2.º A han aprobado 18 de 25 alumnos y en 2.º B, 21 de 30. ¿En qué clase ha ido mejor?",
+      pasos:["En 2.º B han aprobado más, pero también son más. Comparo los porcentajes.", R`2.º A: $\dfrac{18}{25} \cdot 100 = 72$`, R`2.º B: $\dfrac{21}{30} \cdot 100 = 70$`],
+      res:"Ha ido mejor en <b>2.º A</b>: ha aprobado el 72 %, y en 2.º B el 70 %." },
     { nivel:"Consolidación", enun:"En un hotel hay 120 personas: 24 portuguesas, 36 alemanas y el resto españolas. Calcula el porcentaje de cada nacionalidad.",
       pasos:[R`Portuguesas: $\dfrac{24}{120} \cdot 100 = 20$`, R`Alemanas: $\dfrac{36}{120} \cdot 100 = 30$`,
              R`Españolas: $120 - 24 - 36 = 60$ → $\dfrac{60}{120} \cdot 100 = 50$ (y 20 + 30 + 50 = 100 ✓)`],
-      res:"Hay un <b>20 %</b> de portugueses, un <b>30 %</b> de alemanes y un <b>50 %</b> de españoles." },
+      res:"Hay un <b>20 %</b> de personas portuguesas, un <b>30 %</b> de alemanas y un <b>50 %</b> de españolas." },
     { nivel:"Consolidación", enun:"En un centro de 680 alumnos han aprobado matemáticas 476. ¿Qué porcentaje ha aprobado?",
       pasos:[pc("476", "680", "70")],
       res:"Ha aprobado el <b>70 %</b> de los alumnos." },
@@ -143,9 +145,9 @@ TEMA.registrar({
         "Compruebo: los porcentajes de todos los grupos suman 100 %."
       ]}]},
       {estudio:[
-        {comp:{q:"En un grupo de 80 personas, 12 son zurdas. ¿Qué porcentaje?", sol:15, unidad:"%", explic:"12 : 80 · 100 = 15", pista:"La parte entre el total, por 100."}},
+        {comp:{q:"En un grupo de 80 personas, 12 son zurdas. ¿Qué porcentaje son?", sol:frase("Son el 15 %"), explic:R`$\dfrac{12}{80} \cdot 100 = 15$`, pista:"La parte entre el total, por 100."}},
         {comp:{q:"Un precio pasa de 40 € a 46 €. ¿Qué porcentaje sube?", sol:15, unidad:"%", explic:"Sube 6 €. 6 : 40 · 100 = 15", pista:"Primero resta: ¿cuánto ha subido?"}},
-        {comp:{q:"Unas zapatillas pasan de 60 € a 48 €. ¿Qué descuento es?", sol:20, unidad:"%", explic:"Baja 12 €. 12 : 60 · 100 = 20", pista:"El total es el precio de antes."}}
+        {comp:{q:"En una tienda hay una oferta de 3 × 2: me llevo tres camisetas iguales y pago dos. ¿Qué porcentaje me descuentan?", sol:frase("Me descuentan un 33,33 %"), explic:R`Me ahorro 1 de las 3: $\dfrac{1}{3} \cdot 100 \approx 33{,}33$`, pista:"¿Cuántas me salen gratis? ¿De cuántas?"}}
       ]}
     ]}
   ]

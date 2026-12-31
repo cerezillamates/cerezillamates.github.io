@@ -4,6 +4,8 @@
    se multiplican y se igualan a la fracción de la x. */
 (function(){
 const R = String.raw;
+/* la frase con la solución: el punto va así porque corta() cambia el primer punto por una coma */
+const frase = t => t + "&#46;";
 const cuadro = (nombres, datos, preg, rel) => `<table class="t cuadro cmp">
   <tr>${nombres.map(n=>`<th>${n}</th>`).join("")}</tr>
   <tr class="rel">${rel.map(r=>`<td><span class="r${r}">${r} ⟶</span></td>`).join("")}<td><span class="rx">x</span></td></tr>
@@ -20,11 +22,11 @@ TEMA.registrar({
 
   clase: [
     { nivel:"Aplicación", min:6,
-      enun:"Cuatro grifos iguales llenan 2 piscinas en 6 horas. ¿Cuántas horas tardarán 6 grifos en llenar 3 piscinas?",
-      pasos:[cuadro(["Grifos","Piscinas","Horas"],["4","2","6"],["6","3","x"],["I","D"]),
+      enun:"Cuatro grifos iguales llenan 2 piscinas en 6 horas. ¿Cuántas horas tardarán 6 grifos en llenar 4 piscinas?",
+      pasos:[cuadro(["Grifos","Piscinas","Horas"],["4","2","6"],["6","4","x"],["I","D"]),
              "Más grifos → menos horas: <b>I</b>, le doy la vuelta. Más piscinas → más horas: <b>D</b>.",
-             R`$\dfrac{6}{4} \cdot \dfrac{2}{3} = \dfrac{6}{x} \;\Rightarrow\; \dfrac{12}{12} = \dfrac{6}{x} \;\Rightarrow\; x = 6$`],
-      res:"6 grifos tardarán <b>6 horas</b> en llenar 3 piscinas." },
+             R`$\dfrac{6}{4} \cdot \dfrac{2}{4} = \dfrac{6}{x} \;\Rightarrow\; \dfrac{12}{16} = \dfrac{6}{x} \;\Rightarrow\; x = \dfrac{16 \cdot 6}{12} = 8$`],
+      res:"6 grifos tardarán <b>8 horas</b> en llenar 4 piscinas." },
     { nivel:"Aplicación", min:6,
       enun:"De campamento, 10 personas gastan 600 € en comida en 4 días. ¿Cuánto gastarán 8 personas en 6 días?",
       pasos:[cuadro(["Personas","Días","Dinero (€)"],["10","4","600"],["8","6","x"],["D","D"]),
@@ -67,14 +69,14 @@ TEMA.registrar({
       pasos:[cuadro(["Vacas","Días","Pienso (kg)"],["12","10","360"],["8","15","x"],["D","D"]), R`D y D: $\dfrac{12}{8} \cdot \dfrac{10}{15} = \dfrac{360}{x} \;\Rightarrow\; \dfrac{120}{120} = \dfrac{360}{x} \;\Rightarrow\; x = 360$`,
              String.raw`<b>Otra forma:</b> reducción a la unidad. Una vaca en 1 día: $360 : (12 \cdot 10) = 3$ kg. $8 \cdot 15 \cdot 3 = 360$ kg`],
       res:"8 vacas comerán <b>360 kg</b> de pienso en 15 días." },
-    { nivel:"Consolidación", enun:"Cinco grifos llenan un depósito de 15 000 L en 3 horas. ¿Cuánto tardarán 3 grifos en llenar uno de 9000 L?",
-      pasos:[cuadro(["Grifos","Litros","Horas"],["5","15 000","3"],["3","9000","x"],["I","D"]), R`Grifos <b>I</b> → $\dfrac{3}{5}$. Litros <b>D</b> → $\dfrac{15\,000}{9000}$`, R`$\dfrac{3}{5} \cdot \dfrac{15\,000}{9000} = \dfrac{3}{x} \;\Rightarrow\; \dfrac{45\,000}{45\,000} = \dfrac{3}{x} \;\Rightarrow\; x = 3$`,
-             String.raw`<b>Otra forma:</b> reducción a la unidad. Un grifo en 1 hora: $15\,000 : (5 \cdot 3) = 1000$ L. $9000 : (3 \cdot 1000) = 3$ h`],
-      res:"3 grifos tardarán <b>3 horas</b>." },
-    { nivel:"Consolidación", enun:"Cuatro albañiles alicatan 120 m² en 6 días. ¿Cuántos días tardarán 6 albañiles en alicatar 180 m²?",
-      pasos:[cuadro(["Albañiles","m²","Días"],["4","120","6"],["6","180","x"],["I","D"]),
-             R`$\dfrac{6}{4} \cdot \dfrac{120}{180} = \dfrac{6}{x} \;\Rightarrow\; \dfrac{720}{720} = \dfrac{6}{x} \;\Rightarrow\; x = 6$`,
-             String.raw`<b>Otra forma:</b> reducción a la unidad. Un albañil en 1 día: $120 : (4 \cdot 6) = 5$ m². $180 : (6 \cdot 5) = 6$ días`], res:"6 albañiles tardarán <b>6 días</b>." },
+    { nivel:"Consolidación", enun:"Cinco grifos llenan un depósito de 15 000 L en 3 horas. ¿Cuánto tardarán 3 grifos en llenar uno de 12 000 L?",
+      pasos:[cuadro(["Grifos","Litros","Horas"],["5","15 000","3"],["3","12 000","x"],["I","D"]), R`Grifos <b>I</b> → $\dfrac{3}{5}$. Litros <b>D</b> → $\dfrac{15\,000}{12\,000}$`, R`$\dfrac{3}{5} \cdot \dfrac{15\,000}{12\,000} = \dfrac{3}{x} \;\Rightarrow\; \dfrac{45\,000}{60\,000} = \dfrac{3}{x} \;\Rightarrow\; x = 4$`,
+             String.raw`<b>Otra forma:</b> reducción a la unidad. Un grifo en 1 hora: $15\,000 : (5 \cdot 3) = 1000$ L. $12\,000 : (3 \cdot 1000) = 4$ h`],
+      res:"3 grifos tardarán <b>4 horas</b>." },
+    { nivel:"Consolidación", enun:"Cuatro albañiles alicatan 120 m² en 6 días. ¿Cuántos días tardarán 6 albañiles en alicatar 240 m²?",
+      pasos:[cuadro(["Albañiles","m²","Días"],["4","120","6"],["6","240","x"],["I","D"]),
+             R`$\dfrac{6}{4} \cdot \dfrac{120}{240} = \dfrac{6}{x} \;\Rightarrow\; \dfrac{720}{960} = \dfrac{6}{x} \;\Rightarrow\; x = 8$`,
+             String.raw`<b>Otra forma:</b> reducción a la unidad. Un albañil en 1 día: $120 : (4 \cdot 6) = 5$ m². $240 : (6 \cdot 5) = 8$ días`], res:"6 albañiles tardarán <b>8 días</b>." },
     { nivel:"Consolidación", enun:"Tres amigas reparten publicidad: en 2 horas reparten 1200 folletos. ¿Cuántas horas necesitan 4 amigas para repartir 2400 folletos?",
       pasos:[cuadro(["Amigas","Folletos","Horas"],["3","1200","2"],["4","2400","x"],["I","D"]), R`$\dfrac{4}{3} \cdot \dfrac{1200}{2400} = \dfrac{2}{x} \;\Rightarrow\; \dfrac{4800}{7200} = \dfrac{2}{x} \;\Rightarrow\; x = \dfrac{7200 \cdot 2}{4800} = 3$`,
              String.raw`<b>Otra forma:</b> reducción a la unidad. Una amiga en 1 hora: $1200 : (3 \cdot 2) = 200$ folletos. $2400 : (4 \cdot 200) = 3$ h`],
@@ -158,8 +160,8 @@ TEMA.registrar({
         "D igual, I al revés; multiplico y lo igualo a la fracción de la <i>x</i>."
       ]}]},
       {estudio:[
-        {comp:{q:"2 grifos llenan un depósito de 1000 L en 5 h. ¿Cuántas horas tardan 4 grifos en llenar 2000 L?", sol:5, unidad:"h", explic:"Grifos I → 4/2; litros D → 1000/2000: 4000/4000 = 5/x → x = 5 h", pista:"Haz el cuadro: más grifos, menos horas (I); más litros, más horas (D)."}},
-        {comp:{q:"3 personas gastan 90 € en 2 días. ¿Cuánto gastan 5 personas en 4 días?", sol:300, unidad:"€", explic:"D y D: 3/5 · 2/4 = 6/20 = 90/x → x = 300 €", pista:"Más personas, más gasto (D); más días, más gasto (D)."}}
+        {comp:{q:"4 pintores, trabajando 6 horas al día, pintan un edificio en 10 días. ¿Cuántos días tardan 5 pintores trabajando 8 horas al día?", sol:frase("Tardan 6 días"), explic:R`Las dos son inversas, les doy la vuelta: $\dfrac{5}{4} \cdot \dfrac{8}{6} = \dfrac{10}{x}$. Queda $\dfrac{40}{24} = \dfrac{10}{x}$, así que $x = \dfrac{24 \cdot 10}{40} = 6$`, pista:"Más pintores, menos días. Más horas al día, menos días."}},
+        {comp:{q:"3 jardineros podan 60 árboles en 4 días. ¿Cuántos jardineros hacen falta para podar 150 árboles en 5 días?", sol:frase("Hacen falta 6 jardineros"), explic:R`Árboles D y días I: $\dfrac{60}{150} \cdot \dfrac{5}{4} = \dfrac{3}{x}$. Queda $\dfrac{300}{600} = \dfrac{3}{x}$, así que $x = 6$`, pista:"La x son los jardineros: su columna va a la derecha."}}
       ]}
     ]}
   ]

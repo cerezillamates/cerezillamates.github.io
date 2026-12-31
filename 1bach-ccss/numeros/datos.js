@@ -14,12 +14,12 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Números reales", "Intervalos, v
  ["Errores", "Un periódico dice que han ido 12 000 personas a un concierto y se han vendido 11 740 entradas. Halla el error absoluto y el relativo.", [R`$$|11\,740 - 12\,000| = 260$$`, R`$$\dfrac{260}{11\,740} \approx 0,022 = 2,2 \%$$El error es de 260 personas, un <b>2,2 %</b>.`]]],
  o:[[1,3],[2],[4]],
  c:[
+ ["¿Racional o irracional?" + "<ol><li>a) $\\sqrt{0,25}$</li><li>b) $\\sqrt{12}$</li><li>c) $2,\\overline{7}$</li><li>d) $\\dfrac{e}{2}$</li></ol>", ["a) Es $0,5$: racional.<br>b) 12 no es un cuadrado: irracional.<br>c) Periódico: racional.<br>d) Irracional."]],
  I("Escribe como intervalo:", [[R`$-1 < x \le 6$`,"$(-1, 6]$"],[R`$x \ge 0$`,R`$[0, +\infty)$`],["$E(2, 3)$","$(-1, 5)$"]]),
  [R`Con $A = [-2, 3)$ y $B = (0, 5]$, halla $A \cup B$ y $A \cap B$.`, [R`$$A \cup B = [-2, 5]$$$$A \cap B = (0, 3)$$`]],
  I("Resuelve:", [["$|x| = 9$","$x = 9$ o $x = -9$"],["$|3x - 6| = 12$",R`$3x = 18$ o $3x = -6$: $x = 6$ o $x = -2$`],["$|x + 1| = -4$","Un valor absoluto no es negativo: <b>no tiene solución</b>."]]),
- I("¿Para qué valores de $x$ existe la raíz?", [[R`$\sqrt{10 - 5x}$`,R`$10 - 5x \ge 0$: $x \le 2$. $(-\infty, 2]$`],[R`$\sqrt{x^2 - 25}$`,R`Fuera de las raíces, $\pm 5$: $(-\infty, -5] \cup [5, +\infty)$`]]),
  [R`Resuelve $\;|2x - 3| > 7$.`, [R`$$2x - 3 < -7 \qquad 2x - 3 > 7$$$$x < -2 \qquad x > 5$$`, R`$$(-\infty, -2) \cup (5, +\infty)$$`]],
- ["¿Racional o irracional?" + "<ol><li>a) $\\sqrt{0,25}$</li><li>b) $\\sqrt{12}$</li><li>c) $2,\\overline{7}$</li><li>d) $\\dfrac{e}{2}$</li></ol>", ["a) Es $0,5$: racional.<br>b) 12 no es un cuadrado: irracional.<br>c) Periódico: racional.<br>d) Irracional."]],
+ I("¿Para qué valores de $x$ existe la raíz?", [[R`$\sqrt{10 - 5x}$`,R`$10 - 5x \ge 0$: $x \le 2$. $(-\infty, 2]$`],[R`$\sqrt{x^2 - 25}$`,R`Fuera de las raíces, $\pm 5$: $(-\infty, -5] \cup [5, +\infty)$`]]),
  ["El peso de un paquete de arroz tiene que ser de 1000 g, con 15 g de margen. Escríbelo con valor absoluto y con un intervalo.", [R`$$|x - 1000| \le 15$$$$[985, 1015]$$`]],
  [R`Se toma $\sqrt{5} \approx 2,24$. ¿Cuánto vale como mucho el error absoluto? ¿Y el relativo, en %?`, [R`Redondeado a las centésimas: $E_a \le 0,005$.`, R`$$\dfrac{0,005}{2,236} \approx 0,0022 = 0,22 \%$$`]]]},
 {t:"Radicales", d:"Simplificar, operar y racionalizar.",
@@ -53,10 +53,10 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Números reales", "Intervalos, v
  I("Calcula sin calculadora:", [[R`$\log_4 64$`,"$3$"],[R`$\log_{\frac{1}{3}} 9$`,"$-2$"],[R`$\ln \dfrac{1}{e}$`,"$-1$"],[R`$\log_8 2$`,R`$\dfrac{1}{3}$`]]),
  I("Halla $x$:", [[R`$\log_x 16 = 4$`,"$x^4 = 16$: $x = 2$"],[R`$\log_5 x = -1$`,R`$x = \dfrac{1}{5}$`],[R`$\ln x = 0$`,"$x = 1$"]]),
  [R`Calcula con la calculadora $\log_3 50$.`, [R`$$\dfrac{\ln 50}{\ln 3} \approx \dfrac{3,912}{1,0986} \approx 3,56$$`]],
- [R`Escribe con un solo logaritmo: $\;2\log 3 + \log 4 - \log 6$`, [R`$$\log \dfrac{3^2 \cdot 4}{6} = \log 6$$`]],
+ I("Toma logaritmos en a) y escribe b) con un solo logaritmo:", [[R`$A = \dfrac{100x^2}{\sqrt{y}}$`,R`$\log A = 2 + 2\log x - \dfrac{1}{2}\log y$`],[R`$2\log 3 + \log 4 - \log 6$`,R`$\log \dfrac{3^2 \cdot 4}{6} = \log 6$`]]),
+ [R`Halla $A$ si $\;\ln A = 2\ln x + \ln 3 - \dfrac{1}{2}\ln y$`, [R`$$A = \dfrac{3x^2}{\sqrt{y}}$$`]],
  [R`Si $\log 3 \approx 0,477$, calcula $\log 90$ y $\log 0,3$.`, [R`$90 = 3^2 \cdot 10$:$$2 \cdot 0,477 + 1 = 1,954$$`, R`$0,3 = \dfrac{3}{10}$:$$0,477 - 1 = -0,523$$`]],
  ["Un vídeo tiene 200 visitas y cada hora tiene un 40 % más. ¿Cuántas horas tardará en llegar a 10 000?", [R`$$200 \cdot 1,4^t = 10\,000$$$$1,4^t = 50$$`, R`$$t = \dfrac{\log 50}{\log 1,4} \approx 11,63$$A las <b>12 horas</b> ya ha pasado de 10 000.`]],
- [R`Halla $A$ si $\;\ln A = 2\ln x + \ln 3 - \dfrac{1}{2}\ln y$`, [R`$$A = \dfrac{3x^2}{\sqrt{y}}$$`]],
  [R`La magnitud de un terremoto en la escala de Richter es $M = \log \dfrac{A}{A_0}$. ¿Cuántas veces es mayor la amplitud $A$ de uno de magnitud 7 que la de uno de magnitud 5?`, [R`$$\dfrac{A}{A_0} = 10^M$$`, R`$$10^7 : 10^5 = 10^2 = 100$$La amplitud es <b>100 veces mayor</b>.`]]]}
 ]);
 })();
