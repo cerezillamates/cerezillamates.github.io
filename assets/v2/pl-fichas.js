@@ -22,6 +22,7 @@ function grafica(plot){
   svg.setAttribute("viewBox", "0 0 400 330"); svg.setAttribute("class", "plot solplot"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Región factible");
   window.PLdrawSol(svg, plot); return svg.outerHTML;
 }
+const tiempo = e => window.TIEMPO ? TIEMPO.pau(e.b, e.c) : 0;
 const solucion = n => `<div class="pl pl-piz paso oculto">${SOL[n].map(s => `<section class="solstep"><h4>${esc(s.t)}</h4>${s.h}${s.plot && window.PLdrawSol ? grafica(s.plot) : ""}</section>`).join("")}</div>`;
 /* enunciado: con $…$ hay que componer las fórmulas */
 function enunciado(e){
@@ -32,7 +33,7 @@ function enunciado(e){
 function abrir(n, lista){
   const e = POR.get(n), piz = window.TEMA && TEMA.pizarra; if(!e || !piz) return;
   const l = lista && lista.includes(n) ? lista : [n], i = l.indexOf(n), a = l[i - 1], s = l[i + 1];
-  piz.abrir({id: "pl" + n, tit: esc(e.s), enun: enunciado(e), sol: SOL[n] ? solucion(n) : "", entera: true,
+  piz.abrir({id: "pl" + n, tit: esc(e.s), min: tiempo(e), enun: enunciado(e), sol: SOL[n] ? solucion(n) : "", entera: true,
     ant: a && (() => abrir(a, l)), sig: s && (() => abrir(s, l))});
 }
 window.PLPiz = {abrir};
@@ -51,7 +52,7 @@ function sinCabeza(html){
   return d.innerHTML;
 }
 const tarjeta = (e, k) => `<li class="tpau-enu tpau-nb" data-abre="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
-  <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.s)}</p><div class="tpau-enu-b pl">${sinCabeza(e.b)}</div></li>`;
+  <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.s)}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p><div class="tpau-enu-b pl">${sinCabeza(e.b)}</div></li>`;
 const lista = (xs, desde) => `<ol class="tpau-enus" start="${desde + 1}" data-lista="${xs.map(e => e.n).join(" ")}">${xs.map((e, k) => tarjeta(e, desde + k)).join("")}</ol>`;
 /* detrás de cada ficha, los suyos y, si son menos de DETRAS, otros de su tipo que no salgan ya en la página;
    los demás, en «Todos los ejercicios de la PAU» */
