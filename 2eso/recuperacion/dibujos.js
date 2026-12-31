@@ -42,5 +42,7 @@ function graf(o){ var W = o.w || 640, H = o.h || 330, i0 = o.i || 56, ar = o.a |
   return '<svg class="tc-graf" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + o.alt + '">' + s + "</svg>"; }
 function recta(m, n, p, q, eq){ var L = 6, Z = []; [[-L, -L*m+n], [L, L*m+n]].concat(m ? [[(L-n)/m, L], [(-L-n)/m, -L]] : []).forEach(function(a){ if(Math.abs(a[0]) <= L + 1e-9 && Math.abs(a[1]) <= L + 1e-9 && !Z.some(function(b){ return Math.abs(b[0]-a[0]) + Math.abs(b[1]-a[1]) < 1e-6; })) Z.push(a); });
   return graf({w:300, h:300, i:8, a:8, b:8, x:[-6,6,1], y:[-6,6,1], xt:[-5,5], yt:[-5,5], z:17, c:[{l:Z, c:AZ}], p:[p, q], alt:"Recta " + eq + ", que pasa por (" + num(p[0]) + ", " + num(p[1]) + ") y (" + num(q[0]) + ", " + num(q[1]) + ")"}); }
+/* cuadro: la primera fila es la cabecera */
+window.TABLA = window.TABLA || function(F){ return '<table class="r-cua">' + F.map(function(f, i){ return "<tr>" + f.map(function(c, j){ var e = i ? "td" : "th"; return "<" + e + ">" + (j ? c : "<b>" + c + "</b>") + "</" + e + ">"; }).join("") + "</tr>"; }).join("") + "</table>"; };
 window.DIB = {cuerpo: cuerpo, tronco: tronco, semi: semi, tunel: tunel, graf: graf, recta: recta, el: el, AZ: AZ, RO: RO, VE: VE};
 })();
