@@ -21,7 +21,7 @@
 <meta property="og:description" content="Región no acotada o sin solución. Si la región no es acotada, el máximo o el mínimo pueden no existir.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612310755">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
 <link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225c8">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
@@ -31,8 +31,8 @@
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
 <script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261231r1" defer></script>
-<script src="pau/datos.js?v=202612310755" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=202612310800" defer></script>
+<script src="pau/datos.js?v=202612311534" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=202612311534" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
 <link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b4">
 </head>
@@ -63,7 +63,7 @@
 <div class="tarjeta-tipo c0" id="ficha-acotada"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>¿Es acotada?</h3>
 <div class="desliza"><table class="tabla"><thead><tr><th></th><th>Acotada</th><th>No acotada</th><th>Sin región</th></tr></thead><tbody><tr><td>Cómo es</td><td>Cerrada: un polígono.</td><td>Abierta por algún lado.</td><td>Las restricciones no tienen ningún punto en común.</td></tr><tr><td>Máximo y mínimo</td><td>Existen los dos.</td><td>Puede existir uno, los dos o ninguno.</td><td>No hay solución.</td></tr><tr><td>Qué hago</td><td>F en los vértices.</td><td>F en los vértices y la recta $F(x,y)=k$ sobre R.</td><td>Lo digo mirando los semiplanos.</td></tr></tbody></table></div>
-  <div class="ppau" data-n="342 237 114" data-asi></div>
+  <div class="ppau" data-n="237 114" data-asi></div>
 </div>
 <div class="tarjeta-tipo c1" id="ficha-recta"><span id="ej-suplementos"></span>
   <h3>La recta F(x, y) = valor óptimo</h3>
@@ -71,7 +71,7 @@
   <p>$F(x,y)=x+y$ con $x+2y\ge 8$, $3x+y\ge 9$, $x\ge 0$, $y\ge 0$. En los vértices: $F(A)=9$, $F(B)=5$ y $F(C)=8$.</p><div class="pl"><div class="tryit"><svg class="plot" id="plot2" viewBox="0 0 400 330" role="img" aria-label="Región no acotada"></svg>
 <div class="ctl"><p style="margin:0"><b>Mínimo:</b> la recta $x+y=5$ solo toca a la región en B. El mínimo es 5 y se alcanza en $B(2,3)$.</p><p style="margin:0"><b>Máximo:</b> la recta $x+y=9$ corta a la región. No existe el máximo.</p><div class="row" role="radiogroup" aria-label="Qué se busca"><label><input type="radio" name="m2" id="m2min" checked> Minimizar</label> <label><input type="radio" name="m2" id="m2max"> Maximizar</label></div><div class="row"><button type="button" class="boton fino" id="b2">Poner la recta en el valor óptimo</button></div><div class="row"><label for="k2">Mueve la recta $x+y=k$:</label><input type="range" id="k2" min="0" max="20" step="0.5" value="5"><span class="out" id="k2o"></span></div><div class="verdict" id="v2"></div></div></div></div>
   <details class="plegado"><summary>Laboratorio: pon tus restricciones</summary><div><div class="pl-lab" id="lab-noac" data-pllab='{"r": [[1, 2, ">=", 8], [3, 1, ">=", 9]], "f": [1, 1, 0], "obj": "min"}'></div></div></details>
-  <div class="ppau" data-n="35 85 267 358 357" data-tipo="4" data-asi></div>
+  <div class="ppau" data-n="85 267 358 357" data-tipo="4" data-asi></div>
 </div>
 <div class="tarjeta-tipo c4" id="ficha-absurdo"><span id="ej-sin-minimo"></span>
   <h3>Justificar que no existe</h3>

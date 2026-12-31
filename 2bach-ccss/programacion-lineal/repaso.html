@@ -21,7 +21,7 @@
 <meta property="og:description" content="Repaso de programación lineal para la PAU, de menos a más difícil, con la trampa de cada ejercicio.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612310755">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
 <link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225c8">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
@@ -31,8 +31,8 @@
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
 <script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261231r1" defer></script>
-<script src="pau/datos.js?v=202612310755" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=202612310800" defer></script>
+<script src="pau/datos.js?v=202612311534" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=202612311534" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
 <link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b4">
 </head>
@@ -55,23 +55,23 @@
   <h2>Repaso para el 10</h2>
 <div class="tarjeta-tipo c0" id="basico"><span id="seleccion"></span>
   <h3>Para entrar en calor</h3>
-  <ol class="pl-trampas"><li value="1">Dos telas y dos prendas, sin nada escondido.</li><li value="2">Sin contexto: una desigualdad tiene la y sola a la derecha. Ordénala.</li><li value="3">Dos máximos y un mínimo de juegos: el origen no pertenece a la región.</li></ol>
+  <ol class="pl-trampas"><li value="1">Cada tela da una restricción, no cada prenda: la tabla se lee por telas.</li><li value="2">Sin contexto: una desigualdad tiene la y sola a la derecha. Ordénala.</li><li value="3">Dos máximos y un mínimo de juegos: el origen no pertenece a la región.</li></ol>
   <div class="ppau" data-n="63 189 67" data-asi></div>
 </div>
 <div class="tarjeta-tipo c1" id="medio">
   <h3>Nivel medio</h3>
-  <ol class="pl-trampas"><li value="1">«El doble de B menos el triple de A»: una comparación con dos números.</li><li value="2">Datos en gramos, un mínimo de estampadas y «el doble de las estampadas» comparado con las lisas.</li><li value="3">Gramos y kilos, y tres sustancias que dan tres rectas parecidas.</li><li value="4">Lo que se maximiza es el regalo, no el aceite que se compra.</li><li value="5">Se minimiza con un máximo de camiones: la región sí está acotada.</li><li value="6">No dan los beneficios, solo que uno es el doble del otro. Piden el máximo y el mínimo.</li><li value="7">«1,5 veces la cantidad de avellanas» y el total entre dos números.</li></ol>
-  <div class="ppau" data-n="48 80 97 26 41 285 288" data-asi></div>
+  <ol class="pl-trampas"><li value="1">«El doble de B menos el triple de A»: una comparación con dos números.</li><li value="2">«El doble de las estampadas, al menos igual al número de lisas»: decide qué letra se multiplica por 2.</li><li value="3">Lo que se maximiza es el regalo, no el aceite que se compra.</li><li value="4">Se minimiza con un máximo de camiones: la región sí está acotada.</li><li value="5">No dan los beneficios, solo que uno es el doble del otro. Piden el máximo y el mínimo.</li><li value="6">«1,5 veces la cantidad de avellanas» y el total entre dos números.</li></ol>
+  <div class="ppau" data-n="48 80 26 41 285 288" data-asi></div>
 </div>
 <div class="tarjeta-tipo c2" id="alto">
   <h3>Nivel alto</h3>
-  <ol class="pl-trampas"><li value="1">Dieta de coste mínimo, pero con un máximo de barritas: cinco vértices.</li><li value="2">Los límites son porcentajes del premio y, al final, se añade un tope para una cartera.</li><li value="3">Dos funciones sobre la misma región: el dinero y el número de botes.</li><li value="4">El precio de B se saca del de A. Después cambia el objetivo: de coste mínimo a vitamina máxima.</li><li value="5">Región no acotada y, al final, una demanda que sube: la región se hace más pequeña.</li><li value="6">El beneficio hay que calcularlo y al final se añade «al menos el triple».</li></ol>
-  <div class="ppau" data-n="100 321 130 323 320 325" data-asi></div>
+  <ol class="pl-trampas"><li value="1">Coste mínimo con dos mínimos de nutrientes y un máximo de barritas: hay semiplanos hacia los dos lados.</li><li value="2">El precio de B se saca del de A. Después cambia el objetivo: de coste mínimo a vitamina máxima.</li><li value="3">Los límites son porcentajes del premio y, al final, se añade un tope para una cartera.</li><li value="4">El beneficio hay que calcularlo y al final se añade «al menos el triple».</li></ol>
+  <div class="ppau" data-n="100 323 321 325" data-asi></div>
 </div>
 <div class="tarjeta-tipo c3" id="por-enunciado"><span id="por-tipo"></span>
   <h3>Tipos de enunciado</h3>
   <ul class="pl-trampas dos"><li><b>Sin contexto</b>: Región dada directamente por inecuaciones (o por sus vértices), sin historia.</li><li><b>Región en una gráfica</b>: La región factible viene dibujada: hay que leerla, elegirla o escribir sus inecuaciones.</li><li><b>Datos en una tabla</b>: Los datos del problema vienen recogidos en una tabla.</li><li><b>Recursos disponibles</b>: Se reparte lo que hay: materia prima, horas, presupuesto, existencias («dispone de…»).</li><li><b>«En total» / «entre… y…»</b>: Límites sobre la suma (x + y) o cantidades acotadas por abajo y por arriba.</li><li><b>Doble, triple, mitad</b>: Una cantidad se compara con un múltiplo o una fracción de la otra.</li><li><b>«Tantos como» / «más que»</b>: Comparaciones entre las dos cantidades: al menos tantos como, no superar en más de…</li><li><b>«Por cada»</b>: Proporciones: por cada unidad de una, como mínimo o como máximo tantas de la otra.</li><li><b>Porcentajes</b>: Aparecen porcentajes en las restricciones, en la función o en una pregunta posterior.</li><li><b>Cambio de unidades</b>: Hay que pasar a la misma unidad: g y kg, minutos y horas, céntimos y euros…</li><li><b>Construir F</b>: La función no viene dada: venta − coste, precio × cantidad…</li><li><b>Minimizar</b>: Costes, dietas y mezclas con requisitos mínimos («al menos»).</li><li><b>F con término constante o parámetro</b>: F(x, y) = ax + by + c, o con un coeficiente desconocido.</li></ul>
-  <div class="ppau" data-n="297 9 278 316 25 201 19 255 135 155 251 224" data-asi></div>
+  <div class="ppau" data-n="297 9 278 316 25 201 97 19 255 390 135 251 224" data-asi></div>
 </div>
 </section>
 <nav class="siguiente" aria-label="Apartados"><a href="nivel.html"><small>Anterior</small><b>Valor medio y líneas de nivel</b></a><a class="sig" href="reto.html"><small>Siguiente</small><b>El reto para el 10</b></a></nav>
