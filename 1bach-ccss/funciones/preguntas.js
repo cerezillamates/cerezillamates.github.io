@@ -6,7 +6,7 @@ B(1,R`Con $f(x) = x + 5$ y $g(x) = x^2$, ¿cuánto vale $(g \circ f)(-2)$?`,["$$
 B(1,R`La inversa de $f(x) = 2x - 8$ es…`,[R`$$x = 2y - 8$$$$y = \dfrac{x + 8}{2}$$`],"Inversa",[R`$\dfrac{x + 8}{2}$`,R`$\dfrac{1}{2x - 8}$`,"$8 - 2x$"],"","Cambia $x$ por $y$ y despeja.");
 B(1,R`¿En qué valor de $x$ corta al eje X la función $f(x) = \dfrac{3x - 12}{x + 7}$?`,["$$3x - 12 = 0$$$$x = 4$$"],"Cortes",4,"","El numerador tiene que ser 0.");
 B(1,R`Si $f(3) = 10$, ¿cuánto vale $f^{-1}(10)$?`,["La inversa deshace: 3."],"Inversa",3,"","Vuelve atrás.");
-B(2,R`$y = (x - 4)^2$ es la parábola $y = x^2$ movida…`,["El vértice está en $(4, 0)$."],"Mover",["4 a la derecha","4 a la izquierda","4 hacia abajo"],"","¿Dónde está el vértice?");
+B(2,"Una función tiene período 5 y $f(2) = 7$. ¿Cuánto vale $f(52)$?",[R`$$52 = 5 \cdot 10 + 2$$$$f(52) = f(2) = 7$$`],"Periódicas",7,"","Divide entre el período y mira el resto.");
 B(2,R`¿Cuál es la $y$ del vértice de $f(x) = x^2 - 6x + 11$?`,["$$x_v = 3$$$$f(3) = 9 - 18 + 11 = 2$$"],"Vértice",2,"","Primero la $x$ del vértice.");
 B(2,R`La asíntota horizontal de $f(x) = 3^x + 4$ es…`,["$3^x$ se acerca a 0."],"Exponencial",["$y = 4$","$y = 0$","$x = 4$"],"","Es $3^x$ subida 4.");
 B(2,"¿De qué función es esta gráfica?",["Empieza en $(2, 0)$ y pasa por $(3, 1)$ y $(6, 2)$."],"Reconocer",[R`$y = \sqrt{x - 2}$`,R`$y = \sqrt{x} - 2$`,R`$y = \sqrt{x + 2}$`],"","¿Dónde empieza?",{x:[-1,8,1],y:[-2,4,1],e:[["f",x=>Math.sqrt(x-2),2,8],["p",2,0,""]]});
