@@ -3,7 +3,7 @@
 var R = String.raw, I = K.it, n = L.n, C = L.comb, phi = L.phi, pn = L.phiN;
 function b(N, P, k){ return "$$" + L.bin(N, P, k) + "$$"; }
 function f4(v){ return n(v, 4); }
-K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables aleatorias, distribución binomial, distribución normal y cómo pasar de una a otra.", [
+K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables aleatorias, distribución binomial, distribución normal, cómo pasar de una a otra y muestreo.", [
 {t:"Variable aleatoria", d:"Un número para cada resultado, con su probabilidad.",
  f:[
  ["Variable aleatoria discreta", R`<p>Una <b>variable aleatoria</b>, $X$, da un número a cada resultado. Es <b>discreta</b> si se pueden contar sus valores y <b>continua</b> si toma todos los de un intervalo.</p><p>Número de caras al lanzar 2 monedas:</p>${TABLA([["$x_i$","0","1","2"],["$p_i$","$\\dfrac{1}{4}$","$\\dfrac{1}{2}$","$\\dfrac{1}{4}$"]])}<p class='tc-ojo'>Las probabilidades suman 1.</p><p><b>Media</b> o esperanza y <b>desviación típica</b>:</p><div class='tc-reg'>$$\mu = \sum x_i \cdot p_i$$$$\sigma = \sqrt{\sum x_i^2 \cdot p_i - \mu^2}$$</div>`]],
@@ -71,7 +71,24 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables a
  [R`$X \sim B(225; 0,2)$. Calcula $P(X \ge 54)$ con la normal.`, [R`$$\mu = 45 \qquad \sigma = \sqrt{36} = 6$$`, R`$$P(X' \ge 53,5) = P\left(Z \ge \dfrac{8,5}{6}\right) \approx P(Z \ge 1,42) = 1 - ` + phi(1.42) + " = " + f4(1 - pn(1.42)) + "$$"]],
  ["El 90 % de los que reservan en un vuelo se presenta. Se han vendido 400 billetes para 370 plazas. ¿Qué probabilidad hay de que quepan todos?", [R`$X \sim B(400; 0,9)$.$$\mu = 360 \qquad \sigma = \sqrt{400 \cdot 0,9 \cdot 0,1} = 6$$`, R`$$P(X' \le 370,5) = P(Z \le 1,75) = ` + phi(1.75) + "$$Caben todos con un <b>96 %</b> de probabilidad."]],
  ["Un test tiene 100 preguntas de verdadero o falso y se aprueba con 60. ¿Qué probabilidad hay de aprobar contestando al azar?", [R`$N(50, 5)$.$$P(X' \ge 59,5) = P(Z \ge 1,9) = 1 - ` + phi(1.9) + " = " + f4(1 - pn(1.9)) + "$$Menos de un <b>3 %</b>."]],
- ["¿Por qué no se usa la normal para $B(6; 0,3)$? ¿Qué se hace entonces?", [R`$np = 1,8$, menor que 5: se parecen poco.`, "Con $n$ pequeño se usa la <b>fórmula de la binomial</b>, que es exacta."]]]}
+ ["¿Por qué no se usa la normal para $B(6; 0,3)$? ¿Qué se hace entonces?", [R`$np = 1,8$, menor que 5: se parecen poco.`, "Con $n$ pequeño se usa la <b>fórmula de la binomial</b>, que es exacta."]]]},
+{t:"Muestreo y estimación", d:"Elegir bien una muestra y estimar con ella los datos de la población.",
+ f:[],
+ e:[
+ ["Repartir la muestra", "En un instituto hay 480 estudiantes en ESO, 240 en Bachillerato y 80 en ciclos. Se quiere una muestra de 50, con muestreo estratificado proporcional. ¿A cuántos hay que elegir de cada grupo?", [R`Población:$$N = 480 + 240 + 80 = 800$$`, R`Cada grupo, en la misma proporción:$$\dfrac{50}{800} = 0,0625$$`, R`$$480 \cdot 0,0625 = 30$$$$240 \cdot 0,0625 = 15$$$$80 \cdot 0,0625 = 5$$Se eligen <b>30</b> de ESO, <b>15</b> de Bachillerato y <b>5</b> de ciclos.`]],
+ ["Muestreo sistemático", "Una empresa numera a sus 600 clientes del 1 al 600 y quiere elegir a 40 con un muestreo sistemático. El primero, al azar, es el 7. ¿Qué números tienen los tres siguientes? ¿Y el último?", [R`$$600 : 40 = 15$$Se elige uno de cada 15.`, R`$$7 + 15 = 22 \qquad 22 + 15 = 37$$$$37 + 15 = 52$$`, R`Hasta el último hay 39 saltos.$$7 + 39 \cdot 15 = 592$$Los siguientes son el <b>22, el 37 y el 52</b>, y el último, el <b>592</b>.`]],
+ ["Estimar la media", "Se pregunta a 8 estudiantes, elegidos al azar, cuántas horas durmieron anoche: 7, 8, 6, 7, 9, 6, 8 y 7. Estima la media de horas de sueño de todo el instituto.", [R`$$\bar{x} = \dfrac{7 + 8 + 6 + 7 + 9 + 6 + 8 + 7}{8} = \dfrac{58}{8} = 7,25$$`, "Se estima que duermen, de media, <b>7,25 horas</b>."]],
+ ["Estimar la proporción", "En una muestra al azar de 250 viviendas de una ciudad, 45 tienen placas solares. La ciudad tiene 12 000 viviendas. Estima la proporción y cuántas viviendas tienen placas.", [R`$$\widehat{p} = \dfrac{45}{250} = 0,18$$`, R`$$0,18 \cdot 12\,000 = 2160$$Se estima que el <b>18 %</b> tiene placas, unas <b>2160 viviendas</b>.`]]],
+ o:[[1,2,3,4]],
+ c:[
+ ["Para saber si a los vecinos de una ciudad les gusta el deporte, se pregunta a 200 personas a la salida de un gimnasio. ¿Cuál es la población? ¿Y la muestra? ¿Es representativa?", ["Población: todos los vecinos. Muestra: las 200 personas.","<b>No es representativa</b>: al gimnasio va quien hace deporte."]],
+ I("¿Qué tipo de muestreo es?", [["Se sortean 30 números entre los 900 de una lista.","<b>Aleatorio simple</b>"],["Se revisa una botella de cada 50 que salen de la máquina.","<b>Sistemático</b>"],["Se elige al azar en cada curso, en proporción a su número de estudiantes.","<b>Estratificado</b>"]]),
+ ["Un pueblo tiene 2000 jóvenes, 5000 adultos y 3000 mayores. Reparte una muestra de 200 con muestreo estratificado proporcional.", [R`$$\dfrac{200}{10\,000} = 0,02$$`, R`$$2000 \cdot 0,02 = 40$$$$5000 \cdot 0,02 = 100$$$$3000 \cdot 0,02 = 60$$Se eligen <b>40</b> jóvenes, <b>100</b> adultos y <b>60</b> mayores.`]],
+ ["En una muestra estratificada proporcional hay 18 mujeres y 12 hombres. La empresa tiene 450 trabajadores. ¿Cuántas mujeres hay en la empresa?", [R`$$\dfrac{18}{30} = 0,6$$`, R`$$450 \cdot 0,6 = 270$$En la empresa hay <b>270 mujeres</b>.`]],
+ ["Se pesan 5 naranjas de un camión, elegidas al azar: 180, 210, 195, 205 y 190 gramos. Estima el peso medio de las naranjas del camión.", [R`$$\bar{x} = \dfrac{180 + 210 + 195 + 205 + 190}{5} = \dfrac{980}{5} = 196$$`, "Se estima un peso medio de <b>196 g</b>."]],
+ ["En una encuesta al azar a 400 votantes, 140 apoyan una propuesta. Votarán 26 000 personas. ¿Cuántos votos a favor se esperan?", [R`$$\widehat{p} = \dfrac{140}{400} = 0,35$$`, R`$$0,35 \cdot 26\,000 = 9100$$Se esperan unos <b>9100 votos</b> a favor.`]],
+ ["Para saber cuántos peces hay en un lago, se marcan 60 y se devuelven al agua. Días después se pescan 80 y 12 están marcados. ¿Cuántos peces hay, aproximadamente?", [R`Proporción de marcados en la muestra:$$\widehat{p} = \dfrac{12}{80} = 0,15$$`, R`En el lago hay 60 marcados.$$0,15 \cdot N = 60$$$$N = \dfrac{60}{0,15} = 400$$Hay unos <b>400 peces</b>.`]],
+ ["Ana pregunta a 10 personas y Luis a 500, los dos al azar. A Ana le sale que el 60 % lee a diario, y a Luis, el 42 %. ¿De qué estimación te fías más?", ["De la de <b>Luis</b>: con una muestra más grande, la estimación suele estar más cerca del valor de la población."]]]}
 ]);
 })();
 window.TEMA.num = 11;
