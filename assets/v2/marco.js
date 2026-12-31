@@ -31,6 +31,8 @@
   function ficha(){ return els("#teoria>.tarjeta-tipo, #teoria>details, #selectividad", flujo).filter(function(t){ return !t.classList.contains("oculta-pant"); })[0]; }
   function pinta(i){ var t = ficha(); if(!t) return; var h = t.querySelector("h3,h2,summary"), v = t.querySelector(":scope>.titulo-volteo>.voltea");
     arriba.innerHTML = '<h2 class="m-tit"><span>' + (t === sel ? "Selectividad" : h.innerHTML) + "</span></h2>"; els("[id]", arriba).forEach(function(x){ x.removeAttribute("id"); });
+    /* el vídeo de la ficha (data-video), sin quitarle sitio a lo escrito */
+    if(t.dataset.video && !alDorso(t)){ var y = nuevo("a", "m-video", "Vídeo<span> de Profesor10demates</span>"); y.href = "https://www.youtube.com/watch?v=" + t.dataset.video; y.target = "_blank"; y.rel = "noopener"; y.title = t.dataset.videoDe + " (Profesor10demates)"; arriba.append(y); }
     if(v){ var b = nuevo("button", "m-voltea", v.classList.contains("al-dorso") ? "Ver la ficha" : "Ejercicios"); b.type = "button"; b.onclick = function(){ vistas[clave()] = hojas.i; v.click(); pinta(vistas[clave()] || 0); anota(); }; arriba.append(b); }
     if(i !== undefined) meta = i; vigila(); flujo.style.removeProperty("--letra"); hojas = t !== sel && !t.querySelector(":scope>.volteo.vuelta") ? creceHoja(flujo) : reparteHojas(flujo); hojas.pon(meta); papel.classList.toggle("m-sigue", hojas.i < hojas.n - 1); if(giro) giro.esquina(); asomaSeparador(); }
   /* volver atrás (atras.js): en el historial se apuntan la ficha, el lado y la hoja, y al volver se enseñan los mismos */

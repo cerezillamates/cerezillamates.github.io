@@ -85,6 +85,7 @@ html:has(>body.marco){--c:#5b35a5}
   text-decoration:underline;text-decoration-thickness:1.6px;text-underline-offset:5px}
 .m-tit{margin:0;font:700 2.1rem/1.1 var(--boli);color:var(--b-azul);letter-spacing:0}
 .m-tit>span,body.marco #teoria .m-t{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'%3E%3Cpath d='M2 5C60 2 110 7 170 4S260 3 298 6M8 9C90 6 200 9 280 8' fill='none' stroke='%231f45b5' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom/100% 9px no-repeat;padding-bottom:8px}
+.m-video{flex:none;display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:0 6px;color:var(--b-azul);font:700 1.5rem/1 var(--boli);text-underline-offset:4px;white-space:pre}.m-video:focus-visible{outline:3px solid #1b2130}
 .m-fila{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px;padding-right:40px}
 
 /* ---------- Bachillerato: las tarjetas (.tarjeta-tipo), escritas sobre la hoja ---------- */
@@ -212,10 +213,10 @@ body.marco #teoria .tarjeta-tipo .tabla :is(td,th) .katex{font-size:1.05em}
 .m-papel,.marco .tc-rollo{padding:6px 10px 34px 34px!important}
 .m-hoja::after,.m-suelta::after{left:calc(var(--filo) + 5px);transform:scale(.8)}
 .m-volver{left:0;width:44px}.m-mas{right:14px}
-.m-fila{padding:4px 34px 0 6px;gap:10px}.m-tit{font-size:1.75rem}.m-voltea,body.marco #teoria .voltea{font-size:1.3rem!important;padding:0 2px}
+.m-fila{padding:4px 34px 0 6px;gap:10px}.m-tit{font-size:1.75rem}.m-video{font-size:1.3rem;padding:0 2px}.m-video span{display:none}.m-voltea,body.marco #teoria .voltea{font-size:1.3rem!important;padding:0 2px}
 body.marco #teoria>.tarjeta-tipo>.volteo>.frente,body.marco #teoria>.tarjeta-tipo:not(.con-volteo){font-size:calc(1.25rem*var(--letra,1))}
 body.marco #teoria .tarjeta-tipo .tabla td:first-child{min-width:0}body.marco #teoria .tarjeta-tipo .tabla.apila td:not(:last-child){border-bottom:0!important}body.marco #teoria .tarjeta-tipo .tabla.apila tr{gap:0}body.marco #teoria .tarjeta-tipo .tabla td{padding-right:8px!important}}
-@media print{.m-salto{display:none!important}.marco .m-flujo{overflow:visible!important;display:block}.marco .tc-repaso .tc-imp{display:none}.marco .tc-repaso section>h1{display:block}.m-sigue::after{display:none}body.marco{background:#fff}.m-cab,.m-seps,.m-tapas,.m-hoja::after,.m-voltea,.m-esquina{display:none!important}.m-volver,.m-mas{display:none!important}.m-carpeta,.m-hoja,.m-papel{display:block;position:static;height:auto;margin:0;padding:0;overflow:visible;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.m-salto{display:none!important}.marco .m-flujo{overflow:visible!important;display:block}.marco .tc-repaso .tc-imp{display:none}.marco .tc-repaso section>h1{display:block}.m-sigue::after{display:none}body.marco{background:#fff}.m-cab,.m-seps,.m-tapas,.m-hoja::after,.m-voltea,.m-video,.m-esquina{display:none!important}.m-volver,.m-mas{display:none!important}.m-carpeta,.m-hoja,.m-papel{display:block;position:static;height:auto;margin:0;padding:0;overflow:visible;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 /* las flechas de los mapas caben en su hueco, sin pisar lo escrito */
 @media (min-width:761px){body.marco .tarjeta-tipo.cuatro .cm-col>*+*{margin-top:17px}
 body.marco .tarjeta-tipo.cuatro .cm-col>*+*:not(.cm-ramas)::before{top:-13px;height:6px}
