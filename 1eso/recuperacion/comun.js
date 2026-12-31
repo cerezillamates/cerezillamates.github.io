@@ -6,7 +6,7 @@ var R = String.raw, E = REL.E;
 ["divisibilidad/1|Múltiplos, divisores y criterios", "divisibilidad/2|Números primos y factorización", "divisibilidad/3|MCD y mcm", "divisibilidad/4|Problemas de MCD y mcm",
  "enteros/1|Qué son los números enteros", "enteros/2|Sumar y restar", "enteros/3|Multiplicar, dividir y combinar", "enteros/4|Problemas con números enteros",
  "fracciones/1|Qué es una fracción", "fracciones/2|Fracciones equivalentes", "fracciones/3|Sumar y restar fracciones", "fracciones/4|Multiplicar y dividir fracciones",
- "decimales/1|Leer, ordenar y redondear", "decimales/2|Operaciones con decimales", "decimales/3|Problemas con decimales",
+ "decimales/1|Leer, ordenar y redondear", "decimales/2|Operaciones con decimales", "decimales/3|Problemas con decimales", "decimales/4|Longitud, masa y capacidad",
  "potencias/1|Qué es una potencia", "potencias/2|Operaciones con potencias", "potencias/3|Raíz cuadrada y operaciones combinadas",
  "proporcionalidad/1|Razones y proporciones", "proporcionalidad/2|Proporcionalidad directa", "proporcionalidad/3|Porcentajes",
  "algebra/1|Lenguaje algebraico", "algebra/2|Ecuaciones de primer grado", "algebra/3|Problemas con ecuaciones",

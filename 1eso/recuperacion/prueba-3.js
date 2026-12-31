@@ -11,7 +11,7 @@ var fig = U.fig, pa = function(p, a, u){ return res("Perímetro: " + p + " " + u
 var S = Math.sqrt;
 REL.pon({bloques:[
 {t:"Unidades y ángulos", e:[
- {n:2, en:"Cambia de unidades:", th:th("areas/1"), c:2, p:"Cada escalón es por 10 en longitud, por 100 en superficie y por 1000 en volumen.", a:[
+ {n:2, en:"Cambia de unidades:", th:th(["decimales/4", "areas/1"]), c:2, p:"Cada escalón es por 10 en longitud, por 100 en superficie y por 1000 en volumen.", a:[
   ["Expresa 3,4 hm en metros.", R`$$3,4 \cdot 100 = 340 \text{ m}$$`], ["Pasa a centímetros cuadrados: 0,28 m².", R`$$0,28 \cdot 10\,000 = 2800 \text{ cm}^2$$`], ["Expresa en forma incompleja: 34 dam³ 51 m³", R`$$34 \cdot 1000 + 51 = 34\,051 \text{ m}^3$$`], ["Expresa en metros: 200 mm", R`$$200 : 1000 = 0,2 \text{ m}$$`], ["Pasa a centímetros cúbicos: 2,3 dm³", R`$$2,3 \cdot 1000 = 2300 \text{ cm}^3$$`], ["Expresa en forma incompleja: 25 hm² 5 dam²", R`$$25 \cdot 100 + 5 = 2505 \text{ dam}^2$$`]]},
  {n:3, en:"¿Cuánto mide la cuarta parte de un ángulo recto? ¿Y la quinta parte de un ángulo llano?", th:th("figuras/1"), s:R`El recto mide 90° y el llano, 180°.<br>90° : 4 = 22,5° = 22° 30'<br>180° : 5 = 36°` + res("Miden 22° 30' y 36°.")},
  {n:4, en:"Realiza las siguientes operaciones:", th:th("figuras/1"), c:2, a:[

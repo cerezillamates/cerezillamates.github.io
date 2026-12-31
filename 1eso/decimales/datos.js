@@ -1,6 +1,10 @@
 /* 1.º ESO · Números decimales */
 (function(){
 var I = K.it;
+/* la escalera de unidades: siete peldaños de km a mm, con las flechas de bajar y subir */
+var ESC = [["l", [0,1,2,3,4,5,6].reduce((L,i)=>L.concat([[i,-.6*i],[i+1,-.6*i]]), []).concat([[7,-4.4]])]].concat("km hm dam m dm cm mm".split(" ").map((u,i)=>["t", i+.5, .32-.6*i, u, {z:19, c:i===3?"rojo":"azul"}]),
+ [["l",[[3.4,.3],[6.4,-1.5]],{c:"verde"}],["l",[[6,-1.5],[6.4,-1.5],[6.25,-1.1]],{c:"verde"}],["t",5.6,-.2,"· 10",{c:"verde",z:22}],
+  ["l",[[3.6,-4],[.6,-2.2]],{c:"rojo"}],["l",[[1,-2.2],[.6,-2.2],[.75,-2.6]],{c:"rojo"}],["t",1.4,-3.5,": 10",{c:"rojo",z:22}]]);
 K.tema("1.º ESO", "1eso.html", "Números decimales", "", [
 {t:"Leer, ordenar y redondear", d:"Décimas, centésimas y milésimas, orden y aproximaciones.",
  f:[
@@ -60,7 +64,27 @@ K.tema("1.º ESO", "1eso.html", "Números decimales", "", [
  ["Tengo 20 €. Compro 3 bolígrafos de 1,25 € y un libro de 11,90 €. ¿Cuánto me queda?", ["$$3 \\cdot 1,25 = 3,75 \\text{ €}$$$$3,75 + 11,90 = 15,65 \\text{ €}$$","$$20 - 15,65 = 4,35 \\text{ €}$$"]],
  ["Un coche gasta 5,6 L de gasolina cada 100 km. ¿Cuánto gasta en 250 km?", ["En 1 km gasta $5,6 : 100 = 0,056$ L.","$$250 \\cdot 0,056 = 14 \\text{ L}$$"]],
  ["Una caja con 24 latas iguales pesa 9,2 kg. La caja vacía pesa 0,8 kg. ¿Cuántos gramos pesa cada lata?", ["$$9,2 - 0,8 = 8,4 \\text{ kg} = 8400 \\text{ g}$$","$$8400 : 24 = 350 \\text{ g}$$"]],
- ["Una entrada cuesta 7,50 €. Un bono de 10 entradas cuesta 62 €. ¿Cuánto se ahorra en cada entrada con el bono?", ["$$62 : 10 = 6,20 \\text{ €}$$","$$7,50 - 6,20 = 1,30 \\text{ €}$$"]]]}
+ ["Una entrada cuesta 7,50 €. Un bono de 10 entradas cuesta 62 €. ¿Cuánto se ahorra en cada entrada con el bono?", ["$$62 : 10 = 6,20 \\text{ €}$$","$$7,50 - 6,20 = 1,30 \\text{ €}$$"]]]},
+{t:"Longitud, masa y capacidad", d:"La escalera de unidades y las medidas en forma compleja.",
+ f:[
+ ["La escalera de unidades", "<p>Las unidades principales son el <b>metro</b>, el <b>gramo</b> y el <b>litro</b>.</p>" + TABLA([["Longitud","km","hm","dam","m","dm","cm","mm"],["Masa","kg","hg","dag","g","dg","cg","mg"],["Capacidad","kL","hL","daL","L","dL","cL","mL"]]) + "<p>Cada una es <b>10 veces</b> la siguiente. Cuento los escalones: de hm a m bajo 2 y de cm a m subo 2.</p>$$3,4 \\text{ hm} = 3,4 \\cdot 100 = 340 \\text{ m}$$$$75 \\text{ cm} = 75 : 100 = 0,75 \\text{ m}$$<p>Para masas grandes, la <b>tonelada</b>: $1 \\text{ t} = 1000 \\text{ kg}$.</p>", G.f(ESC, {alto:270, mx:42, alt:"Escalera de unidades de kilómetro a milímetro: al bajar un escalón se multiplica por 10 y al subirlo se divide entre 10"})],
+ ["Forma compleja e incompleja", "<ul><li><b>Compleja</b>: con varias unidades, 3 km 8 hm 5 m.</li><li><b>Incompleja</b>: con una sola, 3805 m.</li></ul><p>De compleja a incompleja, paso todo a la misma unidad y sumo:</p>$$3000 + 800 + 5 = 3805 \\text{ m}$$<p>De incompleja a compleja, cada cifra va con su unidad. En 4,25 kg el 4 son kg, el 2 hg y el 5 dag:</p>$$4,25 \\text{ kg} = 4 \\text{ kg } 2 \\text{ hg } 5 \\text{ dag}$$<p class='tc-ojo'>La cifra de las unidades va con la unidad que está escrita. Si una cifra es 0, esa unidad no se escribe.</p>"],
+ ["Operar con medidas", "<p>Para sumar, restar o comparar, todas las medidas en la <b>misma unidad</b>.</p>$$2 \\text{ kg} - 350 \\text{ g}$$$$2000 - 350 = 1650 \\text{ g}$$<p>Si están en forma compleja, las paso primero a incompleja. El triple de 2 m 4 dm:</p>$$3 \\cdot 2,4 = 7,2 \\text{ m} = 7 \\text{ m } 2 \\text{ dm}$$"]],
+ e:[
+ ["Cambiar de unidad", ...I("Completa:", [["$5,2$ dam en cm","Bajo 3 escalones: $5,2 \\cdot 1000 = 5200$ cm"],["$380$ mg en g","Subo 3 escalones: $380 : 1000 = 0,38$ g"],["$0,6$ hL en L","Bajo 2 escalones: $0,6 \\cdot 100 = 60$ L"]])],
+ ["A una sola unidad", ...I("Pasa a la unidad que se pide:", [["$2$ km $4$ dam $7$ m, en metros","$2000 + 40 + 7 = 2047$ m"],["$6$ L $3$ dL $8$ mL, en litros","$6 + 0,3 + 0,008 = 6,308$ L"]])],
+ ["A forma compleja", ...I("Escribe en forma compleja:", [["$27,45$ m","El 7 son metros: $2$ dam $7$ m $4$ dm $5$ cm"],["$3062$ g","El 2 son gramos: $3$ kg $6$ dag $2$ g"]])],
+ ["Operar", "Un rollo tiene 1 hm de cable. Se gastan 3 dam 5 m 5 dm. ¿Cuántos metros quedan?", ["Paso todo a metros.$$1 \\text{ hm} = 100 \\text{ m}$$$$30 + 5 + 0,5 = 35,5 \\text{ m}$$","$$100 - 35,5 = 64,5 \\text{ m}$$Quedan 64,5 m de cable."]]],
+ o:[[1],[2,3],[4]],
+ c:[
+ I("Cambia de unidad:", [["$4,7$ km a m","$4,7 \\cdot 1000 = 4700$ m"],["$36$ cm a m","$36 : 100 = 0,36$ m"],["$0,08$ hm a dm","$0,08 \\cdot 1000 = 80$ dm"]]),
+ I("Cambia de unidad:", [["$2,5$ t a kg","$2,5 \\cdot 1000 = 2500$ kg"],["$940$ g a kg","$940 : 1000 = 0,94$ kg"],["$33$ cL a L","$33 : 100 = 0,33$ L"]]),
+ I("Pasa a metros:", [["$5$ hm $2$ dam $6$ dm","$500 + 20 + 0,6 = 520,6$ m"],["$3$ m $9$ cm","$3 + 0,09 = 3,09$ m"]]),
+ I("Escribe en forma compleja:", [["$1,37$ kg","$1$ kg $3$ hg $7$ dag"],["$508$ cL","$5$ L $8$ cL"]]),
+ ["Ordena de menor a mayor:$$0,3 \\text{ km} \\qquad 2,9 \\text{ hm} \\qquad 31 \\text{ dam}$$", ["Los paso a metros: 300 m, 290 m y 310 m.$$2,9 \\text{ hm} < 0,3 \\text{ km} < 31 \\text{ dam}$$"]],
+ ["Un jarabe se toma en dosis de 5 mL. ¿Cuántas dosis hay en un frasco de 0,2 L?", ["$$0,2 \\cdot 1000 = 200 \\text{ mL}$$","$$200 : 5 = 40$$Hay 40 dosis."]],
+ ["Un camión puede cargar 3,5 t. Lleva 120 sacos de 25 kg. ¿Cuántos kilos más puede cargar?", ["$$120 \\cdot 25 = 3000 \\text{ kg}$$","$$3,5 \\text{ t} = 3500 \\text{ kg}$$$$3500 - 3000 = 500 \\text{ kg}$$Puede cargar 500 kg más."]],
+ ["Una garrafa tiene 4 L 6 dL 5 cL de aceite. ¿Cuánto aceite hay en 8 garrafas iguales? Escribe el resultado en forma compleja.", ["$$4 + 0,6 + 0,05 = 4,65 \\text{ L}$$","$$8 \\cdot 4,65 = 37,2 \\text{ L}$$Hay 3 daL 7 L 2 dL."]]]}
 ]);
 TEMA.num = 4;
 })();

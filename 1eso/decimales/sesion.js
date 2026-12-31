@@ -29,5 +29,15 @@ m: [
 m: [
  ["Pasa 3,5 m a centímetros.", ["De metros a centímetros hay 2 lugares.", "$3,5 : 100 = 0,035$ cm"], 2, ["$3,5 \\cdot 100 = 350$ cm"], "El centímetro es más pequeño: salen más. Se multiplica."],
  ["El queso cuesta 12 € el kilo. ¿Cuánto cuesta medio kilo?", ["$12 : 0,5 = 24$", "Cuesta 24 €."], 1, ["$12 \\cdot 0,5 = 6$", "Cuesta 6 €."], "Medio kilo tiene que costar menos que un kilo."],
- ["Pago con 20 € dos camisetas de 7,95 €. ¿Cuánto me devuelven?", ["$20 - 7,95 = 12,05$", "Me devuelven 12,05 €."], 1, ["$2 \\cdot 7,95 = 15,90$", "$20 - 15,90 = 4,10$", "Me devuelven 4,10 €."], "Son dos camisetas: primero, lo que cuestan las dos."]]}
+ ["Pago con 20 € dos camisetas de 7,95 €. ¿Cuánto me devuelven?", ["$20 - 7,95 = 12,05$", "Me devuelven 12,05 €."], 1, ["$2 \\cdot 7,95 = 15,90$", "$20 - 15,90 = 4,10$", "Me devuelven 4,10 €."], "Son dos camisetas: primero, lo que cuestan las dos."]]},
+/* 4. Longitud, masa y capacidad */
+{e: [
+ ["¿Cuántos centímetros tiene un metro?", "$100$"],
+ ["Calcula $0,45 \\cdot 1000$", "$450$"],
+ ["Calcula $62 : 100$", "$0,62$"],
+ ["En $7,305$, ¿qué cifra ocupa las centésimas?", "El 0"]],
+m: [
+ ["Pasa 250 mL a litros.", ["De mL a L subo 3 escalones.", "$250 \\cdot 1000 = 250\\,000$ L"], 2, ["$250 : 1000 = 0,25$ L"], "El litro es más grande que el mililitro: salen menos. Al subir se divide."],
+ ["Pasa 4 m 7 cm a metros.", ["Los metros van delante de la coma.", "$4,7$ m"], 2, ["$4 + 0,07 = 4,07$ m"], "Los centímetros son centésimas de metro. No hay decímetros: se pone un 0."],
+ ["Calcula 3 kg − 200 g.", ["$3 - 200$ no se puede.", "Paso los gramos a kilos: $200 : 100 = 2$ kg", "$3 - 2 = 1$ kg"], 2, ["$200 : 1000 = 0,2$ kg", "$3 - 0,2 = 2,8$ kg"], "De g a kg se suben 3 escalones: se divide entre 1000."]]}
 ];
