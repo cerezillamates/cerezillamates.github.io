@@ -143,6 +143,7 @@ function tabla(){
   filtra(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(pinta);
 }
 
+window.PPAU = {conTex}; // para el simulacro (simulacro.js)
 function arranca(){ if(!P()) return; tipos(); tabla(); pizarra(); tex(document.body); arboles(document); }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 })();
