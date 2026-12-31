@@ -33,9 +33,9 @@ K.tema("3.º ESO", "3eso.html", "Probabilidad", "", [
  ["Unión", "Se elige al azar un número del 1 al 50. ¿Qué probabilidad hay de que sea múltiplo de 2 o de 5?", ["Múltiplos de 2: 25. De 5: 10. De los dos, de 10: 5.","$$P = \\dfrac{25}{50} + \\dfrac{10}{50} - \\dfrac{5}{50} = \\dfrac{30}{50} = \\dfrac{3}{5}$$"]]],
  o:[[1],[2,3],[4]],
  c:[
+ ["$A$ y $B$ son incompatibles, con $P(A) = 0,35$ y $P(B) = 0,2$. Halla $P(A \\cup B)$.", ["$$0,35 + 0,2 = 0,55$$"]],
  I("Se lanzan dos dados y se suman. Halla la probabilidad de:", [["suma 9","3+6, 4+5, 5+4 y 6+3: $\\dfrac{4}{36} = \\dfrac{1}{9}$"],["suma menor que 5","1 + 2 + 3 casos: $\\dfrac{6}{36} = \\dfrac{1}{6}$"]]),
  ["Se saca una carta de una baraja española de 40. ¿Qué probabilidad hay de que sea copa o figura?", ["Copas 10, figuras 12, copas que son figura 3.","$$P = \\dfrac{10 + 12 - 3}{40} = \\dfrac{19}{40}$$"]],
- ["$A$ y $B$ son incompatibles, con $P(A) = 0,35$ y $P(B) = 0,2$. Halla $P(A \\cup B)$.", ["$$0,35 + 0,2 = 0,55$$"]],
  ["$P(A) = 0,6$, $P(B) = 0,3$ y $P(A \\cup B) = 0,8$. ¿Son incompatibles?", ["$$P(A \\cap B) = 0,6 + 0,3 - 0,8 = 0,1$$","No es 0: <b>no</b> son incompatibles."]],
  ["En una clase de 25 alumnos, 15 llevan móvil de la marca X, 10 tienen tableta y 6 tienen las dos cosas. Se elige uno al azar. ¿Qué probabilidad hay de que no tenga ninguna?", ["$$15 + 10 - 6 = 19 \\text{ con alguna}$$","$$P = \\dfrac{25 - 19}{25} = \\dfrac{6}{25} = 0,24$$" + G.venn("X","T",[9,6,4,6])]],
  ["Se lanza 400 veces una moneda y salen 236 caras. ¿Cuál es la frecuencia relativa de cara? ¿Parece una moneda equilibrada?", ["$$\\dfrac{236}{400} = 0,59$$","Está lejos de 0,5 para tantas tiradas: hace sospechar que <b>no</b>. Con más tiradas se vería mejor."]],
@@ -72,14 +72,14 @@ K.tema("3.º ESO", "3eso.html", "Probabilidad", "", [
  ["Construir", "En un instituto de 200 alumnos, 120 son de la ESO y el resto, de Bachillerato. Hacen deporte 90 de la ESO y 45 de Bachillerato. Se elige uno al azar entre los que <b>no</b> hacen deporte. ¿Qué probabilidad hay de que sea de Bachillerato?", ["Completo la tabla." + TABLA([["","Deporte","No","Total"],["ESO",90,30,120],["Bach.",45,35,80],["Total",135,65,200]]), "No hacen deporte 65, y 35 son de Bachillerato.$$P = \\dfrac{35}{65} = \\dfrac{7}{13}$$"]]],
  o:[[1],[2],[3]],
  c:[
+ I("Con la tabla de la ficha (chicas: 6 con gafas y 10 sin ellas; chicos: 4 y 12), halla:", [["$P(\\text{chico})$","$\\dfrac{16}{32} = \\dfrac{1}{2}$"],["$P(\\text{chico} / \\text{gafas})$","$\\dfrac{4}{10} = \\dfrac{2}{5}$"],["$P(\\text{sin gafas} / \\text{chico})$","$\\dfrac{12}{16} = \\dfrac{3}{4}$"]]),
  ["Completa la tabla y halla la probabilidad de que una persona elegida al azar sea zurda." + TABLA([["","Zurda","Diestra","Total"],["Mujeres",7,"",50],["Hombres","",44,""],["Total","","",100]]), [TABLA([["","Zurda","Diestra","Total"],["Mujeres",7,43,50],["Hombres",6,44,50],["Total",13,87,100]]) + "$$50 - 7 = 43 \\qquad 100 - 50 = 50 \\qquad 50 - 44 = 6$$","$$P(\\text{zurda}) = \\dfrac{7 + 6}{100} = \\dfrac{13}{100} = 0,13$$"]],
  ["De 60 alumnos, 35 aprueban Matemáticas, 40 Lengua y 25 las dos. Haz la tabla y halla la probabilidad de que uno elegido al azar no apruebe ninguna.", [TABLA([["","Lengua sí","Lengua no","Total"],["Mat. sí",25,10,35],["Mat. no",15,10,25],["Total",40,20,60]]), "$$P = \\dfrac{10}{60} = \\dfrac{1}{6}$$"]],
  ["Con los datos anteriores (35 aprueban Matemáticas, 40 Lengua y 25 las dos), ¿qué probabilidad hay de que haya aprobado Lengua uno que ha aprobado Matemáticas?", ["Solo miro los 35 de Matemáticas.$$P = \\dfrac{25}{35} = \\dfrac{5}{7}$$"]],
  ["Una tienda vende camisetas: 12 blancas y 8 negras de la talla M, y 6 blancas y 14 negras de la L. Se coge una al azar. Halla la probabilidad de que sea negra, y la de que sea negra si es de la talla L.", ["En total, $12 + 8 + 6 + 14 = 40$.$$P(\\text{negra}) = \\dfrac{8 + 14}{40} = \\dfrac{22}{40} = \\dfrac{11}{20}$$","De la L hay 20.$$P(\\text{negra} / L) = \\dfrac{14}{20} = \\dfrac{7}{10}$$"]],
  ["En una empresa, el 40 % son hombres. Hablan inglés el 30 % de los hombres y el 50 % de las mujeres. Haz la tabla para 100 personas y halla la probabilidad de que una persona hable inglés.", ["Hombres: 40, y hablan inglés $40 \\cdot 0,3 = 12$. Mujeres: 60, y hablan inglés $60 \\cdot 0,5 = 30$." + TABLA([["","Inglés","No","Total"],["Hombres",12,28,40],["Mujeres",30,30,60],["Total",42,58,100]]), "$$P(\\text{inglés}) = \\dfrac{42}{100} = 0,42$$"]],
  ["En la empresa anterior (de cada 100: 12 hombres y 30 mujeres hablan inglés), se elige una persona que habla inglés. ¿Qué probabilidad hay de que sea hombre?", ["$$P = \\dfrac{12}{42} = \\dfrac{2}{7}$$"]],
- ["De 50 coches de un taller, 20 son diésel. Tienen averiado el motor 8 diésel y 6 de los demás. ¿Es más probable la avería de motor en un diésel o en otro coche?", ["Diésel: $\\dfrac{8}{20} = 0,4$.","Los demás son 30: $\\dfrac{6}{30} = 0,2$. Es más probable en un <b>diésel</b>."]],
- I("Con la tabla de la ficha (chicas: 6 con gafas y 10 sin ellas; chicos: 4 y 12), halla:", [["$P(\\text{chico})$","$\\dfrac{16}{32} = \\dfrac{1}{2}$"],["$P(\\text{chico} / \\text{gafas})$","$\\dfrac{4}{10} = \\dfrac{2}{5}$"],["$P(\\text{sin gafas} / \\text{chico})$","$\\dfrac{12}{16} = \\dfrac{3}{4}$"]])]}
+ ["De 50 coches de un taller, 20 son diésel. Tienen averiado el motor 8 diésel y 6 de los demás. ¿Es más probable la avería de motor en un diésel o en otro coche?", ["Diésel: $\\dfrac{8}{20} = 0,4$.","Los demás son 30: $\\dfrac{6}{30} = 0,2$. Es más probable en un <b>diésel</b>."]]]}
 ]);
 TEMA.num = 13;
 })();

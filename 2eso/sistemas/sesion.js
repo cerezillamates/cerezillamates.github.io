@@ -8,7 +8,7 @@ window.SESION = [
  ["Resuelve $5x - 4 = 11$", "$x = 3$"]],
 m: [
  ["Resuelve $\\left\\{\\begin{aligned}x + y &= 6\\\\2x - y &= 3\\end{aligned}\\right.$", ["$y = 6 - x$", "$2x - 6 - x = 3$", "$x = 9$"], 2, ["$2x - (6 - x) = 3$", "$3x = 9$", "$x = 3 \\qquad y = 3$"], "Al sustituir, la expresión va entre paréntesis."],
- ["Resuelve $\\left\\{\\begin{aligned}x + y &= 10\\\\x - y &= 4\\end{aligned}\\right.$", ["$2x = 14$", "$x = 7$", "La solución es 7."], 3, ["$7 + y = 10$", "La solución es $x = 7$, $y = 3$."], "La solución de un sistema son dos números."]]},
+ ["Resuelve $\\left\\{\\begin{aligned}x + y &= 9\\\\x - y &= 5\\end{aligned}\\right.$", ["$2x = 14$", "$x = 7$", "La solución es 7."], 3, ["$7 + y = 9$", "La solución es $x = 7$, $y = 2$."], "La solución de un sistema son dos números."]]},
 /* 2. Problemas con sistemas */
 {e: [
  ["Hay $x$ gallinas e $y$ conejos. ¿Cuántas patas hay?", "$2x + 4y$"],

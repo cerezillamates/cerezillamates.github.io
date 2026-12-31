@@ -17,10 +17,10 @@ TEMA.registrar({
       pasos:[R`Multiplico todo por 6: $\;12 - (x + 1) = 3x + 2(x - 3)$`, R`$12 - x - 1 = 3x + 2x - 6$`, R`$11 - x = 5x - 6 \;\Rightarrow\; -6x = -17$`, R`$x = \dfrac{17}{6}$`],
       res:R`La solución es $x = \dfrac{17}{6}$.`,
       clave:R`$-(x + 1) = -x - 1$: el menos de la fracción llega a los dos términos.` },
-    { nivel:"Práctica", min:8, enun:R`Resuelve: $\;\dfrac{4 - x}{2} = 5 - \dfrac{x - 1}{5} - \dfrac{2x + 3}{3}$`,
-      pasos:[R`m.c.m.$(2, 5, 3) = 30$: $\;15(4 - x) = 150 - 6(x - 1) - 10(2x + 3)$`, R`$60 - 15x = 150 - 6x + 6 - 20x - 30$`, R`$60 - 15x = 126 - 26x$`, R`$11x = 66 \;\Rightarrow\; x = 6$`],
-      res:R`La solución es $x = 6$.`,
-      clave:R`Compruébalo: $\dfrac{4 - 6}{2} = -1 \;$ y $\; 5 - \dfrac{5}{5} - \dfrac{15}{3} = 5 - 1 - 5 = -1$.` },
+    { nivel:"Práctica", min:8, enun:R`Resuelve y di cuántas soluciones tiene cada una:<br><b>a)</b> $5x - 2(x - 1) = 3(x + 2) - 4$ $\qquad$ <b>b)</b> $\dfrac{x + 1}{2} - \dfrac{x}{6} = \dfrac{x}{3} + 1$ $\qquad$ <b>c)</b> $4(x - 2) = x - 8$`,
+      pasos:[R`<b>a)</b> $5x - 2x + 2 = 3x + 6 - 4 \;\Rightarrow\; 3x + 2 = 3x + 2 \;\Rightarrow\; 0 = 0$`, R`<b>b)</b> Multiplico todo por 6: $\;3(x + 1) - x = 2x + 6$`, R`$2x + 3 = 2x + 6 \;\Rightarrow\; 0 = 3$, que es falso`, R`<b>c)</b> $4x - 8 = x - 8 \;\Rightarrow\; 3x = 0 \;\Rightarrow\; x = 0$`],
+      res:R`a) Tiene infinitas soluciones.<br>b) No tiene solución.<br>c) Tiene una solución, $x = 0$.`,
+      clave:R`No confundas $3x = 0$ con $0 = 3$: la primera sí tiene solución, el 0.` },
     { nivel:"Problema", min:6, enun:R`Resuelve sin multiplicar los paréntesis:<br><b>a)</b> $x(x - 7)(5x - 4) = 0$ $\qquad$ <b>b)</b> $(2x + 1)(x^2 - 9) = 0$`,
       pasos:[R`<b>a)</b> $x = 0$; $\;x - 7 = 0 \;\Rightarrow\; x = 7$`, R`$5x - 4 = 0 \;\Rightarrow\; x = \dfrac{4}{5}$`, R`<b>b)</b> $2x + 1 = 0 \;\Rightarrow\; x = -\dfrac{1}{2}$`, R`$x^2 - 9 = 0 \;\Rightarrow\; x = \pm 3$`],
       res:R`a) $x = 0$, $x = 7$ y $x = \dfrac{4}{5}$<br>b) $x = -\dfrac{1}{2}$, $x = 3$ y $x = -3$`,
@@ -37,8 +37,8 @@ TEMA.registrar({
       pasos:[R`<b>a)</b> $x = 0$, $\;x - 3 = 0$, $\;x + 2 = 0$`, R`<b>b)</b> $3x - 1 = 0 \;\Rightarrow\; x = \dfrac{1}{3}$`, R`$x + 4 = 0 \;\Rightarrow\; x = -4$`], res:R`a) $x = 0$, $x = 3$ y $x = -2$ &nbsp; b) $x = \dfrac{1}{3}$ y $x = -4$` },
     { nivel:"Consolidación", enun:R`Resuelve: $\;\dfrac{x - 1}{4} - \dfrac{x}{2} = 1 - \dfrac{2x - 5}{6}$`,
       pasos:[R`Por 12: $\;3(x - 1) - 6x = 12 - 2(2x - 5)$`, R`$3x - 3 - 6x = 12 - 4x + 10$`, R`$-3x + 4x = 22 + 3 \;\Rightarrow\; x = 25$`], res:R`La solución es $x = 25$.` },
-    { nivel:"Consolidación", enun:R`Resuelve: $\;\dfrac{x - 1}{2} - \dfrac{x + 3}{4} = \dfrac{x + 4}{5}$`,
-      pasos:[R`Por 20: $\;10(x - 1) - 5(x + 3) = 4(x + 4)$`, R`$10x - 10 - 5x - 15 = 4x + 16$`, R`$5x - 4x = 16 + 25 \;\Rightarrow\; x = 41$`], res:R`La solución es $x = 41$.` },
+    { nivel:"Consolidación", enun:R`Resuelve: $\;\dfrac{3(x - 1)}{4} - \dfrac{2(x + 2)}{3} = \dfrac{x}{6} - 2$`,
+      pasos:[R`Por 12: $\;9(x - 1) - 8(x + 2) = 2x - 24$`, R`$9x - 9 - 8x - 16 = 2x - 24$`, R`$x - 25 = 2x - 24 \;\Rightarrow\; -x = 1 \;\Rightarrow\; x = -1$`], res:R`La solución es $x = -1$.` },
     { nivel:"Problema", enun:R`Resuelve: $\;\dfrac{x + 1}{6} - \dfrac{x - 4}{3} = \dfrac{9}{4}$`,
       pasos:[R`Por 12: $\;2(x + 1) - 4(x - 4) = 27$`, R`$2x + 2 - 4x + 16 = 27$`, R`$-2x = 9 \;\Rightarrow\; x = -\dfrac{9}{2}$`], res:R`La solución es $x = -\dfrac{9}{2}$.` },
     { nivel:"Para pensar", enun:R`Según lo que valga $a$, ¿cuántas soluciones tiene $\;2(x + a) = 2x + 6$?`,
@@ -58,7 +58,7 @@ TEMA.registrar({
     { titulo:"¿Cuántas soluciones puede tener?", cuerpo:[
       {cols:[
         [{ej:{etq:"Ninguna", enun:R`$3(x - 1) = 3x + 2$`, sinMarca:true, pasos:[R`$3x - 3 = 3x + 2$`, R`$0 = 5$, falso: la ecuación no tiene solución.`]}}],
-        [{ej:{etq:"Infinitas", enun:R`$\dfrac{4x - 2}{2} = 2x - 1$`, sinMarca:true, pasos:[R`$4x - 2 = 4x - 2$`, R`$0 = 0$, verdad siempre`]}}]
+        [{ej:{etq:"Infinitas", enun:R`$\dfrac{4x - 2}{2} = 2x - 1$`, sinMarca:true, pasos:[R`$4x - 2 = 4x - 2$`, R`$0 = 0$, verdad siempre: tiene infinitas soluciones.`]}}]
       ]}
     ], clave:R`Si queda $5x = 0$, sí hay solución: $x = 0$. No es lo mismo que $0 = 5$.` },
     { titulo:"Ecuaciones factorizadas", cuerpo:[

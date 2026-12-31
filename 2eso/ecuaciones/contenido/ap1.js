@@ -31,8 +31,8 @@ TEMA.registrar({
       clave:R`El número de fuera multiplica con su signo. Compruébalo: $4 - 2(5 - 3) = 4 - 4 = 0$.` }
   ],
   casa: [
-    { nivel:"Básico", enun:R`Resuelve: <b>a)</b> $4x - 2 = 6$ $\quad$ <b>b)</b> $2x - 3 = 7$ $\quad$ <b>c)</b> $16 + 2x = 34$`,
-      pasos:[R`<b>a)</b> $4x = 8 \;\Rightarrow\; x = 2$`, R`<b>b)</b> $2x = 10 \;\Rightarrow\; x = 5$`, R`<b>c)</b> $2x = 18 \;\Rightarrow\; x = 9$`], res:R`a) $x = 2$ &nbsp; b) $x = 5$ &nbsp; c) $x = 9$` },
+    { nivel:"Básico", enun:R`Resuelve: <b>a)</b> $4x - 2 = 6$ $\quad$ <b>b)</b> $7 - 3x = 19$ $\quad$ <b>c)</b> $16 + 2x = 34$`,
+      pasos:[R`<b>a)</b> $4x = 8 \;\Rightarrow\; x = 2$`, R`<b>b)</b> $-3x = 12 \;\Rightarrow\; x = \dfrac{12}{-3} = -4$`, R`<b>c)</b> $2x = 18 \;\Rightarrow\; x = 9$`], res:R`a) $x = 2$ &nbsp; b) $x = -4$ &nbsp; c) $x = 9$` },
     { nivel:"Básico", enun:R`Resuelve: <b>a)</b> $4x + 5 = 12 + 3x$ $\quad$ <b>b)</b> $2x - 5 = 15 - 2x$ $\quad$ <b>c)</b> $22 - 6x = 4x + 10$`,
       pasos:[R`<b>a)</b> $4x - 3x = 12 - 5 \;\Rightarrow\; x = 7$`, R`<b>b)</b> $4x = 20 \;\Rightarrow\; x = 5$`, R`<b>c)</b> $-10x = -12 \;\Rightarrow\; x = \dfrac{12}{10} = \dfrac{6}{5}$`], res:R`a) $x = 7$ &nbsp; b) $x = 5$ &nbsp; c) $x = \dfrac{6}{5}$` },
     { nivel:"Consolidación", enun:R`Resuelve: <b>a)</b> $3(6x + 2) = 60$ $\quad$ <b>b)</b> $8 - (6x + 7) = -19$ $\quad$ <b>c)</b> $6 + 5(x + 1) = 26$`,
@@ -48,7 +48,7 @@ TEMA.registrar({
     { portada:true, cuerpo:[{html:`<p class="gancho">Una ecuación es una balanza: lo que hago en un lado, lo hago en el otro.</p>`}] },
     { titulo:"¿Qué es una ecuación?", cuerpo:[
       {def:["Es una <b>igualdad con una letra</b>, la incógnita. <b>Resolverla</b> es encontrar el número que la cumple: la <b>solución</b>."], etq:"Ecuación"},
-      {ej:{enun:R`¿Cuál es la solución de $2x + 3 = 11$: $x = 3$ o $x = 4$?`, sinMarca:true, pasos:[R`Con $x = 3$: $2 \cdot 3 + 3 = 9$, y tiene que dar 11. No`, R`Con $x = 4$: $2 \cdot 4 + 3 = 11$. Sí`], res:R`La solución es $x = 4$.`,
+      {ej:{enun:R`¿Cuál es la solución de $5x - 4 = 11$: $x = 2$ o $x = 3$?`, sinMarca:true, pasos:[R`Con $x = 2$: $5 \cdot 2 - 4 = 6$, y tiene que dar 11. No`, R`Con $x = 3$: $5 \cdot 3 - 4 = 11$. Sí`], res:R`La solución es $x = 3$.`,
         clave:"Lo que está a la izquierda del igual es el primer miembro y lo de la derecha, el segundo. La solución los hace iguales."}}
     ]},
     { titulo:"La balanza", cuerpo:[
@@ -71,7 +71,7 @@ TEMA.registrar({
     { titulo:"¿Y si se van las x?", cuerpo:[
       {cols:[
         [{ej:{etq:"No tiene solución", enun:R`$2x + 1 = 2x + 7$`, pasos:[R`$2x - 2x = 7 - 1$`, R`$0 = 6$, y eso es falso: la ecuación no tiene solución.`]}}],
-        [{ej:{etq:"Tiene infinitas soluciones", enun:R`$2(x + 1) = 2x + 2$`, pasos:[R`$2x - 2x = 2 - 2$`, R`$0 = 0$, y eso es siempre verdad`]}}]
+        [{ej:{etq:"Tiene infinitas soluciones", enun:R`$2(x + 1) = 2x + 2$`, pasos:[R`$2x - 2x = 2 - 2$`, R`$0 = 0$, y eso es siempre verdad: la ecuación tiene infinitas soluciones.`]}}]
       ]}
     ], clave:R`$0 = 6$ no significa que $x = 0$ ni que $x = 6$: significa que ningún número la cumple.` },
     { titulo:"Errores típicos", cuerpo:[

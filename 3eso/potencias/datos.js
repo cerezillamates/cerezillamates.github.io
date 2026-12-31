@@ -7,8 +7,8 @@ K.tema("3.º ESO", "3eso.html", "Potencias y raíces", "Exponentes negativos, un
  ["Exponente negativo", "<p>Es la <b>inversa</b> de la potencia con exponente positivo.</p>$$a^{-n} = \\dfrac{1}{a^n}$$$$2^{-3} = \\dfrac{1}{2^3} = \\dfrac{1}{8}$$<p>En una fracción, <b>le doy la vuelta</b> y cambio el signo del exponente.</p>$$\\left(\\dfrac{2}{3}\\right)^{-2} = \\left(\\dfrac{3}{2}\\right)^2 = \\dfrac{9}{4}$$<p class='tc-ojo'>El exponente negativo <b>no</b> hace negativo el resultado.</p>", K.g("2^2 = 4||2^1 = 2||2^0 = 1||2^{-1} = \\dfrac{1}{2}||2^{-2} = \\dfrac{1}{4}")],
  ["Dos signos que no se mezclan", "<ul><li>El signo de la <b>base</b> decide el signo del resultado: par, positivo; impar, negativo.</li><li>El signo del <b>exponente</b> decide si hay que dar la vuelta.</li></ul>$$(-5)^{-3} = \\dfrac{1}{(-5)^3} = -\\dfrac{1}{125}$$$$(-5)^{-2} = \\dfrac{1}{(-5)^2} = \\dfrac{1}{25}$$<p>El menos de <b>fuera</b> no se eleva:</p>$$-5^{-2} = -\\dfrac{1}{25}$$"]],
  e:[
- ["Calcular", ...I("Calcula el valor:", [["$3^{-4}$","$3^{-4} = \\dfrac{1}{3^4} = \\dfrac{1}{81}$"],["$(-2)^{-5}$","$(-2)^{-5} = \\dfrac{1}{(-2)^5} = -\\dfrac{1}{32}$"],["$-3^{-2}$","$-3^{-2} = -\\dfrac{1}{3^2} = -\\dfrac{1}{9}$"]])],
- ["Con fracciones", ...I("Calcula el valor:", [["$\\left(\\dfrac{5}{2}\\right)^{-3}$","$\\left(\\dfrac{2}{5}\\right)^3 = \\dfrac{8}{125}$"],["$\\left(-\\dfrac{3}{4}\\right)^{-2}$","$\\left(-\\dfrac{4}{3}\\right)^2 = \\dfrac{16}{9}$"],["$\\dfrac{1}{4^{-2}}$","$4^2 = 16$"]])],
+ ["Con signos", ...I("Calcula el valor:", [["$(-2)^{-5}$","$(-2)^{-5} = \\dfrac{1}{(-2)^5} = -\\dfrac{1}{32}$"],["$-3^{-2}$","$-3^{-2} = -\\dfrac{1}{3^2} = -\\dfrac{1}{9}$"],["$\\left(-\\dfrac{3}{4}\\right)^{-2}$","$\\left(-\\dfrac{4}{3}\\right)^2 = \\dfrac{16}{9}$"]])],
+ ["Dar la vuelta", ...I("Calcula el valor:", [["$3^{-4}$","$\\dfrac{1}{3^4} = \\dfrac{1}{81}$"],["$\\left(\\dfrac{5}{2}\\right)^{-3}$","$\\left(\\dfrac{2}{5}\\right)^3 = \\dfrac{8}{125}$"],["$\\dfrac{1}{4^{-2}}$","$4^2 = 16$"]])],
  ["Combinadas", "Calcula:$$2^{-1} + \\left(\\dfrac{2}{3}\\right)^{-1} - (-1)^{-3}$$", ["Cada potencia.$$2^{-1} = \\dfrac{1}{2} \\qquad \\left(\\dfrac{2}{3}\\right)^{-1} = \\dfrac{3}{2} \\qquad (-1)^{-3} = -1$$","Sustituyo.$$\\dfrac{1}{2} + \\dfrac{3}{2} - (-1) = 2 + 1 = 3$$"]]],
  o:[[2],[1,3]],
  c:[
@@ -29,7 +29,7 @@ K.tema("3.º ESO", "3eso.html", "Potencias y raíces", "Exponentes negativos, un
  ["Bases distintas", "Escribe como una sola potencia: $8^4 : 4^3 \\cdot 16$", ["Todo en base 2.$$8 = 2^3 \\qquad 4 = 2^2 \\qquad 16 = 2^4$$","$$\\left(2^3\\right)^4 : \\left(2^2\\right)^3 \\cdot 2^4 = 2^{12} : 2^6 \\cdot 2^4$$", K.mb("2","12 :6 4")]],
  ["Simplificar una fracción", "Simplifica en el mínimo número de potencias:$$\\dfrac{12^2 \\cdot 3^{-3} \\cdot 2^5}{6^{-1} \\cdot 9^2}$$", ["Factorizo las bases.$$\\dfrac{\\left(2^2 \\cdot 3\\right)^2 \\cdot 3^{-3} \\cdot 2^5}{(2 \\cdot 3)^{-1} \\cdot \\left(3^2\\right)^2}$$","Quito paréntesis.$$\\dfrac{2^4 \\cdot 3^2 \\cdot 3^{-3} \\cdot 2^5}{2^{-1} \\cdot 3^{-1} \\cdot 3^4}$$","Junto las de la misma base.$$\\dfrac{2^9 \\cdot 3^{-1}}{2^{-1} \\cdot 3^3}$$","Resto exponentes.$$2^{9-(-1)} \\cdot 3^{-1-3} = 2^{10} \\cdot 3^{-4}$$"]],
  ["Con letras", "Simplifica:$$\\left(a^2 b^3\\right)^2 \\cdot \\left(a b^{-1}\\right)^3 : a^5$$", ["Quito paréntesis.$$a^4 b^6 \\cdot a^3 b^{-3} : a^5$$","Junto las $a$ y las $b$.$$a^{4+3-5} \\cdot b^{6-3}$$","$$a^2 b^3$$"]]],
- o:[[1],[2,3,4]],
+ o:[[1],[2,4,3]],
  c:[
  I("Una sola potencia:", [P("7","-2 6"), P("3","4 :-3"), P("10","-5 :-5")]), I("Una sola potencia:", [["$\\left(5^{-2}\\right)^{-3}$","$5^{(-2) \\cdot (-3)} = 5^6$"],["$4^{-3} \\cdot 5^{-3}$","$(4 \\cdot 5)^{-3} = 20^{-3}$"]]),
  I("Escribe como una potencia y calcula:", [P("\\left(-\\dfrac{2}{3}\\right)","4 3 :5","\\dfrac{4}{9}"), P("2","-3 5 :-1","8")]),
@@ -51,11 +51,11 @@ K.tema("3.º ESO", "3eso.html", "Potencias y raíces", "Exponentes negativos, un
  I("Escribe en notación científica:", [["$0,0008$","$8 \\cdot 10^{-4}$"],["$6\\,150\\,000$","$6,15 \\cdot 10^6$"],["$0,000031$","$3,1 \\cdot 10^{-5}$"]]),
  I("Escribe con todas las cifras:", [["$2,7 \\cdot 10^{-3}$","$0,0027$"],["$5,04 \\cdot 10^5$","$504\\,000$"]]),
  I("Arregla para que sea notación científica:", [["$47 \\cdot 10^6$","$4,7 \\cdot 10^7$"],["$0,08 \\cdot 10^4$","$8 \\cdot 10^2$"],["$130 \\cdot 10^{-5}$","$1,3 \\cdot 10^{-3}$"]]),
+ ["Ordena de menor a mayor:$$4 \\cdot 10^{-5} \\qquad 3,9 \\cdot 10^{-4} \\qquad 8 \\cdot 10^{-6}$$", ["Miro el exponente: $-6 < -5 < -4$.","$$8 \\cdot 10^{-6} < 4 \\cdot 10^{-5} < 3,9 \\cdot 10^{-4}$$"]],
  I("Calcula:", [["$\\left(2,5 \\cdot 10^7\\right) \\cdot \\left(4 \\cdot 10^{-3}\\right)$","$10 \\cdot 10^4 = 10^5$"],["$\\left(9 \\cdot 10^2\\right) : \\left(3 \\cdot 10^8\\right)$","$3 \\cdot 10^{-6}$"]]),
  ["Calcula: $4 \\cdot 10^8 + 5 \\cdot 10^7$", ["$$4 \\cdot 10^8 + 0,5 \\cdot 10^8 = 4,5 \\cdot 10^8$$"]],
- ["Un virus mide $1,2 \\cdot 10^{-7}$ m. ¿Cuánto miden 50 000 virus en fila?", ["$$50\\,000 = 5 \\cdot 10^4$$","$$\\left(1,2 \\cdot 10^{-7}\\right) \\cdot \\left(5 \\cdot 10^4\\right) = 6 \\cdot 10^{-3} \\text{ m}$$Son 0,006 m: <b>6 milímetros</b>."]],
- ["La luz viaja a $3 \\cdot 10^8$ m/s. ¿Cuántos segundos tarda en recorrer $1,5 \\cdot 10^{11}$ m, la distancia del Sol a la Tierra?", ["$$\\left(1,5 \\cdot 10^{11}\\right) : \\left(3 \\cdot 10^8\\right) = 0,5 \\cdot 10^3$$","$$= 5 \\cdot 10^2 = 500 \\text{ s}$$Unos 8 minutos."]],
- ["Ordena de menor a mayor:$$4 \\cdot 10^{-5} \\qquad 3,9 \\cdot 10^{-4} \\qquad 8 \\cdot 10^{-6}$$", ["Miro el exponente: $-6 < -5 < -4$.","$$8 \\cdot 10^{-6} < 4 \\cdot 10^{-5} < 3,9 \\cdot 10^{-4}$$"]]]},
+ ["Un virus mide $1,2 \\cdot 10^{-7}$ m. ¿Cuánto miden 50 000 virus en fila?", ["$$50\\,000 = 5 \\cdot 10^4$$","$$\\left(1,2 \\cdot 10^{-7}\\right) \\cdot \\left(5 \\cdot 10^4\\right) = 6 \\cdot 10^{-3} \\text{ m}$$Los virus en fila miden 0,006 m, que son <b>6 milímetros</b>."]],
+ ["La luz viaja a $3 \\cdot 10^8$ m/s. ¿Cuántos segundos tarda en recorrer $1,5 \\cdot 10^{11}$ m, la distancia del Sol a la Tierra?", ["$$\\left(1,5 \\cdot 10^{11}\\right) : \\left(3 \\cdot 10^8\\right) = 0,5 \\cdot 10^3$$","$$= 5 \\cdot 10^2 = 500 \\text{ s}$$La luz tarda <b>500 segundos</b>, unos 8 minutos."]]]},
 {t:"Raíces y radicales", d:"Exponente fraccionario, simplificar, sacar factores y sumar raíces.",
  f:[
  ["La raíz y el exponente fraccionario", "$$\\sqrt[n]{a} = b \\text{ si } b^n = a$$<p>Si $n$ es par, $b$ es el positivo (o 0): $\\sqrt{9} = 3$.</p><p>Una raíz es una potencia de exponente <b>fraccionario</b>: el <b>índice</b> va abajo.</p>$$\\sqrt[n]{a^m} = a^{\\tfrac{m}{n}}$$$$\\sqrt[3]{5^2} = 5^{\\tfrac{2}{3}}$$<ul><li>Índice <b>par</b>: el radicando no puede ser negativo.</li><li>Índice <b>impar</b>: sí puede. $\\sqrt[3]{-8} = -2$</li></ul>", K.g("\\sqrt[3]{1728} = \\sqrt[3]{" + K.F(1728) + "}||= 2^2 \\cdot 3 = 12")],

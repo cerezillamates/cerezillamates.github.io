@@ -33,18 +33,18 @@ TEMA.registrar({
   casa: [
     { nivel:"Básico", enun:R`Desarrolla: <b>a)</b> $(x + 1)^2$ $\quad$ <b>b)</b> $(x - 5)^2$ $\quad$ <b>c)</b> $(x + 7)(x - 7)$`,
       pasos:[R`<b>a)</b> $x^2 + 2x + 1$`, R`<b>b)</b> $x^2 - 10x + 25$`, R`<b>c)</b> $x^2 - 49$`], res:R`a) $x^2+2x+1$ &nbsp; b) $x^2-10x+25$ &nbsp; c) $x^2-49$` },
-    { nivel:"Básico", enun:R`Saca factor común: <b>a)</b> $3a - 6b$ $\quad$ <b>b)</b> $2x + 4y + 6z$ $\quad$ <b>c)</b> $3a^2 + 6a$`,
-      pasos:[R`<b>a)</b> $3(a - 2b)$`, R`<b>b)</b> $2(x + 2y + 3z)$`, R`<b>c)</b> $3a(a + 2)$`], res:R`a) $3(a-2b)$ &nbsp; b) $2(x+2y+3z)$ &nbsp; c) $3a(a+2)$` },
+    { nivel:"Básico", enun:R`Saca factor común: <b>a)</b> $3a - 6b$ $\quad$ <b>b)</b> $5x^2y + 10xy$ $\quad$ <b>c)</b> $3a^2 + 6a$`,
+      pasos:[R`<b>a)</b> $3(a - 2b)$`, R`<b>b)</b> $5xy(x + 2)$`, R`<b>c)</b> $3a(a + 2)$`], res:R`a) $3(a-2b)$ &nbsp; b) $5xy(x+2)$ &nbsp; c) $3a(a+2)$` },
     { nivel:"Consolidación", enun:R`Saca factor común: <b>a)</b> $4x^3 + 6x^2 - 2x$ $\quad$ <b>b)</b> $9a + 6a^2 + 3a^3$ $\quad$ <b>c)</b> $2a^2 - 5a^3 + a^4$`,
       pasos:[R`<b>a)</b> $2x(2x^2 + 3x - 1)$`, R`<b>b)</b> $3a(3 + 2a + a^2)$`, R`<b>c)</b> $a^2(2 - 5a + a^2)$`], res:R`a) $2x(2x^2+3x-1)$ &nbsp; b) $3a(3+2a+a^2)$<br>c) $a^2(2-5a+a^2)$` },
     { nivel:"Consolidación", enun:R`Descompón en factores: <b>a)</b> $x^2 + 10x + 25$ $\quad$ <b>b)</b> $9x^2 - 4$ $\quad$ <b>c)</b> $x^4 - x^2$`,
       pasos:[R`<b>a)</b> $(x + 5)^2$`, R`<b>b)</b> $(3x)^2 - 2^2 = (3x + 2)(3x - 2)$`, R`<b>c)</b> $x^2(x^2 - 1) = x^2(x + 1)(x - 1)$`], res:R`a) $(x+5)^2$ &nbsp; b) $(3x+2)(3x-2)$ &nbsp; c) $x^2(x+1)(x-1)$` },
-    { nivel:"Problema", enun:R`Descompón $2x^3 - 12x^2 + 18x$.`,
-      pasos:[R`Factor común $2x$: $2x(x^2 - 6x + 9)$`, R`Cuadrado de una resta: $2x(x - 3)^2$`], res:R`$2x(x - 3)^2$` },
+    { nivel:"Problema", enun:R`Descompón $x^4 - 10x^3 + 25x^2$.`,
+      pasos:[R`Factor común $x^2$: $x^2(x^2 - 10x + 25)$`, R`Cuadrado de una resta: $x^2(x - 5)^2$`], res:R`$x^2(x - 5)^2$` },
     { nivel:"Problema", enun:R`Ampliación. Simplifica: <b>a)</b> $\dfrac{x}{x^2 + 2x}$ $\quad$ <b>b)</b> $\dfrac{2x^2 + 10x}{3x^3 + 15x^2}$ $\quad$ <b>c)</b> $\dfrac{2x^2 - 2x}{2x^3}$`,
       pasos:[R`<b>a)</b> $\dfrac{x}{x(x + 2)} = \dfrac{1}{x + 2}$`, R`<b>b)</b> $\dfrac{2x(x + 5)}{3x^2(x + 5)} = \dfrac{2}{3x}$`, R`<b>c)</b> $\dfrac{2x(x - 1)}{2x^3} = \dfrac{x - 1}{x^2}$`], res:R`a) $\dfrac{1}{x+2}$ &nbsp; b) $\dfrac{2}{3x}$ &nbsp; c) $\dfrac{x-1}{x^2}$` },
     { nivel:"Para pensar", enun:R`Calcula sin calculadora: <b>a)</b> $101^2$ $\quad$ <b>b)</b> $98 \cdot 102$`,
-      pasos:[R`<b>a)</b> $(100 + 1)^2 = 10000 + 200 + 1 = 10201$`, R`<b>b)</b> $(100 - 2)(100 + 2) = 10000 - 4 = 9996$`], res:"a) 10 201 &nbsp; b) 9996" }
+      pasos:[R`<b>a)</b> $(100 + 1)^2 = 10\,000 + 200 + 1 = 10\,201$`, R`<b>b)</b> $(100 - 2)(100 + 2) = 10\,000 - 4 = 9996$`], res:"a) 10 201 &nbsp; b) 9996" }
   ],
   laminas: [
     { portada:true, cuerpo:[{html:R`<p class="gancho">¿Es lo mismo $(3 + 2)^2$ que $3^2 + 2^2$?</p>`}] },

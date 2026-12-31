@@ -25,20 +25,20 @@ TEMA.registrar({
       pasos:[R`<b>a)</b> Resto la primera a la segunda: $x = -1 - (-4) = 3$`, R`$3 + y = -4 \;\Rightarrow\; y = -7$`, R`<b>b)</b> Resto la segunda a la primera: $5y = -10 \;\Rightarrow\; y = -2$`, R`$x + 2 \cdot (-2) = -5 \;\Rightarrow\; x = -1$`],
       res:R`a) $x = 3$, $y = -7$ &nbsp; b) $x = -1$, $y = -2$`,
       clave:"Antes de empezar, mira los coeficientes: si hay dos iguales, restar es lo más corto." },
-    { nivel:"Problema", min:8, enun:R`Representa las dos rectas y di la solución: $\;$ ${S("x + y = 4","x - y = 2")}`,
-      pasos:[R`Despejo la $y$: $y = 4 - x \quad$ e $\quad y = x - 2$`, A.tabla([[R`$x$`,"0","2","4"],[R`$y = 4 - x$`,"4","2","0"],[R`$y = x - 2$`,"−2","0","2"]]), "Se cortan en el punto (3, 1)", A.rectas([{m:-1,n:4,eq:"x + y = 4"},{m:1,n:-2,eq:"x - y = 2"}],{corte:[3,1],lim:5})],
-      res:R`La solución es $x = 3$, $y = 1$.`,
-      clave:String.raw`Las rectas se cortan en $(3, 1)$: $3 + 1 = 4$ y $3 - 1 = 2$.` }
+    { nivel:"Problema", min:8, enun:R`Representa las dos rectas y di la solución: $\;$ ${S("x - y = -1","2x + y = 4")}`,
+      pasos:[R`Despejo la $y$: $y = x + 1 \quad$ e $\quad y = 4 - 2x$`, A.tabla([[R`$x$`,"0","1","2"],[R`$y = x + 1$`,"1","2","3"],[R`$y = 4 - 2x$`,"4","2","0"]]), "Se cortan en el punto (1, 2)", A.rectas([{m:1,n:1,eq:"x - y = -1"},{m:-2,n:4,eq:"2x + y = 4"}],{corte:[1,2],lim:5})],
+      res:R`La solución es $x = 1$, $y = 2$.`,
+      clave:String.raw`Compruebo el punto $(1, 2)$: $1 - 2 = -1$ y $2 \cdot 1 + 2 = 4$.` }
   ],
   casa: [
-    { nivel:"Básico", enun:R`Resuelve por reducción: $\;$ ${S("x + y = 10","x - y = 4")}`, pasos:[R`Sumo: $2x = 14 \;\Rightarrow\; x = 7$`, R`$7 + y = 10 \;\Rightarrow\; y = 3$`], res:R`La solución es $x = 7$, $y = 3$.` },
+    { nivel:"Básico", enun:R`Resuelve por reducción: $\;$ ${S("x + 3y = 10","x - y = 2")}`, pasos:[R`Resto la segunda a la primera y se va la $x$: $4y = 8 \;\Rightarrow\; y = 2$`, R`$x - 2 = 2 \;\Rightarrow\; x = 4$`], res:R`La solución es $x = 4$, $y = 2$.` },
     { nivel:"Básico", enun:R`Resuelve por sustitución: $\;$ ${S("y = 2x","x + y = 9")}`, pasos:[R`Sustituyo: $x + 2x = 9 \;\Rightarrow\; 3x = 9 \;\Rightarrow\; x = 3$`, R`$y = 2 \cdot 3 = 6$`], res:R`La solución es $x = 3$, $y = 6$.` },
     { nivel:"Consolidación", enun:R`Resuelve: $\;$ ${S("6x - 2y = 0","3x - 5y = 12")}`, pasos:[R`Despejo de la primera: $y = 3x$`, R`Sustituyo: $3x - 5 \cdot 3x = 12 \;\Rightarrow\; -12x = 12 \;\Rightarrow\; x = -1$`, R`$y = 3 \cdot (-1) = -3$`], res:R`La solución es $x = -1$, $y = -3$.` },
     { nivel:"Consolidación", enun:R`Resuelve por reducción: $\;$ ${S("3x + 2y = 7","5x - 2y = 1")}`, pasos:[R`Sumo: $8x = 8 \;\Rightarrow\; x = 1$`, R`$3 \cdot 1 + 2y = 7 \;\Rightarrow\; 2y = 4 \;\Rightarrow\; y = 2$`], res:R`La solución es $x = 1$, $y = 2$.` },
     { nivel:"Problema", enun:R`Primero quita los paréntesis y ordena: $\;$ ${S("2(3x + y) + x = 4(x + 1)","6(x - 2) + y = 2(y - 1) + 3")}`,
       pasos:[R`Primera: $6x + 2y + x = 4x + 4 \;\Rightarrow\; 3x + 2y = 4$`, R`Segunda: $6x - 12 + y = 2y - 2 + 3 \;\Rightarrow\; 6x - y = 13$`, R`Despejo: $y = 6x - 13$. Sustituyo: $3x + 2(6x - 13) = 4$`, R`$15x = 30 \;\Rightarrow\; x = 2$`, R`$y = 6 \cdot 2 - 13 = -1$`], res:R`La solución es $x = 2$, $y = -1$.` },
-    { nivel:"Para pensar", enun:R`Intenta resolver y explica qué pasa: $\;$ ${S("x + y = 3","2x + 2y = 8")}`,
-      pasos:[R`Divido la segunda entre 2: $x + y = 4$`, "La suma de los dos números no puede ser 3 y 4 a la vez", "Las dos rectas son paralelas: no se cortan"], res:"El sistema no tiene solución." }
+    { nivel:"Para pensar", enun:R`Intenta resolver y explica qué pasa:<br><b>a)</b> ${S("x + y = 3","2x + 2y = 8")} $\qquad$ <b>b)</b> ${S("x - 2y = 3","3x - 6y = 9")}`,
+      pasos:[R`<b>a)</b> Divido la segunda entre 2: $x + y = 4$. La suma no puede ser 3 y 4 a la vez`, "Las dos rectas son paralelas: no se cortan", R`<b>b)</b> Divido la segunda entre 3: $x - 2y = 3$. Es la primera`, "Las dos rectas son la misma: valen todos sus puntos"], res:"a) No tiene solución.<br>b) Tiene infinitas soluciones." }
   ],
   laminas: [
     { portada:true, cuerpo:[{html:`<p class="gancho">Dos números suman 10 y se diferencian en 4. Con una sola ecuación no basta.</p>`}] },

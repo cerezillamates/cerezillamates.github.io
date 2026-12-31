@@ -16,6 +16,6 @@ m: [
  ["Tengo $x$ años. ¿Cuántos tenía hace 5?", "$x - 5$"],
  ["¿Cuánto vale $x$ después de subir un 10 %?", "$1,10x$"]],
 m: [
- ["Con arroz de 2 €/kg y de 5 €/kg se hacen 30 kg de mezcla a 3 €/kg. ¿Cuántos kilos hay de cada uno?", ["$x + y = 30$", "$2x + 5y = 3$"], 2, ["$2x + 5y = 90$", "20 kg del barato y 10 kg del caro."], "El dinero de toda la mezcla es $30 \\cdot 3 = 90$ €."],
+ ["Con arroz de 2 €/kg y de 6 €/kg se hacen 40 kg de mezcla a 3 €/kg. ¿Cuántos kilos hay de cada uno?", ["$x + y = 40$", "$2x + 6y = 3$"], 2, ["$2x + 6y = 120$", "30 kg del barato y 10 kg del caro."], "El dinero de toda la mezcla es $40 \\cdot 3 = 120$ €."],
  ["Luis y Eva suman 60 años. Hace 10 años, la edad de Luis era el triple que la de Eva. ¿Cuántos tienen?", ["$x + y = 60$", "$x - 10 = 3y$"], 2, ["$x - 10 = 3 \\cdot (y - 10)$", "Luis tiene 40 años y Eva, 20."], "Hace 10 años, Eva también tenía 10 menos."]]}
 ];
