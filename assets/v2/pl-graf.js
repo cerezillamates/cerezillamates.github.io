@@ -370,7 +370,7 @@ function drawSol(svg, s){ const p = Plot(svg, s.xmax, s.ymax, s.step, s); p.poly
   if (!es(1, 0)) (s.ymin || 0) < 0 ? eje(p.X(0) + 5, p.Y(s.ymin) - 4, 'x = 0', 'start') : eje(p.X(0) + (F ? 27 : 20), p.Y(s.ymax) + (F ? 6 : 5), 'x = 0', 'start');
   s.lines.forEach(l => p.text(l[6], l[7], l[5], l[3], l[8]));
   if (s.fline){ const f = s.fline; p.text(f[4], f[5], f[3], 'var(--ink)', f[6]); }
-  p.el('text', {x:p.X(s.R[0]), y:p.Y(s.R[1]), 'font-size':18, 'font-weight':700, 'font-style':'italic', fill:'var(--acc)', 'text-anchor':'middle'}, 'R');
+  if (s.R) p.el('text', {x:p.X(s.R[0]), y:p.Y(s.R[1]), 'font-size':18, 'font-weight':700, 'font-style':'italic', fill:'var(--acc)', 'text-anchor':'middle'}, 'R');
   s.dots.forEach(d => { const an = d[6] || 'start', lx = d[4] != null ? d[4] : d[0] + (an === 'end' ? -8 : 8) / sx, ly = d[5] != null ? d[5] : d[1] - (d[4] != null ? 0 : 4 / sy),
       txt = d[2];
     if (d[3] === 2){ p.el('text', {x:p.X(d[0]), y:p.Y(d[1]) + 5, 'text-anchor':'middle', 'font-size':14, 'font-weight':700, fill:'var(--r2)'}, '✗'); p.text(lx, ly, txt, 'var(--r2)', an); }
