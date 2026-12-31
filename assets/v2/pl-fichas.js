@@ -51,16 +51,18 @@ function sinCabeza(html){
   d.querySelectorAll("p").forEach(p => { if(!p.textContent.trim() && !p.children.length) p.remove(); });
   return d.innerHTML;
 }
+/* PAUPL.dif[n]: en qué se diferencia de los demás de su ficha */
+const DIF = window.PAUPL.dif || {};
 const tarjeta = (e, k) => `<li class="tpau-enu tpau-nb" data-abre="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
-  <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.s)}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p><div class="tpau-enu-b pl">${sinCabeza(e.b)}</div></li>`;
+  <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.s)}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p>${DIF[e.n] ? `<p class="tpau-dif">${esc(DIF[e.n])}</p>` : ""}<div class="tpau-enu-b pl">${sinCabeza(e.b)}</div></li>`;
 const lista = (xs, desde) => `<ol class="tpau-enus" start="${desde + 1}" data-lista="${xs.map(e => e.n).join(" ")}">${xs.map((e, k) => tarjeta(e, desde + k)).join("")}</ol>`;
 /* detrás de cada ficha, los suyos y, si son menos de DETRAS, otros de su tipo que no salgan ya en la página;
    los demás, en «Todos los ejercicios de la PAU» */
 const DETRAS = 12, puestos = new Set();
 document.querySelectorAll(".ppau[data-n]").forEach(d => {
-  /* data-asi: en el orden en que están escritos (el repaso, de menos a más difícil) */
+  /* data-asi: solo esos y en el orden en que están escritos, de menos a más difícil */
   const t = +d.dataset.tipo, ns = numeros(d.dataset.n).map(n => POR.get(n)).filter(Boolean), xs = d.hasAttribute("data-asi") ? ns : orden(ns);
-  const mios = t ? orden(EX.filter(e => !e.arch && !xs.includes(e) && e.T.includes(t) && !puestos.has(e.n))) : [];
+  const mios = t && !d.hasAttribute("data-asi") ? orden(EX.filter(e => !e.arch && !xs.includes(e) && e.T.includes(t) && !puestos.has(e.n))) : [];
   const otros = mios.slice(0, Math.max(0, DETRAS - xs.length)); otros.forEach(e => puestos.add(e.n));
   d.innerHTML = lista(xs.concat(otros), 0) + (t && EX.filter(e => e.T.includes(t)).length > xs.length + otros.length ? `<p class="pl-todos"><a href="selectividad.html#t${t}">Todos los de este tipo</a></p>` : "");
 });

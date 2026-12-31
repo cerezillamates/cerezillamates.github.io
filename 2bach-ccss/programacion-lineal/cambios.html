@@ -21,7 +21,7 @@
 <meta property="og:description" content="Cambios en el problema. Si cambian los precios, la región es la misma. Si cambia una restricción, cambia la región.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261231k2">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612310755">
 <link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225c8">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
@@ -31,8 +31,8 @@
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
 <script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261231r1" defer></script>
-<script src="pau/datos.js?v=20261231k2" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=20261231r1" defer></script>
+<script src="pau/datos.js?v=202612310755" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=202612310755" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
 <link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b4">
 </head>
@@ -63,17 +63,17 @@
 <div class="tarjeta-tipo c0" id="t13"><span id="ej-t13"></span><span id="metodo"></span>
   <h3>Añadir, quitar o cambiar una restricción</h3>
   <div class="dos-col"><div><div class="recuadro metodo"><ol><li><b>Añadir:</b> represento la recta nueva sobre R y me quedo con la parte que la cumple. Calculo los vértices nuevos y F en ellos.</li><li><b>Quitar:</b> la región crece, y puede quedar no acotada. Si no cambia, esa restricción sobraba.</li><li><b>Cambiar un número:</b> la recta se mueve paralela.</li></ol></div><p><b>Pañuelos y corbatas, con $x\le 20$.</b> Vértices: $A(14,0)$, $D(20,0)$, $E\left(20,\ \frac{20}{3}\right)$ y $C(6,16)$.</p><div class="formula">$$ \begin{array}{l}F(A)=56\\ F(D)=4\cdot 20+6\cdot 0=80\\ F(E)=4\cdot 20+6\cdot\frac{20}{3}=120\\ F(C)=120\end{array} $$</div><p>El beneficio máximo sigue siendo de 120 €, ahora en el segmento CE.</p></div><div><div class="pl"><svg class="plot" data-plj='{"xmax": 35, "ymax": 35, "step": 5, "poly": [[14, 0], [20, 0], [20, 6.666666666666667], [6, 16]], "lines": [[2, 3, 60, "var(--r1)", 0, "r₁: 2x + 3y = 60", 21.2, 9.6, "start", 10.5, 13, -1], [2, 1, 28, "var(--r2)", 0, "r₂: 2x + y = 28", 1.8, 25.8, "start", 9.5, 9, 1], [1, 0, 20, "var(--vio)", 0, "x = 20", 20.6, 30, "start", 20, 24, -1]], "R": [15.5, 4], "dots": [[14, 0, "A", 0], [20, 0, "D", 0], [20, 6.666666666666667, "E", 0], [6, 16, "C", 0]]}' viewBox="0 0 400 330" role="img" aria-label="La región con la restricción x ≤ 20"></svg></div><p><b>¿Sobra alguna?</b> Sobra la que no forma ningún lado de R: su recta no toca la región o solo la toca en un vértice.</p></div></div>
-  <div class="ppau" data-n="9 31 147 318" data-tipo="13"></div>
+  <div class="ppau" data-n="349 216 269 318 331 327 317" data-tipo="13" data-asi></div>
 </div>
 <div class="tarjeta-tipo c1" id="t15"><span id="ej-t15"></span>
   <h3>Cambia un precio, un porcentaje o el objetivo</h3>
   <div class="dos-col"><div><div class="recuadro metodo"><ol><li>Escribo la función objetivo nueva.</li><li>Los vértices son los mismos: calculo en ellos la F nueva.</li><li>Comparo con lo de antes y respondo.</li></ol></div></div><div><div class="recuadro "><span class="tit">Pañuelos y corbatas: el pañuelo, a 5 €</span><div class="formula">$$ F(x,y)=5x+6y $$</div><div class="formula">$$ \begin{array}{l}F(A)=5\cdot 14+6\cdot 0=70\\ F(B)=5\cdot 30+6\cdot 0=150\\ F(C)=5\cdot 6+6\cdot 16=126\end{array} $$</div><p>El beneficio máximo es de 150 € y se alcanza confeccionando 30 pañuelos y ninguna corbata.</p></div></div></div>
-  <div class="ppau" data-n="7 39" data-tipo="15"></div>
+  <div class="ppau" data-n="265 319 11 13 12 39 121 324 124" data-tipo="15" data-asi></div>
 </div>
 <div class="tarjeta-tipo c2" id="t12"><span id="ej-t12"></span>
   <h3>F tiene una letra</h3>
 <div class="desliza"><table class="tabla"><thead><tr><th>Si…</th><th>Hago…</th></tr></thead><tbody><tr><td>me dan el valor óptimo</td><td>Calculo F en cada vértice con la letra, veo en cuál se alcanza el óptimo, igualo y despejo.</td></tr><tr><td>quieren infinitas soluciones</td><td>F tiene que ser paralela a un lado (coeficientes proporcionales) y el óptimo tiene que estar en ese lado.</td></tr><tr><td>no sé un precio, pero sí la relación</td><td>Si B cuesta el triple que A: $F=px+3py=p\,(x+3y)$, con $p>0$. Optimizo $x+3y$.</td></tr></tbody></table></div>  <div class="dos-col"><div><p><b>Infinitas soluciones.</b> $F(x,y)=ax+6y$, paralela al lado $2x+3y=60$:</p><div class="formula">$$ \frac{a}{2}=\frac{6}{3}\ \iff\ a=4 $$</div></div><div><p>Compruebo que el máximo está en ese lado, el BC:</p><div class="formula">$$ \begin{array}{l}F(A)=4\cdot 14+6\cdot 0=56\\ F(B)=4\cdot 30+6\cdot 0=120\\ F(C)=4\cdot 6+6\cdot 16=120\end{array} $$</div></div></div>
-  <div class="ppau" data-n="99 102 277" data-tipo="12"></div>
+  <div class="ppau" data-n="99 277 102" data-tipo="12" data-asi></div>
 </div>
 </section>
 <nav class="siguiente" aria-label="Apartados"><a href="recursos.html"><small>Anterior</small><b>C2. Recursos y soluciones propuestas</b></a><a class="sig" href="nivel.html"><small>Siguiente</small><b>C4. Valor medio y líneas de nivel</b></a></nav>

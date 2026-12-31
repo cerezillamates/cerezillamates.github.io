@@ -21,7 +21,7 @@
 <meta property="og:description" content="Puntos de la región factible y valores de la función objetivo.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261231k2">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612310755">
 <link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225c8">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
@@ -31,8 +31,8 @@
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
 <script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261231r1" defer></script>
-<script src="pau/datos.js?v=20261231k2" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=20261231r1" defer></script>
+<script src="pau/datos.js?v=202612310755" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=202612310755" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
 <link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b4">
 </head>
@@ -62,17 +62,17 @@
 <div class="tarjeta-tipo c0" id="t7"><span id="ej-t7"></span><span id="metodo"></span>
   <h3>¿Un punto pertenece a la región?</h3>
   <div class="dos-col"><div><p>Lo preguntan así: ¿es posible fabricar 10 pañuelos y 10 corbatas?</p><div class="recuadro metodo"><ol><li>Sustituyo el punto en <b>todas</b> las restricciones.</li><li>Si las cumple todas, pertenece a la región: es posible.</li><li>Si falla una, no pertenece: digo cuál.</li></ol></div></div><div><div class="recuadro "><span class="tit">Pañuelos y corbatas: (10, 10) y (5, 5)</span><div class="formula">$$ \begin{array}{l}2\cdot 10+3\cdot 10=50\le 60\ \checkmark\\ 2\cdot 10+10=30\ge 28\ \checkmark\\ 10\ge 0\ \checkmark\end{array} $$</div><p>Es posible confeccionar 10 pañuelos y 10 corbatas.</p><div class="formula">$$ \begin{array}{l}2\cdot 5+3\cdot 5=25\le 60\ \checkmark\\ 2\cdot 5+5=15\ge 28\ \text{✗}\end{array} $$</div><p>No es posible confeccionar 5 y 5: no se cumple el compromiso.</p></div></div></div>
-  <div class="ppau" data-n="5 98 8 18 39 115 119" data-tipo="7"></div>
+  <div class="ppau" data-n="87 5 90 91 83 122 217" data-tipo="7" data-asi></div>
 </div>
 <div class="tarjeta-tipo c1" id="t8"><span id="ej-t8"></span>
   <h3>Puntos con una x (o una y) dada</h3>
   <div class="dos-col"><div><p>Lo preguntan así: si se confeccionan 12 pañuelos, ¿cuántas corbatas se pueden confeccionar?</p><div class="recuadro metodo"><ol><li>Sustituyo el valor en todas las restricciones.</li><li>Despejo la otra incógnita en cada una.</li><li>Me quedo con lo común a todas. Si se cuenta, solo los enteros.</li></ol></div></div><div><div class="recuadro "><span class="tit">Pañuelos y corbatas: $x=12$</span><div class="formula">$$ \begin{array}{l}2\cdot 12+3y\le 60\ \iff\ 3y\le 36\ \iff\ y\le 12\\ 2\cdot 12+y\ge 28\ \iff\ y\ge 4\end{array} $$</div><div class="formula">$$ 4\le y\le 12 $$</div><p>Con 12 pañuelos se pueden confeccionar entre 4 y 12 corbatas.</p></div></div></div>
-  <div class="ppau" data-n="3 115" data-tipo="8"></div>
+  <div class="ppau" data-n="3 115" data-tipo="8" data-asi></div>
 </div>
 <div class="tarjeta-tipo c2" id="t9"><span id="ej-t9"></span>
   <h3>¿Puede F tomar un valor?</h3>
   <div class="dos-col"><div><p>Lo preguntan así: ¿se puede obtener un beneficio de 130 €?</p><div class="recuadro metodo"><ol><li>Calculo el mínimo y el máximo de F.</li><li>En una región acotada, F toma todos los valores entre el mínimo y el máximo, y ninguno fuera.</li><li>Si el valor está entre los dos, doy un punto de la región donde F lo toma. Si $x$ e $y$ tienen que ser enteras, el punto también.</li></ol></div><p>Si la región no es acotada, antes hay que ver si existen el máximo y el mínimo.</p></div><div><div class="recuadro "><span class="tit">Pañuelos y corbatas: ¿130 €? ¿100 €?</span><div class="formula">$$ 56\le F(x,y)\le 120 $$</div><p>130 € no es posible, porque el beneficio máximo es de 120 €.</p><p>100 € sí: $(10,10)$ pertenece a la región y</p><div class="formula">$$ F(10,10)=4\cdot 10+6\cdot 10=100 $$</div></div></div></div>
-  <div class="ppau" data-n="65 98" data-tipo="9"></div>
+  <div class="ppau" data-n="75 95 71 98" data-tipo="9" data-asi></div>
 </div>
 </section>
 <nav class="siguiente" aria-label="Apartados"><a href="enteras.html"><small>Anterior</small><b>B4. Soluciones enteras</b></a><a class="sig" href="recursos.html"><small>Siguiente</small><b>C2. Recursos y soluciones propuestas</b></a></nav>

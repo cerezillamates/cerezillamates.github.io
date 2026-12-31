@@ -21,7 +21,7 @@
 <meta property="og:description" content="El óptimo en una región acotada. Si la región factible es acotada, el máximo y el mínimo existen y se alcanzan en los vértices.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<link rel="stylesheet" href="../../assets/v2/estilo.css?v=20261231k2">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612310755">
 <link rel="stylesheet" href="../../assets/v2/pl.css?v=20261225c8">
 <script src="../../assets/v2/profe.js?v=20261207a"></script>
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
@@ -31,8 +31,8 @@
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
 <script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20261231r1" defer></script>
-<script src="pau/datos.js?v=20261231k2" defer></script>
-<script src="../../assets/v2/pl-fichas.js?v=20261231r1" defer></script>
+<script src="pau/datos.js?v=202612310755" defer></script>
+<script src="../../assets/v2/pl-fichas.js?v=202612310755" defer></script>
 <script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
 <link rel="stylesheet" href="../../assets/v2/marco.css?v=20261226b4">
 </head>
@@ -63,12 +63,12 @@
 <div class="tarjeta-tipo c0" id="ficha-teorema"><span id="metodo"></span><span id="tarjeta-pasos"></span>
   <h3>Teorema fundamental de la programación lineal</h3>
 <div class="recuadro def"><span class="tit">Teorema</span><p>Si la región factible es <b>acotada</b> y no es vacía, la función objetivo alcanza su máximo y su mínimo en al menos uno de los vértices.</p><p>Si lo alcanza en dos vértices, lo alcanza en todos los puntos del segmento que los une.</p></div><p>Los puntos donde F vale lo mismo forman una recta, $F(x,y)=k$. Al cambiar $k$, la recta se mueve paralela: el último punto de la región que toca es un vértice. Muévela:</p><div class="pl"><div class="tryit"><div class="ctl"><div class="row">$F(x,y)=$ <input type="number" id="fa" value="4" step="1" aria-label="coeficiente de x"> $x\ +$ <input type="number" id="fb" value="6" step="1" aria-label="coeficiente de y"> $y$</div><div class="desliza"><table class="t" id="ftab"></table></div><div class="verdict" id="fv"></div><div class="row"><label for="k4">Recta $F=k$:</label><input type="range" id="k4" min="0" max="200" step="2" value="90"><span class="out" id="k4o"></span></div></div><svg class="plot" id="plot4" viewBox="0 0 400 330" role="img" aria-label="Rectas de nivel"></svg></div></div>
-  <div class="ppau" data-n="28"></div>
+  <div class="ppau" data-n="84 268 270" data-asi></div>
 </div>
 <div class="tarjeta-tipo c1" id="ficha-tabla"><span id="ej-panuelos"></span><span id="ej-pasteleria"></span>
   <h3>El valor de F en los vértices</h3>
   <div class="dos-col"><div><p>En los pañuelos y las corbatas, $F(x,y)=4x+6y$:</p><div class="desliza"><table class="tabla"><thead><tr><th>Vértice</th><th>Valor de $F(x,y)$</th></tr></thead><tbody><tr><td>$A(14,0)$</td><td>$F(A)=4\cdot 14+6\cdot 0=56$ &nbsp;<b>mínimo</b></td></tr><tr><td>$B(30,0)$</td><td>$F(B)=4\cdot 30+6\cdot 0=120$ &nbsp;<b>máximo</b></td></tr><tr><td>$C(6,16)$</td><td>$F(C)=4\cdot 6+6\cdot 16=120$ &nbsp;<b>máximo</b></td></tr></tbody></table></div><p>El beneficio máximo es de 120 € y se alcanza en todos los puntos del segmento BC; por ejemplo, confeccionando 6 pañuelos y 16 corbatas a la semana.</p></div><div><div class="pl"><svg class="plot" data-pl="38" viewBox="0 0 400 330" role="img" aria-label="Región factible"></svg></div></div></div>
-  <div class="ppau" data-n="1 4 62 5 46 60 69 17 107 119 286 356" data-tipo="1"></div>
+  <div class="ppau" data-n="66 78 92 93 50 111 76 68" data-tipo="1" data-asi></div>
 </div>
 </section>
 <nav class="siguiente" aria-label="Apartados"><a href="vertices.html"><small>Anterior</small><b>A3. Los vértices</b></a><a class="sig" href="no-acotada.html"><small>Siguiente</small><b>B2. Región no acotada</b></a></nav>
