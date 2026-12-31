@@ -768,7 +768,7 @@ function monta(){
     window.addEventListener("resize", () => { if(piz) ajustaSol(); });
     /* la solución, entera: la mitad de la pantalla para ella y la otra mitad para seguir escribiendo */
     function solucion(ver){
-      const s = $(".piz-sol", caja), b = $('[data-acc="ver"]', caja); if(!s) return;
+      const s = $(".piz-sol", caja), b = $('[data-acc="ver"]', caja); if(!s) return; if(ver && window.TIEMPO) TIEMPO.para();
       s.hidden = !ver; $(".piz-zona", caja).classList.toggle("con-sol", ver); if(b) b.textContent = ver ? "Quitar la solución" : "Ver la solución";
       if(!ver){ s.classList.remove("grande"); $('[data-acc="solgrande"]', caja).textContent = "Pantalla completa"; }
       ajustaSol(); if(lienzo) lienzo.ajusta();
@@ -824,6 +824,7 @@ function monta(){
           </div>
         </div>`;
       if(art){ $(".piz-enun", caja).appendChild(art); art.hidden = false; }
+      if(window.TIEMPO) $(".piz-tira .tpau-cab", caja).append(TIEMPO.boton(TIEMPO.pau(art ? (art.querySelector(".enunciado") || art).innerHTML : enunciado(e), e.c)));
       compone(caja); marcado(); flotante(caja);
       if(lienzo) lienzo.para();
       const nuevo = !TRAZOS.has(k); if(nuevo) TRAZOS.set(k, []);
@@ -1130,7 +1131,7 @@ function monta(){
         const soloNum = t.length < 90 && !/\$|funci|dad[ao]|sea /i.test(t) && (/calificaci|\bpuntos?\b/i.test(t) || /^(?:ejercicio|bloque|parte|pregunta|problema|cuesti[oó]n|opci[oó]n)\b[\s\w.ºª-]*$/i.test(t) || /^[A-D]?\.?\d+\.?$/.test(t));
         return soloNum ? "" : m; });
       const enu = (e, k, attr, info) => `<li data-n="${e.n}" class="tpau-enu tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr} tabindex="0" role="button" title="Abrir en la pizarra${info ? " · " + info : ""}">
-          <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${titulo(e)}${e.gr ? ` <span class="tpau-gr">Gráfica</span>` : ""}${marcaLista(e)}</p>
+          <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${titulo(e)}${e.gr ? ` <span class="tpau-gr">Gráfica</span>` : ""}${marcaLista(e)}${window.TIEMPO ? " " + TIEMPO.pon(TIEMPO.pau(enunciado(e), e.c)) : ""}</p>
           <div class="tpau-enu-b">${sinCab(enunciado(e))}</div></li>`;
       { const dentro = extras.filter(e => !lista.includes(e) && !tiempoL.includes(e)); extras.splice(0, extras.length, ...dentro); }
       zona.innerHTML = `

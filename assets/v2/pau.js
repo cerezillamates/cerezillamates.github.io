@@ -106,7 +106,7 @@ function arranca(){
   $("#pp-mas").onclick = () => { PMIN += 5; PREST += 300; pintaCrono(); };
   $("#pp-menos").onclick = () => { if(PMIN > 5){ PMIN -= 5; PREST -= 300; pintaCrono(); } };
   function proyecta(n, lista){
-    const e = POR.get(n); if(!e) return; PCUR = n; if(lista) PLISTA = lista;
+    const e = POR.get(n); if(!e) return; if(n !== PCUR && window.TIEMPO){ para(); PMIN = TIEMPO.pau(e.b, e.c); PREST = PMIN*60; pintaCrono(); } PCUR = n; if(lista) PLISTA = lista;
     if(P.hidden) PFOCO = document.activeElement;
     $("#pp-n").textContent = `nº ${e.n} [${codigo(e)}]`; $("#pp-s").textContent = titulo(e);
     $("#pp-b").innerHTML = `${e.ne ? `<p class="recuadro aviso pau-ne">No entra en la PAU de Andalucía: funciones trigonométricas.</p>` : ""}<div class="pau-enun">${e.b}</div>${e.sol ? `<article class="hojaex" id="pp-hoja" hidden>${e.sol}</article>` : ""}`;

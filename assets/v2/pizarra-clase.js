@@ -7,6 +7,7 @@
      sol       los pasos ya escritos en HTML (con .paso.oculto): salen uno a uno, a mano, al lado de lo que se escribe
      graf      n => HTML de la gráfica cuando se han visto n pasos (opcional; con n = 0, la del enunciado o "")
      entera    la solución sale entera al pedirla, sin paso a paso (Bachillerato)
+     min       tiempo máximo en minutos: sale el reloj de tiempo.js (opcional)
      corregir  si se da, aparece el botón «Corregir», que cierra y va a la solución
    ========================================================================== */
 (function(){
@@ -30,7 +31,7 @@ function crear(){
   caja = document.createElement("div"); caja.className = "pzc"; caja.hidden = true;
   caja.setAttribute("role","dialog"); caja.setAttribute("aria-label","Pizarra");
   caja.innerHTML = `<header class="pzc-cab"><div class="pzc-lin"><button class="pzc-x" data-a="cerrar" aria-label="Cerrar la pizarra" title="Cerrar (Esc)">${ic("x")}</button><span class="pzc-tit"></span>
-      <span class="sp"></span><button data-a="menor" aria-label="Enunciado más pequeño" title="Enunciado más pequeño">A−</button><button data-a="mayor" aria-label="Enunciado más grande" title="Enunciado más grande">A+</button></div>
+      <span class="sp"></span><span class="pzc-tpo"></span><button data-a="menor" aria-label="Enunciado más pequeño" title="Enunciado más pequeño">A−</button><button data-a="mayor" aria-label="Enunciado más grande" title="Enunciado más grande">A+</button></div>
       <div class="pzc-enun"></div></header>
     <div class="pzc-medio"><div class="pzc-zona"><canvas></canvas></div><div class="pzc-sol" hidden><div class="pzc-her"><button data-a="amplia">Pantalla completa</button><button class="solo-profe" data-a="imprime">Imprimir</button><button data-a="tapa">Quitar</button></div><div class="pzc-graf"></div><div class="pzc-res" aria-live="polite"></div></div></div>
     <div class="pzc-bot">
@@ -47,7 +48,7 @@ function crear(){
   document.body.appendChild(caja);
   cv = $("canvas"); cx = cv.getContext("2d");
   caja.addEventListener("click", ev=>{
-    const b = ev.target.closest("button"); if(!b) return;
+    const b = ev.target.closest("button"); if(!b || b.matches(".t-reloj")) return;
     if(b.dataset.c !== undefined){ color = +b.dataset.c; goma = false; }
     else if(b.dataset.w !== undefined){ grosor = +b.dataset.w; goma = false; }
     else ({cerrar, ant:()=>o.ant && o.ant(), sig:()=>o.sig && o.sig(), full:()=>(TEMA.pantallaCompleta || entera)(), goma:()=>{ goma = !goma; }, deshacer, limpiar, paso, tapa, ver:muestra, amplia, imprime,
@@ -135,7 +136,7 @@ function paso(){
   p.classList.remove("oculto"); p.classList.add("nuevo","actual"); if(o.graf) grafica(caja.querySelectorAll(".pzc-sol .paso:not(.oculto)").length);
   p.scrollIntoView({block:"nearest"}); const d = tablaAMedias(); if(d) llena(d);
 }
-function muestra(){ $(".pzc-sol").hidden = false; caja.classList.add("con-sol"); letraSol(); medir(); }
+function muestra(){ if(window.TIEMPO) TIEMPO.para(); $(".pzc-sol").hidden = false; caja.classList.add("con-sol"); letraSol(); medir(); }
 /* la solución: a la derecha para consultarla, a toda la pantalla o quitada; al volver a sacarla sigue por donde iba */
 function tapa(){ $(".pzc-sol").hidden = true; caja.classList.remove("con-sol","toda"); medir(); }
 function amplia(){ caja.classList.toggle("toda"); letraSol(); medir(); }
@@ -189,6 +190,7 @@ P.cerrar = cerrar;
 P.abrir = function(op){
   if(!caja) crear();
   o = op; trazos = lee("piz:"+location.pathname+":"+o.id, []); rehacer = [];
+  if(window.TIEMPO){ TIEMPO.para(); $(".pzc-tpo").innerHTML = ""; if(o.min) $(".pzc-tpo").append(TIEMPO.boton(o.min)); }
   $(".pzc-tit").textContent = o.tit || ""; $(".pzc-enun").innerHTML = o.enun; $(".pzc-res").innerHTML = o.sol || ""; $(".pzc-sol").hidden = true; caja.classList.remove("con-sol","toda"); $(".pzc-res").scrollTop = 0;
   caja.style.setProperty("--letra", letra);
   if(window.ATRAS) ATRAS.capa(quita);

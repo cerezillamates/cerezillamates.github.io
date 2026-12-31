@@ -59,6 +59,7 @@ const esta = (e, a, s) => (e.a == a && (s == null || e.s === s)) || (e.x || []).
 /* cada apartado del enunciado empieza en su línea */
 const aparte = b => b.replace(/([.:;?\])]) (?=(?:[a-d]|[A-D]|[ab]\.\d|[AB]\.?\d|[1-3]\.[a-d])\) |[A-D]\. (?:\[|¿|Calcul|Halla)|Tarea \d|• )/g, "$1</p><p>");
 const enunciado = e => e.img ? `<img class="pp-img" src="${esc(e.img)}" alt="Enunciado de ${esc(nombreEx(e))}" loading="lazy">` : conTex(aparte(e.b));
+const tiempo = e => window.TIEMPO ? TIEMPO.pau(aparte(e.b || ""), e.c) : 0;
 const solucion = e => e.sol ? conTex(e.sol) : `<div class="pp-res">${conTex(e.res || "")}</div>` + (e.u ? `<p class="pp-u">Resuelto paso a paso por Juan Antonio Martínez en <a href="${esc(e.u)}" target="_blank" rel="noopener">ebaumatematicas.com</a></p>` : e.nota ? `<p class="pp-u">${esc(e.nota)}</p>` : "");
 
 /* Detrás de cada ficha: los enunciados de su tipo. Primero los de clase, después los resueltos, Andalucía y el resto por año.
@@ -72,7 +73,7 @@ function tipos(){
     const corte = Math.max(DETRAS, todos.filter(enClase).length);
     const ex = todos.filter((e, i) => i < corte || e.dist);   // dist: aporta algo distinto y sale siempre
     div.innerHTML = !ex.length ? "" : `<div class="tpau tpau-en-sub"><ol class="tpau-enus">${ex.map((e, k) => `<li class="tpau-enu tpau-nb" id="ej-${e.n}" data-n="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
-      <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.c)} · ${esc(e.cv)}${e.pon ? "" : " " + e.y}</p>
+      <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.c)} · ${esc(e.cv)}${e.pon ? "" : " " + e.y}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p>
       <div class="tpau-enu-b">${enunciado(e)}</div></li>`).join("")}</ol>${ex.length < todos.length ? `<p class="pp-mas"><a href="selectividad.html?a=${a}&amp;s=${encodeURIComponent(s)}">Todos los de este tipo</a></p>` : ""}</div>`;
   });
 }
@@ -81,7 +82,7 @@ function tipos(){
 function abre(n, lista){
   const e = P().ex.find(x => x.n === n); if(!e || !window.TEMA || !TEMA.pizarra) return;
   const k = lista.indexOf(n), va = d => lista[k + d] && k >= 0 ? () => abre(lista[k + d], lista) : null;
-  TEMA.pizarra.abrir({id: "ej-" + n, tit: nombreEx(e), enun: enunciado(e), sol: `<div class="paso oculto">${solucion(e)}</div>`, entera: true, ant: va(-1), sig: va(1)});
+  TEMA.pizarra.abrir({id: "ej-" + n, tit: nombreEx(e), min: tiempo(e), enun: enunciado(e), sol: `<div class="paso oculto">${solucion(e)}</div>`, entera: true, ant: va(-1), sig: va(1)});
 }
 function pizarra(){
   const pulsa = ev => { const li = ev.target.closest(".tpau-enu[data-n]"); if(!li || ev.target.closest("a") || String(getSelection())) return;
