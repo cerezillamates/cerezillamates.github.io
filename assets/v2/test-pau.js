@@ -244,8 +244,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=20261231k2")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=20261226b1").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=202612310741")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=202612310741").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -1023,9 +1023,13 @@ function monta(){
     const cubiertos = new Set(base.concat(fijosCl).filter(e => e.cl !== -1).flatMap(rasgos)), terminarCl = [];
     terminar.forEach(e => { const nuevos = rasgos(e).filter(k => !cubiertos.has(k)); if(nuevos.length){ terminarCl.push(e); nuevos.forEach(k => cubiertos.add(k)); } });
     const tipos = base.filter(e => e.cl !== -1).concat(fijosCl.filter(e => e.cl !== -1)).sort((x, y) => (x._prio ?? 3) - (y._prio ?? 3)).concat(terminarCl).concat(dificiles).concat(posibles);
+    /* lista elegida a mano (pau/clase.js, «dif»): solo esos ejercicios, en ese orden y con lo que cada uno tiene de distinto; los demás, en selectividad.html */
+    const DIF = !window.PAU_GENERANDO && ((CL.dif || {})[pagina] || {})[a + "|" + (s0 || "")], difDe = new Map();
+    if(DIF){ const xs = DIF.map(([n, q]) => { const e = t.ex.find(x => x.n === n) || Object.assign({}, (P.ex || []).find(x => x.n === n), {_t: t}); difDe.set(e, q); e._prio = e._prio ?? 2; return e; }).filter(e => e.b);
+      tipos.splice(0, tipos.length, ...xs, ...posibles); ya.splice(0); }
     (window.PAU_ELEGIDOS = window.PAU_ELEGIDOS || {})[a + "|" + (s0 || "")] = tipos.filter(e => typeof e.n === "number").map(e => e.n);
     /* ejemplos de la PAU que no hacen falta en clase (los que no son de la PAU no se muestran) */
-    const extras = fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
+    const extras = DIF ? [] : fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
     /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
     const delEjemplo = new Set(fijos.map(e => e.n).concat(pseudo.map(e => e.n)));
     const run = corredor(zona, portadaSub);
@@ -1068,7 +1072,7 @@ function monta(){
          todo lo que se puede preguntar aquí (ver rasgo). Un mismo ejercicio puede cubrir varias cosas a la vez.
          Los demás se hacen igual que alguno de la tarjeta y quedan en la página única de selectividad.
          Siempre se queda el de explicar. A igualdad: resuelto, bien copiado, Andalucía 2026, Andalucía, el más reciente. */
-      if(!(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
+      if(!DIF && !(portadaSub.hechos = portadaSub.hechos || new Set()).has(a + "|" + s0)){ portadaSub.hechos.add(a + "|" + s0);
         const fijo = e => e._prio === 0;
         /* lo que hay que haber visto: cada tipo de función, cada pregunta propia de esta página, el contexto, lo que pide el dato,
            descartar soluciones, pedir la gráfica, cada trampa (Repaso para el 10), un ejercicio de Andalucía
@@ -1131,7 +1135,8 @@ function monta(){
         const soloNum = t.length < 90 && !/\$|funci|dad[ao]|sea /i.test(t) && (/calificaci|\bpuntos?\b/i.test(t) || /^(?:ejercicio|bloque|parte|pregunta|problema|cuesti[oó]n|opci[oó]n)\b[\s\w.ºª-]*$/i.test(t) || /^[A-D]?\.?\d+\.?$/.test(t));
         return soloNum ? "" : m; });
       const enu = (e, k, attr, info) => `<li data-n="${e.n}" class="tpau-enu tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr} tabindex="0" role="button" title="Abrir en la pizarra${info ? " · " + info : ""}">
-          <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${titulo(e)}${e.gr ? ` <span class="tpau-gr">Gráfica</span>` : ""}${marcaLista(e)}${window.TIEMPO ? " " + TIEMPO.pon(TIEMPO.pau(enunciado(e), e.c)) : ""}</p>
+          <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${titulo(e)}${e.gr ? ` <span class="tpau-gr">Gráfica</span>` : ""}${marcaLista(e)}${window.TIEMPO ? " " + TIEMPO.pon(TIEMPO.pau(enunciado(e), e.c)) : ""}</p>${difDe.has(e) && !e.posible ? `
+          <p class="tpau-dif">${difDe.get(e)}</p>` : ""}
           <div class="tpau-enu-b">${sinCab(enunciado(e))}</div></li>`;
       { const dentro = extras.filter(e => !lista.includes(e) && !tiempoL.includes(e)); extras.splice(0, extras.length, ...dentro); }
       zona.innerHTML = `
