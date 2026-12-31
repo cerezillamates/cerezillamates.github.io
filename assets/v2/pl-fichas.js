@@ -12,7 +12,7 @@
 (function(){
 "use strict";
 if(!window.PAUPL) return;
-const {tipos:TIP, ex:EX, sol:SOL} = window.PAUPL, POR = new Map(EX.map(e => [e.n, e]));
+const {tipos:TIP, ex:EX, sol:SOL} = window.PAUPL, POR = new Map(EX.concat(window.PAUPL.propios || []).map(e => [e.n, e]));   // propios: no son de la PAU y no salen en la tabla de exámenes
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const numeros = s => (s || "").split(/\s+/).filter(Boolean).map(Number);
 
@@ -23,7 +23,8 @@ function grafica(plot){
   window.PLdrawSol(svg, plot); return svg.outerHTML;
 }
 const tiempo = e => window.TIEMPO ? TIEMPO.pau(e.b, e.c) : 0;
-const solucion = n => `<div class="pl pl-piz paso oculto">${SOL[n].map(s => `<section class="solstep"><h4>${esc(s.t)}</h4>${s.h}${s.plot && window.PLdrawSol ? grafica(s.plot) : ""}</section>`).join("")}</div>`;
+const compon = h => { if(!h.includes("$") || !window.Mates) return h; const d = document.createElement("div"); d.innerHTML = h; Mates.formulas(d); return d.innerHTML; };
+const solucion = n => compon(`<div class="pl pl-piz paso oculto">${SOL[n].map(s => `<section class="solstep"><h4>${esc(s.t)}</h4>${s.h}${s.plot && window.PLdrawSol ? grafica(s.plot) : ""}</section>`).join("")}</div>`);
 /* enunciado: con $…$ hay que componer las fórmulas */
 function enunciado(e){
   const d = document.createElement("div"); d.className = "pl pl-enun";
