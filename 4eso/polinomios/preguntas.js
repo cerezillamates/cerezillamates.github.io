@@ -1,11 +1,11 @@
 /* Batería de 20 para el examen */
 (function(){
 var B = K.bat, R = String.raw, A = window.ALG;
-B(1,"$(2x - 5)^2$ es…",[R`$$4x^2 - 2 \cdot 2x \cdot 5 + 25 = 4x^2 - 20x + 25$$`],"Identidades",["$4x^2 - 20x + 25$","$4x^2 - 25$","$4x^2 - 10x + 25$"],"","El doble del primero por el segundo.");
+B(1,"$(3x - 4)^2$ es…",[R`$$9x^2 - 2 \cdot 3x \cdot 4 + 16 = 9x^2 - 24x + 16$$`],"Identidades",["$9x^2 - 24x + 16$","$9x^2 - 16$","$9x^2 - 12x + 16$"],"","El doble del primero por el segundo.");
 B(1,"$(x + 3)(x - 1) - x^2$ es…",["$$x^2 + 2x - 3 - x^2 = 2x - 3$$"],"Operar",["$2x - 3$","$4x - 3$","$2x + 3$"],"","Todos por todos y resta $x^2$.");
 B(1,R`¿Qué número se pone a la izquierda en Ruffini para dividir entre $x + 4$?`,["El que anula al divisor: $-4$."],"Ruffini",-4,"","¿Con qué valor da 0 el divisor?");
 B(1,R`¿Cuál es el resto de $(x^3 - 2x^2 + 5) : (x - 2)$?`,["$$P(2) = 8 - 8 + 5 = 5$$"],"Teorema del resto",5,"","Calcula $P(2)$.");
-B(1,R`El cociente de $(x^3 - 7x + 6) : (x - 1)$ es…`,[A.ruffini([1,0,-7,6],1), "$$C(x) = x^2 + x - 6$$"],"Ruffini",["$x^2 + x - 6$","$x^2 - 6x$","$x^2 - x - 6$"],"","Falta la $x^2$: pon un 0.");
+B(1,R`El cociente de $(x^3 + 2x^2 - 5) : (x + 3)$ es…`,[A.ruffini([1,2,0,-5],-3), "$$C(x) = x^2 - x + 3$$"],"Ruffini",["$x^2 - x + 3$","$x^2 + 5x + 15$","$x - 1$"],"","Falta la $x$: pon un 0.");
 B(1,R`Halla $k$ para que $x^2 + kx - 12$ sea divisible entre $x - 3$.`,["$$9 + 3k - 12 = 0$$$$3k = 3$$$$k = 1$$"],"Parámetro",1,"","$P(3) = 0$");
 B(1,R`¿Cuál es el grado del cociente de dividir un polinomio de grado 5 entre uno de grado 2?`,["$$5 - 2 = 3$$"],"División",3,"","Los grados se restan.");
 B(2,"$4x^2 - 25$ factorizado es…",["Diferencia de cuadrados: $(2x)^2 - 5^2$."],"Identidades",["$(2x + 5)(2x - 5)$","$(2x - 5)^2$","$(4x + 5)(x - 5)$"],"","Suma por diferencia.");

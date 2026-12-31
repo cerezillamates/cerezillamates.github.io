@@ -21,7 +21,7 @@ K.tema("4.º ESO B", "4eso.html", "Trigonometría", "Seno, coseno y tangente, re
  [R`Si $\sen \alpha = \dfrac{3}{5}$ y $\alpha$ es agudo, halla $\cos \alpha$ y $\tg \alpha$.`, [R`$$\cos \alpha = \sqrt{1 - \dfrac{9}{25}} = \sqrt{\dfrac{16}{25}} = \dfrac{4}{5}$$`, R`$$\tg \alpha = \dfrac{3}{5} : \dfrac{4}{5} = \dfrac{3}{4}$$`]],
  [R`Si $\cos \alpha = 0,28$ y $\alpha$ es agudo, halla el seno y la tangente.`, [R`$$\sen \alpha = \sqrt{1 - 0,28^2} = \sqrt{0,9216} = 0,96$$`, R`$$\tg \alpha = \dfrac{0,96}{0,28} \approx 3,43$$`]],
  I("Con la calculadora, halla con tres decimales:", [[R`$\sen 72^\circ$`,"$0,951$"],[R`$\cos 15^\circ$`,"$0,966$"],[R`$\tg 50^\circ$`,"$1,192$"]]),
- I("Con la calculadora, halla el ángulo agudo:", [[R`$\sen \alpha = 0,5$`,"30°"],[R`$\cos \alpha = 0,25$`,"75,52°"],[R`$\tg \alpha = 3$`,"71,57°"]]),
+ I("Con la calculadora, halla el ángulo agudo:", [[R`$\sen \alpha = 0,8$`,"53,13°"],[R`$\cos \alpha = 0,25$`,"75,52°"],[R`$\tg \alpha = 3$`,"71,57°"]]),
  [R`Calcula sin calculadora: $\;\sen 30^\circ + \cos 60^\circ - \tg 45^\circ$`, [R`$$\dfrac{1}{2} + \dfrac{1}{2} - 1 = 0$$`]],
  [R`¿Puede haber un ángulo con $\sen \alpha = 0,6$ y $\cos \alpha = 0,7$?`, [R`Relación fundamental:$$0,6^2 + 0,7^2 = 0,36 + 0,49 = 0,85$$Tendría que dar 1: <b>no puede haberlo</b>.`]]]},
 {t:"Resolver triángulos rectángulos", d:"Hallar todos los lados y todos los ángulos.",
@@ -48,7 +48,7 @@ K.tema("4.º ESO B", "4eso.html", "Trigonometría", "Seno, coseno y tangente, re
  e:[
  ["La cometa", "Oliver ha soltado 47 m de cuerda de su cometa y la cuerda forma un ángulo de 50° con la horizontal. ¿A qué altura está la cometa?", [R`La cuerda es la hipotenusa y la altura, el cateto opuesto.$$h = 47 \cdot \sen 50^\circ \approx 36,00$$`, "La cometa está a <b>36 m</b>."]],
  ["El poste", "Un poste de 3,5 m se sujeta con un cable desde su extremo hasta el suelo. Desde ese punto del suelo se ve el poste bajo un ángulo de 40°. ¿A qué distancia del poste está y cuánto mide el cable?", [R`Distancia: tengo el opuesto y busco el contiguo.$$x = \dfrac{3,5}{\tg 40^\circ} \approx 4,17$$`, R`Cable: la hipotenusa.$$c = \dfrac{3,5}{\sen 40^\circ} \approx 5,45$$`, "Está a <b>4,17 m</b> y el cable mide <b>5,45 m</b>."], T(4.17,3.5,["x","cable","3,5 m"],"40°")],
- ["El nido", "Veo un nido con un ángulo de elevación de 32°. Si me acerco 15 m, el ángulo es de 50°. ¿A qué altura está el nido?", [R`$x$ es la distancia desde el segundo sitio.$$h = x \cdot \tg 50^\circ \approx 1,1918x$$$$h = (x + 15) \cdot \tg 32^\circ \approx 0,6249x + 9,373$$`, R`Igualo.$$1,1918x = 0,6249x + 9,373$$$$0,5669x = 9,373$$$$x \approx 16,53$$`, R`$$h = 16,53 \cdot \tg 50^\circ \approx 19,70$$El nido está a <b>19,70 m</b>.`]],
+ ["Uno a cada lado", "Dos amigos, separados 60 m, ven un globo que está entre los dos. Uno lo ve con un ángulo de elevación de 50° y el otro, de 38°. ¿A qué altura está el globo?", [R`$x$ es la distancia del primero al pie de la altura. Al otro le queda $60 - x$.$$h = x \cdot \tg 50^\circ \approx 1,1918x$$$$h = (60 - x) \cdot \tg 38^\circ \approx 46,877 - 0,7813x$$`, R`Igualo.$$1,1918x = 46,877 - 0,7813x$$$$1,9731x = 46,877$$$$x \approx 23,76$$`, R`$$h = 23,76 \cdot \tg 50^\circ \approx 28,32$$El globo está a <b>28,32 m</b>.`], G.f([["p",[[0,0],[60,0],[23.76,28.32]],{}],["l",[[23.76,0],[23.76,28.32]],{c:"azul",w:3}],["r",[23.76,0],[60,0],[23.76,28.32]],["g",[0,0],[60,0],[23.76,28.32],"50°"],["g",[60,0],[0,0],[23.76,28.32],"38°"],["n",[0,0],[23.76,0],"x",1],["n",[23.76,0],[60,0],"60 − x",1],["n",[23.76,0],[23.76,28.32],"h",1]])],
  ["Polígono regular", "Calcula el área de un octógono regular de 4 cm de lado.", [R`Se parte en 8 triángulos. El ángulo central mide:$$360^\circ : 8 = 45^\circ$$La apotema lo parte por la mitad: 22,5°.`, R`$$\tg 22,5^\circ = \dfrac{2}{ap}$$$$ap = \dfrac{2}{\tg 22,5^\circ} \approx 4,83$$`, R`Área: perímetro por apotema entre 2.$$\dfrac{32 \cdot 4,83}{2} = 77,28$$El área mide <b>77,28 cm²</b>.`]]],
  o:[[1,2,4],[3]],
  c:[
@@ -56,7 +56,7 @@ K.tema("4.º ESO B", "4eso.html", "Trigonometría", "Seno, coseno y tangente, re
  ["Una escalera de 5 m está apoyada en la pared y forma 70° con el suelo. ¿A qué altura llega?", [R`$$h = 5 \cdot \sen 70^\circ \approx 4,70$$Llega a <b>4,70 m</b>.`]],
  ["Desde un faro de 40 m se ve un barco con un ángulo de depresión de 12°. ¿A qué distancia de la costa está?", [R`El ángulo desde el barco también es de 12°.$$x = \dfrac{40}{\tg 12^\circ} \approx 188,19$$El barco está a <b>188,19 m</b>.`]],
  ["Los brazos de un compás miden 12 cm y forman un ángulo de 50°. ¿Qué radio tiene la circunferencia que traza?", [R`Parto el triángulo isósceles por la mitad: 25°.$$\dfrac{r}{2} = 12 \cdot \sen 25^\circ \approx 5,07$$El radio mide <b>10,14 cm</b>.`]],
- ["Un árbol da una sombra de 8 m cuando el sol está a 35° sobre el horizonte. ¿Cuánto mide el árbol?", [R`$$h = 8 \cdot \tg 35^\circ \approx 5,60$$El árbol mide <b>5,60 m</b>.`]],
+ ["Un poste de 3 m da una sombra de 4,50 m. ¿Qué ángulo forman los rayos del sol con el suelo?", [R`El poste es el opuesto y la sombra, el contiguo.$$\tg \alpha = \dfrac{3}{4,5} \approx 0,6667$$$$\alpha \approx 33,69^\circ$$Forman un ángulo de <b>33,69°</b>.`]],
  ["Los lados de un paralelogramo miden 12 cm y 20 cm y forman un ángulo de 60°. Calcula su altura y su área.", [R`Altura sobre el lado de 20:$$h = 12 \cdot \sen 60^\circ \approx 10,39$$`, R`$$A = 20 \cdot 12 \cdot \sen 60^\circ \approx 207,85$$La altura mide <b>10,39 cm</b> y el área, <b>207,85 cm²</b>.`]],
  ["Desde un lugar, la torre de la iglesia se ve con un ángulo de 52°. Si me alejo 25 m, con uno de 34°. ¿Cuánto mide la torre?", [R`$$h = x \cdot \tg 52^\circ \approx 1,2799x$$$$h = (x + 25) \cdot \tg 34^\circ \approx 0,6745x + 16,863$$`, R`$$0,6054x = 16,863$$$$x \approx 27,85$$`, R`$$h = 27,85 \cdot \tg 52^\circ \approx 35,65$$La torre mide <b>35,65 m</b>.`]],
  ["Halla el área de un triángulo con dos lados de 10 cm y 14 cm que forman un ángulo de 30°.", [R`Altura sobre el lado de 14:$$h = 10 \cdot \sen 30^\circ = 5$$`, R`$$A = \dfrac{14 \cdot 5}{2} = 35$$El área mide <b>35 cm²</b>.`]]]},
@@ -72,12 +72,12 @@ K.tema("4.º ESO B", "4eso.html", "Trigonometría", "Seno, coseno y tangente, re
  o:[[1],[2],[3]],
  c:[
  I("Pasa a radianes:", [["30°",R`$\dfrac{\pi}{6}$`],["90°",R`$\dfrac{\pi}{2}$`],["270°",R`$\dfrac{3\pi}{2}$`]]),
- I("Pasa a grados:", [[R`$\dfrac{2\pi}{3}$`,"120°"],[R`$\dfrac{\pi}{5}$`,"36°"],[R`$2,5$ rad`,"143,24°"]]),
+ I("Pasa a grados:", [[R`$\dfrac{5\pi}{4}$`,"225°"],[R`$\dfrac{\pi}{5}$`,"36°"],[R`$2,5$ rad`,"143,24°"]]),
  I("¿En qué cuadrante está cada ángulo? ¿Qué signo tiene su coseno?", [["200°","Tercero. Coseno <b>negativo</b>."],["−50°","Cuarto. Coseno <b>positivo</b>."],["1000°","$1000 = 2 \\cdot 360 + 280$: cuarto. Coseno <b>positivo</b>."]]),
- [R`Si $\cos \alpha = 0,8$ y $\alpha$ está en el cuarto cuadrante, halla el seno y la tangente.`, [R`El seno es negativo.$$\sen \alpha = -\sqrt{1 - 0,64} = -0,6$$`, R`$$\tg \alpha = \dfrac{-0,6}{0,8} = -0,75$$`]],
- I("Calcula sin calculadora:", [[R`$\cos 150^\circ$`,R`$-\cos 30^\circ = -\dfrac{\sqrt{3}}{2}$`],[R`$\sen 210^\circ$`,R`$-\sen 30^\circ = -\dfrac{1}{2}$`],[R`$\tg 135^\circ$`,"$-1$"]]),
+ [R`Si $\tg \alpha = -\dfrac{1}{2}$ y $\alpha$ está en el segundo cuadrante, halla el coseno y el seno.`, [R`$\cos \alpha = -2\sen \alpha$. Sustituyo en la relación fundamental.$$\sen^2 \alpha + 4\sen^2 \alpha = 1$$$$\sen^2 \alpha = \dfrac{1}{5}$$`, R`En el segundo, el seno es positivo.$$\sen \alpha = \dfrac{1}{\sqrt{5}} = \dfrac{\sqrt{5}}{5}$$`, R`$$\cos \alpha = -2 \cdot \dfrac{\sqrt{5}}{5} = -\dfrac{2\sqrt{5}}{5}$$`]],
+ I("Calcula sin calculadora:", [[R`$\cos 135^\circ$`,R`$-\cos 45^\circ = -\dfrac{\sqrt{2}}{2}$`],[R`$\sen 210^\circ$`,R`$-\sen 30^\circ = -\dfrac{1}{2}$`],[R`$\tg 120^\circ$`,R`$-\tg 60^\circ = -\sqrt{3}$`]]),
  I("Di cuánto vale:", [[R`$\sen 90^\circ$`,"El punto es $(0, 1)$: <b>1</b>."],[R`$\cos 180^\circ$`,"El punto es $(-1, 0)$: <b>−1</b>."],[R`$\cos 270^\circ$`,"El punto es $(0, -1)$: <b>0</b>."]]),
- [R`¿Qué ángulos entre 0° y 360° tienen $\sen \alpha = \dfrac{1}{2}$?`, [R`El seno es positivo en el 1.º y en el 2.º cuadrante.$$30^\circ \qquad 180^\circ - 30^\circ = 150^\circ$$Son <b>30° y 150°</b>.`]],
+ [R`¿Qué ángulos entre 0° y 360° tienen $\cos \alpha = -\dfrac{1}{2}$?`, [R`El coseno es negativo en el 2.º y en el 3.º cuadrante, y $\cos 60^\circ = \dfrac{1}{2}$.$$180^\circ - 60^\circ = 120^\circ \qquad 180^\circ + 60^\circ = 240^\circ$$Son <b>120° y 240°</b>.`]],
  ["Una rueda de 30 cm de radio gira 2 radianes. ¿Cuántos centímetros avanza?", [R`Con 1 radián avanza un radio.$$2 \cdot 30 = 60$$Avanza <b>60 cm</b>.`]]]}
 ]);
 })();

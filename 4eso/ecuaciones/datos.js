@@ -30,11 +30,11 @@ K.tema("4.º ESO B", "4eso.html", "Ecuaciones", "Bicuadradas, por factorización
  ["Una solución que no vale", R`Resuelve: $\;\dfrac{x}{x - 2} - \dfrac{2}{x + 2} = \dfrac{8}{x^2 - 4}$`, [R`$x^2 - 4 = (x + 2)(x - 2)$ es el mcm.$$x(x + 2) - 2(x - 2) = 8$$`, R`$$x^2 + 2x - 2x + 4 = 8$$$$x^2 = 4$$$$x = \pm 2$$`, "Compruebo: los dos valores anulan un denominador. <b>No tiene solución</b>."]]],
  o:[[1,2,3]],
  c:[
+ [R`Resuelve: $\;\dfrac{3}{x - 1} = \dfrac{5}{x + 1}$`, [R`En cruz.$$3(x + 1) = 5(x - 1)$$$$3x + 3 = 5x - 5$$$$8 = 2x$$$$x = 4$$Con 4 no se anula ningún denominador: vale.`]],
  [R`Resuelve: $\;\dfrac{12}{x} = x - 4$`, [R`$$12 = x^2 - 4x$$`, L.ec2(1,-4,-12), "Valen las dos: <b>6 y −2</b>."]],
- [R`Resuelve: $\;\dfrac{3}{x - 1} = \dfrac{5}{x + 1}$`, [R`En cruz.$$3(x + 1) = 5(x - 1)$$$$3x + 3 = 5x - 5$$$$8 = 2x$$$$x = 4$$`]],
  [R`Resuelve: $\;\dfrac{1}{x} + \dfrac{1}{x^2} = \dfrac{3}{4}$`, [R`mcm: $4x^2$.$$4x + 4 = 3x^2$$`, L.ec2(3,-4,-4), R`Soluciones: $2$ y $-\dfrac{2}{3}$.`]],
  [R`Resuelve: $\;\dfrac{x + 1}{x - 1} + \dfrac{x - 1}{x + 1} = \dfrac{5}{2}$`, [R`mcm: $2(x - 1)(x + 1)$.$$2(x + 1)^2 + 2(x - 1)^2 = 5(x^2 - 1)$$`, R`$$4x^2 + 4 = 5x^2 - 5$$$$x^2 = 9$$$$x = \pm 3$$Valen las dos.`]],
- [R`Resuelve: $\;\dfrac{x^2}{x - 3} = \dfrac{9}{x - 3}$`, [R`$$x^2 = 9$$$$x = \pm 3$$`, R`$x = 3$ anula el denominador. La única solución es <b>$x = -3$</b>.`]],
+ [R`Resuelve: $\;\dfrac{x}{x - 1} - \dfrac{2}{x + 1} = \dfrac{2}{x^2 - 1}$`, [R`mcm: $(x + 1)(x - 1)$.$$x(x + 1) - 2(x - 1) = 2$$`, R`$$x^2 + x - 2x + 2 = 2$$$$x^2 - x = 0$$$$x(x - 1) = 0$$$$x = 0 \qquad x = 1$$`, R`$x = 1$ anula un denominador. La única solución es <b>$x = 0$</b>.`]],
  [R`Resuelve: $\;\dfrac{4}{x + 3} + 1 = \dfrac{7}{x}$`, [R`mcm: $x(x + 3)$.$$4x + x(x + 3) = 7(x + 3)$$`, R`$$x^2 + 7x = 7x + 21$$$$x^2 = 21$$$$x = \pm\sqrt{21}$$Valen las dos.`]],
  ["La suma de un número y su inverso es $2,5$. ¿Qué número es?", [R`$$x + \dfrac{1}{x} = \dfrac{5}{2}$$`, R`mcm: $2x$.$$2x^2 + 2 = 5x$$`, L.ec2(2,-5,2), R`Es <b>2</b> o su inverso, $\dfrac{1}{2}$.`]],
  ["Un grupo alquila un autobús por 540 €. Al final van 6 personas más y cada una paga 3 € menos. ¿Cuántas personas iban al principio?", [R`Al principio, $x$ personas.$$\dfrac{540}{x} = \dfrac{540}{x + 6} + 3$$`, R`mcm: $x(x + 6)$.$$540(x + 6) = 540x + 3x(x + 6)$$`, R`$$3240 = 3x^2 + 18x$$$$x^2 + 6x - 1080 = 0$$`, L.ec2(1,6,-1080), "Al principio iban <b>30 personas</b>."]]]},
@@ -69,11 +69,11 @@ K.tema("4.º ESO B", "4eso.html", "Ecuaciones", "Bicuadradas, por factorización
  c:[
  I("Resuelve:", [["$2^x = 64$","$x = 6$"],[R`$10^{x-2} = 0,01$`,R`$10^{x-2} = 10^{-2}$: $x = 0$`],[R`$9^x = 27$`,R`$3^{2x} = 3^3$: $x = \dfrac{3}{2}$`]]),
  [R`Resuelve: $\;2^{x^2 - 3x} = \dfrac{1}{4}$`, [R`$$2^{x^2 - 3x} = 2^{-2}$$Igualo exponentes.` , L.ec2(1,-3,2)]],
- [R`Resuelve: $\;9^x - 10 \cdot 3^x + 9 = 0$`, [R`$3^x = t$.` + L.ec2(1,-10,9,"t"), R`$$3^x = 9 \qquad x = 2$$$$3^x = 1 \qquad x = 0$$`]],
+ [R`Resuelve: $\;9^x - 8 \cdot 3^x - 9 = 0$`, [R`$3^x = t$.` + L.ec2(1,-8,-9,"t"), R`$$3^x = 9 \qquad x = 2$$$3^x = -1$ no tiene solución: una potencia de 3 es siempre positiva. La solución es <b>$x = 2$</b>.`]],
  [R`Resuelve: $\;2^{x+2} - 2^x = 24$`, [R`$$4 \cdot 2^x - 2^x = 24$$$$3 \cdot 2^x = 24$$$$2^x = 8$$$$x = 3$$`]],
  [R`Resuelve con la calculadora: $\;5^x = 12$`, [R`Tomo logaritmos.$$x = \dfrac{\log 12}{\log 5} \approx 1,54$$`]],
  I("Resuelve:", [[R`$\log_2 (x - 1) = 3$`,R`$x - 1 = 2^3$: $x = 9$`],[R`$\log (2x) = \log (x + 7)$`,R`$2x = x + 7$: $x = 7$`]]),
- [R`Resuelve: $\;2\log x = \log (3x + 10)$`, [R`$$\log x^2 = \log (3x + 10)$$$$x^2 = 3x + 10$$`, L.ec2(1,-3,-10), R`$\log(-2)$ no existe: la solución es <b>$x = 5$</b>.`]],
+ [R`Resuelve: $\;2\log x - \log (x + 20) = 1$`, [R`El 2 pasa al exponente y la resta es un cociente.$$\log \dfrac{x^2}{x + 20} = \log 10$$$$x^2 = 10(x + 20)$$`, L.ec2(1,-10,-200), R`$\log(-10)$ no existe: la solución es <b>$x = 20$</b>.`]],
  [R`Se meten 1000 € en un banco al 3 % anual y cada año se tienen $1000 \cdot 1,03^t$ euros. ¿Cuántos años tardan en ser 1500 €?`, [R`$$1000 \cdot 1,03^t = 1500$$$$1,03^t = 1,5$$`, R`$$t = \dfrac{\log 1,5}{\log 1,03} \approx 13,72$$Se pasan de 1500 € a los <b>14 años</b>.`]]]}
 ]);
 })();

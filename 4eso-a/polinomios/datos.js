@@ -20,7 +20,7 @@ K.tema("4.º ESO A", "4eso-a.html", "Polinomios", "Operaciones, identidades nota
  [R`Opera y simplifica: $\;x(x + 5) - (x - 2)^2$`, [R`$$x^2 + 5x - (x^2 - 4x + 4)$$$$9x - 4$$`]],
  [R`Opera y simplifica: $\;3(x - 1) + (x + 2)(x - 5)$`, [R`$$3x - 3 + x^2 - 5x + 2x - 10$$$$x^2 - 13$$`]],
  I("Completa:", [["$(x + \\ldots)^2 = x^2 + 8x + \\ldots$","$(x + 4)^2 = x^2 + 8x + 16$"],["$(\\ldots - 3)^2 = 4x^2 - \\ldots + 9$","$(2x - 3)^2 = 4x^2 - 12x + 9$"]]),
- ["Un rectángulo mide $x + 6$ de largo y $x - 1$ de ancho. Escribe su perímetro y su área.", [R`Perímetro:$$2(x + 6) + 2(x - 1) = 4x + 10$$`, R`Área:$$(x + 6)(x - 1) = x^2 + 5x - 6$$`]]]},
+ ["Un rectángulo mide $x + 6$ de largo y $x - 1$ de ancho. Escribe su perímetro y su área.", [R`Perímetro:$$2(x + 6) + 2(x - 1) = 4x + 10$$`, R`Área:$$(x + 6)(x - 1) = x^2 + 5x - 6$$El perímetro es <b>$4x + 10$</b> y el área, <b>$x^2 + 5x - 6$</b>.`]]]},
 {t:"División y Ruffini", d:"Dividir y calcular el resto sin dividir.",
  tp:[
  ["Dividir en caja", F(["Ordeno; un 0 si falta un grado", "Primer término entre primer término", "Multiplico y cambio el signo", "Sumo y repito"]) + C(["$(2x^2 + 7x + 5) : (x + 2)$", R`$$2x^2 : x = 2x$$$$2x \cdot (x + 2) = 2x^2 + 4x$$Quedan $3x + 5$.$$3x : x = 3$$$$3 \cdot (x + 2) = 3x + 6$$Queda $-1$.`], ["Resultado", R`Cociente: $2x + 3$. Resto: $-1$.$$D = d \cdot c + r$$`]) + O("Paro cuando el resto tiene menos grado que el divisor."), 0,
@@ -56,7 +56,7 @@ K.tema("4.º ESO A", "4eso-a.html", "Polinomios", "Operaciones, identidades nota
  [R`Factoriza: $\;x^2 - 7x + 10$`, [L.ec2(1,-7,10), "$$(x - 5)(x - 2)$$"]],
  [R`Factoriza: $\;2x^2 + 2x - 24$`, ["$$2(x^2 + x - 12)$$" + L.ec2(1,1,-12), "$$2(x - 3)(x + 4)$$"]],
  [R`Factoriza: $\;x^3 - 9x$`, ["$$x(x^2 - 9) = x(x + 3)(x - 3)$$"]],
- [R`Factoriza: $\;x^3 - 3x^2 - x + 3$`, ["Pruebo con 1." + RU([1,-3,-1,3],1), R`$$x^2 - 2x - 3 = 0$$$$x = 3 \qquad x = -1$$`, "$$(x - 1)(x - 3)(x + 1)$$"]],
+ [R`Factoriza: $\;x^3 - 7x - 6$`, ["Falta la $x^2$: un 0. Con 1 no sale 0; pruebo con −1." + RU([1,0,-7,-6],-1), R`$$x^2 - x - 6 = 0$$$$x = 3 \qquad x = -2$$`, "$$(x + 1)(x - 3)(x + 2)$$"]],
  [R`Simplifica la fracción: $\;\dfrac{x^2 - 4}{x^2 + 2x}$`, [R`$$\dfrac{(x + 2)(x - 2)}{x(x + 2)} = \dfrac{x - 2}{x}$$`]],
  ["Un rectángulo tiene de área $x^2 + 9x + 20$ y un lado mide $x + 4$. ¿Cuánto mide el otro?", [RU([1,9,20],-4), "El otro lado mide <b>$x + 5$</b>."]]]}
 ]);

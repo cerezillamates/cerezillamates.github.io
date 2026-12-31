@@ -23,13 +23,13 @@ m: [
 /* 3. Volúmenes */
 {e: [
  ["Halla el área de un círculo de 3 cm de radio", "$9\\pi \\approx 28,27$ cm²"],
- ["¿Cuántos litros son 2 m³?", "$2\\,000$ L"],
- ["¿Cuántos centímetros cúbicos tiene 1 L?", "$1\\,000$ cm³"],
+ ["¿Cuántos litros son 2 m³?", "$2000$ L"],
+ ["¿Cuántos centímetros cúbicos tiene 1 L?", "$1000$ cm³"],
  ["Calcula $\\dfrac{6 \\cdot 6 \\cdot 10}{3}$", "$120$"]],
 m: [
  ["Halla el volumen de un cono de 6 cm de radio y 5 cm de altura.", ["$\\pi \\cdot 6^2 \\cdot 5$", "$180\\pi \\approx 565,49 \\text{ cm}^3$"], 1, ["$\\dfrac{\\pi \\cdot 6^2 \\cdot 5}{3}$", "$60\\pi \\approx 188,50 \\text{ cm}^3$"], "Eso es el cilindro. El cono es la tercera parte."],
  ["Halla el volumen de un cilindro de 10 cm de diámetro y 8 cm de altura.", ["$\\pi \\cdot 10^2 \\cdot 8$", "$800\\pi \\approx 2513,27 \\text{ cm}^3$"], 1, ["$\\pi \\cdot 5^2 \\cdot 8$", "$200\\pi \\approx 628,32 \\text{ cm}^3$"], "En la fórmula va el radio, que es la mitad del diámetro."],
- ["Un depósito tiene $500\\,000$ cm³. ¿Cuántos litros caben?", ["1 L son 100 cm³.", "$500\\,000 : 100 = 5000 \\text{ L}$"], 1, ["1 L es 1 dm³: son $1\\,000$ cm³.", "$500\\,000 : 1000 = 500 \\text{ L}$"], "En volumen, cada paso es por $1\\,000$."]]},
+ ["Un depósito tiene $500\\,000$ cm³. ¿Cuántos litros caben?", ["1 L son 100 cm³.", "$500\\,000 : 100 = 5000 \\text{ L}$"], 1, ["1 L es 1 dm³: son $1000$ cm³.", "$500\\,000 : 1000 = 500 \\text{ L}$"], "En volumen, cada paso es por $1000$."]]},
 /* 4. Movimientos */
 {e: [
  ["Calcula $-4 + 7$", "$3$"],

@@ -25,7 +25,7 @@ m: [
  ["Calcula $10^5$", "$100\\,000$"],
  ["Calcula $10^{-3}$", "$0,001$"],
  ["Escribe como una sola potencia $10^6 \\cdot 10^{-2}$", "$10^4$"],
- ["Calcula $4,5 \\cdot 1000$", "$4\\,500$"]],
+ ["Calcula $4,5 \\cdot 1000$", "$4500$"]],
 m: [
  ["Escribe $0,00052$ en notación científica.", ["Muevo la coma 4 lugares.", "$5,2 \\cdot 10^4$"], 2, ["$5,2 \\cdot 10^{-4}$"], "$5,2 \\cdot 10^4$ es $52\\,000$. En un número pequeño, el exponente es negativo."],
  ["Calcula $(5 \\cdot 10^4) \\cdot (6 \\cdot 10^3)$.", ["$30 \\cdot 10^7$", "Ya está en notación científica."], 2, ["$3 \\cdot 10^8$"], "Delante va una sola cifra antes de la coma: 30 es $3 \\cdot 10$."],
