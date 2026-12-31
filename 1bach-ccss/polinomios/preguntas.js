@@ -7,7 +7,7 @@ B(1,"El cociente de $(2x^3 + 3x^2 - 4) : (x + 1)$ es…",[window.ALG.ruffini([2,
 B(1,"El divisor es $x - 3$, el cociente, $x + 2$ y el resto, 7. El dividendo es…",["$$(x - 3)(x + 2) + 7$$$$x^2 - x + 1$$"],"Prueba de la división",["$x^2 - x + 1$","$x^2 - x - 6$","$x^2 - x + 13$"],"","Divisor por cociente, más resto.");
 B(2,"Si $P(x) = 2x^3 - x + 4$, ¿cuánto vale $P(-2)$?",["$$-16 + 2 + 4 = -10$$"],"Valor numérico",-10,"","Paréntesis en los negativos.");
 B(2,"¿Cuál es el resto de $(x^{15} + 3x^2 - 1) : (x + 1)$?",["$$P(-1) = -1 + 3 - 1 = 1$$"],"Resto",1,"","No dividas: $P(-1)$.");
-B(2,"Halla $k$ para que $x^2 + kx - 12$ sea divisible entre $x - 3$.",["$$9 + 3k - 12 = 0$$$$k = 1$$"],"Parámetro",1,"","$P(3) = 0$");
+B(2,"Halla $k$ para que el resto de $(2x^3 + kx^2 - 5) : (x + 1)$ sea $-1$.",["$$-2 + k - 5 = -1$$$$k = 6$$"],"Parámetro",6,"","$P(-1) = -1$");
 B(2,"Halla $m$ para que el resto de $(x^3 + mx + 2) : (x - 1)$ sea 8.",["$$1 + m + 2 = 8$$$$m = 5$$"],"Parámetro",5,"","$P(1) = 8$");
 B(2,"Si $P(5) = 0$, entonces $P(x)$ es divisible entre…",["Teorema del factor."],"Teorema del factor",["$x - 5$","$x + 5$","$5x$"],"","5 es una raíz.");
 B(3,"$x^2 - 49$ es igual a…",["$$(x + 7)(x - 7)$$"],"Identidades",["$(x + 7)(x - 7)$","$(x - 7)^2$","$(x + 7)^2$"],"","Suma por diferencia.");
