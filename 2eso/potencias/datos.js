@@ -41,7 +41,7 @@ K.tema("2.º ESO", "2eso.html", "Potencias y raíces", "Potencias con base negat
  e:[
  ["Pasar a notación científica", ...I("Escribe en notación científica:", [["$6\\,000\\,000$","La coma se mueve 6 lugares: $6 \\cdot 10^6$"],["$45\\,800$","Se mueve 4 lugares: $4,58 \\cdot 10^4$"],["$32 \\cdot 10^5$","32 es mayor que 10: $3,2 \\cdot 10^6$"]])],
  ["Quitar la notación científica", ...I("Escribe con todas las cifras:", [["$7,1 \\cdot 10^4$","$7,1 \\cdot 10^4 = 71\\,000$"],["$1,205 \\cdot 10^6$","$1,205 \\cdot 10^6 = 1\\,205\\,000$"]])],
- ["Problema", "La luz recorre $3 \\cdot 10^5$ km cada segundo. ¿Qué distancia recorre en 500 segundos?", ["$$500 = 5 \\cdot 10^2$$","$$\\left(3 \\cdot 10^5\\right) \\cdot \\left(5 \\cdot 10^2\\right) = 15 \\cdot 10^7$$","15 es mayor que 10: lo arreglo.$$15 \\cdot 10^7 = 1,5 \\cdot 10^8 \\text{ km}$$Es, más o menos, lo que hay de la Tierra al Sol."]]],
+ ["Problema", "La luz recorre $3 \\cdot 10^5$ km cada segundo. ¿Qué distancia recorre en 500 segundos?", ["$$500 = 5 \\cdot 10^2$$","$$\\left(3 \\cdot 10^5\\right) \\cdot \\left(5 \\cdot 10^2\\right) = 15 \\cdot 10^7$$","15 es mayor que 10: lo arreglo.$$15 \\cdot 10^7 = 1,5 \\cdot 10^8 \\text{ km}$$Recorre <b>$1,5 \\cdot 10^8$ km</b>, más o menos lo que hay de la Tierra al Sol."]]],
  o:[[1],[2,3]],
  c:[
  I("Escribe en notación científica:", [["$500\\,000$","$5 \\cdot 10^5$"],["$73\\,000$","$7,3 \\cdot 10^4$"],["$8\\,250\\,000$","$8,25 \\cdot 10^6$"]]),
@@ -54,7 +54,7 @@ K.tema("2.º ESO", "2eso.html", "Potencias y raíces", "Potencias con base negat
  ["Una empresa fabrica $6 \\cdot 10^6$ tornillos y los mete en cajas de $2 \\cdot 10^3$. ¿Cuántas cajas llena?", ["$$\\left(6 \\cdot 10^6\\right) : \\left(2 \\cdot 10^3\\right) = 3 \\cdot 10^3$$Llena <b>3 000 cajas</b>."]]]},
 {t:"Raíces y operaciones combinadas", d:"Raíz cuadrada, raíz cúbica y el orden de las operaciones.",
  f:[
- ["Raíces", "<ul><li>$\\sqrt{36} = 6$, porque $6^2 = 36$.</li><li>También $(-6)^2 = 36$: 36 tiene <b>dos</b> raíces cuadradas, 6 y $-6$.</li><li>Los <b>negativos</b> no tienen raíz cuadrada: ningún número al cuadrado da $-36$.</li><li>Raíz <b>cúbica</b>: $\\sqrt[3]{8} = 2$, porque $2^3 = 8$. Aquí sí valen los negativos: $\\sqrt[3]{-8} = -2$.</li></ul>", K.cuadrado(6,"√36 = 6")],
+ ["Raíces", "<ul><li>$\\sqrt{36} = 6$, porque $6^2 = 36$.</li><li>También $(-6)^2 = 36$: 36 tiene <b>dos</b> raíces cuadradas, 6 y $-6$.</li><li>Los <b>negativos</b> no tienen raíz cuadrada: ningún número al cuadrado da $-36$.</li><li>Raíz <b>cúbica</b>: $\\sqrt[3]{8} = 2$, porque $2^3 = 8$. Aquí sí valen los negativos: $\\sqrt[3]{-8} = -2$.</li><li>Si no es exacta, busco entre qué enteros está: $\\sqrt{30}$ está entre 5 y 6, porque $5^2 = 25$ y $6^2 = 36$.</li></ul>", K.cuadrado(6,"√36 = 6")],
  ["Raíces factorizando", "<p>Factorizo el radicando y <b>divido los exponentes entre 2</b>.</p>$$\\sqrt{324} = \\sqrt{2^2 \\cdot 3^4} = 2 \\cdot 3^2 = 18$$<p>Raíz de una fracción: del numerador y del denominador.</p>$$\\sqrt{\\dfrac{9}{16}} = \\dfrac{3}{4}$$<p class='tc-ojo'>La raíz de una suma <b>no</b> es la suma de las raíces.</p>$$\\sqrt{9 + 16} = \\sqrt{25} = 5$$", K.g(K.raya(324))]],
  e:[
  ["Raíces", ...I("Calcula:", [["$\\sqrt{196}$","$14^2 = 196$: <b>14</b>"],["$\\sqrt[3]{-125}$","$(-5)^3 = -125$: <b>−5</b>"],["$\\sqrt{\\dfrac{49}{100}}$","$\\dfrac{7}{10}$"]])],
@@ -66,7 +66,8 @@ K.tema("2.º ESO", "2eso.html", "Potencias y raíces", "Potencias con base negat
  I("Calcula:", [["$\\sqrt{225}$","$15^2 = 225$: <b>15</b>"],["$\\sqrt[3]{27}$","$3^3 = 27$: <b>3</b>"],["$\\sqrt[3]{-1000}$","$(-10)^3 = -1000$: <b>−10</b>"]]),
  I("Calcula, si se puede:", [["$\\sqrt{-49}$","<b>No existe</b>: ningún cuadrado es negativo."],["$-\\sqrt{49}$","El menos está fuera: <b>−7</b>"],["$\\sqrt{\\dfrac{4}{81}}$","$\\dfrac{2}{9}$"]]),
  ["Calcula $\\sqrt{784}$ factorizando.", [...K.desc(784), "$$\\sqrt{2^4 \\cdot 7^2} = 2^2 \\cdot 7 = 28$$"]],
- K.una("Calcula:", "3^2 - 4*(2-5)"), K.una("Calcula:", "√100 : 5 + (-3)^3"), K.una("Calcula:", "(-4)^2 : 2 - 3*√16"), K.una("Calcula:", "[5 - (2-6)^2] * 2 + √121"),
+ I("¿Entre qué dos números enteros está?", [["$\\sqrt{70}$","$8^2 = 64$ y $9^2 = 81$: entre <b>8 y 9</b>."],["$\\sqrt{200}$","$14^2 = 196$ y $15^2 = 225$: entre <b>14 y 15</b>."]]),
+ K.una("Calcula:", "√100 : 5 + (-3)^3"), K.una("Calcula:", "(-4)^2 : 2 - 3*√16"), K.una("Calcula:", "[5 - (2-6)^2] * 2 + √121"),
  ["Un terreno cuadrado tiene 625 m² de área. ¿Cuánto cuesta vallarlo a 8 € el metro?", ["Lado:$$\\sqrt{625} = 25 \\text{ m}$$","Perímetro:$$4 \\cdot 25 = 100 \\text{ m}$$","$$100 \\cdot 8 = 800 \\text{ €}$$", "Vallarlo cuesta <b>800 €</b>."]]]}
 ]);
 })();

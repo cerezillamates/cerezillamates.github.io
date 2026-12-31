@@ -2,7 +2,7 @@
 window.SESION = [
 /* 1. Ecuaciones de primer grado */
 {e: [
- ["¿Es $x = 3$ solución de $2x + 1 = 7$?", "Sí: $2 \\cdot 3 + 1 = 7$"],
+ ["¿Es $x = 5$ solución de $3x - 4 = 11$?", "Sí: $3 \\cdot 5 - 4 = 11$"],
  ["Reduce $5x - 8 - 2x + 3$", "$3x - 5$"],
  ["Quita el paréntesis: $-2 \\cdot (x - 4)$", "$-2x + 8$"],
  ["Calcula $\\dfrac{-12}{-3}$", "$4$"]],
@@ -35,5 +35,5 @@ m: [
  ["Resuelve $x + 3x = 28$", "$x = 7$"]],
 m: [
  ["Marta tiene 12 años y su madre, 40. ¿Dentro de cuántos años tendrá la madre el triple?", ["$40 + x = 3 \\cdot 12$", "$x = -4$"], 1, ["$40 + x = 3 \\cdot (12 + x)$", "$40 + x = 36 + 3x$", "$x = 2$: dentro de 2 años."], "Los años pasan para las dos."],
- ["El largo de un rectángulo mide 3 cm más que el ancho y el perímetro, 26 cm. Halla los lados.", ["$x + x + 3 = 26$", "$x = 11,5$"], 1, ["$2x + 2 \\cdot (x + 3) = 26$", "$4x = 20 \\qquad x = 5$", "Mide 5 cm de ancho y 8 cm de largo."], "El perímetro es la suma de los cuatro lados."]]}
+ ["El largo de un rectángulo mide 3 cm más que el ancho y el perímetro, 26 cm. Halla los lados.", ["$x + x + 3 = 26$", "$x = 11{,}5$"], 1, ["$2x + 2 \\cdot (x + 3) = 26$", "$4x = 20 \\qquad x = 5$", "Mide 5 cm de ancho y 8 cm de largo."], "El perímetro es la suma de los cuatro lados."]]}
 ];

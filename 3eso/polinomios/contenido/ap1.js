@@ -17,7 +17,7 @@ TEMA.registrar({
       res:R`$2x^7 - 5x^5 + 2x^4 - 5x^3 + 8x^2 - 5x + 2$`,
       clave:R`El grado del producto es la suma de los grados: $4 + 3 = 7$. Si no te sale 7, falta algo.` },
     { nivel:"Práctica", min:7, enun:R`Opera y reduce: $\;(x^2 + 2)(x^2 - 2) - 3x(-2x^3 + x^2 - 2)$`,
-      pasos:[R`Suma por diferencia: $(x^2 + 2)(x^2 - 2) = x^4 - 4$`, R`El segundo producto, con su signo: $-3x(-2x^3 + x^2 - 2) = 6x^4 - 3x^3 + 6x$`, R`Junto todo: $x^4 - 4 + 6x^4 - 3x^3 + 6x$`, R`$7x^4 - 3x^3 + 6x - 4$`],
+      pasos:[R`Primer producto: $(x^2 + 2)(x^2 - 2) = x^4 - 2x^2 + 2x^2 - 4 = x^4 - 4$`, R`El segundo producto, con su signo: $-3x(-2x^3 + x^2 - 2) = 6x^4 - 3x^3 + 6x$`, R`Junto todo: $x^4 - 4 + 6x^4 - 3x^3 + 6x$`, R`$7x^4 - 3x^3 + 6x - 4$`],
       res:R`$7x^4 - 3x^3 + 6x - 4$`,
       clave:R`Multiplica por $-3x$ con el signo incluido y luego solo tienes que sumar.` },
     { nivel:"Problema", min:8, enun:R`Un jardín rectangular mide $2x + 5$ metros de largo y $x + 3$ de ancho. Dentro hay una piscina de $x + 1$ metros por $x$ metros. Escribe el polinomio que da la superficie de césped y calcúlala para $x = 4$.`,
@@ -30,18 +30,20 @@ TEMA.registrar({
       clave:"Dos polinomios son iguales si coinciden, uno a uno, los coeficientes del mismo grado." }
   ],
   casa: [
-    { nivel:"Básico", enun:R`Dado $P(x) = x^3 - 2x^2 + 5$, calcula $P(2)$, $P(-3)$ y $P(0)$.`,
-      pasos:[R`$P(2) = 8 - 8 + 5 = 5$`, R`$P(-3) = -27 - 18 + 5 = -40$`, R`$P(0) = 5$`], res:R`$P(2) = 5$, $P(-3) = -40$ y $P(0) = 5$` },
+    { nivel:"Básico", enun:R`Dado $P(x) = x^3 - 2x^2 - 9$, calcula $P(2)$, $P(-2)$ y $P(3)$. ¿Alguno de esos números es raíz de $P(x)$?`,
+      pasos:[R`$P(2) = 8 - 8 - 9 = -9$`, R`$P(-2) = -8 - 8 - 9 = -25$`, R`$P(3) = 27 - 18 - 9 = 0$`], res:R`$P(3) = 0$, así que 3 es raíz. El 2 y el $-2$ no lo son.` },
     { nivel:"Básico", enun:R`Opera: $\;(3x^2 - 5x + 2) - (x^2 - 4x - 6) + (2x - 1)$`,
       pasos:[R`$3x^2 - 5x + 2 - x^2 + 4x + 6 + 2x - 1$`, R`$2x^2 + x + 7$`], res:R`$2x^2 + x + 7$` },
-    { nivel:"Consolidación", enun:R`Multiplica: $\;(2x^2 - x + 3)(x - 4)$`,
-      pasos:[R`$2x^3 - 8x^2 - x^2 + 4x + 3x - 12$`, R`$2x^3 - 9x^2 + 7x - 12$`], res:R`$2x^3 - 9x^2 + 7x - 12$` },
+    { nivel:"Consolidación", enun:R`Multiplica: $\;(2x^2 - x + 3)(x^2 + 4x - 5)$`,
+      pasos:[R`$2x^4 + 8x^3 - 10x^2 - x^3 - 4x^2 + 5x + 3x^2 + 12x - 15$`, R`$2x^4 + 7x^3 - 11x^2 + 17x - 15$`], res:R`$2x^4 + 7x^3 - 11x^2 + 17x - 15$` },
     { nivel:"Consolidación", enun:R`Opera y reduce: $\;2x(3x^2 - 1) - (x + 2)(x^2 - 5)$`,
       pasos:[R`Primer producto: $6x^3 - 2x$`, R`Segundo producto: $(x + 2)(x^2 - 5) = x^3 + 2x^2 - 5x - 10$`, R`Resto: $6x^3 - 2x - x^3 - 2x^2 + 5x + 10 = 5x^3 - 2x^2 + 3x + 10$`], res:R`$5x^3 - 2x^2 + 3x + 10$` },
     { nivel:"Consolidación", enun:R`Multiplica: $\;\left(\dfrac{1}{2}x^2 - 3x + 2\right)(4x - 6)$`,
       pasos:[R`$2x^3 - 3x^2 - 12x^2 + 18x + 8x - 12$`, R`$2x^3 - 15x^2 + 26x - 12$`], res:R`$2x^3 - 15x^2 + 26x - 12$` },
     { nivel:"Para pensar", enun:R`En una cartulina de 30 cm por 20 cm se recorta un cuadrado de lado $x$ en cada esquina y se doblan los bordes para hacer una caja sin tapa. Escribe el polinomio que da su volumen y calcúlalo para $x = 4$.`,
-      pasos:[R`Medidas de la caja: $30 - 2x$ de largo, $20 - 2x$ de ancho y $x$ de alto`, R`$V(x) = x(30 - 2x)(20 - 2x) = x(600 - 100x + 4x^2)$`, R`$V(x) = 4x^3 - 100x^2 + 600x$`, R`$V(4) = 256 - 1600 + 2400 = 1056$`], res:R`El volumen es $4x^3 - 100x^2 + 600x$. Para $x = 4$, la caja tiene <b>1056 cm³</b>.` }
+      pasos:[R`Medidas de la caja: $30 - 2x$ de largo, $20 - 2x$ de ancho y $x$ de alto`, R`$V(x) = x(30 - 2x)(20 - 2x) = x(600 - 100x + 4x^2)$`, R`$V(x) = 4x^3 - 100x^2 + 600x$`, R`$V(4) = 256 - 1600 + 2400 = 1056$`], res:R`El volumen es $4x^3 - 100x^2 + 600x$. Para $x = 4$, la caja tiene <b>1056 cm³</b>.` },
+    { nivel:"Para pensar", enun:R`Busca todos los números enteros $k$ para los que $\;x^2 + kx + 12\;$ se puede escribir como $(x + a)(x + b)$, con $a$ y $b$ enteros.`,
+      pasos:[R`Multiplico: $(x + a)(x + b) = x^2 + (a + b)x + ab$`, R`Busco dos enteros que multiplicados den 12: $1 \cdot 12$, $2 \cdot 6$, $3 \cdot 4$ y los mismos con los dos negativos`, R`$k$ es su suma: $13$, $8$, $7$, $-13$, $-8$ y $-7$`], res:R`$k$ puede ser $7$, $8$, $13$, $-7$, $-8$ y $-13$.` }
   ],
   laminas: [
     { portada:true, cuerpo:[{html:`<p class="gancho">Un polinomio es una fórmula: con ella se calculan áreas y volúmenes de una vez para cualquier x.</p>`}] },

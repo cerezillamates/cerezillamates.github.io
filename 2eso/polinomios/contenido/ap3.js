@@ -31,15 +31,16 @@ TEMA.registrar({
       clave:"Haz siempre el dibujo: el pasillo está a los dos lados, así que cada medida crece 2 metros, no 1." }
   ],
   casa: [
-    { nivel:"Básico", enun:R`Calcula $P(3)$ si $P(x) = x^2 - 4x + 2$.`, pasos:[R`$P(3) = 3^2 - 4 \cdot 3 + 2 = 9 - 12 + 2 = -1$`], res:R`$P(3) = -1$` },
+    { nivel:"Básico", enun:R`Dado $A(x) = 5x - 2x^3 + 4 + 3x^3 - x$:<br><b>a)</b> Redúcelo, ordénalo y di su grado. <b>b)</b> Calcula $A(2)$.`,
+      pasos:[R`<b>a)</b> Junto los semejantes: $-2x^3 + 3x^3 = x^3$ y $5x - x = 4x$`, R`$A(x) = x^3 + 4x + 4$, de grado 3`, R`<b>b)</b> $A(2) = 2^3 + 4 \cdot 2 + 4 = 8 + 8 + 4 = 20$`], res:R`a) $A(x) = x^3 + 4x + 4$, de grado 3.<br>b) $A(2) = 20$` },
     { nivel:"Básico", enun:R`Multiplica: <b>a)</b> $3(2x - 5)$ $\quad$ <b>b)</b> $x(x^2 - 4)$ $\quad$ <b>c)</b> $-2x(3x + 1)$`,
       pasos:[R`<b>a)</b> $6x - 15$`, R`<b>b)</b> $x^3 - 4x$`, R`<b>c)</b> $-6x^2 - 2x$`], res:R`a) $6x-15$ &nbsp; b) $x^3-4x$ &nbsp; c) $-6x^2-2x$` },
     { nivel:"Consolidación", enun:R`Reduce: <b>a)</b> $4(2x^2 - 5x + 3) - 3(x^2 + x + 1)$ $\quad$ <b>b)</b> $6(3x^2 - 4x + 4) - 5(3x^2 - 2x + 3)$`,
       pasos:[R`<b>a)</b> $8x^2 - 20x + 12 - 3x^2 - 3x - 3 = 5x^2 - 23x + 9$`, R`<b>b)</b> $18x^2 - 24x + 24 - 15x^2 + 10x - 15 = 3x^2 - 14x + 9$`], res:R`a) $5x^2 - 23x + 9$ &nbsp; b) $3x^2 - 14x + 9$` },
     { nivel:"Consolidación", enun:R`Multiplica: <b>a)</b> $(2x + 3)(3x - 4)$ $\quad$ <b>b)</b> $(x^2 + 1)(x - 2)$ $\quad$ <b>c)</b> $(2x - 3)(3x^3 - 2x + 2)$`,
       pasos:[R`<b>a)</b> $6x^2 - 8x + 9x - 12 = 6x^2 + x - 12$`, R`<b>b)</b> $x^3 - 2x^2 + x - 2$`, R`<b>c)</b> $6x^4 - 4x^2 + 4x - 9x^3 + 6x - 6 = 6x^4 - 9x^3 - 4x^2 + 10x - 6$`], res:R`a) $6x^2 + x - 12$ &nbsp; b) $x^3 - 2x^2 + x - 2$<br>c) $6x^4 - 9x^3 - 4x^2 + 10x - 6$` },
-    { nivel:"Problema", enun:R`Una caja mide $x$ de ancho, $x + 2$ de largo y 3 de alto. Escribe su volumen y calcúlalo para $x = 4$.`,
-      pasos:[R`$V = 3 \cdot x \cdot (x + 2) = 3x(x + 2) = 3x^2 + 6x$`, R`Para $x = 4$: $3 \cdot 16 + 6 \cdot 4 = 48 + 24 = 72$`], res:R`El volumen es $3x^2 + 6x$. Para $x = 4$ vale <b>72</b>.` },
+    { nivel:"Problema", enun:R`Una caja mide $x$ cm de ancho, $x + 2$ cm de largo y 3 cm de alto. Escribe su volumen y calcúlalo para $x = 4$.`,
+      pasos:[R`$V = 3 \cdot x \cdot (x + 2) = 3x(x + 2) = 3x^2 + 6x$`, R`Para $x = 4$: $3 \cdot 16 + 6 \cdot 4 = 48 + 24 = 72$`], res:R`El volumen es $3x^2 + 6x$. Para $x = 4$ mide <b>72 cm³</b>.` },
     { nivel:"Para pensar", enun:R`Reduce $(x^2 - 3)(x + 1) - (x^2 + 5)(x - 2)$.`,
       pasos:[R`Primer producto: $x^3 + x^2 - 3x - 3$`, R`Segundo producto: $x^3 - 2x^2 + 5x - 10$`, R`Resto, con paréntesis: $x^3 + x^2 - 3x - 3 - (x^3 - 2x^2 + 5x - 10)$`, R`$x^3 + x^2 - 3x - 3 - x^3 + 2x^2 - 5x + 10 = 3x^2 - 8x + 7$`], res:R`$3x^2 - 8x + 7$` }
   ],

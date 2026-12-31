@@ -3,13 +3,13 @@
 const R = String.raw, A = window.ALG;
 window.CARPETA = {
 1: [
- {t:"Suma, resta y producto", d:"L1 T1 T2 L2 C3 L3 T3 T5", en:{L1:R`Ordena $\;P(x) = 4x - 2x^3 + 1\;$ y di su grado, su coeficiente principal y su término independiente.`},
+ {t:"Suma, resta y producto", d:"L1 T1 T2 L2 C3 L3 T3 T5 T7", en:{L1:R`Ordena $\;P(x) = 4x - 2x^3 + 1\;$ y di su grado, su coeficiente principal y su término independiente.`},
   g:A.area([["x^2",140],["−2x",90],["+3",60]],[["x",74],["+1",66]],[["x^3","−2x^2","3x"],["x^2","−2x","3"]]),
   h:R`<p><b>Ordeno</b> de mayor a menor grado. El grado es el mayor exponente.</p><p><b>Valor numérico</b>, $P(a)$: cambio la $x$ por $a$. Si $P(a) = 0$, $a$ es una <b>raíz</b>.</p><ul><li><b>Sumar</b>: junto los semejantes. Los exponentes no cambian.</li><li><b>Restar</b>: cambio todos los signos del que resta.</li><li><b>Multiplicar</b>: todos por todos. Los exponentes se suman.</li></ul><div class="tc-ej">$$(x^2 - 2x + 3)(x + 1) = x^3 - x^2 + x + 3$$</div><p>El grado del producto es la suma de los grados.</p><p class="tc-ojo">$-(x^2 - 4x + 1) = -x^2 + 4x - 1$</p><p class="tc-ojo">$x^3 + x^2$ se queda como está: no son semejantes.</p>`},
  {t:"Operaciones combinadas", d:"L4 T4 T6",
   h:R`<div class="tc-par"><div><ol><li><b>Productos</b>.</li><li>Quito <b>paréntesis</b>.</li><li>Junto <b>semejantes</b> y ordeno.</li></ol></div><div class="tc-ej">$$(x + 1)(x - 3) - 2(x^2 - 4)$$$$x^2 - 3x + x - 3 - 2x^2 + 8$$$$-x^2 - 2x + 5$$</div></div><p class="tc-ojo">El número de fuera multiplica a todos, con su signo: $-2 \cdot (-4) = 8$</p><p class="tc-ojo">$(-3)^2 = 9$, pero $-3^2 = -9$</p>`}],
 2: [
- {t:"Desarrollar identidades", d:"L1 T1 L2 C3 L3 T2 T4 T5",
+ {t:"Desarrollar identidades", d:"L1 T1 L2 C3 L3 T2 T4 T7 T5",
   g:A.area([["a",140],["b",74]],[["a",122],["b",64]],[["a^2","ab"],["ab","b^2"]]),
   h:R`<div class="tc-reg">$$(a + b)^2 = a^2 + 2ab + b^2$$</div><div class="tc-reg">$$(a - b)^2 = a^2 - 2ab + b^2$$</div><div class="tc-reg">$$(a + b)(a - b) = a^2 - b^2$$</div><p>Escribo aparte quién es <b>a</b> y quién es <b>b</b>.</p><div class="tc-ej"><p>$(3x^2 - 4)^2$, con $a = 3x^2$ y $b = 4$:</p>$$(3x^2)^2 - 2 \cdot 3x^2 \cdot 4 + 4^2 = 9x^4 - 24x^2 + 16$$</div><p class="tc-ojo">El cuadrado es de todo: $(2x^2)^2 = 4x^4$</p><p class="tc-ojo">Falta el doble producto: $(3 + 4)^2 = 49$, pero $3^2 + 4^2 = 25$</p>`},
  {t:"Reconocer una identidad", d:"L4 T3 T6",
@@ -24,10 +24,10 @@ window.CARPETA = {
 4: [
  {t:"Factorizar con identidades y con la fórmula", d:"T1 L1 L2 T2",
   h:R`<ol><li>Factor <b>común</b>.<div class="tc-ej">$$3x^3 - 12x = 3x(x^2 - 4)$$</div></li><li>¿Es una <b>identidad</b>?<div class="tc-ej">$$3x(x^2 - 4) = 3x(x + 2)(x - 2)$$</div></li><li>De <b>grado 2</b>, la fórmula: si $x_1$ y $x_2$ son las soluciones,<div class="tc-reg">$$ax^2 + bx + c = a(x - x_1)(x - x_2)$$</div><div class="tc-ej">$$2x^2 - 2x - 4 = 2(x - 2)(x + 1)$$</div></li></ol><p class="tc-ojo">Si la raíz es $-1$, el factor es $x + 1$</p><p class="tc-ojo">No olvides el número de delante, $a$.</p>`},
- {t:"Factorizar con Ruffini", d:"L3 T3 T6",
+ {t:"Factorizar con Ruffini", d:"L3 T3 T6 T9",
   g:A.ruffini([1,-6,11,-6],1),
-  h:R`<p>De <b>grado 3 o más</b>, Ruffini con los divisores del número.</p><div class="tc-ej">$$x^3 - 6x^2 + 11x - 6$$<p>Pruebo con $\pm 1, \pm 2, \pm 3, \pm 6$. Con 1 el resto es 0:</p>$$(x - 1)(x^2 - 5x + 6)$$<p>El de grado 2, con la fórmula: 2 y 3.</p>$$(x - 1)(x - 2)(x - 3)$$</div><p class="tc-ojo">En cuanto quede uno de grado 2, deja Ruffini y usa la fórmula.</p>`},
- {t:"Fracciones algebraicas", d:"L4 C4 L5 T4 T5",
+  h:R`<p>De <b>grado 3 o más</b>, Ruffini con los divisores del número.</p><div class="tc-ej">$$x^3 - 6x^2 + 11x - 6$$<p>Pruebo con $\pm 1, \pm 2, \pm 3, \pm 6$. Con 1 el resto es 0:</p>$$(x - 1)(x^2 - 5x + 6)$$<p>El de grado 2, con la fórmula: 2 y 3.</p>$$(x - 1)(x - 2)(x - 3)$$</div><p class="tc-ojo">En cuanto quede uno de grado 2, deja Ruffini y usa la fórmula.</p><p class="tc-ojo">Si el de grado 2 no tiene raíces, se queda como está.</p>`},
+ {t:"Fracciones algebraicas", d:"L4 C4 T4 T5 T10 T7 L5 T8",
   h:R`<div class="tc-par"><div><b>Simplificar</b><p>Factorizo arriba y abajo y tacho factores.</p><div class="tc-ej">$$\dfrac{x^2 - 9}{x^2 + 3x} = \dfrac{(x + 3)(x - 3)}{x(x + 3)} = \dfrac{x - 3}{x}$$</div></div><div><b>Multiplicar</b><p>En línea. Dejo los paréntesis sin multiplicar.</p></div><div><b>Dividir</b><p>En cruz.</p></div><div><b>Sumar o restar</b><p>Mismo denominador: el m.c.m.</p><div class="tc-ej">$$\dfrac{1}{x} + \dfrac{2}{x + 1} = \dfrac{x + 1 + 2x}{x(x + 1)} = \dfrac{3x + 1}{x(x + 1)}$$</div></div></div><p class="tc-ojo">Se tachan factores, nunca sumandos: en $\dfrac{x + 3}{x}$ no se tacha nada.</p>`}]
 };
 })();

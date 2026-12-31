@@ -38,12 +38,14 @@ TEMA.registrar({
     { nivel:"Consolidación", enun:R`Resuelve: $\;(2x - 1)^2 = (x + 1)^2$`,
       pasos:[R`$4x^2 - 4x + 1 = x^2 + 2x + 1$`, R`$3x^2 - 6x = 0 \;\Rightarrow\; 3x(x - 2) = 0$`,
              String.raw`<b>Otra forma:</b> hago la raíz en los dos miembros, con $\pm$. Si $2x - 1 = x + 1$, $x = 2$. Si $2x - 1 = -(x + 1)$, $3x = 0 \;\Rightarrow\; x = 0$`], res:R`$x = 0$ y $x = 2$` },
-    { nivel:"Consolidación", enun:R`Resuelve: $\;\dfrac{x(x - 3)}{2} = 5$`,
-      pasos:[R`$x(x - 3) = 10 \;\Rightarrow\; x^2 - 3x - 10 = 0$`, R`$x = \dfrac{3 \pm \sqrt{9 + 40}}{2} = \dfrac{3 \pm 7}{2}$`], res:R`$x_1 = 5$ y $x_2 = -2$` },
+    { nivel:"Consolidación", enun:R`Resuelve: $\;\dfrac{x(x + 1)}{3} = 4$`,
+      pasos:[R`$x(x + 1) = 12 \;\Rightarrow\; x^2 + x - 12 = 0$`, R`$x = \dfrac{-1 \pm \sqrt{1 + 48}}{2} = \dfrac{-1 \pm 7}{2}$`], res:R`$x_1 = 3$ y $x_2 = -4$` },
     { nivel:"Consolidación", enun:R`Calcula el discriminante de $\;3x^2 + 13x - 10 = 0\;$ y resuélvela.`,
       pasos:[R`$\Delta = 13^2 - 4 \cdot 3 \cdot (-10) = 169 + 120 = 289$: dos soluciones`, R`$x = \dfrac{-13 \pm 17}{6}$`, R`$x_1 = \dfrac{4}{6} = \dfrac{2}{3} \quad$ y $\quad x_2 = \dfrac{-30}{6} = -5$`], res:R`$\Delta = 289$. Las soluciones son $x_1 = \dfrac{2}{3}$ y $x_2 = -5$.` },
     { nivel:"Para pensar", enun:R`Una solución de $\;2x^2 + kx - 6 = 0\;$ es $x = -3$. Halla $k$ y la otra solución.`,
-      pasos:[R`Sustituyo: $2 \cdot 9 - 3k - 6 = 0 \;\Rightarrow\; k = 4$`, R`$2x^2 + 4x - 6 = 0 \;\Rightarrow\; x^2 + 2x - 3 = 0$`, R`$x = \dfrac{-2 \pm \sqrt{4 + 12}}{2} = \dfrac{-2 \pm 4}{2}$: sale $1$ y $-3$`], res:R`$k = 4$ y la otra solución es $x = 1$.` }
+      pasos:[R`Sustituyo: $2 \cdot 9 - 3k - 6 = 0 \;\Rightarrow\; k = 4$`, R`$2x^2 + 4x - 6 = 0 \;\Rightarrow\; x^2 + 2x - 3 = 0$`, R`$x = \dfrac{-2 \pm \sqrt{4 + 12}}{2} = \dfrac{-2 \pm 4}{2}$: sale $1$ y $-3$`], res:R`$k = 4$ y la otra solución es $x = 1$.` },
+    { nivel:"Consolidación", enun:R`Resuelve por el camino más corto. Solo una necesita la fórmula:<br><b>a)</b> $(x - 4)(x + 1) = 0$ $\qquad$ <b>b)</b> $2x^2 - 14x = 0$<br><b>c)</b> $(x - 2)^2 = 9$ $\qquad$ <b>d)</b> $2x^2 - 9x - 5 = 0$`,
+      pasos:[R`<b>a)</b> Un producto es 0 si lo es alguno de sus factores: $x = 4 \;$ o $\; x = -1$`, R`<b>b)</b> Factor común: $2x(x - 7) = 0 \;\Rightarrow\; x = 0 \;$ o $\; x = 7$`, R`<b>c)</b> Hago la raíz: $x - 2 = \pm 3 \;\Rightarrow\; x = 5 \;$ o $\; x = -1$`, R`<b>d)</b> Con la fórmula: $x = \dfrac{9 \pm \sqrt{81 + 40}}{4} = \dfrac{9 \pm 11}{4}$: sale $5$ y $-\dfrac{1}{2}$`], res:R`a) $x = 4$ y $x = -1$ &nbsp; b) $x = 0$ y $x = 7$<br>c) $x = 5$ y $x = -1$ &nbsp; d) $x = 5$ y $x = -\dfrac{1}{2}$` }
   ],
   laminas: [
     { portada:true, cuerpo:[{html:R`<p class="gancho">Dos soluciones, una o ninguna. Se sabe antes de terminar.</p>`}] },

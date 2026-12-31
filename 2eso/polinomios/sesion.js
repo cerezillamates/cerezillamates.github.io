@@ -2,7 +2,7 @@
 window.SESION = [
 /* 1. Lenguaje algebraico */
 {e: [
- ["Calcula $(-3)^2 + 4 \\cdot (-3)$", "$9 - 12 = -3$"],
+ ["Calcula $(-2)^2 + 5 \\cdot (-2)$", "$4 - 10 = -6$"],
  ["¿Cuánto es el doble de 7, más 5?", "$2 \\cdot 7 + 5 = 19$"],
  ["¿Cuánto es el doble de la suma de 7 y 5?", "$2 \\cdot (7 + 5) = 24$"],
  ["¿Cuánto es el 20 % de 50?", "10"]],

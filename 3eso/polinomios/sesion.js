@@ -29,11 +29,11 @@ m: [
  ["¿Qué resto da $P(x) = x^3 + x - 3$ al dividirlo entre $x + 1$?", ["$P(1) = 1 + 1 - 3 = -1$"], 1, ["$P(-1) = -1 - 1 - 3 = -5$"], "$x + 1$ es $x - (-1)$: se sustituye $-1$."]]},
 /* 4. Factorización y fracciones algebraicas */
 {e: [
- ["Saca factor común en $3x^3 - 12x$", "$3x \\cdot (x^2 - 4)$"],
+ ["Saca factor común en $5x^3 - 20x$", "$5x \\cdot (x^2 - 4)$"],
  ["Factoriza $x^2 - 4$", "$(x + 2) \\cdot (x - 2)$"],
  ["¿Qué números multiplicados dan 6 y sumados dan 5?", "2 y 3"],
  ["Resuelve $x^2 - 5x + 6 = 0$", "$x = 2$ y $x = 3$"]],
 m: [
- ["Factoriza $2x^2 - 2x - 4$", ["Sus raíces son 2 y −1.", "$(x - 2) \\cdot (x + 1)$"], 2, ["$2 \\cdot (x - 2) \\cdot (x + 1)$"], "Falta el coeficiente de $x^2$."],
+ ["Factoriza $3x^2 + 3x - 6$", ["Sus raíces son 1 y −2.", "$(x - 1) \\cdot (x + 2)$"], 2, ["$3 \\cdot (x - 1) \\cdot (x + 2)$"], "Falta el coeficiente de $x^2$."],
  ["Simplifica $\\dfrac{x^2 + 3x}{x^2}$", ["Tacho las $x^2$: queda $3x$"], 1, ["$\\dfrac{x \\cdot (x + 3)}{x \\cdot x}$", "$\\dfrac{x + 3}{x}$"], "Se tachan factores, no sumandos."]]}
 ];
