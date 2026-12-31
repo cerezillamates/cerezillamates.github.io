@@ -1,9 +1,13 @@
-/* 4.º ESO A · Semejanza, áreas y volúmenes */
+/* 4.º ESO A · Geometría */
 (function(){
 var R = String.raw, I = K.it, F = K.fl, C = K.co, A = K.ra, O = K.ob, n = L.n;
+/* ejes de −5 a 5 con las figuras de los movimientos, y estrella de n puntas */
+var AZ = {f:"azul",c:"azul"}, RO = {f:"rojo",c:"rojo"};
+function E(X){ return G.ejes(5, X); }
+function estrella(n){ var P = [], i, r, t; for(i = 0; i < 2 * n; i++){ r = i % 2 ? 2.6 : 4; t = Math.PI * i / n; P.push([r * Math.cos(t), r * Math.sin(t)]); } return P; }
 /* dos triángulos en posición de Tales: lado de abajo a y b (total), altura h; N = nombres */
 function tales(a, b, h, N){ var k = a / b; return G.f([["p", [[0,0],[b,0],[b,h]], {}], ["l", [[a,0],[a,h*k]], {c:"rojo",w:3}], ["r", [b,0],[0,0],[b,h]], ["r", [a,0],[0,0],[a,h*k]], ["n", [0,0],[a,0], N[0], 1], ["n", [a,0],[b,0], N[1], 1], ["n", [a,h*k],[a,0], N[2], 1], ["n", [b,0],[b,h], N[3], 1]]); }
-K.tema("4.º ESO A", "4eso-a.html", "Semejanza, áreas y volúmenes", "Medir lo que no se puede tocar, superficies y capacidades.", [
+K.tema("4.º ESO A", "4eso-a.html", "Geometría", "Semejanza, áreas, volúmenes y movimientos.", [
 {t:"Semejanza", d:"Teorema de Tales, escalas y razón de áreas y volúmenes.",
  tp:[
  ["Teorema de Tales y triángulos semejantes", F(["¿Tienen los mismos ángulos?", "Emparejo los lados", "Igualo las razones", "Despejo"]) + C(["", R`$$\dfrac{x}{2} = \dfrac{6}{4}$$$$x = \dfrac{2 \cdot 6}{4} = 3$$El grande con el grande y el pequeño con el pequeño, en las dos fracciones.`]) + O("El lado del triángulo grande es entero: $4 + 2 = 6$, no 2."), tales(4, 6, 3, ["4","2","2","x"]),
@@ -58,7 +62,28 @@ K.tema("4.º ESO A", "4eso-a.html", "Semejanza, áreas y volúmenes", "Medir lo 
  ["La pirámide de Keops tiene 230 m de lado y 146 m de altura, aproximadamente. ¿Cuál es su volumen?", [R`$$\dfrac{230^2 \cdot 146}{3} \approx 2\,574\,466,67 \text{ m}^3$$Más de <b>dos millones y medio</b> de metros cúbicos.`]],
  ["Un balón tiene 11 cm de radio. Halla su volumen y su superficie.", [R`$$\dfrac{4}{3}\pi \cdot 11^3 \approx 5575,28 \text{ cm}^3$$`, R`$$4\pi \cdot 11^2 \approx 1520,53 \text{ cm}^2$$`]],
  ["Un vaso cilíndrico de 4 cm de radio tiene agua hasta la mitad. Se mete una canica de 2 cm de radio, que se hunde. ¿Cuánto sube el agua?", [R`Canica:$$\dfrac{4}{3}\pi \cdot 2^3 \approx 33,51 \text{ cm}^3$$`, R`$$\pi \cdot 4^2 \cdot h = 33,51$$$$h = \dfrac{33,51}{50,27} \approx 0,67$$Sube <b>0,67 cm</b>.`]],
- ["¿Cuántos vasos de 250 ml se llenan con una jarra cilíndrica de 10 cm de diámetro y 20 cm de alto?", [R`$$\pi \cdot 5^2 \cdot 20 \approx 1570,80 \text{ cm}^3$$Son 1570,80 ml.`, R`$$1570,8 : 250 \approx 6,28$$<b>6 vasos</b>, y sobra un poco.`]]]}
+ ["¿Cuántos vasos de 250 ml se llenan con una jarra cilíndrica de 10 cm de diámetro y 20 cm de alto?", [R`$$\pi \cdot 5^2 \cdot 20 \approx 1570,80 \text{ cm}^3$$Son 1570,80 ml.`, R`$$1570,8 : 250 \approx 6,28$$<b>6 vasos</b>, y sobra un poco.`]]]},
+{t:"Movimientos", d:"Traslaciones, giros y simetrías, también en el arte andaluz.",
+ tp:[
+ ["Traslación y giro", F(["¿Se desliza o da la vuelta?", "Traslación: vector", "Giro: centro, ángulo y sentido"]) + C(["Traslación", R`Sumo el vector a cada punto. Con $\vec{v} = (3, -2)$:$$P(1, 4) \longrightarrow P'(1 + 3, 4 - 2)$$$$P'(4, 2)$$`], ["Giro con centro en el origen", TABLA([["90°","$(x, y) \\to (-y, x)$"],["180°","$(x, y) \\to (-x, -y)$"],["$-90°$","$(x, y) \\to (y, -x)$"]]) + "En la figura, 90°: $A(4, 1)$ pasa a $A'(-1, 4)$."]) + O("Sentido positivo: contrario a las agujas del reloj."), E([["p",[[1,1],[4,1],[1,3]],AZ],["p",[[-1,1],[-1,4],[-3,1]],RO],["l",[[4,1],[0,0],[-1,4]],{d:1}],["r",[0,0],[4,1],[-1,4]],["o",4,1,"A",14,-10],["o",-1,4,"A'",-8,-18]]),
+  [["Trasladar un triángulo", R`Traslada el triángulo de vértices $A(-4, -1)$, $B(-1, -1)$ y $C(-1, 3)$ con el vector $\vec{v} = (5, 1)$.`, [R`$$A'(-4 + 5, -1 + 1) = (1, 0)$$$$B'(-1 + 5, -1 + 1) = (4, 0)$$$$C'(-1 + 5, 3 + 1) = (4, 4)$$` + E([["p",[[-4,-1],[-1,-1],[-1,3]],AZ],["p",[[1,0],[4,0],[4,4]],RO]])]],
+   ["Girar un triángulo", "Gira 90° en sentido positivo, con centro en el origen, el triángulo de vértices $A(2, 1)$, $B(5, 1)$ y $C(5, 3)$.", ["$(x, y)$ pasa a $(-y, x)$.$$A'(-1, 2) \\qquad B'(-1, 5)$$$$C'(-3, 5)$$" + E([["p",[[2,1],[5,1],[5,3]],AZ],["p",[[-1,2],[-1,5],[-3,5]],RO]])]]]],
+ ["Simetría axial y central", F(["¿Respecto de una recta o de un punto?", "Cambio los signos"]) + C(["Respecto de un eje", TABLA([["Eje X","$(x, y) \\to (x, -y)$"],["Eje Y","$(x, y) \\to (-x, y)$"]]) + "Es un espejo: el eje es la mediatriz entre cada punto y su simétrico."], ["Respecto del origen", R`$$(x, y) \to (-x, -y)$$Es lo mismo que girar 180°.`]) + O("Los puntos del eje no se mueven."), E([["p",[[1,1],[4,1],[1,3]],AZ],["p",[[-1,1],[-4,1],[-1,3]],RO],["l",[[0,-5],[0,5]],{c:"verde",w:4}]]),
+  [["Un punto", ...I("Halla el simétrico de $P(4, -3)$ respecto:", [["del eje X","$P'(4, 3)$"],["del eje Y","$P'(-4, -3)$"],["del origen","$P'(-4, 3)$"]])],
+   ["Un triángulo", "Dibuja el triángulo de vértices $A(1, -2)$, $B(4, -2)$ y $C(2, 2)$ y su simétrico respecto del eje Y.", ["Cambia el signo de la primera coordenada.$$A'(-1, -2) \\qquad B'(-4, -2)$$$$C'(-2, 2)$$" + E([["p",[[1,-2],[4,-2],[2,2]],AZ],["p",[[-1,-2],[-4,-2],[-2,2]],RO],["l",[[0,-5],[0,5]],{c:"verde",w:4}]])]]]],
+ ["Movimientos en frisos y mosaicos", F(["Busco la pieza que se repite", "¿Se desliza, gira o se refleja?"]) + C(["Friso", "Un dibujo que se repite en una banda, como en los zócalos de la Alhambra. De una copia a la siguiente hay una <b>traslación</b>."], ["Figura que coincide al girar", R`Con $n$ partes iguales, el menor giro es:$$\dfrac{360°}{n}$$Un cuadrado, $360 : 4 = 90$ grados.`], ["Mosaico", "Cubre el plano sin huecos. En cada vértice los ángulos suman <b>360°</b>."]) + O("Un movimiento no cambia ni la forma ni el tamaño."), G.f([["p",estrella(8),{}],["l",[[0,0],[4,0]],{c:"rojo"}],["l",[[0,0],[4*Math.cos(Math.PI/4),4*Math.sin(Math.PI/4)]],{c:"rojo"}],["g",[0,0],[4,0],[4,4],"45°"]],{alto:300}),
+  [["Una estrella de ocho puntas", "Un azulejo tiene una estrella de 8 puntas iguales. ¿Cuál es el menor ángulo que hay que girarla, alrededor de su centro, para que coincida consigo misma?", [R`$$\dfrac{360}{8} = 45$$`, "Hay que girarla <b>45°</b>."]],
+   ["Un friso", "Un friso repite el mismo dibujo cada 24 cm en una pared de 3,60 m. ¿Cuántas veces está el dibujo? ¿Qué movimiento lleva un dibujo al siguiente?", [R`3,60 m son 360 cm.$$360 : 24 = 15$$`, "El dibujo está <b>15 veces</b>. De uno al siguiente hay una <b>traslación</b> de 24 cm."]]]]],
+ ojo:{ojo:["Una ampliación no es un movimiento: cambia el tamaño."], truco:["Para saber qué movimiento es, sigue un solo vértice."]},
+ c:[
+ I("¿Qué movimiento es?", [["Una puerta corredera que se abre","<b>Traslación</b>."],["Un ala de una mariposa y la otra","<b>Simetría axial</b>."],["La aguja de un reloj","<b>Giro</b>, en sentido negativo."]]),
+ I("Traslada el punto $P(-2, 5)$ con el vector:", [["$(3, -1)$","$P'(1, 4)$"],["$(-4, -5)$","$P'(-6, 0)$"]]),
+ ["¿Qué vector lleva el triángulo azul al rojo?", ["El vértice $(-4, -3)$ va a $(1, 1)$.$$\\vec{v} = (1 - (-4), 1 - (-3)) = (5, 4)$$"], E([["p",[[-4,-3],[-1,-3],[-4,-1]],AZ],["p",[[1,1],[4,1],[1,3]],RO]])],
+ I("Gira el punto $Q(4, -1)$ con centro en el origen:", [["$90°$","$Q'(1, 4)$"],["$180°$","$Q'(-4, 1)$"]]),
+ ["¿Qué movimiento lleva la figura azul a la roja?", ["$(1, 1)$ pasa a $(1, -1)$: cambia el signo de la segunda coordenada.","Es la <b>simetría axial</b> respecto del <b>eje X</b>."], E([["p",[[1,1],[4,1],[4,3]],AZ],["p",[[1,-1],[4,-1],[4,-3]],RO]])],
+ I("¿Cuántos ejes de simetría tiene?", [["Un cuadrado","4"],["Un triángulo equilátero","3"],["La letra H","2"]]),
+ ["¿Se puede cubrir un suelo solo con baldosas iguales en forma de pentágono regular, sin dejar huecos?", [R`Ángulo del pentágono regular:$$\dfrac{180° \cdot 3}{5} = 108°$$`, R`$$360 : 108 \approx 3,33$$No sale exacto: <b>no se puede</b>.`]],
+ ["En un videojuego, un personaje está en $(1, 2)$. Se mueve con el vector $(3, 4)$ y después con $(-5, 1)$. ¿Dónde acaba? ¿Con qué vector llega de una vez?", [R`Sumo los vectores.$$(3 - 5, 4 + 1) = (-2, 5)$$`, R`$$(1 - 2, 2 + 5) = (-1, 7)$$Acaba en <b>$(-1, 7)$</b>. Llega de una vez con el vector <b>$(-2, 5)$</b>.`]]]}
 ]);
 })();
 window.TEMA.num = 7;

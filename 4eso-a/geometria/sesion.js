@@ -29,5 +29,15 @@ m: [
 m: [
  ["Halla el volumen de un cono de 6 cm de radio y 5 cm de altura.", ["$\\pi \\cdot 6^2 \\cdot 5$", "$180\\pi \\approx 565,49 \\text{ cm}^3$"], 1, ["$\\dfrac{\\pi \\cdot 6^2 \\cdot 5}{3}$", "$60\\pi \\approx 188,50 \\text{ cm}^3$"], "Eso es el cilindro. El cono es la tercera parte."],
  ["Halla el volumen de un cilindro de 10 cm de diámetro y 8 cm de altura.", ["$\\pi \\cdot 10^2 \\cdot 8$", "$800\\pi \\approx 2513,27 \\text{ cm}^3$"], 1, ["$\\pi \\cdot 5^2 \\cdot 8$", "$200\\pi \\approx 628,32 \\text{ cm}^3$"], "En la fórmula va el radio, que es la mitad del diámetro."],
- ["Un depósito tiene $500\\,000$ cm³. ¿Cuántos litros caben?", ["1 L son 100 cm³.", "$500\\,000 : 100 = 5000 \\text{ L}$"], 1, ["1 L es 1 dm³: son $1\\,000$ cm³.", "$500\\,000 : 1000 = 500 \\text{ L}$"], "En volumen, cada paso es por $1\\,000$."]]}
+ ["Un depósito tiene $500\\,000$ cm³. ¿Cuántos litros caben?", ["1 L son 100 cm³.", "$500\\,000 : 100 = 5000 \\text{ L}$"], 1, ["1 L es 1 dm³: son $1\\,000$ cm³.", "$500\\,000 : 1000 = 500 \\text{ L}$"], "En volumen, cada paso es por $1\\,000$."]]},
+/* 4. Movimientos */
+{e: [
+ ["Calcula $-4 + 7$", "$3$"],
+ ["¿Cuántos grados tiene una vuelta completa?", "360°"],
+ ["¿Cuál es el opuesto de $-3$?", "$3$"],
+ ["¿En qué cuadrante está el punto $(-2, 5)$?", "En el segundo"]],
+m: [
+ ["Traslada $P(2, 3)$ con el vector $(-4, 1)$.", ["$(2 - (-4), 3 - 1)$", "$(6, 2)$"], 1, ["$(2 + (-4), 3 + 1)$", "$(-2, 4)$"], "En una traslación el vector se suma."],
+ ["Halla el simétrico de $A(5, 2)$ respecto del eje X.", ["Cambio el signo de la $x$.", "$(-5, 2)$"], 1, ["Cambio el signo de la $y$.", "$(5, -2)$"], "Al reflejar en el eje X, la $x$ no cambia: cambia la altura."],
+ ["¿Es un movimiento hacer una fotocopia al 150 %?", ["La forma es la misma.", "Sí es un movimiento."], 2, ["El tamaño cambia: no lo es."], "Un movimiento conserva la forma y el tamaño. Esto es una semejanza."]]}
 ];
