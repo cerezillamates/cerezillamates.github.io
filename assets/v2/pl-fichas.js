@@ -54,7 +54,7 @@ function sinCabeza(html){
 /* PAUPL.dif[n]: en qué se diferencia de los demás de su ficha */
 const DIF = window.PAUPL.dif || {};
 const tarjeta = (e, k) => `<li class="tpau-enu tpau-nb" data-abre="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
-  <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.s)}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p>${DIF[e.n] ? `<p class="tpau-dif">${esc(DIF[e.n])}</p>` : ""}<div class="tpau-enu-b pl">${sinCabeza(e.b)}</div></li>`;
+  <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.s)}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p>${DIF[e.n] ? `<p class="tpau-dif">${esc(DIF[e.n])}</p>` : ""}${SOL[e.n] ? `<button type="button" class="tpau-versol">Ver la solución</button>` : ""}<div class="tpau-enu-b pl">${sinCabeza(e.b)}</div></li>`;
 const lista = (xs, desde) => `<ol class="tpau-enus" start="${desde + 1}" data-lista="${xs.map(e => e.n).join(" ")}">${xs.map((e, k) => tarjeta(e, desde + k)).join("")}</ol>`;
 /* detrás de cada ficha, los suyos y, si son menos de DETRAS, otros de su tipo que no salgan ya en la página;
    los demás, en «Todos los ejercicios de la PAU» */
@@ -80,11 +80,14 @@ function abreHoja(li){
 document.addEventListener("click", ev => {
   const z = ev.target.closest("[data-piz]"); if(z && !ev.target.closest("a")) abreHoja(z);
   const b = ev.target.closest("[data-abre]"); if(b && !ev.target.closest("a")) abreDe(b);
+  if(ev.target.closest(".tpau-versol") && window.TEMA && TEMA.pizarra) TEMA.pizarra.solucion();
   /* al volver a la teoría, la ficha se ajusta otra vez a la pantalla */
   if(ev.target.closest(".voltea")) window.dispatchEvent(new Event("resize"));
 });
 document.addEventListener("keydown", ev => { if((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches("li[data-abre]")){ ev.preventDefault(); abreDe(ev.target); }
   if((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches("li[data-piz]")){ ev.preventDefault(); abreHoja(ev.target); } });
+
+document.querySelectorAll("li[data-piz]").forEach(li => { const b = li.querySelector(".tpau-enu-b"); if(b) b.insertAdjacentHTML("beforebegin", `<button type="button" class="tpau-versol">Ver la solución</button>`); });
 
 if(window.PLdrawSol){
   document.querySelectorAll("svg[data-pl]").forEach(s => { const p = (SOL[+s.dataset.pl] || []).find(x => x.plot); if(p) PLdrawSol(s, p.plot); });

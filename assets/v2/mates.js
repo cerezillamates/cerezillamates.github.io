@@ -317,7 +317,7 @@ function borde(x, hoja){ /* hasta dónde se ve: el borde de la hoja o el de la c
 }
 function ajusta(hoja){
   const L = [...hoja.querySelectorAll("table,.katex")].filter(x => !x.closest("svg,.lab,.pzc") && !x.parentElement.closest("table,.katex") && x.closest(HOJA) === hoja);
-  L.forEach(x => { if(x.dataset.estrecha){ x.style.fontSize = ""; delete x.dataset.estrecha; } });
+  L.forEach(x => { if(x.dataset.estrecha){ x.style.fontSize = x.style.whiteSpace = ""; delete x.dataset.estrecha; } });
   L.forEach(x => {
     if(!x.offsetParent) return;
     const R = Math.min(borde(x, hoja), x.tagName === "TABLE" && x.scrollWidth > x.clientWidth ? x.getBoundingClientRect().left + x.clientWidth : innerWidth), t = x.tagName === "TABLE", base = parseFloat(getComputedStyle(x).fontSize);
@@ -326,6 +326,8 @@ function ajusta(hoja){
       const a = x.getBoundingClientRect().left, B = t ? [...x.rows].map(r => r.lastElementChild || r) : [...x.querySelectorAll(".katex-html>.base")];
       const m = Math.max(...B.map(e => e.getBoundingClientRect().right));
       if(!(m > R + 1) || f <= base * .5) break;
+      /* en el móvil, una cadena de cuentas que saldría diminuta sigue en el renglón de abajo */
+      if(!i && !t && B.length > 2 && innerWidth <= 700 && (R - a) / (m - a) < .8){ x.style.whiteSpace = "normal"; x.dataset.estrecha = 1; continue; }
       f = Math.max(base * .5, f * Math.min(.97, (R - a) / (m - a) * .99)); x.style.fontSize = f + "px"; x.dataset.estrecha = 1;
     }
   });

@@ -117,7 +117,7 @@ function arranca(){
   const listaP = () => PLISTA || EX.map(e => e.n);
   const mueve = d => { const l = listaP(); const i = l.indexOf(PCUR); const m = l[(i + d + l.length) % l.length]; if(m) proyecta(m); };
   $("#pp-ant").onclick = () => mueve(-1); $("#pp-sig").onclick = () => mueve(1);
-  $("#pp-sol").onclick = () => { const h = $("#pp-hoja"); if(!h) return; solLlena(h, PCUR); h.hidden = !h.hidden; $("#pp-sol").textContent = h.hidden ? VER : QUITA; };
+  $("#pp-sol").onclick = () => { const h = $("#pp-hoja"); if(!h) return; solLlena(h, PCUR); h.hidden = !h.hidden; $("#pp-sol").textContent = h.hidden ? VER : QUITA; if(!h.hidden) h.scrollIntoView({block:"start"}); };
   $("#pp-full").onclick = () => { if(document.fullscreenElement) document.exitFullscreen(); else if(P.requestFullscreen) P.requestFullscreen(); };
   const quita = () => { para(); P.hidden = true; document.documentElement.classList.remove("pau-proyectando"); if(document.fullscreenElement) document.exitFullscreen(); if(PFOCO && PFOCO.focus) PFOCO.focus(); };
   const cierra = () => { quita(); ATRAS.quita(); };

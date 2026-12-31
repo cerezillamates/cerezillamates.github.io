@@ -23,6 +23,7 @@ const GROSOR = [[.0028,"Fino"],[.005,"Medio"],[.009,"Grueso"]];   // en proporci
 const lee = (k,d) => { try{ const v = sessionStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } };
 const guarda = (k,v) => { try{ sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 const P = TEMA.pizarra = {abierta:false};
+const movil = () => matchMedia("(max-width:700px),(max-height:500px)").matches;   // en el móvil la solución sale sola, a toda la pantalla
 let caja, cv, cx, o = {}, trazos = [], rehacer = [], W = 0, H = 0, U = 1, color = 0, grosor = 1, goma = false, cuad = lee("piz:cuad", false), letra = lee("piz:letra", 1);
 const vivos = {};
 const $ = s => caja.querySelector(s);
@@ -136,7 +137,7 @@ function paso(){
   p.classList.remove("oculto"); p.classList.add("nuevo","actual"); if(o.graf) grafica(caja.querySelectorAll(".pzc-sol .paso:not(.oculto)").length);
   p.scrollIntoView({block:"nearest"}); const d = tablaAMedias(); if(d) llena(d);
 }
-function muestra(){ if(window.TIEMPO) TIEMPO.para(); $(".pzc-sol").hidden = false; caja.classList.add("con-sol"); letraSol(); medir(); }
+function muestra(){ if(window.TIEMPO) TIEMPO.para(); $(".pzc-sol").hidden = false; caja.classList.add("con-sol"); if(movil()) caja.classList.add("toda"); letraSol(); medir(); }
 /* la solución: a la derecha para consultarla, a toda la pantalla o quitada; al volver a sacarla sigue por donde iba */
 function tapa(){ $(".pzc-sol").hidden = true; caja.classList.remove("con-sol","toda"); medir(); }
 function amplia(){ caja.classList.toggle("toda"); letraSol(); medir(); }
@@ -155,8 +156,8 @@ function imprime(){ papel(); print(); }
 function grafica(n){ const h = o.graf ? o.graf(n) : "", g = $(".pzc-graf"); g.innerHTML = h; g.hidden = !h; caja.classList.toggle("con-graf", !!h); if(h && $(".pzc-sol").hidden) muestra(); else if(h) letraSol(); }
 function letraSol(){
   const s = $(".pzc-sol"), r = $(".pzc-res"); if(s.hidden) return;
-  const no = () => r.scrollHeight > r.clientHeight+1 || r.scrollWidth > r.clientWidth+1, min = innerWidth < 700 ? 13 : 17;
-  let f = Math.min(40, Math.max(19, innerWidth/42));   // la mitad de la pizarra queda siempre para escribir: si no cabe, se desliza
+  const no = () => r.scrollHeight > r.clientHeight+1 || r.scrollWidth > r.clientWidth+1, min = 17;
+  let f = movil() ? 18 : Math.min(40, Math.max(19, innerWidth/42));   // la mitad de la pizarra queda siempre para escribir: si no cabe, se desliza
   do s.style.fontSize = f+"px"; while(no() && (f -= 1) >= min);
   estrecha(r);
   while(r.scrollWidth > r.clientWidth+1 && f > 12){ s.style.fontSize = (f -= 1)+"px"; estrecha(r); }
@@ -181,12 +182,13 @@ function estado(){
   const q = o.sol ? faltan().length || tablaAMedias() : 0, visto = o.sol && caja.querySelector(".pzc-res .paso:not(.oculto)");
   a("paso").hidden = !o.sol || (o.entera && visto); a("paso").disabled = !q; a("paso").textContent = o.entera ? "Ver la solución" : q || !o.sol ? "Siguiente paso" : "Resuelto";
   a("ver").hidden = !visto || !$(".pzc-sol").hidden; a("ver").textContent = o.entera ? "Ver la solución" : "Ver los pasos";
-  a("amplia").textContent = caja.classList.contains("toda") ? "A la derecha" : "Pantalla completa";
+  a("amplia").textContent = caja.classList.contains("toda") ? movil() ? "Ver la pizarra" : "A la derecha" : "Pantalla completa";
   $(".pzc-zona").classList.toggle("cuad", cuad); cv.style.cursor = goma ? "cell" : "crosshair";
 }
 function quita(){ if(!P.abierta) return; P.abierta = false; caja.hidden = true; document.documentElement.classList.remove("con-pzc"); }
 function cerrar(){ quita(); if(window.ATRAS) ATRAS.quita(); }
 P.cerrar = cerrar;
+P.solucion = function(){ if(P.abierta && o.sol){ paso(); estado(); } };
 P.abrir = function(op){
   if(!caja) crear();
   o = op; trazos = lee("piz:"+location.pathname+":"+o.id, []); rehacer = [];
