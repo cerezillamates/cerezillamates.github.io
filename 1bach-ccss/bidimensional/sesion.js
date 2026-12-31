@@ -29,7 +29,7 @@ m: [
  ["$\\sigma_{xy} = 12$, $\\sigma_x^2 = 9$ y $\\sigma_y^2 = 25$. Halla $r$.", ["$r = \\dfrac{12}{9 \\cdot 25}$", "$r \\approx 0,05$"], 1, ["$r = \\dfrac{12}{3 \\cdot 5}$", "$r = 0,8$"], "En la fórmula van las desviaciones, no las varianzas: falta hacer la raíz."],
  ["Al calcular $r$ sale $1,3$. ¿Qué quiere decir?", ["Pasa de 1.", "La correlación es muy fuerte."], 2, ["Hay un error en las cuentas."], "$r$ siempre está entre $-1$ y $1$."],
  ["Entre dos variables sale $r = 0,95$. ¿Una es la causa de la otra?", ["Están muy relacionadas.", "Sí, una causa la otra."], 2, ["Con $r$ no se puede saber."], "Puede haber una tercera cosa que haga subir a las dos."]]},
-/* 4. Recta de regresión */
+/* 4. Regresión lineal y cuadrática */
 {e: [
  ["Despeja $y$ en $y - 9 = 1,5(x - 4)$", "$y = 1,5x + 3$"],
  ["Halla el valor de $1,5x + 3$ para $x = 6$", "$12$"],

@@ -39,5 +39,15 @@ m: [
 m: [
  ["Una maqueta tiene escala $1 : 20$. ¿Por cuánto multiplico su área para hallar la real?", ["$k = 20$", "Multiplico por 20."], 2, ["$k^2 = 400$: multiplico por 400."], "Con 20 se pasan las longitudes. Las áreas van con $k^2$."],
  ["Un cono tiene 3 cm de radio y 5 cm de generatriz. Halla su volumen.", ["$V = \\dfrac{\\pi \\cdot 3^2 \\cdot 5}{3}$", "$V = 15\\pi$ cm³"], 1, ["$h = \\sqrt{5^2 - 3^2} = 4$", "$V = \\dfrac{\\pi \\cdot 3^2 \\cdot 4}{3} = 12\\pi$ cm³"], "En el volumen va la altura, no la generatriz."],
- ["El volumen de una esfera es 8 veces el de otra. ¿Cuántas veces es mayor su radio?", ["$k = 8$", "Es 8 veces mayor."], 1, ["$k^3 = 8$", "$k = 2$: es el doble."], "8 es la razón de los volúmenes, $k^3$."]]}
+ ["El volumen de una esfera es 8 veces el de otra. ¿Cuántas veces es mayor su radio?", ["$k = 8$", "Es 8 veces mayor."], 1, ["$k^3 = 8$", "$k = 2$: es el doble."], "8 es la razón de los volúmenes, $k^3$."]]},
+/* 5. Movimientos con coordenadas */
+{e: [
+ ["Halla el punto medio de $(1, 5)$ y $(7, 1)$", "$(4, 3)$"],
+ ["Da un vector perpendicular a $(2, 3)$", "$(-3, 2)$"],
+ ["¿Qué pendiente tiene una perpendicular a $y = 2x$?", "$-\\dfrac{1}{2}$"],
+ ["Calcula $(1, 2) + (-1, 3)$", "$(0, 5)$"]],
+m: [
+ ["Gira $90°$ el punto $(4, 1)$ con centro en el origen.", ["Cambio el orden y un signo.", "$(1, -4)$"], 2, ["$(-1, 4)$"], "$(1, -4)$ es el giro de $-90°$. En sentido positivo, $(x, y)$ pasa a $(-y, x)$."],
+ ["Halla el simétrico de $A(1, 2)$ respecto de $P(3, 3)$.", ["$\\left(\\dfrac{1 + 3}{2}, \\dfrac{2 + 3}{2}\\right)$", "$(2; \\ 2,5)$"], 1, ["$(2 \\cdot 3 - 1, 2 \\cdot 3 - 2)$", "$(5, 4)$"], "El punto medio es $P$, no el que busco."],
+ ["Traslada la recta $y = 3x$ con el vector $(1, 0)$.", ["Sumo 1.", "$y = 3x + 1$"], 1, ["$(0, 0)$ va a $(1, 0)$", "$y = 3(x - 1) = 3x - 3$"], "El vector va a la derecha, no hacia arriba."]]}
 ];

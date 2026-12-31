@@ -5,7 +5,7 @@ function datos(a, X, b, Y){ return TABLA([[a].concat(X.map(t)), [b].concat(Y.map
 var A = L.dos([1,2,3,4,5],[2,4,5,4,5]), B = L.dos([2,4,6,8,10],[9,8,6,5,2]), C = L.dos([1,3,5,7],[10,14,16,20]), D = L.dos([10,20,30,40,50],[3,5,4,8,10]), E = L.dos([20,30,40,50],[7,6,4,3]);
 function est(o, x){ return "$$y = " + n(+o.b.toFixed(2)) + R` \cdot ` + n(x) + L.mas(+o.a.toFixed(2)) + R` \approx ` + n(+o.b.toFixed(2) * x + +o.a.toFixed(2)) + "$$"; }
 var U1 = L.est([2,4,6,8],[5,20,15,10]), U2 = L.est([25,35,45,55],[5,20,15,10]), U3 = L.est([0,1,2,3,4],[4,10,6,3,2]), U4 = L.est([5,15,25],[6,10,4]);
-K.tema("1.º Bachillerato", "1bach-ccss.html", "Estadística de una y dos variables", "Media, desviación y percentiles; tablas de dos variables, covarianza, correlación y recta de regresión.", [
+K.tema("1.º Bachillerato", "1bach-ccss.html", "Estadística de una y dos variables", "Media, desviación y percentiles; tablas de dos variables, covarianza, correlación y regresión.", [
 {t:"Una variable", d:"Media, desviación típica, coeficiente de variación y percentiles.",
  tp:[
  ["Media, desviación y coeficiente de variación", K.fl(["Marcas de clase, si hay intervalos", "Tabla: $x_i \\cdot f_i$ y $x_i^2 \\cdot f_i$", "Media", "Desviación típica", "Divido"], R`$CV = \dfrac{\sigma}{\bar{x}}$`) + K.co(["Coches vendidos por 50 tiendas", U1.tabla], ["", U1.media + U1.desv + R`$$CV = \dfrac{1,83}{5,2} \approx 0,35$$Un 35 %: datos bastante dispersos.`]) + K.ob("Cuanto menor es el coeficiente de variación, más juntos están los datos."), 0,
@@ -57,7 +57,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Estadística de una y dos variab
  ["Los puntos $(1, 1)$, $(2, 4)$, $(3, 9)$, $(4, 4)$ y $(5, 1)$ tienen $r = 0$. ¿No tienen ninguna relación?", [R`No tienen relación <b>lineal</b>. Suben y bajan: tienen otra forma. $r$ solo mide si están cerca de una <b>recta</b>.`], {x:[0,6,1],y:[0,10,1],e:[["p",1,1,""],["p",2,4,""],["p",3,9,""],["p",4,4,""],["p",5,1,""]]}],
  ["Cuantos más bomberos van a un incendio, mayores son los daños. ¿Los bomberos causan los daños?", ["<b>No</b>. Las dos cosas dependen de otra: el <b>tamaño del incendio</b>."]],
  ["Todos los puntos de una nube están en la recta $y = -3x + 20$. ¿Cuánto vale $r$?", ["Están en una recta que decrece: $r = -1$."]]]},
-{t:"Recta de regresión", d:"La recta que mejor se ajusta, para estimar.",
+{t:"Regresión lineal y cuadrática", d:"La recta o la parábola que mejor se ajusta, para estimar.",
  f:[
  ["La recta de regresión", R`<p>De $y$ sobre $x$, para estimar $y$ sabiendo $x$:</p><div class='tc-reg'>$$y - \bar{y} = \dfrac{\sigma_{xy}}{\sigma_x^2} \cdot (x - \bar{x})$$</div><p>Pasa por $(\bar{x}, \bar{y})$. Con los datos de horas y nota:</p>` + A.reg + R`<p>Para estimar $x$ sabiendo $y$, se usa la de $x$ sobre $y$, con $\sigma_y^2$.</p><p><b>¿Me fío?</b> Sí, si $|r|$ está cerca de 1 y el valor está <b>entre los datos</b>.</p>`, A.g("Horas de estudio","Nota",[0,6,1],[0,6,1],1)]],
  e:[

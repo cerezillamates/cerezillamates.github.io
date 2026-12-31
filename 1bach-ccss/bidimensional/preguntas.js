@@ -17,7 +17,7 @@ B(3,"La nube de la gráfica tiene un $r$ cercano a…",["Bajan y están casi en 
 B(3,"Si $r = 0,6$, ¿qué tanto por ciento de lo que cambia $y$ se explica con $x$?",["$$0,6^2 = 0,36 = 36 \\%$$"],"Determinación",36,"%","$r^2$");
 B(3,"$r = 0$ quiere decir que…",["$r$ solo mide lo cerca que están de una recta."],"Interpretar",["no hay relación lineal","no hay ninguna relación","los puntos están en una recta horizontal"],"","Puede haber otra forma.");
 B(4,R`La recta de regresión pasa siempre por…`,["El punto de las medias."],"La recta",[R`$(\bar{x}, \bar{y})$`,"el origen","todos los puntos"],"","El centro de la nube.");
-B(4,R`Si $\sigma_{xy} = 8$ y $\sigma_x = 2$, ¿cuál es la pendiente de la recta de regresión de $y$ sobre $x$?`,[R`$$\dfrac{8}{2^2} = 2$$`],"Pendiente",2,"",R`Entre $\sigma_x^2$.`);
+B(4,"La recta tiene $R^2 = 0,21$ y la parábola, $R^2 = 0,97$. ¿Qué modelo conviene?",["El $R^2$ más cercano a 1 es el de la parábola."],"Cuadrática",["la parábola","la recta","ninguno, no hay relación"],"","Cuanto más cerca de 1, mejor se ajusta.");
 B(4,R`$\bar{x} = 5$, $\bar{y} = 20$ y la pendiente es 3. ¿Cuál es la ordenada en el origen?`,[R`$$y - 20 = 3(x - 5)$$$$y = 3x + 5$$Es <b>5</b>.`],"Escribir la recta",5,"","Pasa por el punto de las medias.");
 B(4,"Los datos van de $x = 10$ a $x = 50$ y $r = 0,93$. ¿Qué estimación es más fiable?",["La que está entre los datos."],"Fiabilidad",["la de $x = 30$","la de $x = 90$","la de $x = 0$"],"","Interpolar o extrapolar.");
 B(4,"La recta es $y = -0,5x + 30$. El coeficiente de correlación…",["Tiene el signo de la pendiente."],"Signo",["es negativo","es positivo","vale $-0,5$"],"","La pendiente no es $r$.");
