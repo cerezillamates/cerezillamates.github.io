@@ -1,4 +1,6 @@
 {
+ "id": "/",
+ "lang": "es",
  "name": "Matemáticas · Seño Mercedes Cerezo",
  "short_name": "Mates",
  "start_url": "/",
@@ -21,6 +23,13 @@
    "src": "/assets/logo-512.png",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "/assets/logo-512-lleno.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
- ]
+ ],
+ "description": "Fichas de matemáticas con sus ejercicios resueltos, de 1.º de ESO a 2.º de Bachillerato."
 }

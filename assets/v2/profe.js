@@ -4,6 +4,9 @@
    La frase no está aquí: solo su huella SHA-256. En su navegador se guarda la frase y en cada visita
    se comprueba su huella, así que no basta con copiar la huella del código.
    Es una barrera para el alumnado, no una protección total. */
+/* La versión para cada pantalla (ordenador, tablet, pizarra o móvil) y la app van en aparato.js. Se carga desde aquí porque
+   este archivo está en la cabecera de todas las páginas, y así la página ya sale con su tamaño. */
+if(document.currentScript && document.readyState === "loading") document.write('<script src="' + document.currentScript.src.replace(/profe\.js.*$/, "aparato.js?v=20261231a") + '"><\/script>');
 (function(){
   var H = "f7e6daeb0dae4f1b74c7a526fc04c7e1917ec55a8e7b9343f9b5291f1d3887f3", K = "mates:profe", d = document.documentElement;
   var css = 'html:not(.profe) [data-imprimir],html:not(.profe) .solo-profe,html:not(.profe) button[onclick="print()"],html:not(.profe) a[href$="apuntes.pdf"],html:not(.profe) a[href*="Apuntes_"],html:not(.profe) a[href$=".pdf"]:not([href^="http"]),html:not(.profe) a[href$=".docx"]:not([href^="http"]),html:not(.profe) a[download],html:not(.profe) [data-descarga]{display:none!important}'
