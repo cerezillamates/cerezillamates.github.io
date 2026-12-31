@@ -61,3 +61,15 @@ body.btt{--bg:#fff;--ink:var(--tinta);--line:var(--linea);--rose:var(--rojo);--r
 @media (max-width:560px){.btt .rp-temas{grid-template-columns:repeat(2,minmax(0,auto));justify-content:space-between;gap:2px 8px;font-size:.92em}.btt .rp-temas label{gap:5px}.btt .rp-temas input{width:20px;height:20px}.btt .rp-temas b{min-width:1.15em}.btt .rp-temas span{min-width:0;overflow-wrap:anywhere;hyphens:auto}}
 .btt .rp .bt-aviso{margin-top:0}
 @media (min-width:821px){.btt .bt-t2 tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}.btt .bt-t2 tr{display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}.btt .bt-t2 td{border:0}}
+/* cuatro para empezar (repaso.js): las cuatro a la vez en la pizarra */
+.btt .m-papel>.m-tit{flex:none;padding-right:40px}.btt .rp-4{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px 34px;font-size:1.06em}
+.btt .rp-4>section{display:flex;flex-direction:column;min-height:0;border-top:2px solid var(--tema);padding-top:6px}
+.btt .rp-4 h2{display:flex;align-items:center;gap:.4em;margin:0 0 4px;font:700 1.7em/1 var(--boli);color:var(--b-rojo)}.btt .rp-4 h2 small{font:400 .5em var(--f-texto);color:var(--tinta-2)}
+.btt .rp-q{flex:0 1 auto;min-height:0;overflow:auto;line-height:1.4}.btt .rp-q p{margin:.25em 0}
+.btt .rp-q .tc-graf,.btt .rp-q svg{max-height:22vh;width:auto;max-width:100%}
+.btt .rp-o{list-style:none;counter-reset:o;margin:.35em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.3em 1.8em}.btt .rp-o li{counter-increment:o}.btt .rp-o li::before{content:counter(o,lower-alpha) ") ";font-weight:700;color:var(--b-azul)}
+.btt .rp-r{flex:none;margin:.2em 0 0;font:700 1.5em/1.25 var(--boli);color:var(--b-rojo)}.btt .rp-r:empty{display:none}.btt .rp-r .katex{font-size:.85em}
+.btt .rp-4 .bt-b{flex:none;margin-left:auto;min-height:44px;font:700 17px var(--f-titulo);padding:0 .9em}
+.btt .rp-4.una{display:block;overflow:auto}.btt .rp-4.una>section:not(.sola){display:none}.btt .rp-pasos{margin-top:.6em;line-height:1.5}.btt .rp-4.una .rp-q{overflow:visible}
+.btt .rp-4.una .tc-graf{max-height:42vh}
+@media (max-width:760px){.btt .m-hoja:has(.rp-4)::before{display:none}.btt .m-papel:has(.rp-4){overflow:auto}.btt .rp-4{display:block;flex:none}.btt .rp-4>section{margin-bottom:22px}.btt .rp-q{overflow:visible}}
