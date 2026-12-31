@@ -205,6 +205,14 @@ kbd{font:600 .85em var(--f-texto);border:1px solid var(--cuadro-fuerte);border-b
 .tabla tr.grupo th{color:var(--tinta);font-size:.95rem;padding-top:14px}
 .tabla td.c,.tabla th.c{text-align:center}
 .desliza{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* tabla de datos de un enunciado (class="tdat"): a la letra del enunciado, para que se lea en la pizarra */
+.tdat{border-collapse:collapse;margin:.3em 0 .5em;max-width:100%;font-variant-numeric:tabular-nums}
+.tdat :is(th,td){border:1px solid #cfd8e8;padding:.18em .7em;text-align:center;vertical-align:middle}
+.tdat th{font-weight:700}
+.tdat thead tr>*{border-bottom:1.5px solid #4b5364}
+.tdat tbody th{text-align:left}
+.tdat thead th:first-child:empty{border-color:transparent transparent #4b5364}
+@media (max-width:600px){.tdat{font-size:.86em}.tdat :is(th,td){padding:.2em .42em}}
 
 /* ---------- Figuras y laboratorios interactivos ---------- */
 figure{margin:24px 0}

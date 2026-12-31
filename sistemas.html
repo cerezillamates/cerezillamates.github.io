@@ -10,7 +10,7 @@
 /* La página antigua de Sistemas ya no está: cada dirección va a su ficha o a su ejercicio */
 (function(){
   var h = location.hash.slice(1), b = "2bach-ccss/sistemas/", m = h.match(/^e(\d+)$/), d = b;
-  if (m) d = m[1] === "29" ? "2bach-ccss/matrices/selectividad.html#ej-m59" : m[1] === "33" ? "2bach-ccss/matrices/selectividad.html#ej-m91" : b + "selectividad.html#ej-" + m[1];
+  if (m) d = m[1] === "29" ? "2bach-ccss/matrices/selectividad.html#ej-m59" : m[1] === "33" ? "2bach-ccss/matrices/selectividad.html#ej-m326" : b + "selectividad.html#ej-" + m[1];
   else if (/^(tabla|ejercicios|repaso)/.test(h)) d = b + "selectividad.html";
   location.replace(d);
 })();
