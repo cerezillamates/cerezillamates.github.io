@@ -22,5 +22,5 @@ B(4, "Desarrolla $(2x - 5)^2$", ["$$(2x)^2 - 2 \\cdot 2x \\cdot 5 + 5^2$$$$4x^2 
 B(4, "Desarrolla $(3x + 2)(3x - 2)$", ["$$(3x)^2 - 2^2$$$$9x^2 - 4$$"], "Suma por diferencia", ["$9x^2 - 4$", "$9x^2 + 4$", "$9x^2 - 12x + 4$"], "", "Suma por diferencia: diferencia de cuadrados.");
 B(4, "Saca todo el factor común posible en $6x^3 - 9x^2 + 3x$", ["En los tres términos se repite $3x$.$$3x(2x^2 - 3x + 1)$$"], "Factor común", ["$3x(2x^2 - 3x + 1)$", "$3x(2x^2 - 3x)$", "$3(2x^3 - 3x^2 + x)$"], "", "Al sacar $3x$ del último término queda un 1.");
 B(4, "Descompón en factores $x^2 - 49$", ["Es una diferencia de cuadrados: $x^2$ y $7^2$.$$(x + 7)(x - 7)$$"], "Descomponer", ["$(x + 7)(x - 7)$", "$(x - 7)^2$", "$x(x - 49)$"], "", "¿De qué número es cuadrado el 49?");
-B(4, "Simplifica $\\dfrac{5x^2 + 10x}{5x}$", ["Saco factor común arriba.$$\\dfrac{5x(x + 2)}{5x} = x + 2$$"], "Simplificar", ["$x + 2$", "$x + 10x$", "$x^2 + 2$"], "", "Saca factor común antes de tachar.");
+B(4, "Descompón en factores $x^3 - 4x$", ["Factor común $x$, y queda una diferencia de cuadrados.$$x(x^2 - 4)$$$$x(x + 2)(x - 2)$$"], "Descomponer", ["$x(x + 2)(x - 2)$", "$x(x - 2)^2$", "$(x^2 + 2)(x - 2)$"], "", "Primero, factor común.");
 })();

@@ -1,4 +1,4 @@
-/* Vectores y rectas: una ficha por tipo de problema */
+/* Geometría: una ficha por tipo de problema */
 (function(){
 var R = String.raw, F = K.fl, C = K.co, A = K.ra, O = K.ob, T = TEMA.apartados;
 K.tipos(1, [

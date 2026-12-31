@@ -8,7 +8,7 @@ TEMA.info = {
     {num:1, corto:"Lenguaje algebraico", titulo:"Lenguaje algebraico", desc:"Del español al álgebra y valor numérico.", listo:true},
     {num:2, corto:"Monomios", titulo:"Monomios", desc:"Coeficiente, parte literal y grado. Operaciones.", listo:true},
     {num:3, corto:"Polinomios", titulo:"Polinomios", desc:"Grado, valor numérico, suma, resta y producto.", listo:true},
-    {num:4, corto:"Identidades", titulo:"Identidades notables y factor común", desc:"Cuadrado de una suma y de una resta, suma por diferencia, factor común y simplificar.", listo:true}
+    {num:4, corto:"Identidades", titulo:"Identidades notables y factor común", desc:"Cuadrado de una suma y de una resta, suma por diferencia, factor común y descomponer en factores.", listo:true}
   ],
   /* Sesiones de clase: fichas | en clase | actividades. F = ficha (fichas.js) y detrás de ella, los ejercicios que le siguen:
      L = los ejemplos de esa pantalla de la explicación, E = ejercicio de clase. A = actividad (assets/v2/retos-banco.js) */

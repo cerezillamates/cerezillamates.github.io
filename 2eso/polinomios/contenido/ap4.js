@@ -24,7 +24,7 @@ TEMA.registrar({
       pasos:[R`<b>a)</b> Factor común $x$: $x(x^2 - 9)$`, R`Resta de cuadrados: $x(x + 3)(x - 3)$`, R`<b>b)</b> Factor común 3: $3(x^2 + 2x + 1)$`, R`Cuadrado de una suma: $3(x + 1)^2$`],
       res:R`a) $x(x+3)(x-3)$ &nbsp; b) $3(x+1)^2$`,
       clave:String.raw`En a) queda $x^2 - 9$ y en b), $x^2 + 2x + 1$: las dos son identidades.` },
-    { nivel:"Reto", min:7, enun:R`Simplifica:<br><b>a)</b> $\dfrac{3a}{3a^2 + 6a}$ $\qquad$ <b>b)</b> $\dfrac{x^2 - 9}{x^2 - 6x + 9}$`,
+    { nivel:"Reto", min:7, enun:R`Ampliación. Simplifica:<br><b>a)</b> $\dfrac{3a}{3a^2 + 6a}$ $\qquad$ <b>b)</b> $\dfrac{x^2 - 9}{x^2 - 6x + 9}$`,
       pasos:[R`<b>a)</b> Factor común abajo: $\dfrac{3a}{3a(a + 2)} = \dfrac{1}{a + 2}$`, R`<b>b)</b> Descompongo los dos: $\dfrac{(x + 3)(x - 3)}{(x - 3)^2} = \dfrac{x + 3}{x - 3}$`],
       res:R`a) $\dfrac{1}{a+2}$ &nbsp; b) $\dfrac{x+3}{x-3}$`,
       clave:R`Solo se tacha lo que multiplica a todo. En $\dfrac{x^2-9}{x^2-6x+9}$ no se pueden tachar los $x^2$.` }
@@ -40,7 +40,7 @@ TEMA.registrar({
       pasos:[R`<b>a)</b> $(x + 5)^2$`, R`<b>b)</b> $(3x)^2 - 2^2 = (3x + 2)(3x - 2)$`, R`<b>c)</b> $x^2(x^2 - 1) = x^2(x + 1)(x - 1)$`], res:R`a) $(x+5)^2$ &nbsp; b) $(3x+2)(3x-2)$ &nbsp; c) $x^2(x+1)(x-1)$` },
     { nivel:"Problema", enun:R`Descompón $2x^3 - 12x^2 + 18x$.`,
       pasos:[R`Factor común $2x$: $2x(x^2 - 6x + 9)$`, R`Cuadrado de una resta: $2x(x - 3)^2$`], res:R`$2x(x - 3)^2$` },
-    { nivel:"Problema", enun:R`Simplifica: <b>a)</b> $\dfrac{x}{x^2 + 2x}$ $\quad$ <b>b)</b> $\dfrac{2x^2 + 10x}{3x^3 + 15x^2}$ $\quad$ <b>c)</b> $\dfrac{2x^2 - 2x}{2x^3}$`,
+    { nivel:"Problema", enun:R`Ampliación. Simplifica: <b>a)</b> $\dfrac{x}{x^2 + 2x}$ $\quad$ <b>b)</b> $\dfrac{2x^2 + 10x}{3x^3 + 15x^2}$ $\quad$ <b>c)</b> $\dfrac{2x^2 - 2x}{2x^3}$`,
       pasos:[R`<b>a)</b> $\dfrac{x}{x(x + 2)} = \dfrac{1}{x + 2}$`, R`<b>b)</b> $\dfrac{2x(x + 5)}{3x^2(x + 5)} = \dfrac{2}{3x}$`, R`<b>c)</b> $\dfrac{2x(x - 1)}{2x^3} = \dfrac{x - 1}{x^2}$`], res:R`a) $\dfrac{1}{x+2}$ &nbsp; b) $\dfrac{2}{3x}$ &nbsp; c) $\dfrac{x-1}{x^2}$` },
     { nivel:"Para pensar", enun:R`Calcula sin calculadora: <b>a)</b> $101^2$ $\quad$ <b>b)</b> $98 \cdot 102$`,
       pasos:[R`<b>a)</b> $(100 + 1)^2 = 10000 + 200 + 1 = 10201$`, R`<b>b)</b> $(100 - 2)(100 + 2) = 10000 - 4 = 9996$`], res:"a) 10 201 &nbsp; b) 9996" }
@@ -73,7 +73,7 @@ TEMA.registrar({
     { titulo:"Descomponer en factores", cuerpo:[
       {ej:{enun:R`Descompón $\;2x^3 - 50x$`, pasos:[R`Factor común: $2x(x^2 - 25)$`, R`Resta de cuadrados: $2x(x + 5)(x - 5)$`], res:R`$2x(x + 5)(x - 5)$`,
         clave:"Primero, factor común. Después, ¿queda una identidad notable?"}},
-      {ej:{etq:"Simplificar", enun:R`Simplifica $\;\dfrac{x^2 + 5x}{x^2 - 25}$`, pasos:[R`$\dfrac{x(x + 5)}{(x + 5)(x - 5)} = \dfrac{x}{x - 5}$`]}}
+      {ej:{etq:"Simplificar", enun:R`Ampliación. Simplifica $\;\dfrac{x^2 + 5x}{x^2 - 25}$`, pasos:[R`$\dfrac{x(x + 5)}{(x + 5)(x - 5)} = \dfrac{x}{x - 5}$`]}}
     ]},
     { titulo:"Errores típicos", cuerpo:[
       {aviso:[R`<b>El cuadrado de cada uno.</b> $(x + 3)^2$ no es $x^2 + 9$. Falta $6x$.`], etq:"Error 1"},

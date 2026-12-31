@@ -113,7 +113,7 @@ window.CLAVES = {
   "El que tiene 4 retrasos recibe más que el que tiene 8.",
   "En a) busco lo que pago y en b) lo que costaba antes. Los 9,75 € son el 65 %.",
   "Divido entre 70 €, lo que costaba antes.",
-  "El IVA se suma al precio: tiene que salir más de 1200 €.",
+  "El IVA se suma al precio: tiene que salir más de 450 €.",
   "El IVA se calcula sobre el precio ya rebajado."],
 "★": ["Cambio solo una cosa cada vez: primero las gallinas y después los días.",
   "Cuando no hay precio, pruebo con 100 €.",

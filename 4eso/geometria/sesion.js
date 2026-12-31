@@ -29,5 +29,15 @@ m: [
 m: [
  ["Halla la pendiente de las perpendiculares a $y = 3x + 1$.", ["Le cambio el signo al 3.", "$-3$"], 1, ["Es la inversa y con el signo cambiado.", "$-\\dfrac{1}{3}$"], "Las dos pendientes multiplicadas tienen que dar $-1$."],
  ["¿Cómo son las rectas $2x - y + 3 = 0$ y $4x - 2y + 1 = 0$?", ["Las dos tienen pendiente 2.", "Son la misma recta."], 2, ["Las ordenadas son 3 y $\\dfrac{1}{2}$: son paralelas."], "Con la misma pendiente falta mirar la ordenada en el origen."],
- ["Halla la mediatriz del segmento de extremos $(0, 0)$ y $(4, 2)$.", ["Punto medio: $(2, 1)$. Pendiente: $\\dfrac{1}{2}$.", "$y - 1 = \\dfrac{1}{2}(x - 2)$"], 2, ["$y - 1 = -2(x - 2)$", "$y = -2x + 5$"], "$\\dfrac{1}{2}$ es la pendiente del segmento, y la mediatriz es perpendicular."]]}
+ ["Halla la mediatriz del segmento de extremos $(0, 0)$ y $(4, 2)$.", ["Punto medio: $(2, 1)$. Pendiente: $\\dfrac{1}{2}$.", "$y - 1 = \\dfrac{1}{2}(x - 2)$"], 2, ["$y - 1 = -2(x - 2)$", "$y = -2x + 5$"], "$\\dfrac{1}{2}$ es la pendiente del segmento, y la mediatriz es perpendicular."]]},
+/* 4. Semejanza y cuerpos geométricos */
+{e: [
+ ["Calcula $\\sqrt[3]{\\dfrac{8}{27}}$", "$\\dfrac{2}{3}$"],
+ ["Halla $x$ en $\\dfrac{x}{2} = \\dfrac{x + 3}{5}$", "$x = 2$"],
+ ["La hipotenusa mide 10 y un cateto, 6. ¿Cuánto mide el otro?", "$8$"],
+ ["Calcula $(2\\sqrt{3})^2$", "$12$"]],
+m: [
+ ["Una maqueta tiene escala $1 : 20$. ¿Por cuánto multiplico su área para hallar la real?", ["$k = 20$", "Multiplico por 20."], 2, ["$k^2 = 400$: multiplico por 400."], "Con 20 se pasan las longitudes. Las áreas van con $k^2$."],
+ ["Un cono tiene 3 cm de radio y 5 cm de generatriz. Halla su volumen.", ["$V = \\dfrac{\\pi \\cdot 3^2 \\cdot 5}{3}$", "$V = 15\\pi$ cm³"], 1, ["$h = \\sqrt{5^2 - 3^2} = 4$", "$V = \\dfrac{\\pi \\cdot 3^2 \\cdot 4}{3} = 12\\pi$ cm³"], "En el volumen va la altura, no la generatriz."],
+ ["El volumen de una esfera es 8 veces el de otra. ¿Cuántas veces es mayor su radio?", ["$k = 8$", "Es 8 veces mayor."], 1, ["$k^3 = 8$", "$k = 2$: es el doble."], "8 es la razón de los volúmenes, $k^3$."]]}
 ];
