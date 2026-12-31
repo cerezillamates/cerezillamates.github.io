@@ -244,8 +244,8 @@ let cargando = null;
 function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
-    window.PAU ? null : script("pau/datos.js?v=202612310741")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=202612310741").catch(() => null));
+    window.PAU ? null : script("pau/datos.js?v=202612311528")
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=202612311528").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -996,8 +996,9 @@ function monta(){
       if(ex) fijos.push(ex);
       else { const h = art.querySelector("header h3, header h4") || art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
     });
-    const posibles = POSIBLES.filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${k}`, suelto:true, posible:true, _t:t,
-      c: "Aún no ha salido en la PAU" + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:x.sol, f:[], L:[]}));
+    /* CL.propios[página]: ejercicios propios, de tipos que en la PAU casi no se ven; siempre al final de su tarjeta */
+    const posibles = POSIBLES.concat((CL.propios || {})[pagina] || []).filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${s0 || 0}-${k}`, suelto:true, posible:true, _t:t,
+      c: (x.propio ? "No es de la PAU" : "Aún no ha salido en la PAU") + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:x.sol, f:[], L:[]}));
     posibles.forEach(e => e._prio = 3);
     const ya = t.ex.filter(e => !e.suelto && !e._termina && yaHecho(e));
     /* el ejercicio para explicar el subapartado: primero los de 2026; entre ellos, el de más nivel y el más completo (lo más típico del subtipo y lo que más pregunta) */
