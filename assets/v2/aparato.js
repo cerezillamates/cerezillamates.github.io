@@ -59,7 +59,7 @@ st.textContent =
   SIN(".pzc:not(.con-sol)") + "{grid-template-rows:auto auto 1fr;background:#f5f6f8}" + SIN(".pzc:not(.con-sol) .pzc-medio") + "{display:none}" + SIN(".pzc:not(.con-sol) .pzc-cab") + "{max-height:80vh;background:#fff}" + SIN(".pzc-bot") + "{background:#fff}" +
   SIN(".pzc.con-sol .pzc-medio") + "{grid-template:minmax(0,1fr)/minmax(0,1fr)}" + SIN(".pzc-sol") + "{border:0;width:100%;max-width:1200px;margin:0 auto;box-sizing:border-box}" +
   SIN(".tpau-pizarra") + "{touch-action:auto}" + SIN(".piz-zona") + "{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 12px}" +
-  SIN(".piz-flota", ".piz-graf", ".piz-sol:not(.grande)") + "{position:static!important;width:auto!important;height:auto!important;max-width:1200px!important;max-height:none!important;margin:12px auto 0;box-shadow:none;overflow:visible}" +
+  SIN(".piz-flota", ".piz-graf", ".piz-sol.piz-sol") + "{position:static!important;width:auto!important;height:auto!important;max-width:1200px!important;max-height:none!important;margin:12px auto 0;box-shadow:none;overflow:visible}" +
   SIN(".piz-flota", ".piz-graf") + "{border:0;border-radius:0}" + SIN(".piz-asa") + "{cursor:default;background:none;border:0}" + SIN(".piz-asa>span::before") + "{content:none}" + SIN(".piz-flota .piz-flota-cuerpo") + "{display:block!important;max-height:none;touch-action:auto}" +
   SIN(".piz-sol") + "{border:0;border-top:2px solid #e35b61}" + SIN(".piz-barra") + "{justify-content:center}" + SIN(".piz-nav") + "{justify-content:center}" + SIN(".piz-barra .piz-nav button") + "{min-height:44px;padding:8px 16px;font-size:1rem}" +
   "@media (max-width:480px){" + SIN(".piz-barra .piz-nav button") + "{padding:8px 11px;font-size:.95rem}}" +
@@ -114,8 +114,8 @@ document.addEventListener("DOMContentLoaded", function(){
     port.appendChild(instala); }
 });
 /* sin pizarra, la solución sale debajo del enunciado: se baja hasta ella. Y los rótulos no hablan de una pizarra que no está */
-document.addEventListener("click", function(ev){ var b = ev.target.closest && ev.target.closest(".piz-nav [data-acc=ver]"); if(!b || !sinPizarra()) return;
-  setTimeout(function(){ var s = document.querySelector(".piz-sol"); if(s && !s.hidden) s.scrollIntoView({block: "start"}); }, 0); });
+document.addEventListener("click", function(ev){ var b = ev.target.closest && ev.target.closest(".piz-nav [data-acc=ver],.tpau-versol"); if(!b || !sinPizarra()) return;
+  setTimeout(function(){ var s = document.querySelector(".piz-sol"); if(s && !s.hidden) s.scrollIntoView({block: "start"}); }, 60); });
 document.addEventListener("mouseover", function(ev){ var e = sinPizarra() && ev.target.closest && ev.target.closest("[title='Abrir en la pizarra']"); if(e) e.title = "Abrir el ejercicio"; });
 /* las teclas P y W abren la pizarra en las fichas de la ESO: sin pizarra no hacen nada */
 window.addEventListener("keydown", function(ev){ if(/^[pw]$/i.test(ev.key) && !ev.ctrlKey && !ev.metaKey && !ev.altKey && sinPizarra() && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) ev.stopPropagation(); }, true);
