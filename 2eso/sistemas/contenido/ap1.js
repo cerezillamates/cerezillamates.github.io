@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {rectas:()=>"",sis:()=>"",tabla:()=>""}, S = A.sis;
 TEMA.registrar({
   num: 1, titulo: "Sistemas de ecuaciones",
+  videos: [{t:"Vídeo. Resolver un sistema por los tres métodos (Profesor10demates)", url:"https://www.youtube.com/watch?v=pWnZrFMX2bA"}, {t:"Vídeo. Reducción, paso a paso (Profesor10demates)", url:"https://www.youtube.com/watch?v=FrMSQA1OQ64"}, {t:"Vídeo. Resolver un sistema con la gráfica (Profesor10demates)", url:"https://www.youtube.com/watch?v=wkfy5ai53Kk"}],
   clase: [
     { nivel:"Aplicación", min:5, enun:R`Comprueba si $x = 2$, $y = 1$ es solución de cada sistema:<br><b>a)</b> ${S("x + y = 3","2x - y = 3")} $\qquad$ <b>b)</b> ${S("x + 2y = 4","3x - y = 4")}`,
       pasos:[R`<b>a)</b> $2 + 1 = 3$ ✓ y $2 \cdot 2 - 1 = 3$ ✓. Sí`, R`<b>b)</b> $2 + 2 \cdot 1 = 4$ ✓, pero $3 \cdot 2 - 1 = 5$, y no 4 ✗. No`],

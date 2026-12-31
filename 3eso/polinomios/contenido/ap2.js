@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {area:()=>""};
 TEMA.registrar({
   num: 2, titulo: "Identidades notables",
+  videos: [{t:"Vídeo. De un polinomio a una identidad notable (Profesor10demates)", url:"https://www.youtube.com/watch?v=VhNzjNUGjF4"}],
   clase: [
     { nivel:"Aplicación", min:5, enun:R`Desarrolla:<br><b>a)</b> $(3x - 5)^2$ $\qquad$ <b>b)</b> $(2x^2 + 3)^2$ $\qquad$ <b>c)</b> $(4x - 1)(4x + 1)$`,
       pasos:[R`<b>a)</b> $(3x)^2 - 2 \cdot 3x \cdot 5 + 5^2 = 9x^2 - 30x + 25$`, R`<b>b)</b> $(2x^2)^2 + 2 \cdot 2x^2 \cdot 3 + 3^2 = 4x^4 + 12x^2 + 9$`, R`<b>c)</b> $(4x)^2 - 1^2 = 16x^2 - 1$`],

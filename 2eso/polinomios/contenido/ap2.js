@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {tabla:()=>""};
 TEMA.registrar({
   num: 2, titulo: "Monomios",
+  videos: [{t:"Vídeo. Monomios: coeficiente, parte literal y grado (Profesor10demates)", url:"https://www.youtube.com/watch?v=JkiAV2vtwr0&t=69s"}],
   clase: [
     { nivel:"Aplicación", min:4, enun:R`Di el coeficiente, la parte literal y el grado:<br><b>a)</b> $7x^3$ $\qquad$ <b>b)</b> $-x^2$ $\qquad$ <b>c)</b> $5a^2b$ $\qquad$ <b>d)</b> $\dfrac{x}{2}$`,
       pasos:[R`<b>a)</b> Coeficiente $7$, parte literal $x^3$, grado 3`, R`<b>b)</b> Coeficiente $-1$, parte literal $x^2$, grado 2`, R`<b>c)</b> Coeficiente $5$, parte literal $a^2b$, grado $2 + 1 = 3$`, R`<b>d)</b> Coeficiente $\dfrac{1}{2}$, parte literal $x$, grado 1`],

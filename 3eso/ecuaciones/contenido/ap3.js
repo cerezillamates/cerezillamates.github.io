@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {tabla:()=>"",rect:()=>"",moviles:()=>""};
 TEMA.registrar({
   num: 3, titulo: "Problemas con ecuaciones",
+  videos: [{t:"Vídeo. Problema: el área de un rectángulo (Profesor10demates)", url:"https://www.youtube.com/watch?v=3SYb0jiKFnw"}],
   clase: [
     { nivel:"Aplicación", min:6, enun:"Al multiplicar el número anterior y el siguiente a un número dado, sale 360. ¿De qué número se trata?",
       pasos:[R`Número: $x$. Anterior: $x - 1$. Siguiente: $x + 1$`, R`$(x - 1)(x + 1) = 360$`, R`$x^2 - 1 = 360 \;\Rightarrow\; x^2 = 361$`, R`$x = \pm\sqrt{361} = \pm 19$`],

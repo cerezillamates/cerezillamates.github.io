@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {area:()=>""};
 TEMA.registrar({
   num: 3, titulo: "Polinomios",
+  videos: [{t:"Vídeo. Sumar, restar y multiplicar polinomios (Profesor10demates)", url:"https://www.youtube.com/watch?v=ShEPfc9TD0w"}],
   clase: [
     { nivel:"Aplicación", min:5, enun:R`Dado $P(x) = 2x^3 - 5x + 1$:<br><b>a)</b> Di su grado y su término independiente. $\qquad$ <b>b)</b> Calcula $P(2)$ y $P(-1)$.`,
       pasos:[R`<b>a)</b> El mayor exponente es 3: grado 3. Término independiente: $1$`, R`<b>b)</b> $P(2) = 2 \cdot 2^3 - 5 \cdot 2 + 1 = 16 - 10 + 1 = 7$`, R`$P(-1) = 2 \cdot (-1)^3 - 5 \cdot (-1) + 1 = -2 + 5 + 1 = 4$`],

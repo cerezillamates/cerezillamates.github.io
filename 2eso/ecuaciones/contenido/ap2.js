@@ -3,6 +3,7 @@
 const R = String.raw;
 TEMA.registrar({
   num: 2, titulo: "Ecuaciones con denominadores",
+  videos: [{t:"Vídeo. Ecuaciones con denominadores (Profesor10demates)", url:"https://www.youtube.com/watch?v=MYe2Rv-bttc"}],
   clase: [
     { nivel:"Aplicación", min:5, enun:R`Resuelve:<br><b>a)</b> $\dfrac{x}{3} = 5$ $\qquad$ <b>b)</b> $\dfrac{x}{2} + 3 = 7$ $\qquad$ <b>c)</b> $\dfrac{2x}{5} = 4$`,
       pasos:[R`<b>a)</b> $x = 5 \cdot 3 = 15$`, R`<b>b)</b> $\dfrac{x}{2} = 4 \;\Rightarrow\; x = 8$`, R`<b>c)</b> $2x = 20 \;\Rightarrow\; x = 10$`],

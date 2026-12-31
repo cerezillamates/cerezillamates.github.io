@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {tabla:()=>"",rect:()=>""};
 TEMA.registrar({
   num: 4, titulo: "Problemas con ecuaciones",
+  videos: [{t:"Vídeo. Problema: los lados de un rectángulo (Profesor10demates)", url:"https://www.youtube.com/watch?v=CsqovfqFjUg"}],
   clase: [
     { nivel:"Aplicación", min:5, enun:"El triple de la edad de Sofía más 7 años es la edad de su padre, que tiene 49. ¿Qué edad tiene Sofía?",
       pasos:[R`Edad de Sofía: $x$`, R`$3x + 7 = 49$`, R`$3x = 42 \;\Rightarrow\; x = 14$`, R`Compruebo: $3 \cdot 14 + 7 = 49$ ✓`],

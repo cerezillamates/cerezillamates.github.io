@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {division:()=>"",ruffini:()=>""};
 TEMA.registrar({
   num: 3, titulo: "División de polinomios y Ruffini",
+  videos: [{t:"Vídeo. División de polinomios (Profesor10demates)", url:"https://www.youtube.com/watch?v=jfoz8cyl4S8"}, {t:"Vídeo. Dividir por Ruffini (Profesor10demates)", url:"https://www.youtube.com/watch?v=YcP3-Piymlc"}],
   clase: [
     { nivel:"Aplicación", min:7, enun:R`Divide: $\;(2x^3 - 3x^2 + 5x - 1) : (x^2 - 2x + 1)$`,
       pasos:[A.division([2,-3,5,-1],[1,-2,1]), R`Compruebo el grado: el resto es de grado 1, menor que 2 ✓`],

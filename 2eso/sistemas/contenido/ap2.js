@@ -3,6 +3,7 @@
 const R = String.raw, A = window.ALG || {tabla:()=>"",sis:()=>""}, S = A.sis;
 TEMA.registrar({
   num: 2, titulo: "Problemas con sistemas",
+  videos: [{t:"Vídeo. Problema: cabezas y patas (Profesor10demates)", url:"https://www.youtube.com/watch?v=ibhC36gfelc&t=256s"}],
   clase: [
     { nivel:"Aplicación", min:5, enun:"Dos números suman 81 y su diferencia es 19. ¿Cuáles son?",
       pasos:[R`Número mayor: $x$. Número menor: $y$`, S("x + y = 81","x - y = 19"), R`Sumo: $2x = 100 \;\Rightarrow\; x = 50$`, R`$50 + y = 81 \;\Rightarrow\; y = 31$`],
