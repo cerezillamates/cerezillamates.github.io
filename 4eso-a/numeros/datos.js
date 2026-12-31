@@ -20,7 +20,7 @@ K.tema("4.º ESO A", "4eso-a.html", "Números reales", "Racionales e irracionale
  I("Escribe como intervalo:", [["$x < 4$",R`$(-\infty, 4)$`],[R`$1 \le x \le 6$`,"$[1, 6]$"],["$-3 < x < 0$","$(-3, 0)$"]]),
  ["Escribe el intervalo que está dibujado.", ["El −2 no entra y el 4 sí.$$(-2, 4]$$"], L.int(-4, 6, [[-2, 4, 0, 1]])],
  ["¿Entre qué dos números enteros está $\\sqrt{50}$? ¿De cuál está más cerca?", [R`$$7^2 = 49 \qquad 8^2 = 64$$Entre 7 y 8, muy cerca del <b>7</b>.`]],
- ["Una piscina tiene que tener el agua a 24 °C como mínimo y a menos de 30 °C. Escríbelo con un intervalo.", ["El 24 entra y el 30 no.$$[24, 30)$$"]]]},
+ ["Una piscina tiene que tener el agua a 24 °C como mínimo y a menos de 30 °C. Escríbelo con un intervalo.", ["El 24 entra y el 30 no. La temperatura tiene que estar en <b>$[24, 30)$</b>."]]]},
 {t:"Aproximaciones y errores", d:"Redondear y saber cuánto me equivoco.",
  tp:[
  ["Redondear", F(["Miro la primera cifra que quito", "0 a 4: igual", "5 a 9: sumo 1"]) + C(["Así", TABLA([["$3,1416$","Redondeo"],["A las décimas","$3,1$"],["A las centésimas","$3,14$"],["A las milésimas","$3,142$"]])], ["Con números grandes", "18 742 a los miles: <b>19 000</b>.<br>Pongo ceros en lo que quito."]) + O("$4,97$ a las décimas es $5,0$."), 0,
@@ -30,19 +30,19 @@ K.tema("4.º ESO A", "4eso-a.html", "Números reales", "Racionales e irracionale
  ojo:{ojo:["Redondea una sola vez, desde el número del principio: $2,346$ a las décimas es $2,3$, aunque $2,346 \\approx 2,35$."], truco:["En los problemas, no redondees hasta el final."]},
  c:[
  I("Redondea a las centésimas:", [["$5,678$","$5,68$"],["$12,0349$","$12,03$"],["$0,996$","$1,00$"]]),
- I("Redondea a los millares:", [["$48\\,620$","$49\\,000$"],["$7\\,391$","$7\\,000$"]]),
- [R`Escribe $\dfrac{22}{7}$ con dos decimales.`, [R`$$22 : 7 = 3,1428…$$$$3,14$$`]],
- ["El precio de una bici es de 298 € y digo que cuesta 300 €. Calcula los dos errores.", [R`$$E_a = |298 - 300| = 2 \text{ €}$$`, R`$$E_r = \dfrac{2}{298} \approx 0,0067$$Un 0,67 %.`]],
- ["Una balanza dice 1,02 kg al pesar 1 kg. ¿Qué error relativo tiene, en %?", [R`$$E_a = 0,02 \text{ kg}$$$$E_r = \dfrac{0,02}{1} = 0,02$$Un <b>2 %</b>.`]],
+ I("Redondea a los millares:", [["$48\\,620$","$49\\,000$"],["$7391$","$7000$"]]),
+ ["El precio de una bici es de 298 € y digo que cuesta 300 €. Calcula los dos errores.", [R`$$E_a = |298 - 300| = 2 \text{ €}$$`, R`$$E_r = \dfrac{2}{298} \approx 0,0067$$El error absoluto es de <b>2 €</b> y el relativo, del <b>0,67 %</b>.`]],
+ ["Una balanza dice 1,02 kg al pesar 1 kg. ¿Qué error relativo tiene, en %?", [R`$$E_a = 0,02 \text{ kg}$$$$E_r = \dfrac{0,02}{1} = 0,02$$Tiene un error del <b>2 %</b>.`]],
  ["En una manifestación hay 4800 personas. Un periódico dice 5000 y otro, 4500. ¿Cuál se equivoca menos?", ["El primero, en 200 personas. El segundo, en 300. Como el número real es el mismo, basta comparar esos errores: se equivoca menos <b>el primero</b>."]],
- ["Tres amigos pagan 25 € a partes iguales. ¿Cuánto pone cada uno? ¿Falta o sobra dinero?", [R`$$25 : 3 = 8,333…$$Si ponen 8,33 €:$$8,33 \cdot 3 = 24,99$$Falta <b>1 céntimo</b>.`]],
- ["El error relativo de una medida es del 5 % y el valor real, 80 cm. ¿Cuánto es el error absoluto?", [R`$$0,05 \cdot 80 = 4 \text{ cm}$$`]]]},
+ [R`Una rueda tiene 25 cm de radio. Halla su longitud con la tecla $\pi$ y con $3,14$. ¿Qué error absoluto hay al usar $3,14$?`, [R`$$2 \cdot \pi \cdot 25 \approx 157,08 \text{ cm}$$$$2 \cdot 3,14 \cdot 25 = 157 \text{ cm}$$`, R`$$E_a = 157,08 - 157 = 0,08$$El error es de <b>0,08 cm</b>.`]],
+ ["Tres amigos pagan 25 € a partes iguales. ¿Cuánto pone cada uno? ¿Falta o sobra dinero?", [R`$$25 : 3 = 8,333…$$Si ponen 8,33 €:$$8,33 \cdot 3 = 24,99$$Cada uno pone <b>8,33 €</b> y falta <b>1 céntimo</b>.`]],
+ ["El error relativo de una medida es del 5 % y el valor real, 80 cm. ¿Cuánto es el error absoluto?", [R`$$0,05 \cdot 80 = 4$$El error absoluto es de <b>4 cm</b>.`]]]},
 {t:"Notación científica", d:"Números muy grandes y muy pequeños.",
  tp:[
  ["Escribir y leer", F(["Una cifra antes de la coma, que no sea 0", "Cuento los lugares que se mueve la coma"]) + A(["Número grande", R`exponente positivo$$45\,000\,000 = 4,5 \cdot 10^7$$`, "v"], ["Número pequeño", R`exponente negativo$$0,00032 = 3,2 \cdot 10^{-4}$$`, "a"]) + C(["Comparar", "Primero miro el exponente; si es igual, el número.$$3 \\cdot 10^8 > 9 \\cdot 10^7$$"], ["En la calculadora", "4.5ₓ₁₀07 o 4.5E7 es $4,5 \\cdot 10^7$."]) + O(R`$45 \cdot 10^6$ no está en notación científica: antes de la coma va una sola cifra.`), 0,
   [["En los dos sentidos", ...I("Pasa de una forma a la otra:", [["$384\\,000$","$3,84 \\cdot 10^5$"],["$0,0000071$","$7,1 \\cdot 10^{-6}$"],["$2,06 \\cdot 10^4$","$20\\,600$"],["$9 \\cdot 10^{-3}$","$0,009$"]])]]],
  ["Multiplicar y dividir", F(["Números por un lado", "Potencias por otro", "Coloco la coma"]) + C(["Multiplicar", R`$$(4 \cdot 10^5) \cdot (3 \cdot 10^2)$$$$12 \cdot 10^7 = 1,2 \cdot 10^8$$`], ["Dividir", R`$$(3 \cdot 10^8) : (6 \cdot 10^2)$$$$0,5 \cdot 10^6 = 5 \cdot 10^5$$`]) + O("Si el número se hace 10 veces más pequeño, el exponente sube 1."), 0,
-  [["Con un problema", "La luz recorre $3 \\cdot 10^8$ metros cada segundo. ¿Cuántos metros recorre en una hora? Da el resultado en notación científica.", [R`Una hora son 3600 segundos:$$3600 = 3,6 \cdot 10^3$$`, R`$$(3 \cdot 10^8) \cdot (3,6 \cdot 10^3) = 10,8 \cdot 10^{11}$$`, R`$$1,08 \cdot 10^{12} \text{ m}$$`]]]],
+  [["Con un problema", "La luz recorre $3 \\cdot 10^8$ metros cada segundo. ¿Cuántos metros recorre en una hora? Da el resultado en notación científica.", [R`Una hora son 3600 segundos:$$3600 = 3,6 \cdot 10^3$$`, R`$$(3 \cdot 10^8) \cdot (3,6 \cdot 10^3) = 10,8 \cdot 10^{11}$$`, R`$$1,08 \cdot 10^{12}$$En una hora recorre <b>$1,08 \cdot 10^{12}$ m</b>.`]]]],
  ["Sumar y restar", F(["El mismo exponente en los dos", "Sumo o resto los números", "Dejo la potencia"]) + C(["Así", R`$$6 \cdot 10^5 + 2 \cdot 10^4$$$$6 \cdot 10^5 + 0,2 \cdot 10^5$$$$6,2 \cdot 10^5$$`], ["Restar", R`$$5 \cdot 10^{-3} - 4 \cdot 10^{-4}$$$$5 \cdot 10^{-3} - 0,4 \cdot 10^{-3}$$$$4,6 \cdot 10^{-3}$$`]) + O("Los exponentes no se suman: eso es al multiplicar."), 0,
   [["Sumar", R`Calcula: $\;7,2 \cdot 10^6 + 5 \cdot 10^5$`, [R`$$5 \cdot 10^5 = 0,5 \cdot 10^6$$`, R`$$7,2 \cdot 10^6 + 0,5 \cdot 10^6 = 7,7 \cdot 10^6$$`]]]]],
  ojo:{ojo:["Exponente negativo es número pequeño, no número negativo."], truco:["Comprueba con la calculadora: usa la tecla ×10ˣ o EXP."]},
@@ -51,10 +51,10 @@ K.tema("4.º ESO A", "4eso-a.html", "Números reales", "Racionales e irracionale
  I("Escribe con todas las cifras:", [["$1,7 \\cdot 10^5$","$170\\,000$"],["$8 \\cdot 10^{-5}$","$0,00008$"]]),
  [R`Ordena de menor a mayor: $\;4 \cdot 10^{-3}$, $9 \cdot 10^{-4}$, $1,2 \cdot 10^{-3}$`, [R`El exponente menor es $-4$.$$9 \cdot 10^{-4} < 1,2 \cdot 10^{-3} < 4 \cdot 10^{-3}$$`]],
  [R`Calcula: $\;(2,5 \cdot 10^3) \cdot (4 \cdot 10^6)$`, [R`$$10 \cdot 10^9 = 1 \cdot 10^{10}$$`]],
- [R`Calcula: $\;(8,4 \cdot 10^7) : (2 \cdot 10^3)$`, [R`$$4,2 \cdot 10^4$$`]],
- [R`Calcula: $\;9 \cdot 10^4 + 3 \cdot 10^3$`, [R`$$9 \cdot 10^4 + 0,3 \cdot 10^4 = 9,3 \cdot 10^4$$`]],
- ["En una gota de sangre hay unos $5 \\cdot 10^6$ glóbulos rojos por mm³. ¿Cuántos hay en 40 mm³?", [R`$$5 \cdot 10^6 \cdot 40 = 200 \cdot 10^6 = 2 \cdot 10^8$$`]],
- ["Un cabello mide $8 \\cdot 10^{-5}$ m de grueso. ¿Cuántos hay que poner juntos para tener 1 cm?", [R`$$1 \text{ cm} = 10^{-2} \text{ m}$$`, R`$$\dfrac{10^{-2}}{8 \cdot 10^{-5}} = 0,125 \cdot 10^3 = 125$$<b>125 cabellos</b>.`]]]}
+ I("Calcula:", [[R`$(8,4 \cdot 10^7) : (2 \cdot 10^3)$`,R`$4,2 \cdot 10^4$`],[R`$(1,5 \cdot 10^4) : (5 \cdot 10^{-3})$`,R`$0,3 \cdot 10^7 = 3 \cdot 10^6$`]]),
+ I("Calcula:", [[R`$9 \cdot 10^4 + 3 \cdot 10^3$`,R`$9 \cdot 10^4 + 0,3 \cdot 10^4 = 9,3 \cdot 10^4$`],[R`$6 \cdot 10^{-5} - 8 \cdot 10^{-6}$`,R`$6 \cdot 10^{-5} - 0,8 \cdot 10^{-5} = 5,2 \cdot 10^{-5}$`]]),
+ ["En la sangre hay unos $5 \\cdot 10^6$ glóbulos rojos por mm³. ¿Cuántos hay en 40 mm³?", [R`$$5 \cdot 10^6 \cdot 40 = 200 \cdot 10^6 = 2 \cdot 10^8$$Hay unos <b>200 millones</b>.`]],
+ ["Un cabello mide $8 \\cdot 10^{-5}$ m de grueso. ¿Cuántos hay que poner juntos para tener 1 cm?", [R`$$1 \text{ cm} = 10^{-2} \text{ m}$$`, R`$$\dfrac{10^{-2}}{8 \cdot 10^{-5}} = 0,125 \cdot 10^3 = 125$$Hacen falta <b>125 cabellos</b>.`]]]}
 ]);
 })();
 window.TEMA.num = 1;

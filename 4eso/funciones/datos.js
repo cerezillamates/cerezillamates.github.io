@@ -20,7 +20,7 @@ K.tema("4.º ESO B", "4eso.html", "Funciones", "Dominio y características, par�
  ["Escribe el dominio y el recorrido, y los intervalos de crecimiento.", [R`$$\text{Dom } f = [-3, 4] \qquad \text{Rec } f = [-1, 3]$$`, "Crece en $(-3, 0)$ y en $(2, 4)$. Decrece en $(0, 2)$."], {x:[-4,5,1],y:[-2,4,1],e:[["l",[[-3,-1],[0,3],[2,0],[4,2]]],["p",-3,-1,""],["p",4,2,""]]}],
  I("¿Par, impar o ninguna?", [["$f(x) = 5x^2 + 2$","<b>Par</b>"],[R`$f(x) = \dfrac{1}{x}$`,"<b>Impar</b>"],["$f(x) = x - 3$","<b>Ninguna</b>"]]),
  [R`Calcula la tasa de variación media de $f(x) = x^2 - 3x$ en $[1, 5]$.`, [R`$$f(5) = 25 - 15 = 10 \qquad f(1) = 1 - 3 = -2$$`, R`$$\dfrac{10 - (-2)}{5 - 1} = 3$$`]],
- [R`Si $f(x) = \dfrac{2x - 1}{x + 3}$, calcula $f(4)$ y halla $x$ para que $f(x) = 1$.`, [R`$$f(4) = \dfrac{7}{7} = 1$$`, R`$$2x - 1 = x + 3$$$$x = 4$$Es el mismo valor.`]],
+ [R`Si $f(x) = \dfrac{2x - 1}{x + 3}$, calcula $f(4)$ y halla $x$ para que $f(x) = 3$.`, [R`$$f(4) = \dfrac{7}{7} = 1$$`, R`$$\dfrac{2x - 1}{x + 3} = 3$$$$2x - 1 = 3x + 9$$$$x = -10$$`]],
  ["El precio de una acción era de 12 € el lunes y de 9 € el viernes. ¿Cuál fue la tasa de variación media por día?", [R`$$\dfrac{9 - 12}{5 - 1} = -0,75$$Bajó, de media, <b>0,75 € al día</b>.`]]]},
 {t:"Parábolas y funciones a trozos", d:"La función cuadrática y las que cambian de fórmula.",
  f:[

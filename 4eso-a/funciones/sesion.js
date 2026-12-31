@@ -39,5 +39,5 @@ m: [
 m: [
  ["Un premio de 600 € se reparte entre $x$ personas. Escribe lo que le toca a cada una.", ["Entre 2, a 300 €. Entre 3, a 200 €.", "$y = 600x$"], 2, ["$y = \\dfrac{600}{x}$"], "El producto es siempre 600: es inversa. Con más personas toca a menos."],
  ["Hay 100 bacterias y cada hora se duplican. Escribe la función.", ["Cada hora, el doble.", "$y = 100 + 2x$"], 2, ["$y = 100 \\cdot 2^x$"], "Duplicar es multiplicar por 2 cada hora, no sumar 2."],
- ["Un coche de $10\\,000$ € pierde un 10 % cada año. ¿Cuánto vale a los 3 años?", ["En 3 años pierde un 30 %.", "Vale $7\\,000$ €."], 1, ["$10\\,000 \\cdot 0,9^3$", "Vale $7\\,290$ €."], "Cada año, el 10 % es de lo que vale ese año."]]}
+ ["Un coche de $10\\,000$ € pierde un 10 % cada año. ¿Cuánto vale a los 3 años?", ["En 3 años pierde un 30 %.", "Vale $7000$ €."], 1, ["$10\\,000 \\cdot 0,9^3$", "Vale $7290$ €."], "Cada año, el 10 % es de lo que vale ese año."]]}
 ];

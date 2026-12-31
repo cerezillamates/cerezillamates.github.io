@@ -19,7 +19,7 @@ K.tema("4.º ESO A", "4eso-a.html", "Potencias y raíces", "Potencias de exponen
  [R`Simplifica: $\;\dfrac{x^5 \cdot x^{-2}}{x^4}$`, [R`$$x^{5 - 2 - 4} = x^{-1} = \dfrac{1}{x}$$`]],
  [R`Simplifica: $\;\dfrac{27^2 \cdot 2^5}{9^2 \cdot 4}$`, [R`$$\dfrac{3^6 \cdot 2^5}{3^4 \cdot 2^2} = 3^2 \cdot 2^3$$`, R`$$9 \cdot 8 = 72$$`]],
  [R`Calcula: $\;2^{-1} + 3^{-1}$`, [R`$$\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{5}{6}$$`]],
- ["Una bacteria se divide en dos cada hora. Si hay $2^4$ bacterias, ¿cuántas habrá dentro de 6 horas? Escríbelo como potencia.", [R`Se multiplica por 2 seis veces.$$2^4 \cdot 2^6 = 2^{10} = 1024$$`]]]},
+ ["Una bacteria se divide en dos cada hora. Si hay $2^4$ bacterias, ¿cuántas habrá dentro de 6 horas? Escríbelo como potencia.", [R`Se multiplica por 2 seis veces.$$2^4 \cdot 2^6 = 2^{10}$$Habrá <b>$2^{10} = 1024$ bacterias</b>.`]]]},
 {t:"Raíces", d:"Calcular, sacar factores, sumar y multiplicar.",
  tp:[
  ["Raíces y potencias", F(["Factorizo lo de dentro", "Divido el exponente entre el índice"], R`$\sqrt[n]{a^m} = a^{\frac{m}{n}}$`) + C(["Calcular", R`$$\sqrt[3]{64} = \sqrt[3]{2^6} = 2^2 = 4$$$$\sqrt{144} = 12$$`], ["Exponente en fracción", R`$$25^{\frac{1}{2}} = \sqrt{25} = 5$$$$8^{\frac{2}{3}} = \sqrt[3]{8^2} = \sqrt[3]{64} = 4$$`]) + O(R`$\sqrt{-9}$ no existe; $\sqrt[3]{-8} = -2$ sí.`), 0,
@@ -30,14 +30,14 @@ K.tema("4.º ESO A", "4eso-a.html", "Potencias y raíces", "Potencias de exponen
   [["Sumar", R`Simplifica: $\;\sqrt{8} + 3\sqrt{18} - \sqrt{50}$`, [R`$$\sqrt{8} = 2\sqrt{2} \qquad \sqrt{18} = 3\sqrt{2} \qquad \sqrt{50} = 5\sqrt{2}$$`, R`$$2\sqrt{2} + 3 \cdot 3\sqrt{2} - 5\sqrt{2}$$`, R`$$2\sqrt{2} + 9\sqrt{2} - 5\sqrt{2} = 6\sqrt{2}$$`]]]]],
  ojo:{ojo:["$2\\sqrt{3} + 5\\sqrt{2}$ se queda así: no son raíces iguales."], truco:["Comprueba con la calculadora el principio y el final."]},
  c:[
- I("Calcula:", [[R`$\sqrt{121}$`,"$11$"],[R`$\sqrt[3]{8}$`,"$2$"],[R`$\sqrt[5]{32}$`,"$2$"],[R`$\sqrt[3]{-64}$`,"$-4$"]]),
+ I("Calcula:", [[R`$\sqrt{121}$`,"$11$"],[R`$\sqrt[5]{32}$`,"$2$"],[R`$\sqrt[3]{-64}$`,"$-4$"],[R`$16^{\frac{3}{4}}$`,R`$\sqrt[4]{16^3} = \sqrt[4]{2^{12}} = 2^3 = 8$`]]),
  I("Escribe como potencia o como raíz:", [[R`$\sqrt[3]{5}$`,R`$5^{\frac{1}{3}}$`],[R`$\sqrt{7^3}$`,R`$7^{\frac{3}{2}}$`],[R`$2^{\frac{3}{4}}$`,R`$\sqrt[4]{2^3} = \sqrt[4]{8}$`]]),
  I("Saca factores:", [[R`$\sqrt{20}$`,R`$2\sqrt{5}$`],[R`$\sqrt{98}$`,R`$7\sqrt{2}$`],[R`$\sqrt{180}$`,R`$\sqrt{2^2 \cdot 3^2 \cdot 5} = 6\sqrt{5}$`]]),
  I("Mete el número dentro de la raíz:", [[R`$2\sqrt{7}$`,R`$\sqrt{4 \cdot 7} = \sqrt{28}$`],[R`$5\sqrt{3}$`,R`$\sqrt{25 \cdot 3} = \sqrt{75}$`]]),
  I("Calcula:", [[R`$\sqrt{2} \cdot \sqrt{18}$`,R`$\sqrt{36} = 6$`],[R`$\sqrt{45} : \sqrt{5}$`,R`$\sqrt{9} = 3$`]]),
  [R`Simplifica: $\;4\sqrt{5} + \sqrt{20}$`, [R`$$4\sqrt{5} + 2\sqrt{5} = 6\sqrt{5}$$`]],
  [R`Simplifica: $\;\sqrt{48} - \sqrt{75} + 2\sqrt{3}$`, [R`$$4\sqrt{3} - 5\sqrt{3} + 2\sqrt{3} = \sqrt{3}$$`]],
- ["Un campo cuadrado tiene 1764 m² de área. ¿Cuántos metros de valla hacen falta para rodearlo?", [R`Lado:$$\sqrt{1764} = 42 \text{ m}$$`, R`$$42 \cdot 4 = 168$$<b>168 m</b> de valla.`]]]}
+ ["Un campo cuadrado tiene 1764 m² de área. ¿Cuántos metros de valla hacen falta para rodearlo?", [R`Lado:$$\sqrt{1764} = 42 \text{ m}$$`, R`$$42 \cdot 4 = 168$$Hacen falta <b>168 m</b> de valla.`]]]}
 ]);
 })();
 window.TEMA.num = 2;
