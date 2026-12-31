@@ -26,7 +26,9 @@ window.CARPETA = {
  {t:"Identidades notables", d:"L1 L2 L3 C3 T1 T7", en:{L1:R`Desarrolla $\;(x + 5)^2$`},
   g:A.area([["a",140],["b",74]],[["a",122],["b",64]],[["a^2","ab"],["ab","b^2"]]),
   h:R`<p><b>Cuadrado de una suma</b></p><div class="tc-reg">$$(a + b)^2 = a^2 + 2ab + b^2$$</div><p>El cuadrado del primero, más el doble del primero por el segundo, más el cuadrado del segundo.</p><p><b>Cuadrado de una resta</b></p><div class="tc-reg">$$(a - b)^2 = a^2 - 2ab + b^2$$</div><p><b>Suma por diferencia</b></p><div class="tc-reg">$$(a + b)(a - b) = a^2 - b^2$$</div><p class="tc-ojo">$(x + 3)^2$ no es $x^2 + 9$: falta el doble, $6x$</p><p class="tc-ojo">$(5x)^2 = 25x^2$, no $5x^2$</p>`},
- {t:"Factor común y simplificar", d:"L4 L5 T2 T3 T4 T5 T6",
-  h:R`<p>Sacar factor común es la propiedad distributiva <b>al revés</b>: lo que se repite en todos los términos sale fuera.</p><ol><li>¿Hay algo que se repite en todos? <b>Factor común</b>.<div class="tc-ej">$$3x^2 + 6x = 3x(x + 2)$$</div></li><li>¿Lo que queda es una <b>identidad</b>?<div class="tc-ej">$$x^2 - 9 = (x + 3)(x - 3)$$</div></li><li>Si es una fracción, <b>simplifico</b> lo que multiplica a todo.<div class="tc-ej">$$\dfrac{3x(x + 2)}{5(x + 2)} = \dfrac{3x}{5}$$</div></li></ol><p class="tc-ojo">Los sumandos no se tachan: en $\dfrac{x + 5}{x}$ no se simplifica nada.</p>`}]
+ {t:"Factor común y descomponer", d:"L4 L5 T2 T3 T4 T5",
+  h:R`<p>Sacar factor común es la propiedad distributiva <b>al revés</b>: lo que se repite en todos los términos sale fuera.</p><ol><li>¿Hay algo que se repite en todos? <b>Factor común</b>.<div class="tc-ej">$$3x^2 + 6x = 3x(x + 2)$$</div></li><li>¿Lo que queda es una <b>identidad</b>?<div class="tc-ej">$$x^2 - 9 = (x + 3)(x - 3)$$</div></li></ol><p class="tc-ojo">Al sacar un término entero queda un 1: $4x^2 + 4x = 4x(x + 1)$</p>`},
+ {t:"Ampliación: simplificar fracciones", d:"T6",
+  h:R`<ol><li><b>Descompongo</b> arriba y abajo.</li><li><b>Tacho</b> lo que multiplica a todo.</li></ol><div class="tc-ej">$$\dfrac{3x^2 + 6x}{5x + 10} = \dfrac{3x(x + 2)}{5(x + 2)} = \dfrac{3x}{5}$$</div><p class="tc-ojo">Los sumandos no se tachan: en $\dfrac{x + 5}{x}$ no se simplifica nada.</p>`}]
 };
 })();
