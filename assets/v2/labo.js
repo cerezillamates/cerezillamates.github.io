@@ -1,8 +1,9 @@
-/* Laboratorio de la ESO: páginas en las que se mueve algo y se ve el contenido, y actividades para jugar en clase.
+/* Laboratorio de la ESO y de Análisis de 2.º Bach: páginas en las que se mueve algo y se ve el contenido, y actividades para jugar en clase.
    La página (curso/laboratorio/index.html) trae window.LAB = {curso, id, vuelve, color, lista: [["recta", 11, "Funciones"], …]}.
    LABO.pon(id, {t: título, g: "lab" | "juego", d: qué hay que hacer, f: function(m, dib, C)})
      m: columna de los mandos · dib: sitio del dibujo · C: id del curso. Si f devuelve una función, se llama al salir.
-   Los laboratorios están aquí; las actividades, en labo-juegos.js y labo-corrige.js. */
+   window.LAB.teoria = [[enlace, título, apartado]]: laboratorios que están en las páginas de la teoría.
+   Los laboratorios están aquí; las actividades, en labo-juegos.js, labo-corrige.js, labo-algebra.js y labo-analisis.js. */
 window.LABO = (function(){
 "use strict";
 var T = {}, sale = null;
@@ -68,7 +69,7 @@ function abre(){
   var car = el("div", "m-carpeta", '<div class="m-hoja"><main class="m-papel"></main></div>'), P = car.querySelector("main"); B.append(cab, car);
   document.title = (X && esta ? X.t + " · " : "") + "Laboratorio · " + L.curso + " · Seño Mercedes Cerezo";
   if(!X || !esta){
-    P.innerHTML = '<h1 class="m-tit"><span>Laboratorio</span></h1>' + [["lab", "Mueve y mira"], ["juego", "Para jugar en clase"]].map(function(g){ return '<section class="lb-g"><h2>' + g[1] + "</h2><ul>" + L.lista.filter(function(x){ return T[x[0]].g === g[0]; }).map(function(x){ return '<li><a href="#' + x[0] + '"><b>' + T[x[0]].t + "</b><small>" + (x[1] ? "Tema " + x[1] + ". " : "") + x[2] + "</small></a></li>"; }).join("") + "</ul></section>"; }).join("");
+    P.innerHTML = '<h1 class="m-tit"><span>Laboratorio</span></h1>' + [["lab", "Mueve y mira"], ["juego", "Para jugar en clase"]].map(function(g){ return g[0] === "lab" && !L.teoria && !L.lista.some(function(x){ return T[x[0]].g === "lab"; }) ? "" : '<section class="lb-g"><h2>' + g[1] + "</h2><ul>" + L.lista.filter(function(x){ return T[x[0]].g === g[0]; }).map(function(x){ return '<li><a href="#' + x[0] + '"><b>' + T[x[0]].t + "</b><small>" + (x[1] ? "Tema " + x[1] + ". " : "") + x[2] + "</small></a></li>"; }).join("") + (g[0] === "lab" ? (L.teoria || []).map(function(x){ return '<li><a href="' + x[0] + '"><b>' + tx(x[1]) + "</b><small>" + x[2] + "</small></a></li>"; }).join("") : "") + "</ul></section>"; }).join("");
     return; }
   P.append(el("h1", "m-tit", "<span>" + X.t + "</span>"), el("p", "lb-d", X.d));
   var dos = el("div", "lb-2" + (X.abajo ? " abajo" : "")), m = el("div", "lb-m"), dib = el("div", "lb-dib"); dos.append(m, dib); P.append(dos);
