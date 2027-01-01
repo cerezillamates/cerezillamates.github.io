@@ -141,6 +141,7 @@ function serie(a){ var A = D.apartados[a], K = A.clase || [], s = [], Z = A.fich
   if(A.juegos) s.push({a:a, tipo:"j", i:0, d:{t:"Actividades"}});
   return s; }
 /* la batería resuelta, para corregirla en clase: solo en modo profesora (el alumnado la hace en bateria.html) */
+if(D.control && D.opgraf) D.control.forEach(function(c){ c[0] = c[0].replace(/@@(\d+)@@/g, function(_, n){ return grafica(D.opgraf[n - 1], 0); }); });
 var NCTL = D.control ? D.apartados.push({t:"Batería para el examen, resuelta", d:"", fichas:[], ejercicios:[], clase:D.control, profe:true}) - 1 : -1;
 function vetada(n){ return D.apartados[TODO[n].a].profe && !profe(); }
 function profe(){ return document.documentElement.classList.contains("profe"); }

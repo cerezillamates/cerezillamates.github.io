@@ -137,7 +137,7 @@ K.tema = function(curso, pagina, tema, intro, A){ window.TEMA = {curso: curso, p
   return {t: a.t, d: a.d, detras: a.o, videos: a.videos, fichas: a.f.map(function(f){ return {t: f[0], h: f[1], g: f[2], lab: f[3]}; }), ejercicios: a.e.map(function(e){ return {t: e[0], en: e[1], p: e[2], g: e[3]}; }), clase: a.c}; })}; };
 /* batería: apartado, enunciado, pasos, tipo, respuesta (número, o lista con la buena la primera), unidad, pista, gráfica, pregunta (si no es el enunciado) */
 K.bat = function(a, en, p, tipo, r, u, pista, g, q){ var D = window.TEMA, k = D.control.length % 3, o = Array.isArray(r) ? r.slice(k).concat(r.slice(0, k)) : 0;
-  /* en la batería resuelta las opciones van en el enunciado */
-  D.control.push([en + (o ? "<ol>" + o.map(function(x, i){ return "<li>" + "ABC"[i] + ") " + x + "</li>"; }).join("") + "</ol>" : ""), p, g || null, tipo]); D.preguntas.push([q || en, r, Array.isArray(r) ? 0 : u, pista]); D.secciones[a - 1] = (D.secciones[a - 1] || 0) + 1; };
+  /* en la batería resuelta las opciones van en el enunciado. Si son gráficas, tema-clase.js las dibuja donde pone @@n@@ */
+  D.control.push([en + (o ? (o.every(function(x){ return typeof x !== "string"; }) ? '<ol class="tc-opg">' : "<ol>") + o.map(function(x, i){ return "<li>" + "ABC"[i] + ") " + (typeof x === "string" ? x : "@@" + (D.opgraf = D.opgraf || []).push(x) + "@@") + "</li>"; }).join("") + "</ol>" : ""), p, g || null, tipo]); D.preguntas.push([q || en, r, Array.isArray(r) ? 0 : u, pista]); D.secciones[a - 1] = (D.secciones[a - 1] || 0) + 1; };
 window.K = K;
 })();
