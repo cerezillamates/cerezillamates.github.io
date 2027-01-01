@@ -26,7 +26,7 @@ function tex(raiz){
   if(window.Mates && Mates.pega) Mates.pega(raiz);
 }
 /* fórmulas que vienen como texto dentro de HTML (enunciados y soluciones) */
-function conTex(html){ const d = document.createElement("div"); d.innerHTML = html; tex(d); arboles(d); return d.innerHTML; }
+function conTex(html){ const d = document.createElement("div"); d.innerHTML = html; tex(d); arboles(d); intervalos(d); return d.innerHTML; }
 
 /* Diagrama de árbol: [[rama, prob, [[subrama, prob], …]], …]. La probabilidad va sobre su rama; las fracciones, con raya horizontal */
 function arboles(raiz){
@@ -48,6 +48,17 @@ function arboles(raiz){
       y += n * fila;
     });
     el.innerHTML = `<svg viewBox="0 0 ${W} ${alto}" width="${W}" height="${alto}" role="img" aria-label="Diagrama de árbol">${rayas}${out}</svg>`;
+  });
+}
+
+/* El intervalo dibujado: centro, E a cada lado y la amplitud, A = 2E. <div class="dib-int" data-c="p"> (proporción) o "x" (media) */
+function intervalos(raiz){
+  $$(".dib-int[data-c]", raiz).forEach(el => {
+    if(el.dataset.hecho) return; el.dataset.hecho = 1; const c = el.dataset.c, n = c === "p" ? "p con gorro" : "x con barra";
+    const t = (x, y, s, a = "middle") => `<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+    const centro = (x, resto) => t(x, 77, c) + `<path d="${c === "p" ? `M${x-4} 64L${x} 59.5L${x+4} 64` : `M${x-5} 62H${x+5}`}"/>` + (resto ? t(x + 10, 77, resto, "start") : "");
+    const llave = (a, b, y, h) => `<path class="ll" d="M${a+2} ${y+h}Q${a+2} ${y} ${a+10} ${y}H${b-10}Q${b-2} ${y} ${b-2} ${y+h}"/>`;
+    el.innerHTML = `<svg viewBox="0 0 320 116" width="320" height="116" role="img" aria-label="Intervalo de ${n} menos E a ${n} más E: hay un error E a cada lado del centro, así que la amplitud es A = 2E">${t(100, 18, "E")}${t(220, 18, "E")}${llave(40, 160, 25, 8)}${llave(160, 280, 25, 8)}<path class="ej" d="M14 46H306"/><path class="in" d="M40 46H280"/><path class="in" d="M44 37Q36 46 44 55M276 37Q284 46 276 55"/><circle cx="160" cy="46" r="3.6"/>${centro(21, "− E")}${centro(160, "")}${centro(261, "+ E")}${llave(40, 280, 92, -7)}<text class="a" x="160" y="111" text-anchor="middle">A = 2E</text></svg>`;
   });
 }
 
@@ -152,6 +163,6 @@ function tabla(){
 }
 
 window.PPAU = {conTex}; // para el simulacro (simulacro.js)
-function arranca(){ if(!P()) return; tipos(); tabla(); pizarra(); tex(document.body); arboles(document); }
+function arranca(){ if(!P()) return; tipos(); tabla(); pizarra(); tex(document.body); arboles(document); intervalos(document); }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 })();
