@@ -18,7 +18,16 @@ m: [
 m: [
  ["En una bolsa hay 3 bolas rojas y 5 azules. ¿Qué probabilidad hay de sacar una roja?", ["$P(\\text{roja}) = \\dfrac{3}{5}$"], 1, ["$P(\\text{roja}) = \\dfrac{3}{8}$"], "Abajo van todas las bolas, también las rojas."],
  ["Una moneda ha salido cara 5 veces seguidas. ¿Qué probabilidad hay de que ahora salga cruz?", ["Más de la mitad: ya le toca."], 1, ["$P(\\text{cruz}) = \\dfrac{1}{2}$"], "La moneda no recuerda lo que ha salido."]]},
-/* 3. Dos experimentos a la vez */
+/* 3. Unión e intersección */
+{e: [
+ ["Escribe los múltiplos de 5 del 1 al 20.", "5, 10, 15 y 20"],
+ ["Calcula $\\dfrac{3}{10} + \\dfrac{5}{10} - \\dfrac{1}{10}$", "$\\dfrac{7}{10}$"],
+ ["Simplifica $\\dfrac{14}{30}$", "$\\dfrac{7}{15}$"],
+ ["¿Cuántas figuras de copas hay en la baraja española?", "3"]],
+m: [
+ ["Se lanza un dado. $A = \\{1, 2, 3\\}$ y $B = \\{3, 4\\}$. Halla $A \\cup B$.", ["$A \\cup B = \\{3\\}$"], 1, ["$A \\cup B = \\{1, 2, 3, 4\\}$"], "El 3 es la intersección. En la unión van los de los dos sucesos."],
+ ["Se saca una carta de una baraja española de 40. ¿Qué probabilidad hay de que sea de oros o figura?", ["$P = \\dfrac{10}{40} + \\dfrac{12}{40} = \\dfrac{22}{40}$"], 1, ["$P = \\dfrac{10}{40} + \\dfrac{12}{40} - \\dfrac{3}{40} = \\dfrac{19}{40}$"], "Las 3 figuras de oros se han contado dos veces."]]},
+/* 4. Dos experimentos a la vez */
 {e: [
  ["¿De cuántas formas se combinan 3 camisetas y 2 pantalones?", "$3 \\cdot 2 = 6$"],
  ["¿Qué probabilidad hay de sacar un 6 con un dado?", "$\\dfrac{1}{6}$"],
