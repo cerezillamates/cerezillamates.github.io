@@ -101,5 +101,5 @@ TEMA.control = [
  ["¿Recta o parábola? ¿Crece, decrece, se abre hacia arriba o hacia abajo?<ol><li>a) $y = -x + 6$</li><li>b) $y = 3x^2$</li><li>c) $y = 1 - x^2$</li></ol>", ["a) <b>Recta</b> que decrece.<br>b) <b>Parábola</b> hacia arriba, ∪.","c) <b>Parábola</b> hacia abajo, ∩."],null,"¿Recta o parábola?"],
  ["Representa $y = x^2 - 2$ con $x$ de $-2$ a $2$ y di el vértice.", [T([[X,-2,-1,0,1,2],[Y,2,-1,-2,-1,2]]),"Uno los puntos con una curva. Vértice: $(0, -2)$."], E([P(-2,2,"",1),P(-1,-1,"",1),P(0,-2,"",1),P(1,-1,"",1),P(2,2,"",1),Q(1,0,-2,2.5,2),P(0,-2,"vértice",2,"se","rojo")],[-4,4,1],[-3,5,1]),"Dibujar una parábola"]];
 /* ejercicios que van detrás de cada ficha */
-[[[1,3],[2],[4]],[[1,2,3],[4],[5]],[[4],[1,2],[3]],[[4],[1,5],[2,3]],[[1],[4],[2,3],[5]],[[1,2,4],[3]],[[1,2],[3]]].forEach(function(d, a){ A[a].detras = d; });
+[[[1],[2],[3,4]],[[1,2,3],[4],[5]],[[4],[1,2],[3]],[[4],[1,5],[2,3]],[[1],[4],[2,3],[5]],[[1,2,4],[3]],[[1,2],[3]]].forEach(function(d, a){ A[a].detras = d; });
 })();

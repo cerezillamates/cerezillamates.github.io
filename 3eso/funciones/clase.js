@@ -96,5 +96,5 @@ A[0].ejercicios.push({t:"Dominio y recorrido", en:"Escribe el dominio y el recor
 A[4].ejercicios.push({t:"Cómo es la parábola", en:"Di hacia dónde se abre cada parábola y si su vértice es un máximo o un mínimo:<ol><li>a) $y = 2x^2 - 1$</li><li>b) $y = -x^2 + 4x$</li><li>c) $y = 5 - 3x^2$</li></ol>",
   p:["a) $a = 2$, positiva: hacia arriba, ∪. El vértice es un mínimo.","b) $a = -1$, negativa: hacia abajo, ∩. El vértice es un máximo.","c) $a$ es el número que multiplica a $x^2$: $a = -3$. Hacia abajo, ∩. El vértice es un máximo."]});
 /* ejercicios que van detrás de cada ficha */
-[[[5],[2],[1,4],[3]],[[4],[2,5],[1,3]],[[1],[2,5],[4],[3]],[[3],[1,2,4,5]],[[7],[6],[1,2,3],[4,5]],[[1,2,3,4]]].forEach(function(d, a){ A[a].detras = d; });
+[[[5],[2],[1,4],[3]],[[4],[2,5],[1,3]],[[1],[2,5],[4],[3]],[[3],[1,2,4,5]],[[7],[6],[1,2,3],[4,5]],[[1],[2,3,4]]].forEach(function(d, a){ A[a].detras = d; });
 })();

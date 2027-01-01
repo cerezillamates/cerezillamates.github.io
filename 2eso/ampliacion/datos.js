@@ -4,7 +4,7 @@ var I = K.it, R = String.raw;
 K.tema("2.º ESO", "2eso.html", "Ampliación", "Simplificar fracciones algebraicas.", [
 {t:"Simplificar fracciones algebraicas", d:"Descomponer arriba y abajo y tachar los factores repetidos.",
  f:[
- ["Simplificar", R`<p>Una <b>fracción algebraica</b> tiene letras en el denominador. Se simplifica como las de números.</p><ol><li><b>Descompongo</b> arriba y abajo: factor común e identidades.</li><li><b>Tacho</b> lo que multiplica a todo.</li></ol>$$\dfrac{3x^2 + 6x}{5x + 10} = \dfrac{3x(x + 2)}{5(x + 2)} = \dfrac{3x}{5}$$<p class="tc-ojo">Los sumandos no se tachan: en $\dfrac{x + 5}{x}$ no se simplifica nada.</p>`]],
+ ["Simplificar", R`<p>Una <b>fracción algebraica</b> tiene letras en el denominador. Se simplifica como las de números.</p><ol><li><b>Descompongo</b> arriba y abajo: factor común e identidades.</li><li><b>Tacho</b> lo que multiplica a todo.</li></ol>$$\dfrac{3x^2 + 6x}{5x + 10} = \dfrac{3x(x + 2)}{5(x + 2)} = \dfrac{3x}{5}$$<p>Con tres términos, miro si es un <b>cuadrado</b>: $x^2$, $3^2$ y el doble, $2 \cdot x \cdot 3$.</p>$$x^2 - 6x + 9 = (x - 3)^2$$<p class="tc-ojo">Los sumandos no se tachan: en $\dfrac{x + 5}{x}$ no se simplifica nada.</p>`]],
  e:[
  ["Con factor común", ...I("Simplifica:", [[R`$\dfrac{x}{x^2 + 2x}$`, R`$\dfrac{x}{x(x + 2)} = \dfrac{1}{x + 2}$`],[R`$\dfrac{2x^2 - 2x}{2x^3}$`, R`$\dfrac{2x(x - 1)}{2x^3} = \dfrac{x - 1}{x^2}$`],[R`$\dfrac{2x^2 + 10x}{3x^3 + 15x^2}$`, R`$\dfrac{2x(x + 5)}{3x^2(x + 5)} = \dfrac{2}{3x}$`]])],
  ["Con una identidad", R`Simplifica:$$\dfrac{x^2 + 5x}{x^2 - 25}$$`, ["Arriba, factor común. Abajo, resta de cuadrados." + R`$$= \dfrac{x(x + 5)}{(x + 5)(x - 5)}$$`, R`$$= \dfrac{x}{x - 5}$$`]]],
