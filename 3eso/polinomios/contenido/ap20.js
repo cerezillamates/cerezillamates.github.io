@@ -40,7 +40,10 @@ TEMA.registrar({
       res:R`a) $\dfrac{x - 2}{x + 2}$ &nbsp; b) $\dfrac{x + 2}{2}$` },
     { nivel:"4. Factorización y fracciones algebraicas", enun:R`Opera y simplifica:<br><b>a)</b> $\dfrac{2x + 4}{x - 1} \cdot \dfrac{x^2 - 1}{x^2 + 2x}$ $\qquad$ <b>b)</b> $\dfrac{3}{x} + \dfrac{2}{x + 1}$`,
       pasos:[R`<b>a)</b> $\dfrac{2(x + 2)(x + 1)(x - 1)}{(x - 1) \cdot x(x + 2)} = \dfrac{2(x + 1)}{x}$`, R`<b>b)</b> $\dfrac{3(x + 1) + 2x}{x(x + 1)} = \dfrac{5x + 3}{x(x + 1)}$`],
-      res:R`a) $\dfrac{2(x + 1)}{x}$ &nbsp; b) $\dfrac{5x + 3}{x(x + 1)}$` }
+      res:R`a) $\dfrac{2(x + 1)}{x}$ &nbsp; b) $\dfrac{5x + 3}{x(x + 1)}$` },
+    { nivel:"4. Factorización y fracciones algebraicas", enun:R`Opera y simplifica:<br><b>a)</b> $\dfrac{x^2 - 9}{x^2 + 2x} : \dfrac{x - 3}{x}$ $\qquad$ <b>b)</b> $\dfrac{5}{x - 2} - \dfrac{3}{x + 2}$`,
+      pasos:[R`<b>a)</b> En cruz y factorizo: $\dfrac{(x + 3)(x - 3) \cdot x}{x(x + 2)(x - 3)} = \dfrac{x + 3}{x + 2}$`, R`<b>b)</b> $\dfrac{5(x + 2) - 3(x - 2)}{(x - 2)(x + 2)} = \dfrac{5x + 10 - 3x + 6}{(x - 2)(x + 2)}$`, R`$\dfrac{2x + 16}{(x - 2)(x + 2)}$`],
+      res:R`a) $\dfrac{x + 3}{x + 2}$ &nbsp; b) $\dfrac{2x + 16}{(x - 2)(x + 2)}$` }
   ],
   laminas: []
 });
