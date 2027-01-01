@@ -99,10 +99,11 @@ window.reparteHojas = function(f){
   var y0 = f.getBoundingClientRect().top;
   function caja(x){ var r = x.getBoundingClientRect(); return {a: r.top - y0, b: r.bottom - y0, h: r.height}; }
   var ENTERO = "p,li,.m-renglones,.bt-op,h3,h4,h5,figure,svg,canvas,table,summary,.formula,.tc-formula,.recuadro,.dos-col,.cmapa,.ramas,.rama,.cm-fila,.cm-n,.cm-op,.tc-cuerpo,.tc-cuatro,.tc-tabla,.tc-ojo,.con-figura,.lab,.tc-lab,.katex-display,.tc-reg,.tc-seguidas,details.plegado[open]", TITULO = ".tc-par>div>b:first-child,h3,h4,h5,.tit,.tpau-enus-t,.tpau-enu-cab,.cm-raiz,.drot,.tpau-mas-t,.tpau-mas-ay";
+  var SUYO = "p,li,h3,h4,h5,figure,svg,canvas,summary,.formula,.tc-formula,.katex-display,.tryit,.lab,.tc-lab,.pl-lab,.tc-reg,.tc-tabla,.bt-op,.cm-n,.cm-op,.rama,.m-renglones,article,details,.cm-junta";
   function nada(x){ return x.tagName === "STYLE" || /^(SPAN|A)$/.test(x.tagName) && !x.textContent.trim(); }   /* anclas vacías entre el rótulo y lo suyo */
   function salta(x, a){ /* x pasa a la hoja siguiente, con el rótulo que lleve justo encima, si caben juntos */
     var b0 = caja(x).b, h0 = b0 - a; for(;;){ var p = x.previousElementSibling, q = x.parentNode; while(p && nada(p)) p = p.previousElementSibling;
-      if(p){ if(!(p.matches(TITULO) || p.tagName === "P" && /:\s*$/.test(p.textContent)) || Math.floor((caja(p).a + 1) / H) !== Math.floor((a + 1) / H) || caja(p).a % H <= 2 || h0 <= H && b0 - caja(p).a > H) break; x = p; a = caja(p).a; }
+      if(p){ if(!(p.matches(TITULO + ",.cm-fl") || x.matches(".cm-fin") && p.matches(".cm-ramas") && b0 - caja(p).a < H * .5 || p.tagName === "P" && /:\s*$/.test(p.textContent)) || Math.floor((caja(p).a + 1) / H) !== Math.floor((a + 1) / H) || caja(p).a % H <= 2 || h0 <= H && b0 - caja(p).a > H) break; x = p; a = caja(p).a; }
       else { if(q === f || !q.parentNode || caja(q).a % H <= 2 || a - caja(q).a > H * .12 || Math.floor((caja(q).a + 1) / H) !== Math.floor((a + 1) / H) || /grid|flex/.test(getComputedStyle(q.parentNode).display) || x.closest("table") || q.closest("svg")) break; x = q; a = caja(q).a; } }
     var fin = (Math.floor((a + 1) / H) + 1) * H, e = document.createElement(x.tagName === "LI" ? "li" : x.tagName === "TR" ? "tr" : "div"); e.className = "m-salto"; e.setAttribute("aria-hidden", "true"); e.style.height = Math.max(0, fin - a) + "px";
     x.parentNode.insertBefore(e, x); var d = fin - caja(x).a; if(Math.abs(d) > .5) e.style.height = Math.max(.5, parseFloat(e.style.height) + d) + "px"; }
@@ -110,7 +111,7 @@ window.reparteHojas = function(f){
   function filas(o){ var L = [].slice.call(o.children), i, k, c, d, a, b;
     L.forEach(function(x){ if(x.offsetHeight > H * .8 && o.children.length > 1) x.classList.add("m-todoancho"); });
     for(i = 0; i < L.length; i = k){ c = caja(L[i]); a = c.a; b = c.b; for(k = i + 1; k < L.length && Math.abs((d = caja(L[k])).a - a) < 4; k++) b = Math.max(b, d.b);
-      if(Math.floor((a + 1) / H) !== Math.floor((b - 1.5) / H)){ if(b - a <= H) salta(L[i], a); else for(; i < k; i++) mira(L[i], 3); } } }
+      if(Math.floor((a + 1) / H) !== Math.floor((b - 1.5) / H)){ if(b - a <= H && !(innerWidth < 821 && k === i + 1 && o.matches(".cuatro-cols"))) salta(L[i], a); else for(; i < k; i++) mira(L[i], 3); } } }
   /* el texto suelto entre fórmulas o listas se mete en su caja, para que pase entero a la otra hoja y no se corte un renglón */
   function renglones(x){ var L = [].slice.call(x.childNodes), t = [], N = []; function cierra(){ if(t.some(function(n){ return n.textContent.trim(); })){ var d = document.createElement("div"); d.className = "m-renglones"; x.insertBefore(d, t[0]); t.forEach(function(n){ d.appendChild(n); }); N.push(d); } t = []; }
     L.forEach(function(n){ if(n.nodeType === 3 || n.nodeType === 1 && /^(SPAN|B|I|A|EM|STRONG|SMALL|BR|SUB|SUP)$/.test(n.tagName) && !n.matches(TITULO + ",.katex-display,.oculto")) t.push(n); else if(n.nodeType === 1) cierra(); }); if(t.length && t.length < L.length) cierra(); return N; }
@@ -126,6 +127,10 @@ window.reparteHojas = function(f){
     var cabe = c.h <= H, H1 = [].filter.call(x.children, function(y){ return !/^(SPAN|B|I|A|EM|STRONG|SMALL|BR|SUB|SUP)$/.test(y.tagName); });
     /* en el móvil las dos columnas van una debajo de otra: solo pasa de hoja la que no cabe */
     if(cabe && innerWidth < 821 && x.matches(".dos-col,.mz-dos") && H1.length > 1 && H1.every(function(y, i){ return !i || caja(y).a >= caja(H1[i - 1]).b - 1; })){ x.classList.add("m-parte"); H1.forEach(function(y){ mira(y, hondo + 1); }); return; }
+    /* y un esquema o un recuadro alto sigue en la hoja siguiente si saltando entero dejaba media hoja en blanco */
+    if(cabe && innerWidth < 821 && c.h > H * .3 && c.a % H < H * .65 && !x.matches(SUYO)){
+      if(x.matches("table.apila")){ [].forEach.call(x.rows, function(r){ var q = caja(r); if(Math.floor((q.a + 1) / H) !== Math.floor((q.b - 1.5) / H)) salta(r, q.a); }); return; }
+      if(!x.matches("table") && H1.length && (junto ? H1 : H1 = H1.concat(renglones(x)).sort(function(y, z){ return y.compareDocumentPosition(z) & 4 ? -1 : 1; })).filter(function(y){ return y.offsetHeight; }).every(function(y, i, L){ return !i || caja(y).a >= caja(L[i - 1]).b - 1; })){ H1.forEach(function(y){ mira(y, hondo + 1); }); return; } }
     if(cabe && (x.matches(ENTERO) || junto || !H1.length)){ salta(x, c.a); return; }
     if(x.tagName === "TABLE"){ [].forEach.call(x.rows, function(r){ var q = caja(r); if(q.h <= H && Math.floor((q.a + 1) / H) !== Math.floor((q.b - 1.5) / H)) salta(r, q.a); }); return; }
     if(x.closest("svg,.katex,table") || !H1.length || hondo > 12) return;
