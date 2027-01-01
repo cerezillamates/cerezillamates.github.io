@@ -53,14 +53,5 @@ m: [
  ["Resuelve $2x = x + 4$", "$x = 4$"]],
 m: [
  ["Un gimnasio cobra 20 € de matrícula y 30 € al mes. Escribe el precio según los meses.", ["$y = 20x + 30$"], 1, ["$y = 30x + 20$"], "Lo que se repite cada mes multiplica a la $x$. Lo fijo va suelto."],
- ["Un taxi cobra 3 € al subir y 2 € por kilómetro. He pagado 15 €. ¿Cuántos kilómetros he hecho?", ["$y = 2 \\cdot 15 + 3$", "$y = 33$"], 1, ["$15 = 2x + 3$", "$x = 6$", "He hecho 6 km."], "15 € es el precio, la $y$."]]},
-/* 7. ¿Recta o parábola? */
-{e: [
- ["Calcula $(-3)^2$ y $-3^2$.", "$9$ y $-9$"],
- ["Halla el valor de $x^2 - 4x$ para $x = 1$", "$1 - 4 = -3$"],
- ["¿Qué forma tiene la gráfica de $y = 4x - 1$?", "Es una recta"],
- ["¿Qué números al cuadrado dan 16?", "$4$ y $-4$"]],
-m: [
- ["¿Hacia dónde se abre la parábola $y = 5 - x^2$?", ["Hacia arriba, porque el 5 es positivo."], 1, ["Hacia abajo."], "Manda el signo de $x^2$, que es negativo."],
- ["¿Qué forma tiene la gráfica de $y = 2x + x^2$?", ["Es una recta: empieza por 2x."], 1, ["Es una parábola."], "Aparece $x^2$: da igual en qué orden se escriba."]]}
+ ["Un taxi cobra 3 € al subir y 2 € por kilómetro. He pagado 15 €. ¿Cuántos kilómetros he hecho?", ["$y = 2 \\cdot 15 + 3$", "$y = 33$"], 1, ["$15 = 2x + 3$", "$x = 6$", "He hecho 6 km."], "15 € es el precio, la $y$."]]}
 ];
