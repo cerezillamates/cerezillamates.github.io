@@ -1,0 +1,38 @@
+/* Ejercicios de la PAU en 1.º de Bachillerato: de dónde es cada uno y la solución escrita a mano dentro de la pizarra del tema */
+.p1-de{margin:0 0 .25em;font-size:.82em;color:#5b6475}
+.tc-indice a[href="#fichas"],.m-otros a[href="#fichas"]{display:none}
+.tc-cuatro .katex-display{margin:.25em 0}
+.pzc-pasos .mano{--tinta-boli:#1f3aa8;padding:0;background:none;font-size:1em;line-height:1.45}
+.pzc-pasos .mano .r{display:flex;flex-wrap:wrap;gap:0 1.4em;margin:0 0 .35em}
+.pzc-pasos .mano .r>p{margin:0;max-width:100%}
+.pzc-pasos .mano .anota{flex:1 1 9em;font-size:1.1em}
+.pzc-pasos .mano .signos td{line-height:1.5}
+.pzc-pasos .mano .hoja-graf{width:min(100%,520px)}
+/* programación lineal: rectas, semiplanos, región y vértices */
+.p1-t{margin:0 0 .3em;font-weight:700}
+.pzc-pasos .hw p{margin:0 0 .3em}
+.pzc-pasos .hw i,.pzc-pasos .hwt i{font-style:normal;opacity:.75;font-size:.9em}
+.pzc-pasos .sis{display:inline-grid;border-left:2.5px solid currentColor;border-radius:10px 0 0 10px;padding:1px 0 1px 10px;margin:2px 0 2px 6px;vertical-align:middle}
+.pzc-pasos .tw{max-width:100%;overflow-x:auto}
+.pzc-pasos .hwt{border-collapse:collapse;margin:2px 0 6px;font-size:.95em}
+.pzc-pasos .hwt th,.pzc-pasos .hwt td{border:1.4px solid currentColor;padding:2px 9px;text-align:left;vertical-align:top}
+.pzc-pasos .hwt.tv th,.pzc-pasos .hwt.tv td{text-align:center}
+.pzc-pasos .hwt .sis{margin-left:0}
+.pzc-pasos .hwt.vt td:first-child{white-space:nowrap;font-weight:700}
+.pzc-pasos .rcts{display:flex;flex-wrap:wrap;gap:4px 30px}
+.pzc-pasos .hwres{font-weight:700}
+@media (max-width:640px){.pzc-pasos .hwt{font-size:.88em}.pzc-pasos .hwt th,.pzc-pasos .hwt td{padding:2px 5px}}
+/* los enunciados de la PAU son largos: letra algo menor en la pizarra, para que quepa la solución */
+.tc .pzc-enun{font-size:calc(clamp(17px,.85vw + 1vh,32px)*var(--letra,1))}
+.tc .pzc-enun .katex-display{margin:.3em 0}
+.tc .pzc-enun p{margin:.2em 0}
+/* en el ordenador la solución ocupa todo el ancho: la gráfica, a la izquierda de los pasos */
+@media (min-width:900px){html.v-ordenador .pzc-sol{flex-direction:row;gap:0 2vw}html.v-ordenador .pzc-graf:not([hidden]){flex:0 0 min(44%,620px);align-self:stretch;overflow:hidden}html.v-ordenador .pzc-graf .tc-fig,html.v-ordenador .pzc-graf svg{height:100%;max-height:100%;margin:0}html.v-ordenador .pzc-graf svg{width:100%}}
+/* árboles y tablas de contingencia, como en 2.º */
+.arbol svg{max-width:100%;height:auto;font-family:inherit}
+.arbol line{stroke:#1f4fd8;stroke-width:1.5}.arbol line.fr{stroke:#9b2c1f;stroke-width:1.3}.arbol .fo{fill:#fff}
+.arbol text.e{font-weight:700;font-size:18px;fill:currentColor}
+.arbol text.p{font-weight:600;font-size:16px;fill:#9b2c1f;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.tcont td{text-align:center;padding:.2rem .6rem}
+.tcont tr:first-child td,.tcont td:first-child{font-weight:700}
+.tc .pzc-pasos .hwt.vt td:nth-child(2){text-align:left}
