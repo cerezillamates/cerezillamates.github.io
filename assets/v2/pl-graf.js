@@ -113,10 +113,10 @@ function draw2(){
   if (mx){ p.dot(6, 6, 'P(6, 6): F = 12', 'var(--r2)'); p.arrow(8, 8, 1.6, 1.6, 'var(--amb)'); p.text(7.9, 9.9, 'F aumenta', 'var(--amb)', 'end'); }
   const v = $('#v2');
   if (k < 5) v.textContent = 'x + y = ' + k + ' no toca la región: ningún punto da ese valor.';
-  else if (!mx && k === 5) v.innerHTML = 'x + y = 5 es la recta F(x, y) = Valor óptimo (el menor de los vértices). Solo toca la región en B y toda la región queda en el lado en que F es mayor: <b>el mínimo existe y vale 5 en B(2, 3)</b>.';
-  else if (!mx) v.innerHTML = 'x + y = ' + k + ' <b>corta</b> la región: hay puntos con F = ' + k + ', pero también con F menor. Baja la recta hasta el último punto que toca.';
-  else if (k === 9) v.innerHTML = 'x + y = 9 es la recta F(x, y) = Valor óptimo (el mayor de los vértices, en A). Pero <b>corta</b> la región: P(6, 6) está en la región y F(P) = 12 &gt; 9. <b>No existe máximo.</b>';
-  else v.innerHTML = 'x + y = ' + k + ' <b>corta</b> la región: hay puntos con F = ' + k + ' y con valores mayores. Por mucho que subas k, siempre la corta: <b>no hay máximo</b>.';
+  else if (!mx && k === 5) v.innerHTML = 'x + y = 5 solo toca a R en B y el resto de R queda del lado en que F es mayor: <b>el mínimo existe y vale 5 en B(2, 3)</b>.';
+  else if (!mx) v.innerHTML = 'x + y = ' + k + ' <b>corta</b> a R: hay puntos con F menor. Baja la recta hasta el último punto que toca.';
+  else if (k === 9) v.innerHTML = 'x + y = 9 <b>corta</b> a R: P(6, 6) pertenece a R y F(P) = 12 &gt; 9. <b>No existe el máximo.</b>';
+  else v.innerHTML = 'x + y = ' + k + ' <b>corta</b> a R, y por mucho que suba k la sigue cortando: <b>no existe el máximo</b>.';
 }
 if ($('#plot2')){ ['#k2','#m2min','#m2max'].forEach(id => $(id).addEventListener('input', draw2));
 $('#b2').addEventListener('click', () => { $('#k2').value = $('#m2max').checked ? 9 : 5; draw2(); }); }
