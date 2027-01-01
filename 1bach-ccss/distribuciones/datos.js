@@ -52,7 +52,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Binomial y normal", "Variables a
  I(R`Si $Z \sim N(0, 1)$, calcula:`, [[R`$P(Z \le 0,72)$`,"$" + phi(.72) + "$"],["$P(Z > 1,65)$","$1 - " + phi(1.65) + " = " + f4(1 - pn(1.65)) + "$"],["$P(Z > -0,4)$","$" + phi(.4) + "$"]]),
  [R`Si $Z \sim N(0, 1)$, calcula $P(0,5 < Z < 2)$.`, ["$$" + phi(2) + " - " + phi(.5) + " = " + f4(pn(2) - pn(.5)) + "$$"], L.camp(.5,2,[[.5,"0,5"],[2,"2"]])],
  [R`Si $X \sim N(20, 4)$, calcula $P(X \le 27)$.`, [R`$$P\left(Z \le \dfrac{27 - 20}{4}\right) = P(Z \le 1,75) = ` + phi(1.75) + "$$"]],
- [R`Si $X \sim N(100, 15)$, calcula $P(X > 130)$.`, [R`$$P(Z > 2) = 1 - ` + phi(2) + " = " + f4(1 - pn(2)) + "$$"]],
+ [R`En el grupo de Ana las notas siguen una $N(6, 1)$ y ella ha sacado un 7. En el de Luis siguen una $N(7, 2)$ y él ha sacado un 8. ¿Quién ha quedado mejor en su grupo?`, [R`Tipifico las dos notas.$$z_A = \dfrac{7 - 6}{1} = 1 \qquad z_L = \dfrac{8 - 7}{2} = 0,5$$`, R`$$P(Z \le 1) = 0,8413 \qquad P(Z \le 0,5) = 0,6915$$`, "<b>Ana</b>: deja por debajo al 84,13 % de su grupo y Luis, al 69,15 % del suyo."]],
  ["El tiempo de un viaje en tren sigue una $N(60, 5)$, en minutos. ¿Qué probabilidad hay de que tarde entre 55 y 65?", [R`$$P(-1 < Z < 1) = 2 \cdot ` + phi(1) + " - 1 = " + f4(2 * pn(1) - 1) + "$$" + pr(2 * pn(1) - 1)]],
  ["La altura de 500 personas sigue una $N(168, 10)$, en cm. ¿Cuántas miden más de 180 cm, aproximadamente?", [R`$$P(Z > 1,2) = 1 - ` + phi(1.2) + " = " + f4(1 - pn(1.2)) + "$$", "$$500 \\cdot " + f4(1 - pn(1.2)) + R` \approx ` + n(500 * +(1 - pn(1.2)).toFixed(4), 2) + "$$Unas <b>58 personas</b>."]],
  [R`Halla $k$ si $Z \sim N(0, 1)$ y $P(Z \le k) = 0,975$.`, [R`Busco $0,975$ dentro de la tabla: ` + phi(1.96) + R` está en $1,96$.$$k = 1,96$$`]],

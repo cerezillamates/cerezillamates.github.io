@@ -23,7 +23,7 @@ K.tema("4.º ESO B", "4eso.html", "Estadística", "Tablas, media y desviación t
  o:[[3],[1,2]],
  c:[
  ["Calcula la media, la mediana y la moda de: 4, 7, 5, 7, 9, 3, 7", [R`$$\bar{x} = \dfrac{42}{7} = 6$$`, "Ordenados: 3, 4, 5, 7, 7, 7, 9. El del medio es el 7: <b>mediana 7</b>. El que más se repite: <b>moda 7</b>."]],
- ["Las notas de 20 estudiantes son:" + TABLA([["Nota",4,5,6,7,8],["Estudiantes",3,5,6,4,2]]) + "Calcula la media.", [W.tabla, W.media]],
+ ["Los sueldos de una empresa son 1000, 1100, 1100, 1200, 1300 y 6300 €. El jefe dice: «Aquí se cobra, de media, 2000 €». ¿Es verdad? ¿Qué da mejor idea de lo que se cobra, la media o la mediana? Si el jefe se sube el sueldo 600 €, ¿qué cambia?", [R`$$\bar{x} = \dfrac{12\,000}{6} = 2000$$Es <b>verdad</b>.`, R`$$Me = \dfrac{1100 + 1200}{2} = 1150$$Da mejor idea <b>la mediana</b>: cinco de los seis cobran 1300 € o menos.`, R`$$\bar{x} = \dfrac{12\,600}{6} = 2100$$Cambia la media. La mediana es la misma.`]],
  ["Calcula la media y la desviación típica de: 2, 4, 6, 8", [R`$$\bar{x} = \dfrac{20}{4} = 5$$`, R`$$\sigma = \sqrt{\dfrac{4 + 16 + 36 + 64}{4} - 5^2} = \sqrt{30 - 25} = \sqrt{5} \approx 2,24$$`]],
  ["Goles de un equipo en 10 partidos:" + TABLA([["Goles",0,1,2,3],["Partidos",2,4,3,1]]) + "Calcula la media y la desviación típica.", [V.tabla, V.media, V.desv + "Mete, de media, <b>1,3 goles</b> por partido, con una desviación típica de <b>0,9 goles</b>."]],
  ["El tiempo que tardan 40 personas en ir al trabajo, en minutos:" + TABLA([["Tiempo","[0, 10)","[10, 20)","[20, 30)","[30, 40)"],["Personas",8,14,12,6]]) + "Calcula la media.", ["Marcas de clase: 5, 15, 25 y 35." + Q.tabla, Q.media + "Tardan, de media, <b>" + n(Q.m, 2).replace("{,}", ",") + " minutos</b>."]],

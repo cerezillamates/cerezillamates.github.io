@@ -51,9 +51,9 @@ K.tema("4.º ESO A", "4eso-a.html", "Proporcionalidad y finanzas", "Directa, inv
  ojo:{ojo:["Bajar un 50 % y subir un 50 % no deja igual: $0,5 \\cdot 1,5 = 0,75$."], truco:["Índice mayor que 1, sube; menor que 1, baja."]},
  c:[
  I("Escribe el índice de variación:", [["Sube un 8 %","$1,08$"],["Baja un 45 %","$0,55$"],["Sube un 2,5 %","$1,025$"]]),
- ["Un sueldo de 1300 € sube un 3 %. ¿De cuánto es ahora?", [R`$$1300 \cdot 1,03 = 1339$$Ahora es de <b>1339 €</b>.`]],
+ ["Un móvil cuesta 600 € al contado. A plazos son 50 € de entrada y 12 cuotas de 52 €. ¿Cuánto se paga de más a plazos? ¿Qué porcentaje es?", [R`$$50 + 12 \cdot 52 = 674$$$$674 - 600 = 74$$`, R`$$\dfrac{74}{600} \approx 0,1233$$Se pagan <b>74 €</b> de más, un <b>12,33 %</b>.`]],
  ["De 30 estudiantes, 21 han aprobado. ¿Qué tanto por ciento es?", [R`$$\dfrac{21}{30} \cdot 100 = 70$$Es el <b>70 %</b>.`]],
- ["Una factura con el IVA del 10 % es de 88 €. ¿Cuánto es sin IVA?", [R`$$\dfrac{88}{1,1} = 80$$Sin IVA son <b>80 €</b>.`]],
+ ["En una factura de la luz se pagan 12 € fijos y 0,15 € por kWh. A todo se le suma el 21 % de IVA. ¿Cuánto se paga por 200 kWh? Si la factura es de 39,93 €, ¿cuántos kWh se han gastado?", [R`$$12 + 0,15 \cdot 200 = 42$$$$42 \cdot 1,21 = 50,82$$Por 200 kWh se pagan <b>50,82 €</b>.`, R`Quito el IVA: divido entre 1,21.$$39,93 : 1,21 = 33$$`, R`$$12 + 0,15x = 33$$$$0,15x = 21$$$$x = 140$$Se han gastado <b>140 kWh</b>.`]],
  ["Una chaqueta de 60 € cuesta ahora 45 €. ¿Qué descuento tiene?", [R`$$\dfrac{45}{60} = 0,75$$Tiene un <b>25 %</b> de descuento.`]],
  ["El precio de la luz sube un 20 % y al mes siguiente, un 5 %. ¿Cuánto ha subido en total?", [R`$$1,2 \cdot 1,05 = 1,26$$Ha subido un <b>26 %</b>.`]],
  ["Una tele de 500 € se rebaja un 20 % y después se le suma el IVA del 21 %. ¿Cuánto se paga?", [R`$$500 \cdot 0,8 \cdot 1,21 = 484$$Se pagan <b>484 €</b>.`]],

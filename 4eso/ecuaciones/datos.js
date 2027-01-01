@@ -49,7 +49,7 @@ K.tema("4.º ESO B", "4eso.html", "Ecuaciones", "Bicuadradas, por factorización
  o:[[1,3],[2]],
  c:[
  [R`Resuelve: $\;\sqrt{3x - 2} = 5$`, [R`$$3x - 2 = 25$$$$3x = 27$$$$x = 9$$`, R`Compruebo: $\sqrt{25} = 5$ ✓`]],
- [R`Resuelve: $\;x = \sqrt{x + 12}$`, [R`$$x^2 = x + 12$$`, L.ec2(1,-1,-12), R`Con 4: $\sqrt{16} = 4$ ✓. Con −3: $\sqrt{9} = 3$ ✗.<br>La solución es <b>4</b>.`]],
+ [R`Un compañero resuelve $\sqrt{x + 7} = x - 5$ y le salen $x = 9$ y $x = 2$. ¿Valen las dos? ¿Por qué aparece una que no vale?`, [R`Compruebo en la ecuación del principio.$$x = 9: \quad \sqrt{16} = 4 \qquad 9 - 5 = 4$$$$x = 2: \quad \sqrt{9} = 3 \qquad 2 - 5 = -3$$`, R`<b>Solo vale $x = 9$.</b> Al elevar al cuadrado se pierde el signo: $3^2 = (-3)^2$, pero $3 \neq -3$.`]],
  [R`Resuelve: $\;\sqrt{x^2 - 9} = 4$`, [R`$$x^2 - 9 = 16$$$$x^2 = 25$$$$x = \pm 5$$`, R`Con los dos, $\sqrt{16} = 4$ ✓. Valen <b>5 y −5</b>.`]],
  [R`Resuelve: $\;\sqrt{5x - 1} = \sqrt{2x + 8}$`, [R`$$5x - 1 = 2x + 8$$$$3x = 9$$$$x = 3$$`, R`$\sqrt{14} = \sqrt{14}$ ✓`]],
  [R`Resuelve: $\;x + \sqrt{x} = 6$`, [R`$$\sqrt{x} = 6 - x$$$$x = 36 - 12x + x^2$$`, L.ec2(1,-13,36), R`Con 4: $4 + 2 = 6$ ✓. Con 9: $9 + 3 = 12$ ✗.<br>La solución es <b>4</b>.`]],

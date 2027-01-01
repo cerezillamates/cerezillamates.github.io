@@ -54,7 +54,7 @@ K.tema("4.º ESO B", "4eso.html", "Sistemas e inecuaciones", "Sistemas no lineal
  c:[
  [R`Resuelve: $\;x^2 - 4x + 3 > 0$`, [L.ec2(1,-4,3), L.sg(["1","3"],[["$x^2 - 4x + 3$","+-+"]]), R`$$(-\infty, 1) \cup (3, +\infty)$$`]],
  [R`Resuelve: $\;2x(x - 1) \le 0$`, [R`Raíces: 0 y 1.` + L.sg(["0","1"],[["$2x(x - 1)$","+-+"]]), "$$[0, 1]$$"]],
- [R`Resuelve: $\;(x + 3)(x + 4) \ge 0$`, [R`Raíces: −4 y −3.` + L.sg(["-4","-3"],[["$(x + 3)(x + 4)$","+-+"]]), R`$$(-\infty, -4] \cup [-3, +\infty)$$`]],
+ I("Escribe una inecuación de segundo grado con esta solución:", [["$(-2, 5)$",R`Negativa entre las raíces: $(x + 2)(x - 5) < 0$`],["Solo el 3",R`Un cuadrado nunca es negativo: $(x - 3)^2 \le 0$`],["Ningún número","$x^2 + 1$ siempre es positivo: $x^2 + 1 < 0$"]]),
  [R`Resuelve: $\;x^2 < 16$`, [R`$$x^2 - 16 < 0$$Raíces: −4 y 4.`, "Negativo entre las raíces.$$(-4, 4)$$"]],
  [R`Resuelve: $\;x^2 + 2x + 5 < 0$`, [R`$$\Delta = 4 - 20 = -16$$No hay raíces y siempre es positivo: <b>no tiene solución</b>.`]],
  [R`Resuelve: $\;\dfrac{x + 5}{x - 1} > 0$`, [L.sg(["-5","1"],[["$x + 5$","-++"],["$x - 1$","--+"],["Cociente","+-+"]]), R`$$(-\infty, -5) \cup (1, +\infty)$$`]],

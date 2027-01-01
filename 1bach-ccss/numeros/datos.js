@@ -56,7 +56,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Números reales", "Intervalos, v
  I("Toma logaritmos en a) y escribe b) con un solo logaritmo:", [[R`$A = \dfrac{100x^2}{\sqrt{y}}$`,R`$\log A = 2 + 2\log x - \dfrac{1}{2}\log y$`],[R`$2\log 3 + \log 4 - \log 6$`,R`$\log \dfrac{3^2 \cdot 4}{6} = \log 6$`]]),
  [R`Halla $A$ si $\;\ln A = 2\ln x + \ln 3 - \dfrac{1}{2}\ln y$`, [R`$$A = \dfrac{3x^2}{\sqrt{y}}$$`]],
  [R`Si $\log 3 \approx 0,477$, calcula $\log 90$ y $\log 0,3$.`, [R`$90 = 3^2 \cdot 10$:$$2 \cdot 0,477 + 1 = 1,954$$`, R`$0,3 = \dfrac{3}{10}$:$$0,477 - 1 = -0,523$$`]],
- ["Un vídeo tiene 200 visitas y cada hora tiene un 40 % más. ¿Cuántas horas tardará en llegar a 10 000?", [R`$$200 \cdot 1,4^t = 10\,000$$$$1,4^t = 50$$`, R`$$t = \dfrac{\log 50}{\log 1,4} \approx 11,63$$A las <b>12 horas</b> ya ha pasado de 10 000.`]],
+ I("¿Se cumple siempre, a veces o nunca, con $x > 0$?", [[R`$\log (x + 2) = \log x + \log 2$`,R`$\log x + \log 2 = \log (2x)$. Tiene que ser $x + 2 = 2x$: <b>a veces</b>, solo con $x = 2$`],[R`$\log x^2 = 2\log x$`,"Es la propiedad de la potencia: <b>siempre</b>"],[R`$\log (10x) = \log x$`,R`$\log (10x) = 1 + \log x$: <b>nunca</b>`]]),
  [R`La magnitud de un terremoto en la escala de Richter es $M = \log \dfrac{A}{A_0}$. ¿Cuántas veces es mayor la amplitud $A$ de uno de magnitud 7 que la de uno de magnitud 5?`, [R`$$\dfrac{A}{A_0} = 10^M$$`, R`$$10^7 : 10^5 = 10^2 = 100$$La amplitud es <b>100 veces mayor</b>.`]]]}
 ]);
 })();

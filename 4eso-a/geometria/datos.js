@@ -37,7 +37,7 @@ K.tema("4.º ESO A", "4eso-a.html", "Geometría", "Semejanza, áreas, volúmenes
   [["Un jardín", "Un jardín rectangular de 20 m por 14 m tiene en el centro una fuente circular de 3 m de radio. El resto es césped, que cuesta 6 €/m². ¿Cuánto cuesta?", [R`$$20 \cdot 14 = 280 \text{ m}^2$$$$\pi \cdot 3^2 \approx 28,27 \text{ m}^2$$`, R`$$280 - 28,27 = 251,73 \text{ m}^2$$`, R`$$251,73 \cdot 6 = 1510,38$$El césped cuesta <b>1510,38 €</b>.`]]]]],
  ojo:{ojo:["El diámetro es el doble del radio: mira cuál te dan."], truco:["Ternas para reconocer a simple vista: 3-4-5, 6-8-10, 5-12-13, 8-15-17."]},
  c:[
- ["Halla la diagonal de un rectángulo de 9 cm por 12 cm.", [G.hip(9,12,"cm","d")]],
+ ["Una pizza de 26 cm de diámetro cuesta 8 € y otra de 36 cm, 13 €. ¿Cuál sale mejor de precio?", [R`Comparo las áreas, no los diámetros.$$\pi \cdot 13^2 \approx 530,93 \text{ cm}^2$$$$\pi \cdot 18^2 \approx 1017,88 \text{ cm}^2$$`, R`Lo que se compra con 1 €:$$530,93 : 8 \approx 66,37 \text{ cm}^2$$$$1017,88 : 13 \approx 78,30 \text{ cm}^2$$Sale mejor <b>la de 36 cm</b>.`]],
  ["Una escalera de 6,5 m está apoyada en una pared y su pie está a 2,5 m de la pared. ¿A qué altura llega?", [G.cat(6.5,2.5,"m","h") + "Llega a <b>6 m</b> de altura."]],
  ["¿Es rectángulo un triángulo de lados 7, 9 y 12 cm?", [R`$$7^2 + 9^2 = 49 + 81 = 130$$$$12^2 = 144$$No son iguales: <b>no</b>.`]],
  ["Halla el área de un rombo de diagonales 16 cm y 12 cm, y su perímetro.", [R`$$\text{Área} = \dfrac{16 \cdot 12}{2} = 96 \text{ cm}^2$$`, "Lado: catetos de 8 y 6." + G.hip(8,6,"cm","l"), R`$$4 \cdot 10 = 40 \text{ cm}$$`]],
