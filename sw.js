@@ -2,7 +2,7 @@
    Lo que se va viendo se guarda, y solo se usa cuando no hay conexión o la red tarda más de 6 segundos.
    Cada archivo se guarda una vez, sin lo que va detrás de «?»: la versión nueva sustituye a la vieja (y no se guarda ?profe=). */
 var CAJA = "mates-1";
-var BASE = ["/", "/1eso.html", "/2eso.html", "/3eso.html", "/4eso-a.html", "/4eso.html", "/1bach-ccss.html", "/2bach-ccss.html", "/recuperacion.html",
+var BASE = ["/", "/1eso.html", "/2eso.html", "/3eso.html", "/4eso-a.html", "/4eso.html", "/1bach-ccss.html", "/1bach-ciencias.html", "/2bach-ccss.html", "/recuperacion.html",
   "/assets/v2/estilo.css", "/assets/v2/carpeta.css", "/assets/v2/carpeta.js", "/assets/v2/profe.js", "/assets/v2/aparato.js", "/assets/v2/mates.js", "/assets/v2/cuenta-pau.js", "/assets/logo.svg", "/assets/favicon.svg",
   "/assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2", "/assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2", "/assets/v2/fuentes/caveat.woff2"];
 var SIN = '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin conexión</title><body style="font:1.1rem/1.5 sans-serif;max-width:32em;margin:15vh auto;padding:0 20px;color:#1b2130"><h1>Sin conexión</h1><p>Esta página todavía no se había abierto en este aparato. Ábrela una vez con internet y después podrás verla sin conexión.</p><p><a href="/">Volver al inicio</a></p>';
