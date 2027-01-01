@@ -4,7 +4,7 @@ var B = K.bat;
 B(1,"¿Cómo se escribe «doce unidades y 5 centésimas»?",["Las centésimas ocupan el segundo lugar: $12,05$."],"Escribir",["$12,05$","$12,5$","$12,005$"],"","Las centésimas ocupan dos lugares.");
 B(1,"¿Cuál es el mayor?",["$0,30 > 0,29$ y $0,300 > 0,209$."],"Ordenar",["$0,3$","$0,29$","$0,209$"],"","Escríbelos con los mismos decimales.");
 B(1,"¿Qué número está entre 1,7 y 1,8?",["$1,70 < 1,75 < 1,80$"],"Ordenar",["$1,75$","$1,07$","$1,85$"],"","Pon dos decimales: 1,70 y 1,80.");
-B(1,"Redondea 5,867 a las décimas.",["La primera cifra que quito es 6: sumo 1.$$5,867 \\approx 5,9$$"],"Redondear",["$5,9$","$5,8$","$5,87$"],"","Mira la cifra de las centésimas.");
+B(1,"Trunca y redondea 5,867 a las décimas.",["Trunco: quito el 6 y el 7. Queda $5,8$.","Redondeo: la primera cifra que quito es 6, sumo 1. Queda $5,9$."],"Redondear y truncar",["Truncado $5,8$ y redondeado $5,9$","Truncado $5,9$ y redondeado $5,8$","Los dos $5,9$"],"","Truncar es solo quitar cifras.");
 B(1,"Escribe en forma decimal $\\dfrac{19}{1000}$.",["$$19 : 1000 = 0,019$$"],"Fracción decimal",["$0,019$","$0,19$","$0,0019$"],"","Las milésimas ocupan tres lugares.");
 B(2,"Calcula $15 - 6,72$",["$$15,00 - 6,72 = 8,28$$"],"Restar",8.28,"","15 es 15,00.");
 B(2,"Calcula $0,4 \\cdot 0,05$",["$4 \\cdot 5 = 20$. Separo 3 decimales.$$0,020 = 0,02$$"],"Multiplicar",["$0,02$","$0,2$","$0,002$"],"","Cuenta los decimales de los dos.");
