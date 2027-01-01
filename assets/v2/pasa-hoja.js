@@ -124,6 +124,8 @@ window.reparteHojas = function(f){
     /* una rejilla alta de casos se corta por filas, no salta entera */
     if(x.matches(".cmapa") && x.children.length === 1 && x.firstElementChild.matches(".cm-dec") && c.h > H * .6){ filas(x.firstElementChild); return; }
     var cabe = c.h <= H, H1 = [].filter.call(x.children, function(y){ return !/^(SPAN|B|I|A|EM|STRONG|SMALL|BR|SUB|SUP)$/.test(y.tagName); });
+    /* en el móvil las dos columnas van una debajo de otra: solo pasa de hoja la que no cabe */
+    if(cabe && innerWidth < 821 && x.matches(".dos-col,.mz-dos") && H1.length > 1 && H1.every(function(y, i){ return !i || caja(y).a >= caja(H1[i - 1]).b - 1; })){ x.classList.add("m-parte"); H1.forEach(function(y){ mira(y, hondo + 1); }); return; }
     if(cabe && (x.matches(ENTERO) || junto || !H1.length)){ salta(x, c.a); return; }
     if(x.tagName === "TABLE"){ [].forEach.call(x.rows, function(r){ var q = caja(r); if(q.h <= H && Math.floor((q.a + 1) / H) !== Math.floor((q.b - 1.5) / H)) salta(r, q.a); }); return; }
     if(x.closest("svg,.katex,table") || !H1.length || hondo > 12) return;
