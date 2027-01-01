@@ -70,6 +70,8 @@ html.con-pzc,html.con-pzc body{overflow:hidden}
 .pzc.toda .pzc-medio{grid-template:minmax(0,1fr)/minmax(0,1fr)!important}.pzc.toda .pzc-zona{display:none}
 .pzc.toda .pzc-sol{border:0;padding-left:max(3vw,calc((100vw - 1300px)/2));padding-right:max(3vw,calc((100vw - 1300px)/2))}
 .pzc.toda .pzc-graf svg{max-height:40vh}
+/* móvil: con la solución a toda la pantalla, el enunciado ocupa menos y los rotuladores se quitan */
+@media (max-width:700px),(max-height:500px){.pzc.toda .pzc-cab{max-height:24vh}.pzc.toda .pzc-enun{font-size:calc(16px*var(--letra,1))}.pzc.toda .pzc-g{display:none}.pzc.toda .pzc-sol{padding-left:34px;padding-right:12px;background-position:-5px 0,0 0,0 0}.pzc-her button{min-height:44px;color:var(--ind);font-size:15px}}
 .pzc-impr{display:none}
 @media print{
   .pzc{display:none!important}

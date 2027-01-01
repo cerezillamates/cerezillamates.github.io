@@ -80,6 +80,7 @@ function tipos(){
     const nPau = ex.length; ex.push(...((P().propios || {})[a + "|" + s] || []));
     div.innerHTML = !ex.length ? "" : `<div class="tpau tpau-en-sub"><ol class="tpau-enus">${ex.map((e, k) => `<li class="tpau-enu tpau-nb" id="ej-${e.n}" data-n="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
       <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${e.propio ? esc(nombreEx(e)) : `${esc(e.c)} · ${esc(e.cv)}${e.pon ? "" : " " + e.y}`}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p>${frase.has(e.n) ? `<p class="tpau-dif">${esc(frase.get(e.n))}</p>` : ""}
+      ${window.TEMA ? `<button type="button" class="tpau-versol">Ver la solución</button>` : ""}
       <div class="tpau-enu-b">${enunciado(e)}</div></li>`).join("")}</ol>${nPau < P().ex.filter(e => esta(e, a, s)).length ? `<p class="pp-mas"><a href="selectividad.html?a=${a}&amp;s=${encodeURIComponent(s)}">Todos los de este tipo</a></p>` : ""}</div>`;
   });
 }
@@ -92,8 +93,8 @@ function abre(n, lista){
 }
 function pizarra(){
   const pulsa = ev => { const li = ev.target.closest(".tpau-enu[data-n]"); if(!li || ev.target.closest("a") || String(getSelection())) return;
-    if(ev.type === "keydown"){ if(ev.key !== "Enter" && ev.key !== " ") return; ev.preventDefault(); }
-    abre(li.dataset.n, $$(".tpau-enu", li.parentNode).map(x => x.dataset.n)); };
+    if(ev.type === "keydown"){ if(ev.target.closest("button") || (ev.key !== "Enter" && ev.key !== " ")) return; ev.preventDefault(); }
+    abre(li.dataset.n, $$(".tpau-enu", li.parentNode).map(x => x.dataset.n)); if(ev.target.closest(".tpau-versol") && window.TEMA) TEMA.pizarra.solucion(); };
   document.addEventListener("click", pulsa); document.addEventListener("keydown", pulsa);
   /* enlace a un ejercicio: #ej-47 */
   let ENTRA = location.hash; // marco.js cambia la dirección al colocar la ficha: se guarda con la que se ha entrado
