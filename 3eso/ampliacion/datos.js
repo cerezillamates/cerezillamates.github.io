@@ -33,7 +33,7 @@ K.tema("3.º ESO", "3eso.html", "Ampliación", "La suma de una progresión geom�
  ["En una progresión geométrica, $a_1 = 10$ y $r = 2$. Calcula $S_7$.", ["$$S_7 = \\dfrac{10 \\cdot (2^7 - 1)}{2 - 1} = 10 \\cdot 127 = 1270$$"]],
  ["Suma los 6 primeros términos de $3, -6, 12, -24\\ldots$", ["$$r = -6 : 3 = -2 \\qquad (-2)^6 = 64$$","$$S_6 = \\dfrac{3 \\cdot (64 - 1)}{-2 - 1} = \\dfrac{189}{-3} = -63$$"]],
  ["Calcula $1 + 3 + 9 + 27 + \\ldots + 729$.", ["¿Cuántos son? $729 = 3^6$, y el primero es $3^0$: son 7.","$$S_7 = \\dfrac{1 \\cdot (3^7 - 1)}{3 - 1} = \\dfrac{2186}{2} = 1093$$"]],
- ["Ahorro 1 € en enero, 2 € en febrero, 4 € en marzo… ¿Cuánto he ahorrado en total al acabar octubre?", ["Son 8 meses, con $a_1 = 1$ y $r = 2$.$$S_8 = \\dfrac{1 \\cdot (2^8 - 1)}{2 - 1} = 255$$","He ahorrado <b>255 €</b>."]],
+ ["Ahorro 1 € en enero, 2 € en febrero, 4 € en marzo… ¿Cuánto he ahorrado en total al acabar agosto?", ["Son 8 meses, con $a_1 = 1$ y $r = 2$.$$S_8 = \\dfrac{1 \\cdot (2^8 - 1)}{2 - 1} = 255$$","He ahorrado <b>255 €</b>."]],
  ["Una corredora hace 10 km la primera semana y cada semana un 10 % más. ¿Cuántos kilómetros hace en las 4 primeras semanas?", ["Un 10 % más es multiplicar por 1,1: $r = 1,1$.","$$S_4 = \\dfrac{10 \\cdot (1,1^4 - 1)}{1,1 - 1} = \\dfrac{10 \\cdot 0,4641}{0,1} = 46,41$$","En 4 semanas hace <b>46,41 km</b>."]],
  ["En una progresión geométrica, $r = 2$ y $S_5 = 155$. Halla $a_1$.", ["$$a_1 \\cdot \\dfrac{2^5 - 1}{2 - 1} = 155$$","$$31 \\cdot a_1 = 155$$$$a_1 = 5$$"]]]},
 {t:"Mediana exacta y forma de los datos", d:"La mediana con intervalos y la asimetría.",
