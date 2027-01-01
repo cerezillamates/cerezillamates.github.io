@@ -74,7 +74,7 @@ K.tema("4.º ESO B", "4eso.html", "Potencias, radicales y logaritmos", "Propieda
  I("Calcula sin calculadora:", [[R`$\log_2 64$`,"$6$"],[R`$\log 10\,000$`,"$4$"],[R`$\log_7 1$`,"$0$"],[R`$\log_5 5$`,"$1$"]]),
  I("Calcula sin calculadora:", [[R`$\log_3 \dfrac{1}{9}$`,"$-2$"],[R`$\log_9 3$`,R`$\dfrac{1}{2}$`],[R`$\log_2 \sqrt{8}$`,R`$\sqrt{8} = 2^{\frac{3}{2}}$: es $\dfrac{3}{2}$.`]]),
  I("Halla $x$:", [[R`$\log_2 x = 5$`,"$x = 2^5 = 32$"],[R`$\log_x 125 = 3$`,R`$x^3 = 125$: $x = 5$`],[R`$\log x = -1$`,R`$x = 10^{-1} = 0,1$`]]),
- [R`Calcula: $\;\log_2 16 + \log_3 27 - \log_5 1$`, ["$$4 + 3 - 0 = 7$$"]],
+ I("¿Se cumple siempre, a veces o nunca, con $x > 0$?", [[R`$\sqrt{9x} = 3\sqrt{x}$`,"<b>Siempre</b>: es la raíz de un producto"],[R`$\sqrt{x + 9} = \sqrt{x} + 3$`,R`Elevo al cuadrado: $x + 9 = x + 6\sqrt{x} + 9$. Sale $x = 0$: <b>nunca</b>`],[R`$(x^2)^3 = x^5$`,"$x^6 = x^5$: <b>a veces</b>, solo con $x = 1$"],[R`$\log (100x) = 2 + \log x$`,R`$\log 100 = 2$: <b>siempre</b>`]]),
  [R`Escribe con un solo logaritmo y calcula: $\;\log 8 + \log 125$`, [R`$$\log (8 \cdot 125) = \log 1000 = 3$$`]],
  [R`Escribe con un solo logaritmo y calcula: $\;\log_2 48 - \log_2 3$`, [R`$$\log_2 \dfrac{48}{3} = \log_2 16 = 4$$`]],
  [R`Calcula $\log_5 30$ con la calculadora, con dos decimales.`, [R`Cambio de base.$$\log_5 30 = \dfrac{\log 30}{\log 5} \approx \dfrac{1,4771}{0,6990} \approx 2,11$$`]],

@@ -33,7 +33,7 @@ K.tema("4.º ESO B", "4eso.html", "Combinatoria y probabilidad", "Contar sin esc
  o:[[3],[1,2,4]],
  c:[
  [R`Se lanza un dado. $A$ = «impar» y $B$ = «menor que 3». Escribe $A \cup B$, $A \cap B$ y $\overline{A}$.`, [R`$A = \{1, 3, 5\}$ y $B = \{1, 2\}$.$$A \cup B = \{1, 2, 3, 5\}$$$$A \cap B = \{1\}$$$$\overline{A} = \{2, 4, 6\}$$`]],
- ["Una urna tiene 6 bolas rojas, 5 azules y 9 blancas. Halla la probabilidad de sacar una que no sea blanca.", [R`$$\dfrac{6 + 5}{20} = \dfrac{11}{20}$$La probabilidad es $\dfrac{11}{20}$.`]],
+ ["El PIN de un móvil tiene 4 cifras y se elige al azar. ¿Qué probabilidad hay de que se repita alguna cifra?", ["Lo contrario es que sean todas distintas.", R`$$\dfrac{10 \cdot 9 \cdot 8 \cdot 7}{10^4} = \dfrac{5040}{10\,000} = 0,504$$`, R`$$1 - 0,504 = 0,496$$La probabilidad es <b>0,496</b>, casi la mitad.`]],
  ["Se elige al azar un número del 1 al 30. ¿Qué probabilidad hay de que sea múltiplo de 5? ¿Y de que sea múltiplo de 2 o de 5?", [R`Múltiplos de 5: hay 6.$$\dfrac{6}{30} = \dfrac{1}{5}$$`, R`Múltiplos de 2, 15; de los dos, los de 10: 3.$$\dfrac{15 + 6 - 3}{30} = \dfrac{18}{30} = \dfrac{3}{5}$$Las probabilidades son $\dfrac{1}{5}$ y $\dfrac{3}{5}$.`]],
  [R`$P(A) = 0,6$, $P(B) = 0,3$ y $P(A \cup B) = 0,8$. Halla $P(A \cap B)$. ¿Son incompatibles?`, [R`$$0,8 = 0,6 + 0,3 - P(A \cap B)$$$$P(A \cap B) = 0,1$$No es 0: <b>no son incompatibles</b>.`]],
  ["Se lanzan tres monedas. ¿Qué probabilidad hay de sacar al menos una cara?", [R`Hay $2^3 = 8$ resultados. Lo contrario es sacar tres cruces.$$1 - \dfrac{1}{8} = \dfrac{7}{8}$$La probabilidad es $\dfrac{7}{8}$.`]],
@@ -57,7 +57,7 @@ K.tema("4.º ESO B", "4eso.html", "Combinatoria y probabilidad", "Contar sin esc
  ["En una bolsa hay 7 caramelos de menta y 3 de limón. Se cogen dos. ¿Qué probabilidad hay de que haya al menos uno de limón?", [R`Lo contrario es que los dos sean de menta.$$\dfrac{7}{10} \cdot \dfrac{6}{9} = \dfrac{42}{90} = \dfrac{7}{15}$$`, R`$$1 - \dfrac{7}{15} = \dfrac{8}{15}$$La probabilidad es $\dfrac{8}{15}$.`]],
  ["Un examen tipo test tiene 4 preguntas de verdadero o falso. Si se contesta al azar, ¿qué probabilidad hay de acertarlas todas? ¿Y de fallar alguna?", [R`$$\left(\dfrac{1}{2}\right)^4 = \dfrac{1}{16}$$`, R`$$1 - \dfrac{1}{16} = \dfrac{15}{16}$$Acertarlas todas tiene probabilidad $\dfrac{1}{16}$ y fallar alguna, $\dfrac{15}{16}$.`]],
  ["La probabilidad de que llueva el sábado es 0,3 y el domingo, 0,4, y son independientes. ¿Qué probabilidad hay de que no llueva en todo el fin de semana?", [R`$$0,7 \cdot 0,6 = 0,42$$La probabilidad es <b>0,42</b>.`]],
- ["Se lanza un dado dos veces. ¿Qué probabilidad hay de sacar al menos un 1?", [R`$$1 - \dfrac{5}{6} \cdot \dfrac{5}{6} = 1 - \dfrac{25}{36} = \dfrac{11}{36}$$La probabilidad es $\dfrac{11}{36}$.`]],
+ ["En cada partida de ajedrez le gano a mi amiga con probabilidad 0,6. No hay tablas. ¿Me conviene jugar una sola partida o al mejor de tres?", ["Gano al mejor de tres con GG, GPG o PGG.", R`$$0,6 \cdot 0,6 = 0,36$$$$0,6 \cdot 0,4 \cdot 0,6 = 0,144$$$$0,4 \cdot 0,6 \cdot 0,6 = 0,144$$`, R`$$0,36 + 0,144 + 0,144 = 0,648$$Me conviene <b>al mejor de tres</b>: 0,648 es mayor que 0,6.`]],
  ["En una familia con tres hijos, ¿qué probabilidad hay de que haya exactamente dos niñas? Niño y niña son igual de probables.", [R`Tres caminos: NNO, NON y ONN, cada uno con $\dfrac{1}{8}$.$$3 \cdot \dfrac{1}{8} = \dfrac{3}{8}$$La probabilidad es $\dfrac{3}{8}$.`]]]},
 {t:"Probabilidad condicionada", d:"Cuando ya sé algo de lo que ha pasado.",
  f:[
