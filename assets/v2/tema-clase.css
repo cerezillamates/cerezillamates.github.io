@@ -215,3 +215,5 @@ body.tc{height:100vh;overflow:hidden;display:flex;flex-direction:column;backgrou
 .visto .er-sigue{opacity:.38}
 .v-empezar .tc-crono{right:calc(var(--fuera) + var(--filo) + 330px)!important}
 @media (max-width:820px){.v-empezar .tc-crono{display:none}.er-dos{grid-template-columns:minmax(0,1fr)}.er-bien{margin-top:.2em}}
+/* opciones de la batería resuelta cuando son gráficas: en fila */
+.tc-enun ol.tc-opg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}.tc-enun ol.tc-opg li{margin:0}.tc-opg .tc-graf{max-height:14em}
