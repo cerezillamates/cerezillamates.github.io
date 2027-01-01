@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:8, enun:R`Halla $k$ para que $x = 2$ sea la solución de $\;\dfrac{kx + 1}{3} - x = k - 4$`,
       pasos:[R`Cambio la $x$ por 2: $\dfrac{2k + 1}{3} - 2 = k - 4$`, R`Multiplico todo por 3: $2k + 1 - 6 = 3k - 12$`, R`$-k = -7 \;\Rightarrow\; k = 7$`],
       res:R`$k = 7$.`,
-      clave:R`Si conoces la solución, sustitúyela: la incógnita pasa a ser $k$.` }
+      clave:R`Si conoces la solución, sustitúyela: la incógnita pasa a ser $k$.` },
+    { nivel:"Práctica", min:6, enun:R`Resuelve y comprueba la solución: $\;\dfrac{2x - 1}{3} - \dfrac{x + 2}{4} = \dfrac{x + 1}{6}$`,
+      pasos:[R`El m.c.m. es 12. Multiplico todo por 12: $4(2x - 1) - 3(x + 2) = 2(x + 1)$`, R`$8x - 4 - 3x - 6 = 2x + 2$`, R`$5x - 2x = 2 + 10 \;\Rightarrow\; 3x = 12 \;\Rightarrow\; x = 4$`, R`Compruebo: $\dfrac{7}{3} - \dfrac{6}{4} = \dfrac{28 - 18}{12} = \dfrac{5}{6}$ $\;$ y $\;$ $\dfrac{4 + 1}{6} = \dfrac{5}{6}$ ✓`],
+      res:R`La solución es $x = 4$.`,
+      clave:R`El menos de delante de la fracción cambia los dos signos: $-3(x + 2) = -3x - 6$.` },
+    { nivel:"Problema", min:6, enun:R`De un depósito lleno se gasta la cuarta parte el lunes y dos quintos del depósito el martes. Quedan 140 litros. ¿Cuántos litros caben en el depósito?`,
+      pasos:[R`Litros que caben: $x$`, R`$x - \dfrac{x}{4} - \dfrac{2x}{5} = 140$`, R`Multiplico todo por 20: $20x - 5x - 8x = 2800$`, R`$7x = 2800 \;\Rightarrow\; x = 400$`],
+      res:"En el depósito caben <b>400 litros</b>.",
+      clave:R`Las dos fracciones son del depósito entero. Compruébalo: $400 - 100 - 160 = 140$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve: $\;4 - 2(x - 5) - 5(x + 3) = 1 - 3(x + 4)$`,

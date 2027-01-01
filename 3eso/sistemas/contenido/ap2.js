@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:9, enun:"Un barco recorre 36 km río abajo en 2 horas. Para volver, río arriba, tarda 3 horas. ¿Cuál es la velocidad del barco en aguas tranquilas? ¿Y la de la corriente?",
       pasos:[R`Barco: $x$ km/h. Corriente: $y$ km/h`, R`Río abajo: $x + y = 36 : 2 = 18$`, R`Río arriba: $x - y = 36 : 3 = 12$`, S("x + y = 18","x - y = 12"), R`Sumo: $2x = 30 \;\Rightarrow\; x = 15$. Entonces, $y = 3$`],
       res:"El barco va a <b>15 km/h</b> y la corriente, a <b>3 km/h</b>.",
-      clave:"A favor de la corriente las velocidades se suman; en contra, se restan." }
+      clave:"A favor de la corriente las velocidades se suman; en contra, se restan." },
+    { nivel:"Práctica", min:6, enun:R`En un teatro, la entrada de adulto cuesta 9 € y la infantil, 5 €. Han entrado 80 personas y se han recaudado 620 €. ¿Cuántos adultos y cuántos niños han entrado?`,
+      pasos:[R`Adultos: $x$. Niños: $y$`, R`Personas: $x + y = 80$. Dinero: $9x + 5y = 620$`, R`Multiplico la primera por 5: $5x + 5y = 400$`, R`Resto: $4x = 220 \;\Rightarrow\; x = 55$, y entonces $y = 80 - 55 = 25$`],
+      res:"Han entrado <b>55 adultos</b> y <b>25 niños</b>.",
+      clave:R`Compruébalo: $55 \cdot 9 + 25 \cdot 5 = 495 + 125 = 620$.` },
+    { nivel:"Problema", min:8, enun:R`Las dos cifras de un número suman 11. Si se cambian de orden, el número aumenta en 27. ¿Qué número es?`,
+      pasos:[R`Cifra de las decenas: $x$. Cifra de las unidades: $y$`, R`El número vale $10x + y$. Con las cifras cambiadas, $10y + x$`, R`Las cifras suman 11: $x + y = 11$`, R`Aumenta 27: $10y + x = 10x + y + 27 \;\Rightarrow\; 9y - 9x = 27 \;\Rightarrow\; y - x = 3$`, R`Sumo las dos ecuaciones: $2y = 14 \;\Rightarrow\; y = 7$, y entonces $x = 4$`],
+      res:"Es el <b>47</b>.",
+      clave:R`El número no es $xy$, que sería un producto. Compruébalo: $74 - 47 = 27$.` }
   ],
   casa: [
     { nivel:"Básico", enun:"El perímetro de un rectángulo es de 54 cm y la base mide 3 cm menos que el doble de la altura. Halla sus dimensiones.", pasos:[R`Base: $x$. Altura: $y$`, S("2x + 2y = 54","x = 2y - 3"), R`$2(2y - 3) + 2y = 54 \;\Rightarrow\; 6y = 60 \;\Rightarrow\; y = 10$`, R`$x = 2 \cdot 10 - 3 = 17$`], res:"La base mide <b>17 cm</b> y la altura, <b>10 cm</b>." },

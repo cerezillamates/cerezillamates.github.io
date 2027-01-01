@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:8, enun:R`El área de un rectángulo es $2x^2 + x - 3$ y su altura, $x - 1$. Halla la base y el perímetro. ¿Cuánto miden los lados para $x = 5$?`,
       pasos:[R`La base es el área entre la altura: $(2x^2 + x - 3) : (x - 1)$`, A.ruffini([2,1,-3],1), R`Resto 0. Base: $2x + 3$`, R`Perímetro: $2(2x + 3) + 2(x - 1) = 6x + 4$`, R`Para $x = 5$: base 13 y altura 4`],
       res:R`La base es $2x + 3$ y el perímetro, $6x + 4$. Para $x = 5$, los lados miden <b>13</b> y <b>4</b>.`,
-      clave:R`Compruébalo con números: $13 \cdot 4 = 52$ y $2 \cdot 25 + 5 - 3 = 52$.` }
+      clave:R`Compruébalo con números: $13 \cdot 4 = 52$ y $2 \cdot 25 + 5 - 3 = 52$.` },
+    { nivel:"Práctica", min:6, enun:R`Divide por Ruffini $\;(2x^3 - x + 4) : (x + 1)\;$ y comprueba que el dividendo es el divisor por el cociente más el resto.`,
+      pasos:[R`Falta el término en $x^2$: los coeficientes son $2, \; 0, \; -1, \; 4$. Divido con $-1$`, R`Salen $2, \; -2, \; 1$ y de resto $3$`, R`Cociente: $2x^2 - 2x + 1$. Resto: $3$`, R`Compruebo: $(x + 1)(2x^2 - 2x + 1) + 3 = 2x^3 - 2x^2 + x + 2x^2 - 2x + 1 + 3 = 2x^3 - x + 4$ ✓`],
+      res:R`Cociente $2x^2 - 2x + 1$ y resto $3$.`,
+      clave:"Si falta un término, pon un 0 en su sitio antes de empezar." },
+    { nivel:"Problema", min:7, enun:R`El volumen de una caja es $\;x^3 + 6x^2 + 11x + 6\;$ y su altura, $x + 1$.<br><b>a)</b> Halla el polinomio que da el área de la base.<br><b>b)</b> Calcula el área de la base, la altura y el volumen para $x = 2$.`,
+      pasos:[R`<b>a)</b> Volumen = área de la base por altura: divido entre $x + 1$`, R`Ruffini con $-1$: de $1, \; 6, \; 11, \; 6$ salen $1, \; 5, \; 6$ y resto $0$`, R`Área de la base: $x^2 + 5x + 6$`, R`<b>b)</b> Base: $4 + 10 + 6 = 20$. Altura: $2 + 1 = 3$`, R`Volumen: $20 \cdot 3 = 60$`],
+      res:R`a) $x^2 + 5x + 6$<br>b) La base mide 20, la altura 3 y el volumen <b>60</b>.`,
+      clave:R`Compruébalo en el polinomio del volumen: $8 + 24 + 22 + 6 = 60$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Divide: $\;(x^3 - 4x^2 + 6x - 2) : (x^2 - x + 2)$`,

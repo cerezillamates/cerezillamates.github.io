@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:7, enun:R`Calcula sin calculadora, usando identidades:<br><b>a)</b> $103^2$ $\qquad$ <b>b)</b> $96 \cdot 104$ $\qquad$ <b>c)</b> $57^2 - 43^2$`,
       pasos:[R`<b>a)</b> $(100 + 3)^2 = 10\,000 + 600 + 9 = 10\,609$`, R`<b>b)</b> $(100 - 4)(100 + 4) = 10\,000 - 16 = 9984$`, R`<b>c)</b> $(57 + 43)(57 - 43) = 100 \cdot 14 = 1400$`],
       res:"a) 10 609 &nbsp; b) 9984 &nbsp; c) 1400",
-      clave:"Busca un número redondo cerca: 103 es 100 + 3, y 96 y 104 están a 4 de 100." }
+      clave:"Busca un número redondo cerca: 103 es 100 + 3, y 96 y 104 están a 4 de 100." },
+    { nivel:"Práctica", min:7, enun:R`Opera y reduce. ¿Qué tiene de especial el resultado?<br>$(x + 3)^2 - (x + 1)(x - 1) - 2(3x + 5)$`,
+      pasos:[R`$(x + 3)^2 = x^2 + 6x + 9$`, R`$(x + 1)(x - 1) = x^2 - 1$`, R`$x^2 + 6x + 9 - (x^2 - 1) - 6x - 10$`, R`$x^2 + 6x + 9 - x^2 + 1 - 6x - 10 = 0$`],
+      res:R`Sale $0$: la expresión vale 0 para cualquier valor de $x$.`,
+      clave:R`Compruébalo con $x = 1$: $16 - 0 - 16 = 0$.` },
+    { nivel:"Problema", min:7, enun:R`<b>a)</b> Calcula $8^2 - 7^2$ y $8 + 7$. Haz lo mismo con 13 y 12.<br><b>b)</b> Demuestra que pasa con dos números consecutivos cualesquiera.<br><b>c)</b> Calcula de cabeza $50^2 - 49^2$.`,
+      pasos:[R`<b>a)</b> $64 - 49 = 15 = 8 + 7$ $\;$ y $\;$ $169 - 144 = 25 = 13 + 12$`, R`<b>b)</b> Los números son $x$ y $x + 1$: $(x + 1)^2 - x^2 = x^2 + 2x + 1 - x^2 = 2x + 1$`, R`La suma de los dos: $x + (x + 1) = 2x + 1$ ✓`, R`<b>c)</b> $50 + 49 = 99$`],
+      res:"La diferencia de los cuadrados de dos números consecutivos es igual a <b>su suma</b>.<br>c) 99",
+      clave:R`También sale con suma por diferencia: $(50 + 49)(50 - 49) = 99 \cdot 1$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Desarrolla: <b>a)</b> $(x + 8)^2$ $\quad$ <b>b)</b> $(5x - 2)^2$ $\quad$ <b>c)</b> $(9 + 2x)(9 - 2x)$`,

@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:8, enun:"Un hortelano planta dos tercios de su huerta de tomates y un quinto de pimientos. Aún le quedan 400 m² sin cultivar. ¿Cuánto mide la huerta?",
       pasos:[R`Superficie de la huerta: $x$`, R`$\dfrac{2x}{3} + \dfrac{x}{5} + 400 = x$`, R`Multiplico todo por 15: $10x + 3x + 6000 = 15x$`, R`$-2x = -6000 \;\Rightarrow\; x = 3000$`],
       res:"La huerta mide <b>3000 m²</b>.",
-      clave:String.raw`Lo plantado más los 400 m² es toda la huerta.` }
+      clave:String.raw`Lo plantado más los 400 m² es toda la huerta.` },
+    { nivel:"Práctica", min:6, enun:R`Pago 11 € con 7 monedas, unas de 1 € y otras de 2 €. ¿Cuántas monedas hay de cada clase?`,
+      pasos:[R`Monedas de 2 €: $x$. Monedas de 1 €: $7 - x$`, R`El dinero: $2x + 1 \cdot (7 - x) = 11$`, R`$2x + 7 - x = 11 \;\Rightarrow\; x = 4$`, R`De 1 €: $7 - 4 = 3$`],
+      res:"Hay <b>4 monedas de 2 €</b> y <b>3 monedas de 1 €</b>.",
+      clave:R`Si en total son 7 y de unas hay $x$, de las otras hay $7 - x$.` },
+    { nivel:"Problema", min:7, enun:R`El largo de una pista rectangular mide 8 m más que el doble del ancho. El perímetro es de 76 m. ¿Cuánto mide cada lado?`,
+      pasos:[R`Ancho: $x$. Largo: $2x + 8$`, R`Perímetro: $2x + 2(2x + 8) = 76$`, R`$2x + 4x + 16 = 76 \;\Rightarrow\; 6x = 60 \;\Rightarrow\; x = 10$`, R`Largo: $2 \cdot 10 + 8 = 28$`],
+      res:"Mide <b>10 m</b> de ancho y <b>28 m</b> de largo.",
+      clave:R`El perímetro son los cuatro lados. Compruébalo: $10 + 28 + 10 + 28 = 76$.` }
   ],
   casa: [
     { nivel:"Básico", enun:"El doble del número de manzanas de una bolsa menos 12 es igual al número de manzanas más 5. ¿Cuántas manzanas hay?",

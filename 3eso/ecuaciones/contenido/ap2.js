@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:7, enun:R`<b>a)</b> Escribe una ecuación de segundo grado con soluciones $-4$ y $1$.<br><b>b)</b> Halla $k$ para que $x^2 - 6x + k = 0$ tenga una sola solución.`,
       pasos:[R`<b>a)</b> Cada solución da un factor: $(x + 4)(x - 1) = 0$`, R`Multiplico: $x^2 + 3x - 4 = 0$`, R`<b>b)</b> Una sola solución: $\Delta = 0$`, R`$36 - 4k = 0 \;\Rightarrow\; k = 9$`],
       res:R`a) $x^2 + 3x - 4 = 0$ &nbsp; b) $k = 9$`,
-      clave:String.raw`En a) parto de $(x + 4)(x - 1) = 0$. En b) la raíz tiene que ser 0: $36 - 4k = 0$.` }
+      clave:String.raw`En a) parto de $(x + 4)(x - 1) = 0$. En b) la raíz tiene que ser 0: $36 - 4k = 0$.` },
+    { nivel:"Práctica", min:6, enun:R`Ordena, resuelve y comprueba las soluciones: $\;(x - 3)^2 = 2(x + 1)$`,
+      pasos:[R`Desarrollo: $x^2 - 6x + 9 = 2x + 2$`, R`Paso todo a un lado: $x^2 - 8x + 7 = 0$`, R`$x = \dfrac{8 \pm \sqrt{64 - 28}}{2} = \dfrac{8 \pm 6}{2}$`, R`$x = 7$ o $x = 1$`, R`Compruebo: $(7 - 3)^2 = 16 = 2 \cdot 8$ $\;$ y $\;$ $(1 - 3)^2 = 4 = 2 \cdot 2$ ✓`],
+      res:R`Las soluciones son $x = 7$ y $x = 1$.`,
+      clave:R`$(x - 3)^2 = x^2 - 6x + 9$: no olvides el doble producto.` },
+    { nivel:"Problema", min:8, enun:R`Se lanza una pelota hacia arriba. Su altura en metros a los $t$ segundos es $\;h = 20t - 5t^2$.<br><b>a)</b> ¿Cuándo vuelve al suelo?<br><b>b)</b> ¿Cuándo está a 15 m de altura?<br><b>c)</b> ¿Llega a los 25 m?`,
+      pasos:[R`<b>a)</b> $20t - 5t^2 = 0 \;\Rightarrow\; 5t(4 - t) = 0 \;\Rightarrow\; t = 0$ o $t = 4$`, R`<b>b)</b> $20t - 5t^2 = 15 \;\Rightarrow\; t^2 - 4t + 3 = 0 \;\Rightarrow\; t = 1$ o $t = 3$`, R`<b>c)</b> $20t - 5t^2 = 25 \;\Rightarrow\; t^2 - 4t + 5 = 0$`, R`Discriminante: $16 - 20 = -4 < 0$, no tiene solución`],
+      res:"a) A los <b>4 segundos</b>.<br>b) Al <b>primer segundo</b>, subiendo, y a los <b>3 segundos</b>, bajando.<br>c) No llega.",
+      clave:R`En a), $t = 0$ es el momento del lanzamiento. Aquí, que no haya solución significa que nunca alcanza esa altura.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve: <b>a)</b> $16x^2 - 25 = 0$ $\quad$ <b>b)</b> $3x^2 + 12x = 0$`,

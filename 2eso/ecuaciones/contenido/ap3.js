@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:8, enun:"El producto de dos números consecutivos positivos es 72. ¿Cuáles son?",
       pasos:[R`Números: $x$ y $x + 1$`, R`$x(x + 1) = 72 \;\Rightarrow\; x^2 + x - 72 = 0$`, R`$x = \dfrac{-1 \pm \sqrt{1 + 288}}{2} = \dfrac{-1 \pm 17}{2}$`, R`$x_1 = 8 \quad$ y $\quad x_2 = -9$, que no es positivo`],
       res:"Los números son <b>8</b> y <b>9</b>.",
-      clave:"La ecuación da dos soluciones, pero el problema manda: quédate solo con las que tienen sentido." }
+      clave:"La ecuación da dos soluciones, pero el problema manda: quédate solo con las que tienen sentido." },
+    { nivel:"Práctica", min:7, enun:R`Elige el camino más corto y resuelve:<br><b>a)</b> $x^2 - 4x = 0$ $\qquad$ <b>b)</b> $5x^2 - 45 = 0$ $\qquad$ <b>c)</b> $x^2 + 2x - 15 = 0$`,
+      pasos:[R`<b>a)</b> Falta el número: saco factor común. $x(x - 4) = 0 \;\Rightarrow\; x = 0$ o $x = 4$`, R`<b>b)</b> Falta la $x$: despejo. $x^2 = 9 \;\Rightarrow\; x = \pm 3$`, R`<b>c)</b> Está completa: uso la fórmula. $x = \dfrac{-2 \pm \sqrt{4 + 60}}{2} = \dfrac{-2 \pm 8}{2}$`, R`$x = 3$ o $x = -5$`],
+      res:R`a) $x = 0$ y $x = 4$ &nbsp; b) $x = 3$ y $x = -3$<br>c) $x = 3$ y $x = -5$`,
+      clave:"Antes de empezar, mira qué falta. La fórmula solo hace falta si están los tres términos." },
+    { nivel:"Problema", min:7, enun:R`Un rectángulo mide 3 cm más de largo que de ancho y su área es de 40 cm². ¿Cuánto miden los lados?`,
+      pasos:[R`Ancho: $x$. Largo: $x + 3$`, R`Área: $x(x + 3) = 40 \;\Rightarrow\; x^2 + 3x - 40 = 0$`, R`$x = \dfrac{-3 \pm \sqrt{9 + 160}}{2} = \dfrac{-3 \pm 13}{2}$`, R`$x = 5$ o $x = -8$. Una longitud no puede ser negativa: $x = 5$`, R`Largo: $5 + 3 = 8$`],
+      res:"Mide <b>5 cm</b> de ancho y <b>8 cm</b> de largo.",
+      clave:R`Pasa el 40 al otro lado antes de usar la fórmula: la ecuación tiene que estar igualada a 0.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve: <b>a)</b> $x^2 - 25 = 0$ $\quad$ <b>b)</b> $3x^2 - 27 = 0$ $\quad$ <b>c)</b> $4x^2 = 0$`,

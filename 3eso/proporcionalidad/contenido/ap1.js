@@ -57,7 +57,23 @@ TEMA.registrar({
         R`3 partes $= 45$ → 1 parte $= 45 : 3 = 15$ → los números son $4 \cdot 15 = 60$ y $7 \cdot 15 = 105$`,
         R`Compruebo: $105 - 60 = 45$ ✓ y $\dfrac{60}{105} = \dfrac{4}{7}$ ✓`
       ],
-      res:"a) El segundo tren va <b>1,25 veces</b> más rápido que el primero.<br>b) Los números son <b>60</b> y <b>105</b>." }
+      res:"a) El segundo tren va <b>1,25 veces</b> más rápido que el primero.<br>b) Los números son <b>60</b> y <b>105</b>." },
+    { nivel:"Práctica", min:6,
+      enun:R`Calcula $x$ en cada proporción:<br><b>a)</b> $\dfrac{x + 2}{6} = \dfrac{10}{4}$ $\qquad$ <b>b)</b> $\dfrac{3}{x} = \dfrac{x}{27}$, con $x$ positivo`,
+      pasos:[
+        R`<b>a)</b> En cruz: $4 \cdot (x + 2) = 60 \;\Rightarrow\; x + 2 = 15 \;\Rightarrow\; x = 13$`,
+        R`<b>b)</b> En cruz: $x \cdot x = 3 \cdot 27 = 81 \;\Rightarrow\; x = \sqrt{81} = 9$`,
+        R`Compruebo: $\dfrac{15}{6} = 2,5 = \dfrac{10}{4}$ $\;$ y $\;$ $\dfrac{3}{9} = \dfrac{9}{27}$ ✓`
+      ],
+      res:R`a) $x = 13$ &nbsp; b) $x = 9$` },
+    { nivel:"Problema", min:7,
+      enun:"Para conseguir un tono rosa se mezcla pintura roja y blanca en la razón 2 : 5.<br><b>a)</b> ¿Cuántos litros de cada color hacen falta para preparar 35 litros de rosa?<br><b>b)</b> Si se gastan 8 litros de roja, ¿cuántos de blanca hay que añadir?",
+      pasos:[
+        R`<b>a)</b> Son $2 + 5 = 7$ partes: cada una, $35 : 7 = 5$ litros`,
+        R`Roja: $2 \cdot 5 = 10$ litros. Blanca: $5 \cdot 5 = 25$ litros`,
+        R`<b>b)</b> $\dfrac{2}{5} = \dfrac{8}{x} \;\Rightarrow\; 2 \cdot x = 40 \;\Rightarrow\; x = 20$ litros`
+      ],
+      res:"a) <b>10 litros</b> de roja y <b>25 litros</b> de blanca.<br>b) Hay que añadir <b>20 litros</b> de blanca." }
   ],
 
   /* ===== TAREAS PARA CASA (graduadas; con soluciones paso a paso) ===== */

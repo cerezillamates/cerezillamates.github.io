@@ -27,7 +27,15 @@ TEMA.registrar({
     { nivel:"Problema", min:6, enun:R`Un rectángulo mide $5x$ de base y $2x$ de altura. Escribe y simplifica su perímetro y su área.`,
       pasos:[R`Perímetro: $5x + 2x + 5x + 2x = 14x$`, R`Área: $5x \cdot 2x = 10x^2$`],
       res:R`El perímetro es $14x$ y el área, $10x^2$.`,
-      clave:R`Sumar da $x$ y multiplicar da $x^2$: como los metros y los metros cuadrados.` }
+      clave:R`Sumar da $x$ y multiplicar da $x^2$: como los metros y los metros cuadrados.` },
+    { nivel:"Práctica", min:6, enun:R`Opera y reduce. Primero, los productos y las divisiones:<br><b>a)</b> $2x \cdot 3x + 4x^2$ $\qquad$ <b>b)</b> $\dfrac{10x^3}{2x} - x^2$ $\qquad$ <b>c)</b> $(3x)^2 - 5x^2$`,
+      pasos:[R`<b>a)</b> $2x \cdot 3x = 6x^2$, y $6x^2 + 4x^2 = 10x^2$`, R`<b>b)</b> $\dfrac{10x^3}{2x} = 5x^2$, y $5x^2 - x^2 = 4x^2$`, R`<b>c)</b> $(3x)^2 = 3x \cdot 3x = 9x^2$, y $9x^2 - 5x^2 = 4x^2$`],
+      res:R`a) $10x^2$ &nbsp; b) $4x^2$ &nbsp; c) $4x^2$`,
+      clave:R`El orden es el mismo que con números. En c) el cuadrado también es del 3: $(3x)^2 = 9x^2$.` },
+    { nivel:"Reto", min:6, enun:R`Una pirámide tiene en la fila de abajo $2x$, $3x$ y $-x$. Halla lo que va en lo más alto:<br><b>a)</b> si cada casilla es la <b>suma</b> de las dos que tiene debajo;<br><b>b)</b> si cada casilla es el <b>producto</b> de las dos que tiene debajo.`,
+      pasos:[R`<b>a)</b> Fila del medio: $2x + 3x = 5x$ y $3x + (-x) = 2x$`, R`Arriba: $5x + 2x = 7x$`, R`<b>b)</b> Fila del medio: $2x \cdot 3x = 6x^2$ y $3x \cdot (-x) = -3x^2$`, R`Arriba: $6x^2 \cdot (-3x^2) = -18x^4$`],
+      res:R`a) $7x$ &nbsp; b) $-18x^4$`,
+      clave:R`Al sumar, la parte literal no cambia. Al multiplicar, los exponentes se suman.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Reduce: <b>a)</b> $8x - 3x$ $\quad$ <b>b)</b> $x^2 + 4x^2$ $\quad$ <b>c)</b> $2x - 7x + x$`,

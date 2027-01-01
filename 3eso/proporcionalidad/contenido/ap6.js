@@ -58,7 +58,19 @@ TEMA.registrar({
              R`<b>Banco B:</b> $I = \dfrac{10\,000 \cdot 0,022 \cdot 18}{12} = \dfrac{3960}{12} = 330$ €`,
              "Aunque B paga un % mayor, el dinero está menos tiempo.",
              R`Diferencia: $360 - 330 = 30$ €`],
-      res:"El banco A da más intereses: <b>30 € más</b>." }
+      res:"El banco A da más intereses: <b>30 € más</b>." },
+    { nivel:"Práctica", min:6,
+      enun:"¿Cuánto tiempo tienen que estar 4000 € al 3 % anual para producir 210 € de intereses? Da el resultado en años y meses.",
+      pasos:[R`Busco el tiempo: $t = \dfrac{I}{c \cdot r} = \dfrac{210}{4000 \cdot 0,03} = \dfrac{210}{120} = 1,75$ años`,
+             R`$0,75$ años son $0,75 \cdot 12 = 9$ meses`],
+      res:"Tienen que estar <b>1 año y 9 meses</b>." },
+    { nivel:"Problema", min:8,
+      enun:"Un ordenador cuesta 1200 €. Marta paga 300 € de entrada y el resto a los 18 meses, con un interés simple del 8 % anual.<br><b>a)</b> ¿Cuánto paga de intereses?<br><b>b)</b> ¿Cuánto paga en total?<br><b>c)</b> ¿Qué porcentaje del precio le ha costado pagar más tarde?",
+      pasos:[R`<b>a)</b> Le quedan por pagar $1200 - 300 = 900$ €, y 18 meses son $1,5$ años`,
+             R`$I = 900 \cdot 0,08 \cdot 1,5 = 108$ €`,
+             R`<b>b)</b> $1200 + 108 = 1308$ €`,
+             R`<b>c)</b> $\dfrac{108}{1200} \cdot 100 = 9$`],
+      res:"a) Paga <b>108 €</b> de intereses.<br>b) En total, <b>1308 €</b>.<br>c) Un <b>9 %</b> más del precio." }
   ],
 
   casa: [

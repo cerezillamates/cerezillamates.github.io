@@ -57,7 +57,19 @@ TEMA.registrar({
              cuadro(["Aulas","Días","Pintores"],["4","5","6"],["6","3","x"],["D","I"]),
              R`Más aulas → más pintores: <b>D</b> → $\dfrac{4}{6}$. Menos días → más pintores: <b>I</b> → le doy la vuelta: $\dfrac{3}{5}$`,
              R`$\dfrac{4}{6} \cdot \dfrac{3}{5} = \dfrac{6}{x} \;\Rightarrow\; \dfrac{12}{30} = \dfrac{6}{x} \;\Rightarrow\; x = \dfrac{30 \cdot 6}{12} = 15$`],
-      res:"Hacen falta <b>15 pintores</b>." }
+      res:"Hacen falta <b>15 pintores</b>." },
+    { nivel:"Práctica", min:6,
+      enun:"En una panadería, 2 hornos hacen 480 barras de pan en 6 horas. ¿Cuántas barras harán 5 hornos en 4 horas?",
+      pasos:[cuadro(["Hornos","Horas","Barras"],["2","6","480"],["5","4","x"],["D","D"]),
+             "Más hornos → más barras: <b>D</b>. Menos horas → menos barras: <b>D</b>.",
+             R`$\dfrac{2}{5} \cdot \dfrac{6}{4} = \dfrac{480}{x} \;\Rightarrow\; \dfrac{12}{20} = \dfrac{480}{x} \;\Rightarrow\; x = \dfrac{20 \cdot 480}{12} = 800$`],
+      res:"Harán <b>800 barras</b>." },
+    { nivel:"Problema", min:7,
+      enun:"Cinco jardineros, trabajando 6 horas al día, arreglan un parque en 4 días. ¿Cuántos días tardarán 3 jardineros trabajando 8 horas al día?",
+      pasos:[cuadro(["Jardineros","Horas/día","Días"],["5","6","4"],["3","8","x"],["I","I"]),
+             "Menos jardineros → más días: <b>I</b>. Más horas al día → menos días: <b>I</b>. Le doy la vuelta a las dos.",
+             R`$\dfrac{3}{5} \cdot \dfrac{8}{6} = \dfrac{4}{x} \;\Rightarrow\; \dfrac{24}{30} = \dfrac{4}{x} \;\Rightarrow\; x = \dfrac{30 \cdot 4}{24} = 5$`],
+      res:"Tardarán <b>5 días</b>." }
   ],
 
   casa: [

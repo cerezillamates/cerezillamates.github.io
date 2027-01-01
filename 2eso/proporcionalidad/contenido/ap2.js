@@ -48,7 +48,18 @@ TEMA.registrar({
       pasos:["El cambio de moneda es <b>D</b>: el doble de euros, el doble de libras.",
              R`<b>a)</b> De euros a libras, <b>multiplico</b>: $300 \cdot 0,85 = 255$ £`,
              R`<b>b)</b> De libras a euros, <b>divido</b>: $17 : 0,85 = 20$ €`],
-      res:"a) Te dan <b>255 £</b>.<br>b) La entrada cuesta <b>20 €</b>." }
+      res:"a) Te dan <b>255 £</b>.<br>b) La entrada cuesta <b>20 €</b>." },
+    { nivel:"Práctica", min:5,
+      enun:"Un coche gasta 6 litros de gasolina cada 100 km. ¿Cuántos litros gastará en un viaje de 250 km?",
+      pasos:[cuadro("Kilómetros","Litros",["100","6"],["250","x"]), "Doble de kilómetros → doble de litros: <b>D</b>.",
+             R`$\dfrac{100}{250} = \dfrac{6}{x} \;\Rightarrow\; x = \dfrac{250 \cdot 6}{100} = 15$`],
+      res:"Gastará <b>15 litros</b>." },
+    { nivel:"Problema", min:7,
+      enun:"Para hacer 12 galletas hacen falta 150 g de harina.<br><b>a)</b> ¿Cuánta harina hace falta para 30 galletas?<br><b>b)</b> ¿Cuántas galletas salen con 500 g de harina?",
+      pasos:["Doble de galletas → doble de harina: <b>D</b>.",
+             R`<b>a)</b> $\dfrac{12}{30} = \dfrac{150}{x} \;\Rightarrow\; x = \dfrac{30 \cdot 150}{12} = 375$`,
+             R`<b>b)</b> Ahora la $x$ son las galletas: $\dfrac{150}{500} = \dfrac{12}{x} \;\Rightarrow\; x = \dfrac{500 \cdot 12}{150} = 40$`],
+      res:"a) Hacen falta <b>375 g</b> de harina.<br>b) Salen <b>40 galletas</b>." }
   ],
 
   casa: [

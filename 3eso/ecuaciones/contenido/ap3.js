@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:9, enun:"Una piscina de 10 m por 8 m está rodeada por un camino de la misma anchura en los cuatro lados. La piscina y el camino ocupan juntos 168 m². ¿Qué anchura tiene el camino?",
       pasos:[R`Anchura del camino: $x$. Crece por los dos lados: $10 + 2x$ y $8 + 2x$`, R`$(10 + 2x)(8 + 2x) = 168$`, R`$80 + 36x + 4x^2 = 168 \;\Rightarrow\; 4x^2 + 36x - 88 = 0 \;\Rightarrow\; x^2 + 9x - 22 = 0$`, R`$x = \dfrac{-9 \pm \sqrt{81 + 88}}{2} = \dfrac{-9 \pm 13}{2}$: sale $2$ y $-11$`],
       res:"El camino tiene <b>2 m</b> de anchura.",
-      clave:R`El camino está a los dos lados, por eso se suma $2x$. Compruébalo: $14 \cdot 12 = 168$.` }
+      clave:R`El camino está a los dos lados, por eso se suma $2x$. Compruébalo: $14 \cdot 12 = 168$.` },
+    { nivel:"Práctica", min:6, enun:R`La base de un triángulo mide 4 cm más que su altura y el área es de 30 cm². ¿Cuánto miden la base y la altura?`,
+      pasos:[R`Altura: $x$. Base: $x + 4$`, R`Área: $\dfrac{x(x + 4)}{2} = 30 \;\Rightarrow\; x^2 + 4x - 60 = 0$`, R`$x = \dfrac{-4 \pm \sqrt{16 + 240}}{2} = \dfrac{-4 \pm 16}{2}$`, R`$x = 6$ o $x = -10$. Una longitud no puede ser negativa: $x = 6$`],
+      res:"La altura mide <b>6 cm</b> y la base, <b>10 cm</b>.",
+      clave:R`No olvides el 2 del área del triángulo. Compruébalo: $\dfrac{10 \cdot 6}{2} = 30$.` },
+    { nivel:"Problema", min:6, enun:R`Un padre tiene 41 años y su hija, 9. ¿Dentro de cuántos años tendrá el padre el triple de la edad de la hija?`,
+      pasos:[R`Años que tienen que pasar: $x$`, R`Entonces el padre tendrá $41 + x$ y la hija, $9 + x$`, R`$41 + x = 3(9 + x) \;\Rightarrow\; 41 + x = 27 + 3x$`, R`$14 = 2x \;\Rightarrow\; x = 7$`],
+      res:"Dentro de <b>7 años</b>.",
+      clave:R`Los años pasan para los dos. Compruébalo: 48 años y 16 años, y $3 \cdot 16 = 48$.` }
   ],
   casa: [
     { nivel:"Básico", enun:"Gasto la mitad de mi dinero en un libro y la tercera parte de lo que me queda, en un cuaderno. Me sobran 12 €. ¿Cuánto dinero tenía?",

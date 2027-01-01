@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Problema", min:6, enun:R`Una piscina rectangular mide $x + 6$ metros de largo y $x$ metros de ancho. Alrededor hay un pasillo de 1 metro. Escribe el área total, con el pasillo.`,
       pasos:[R`El pasillo añade 1 m a cada lado: largo $x + 8$, ancho $x + 2$`, R`Área: $(x + 8)(x + 2) = x^2 + 2x + 8x + 16 = x^2 + 10x + 16$`],
       res:R`El área total es $x^2 + 10x + 16$ metros cuadrados.`,
-      clave:"Haz siempre el dibujo: el pasillo está a los dos lados, así que cada medida crece 2 metros, no 1." }
+      clave:"Haz siempre el dibujo: el pasillo está a los dos lados, así que cada medida crece 2 metros, no 1." },
+    { nivel:"Práctica", min:6, enun:R`Dados $P(x) = x^2 - 3x + 2$ y $Q(x) = 2x - 1$, calcula:<br><b>a)</b> $P(x) - 2 \cdot Q(x)$ $\qquad$ <b>b)</b> $x \cdot Q(x) + P(x)$`,
+      pasos:[R`<b>a)</b> $2 \cdot Q(x) = 4x - 2$`, R`$x^2 - 3x + 2 - (4x - 2) = x^2 - 3x + 2 - 4x + 2 = x^2 - 7x + 4$`, R`<b>b)</b> $x \cdot Q(x) = 2x^2 - x$`, R`$2x^2 - x + x^2 - 3x + 2 = 3x^2 - 4x + 2$`],
+      res:R`a) $x^2 - 7x + 4$ &nbsp; b) $3x^2 - 4x + 2$`,
+      clave:R`Primero el producto y después la resta, con paréntesis: $-(4x - 2) = -4x + 2$.` },
+    { nivel:"Problema", min:7, enun:R`Con cerillas se hacen cuadrados en fila, pegados uno a otro. Para 1 cuadrado hacen falta 4 cerillas; para 2 cuadrados, 7; para 3 cuadrados, 10.<br><b>a)</b> ¿Cuántas hacen falta para 4 cuadrados? ¿Y para 5?<br><b>b)</b> Escribe la expresión para $n$ cuadrados.<br><b>c)</b> ¿Cuántas cerillas hacen falta para 20 cuadrados?`,
+      pasos:[R`<b>a)</b> Cada cuadrado nuevo añade 3 cerillas: $10 + 3 = 13$ y $13 + 3 = 16$`, R`<b>b)</b> Una cerilla para empezar y 3 por cada cuadrado: $3n + 1$`, R`Compruebo con $n = 3$: $3 \cdot 3 + 1 = 10$ ✓`, R`<b>c)</b> $3 \cdot 20 + 1 = 61$`],
+      res:R`a) 13 y 16 cerillas.<br>b) $3n + 1$<br>c) Hacen falta <b>61 cerillas</b>.`,
+      clave:R`No es $4n$: dos cuadrados pegados comparten una cerilla.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Dado $A(x) = 5x - 2x^3 + 4 + 3x^3 - x$:<br><b>a)</b> Redúcelo, ordénalo y di su grado. <b>b)</b> Calcula $A(2)$.`,

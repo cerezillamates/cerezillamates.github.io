@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:8, enun:R`Resuelve $\;4(x - 2) + \dfrac{x + 7}{2} = 8(1 - x)$`,
       pasos:[R`Multiplico todo por 2: $8(x - 2) + x + 7 = 16(1 - x)$`, R`$8x - 16 + x + 7 = 16 - 16x$`, R`$9x + 16x = 16 + 16 - 7 \;\Rightarrow\; 25x = 25$`, R`$x = 1$`],
       res:R`La solución es $x = 1$.`,
-      clave:R`Al multiplicar $4(x-2)$ por 2, se multiplica solo el 4: queda $8(x - 2)$, no $8(2x - 4)$.` }
+      clave:R`Al multiplicar $4(x-2)$ por 2, se multiplica solo el 4: queda $8(x - 2)$, no $8(2x - 4)$.` },
+    { nivel:"Práctica", min:6, enun:R`Resuelve y comprueba la solución: $\;\dfrac{3x + 1}{4} - \dfrac{x - 3}{2} = 3$`,
+      pasos:[R`El m.c.m. es 4. Multiplico todo por 4: $3x + 1 - 2(x - 3) = 12$`, R`$3x + 1 - 2x + 6 = 12$`, R`$x + 7 = 12 \;\Rightarrow\; x = 5$`, R`Compruebo: $\dfrac{16}{4} - \dfrac{2}{2} = 4 - 1 = 3$ ✓`],
+      res:R`La solución es $x = 5$.`,
+      clave:"El 3 de la derecha también se multiplica por 4." },
+    { nivel:"Problema", min:6, enun:R`Gasto la mitad de mi dinero en el cine y la tercera parte de lo que tenía en la merienda. Me quedan 7 €. ¿Cuánto dinero tenía?`,
+      pasos:[R`Dinero que tenía: $x$`, R`Lo que gasto más lo que queda es todo: $\dfrac{x}{2} + \dfrac{x}{3} + 7 = x$`, R`Multiplico todo por 6: $3x + 2x + 42 = 6x$`, R`$42 = 6x - 5x \;\Rightarrow\; x = 42$`],
+      res:"Tenía <b>42 €</b>.",
+      clave:R`Compruébalo: gasto 21 € y 14 €, que son 35 €, y quedan 7 €.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve: <b>a)</b> $\dfrac{x}{7} = 2$ $\quad$ <b>b)</b> $\dfrac{x}{3} - 5 = 3$ $\quad$ <b>c)</b> $\dfrac{3x}{4} = 6$`,

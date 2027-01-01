@@ -42,7 +42,15 @@ TEMA.registrar({
       enun:"Para hacer un batido se ponen 3 plátanos por cada 4 vasos de leche.<br><b>a)</b> ¿Cuántos plátanos necesitas para 12 vasos de leche?<br><b>b)</b> Si tienes 15 plátanos, ¿cuántos vasos de leche necesitas?",
       pasos:[R`<b>a)</b> Plátanos / vasos en el mismo orden: $\dfrac{3}{4} = \dfrac{x}{12}$ → $4x = 36$ → $x = 9$ plátanos`,
              R`<b>b)</b> $\dfrac{3}{4} = \dfrac{15}{y}$ → $3y = 60$ → $y = 20$ vasos`],
-      res:"a) Necesitas <b>9 plátanos</b>.<br>b) Necesitas <b>20 vasos</b> de leche." }
+      res:"a) Necesitas <b>9 plátanos</b>.<br>b) Necesitas <b>20 vasos</b> de leche." },
+    { nivel:"Práctica", min:5,
+      enun:"Una botella de 1,5 litros de zumo cuesta 2,40 €. Otra de 2 litros, 3 €. Calcula la razón entre el precio y los litros en cada una. ¿Cuál sale más barata?",
+      pasos:[R`La de 1,5 litros: $\dfrac{2,40}{1,5} = 1,60$ € cada litro`, R`La de 2 litros: $\dfrac{3}{2} = 1,50$ € cada litro`, "Comparo lo que cuesta 1 litro: 1,50 € es menos que 1,60 €."],
+      res:"Sale más barata la de <b>2 litros</b>: a 1,50 € el litro." },
+    { nivel:"Problema", min:6,
+      enun:"En un examen, la razón entre aprobados y suspensos es 5 : 2. Se han examinado 28 alumnos. ¿Cuántos han aprobado?",
+      pasos:["De cada 7 alumnos (5 + 2), 5 aprueban y 2 suspenden.", "¿Cuántos grupos de 7 hay? 28 : 7 = 4 grupos", "Aprobados: 5 · 4 = 20. Suspensos: 2 · 4 = 8", "Compruebo: 20 + 8 = 28 ✓"],
+      res:"Han aprobado <b>20 alumnos</b>." }
   ],
 
   casa: [

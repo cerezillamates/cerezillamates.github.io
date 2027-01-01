@@ -47,7 +47,15 @@ TEMA.registrar({
     { nivel:"Reto", min:8,
       enun:"Un pintor pinta una casa en 6 horas y su ayudante en 12 horas. Empiezan juntos, pero a las 2 horas el ayudante se marcha. ¿Cuánto tardan en total en pintar la casa?",
       pasos:[R`Juntos, en 1 hora: $\dfrac16 + \dfrac{1}{12} = \dfrac{2}{12} + \dfrac{1}{12} = \dfrac{3}{12} = \dfrac14$`, R`En 2 horas pintan $2 \cdot \dfrac14 = \dfrac12$ de la casa: queda $\dfrac12$`, R`El pintor solo hace $\dfrac16$ cada hora: $\dfrac12 : \dfrac16 = 3$ h`, "Total: 2 + 3 = 5 horas"],
-      res:"En total tardan <b>5 horas</b> en pintar la casa." }
+      res:"En total tardan <b>5 horas</b> en pintar la casa." },
+    { nivel:"Práctica", min:6,
+      enun:"Una tienda mezcla 12 kg de almendras de 9 €/kg con 8 kg de nueces de 14 €/kg. ¿A cuánto sale el kilo de mezcla?",
+      pasos:[R`Dinero: $12 \cdot 9 + 8 \cdot 14 = 108 + 112 = 220$ €`, R`Kilos: $12 + 8 = 20$ kg`, R`Precio de un kilo: $\dfrac{220}{20} = 11$ €`],
+      res:"El kilo de mezcla sale a <b>11 €</b>." },
+    { nivel:"Problema", min:7,
+      enun:"Un grifo llena un depósito en 6 horas. Con el desagüe abierto, tarda 10 horas. ¿Cuánto tardaría el desagüe en vaciar el depósito lleno, con el grifo cerrado?",
+      pasos:[R`En 1 hora el grifo llena $\dfrac16$, pero con el desagüe solo se llena $\dfrac{1}{10}$`, R`El desagüe vacía la diferencia: $\dfrac16 - \dfrac{1}{10} = \dfrac{5}{30} - \dfrac{3}{30} = \dfrac{2}{30} = \dfrac{1}{15}$`, "Le doy la vuelta: 15 horas"],
+      res:"El desagüe tardaría <b>15 horas</b>." }
   ],
 
   casa: [

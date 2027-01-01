@@ -52,7 +52,17 @@ TEMA.registrar({
       enun:"Tres camareros reparten 462,50 € de propinas de forma proporcional a los días trabajados. El primero cobró 112,50 € y los otros dos trabajaron 12 y 16 días. ¿Cuántos días trabajó el primero? ¿Cuánto cobraron los otros dos?",
       pasos:[R`Para los otros dos queda $462,50 - 112,50 = 350$ € por $12 + 16 = 28$ días`, R`Cada día se paga $350 : 28 = 12,50$ €`,
              R`El segundo: $12 \cdot 12,50 = 150$ € · el tercero: $16 \cdot 12,50 = 200$ €`, R`El primero: $112,50 : 12,50 = 9$ días`],
-      res:"El primero trabajó <b>9 días</b> y los otros cobraron <b>150 €</b> y <b>200 €</b>." }
+      res:"El primero trabajó <b>9 días</b> y los otros cobraron <b>150 €</b> y <b>200 €</b>." },
+    { nivel:"Práctica", min:6,
+      enun:"Reparte 130 € entre tres personas de forma inversamente proporcional a 2, 3 y 4.",
+      pasos:[R`➊ Doy la vuelta: $\dfrac12,\ \dfrac13,\ \dfrac14$`,
+             R`➋ Mismo denominador (12): $\dfrac{6}{12},\ \dfrac{4}{12},\ \dfrac{3}{12}$ → partes 6, 4 y 3`,
+             "➌ 6 + 4 + 3 = 13 partes → 130 : 13 = 10 € cada parte → 60 €, 40 € y 30 €"],
+      res:"Les tocan <b>60 €</b>, <b>40 €</b> y <b>30 €</b>." },
+    { nivel:"Problema", min:7,
+      enun:"Tres hermanas de 6, 9 y 14 años se reparten un dinero de forma proporcional a su edad. La mayor recibe 40 € más que la pequeña. ¿Cuánto recibe cada una? ¿Cuánto dinero había?",
+      pasos:["La mayor tiene 14 partes y la pequeña, 6: la diferencia son 14 − 6 = 8 partes", "8 partes son 40 €: cada parte, 40 : 8 = 5 €", "6 · 5 = 30 € · 9 · 5 = 45 € · 14 · 5 = 70 €", "Total: 30 + 45 + 70 = 145 €"],
+      res:"Reciben <b>30 €</b>, <b>45 €</b> y <b>70 €</b>. Había <b>145 €</b>." }
   ],
 
   casa: [

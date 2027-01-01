@@ -55,7 +55,17 @@ TEMA.registrar({
       pasos:["Lo justo es repartir según lo que puso cada uno: <b>directo</b> a 10, 15 y 25.",
              "➊ 10 + 15 + 25 = 50 partes &nbsp;➋ 30 : 50 = 0,60 € cada parte",
              "➌ Álex 10 · 0,60 = 6 € · Bea 15 · 0,60 = 9 € · Carlos 25 · 0,60 = 15 €"],
-      res:"Álex debe recibir <b>6 €</b>, Bea <b>9 €</b> y Carlos <b>15 €</b>." }
+      res:"Álex debe recibir <b>6 €</b>, Bea <b>9 €</b> y Carlos <b>15 €</b>." },
+    { nivel:"Práctica", min:6,
+      enun:"Reparte 550 € entre tres personas de forma inversamente proporcional a 4, 5 y 10.",
+      pasos:[R`Doy la vuelta: $\dfrac14,\ \dfrac15,\ \dfrac{1}{10}$. Mismo denominador (m.c.m. = 20): $\dfrac{5}{20},\ \dfrac{4}{20},\ \dfrac{2}{20}$`,
+             "Reparto directo a 5, 4 y 2: 11 partes → 550 : 11 = 50 €",
+             "5 · 50 = 250 €, 4 · 50 = 200 € y 2 · 50 = 100 €", "Compruebo: 250 + 200 + 100 = 550 ✓"],
+      res:"Les tocan <b>250 €</b>, <b>200 €</b> y <b>100 €</b>." },
+    { nivel:"Problema", min:8,
+      enun:"Tres socios ponen 12 000 €, 20 000 € y 28 000 € en un negocio y se reparten los beneficios según lo que puso cada uno. El tercero recibe 4000 € más que el primero. ¿Cuánto recibe cada uno? ¿Cuánto han ganado entre los tres?",
+      pasos:["Simplifico 12 000, 20 000 y 28 000 entre 4000: 3, 5 y 7 partes", "El tercero tiene 7 − 3 = 4 partes más que el primero, que son 4000 €", "Una parte: 4000 : 4 = 1000 €", "Reciben 3 · 1000 = 3000 €, 5 · 1000 = 5000 € y 7 · 1000 = 7000 €", "Total: 3000 + 5000 + 7000 = 15 000 €"],
+      res:"Reciben <b>3000 €</b>, <b>5000 €</b> y <b>7000 €</b>. Han ganado <b>15 000 €</b>." }
   ],
 
   casa: [

@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Problema", min:8, enun:R`Representa las dos rectas y di la solución: $\;$ ${S("x - y = -1","2x + y = 4")}`,
       pasos:[R`Despejo la $y$: $y = x + 1 \quad$ e $\quad y = 4 - 2x$`, A.tabla([[R`$x$`,"0","1","2"],[R`$y = x + 1$`,"1","2","3"],[R`$y = 4 - 2x$`,"4","2","0"]]), "Se cortan en el punto (1, 2)", A.rectas([{m:1,n:1,eq:"x - y = -1"},{m:-2,n:4,eq:"2x + y = 4"}],{corte:[1,2],lim:5})],
       res:R`La solución es $x = 1$, $y = 2$.`,
-      clave:String.raw`Compruebo el punto $(1, 2)$: $1 - 2 = -1$ y $2 \cdot 1 + 2 = 4$.` }
+      clave:String.raw`Compruebo el punto $(1, 2)$: $1 - 2 = -1$ y $2 \cdot 1 + 2 = 4$.` },
+    { nivel:"Práctica", min:7, enun:R`Quita el paréntesis, ordena y resuelve: $\;$ ${S("2(x - 1) + y = 5","x - y = -1")}`,
+      pasos:[R`La primera: $2x - 2 + y = 5 \;\Rightarrow\; 2x + y = 7$`, R`Sumo las dos ecuaciones: $3x = 6 \;\Rightarrow\; x = 2$`, R`En la segunda: $2 - y = -1 \;\Rightarrow\; y = 3$`],
+      res:R`La solución es $x = 2$, $y = 3$.`,
+      clave:R`Antes de elegir el método, deja cada ecuación ordenada: las letras a un lado y el número al otro.` },
+    { nivel:"Reto", min:5, enun:R`La solución de este sistema es $x = 3$, $y = -1$. Halla los números que faltan: $\;$ ${S("2x + y = a","x - by = 5")}`,
+      pasos:[R`La solución cumple las dos ecuaciones: cambio $x$ por 3 e $y$ por $-1$`, R`Primera: $2 \cdot 3 + (-1) = a \;\Rightarrow\; a = 5$`, R`Segunda: $3 - b \cdot (-1) = 5 \;\Rightarrow\; 3 + b = 5 \;\Rightarrow\; b = 2$`],
+      res:R`$a = 5$ y $b = 2$.`,
+      clave:"Si conoces la solución, sustitúyela: lo que queda por hallar son a y b." }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve por reducción: $\;$ ${S("x + 3y = 10","x - y = 2")}`, pasos:[R`Resto la segunda a la primera y se va la $x$: $4y = 8 \;\Rightarrow\; y = 2$`, R`$x - 2 = 2 \;\Rightarrow\; x = 4$`], res:R`La solución es $x = 4$, $y = 2$.` },
