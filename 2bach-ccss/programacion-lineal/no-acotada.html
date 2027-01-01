@@ -27,7 +27,7 @@
 <script src="../../assets/v2/atras.js?v=20261225c8"></script>
 <script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
 <script src="../../assets/katex/katex.min.js" defer></script>
-<script src="../../assets/v2/pl-graf.js?v=202612311535" defer></script>
+<script src="../../assets/v2/pl-graf.js?v=202701011900" defer></script>
 <script src="../../assets/v2/pl-lab.js?v=20261123" defer></script>
 <script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
 <script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
@@ -69,7 +69,8 @@
   <h3>La recta F(x, y) = valor óptimo</h3>
   <p>Represento sobre R la recta $F(x,y)=$ el mejor valor de los vértices. Si solo toca a la región, ese es el óptimo; si la corta, no existe.</p>
   <p>$F(x,y)=x+y$ con $x+2y\ge 8$, $3x+y\ge 9$, $x\ge 0$, $y\ge 0$. En los vértices: $F(A)=9$, $F(B)=5$ y $F(C)=8$.</p><div class="pl"><div class="tryit"><svg class="plot" id="plot2" viewBox="0 0 400 330" role="img" aria-label="Región no acotada"></svg>
-<div class="ctl"><p style="margin:0"><b>Mínimo:</b> la recta $x+y=5$ solo toca a la región en B. El mínimo es 5 y se alcanza en $B(2,3)$.</p><p style="margin:0"><b>Máximo:</b> la recta $x+y=9$ corta a la región. No existe el máximo.</p><div class="row" role="radiogroup" aria-label="Qué se busca"><label><input type="radio" name="m2" id="m2min" checked> Minimizar</label> <label><input type="radio" name="m2" id="m2max"> Maximizar</label></div><div class="row"><button type="button" class="boton fino" id="b2">Poner la recta en el valor óptimo</button></div><div class="row"><label for="k2">Mueve la recta $x+y=k$:</label><input type="range" id="k2" min="0" max="20" step="0.5" value="5"><span class="out" id="k2o"></span></div><div class="verdict" id="v2"></div></div></div></div>
+<div class="ctl"><div class="row" role="radiogroup" aria-label="Qué se busca"><label><input type="radio" name="m2" id="m2min" checked> Minimizar</label> <label><input type="radio" name="m2" id="m2max"> Maximizar</label></div><div class="row"><button type="button" class="boton fino" id="b2">Poner la recta en el valor óptimo</button></div><div class="row"><label for="k2">Mueve la recta $x+y=k$:</label><input type="range" id="k2" min="0" max="20" step="0.5" value="5"><span class="out" id="k2o"></span></div><div class="verdict" id="v2"></div></div></div></div>
+  <p><b>Mínimo:</b> la recta $x+y=5$ solo toca a la región en B. El mínimo es 5 y se alcanza en $B(2,3)$.</p><p><b>Máximo:</b> la recta $x+y=9$ corta a la región. No existe el máximo.</p>
   <details class="plegado"><summary>Laboratorio: pon tus restricciones</summary><div><div class="pl-lab" id="lab-noac" data-pllab='{"r": [[1, 2, ">=", 8], [3, 1, ">=", 9]], "f": [1, 1, 0], "obj": "min"}'></div></div></details>
   <div class="ppau" data-n="85 267 358 357" data-tipo="4" data-asi></div>
 </div>
