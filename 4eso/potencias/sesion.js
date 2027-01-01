@@ -20,7 +20,16 @@ m: [
  ["Calcula $\\sqrt{27} - \\sqrt{12}$.", ["$\\sqrt{27 - 12}$", "$\\sqrt{15}$"], 1, ["$3\\sqrt{3} - 2\\sqrt{3}$", "$\\sqrt{3}$"], "Las raíces no se restan por dentro: se sacan factores y se restan las iguales."],
  ["Escribe con una sola raíz $\\sqrt{2} \\cdot \\sqrt[3]{2}$.", ["$\\sqrt[6]{2 \\cdot 2}$", "$\\sqrt[6]{4}$"], 1, ["$\\sqrt[6]{2^3 \\cdot 2^2}$", "$\\sqrt[6]{2^5} = \\sqrt[6]{32}$"], "Al cambiar el índice cambia también el exponente de dentro."],
  ["Calcula $(\\sqrt{3} + \\sqrt{2})^2$.", ["$3 + 2$", "$5$"], 1, ["$3 + 2\\sqrt{3}\\sqrt{2} + 2$", "$5 + 2\\sqrt{6}$"], "Es una identidad notable: falta el doble del primero por el segundo."]]},
-/* 3. Racionalizar */
+/* 3. Radicales con letras */
+{e: [
+ ["Saca factores de $\\sqrt{x^5}$", "$x^2\\sqrt{x}$"],
+ ["Mete el 2 dentro: $2\\sqrt{3}$", "$\\sqrt{12}$"],
+ ["Calcula el mcm de 4 y 6", "$12$"],
+ ["Escribe como una sola raíz $\\sqrt{\\sqrt[3]{5}}$", "$\\sqrt[6]{5}$"]],
+m: [
+ ["Mete la $a$ dentro: $a\\sqrt[3]{a}$", ["$\\sqrt[3]{a \\cdot a}$", "$\\sqrt[3]{a^2}$"], 1, ["$\\sqrt[3]{a^3 \\cdot a}$", "$\\sqrt[3]{a^4}$"], "Al entrar en la raíz, se eleva al índice."],
+ ["Opera: $\\sqrt{x} \\cdot \\sqrt[3]{x}$", ["$\\sqrt[6]{x \\cdot x}$", "$\\sqrt[6]{x^2} = \\sqrt[3]{x}$"], 1, ["$\\sqrt[6]{x^3 \\cdot x^2}$", "$\\sqrt[6]{x^5}$"], "Si el índice se multiplica, el exponente también."]]},
+/* 4. Racionalizar */
 {e: [
  ["Calcula $\\sqrt{5} \\cdot \\sqrt{5}$", "$5$"],
  ["Calcula $(\\sqrt{7} + 2)(\\sqrt{7} - 2)$", "$7 - 4 = 3$"],
@@ -29,7 +38,7 @@ m: [
 m: [
  ["Racionaliza $\\dfrac{3}{\\sqrt{5}}$.", ["Multiplico abajo por $\\sqrt{5}$.", "$\\dfrac{3}{5}$"], 1, ["Multiplico arriba y abajo por $\\sqrt{5}$.", "$\\dfrac{3\\sqrt{5}}{5}$"], "Si solo se multiplica abajo, la fracción cambia."],
  ["Racionaliza $\\dfrac{2}{\\sqrt{3} + 1}$.", ["Multiplico por $\\sqrt{3} + 1$.", "$\\dfrac{2(\\sqrt{3} + 1)}{4 + 2\\sqrt{3}}$"], 1, ["Multiplico por el conjugado, $\\sqrt{3} - 1$.", "$\\dfrac{2(\\sqrt{3} - 1)}{3 - 1} = \\sqrt{3} - 1$"], "Con el mismo signo la raíz no se va del denominador."]]},
-/* 4. Logaritmos */
+/* 5. Logaritmos */
 {e: [
  ["¿A qué exponente se eleva el 2 para que dé 32?", "A 5"],
  ["Escribe $\\dfrac{1}{9}$ como potencia de 3", "$3^{-2}$"],

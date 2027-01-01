@@ -18,7 +18,7 @@ var F = {
 "funciones/3":"Características de una gráfica","funciones/4":"Función de proporcionalidad: y = mx","funciones/5":"Función afín: y = mx + n",
 "1eso:decimales/1":"Leer, ordenar y redondear decimales (1.º ESO)","1eso:decimales/2":"Operaciones con decimales (1.º ESO)","1eso:decimales/3":"Problemas con decimales (1.º ESO)",
 "3eso:fracciones/3":"Decimales y fracciones (3.º ESO)"};
-function url(k){ var c = "2eso", q = k; if(k.indexOf(":") > 0){ c = k.split(":")[0]; q = k.split(":")[1]; } q = q.split("/"); return "../../" + c + "/" + q[0] + "/index.html#" + q[1] + "-empezar-1"; }
+function url(k){ if(/\.html/.test(k)) return "../../" + k; var c = "2eso", q = k; if(k.indexOf(":") > 0){ c = k.split(":")[0]; q = k.split(":")[1]; } q = q.split("/"); return "../../" + c + "/" + q[0] + "/index.html#" + q[1] + "-empezar-1"; }
 function teoria(th){ return '<p class="r-teo">Teoría: ' + [].concat(th).map(function(k){ if(!F[k]) throw new Error("sin ficha: " + k); return '<a href="' + url(k) + '">' + F[k] + "</a>"; }).join(" · ") + "</p>"; }
 var LET = "abcdefghijklmnñopq";
 /* la coma decimal, sin hueco detrás */
