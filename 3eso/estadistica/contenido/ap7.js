@@ -124,13 +124,6 @@ TEMA.registrar({
         res:"De media, los retrasos se separan 2,08 min de la media.", lineal:true}},
       {p:"En el manual del concurso se llama MAD. Es más fácil de entender que $\\sigma$, pero en clase usamos sobre todo $\\sigma$."}
     ]},
-    { titulo:"Ampliación (para casa): la forma de los datos", cuerpo:[
-      {def:["<b>Simétricos</b>: el histograma es igual a los dos lados del centro; media y mediana casi iguales.", "<b>Asimetría positiva</b> (cola a la derecha): unos pocos datos muy grandes; la media es mayor que la mediana.", "<b>Asimetría negativa</b> (cola a la izquierda): unos pocos datos muy pequeños; la media es menor que la mediana."], etq:"Definición"},
-      {cols:[
-        [{ej:{enun:"Minutos esperando el autobús: 0,5; 0,7; 1; 1,2; 1,5; 2; 5; 10.", pasos:["Media ≈ 2,74 y mediana 1,35: la media es mayor.", "La mayoría espera menos de 2 minutos, y el 5 y el 10 alargan la cola derecha."], res:"Asimetría positiva.", lineal:true}}],
-        [{p:"La <b>curtosis</b> mide si los datos están muy apiñados en el centro (pico alto y estrecho) o repartidos (forma aplanada). Solo hace falta saber qué significa."}]
-      ]}
-    ]},
     { titulo:"Si sumo o multiplico todos los datos", cuerpo:[
       {def:["Si sumo un número a todos los datos, la media sube ese número y $\\sigma$ <b>no cambia</b>: los datos se mueven juntos.", "Si multiplico todos por un número positivo, la media y $\\sigma$ <b>se multiplican</b> por él."], etq:"Propiedad"},
       {html:EST.tabla(["Agua (m³)","$\\bar{x}$","$\\sigma$"],[["2, 4, 6, 8","5","2,24"],["7, 9, 11, 13 (+5)","10","2,24"],["6, 12, 18, 24 (·3)","15","6,71"]])}

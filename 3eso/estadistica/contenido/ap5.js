@@ -8,23 +8,6 @@ function tg(e, ns, o={}){ let acc = 0, S = 0; const N = ns.reduce((a,b)=>a+b,0);
   return EST.tabla(["Intervalo","$x_i$","$n_i$","$N_i$"].concat(o.media===false?[]:["$x_i \\cdot n_i$"]), ns.map((n,i)=>{ const m = (e[i]+e[i+1])/2; acc += n; S += m*n;
     return [`[${F(e[i])}, ${F(e[i+1])})`, F(m), n, acc].concat(o.media===false?[]:[F(m*n)]); }), ["Total","",N,""].concat(o.media===false?[]:[F(S)])); }
 
-// polígono de frecuencias acumuladas con los dos triángulos semejantes del intervalo donde cae «obj»
-function ojiva(e, Ni, obj, etq){
-  const W = 330, H = 236, x0 = 44, y0 = 195, sx = (W-60)/(e[e.length-1]-e[0]), sy = 175/Ni[Ni.length-1];
-  const X = v => x0 + (v-e[0])*sx, Y = v => y0 - v*sy;
-  const pts = [[e[0],0]].concat(Ni.map((n,i)=>[e[i+1],n]));
-  const k = Ni.findIndex(n=>n>=obj), a = e[k], b = e[k+1], N0 = k ? Ni[k-1] : 0, N1 = Ni[k], x = a + (obj-N0)/(N1-N0)*(b-a);
-  let s = `<line x1="${x0}" y1="${y0}" x2="${W-10}" y2="${y0}" stroke="#1b2130" stroke-width="1.5"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="10" stroke="#1b2130" stroke-width="1.5"/>`;
-  e.forEach(v=>{ s += `<text x="${X(v)}" y="${y0+15}" font-size="14" text-anchor="middle" fill="#525b6c">${F(v)}</text>`; });
-  Ni.forEach(n=>{ s += `<text x="${x0-5}" y="${Y(n)+4}" font-size="13" text-anchor="end" fill="#525b6c">${n}</text><line x1="${x0}" x2="${W-10}" y1="${Y(n)}" y2="${Y(n)}" stroke="#e5e7eb"/>`; });
-  s += `<polygon points="${X(a)},${Y(N0)} ${X(b)},${Y(N0)} ${X(b)},${Y(N1)}" fill="#1c3dc2" opacity=".15" stroke="#1c3dc2" stroke-width="1.5"/>`;
-  s += `<polygon points="${X(a)},${Y(N0)} ${X(x)},${Y(N0)} ${X(x)},${Y(obj)}" fill="#d2232a" opacity=".3" stroke="#d2232a" stroke-width="2"/>`;
-  s += `<polyline points="${pts.map(([u,v])=>X(u)+","+Y(v)).join(" ")}" fill="none" stroke="#1b2130" stroke-width="2.5"/>` + pts.map(([u,v])=>`<circle cx="${X(u)}" cy="${Y(v)}" r="3.5" fill="#1b2130"/>`).join("");
-  s += `<line x1="${x0}" y1="${Y(obj)}" x2="${X(x)}" y2="${Y(obj)}" stroke="#d2232a" stroke-dasharray="5 4" stroke-width="1.5"/><line x1="${X(x)}" y1="${Y(obj)}" x2="${X(x)}" y2="${y0}" stroke="#d2232a" stroke-dasharray="5 4" stroke-width="1.5"/>`;
-  s += `<text x="${x0-5}" y="${Y(obj)+4}" font-size="14" font-weight="700" text-anchor="end" fill="#d2232a">${F(obj)}</text><text x="${X(x)}" y="${y0+34}" font-size="15" font-weight="800" text-anchor="middle" fill="#d2232a">${etq} ≈ ${F(x)}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H+12}" style="width:100%;max-width:22em;display:block;margin:.2em auto" role="img" aria-label="Polígono de frecuencias acumuladas">${s}</svg>`;
-}
-
 // datos del ejemplo de todo el apartado
 const KG = [3,4,5,6,7,8,8,9,10,10,11,12,12,13,14,14,15,16,18,19], INT = [[0,5],[5,10],[10,15],[15,20]], NS = [2,6,8,4];
 // recta con los datos apilados, cada intervalo de un color
@@ -145,17 +128,6 @@ TEMA.registrar({
         fin:["<b>Intervalo modal</b>: el de la $n_i$ más grande, la barra más alta: [10, 15).",
              "<b>Intervalo mediano</b>: el primero que llega al 50 %. El 40 % no llega; el 80 % sí: [10, 15)."]})},
       {aviso:["El intervalo mediano no es el del centro de la tabla: se busca con la $N_i$ o el % acumulado."], etq:"Error típico"}
-    ]},
-    { titulo:"Ampliación (para casa): la mediana exacta", cuerpo:[
-      {cols:[
-        [{html:ojiva([0,5,10,15,20],[2,8,16,20],10,"Me")}],
-        [{ej:{etq:"Las mismas 20 familias", enun:"¿Qué valor deja 10 familias por debajo?",
-          pasos:["Dibujo la $N_i$ en el extremo derecho de cada intervalo y uno los puntos.",
-                 "10 está entre $N_i = 8$ (en 10 kg) y $N_i = 16$ (en 15 kg).",
-                 "Triángulos semejantes: $\\frac{x}{5} = \\frac{10 - 8}{16 - 8} = \\frac{2}{8}$, así que $x = 1,25$",
-                 "$Me \\approx 10 + 1,25 = 11,25$ kg"],
-          res:"$Me \\approx 11,25$ kg"}}]
-      ]}
     ]},
     { titulo:"Resumen", soloEstudio:true, cuerpo:[
       {resumen:[{lista:["$[a, b)$: entra $a$, no entra $b$. Marca de clase: $x_i = \\dfrac{a + b}{2}$.",
