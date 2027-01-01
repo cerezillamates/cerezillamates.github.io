@@ -641,7 +641,7 @@ function monta(){
   async function imprimeSol(caja, e){
     if(!document.documentElement.classList.contains("profe")) return;
     const sol = $(".piz-sol", caja).cloneNode(true), en = $(".piz-enun", caja).cloneNode(true), gr = $(".piz-graf svg", caja);
-    sol.querySelectorAll(".piz-sol-barra, .tpau-acc, .pau-otro, .tpau-pregunta, button").forEach(x => x.remove()); sol.querySelectorAll("details").forEach(d => d.open = true); [...sol.children].forEach(x => x.style.zoom = "");
+    sol.querySelectorAll(".piz-sol-barra, .piz-sol-enun, .tpau-acc, .pau-otro, .tpau-pregunta, button").forEach(x => x.remove()); sol.querySelectorAll("details").forEach(d => d.open = true); [...sol.children].forEach(x => x.style.zoom = "");
     let hoja = document.getElementById("pau-imprime"); if(hoja) hoja.remove();
     hoja = document.createElement("div"); hoja.id = "pau-imprime"; hoja.className = "pi-sol";
     hoja.innerHTML = `<h2>${titulo(e)}</h2><div class="pau-enun">${en.innerHTML}</div><div class="tpau-sol">${sol.innerHTML}</div>`;
@@ -764,26 +764,35 @@ function monta(){
     requestAnimationFrame(() => { const z = zona.getBoundingClientRect(); const x = Math.max(0, Math.min(z.width - f.offsetWidth, f.offsetLeft)); if(x !== f.offsetLeft){ f.style.left = x + "px"; FLOTA.x = x; } });
   }
 
+  /* en el móvil la solución sale sola, a toda la pantalla: la mitad no da para leerla */
+  const movil = () => matchMedia("(max-width:700px),(max-height:500px)").matches;
+  const nomGrande = g => !g ? "Pantalla completa" : movil() ? "Ver la pizarra" : "Al lado de la pizarra";
   /* ---------- un ejercicio detrás de otro, dentro de una caja ---------- */
   function corredor(caja, alSalir){
     let cola = [], i = 0, nombre = "", piz = false, lienzo = null;
+    /* iPhone antiguo, sin pantalla completa ni popover: mientras está abierta, la pizarra cuelga de <body> */
+    const sitio = document.createComment("pizarra");
     const sal = () => { pizarraFuera(); cola = []; alSalir(); };
     /* sin pantalla completa (iPhone, al salir con Esc o al entrar con un enlace) la hoja la encogería: se pone encima de todo */
-    const encima = () => { if(!piz || document.fullscreenElement || !caja.showPopover || caja.matches(":popover-open")) return; caja.popover = "manual"; caja.showPopover(); if(lienzo) lienzo.ajusta(); };
+    const encima = () => { if(!piz || document.fullscreenElement) return;
+      if(!caja.showPopover){ if(!sitio.parentNode){ caja.replaceWith(sitio); document.body.appendChild(caja); if(lienzo) lienzo.ajusta(); } return; }
+      if(caja.matches(":popover-open")) return; caja.popover = "manual"; caja.showPopover(); if(lienzo) lienzo.ajusta(); };
     function pizarraFuera(){
       piz = false; if(lienzo){ lienzo.para(); lienzo = null; }
       if(caja.popover){ if(caja.matches(":popover-open")) caja.hidePopover(); caja.removeAttribute("popover"); }
       caja.classList.remove("tpau-pizarra"); document.documentElement.classList.remove("con-pizarra-pau");
       if(document.fullscreenElement === caja && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      if(sitio.parentNode) sitio.replaceWith(caja);
     }
     /* la letra de la solución baja lo justo (hasta dos tercios) para que quepa a lo ancho; si aun así no cabe, se desliza */
-    const ajustaSol = () => { const s = $(".piz-sol", caja); if(!s || s.hidden) return; const hs = $$(":scope > :not(.piz-sol-barra):not(.tpau-acc)", s); hs.forEach(h => h.style.zoom = "");
+    const ajustaSol = () => { const s = $(".piz-sol", caja); if(!s || s.hidden) return; const hs = $$(":scope > :not(.piz-sol-barra):not(.piz-sol-enun):not(.tpau-acc)", s); hs.forEach(h => h.style.zoom = "");
       for(let z = .95; z >= .64 && s.scrollWidth > s.clientWidth + 1; z -= .05) hs.forEach(h => h.style.zoom = z); };
     window.addEventListener("resize", () => { if(piz) ajustaSol(); });
     /* la solución, entera: la mitad de la pantalla para ella y la otra mitad para seguir escribiendo */
     function solucion(ver){
       const s = $(".piz-sol", caja), b = $('[data-acc="ver"]', caja); if(!s) return; if(ver && window.TIEMPO) TIEMPO.para();
-      s.hidden = !ver; $(".piz-zona", caja).classList.toggle("con-sol", ver); if(b) b.textContent = ver ? "Quitar la solución" : "Ver la solución";
+      s.hidden = !ver; if(ver && movil()){ s.classList.add("grande"); $('[data-acc="solgrande"]', caja).textContent = nomGrande(true); s.scrollTop = 0; }
+      $(".piz-zona", caja).classList.toggle("con-sol", ver); if(b) b.textContent = ver ? "Quitar la solución" : "Ver la solución";
       if(!ver){ s.classList.remove("grande"); $('[data-acc="solgrande"]', caja).textContent = "Pantalla completa"; }
       ajustaSol(); if(lienzo) lienzo.ajusta();
       const f = $(".piz-flota", caja), z = $(".piz-lienzo", caja); if(f && f.offsetLeft + f.offsetWidth > z.offsetWidth){ f.style.left = "12px"; }
@@ -808,6 +817,7 @@ function monta(){
             ${e.gt ? `<div class="piz-graf" hidden><div class="piz-asa"><span>Gráfica${e.gt.c ? " con " + e.gt.c : ""}</span><button type="button" class="piz-plegar" data-acc="grafica">Cerrar</button></div><svg class="graf mano-graf" data-graf="trozos" data-t="${esc(JSON.stringify(e.gt))}" role="img" aria-label="Gráfica de la función"></svg>${e.gt.calc ? `<div class="mano piz-calc"><p><b>Cálculos para la gráfica</b></p>${e.gt.calc}</div>` : ""}</div>` : ""}
             <div class="piz-sol tpau-sol" hidden>
               <div class="piz-sol-barra"><button type="button" class="boton fino" data-acc="solgrande">Pantalla completa</button><button type="button" class="boton fino" data-acc="solquita">Quitar</button><button type="button" class="boton fino solo-profe" data-acc="solimprime">Imprimir</button></div>
+              <details class="piz-sol-enun"><summary>Enunciado</summary><div class="pau-enun">${art ? "" : enunciado(e)}</div></details>
               ${sol}
               <div class="tpau-acc">
                 <button type="button" class="boton tpau-bien" data-acc="bien">Me ha salido</button>
@@ -837,7 +847,7 @@ function monta(){
             </div>
           </div>
         </div>`;
-      if(art){ $(".piz-enun", caja).appendChild(art); art.hidden = false; }
+      if(art){ $(".piz-enun", caja).appendChild(art); art.hidden = false; $(".piz-sol-enun", caja).remove(); }
       if(window.TIEMPO) $(".piz-tira .tpau-cab", caja).append(TIEMPO.boton(TIEMPO.pau(art ? (art.querySelector(".enunciado") || art).innerHTML : enunciado(e), e.c)));
       compone(caja); marcado(); flotante(caja);
       if(lienzo) lienzo.para();
@@ -947,7 +957,7 @@ function monta(){
       else if(acc === "letra"){ const f = $(".piz-flota", caja), k0 = LETRAS.indexOf(letraPiz()), k = Math.max(0, Math.min(LETRAS.length - 1, k0 + (+b.dataset.d)));
         try { localStorage.setItem("piz-letra", k); } catch(err) {} f.style.setProperty("--piz-letra", LETRAS[k]); }
       else if(acc === "plegar"){ const f = $(".piz-flota", caja); FLOTA.plegada = f.classList.toggle("plegada"); b.textContent = FLOTA.plegada ? "Ver" : "Ocultar"; }
-      else if(acc === "solgrande"){ const s = $(".piz-sol", caja); const g = s.classList.toggle("grande"); b.textContent = g ? "Al lado de la pizarra" : "Pantalla completa"; ajustaSol(); }
+      else if(acc === "solgrande"){ const s = $(".piz-sol", caja); const g = s.classList.toggle("grande"); b.textContent = nomGrande(g); ajustaSol(); }
       else if(acc === "ejes"){ if(lienzo){ b.classList.add("activo"); b.textContent = "Toca el origen"; lienzo.ejes(() => { b.classList.remove("activo"); b.textContent = "Ejes"; }); } }
       else if(acc === "forma"){ if(lienzo){ const sig = {"": "recta", recta: "curva", curva: "asintota", asintota: ""}[b.dataset.f || ""];
         lienzo.forma(sig || b.dataset.f); b.dataset.f = sig; b.classList.toggle("activo", !!sig);
@@ -977,7 +987,7 @@ function monta(){
       else if((ev.key === "ArrowLeft" || ev.key === "PageUp") && i){ ev.preventDefault(); i--; pinta(); }
     });
     document.addEventListener("fullscreenchange", () => { if(piz && !document.fullscreenElement){ encima(); if(lienzo) lienzo.ajusta(); } });
-    return { empieza(xs, desde, nom, conPizarra){ cola = xs; i = desde || 0; nombre = nom || "";
+    return { solucion(){ if(piz && cola.length) solucion(true); }, empieza(xs, desde, nom, conPizarra){ cola = xs; i = desde || 0; nombre = nom || "";
       if(conPizarra && !piz){ piz = true; ATRAS.capa(sal); caja.classList.add("tpau-pizarra"); document.documentElement.classList.add("con-pizarra-pau");
         if(caja.requestFullscreen) caja.requestFullscreen().catch(encima); else encima(); }
       else if(!conPizarra && piz) pizarraFuera();
@@ -1153,7 +1163,7 @@ function monta(){
       const enu = (e, k, attr, info) => `<li data-n="${e.n}"${e.ip >= 0 ? ` data-propio="${e.ip}"` : ""} class="tpau-enu tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr} tabindex="0" role="button" title="Abrir en la pizarra${info ? " · " + info : ""}">
           <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${titulo(e)}${e.gr ? ` <span class="tpau-gr">Gráfica</span>` : ""}${marcaLista(e)}${window.TIEMPO ? " " + TIEMPO.pon(TIEMPO.pau(enunciado(e), e.c)) : ""}</p>${difDe.has(e) && !e.posible ? `
           <p class="tpau-dif">${difDe.get(e)}</p>` : ""}
-          <div class="tpau-enu-b">${sinCab(enunciado(e))}</div></li>`;
+          ${e.sol ? `<button type="button" class="tpau-versol">Ver la solución</button>` : ""}<div class="tpau-enu-b">${sinCab(enunciado(e))}</div></li>`;
       { const dentro = extras.filter(e => !lista.includes(e) && !tiempoL.includes(e)); extras.splice(0, extras.length, ...dentro); }
       zona.innerHTML = `
         <div class="tpau-cabsub"><h4>Ejercicios de la PAU</h4>
@@ -1168,8 +1178,8 @@ function monta(){
     zona.addEventListener("keydown", ev => { const li = ev.target.closest && ev.target.closest(".tpau-enu"); if(li && ev.target === li && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); li.click(); } });
     zona.addEventListener("click", ev => {
       if(ev.target.closest(".tpau-enu a")) return;
-      const b = ev.target.closest("button, .tpau-enu"); if(!b || b.dataset.acc) return;
-      if(b.dataset.t !== undefined){ run.empieza(tiempoL, +b.dataset.t, `${s}: para practicar más`, true); return; }
+      const v = ev.target.closest(".tpau-versol"), b = v ? v.closest(".tpau-enu") : ev.target.closest("button, .tpau-enu"); if(!b || b.dataset.acc) return;
+      if(b.dataset.t !== undefined){ run.empieza(tiempoL, +b.dataset.t, `${s}: para practicar más`, true); if(v) run.solucion(); return; }
       if(b.dataset.ir === "clase") run.empieza(tipos, 0, `${s}: problemas tipo`, true);
       else if(b.dataset.ir === "casa") run.empieza(casaL, 0, `${s}: para casa`, true);
       else if(b.dataset.ir === "pdf") imprimeEscritos();
@@ -1180,6 +1190,7 @@ function monta(){
       else if(b.dataset.l !== undefined) run.empieza(lista, +b.dataset.l, `${s}: ejercicios de la PAU`, true);
       else if(b.classList.contains("tpau-abre")) run.empieza(tipos, +b.dataset.k, `${s}: problemas tipo`, true);
       else if(b.classList.contains("tpau-preg")) run.empieza(faltan.filter(e => !esBien(e) && preguntas(e).includes(b.dataset.q)), 0, `${s}: te preguntan ${b.dataset.q}`);
+      if(v) run.solucion();
     });
     portadaSub(); compone(zona);
     MAS.push({s, a, t, tipos, get casa(){ return casaL; }, get tiempo(){ return tiempoL; }, corto});

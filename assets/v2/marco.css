@@ -310,3 +310,14 @@ body.marco #teoria :is(.cm-col,.curv-3>div)>figure.hoja-graf .marca-eje{font-siz
   body.marco #teoria .frente .dos-col .tabla td:first-child{min-width:0}
   body.marco #teoria .lab :is(header p,.lectura,.lectura *,.campo,.campo output,.segmentado button,.opciones button):not(.katex *,.dorso *){font-size:1em}
 }
+
+/* «Ver la solución» debajo de cada ejercicio, solo en el móvil; y la solución de Análisis, a toda la pantalla (test-pau.js) */
+.tpau-versol,.piz-sol-enun{display:none}
+@media (max-width:700px),(max-height:500px){
+  .tpau-versol{display:inline-block;margin:2px 0 8px;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1c3dc2;color:#fff;font:600 1rem/1.2 "Schibsted Grotesk",Arial,sans-serif;cursor:pointer}
+  .piz-sol-enun{display:block;margin:0 0 10px}.piz-sol-enun>summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:#1c3dc2;cursor:pointer}.piz-sol-enun>summary::before{content:"▸";margin-right:.4em}.piz-sol-enun[open]>summary::before{content:"▾"}
+  .tpau-pizarra:has(.piz-sol.grande:not([hidden])),.tpau-pizarra .piz-sol.grande{touch-action:auto}   /* ampliar con dos dedos */
+  .piz-sol.grande{font-size:1.05rem;padding:16px 12px 24px 32px}
+  .piz-sol.grande .piz-sol-barra{margin:-16px -12px 8px -32px;padding:8px 12px 8px 32px}.piz-sol-barra .boton{min-height:44px}
+}
+@media print{.tpau-versol{display:none!important}}
