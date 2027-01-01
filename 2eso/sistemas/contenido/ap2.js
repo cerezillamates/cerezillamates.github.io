@@ -28,7 +28,19 @@ TEMA.registrar({
     { nivel:"Reto", min:9, enun:"Un quesero mezcla leche de vaca, a 0,50 € el litro, con leche de oveja, a 0,80 € el litro, y obtiene 300 litros a 0,70 € el litro. ¿Cuántos litros de cada una ha usado?",
       pasos:[A.tabla([["","Litros","Precio","Dinero"],["Vaca",R`$x$`,"0,50",R`$0{,}50x$`],["Oveja",R`$y$`,"0,80",R`$0{,}80y$`],["Mezcla","300","0,70","210"]]), S("x + y = 300","0{,}50x + 0{,}80y = 210"), R`$x = 300 - y \;\Rightarrow\; 0{,}50(300 - y) + 0{,}80y = 210$`, R`$150 + 0{,}30y = 210 \;\Rightarrow\; 0{,}30y = 60 \;\Rightarrow\; y = 200$`, R`$x = 300 - 200 = 100$`],
       res:"Ha usado <b>100 litros</b> de vaca y <b>200 litros</b> de oveja.",
-      clave:"En las mezclas, tabla: litros, precio y dinero. Una ecuación sale de los litros y la otra, del dinero." }
+      clave:"En las mezclas, tabla: litros, precio y dinero. Una ecuación sale de los litros y la otra, del dinero." },
+    { nivel:"Aplicación", min:6, enun:R`Un cuaderno y un bolígrafo cuestan 3,30 €. Tres cuadernos y dos bolígrafos, 8,50 €. ¿Cuánto cuesta cada cosa?`,
+      pasos:[R`Cuaderno: $x$. Bolígrafo: $y$`, R`$x + y = 3{,}30$ $\;$ y $\;$ $3x + 2y = 8{,}50$`, R`Multiplico la primera por 2: $2x + 2y = 6{,}60$`, R`Resto: $x = 8{,}50 - 6{,}60 = 1{,}90$`, R`$y = 3{,}30 - 1{,}90 = 1{,}40$`],
+      res:"El cuaderno cuesta <b>1,90 €</b> y el bolígrafo, <b>1,40 €</b>.",
+      clave:R`Compruébalo: $3 \cdot 1{,}90 + 2 \cdot 1{,}40 = 5{,}70 + 2{,}80 = 8{,}50$.` },
+    { nivel:"Práctica", min:6, enun:R`El perímetro de un rectángulo es de 34 cm y el largo mide 5 cm más que el ancho. ¿Cuánto mide cada lado?`,
+      pasos:[R`Largo: $x$. Ancho: $y$`, R`Perímetro: $2x + 2y = 34 \;\Rightarrow\; x + y = 17$`, R`Diferencia: $x - y = 5$`, R`Sumo: $2x = 22 \;\Rightarrow\; x = 11$, y entonces $y = 17 - 11 = 6$`],
+      res:"Mide <b>11 cm</b> de largo y <b>6 cm</b> de ancho.",
+      clave:"Divide entre 2 la ecuación del perímetro: los números salen más pequeños." },
+    { nivel:"Problema", min:7, enun:R`Un test tiene 20 preguntas. Cada acierto suma 2 puntos y cada fallo resta 0,5 puntos. Ana contesta a todas y saca 25 puntos. ¿Cuántas ha acertado?`,
+      pasos:[R`Aciertos: $x$. Fallos: $y$`, R`Preguntas: $x + y = 20$`, R`Puntos: $2x - 0{,}5y = 25$`, R`Despejo $y = 20 - x$ y sustituyo: $2x - 0{,}5(20 - x) = 25$`, R`$2x - 10 + 0{,}5x = 25 \;\Rightarrow\; 2{,}5x = 35 \;\Rightarrow\; x = 14$`, R`$y = 20 - 14 = 6$`],
+      res:"Ha acertado <b>14 preguntas</b> y ha fallado 6.",
+      clave:R`Compruébalo: $14 \cdot 2 - 6 \cdot 0{,}5 = 28 - 3 = 25$.` }
   ],
   casa: [
     { nivel:"Básico", enun:"El perímetro de un rectángulo es 42 cm y la base mide 3 cm más que el doble de la altura. ¿Cuánto miden la base y la altura?", pasos:[R`Base: $x$. Altura: $y$`, S("2x + 2y = 42","x = 2y + 3"), R`Divido la primera entre 2: $x + y = 21$`, R`Sustituyo: $2y + 3 + y = 21 \;\Rightarrow\; 3y = 18 \;\Rightarrow\; y = 6$`, R`$x = 2 \cdot 6 + 3 = 15$`], res:"La base mide <b>15 cm</b> y la altura, <b>6 cm</b>." },

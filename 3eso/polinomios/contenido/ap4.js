@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:9, enun:R`Opera y simplifica: $\;\dfrac{x}{x - 1} - \dfrac{2}{x^2 - 1}$`,
       pasos:[R`Factorizo los denominadores: $x^2 - 1 = (x + 1)(x - 1)$. Es el m.c.m.`, R`Mismo denominador: $\dfrac{x(x + 1)}{(x + 1)(x - 1)} - \dfrac{2}{(x + 1)(x - 1)}$`, R`Resto: $\dfrac{x^2 + x - 2}{(x + 1)(x - 1)}$`, R`Factorizo arriba: $\dfrac{(x - 1)(x + 2)}{(x + 1)(x - 1)} = \dfrac{x + 2}{x + 1}$`],
       res:R`$\dfrac{x + 2}{x + 1}$`,
-      clave:"Es como sumar fracciones de números: m.c.m. de los denominadores, y al final se simplifica." }
+      clave:"Es como sumar fracciones de números: m.c.m. de los denominadores, y al final se simplifica." },
+    { nivel:"Práctica", min:7, enun:R`Factoriza y escribe las raíces:<br><b>a)</b> $x^3 + 2x^2 - 5x - 6$ $\qquad$ <b>b)</b> $2x^3 - 18x$`,
+      pasos:[R`<b>a)</b> Pruebo con los divisores de 6. Con $x = 2$: $8 + 8 - 10 - 6 = 0$`, R`Ruffini con 2: el cociente es $x^2 + 4x + 3$, que tiene raíces $-1$ y $-3$`, R`$x^3 + 2x^2 - 5x - 6 = (x - 2)(x + 1)(x + 3)$`, R`<b>b)</b> Factor común: $2x(x^2 - 9) = 2x(x + 3)(x - 3)$`],
+      res:R`a) $(x - 2)(x + 1)(x + 3)$, raíces $2$, $-1$ y $-3$<br>b) $2x(x + 3)(x - 3)$, raíces $0$, $-3$ y $3$`,
+      clave:R`En b) no hace falta Ruffini: primero, factor común. Y $x = 0$ también es raíz.` },
+    { nivel:"Práctica", min:6, enun:R`Factoriza el numerador y el denominador, y simplifica:<br><b>a)</b> $\dfrac{x^2 - 5x + 6}{x^2 - 9}$ $\qquad$ <b>b)</b> $\dfrac{2x^2 - 8}{x^2 + 4x + 4}$`,
+      pasos:[R`<b>a)</b> $\dfrac{(x - 2)(x - 3)}{(x + 3)(x - 3)} = \dfrac{x - 2}{x + 3}$`, R`<b>b)</b> $2x^2 - 8 = 2(x^2 - 4) = 2(x + 2)(x - 2)$`, R`$\dfrac{2(x + 2)(x - 2)}{(x + 2)^2} = \dfrac{2(x - 2)}{x + 2}$`],
+      res:R`a) $\dfrac{x - 2}{x + 3}$ &nbsp; b) $\dfrac{2(x - 2)}{x + 2}$`,
+      clave:R`Solo se tachan factores. En a) no se pueden tachar los $x^2$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Factoriza: <b>a)</b> $6x^2 - 9x$ $\quad$ <b>b)</b> $x^3 - 16x$ $\quad$ <b>c)</b> $4x^3 - 4x^2 + x$`,

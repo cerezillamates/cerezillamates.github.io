@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:7, enun:R`Descompón en factores todo lo que puedas:<br><b>a)</b> $2x^3 - 8x^2 + 8x$ $\qquad$ <b>b)</b> $x^4 - 16$`,
       pasos:[R`<b>a)</b> Factor común $2x$: $2x(x^2 - 4x + 4)$`, R`Cuadrado de una resta: $2x(x - 2)^2$`, R`<b>b)</b> $x^4 = (x^2)^2$ y $16 = 4^2$: $(x^2 + 4)(x^2 - 4)$`, R`$x^2 - 4$ es otra resta de cuadrados: $(x^2 + 4)(x + 2)(x - 2)$`],
       res:R`a) $2x(x-2)^2$ &nbsp; b) $(x^2+4)(x+2)(x-2)$`,
-      clave:R`$x^2 + 4$ es una suma de cuadrados: no se descompone.` }
+      clave:R`$x^2 + 4$ es una suma de cuadrados: no se descompone.` },
+    { nivel:"Práctica", min:6, enun:R`Opera y reduce:<br><b>a)</b> $(x + 2)^2 - (x - 1)^2$ $\qquad$ <b>b)</b> $(x + 5)(x - 5) - x(x - 3)$`,
+      pasos:[R`<b>a)</b> $x^2 + 4x + 4 - (x^2 - 2x + 1)$`, R`$x^2 + 4x + 4 - x^2 + 2x - 1 = 6x + 3$`, R`<b>b)</b> $x^2 - 25 - (x^2 - 3x)$`, R`$x^2 - 25 - x^2 + 3x = 3x - 25$`],
+      res:R`a) $6x + 3$ &nbsp; b) $3x - 25$`,
+      clave:"Desarrolla cada identidad dentro de un paréntesis y quítalo después: el menos cambia todos los signos." },
+    { nivel:"Problema", min:7, enun:R`A un cuadrado de $x$ cm de lado se le corta en una esquina un cuadrado de 5 cm de lado.<br><b>a)</b> Escribe el área que queda y descomponla en factores.<br><b>b)</b> Calcúlala para $x = 15$ con las dos expresiones.`,
+      pasos:[R`<b>a)</b> Área grande menos área pequeña: $x^2 - 5^2 = x^2 - 25$`, R`Es suma por diferencia: $x^2 - 25 = (x + 5)(x - 5)$`, R`<b>b)</b> $15^2 - 25 = 225 - 25 = 200$`, R`$(15 + 5)(15 - 5) = 20 \cdot 10 = 200$ ✓`],
+      res:R`a) $x^2 - 25 = (x + 5)(x - 5)$<br>b) Quedan <b>200 cm²</b>.`,
+      clave:"Las dos expresiones valen lo mismo para cualquier x. Descompuesta, se calcula de cabeza." }
   ],
   casa: [
     { nivel:"Básico", enun:R`Desarrolla: <b>a)</b> $(x + 1)^2$ $\quad$ <b>b)</b> $(x - 5)^2$ $\quad$ <b>c)</b> $(x + 7)(x - 7)$`,

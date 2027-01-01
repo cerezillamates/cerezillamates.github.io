@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:6, enun:R`Alguien ha resuelto $4 - 2(x - 3) = 0$ así: $\;4 - 2x - 6 = 0 \Rightarrow -2x = 2 \Rightarrow x = -1$. Encuentra el error y resuélvela bien.`,
       pasos:[R`El error está en el paréntesis: $-2 \cdot (-3) = +6$, no $-6$`, R`$4 - 2x + 6 = 0$`, R`$-2x = -10 \;\Rightarrow\; x = \dfrac{-10}{-2} = 5$`],
       res:R`La solución es $x = 5$.`,
-      clave:R`El número de fuera multiplica con su signo. Compruébalo: $4 - 2(5 - 3) = 4 - 4 = 0$.` }
+      clave:R`El número de fuera multiplica con su signo. Compruébalo: $4 - 2(5 - 3) = 4 - 4 = 0$.` },
+    { nivel:"Práctica", min:6, enun:R`Resuelve:<br><b>a)</b> $4(x - 1) - (2x - 3) = 9$ $\qquad$ <b>b)</b> $3 - 2(4 - x) = 5x + 1$`,
+      pasos:[R`<b>a)</b> $4x - 4 - 2x + 3 = 9$`, R`$2x - 1 = 9 \;\Rightarrow\; 2x = 10 \;\Rightarrow\; x = 5$`, R`<b>b)</b> $3 - 8 + 2x = 5x + 1$`, R`$2x - 5x = 1 + 5 \;\Rightarrow\; -3x = 6 \;\Rightarrow\; x = -2$`],
+      res:R`a) $x = 5$ &nbsp; b) $x = -2$`,
+      clave:R`En b) no se resta $3 - 2$: el 2 multiplica al paréntesis, y va primero.` },
+    { nivel:"Problema", min:5, enun:R`Una balanza está en equilibrio. En un platillo hay 3 botes iguales y una pesa de 200 g. En el otro, un bote como los anteriores y una pesa de 800 g. ¿Cuánto pesa cada bote?`,
+      pasos:[R`Peso de un bote, en gramos: $x$`, R`Los dos platillos pesan lo mismo: $3x + 200 = x + 800$`, R`Quito un bote de cada lado: $2x + 200 = 800$`, R`Quito 200 g de cada lado: $2x = 600 \;\Rightarrow\; x = 300$`],
+      res:"Cada bote pesa <b>300 g</b>.",
+      clave:R`Compruébalo: $3 \cdot 300 + 200 = 1100$ y $300 + 800 = 1100$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve: <b>a)</b> $4x - 2 = 6$ $\quad$ <b>b)</b> $7 - 3x = 19$ $\quad$ <b>c)</b> $16 + 2x = 34$`,

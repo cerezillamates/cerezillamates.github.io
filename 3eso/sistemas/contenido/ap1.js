@@ -28,7 +28,15 @@ TEMA.registrar({
     { nivel:"Reto", min:7, enun:R`¿Para qué valor de $m$ no tiene solución el sistema $\;$ ${S("2x + 3y = 5","4x + my = 1")}?`,
       pasos:[R`Primera por 2: $4x + 6y = 10$`, R`La segunda tiene también $4x$. Las rectas son paralelas si los coeficientes de $y$ coinciden: $m = 6$`, R`Con $m = 6$: $4x + 6y = 10 \;$ y $\; 4x + 6y = 1$. Es imposible`],
       res:R`Para $m = 6$ el sistema no tiene solución.`,
-      clave:String.raw`De 2 a 4 es el doble, así que $m$ es el doble de 3. Pero 1 no es el doble de 5.` }
+      clave:String.raw`De 2 a 4 es el doble, así que $m$ es el doble de 3. Pero 1 no es el doble de 5.` },
+    { nivel:"Práctica", min:6, enun:R`Resuelve por igualación: $\;$ ${S("2x + y = 1","5x + y = 10")}`,
+      pasos:[R`Despejo la $y$ en las dos: $y = 1 - 2x$ $\;$ e $\;$ $y = 10 - 5x$`, R`Igualo: $1 - 2x = 10 - 5x \;\Rightarrow\; 3x = 9 \;\Rightarrow\; x = 3$`, R`$y = 1 - 2 \cdot 3 = -5$`],
+      res:R`La solución es $x = 3$, $y = -5$.`,
+      clave:R`Compruébalo en la otra ecuación: $5 \cdot 3 + (-5) = 10$.` },
+    { nivel:"Práctica", min:7, enun:R`Ordena cada ecuación y resuelve: $\;$ ${S("3(x - 2) + 2y = 7",R`\dfrac{x + 1}{2} - y = 0`)}`,
+      pasos:[R`La primera: $3x - 6 + 2y = 7 \;\Rightarrow\; 3x + 2y = 13$`, R`La segunda, por 2: $x + 1 - 2y = 0 \;\Rightarrow\; x - 2y = -1$`, R`Sumo: $4x = 12 \;\Rightarrow\; x = 3$`, R`$3 - 2y = -1 \;\Rightarrow\; 2y = 4 \;\Rightarrow\; y = 2$`],
+      res:R`La solución es $x = 3$, $y = 2$.`,
+      clave:R`Al multiplicar por 2, la $y$ también se multiplica: queda $2y$.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Resuelve por sustitución: $\;$ ${S("x - 2y = 7","3x + y = 0")}`, pasos:[R`Despejo de la segunda: $y = -3x$`, R`$x - 2 \cdot (-3x) = 7 \;\Rightarrow\; 7x = 7 \;\Rightarrow\; x = 1$`, R`$y = -3 \cdot 1 = -3$`], res:R`La solución es $x = 1$, $y = -3$.` },

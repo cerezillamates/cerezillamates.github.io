@@ -27,7 +27,15 @@ TEMA.registrar({
     { nivel:"Reto", min:8, enun:R`Halla $a$ y $b$ para que $\;(x + a)(x^2 - 3x + b) = x^3 - x^2 - 2x + 8$`,
       pasos:[R`Multiplico: $x^3 + (a - 3)x^2 + (b - 3a)x + ab$`, R`Igualo los coeficientes de $x^2$: $a - 3 = -1 \;\Rightarrow\; a = 2$`, R`Igualo los de $x$: $b - 6 = -2 \;\Rightarrow\; b = 4$`, R`Compruebo el término independiente: $a \cdot b = 2 \cdot 4 = 8$ ✓`],
       res:R`$a = 2$ y $b = 4$.`,
-      clave:"Dos polinomios son iguales si coinciden, uno a uno, los coeficientes del mismo grado." }
+      clave:"Dos polinomios son iguales si coinciden, uno a uno, los coeficientes del mismo grado." },
+    { nivel:"Práctica", min:6, enun:R`Opera y reduce: $\;(2x - 1)(x^2 + 3x) - x^2(2x - 5)$`,
+      pasos:[R`Primer producto: $2x^3 + 6x^2 - x^2 - 3x = 2x^3 + 5x^2 - 3x$`, R`Segundo producto, con su signo: $-2x^3 + 5x^2$`, R`Lo junto: $2x^3 + 5x^2 - 3x - 2x^3 + 5x^2 = 10x^2 - 3x$`],
+      res:R`$10x^2 - 3x$`,
+      clave:R`Menos por menos, más: $-x^2 \cdot (-5) = +5x^2$.` },
+    { nivel:"Problema", min:7, enun:R`Toma tres números enteros consecutivos. Multiplica el menor por el mayor y suma 1.<br><b>a)</b> Hazlo con 4, 5, 6 y con 9, 10, 11. ¿Qué sale?<br><b>b)</b> Demuestra que pasa siempre, llamando $n$ al número del medio.`,
+      pasos:[R`<b>a)</b> $4 \cdot 6 + 1 = 25 = 5^2$ $\;$ y $\;$ $9 \cdot 11 + 1 = 100 = 10^2$`, R`<b>b)</b> Los tres números son $n - 1$, $n$ y $n + 1$`, R`$(n - 1)(n + 1) + 1 = n^2 + n - n - 1 + 1 = n^2$`],
+      res:"Siempre sale <b>el cuadrado del número del medio</b>.",
+      clave:R`Los ejemplos dan la idea. Con la $n$ queda demostrado para todos los enteros.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Dado $P(x) = x^3 - 2x^2 - 9$, calcula $P(2)$, $P(-2)$ y $P(3)$. ¿Alguno de esos números es raíz de $P(x)$?`,
