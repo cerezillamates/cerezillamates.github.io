@@ -60,7 +60,7 @@ K.tema("4.º ESO B", "4eso.html", "Números reales", "Racionales e irracionales,
  [R`Calcula en notación científica: $\;8 \cdot 10^{-3} - 5 \cdot 10^{-4}$`, [R`Misma potencia, la mayor.$$5 \cdot 10^{-4} = 0,5 \cdot 10^{-3}$$`, R`$$(8 - 0,5) \cdot 10^{-3} = 7,5 \cdot 10^{-3}$$`]],
  [R`La luz recorre $3 \cdot 10^5$ km cada segundo. ¿Cuánto tarda en llegar la luz del Sol, que está a $1,5 \cdot 10^8$ km?`, [R`Tiempo es distancia entre velocidad.$$\dfrac{1,5 \cdot 10^8}{3 \cdot 10^5} = 0,5 \cdot 10^3 = 500$$`, "Tarda <b>500 segundos</b>, unos 8 minutos y 20 segundos."]],
  [R`Tres amigos pagan 20 € a partes iguales y cada uno pone 6,67 €. ¿Cuánto dinero sobra?`, [R`$$3 \cdot 6,67 = 20,01 \text{ €}$$Al redondear hacia arriba, sobra <b>1 céntimo</b>.`]]]},
-{t:"Porcentajes", d:"Subir, bajar, encadenar cambios y volver al principio.",
+{t:"Proporcionalidad y porcentajes", d:"Subir, bajar, encadenar cambios y volver al principio.",
  f:[], e:[], o:[],
  c:[
  I("Escribe el índice de variación:", [["Sube un 3 %","$1,03$"],["Baja un 12 %","$0,88$"],["Sube un 110 %","$2,1$"]]),
