@@ -18,7 +18,7 @@ B(3,R`$\dfrac{8}{\sqrt{6} + \sqrt{2}}$ racionalizada es…`,[R`$$\dfrac{8(\sqrt{
 B(4,R`Calcula $\log_2 128$.`,["$2^7 = 128$: es 7."],"Definición",7,"","¿A qué hay que elevar 2?");
 B(4,R`Calcula $\log_3 \dfrac{1}{27}$.`,[R`$3^{-3} = \dfrac{1}{27}$: es $-3$.`],"Definición",-3,"","El exponente es negativo.");
 B(4,R`Si $\log_x 64 = 3$, ¿cuánto vale $x$?`,["$$x^3 = 64$$$$x = 4$$"],"Hallar la base",4,"","$x^3 = 64$");
-B(4,R`Calcula $\log 5 + \log 20$.`,[R`$$\log (5 \cdot 20) = \log 100 = 2$$`],"Propiedades",2,"","La suma es el logaritmo del producto.");
+B(4,R`Calcula $\log_6 4 + \log_6 9$.`,[R`$$\log_6 (4 \cdot 9) = \log_6 36 = 2$$`],"Propiedades",2,"","La suma es el logaritmo del producto.");
 B(4,R`Si $\log a = 0,4$, ¿cuánto vale $\log a^3$?`,[R`$$\log a^3 = 3 \cdot \log a = 3 \cdot 0,4 = 1,2$$`],"Propiedades",1.2,"","El exponente pasa delante.");
 B(4,R`$\log_7 20$ con la calculadora se calcula…`,[R`Cambio de base:$$\log_7 20 = \dfrac{\log 20}{\log 7}$$`],"Cambio de base",[R`$\dfrac{\log 20}{\log 7}$`,R`$\dfrac{\log 7}{\log 20}$`,R`$\log 20 - \log 7$`],"","La base va abajo.");
 })();

@@ -59,9 +59,9 @@ K.tema("4.º ESO B", "4eso.html", "Polinomios y fracciones algebraicas", "Operar
  [R`Opera y simplifica: $\;\dfrac{x^2 - 4}{x + 5} \cdot \dfrac{3x + 15}{x - 2}$`, [R`$$\dfrac{(x + 2)(x - 2) \cdot 3(x + 5)}{(x + 5)(x - 2)} = 3(x + 2) = 3x + 6$$`]],
  [R`Opera y simplifica: $\;\dfrac{x^2 + 2x}{x - 1} : \dfrac{x + 2}{x^2 - x}$`, [R`$$\dfrac{x(x + 2) \cdot x(x - 1)}{(x - 1)(x + 2)} = x^2$$`]],
  [R`Opera y simplifica: $\;\dfrac{3}{x} - \dfrac{2}{x + 1}$`, [R`$$\dfrac{3(x + 1) - 2x}{x(x + 1)} = \dfrac{x + 3}{x(x + 1)}$$`]],
- [R`Opera y simplifica: $\;\dfrac{1}{x - 1} - \dfrac{2}{x^2 - 1}$`, [R`mcm: $(x + 1)(x - 1)$.$$\dfrac{x + 1 - 2}{(x + 1)(x - 1)} = \dfrac{x - 1}{(x + 1)(x - 1)} = \dfrac{1}{x + 1}$$`]],
+ [R`Opera y simplifica: $\;\dfrac{2x}{x^2 - 9} - \dfrac{1}{x - 3}$`, [R`mcm: $(x + 3)(x - 3)$.$$\dfrac{2x - (x + 3)}{(x + 3)(x - 3)} = \dfrac{x - 3}{(x + 3)(x - 3)} = \dfrac{1}{x + 3}$$`]],
  [R`Opera y simplifica: $\;\dfrac{1 + 2x}{1 - 2x} - \dfrac{1 - 2x}{1 + 2x}$`, [R`mcm: $(1 - 2x)(1 + 2x)$.$$\dfrac{(1 + 2x)^2 - (1 - 2x)^2}{(1 - 2x)(1 + 2x)}$$`, R`$$\dfrac{1 + 4x + 4x^2 - 1 + 4x - 4x^2}{1 - 4x^2} = \dfrac{8x}{1 - 4x^2}$$`]],
- [R`Un grifo llena un depósito en $x$ horas y otro, en $x + 3$ horas. ¿Qué fracción del depósito llenan juntos en una hora?`, [R`En una hora, el primero llena $\dfrac{1}{x}$ y el segundo, $\dfrac{1}{x + 3}$.`, R`$$\dfrac{1}{x} + \dfrac{1}{x + 3} = \dfrac{x + 3 + x}{x(x + 3)} = \dfrac{2x + 3}{x(x + 3)}$$`]]]}
+ [R`Un grifo llena un depósito en $x$ horas y otro, en $x + 3$ horas. ¿Qué fracción del depósito llenan juntos en una hora?`, [R`En una hora, el primero llena $\dfrac{1}{x}$ y el segundo, $\dfrac{1}{x + 3}$.`, R`$$\dfrac{1}{x} + \dfrac{1}{x + 3} = \dfrac{x + 3 + x}{x(x + 3)} = \dfrac{2x + 3}{x(x + 3)}$$En una hora llenan juntos $\dfrac{2x + 3}{x(x + 3)}$ del depósito.`]]]}
 ]);
 })();
 window.TEMA.num = 3;

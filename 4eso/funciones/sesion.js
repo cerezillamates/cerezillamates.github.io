@@ -38,5 +38,5 @@ m: [
 m: [
  ["$f(x) = k \\cdot a^x$ pasa por $(0, 4)$ y $(1, 12)$. Halla la función.", ["$k = 4$ y $4 + a = 12$", "$a = 8$: $f(x) = 4 \\cdot 8^x$"], 1, ["$k = 4$ y $4 \\cdot a = 12$", "$a = 3$: $f(x) = 4 \\cdot 3^x$"], "Entre $k$ y $a^x$ hay una multiplicación."],
  ["Halla el dominio de $f(x) = \\log (x + 5)$.", ["$x + 5 \\ge 0$", "$[-5, +\\infty)$"], 1, ["$x + 5 > 0$", "$(-5, +\\infty)$"], "El logaritmo de 0 no existe: el $-5$ no entra."],
- ["$5\\,000$ € suben un 3 % cada año. ¿Cuánto hay a los 10 años?", ["Índice: $1,3$", "$5000 \\cdot 1,3^{10} \\approx 68\\,929$"], 1, ["Índice: $1,03$", "$5000 \\cdot 1,03^{10} \\approx 6720$"], "El 3 % son 3 centésimas."]]}
+ ["$5000$ € suben un 3 % cada año. ¿Cuánto hay a los 10 años?", ["Índice: $1,3$", "$5000 \\cdot 1,3^{10} \\approx 68\\,929$"], 1, ["Índice: $1,03$", "$5000 \\cdot 1,03^{10} \\approx 6720$"], "El 3 % son 3 centésimas."]]}
 ];

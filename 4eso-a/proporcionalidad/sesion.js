@@ -30,11 +30,11 @@ m: [
  ["¿Cuál es el índice de variación de una subida del 5 %?", ["$1 + 0,5$", "$1,5$"], 1, ["$1 + 0,05$", "$1,05$"], "El 5 % son 5 centésimas. Con $1,5$ sube la mitad."]]},
 /* 4. Interés simple y compuesto */
 {e: [
- ["Calcula el 3 % de $2\\,000$", "60"],
+ ["Calcula el 3 % de $2000$", "60"],
  ["Calcula $1,1^2$", "$1,21$"],
  ["¿Qué parte de un año son 3 meses?", "$\\dfrac{1}{4}$"],
  ["Calcula $800 \\cdot 1,05$", "$840$"]],
 m: [
- ["Halla el interés simple de $1\\,000$ € al 6 % anual durante 8 meses.", ["$I = 1000 \\cdot 0,06 \\cdot 8$", "480 €"], 1, ["$I = 1000 \\cdot 0,06 \\cdot \\dfrac{8}{12}$", "40 €"], "El tiempo va en años: 8 meses son $\\dfrac{8}{12}$ de año."],
- ["Halla el capital final de $2\\,000$ € al 5 % compuesto durante 3 años.", ["$2000 \\cdot 1,05 \\cdot 3$", "6 300 €"], 1, ["$2000 \\cdot 1,05^3$", "2 315,25 €"], "Se multiplica por $1,05$ una vez cada año: es una potencia."]]}
+ ["Halla el interés simple de $1000$ € al 6 % anual durante 8 meses.", ["$I = 1000 \\cdot 0,06 \\cdot 8$", "480 €"], 1, ["$I = 1000 \\cdot 0,06 \\cdot \\dfrac{8}{12}$", "40 €"], "El tiempo va en años: 8 meses son $\\dfrac{8}{12}$ de año."],
+ ["Halla el capital final de $2000$ € al 5 % compuesto durante 3 años.", ["$2000 \\cdot 1,05 \\cdot 3$", "6300 €"], 1, ["$2000 \\cdot 1,05^3$", "2315,25 €"], "Se multiplica por $1,05$ una vez cada año: es una potencia."]]}
 ];

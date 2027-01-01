@@ -52,7 +52,9 @@ function arboles(raiz){
 }
 
 const P = () => window.PROB;
-const nombreEx = e => `${e.c} ${e.cv} ${e.y}`;
+const nombreEx = e => e.propio ? `${e.c}: ${e.cv}` : `${e.c} ${e.cv} ${e.y}`;
+/* PROB.propios["a|s"]: ejercicios propios, de tipos que en la PAU casi no se ven; al final de su tarjeta y fuera de la tabla de exámenes */
+const propios = () => Object.values(P().propios || {}).flat();
 const prio = e => e.c === "Andalucía" ? 2 : e.pon ? 1 : 0;
 /* un ejercicio puede estar en su apartado (a, s) y además en otros (x: [[a, s], …]) */
 const esta = (e, a, s) => (e.a == a && (s == null || e.s === s)) || (e.x || []).some(v => v[0] == a && (s == null || v[1] === s));
@@ -75,15 +77,16 @@ function tipos(){
     const corte = Math.max(DETRAS, todos.filter(enClase).length);
     const lista = DIF[a + "|" + s], frase = new Map(lista || []);
     const ex = lista ? lista.map(v => POR.get(v[0])).filter(Boolean) : todos.filter((e, i) => i < corte || e.dist);   // dist: aporta algo distinto y sale siempre
+    const nPau = ex.length; ex.push(...((P().propios || {})[a + "|" + s] || []));
     div.innerHTML = !ex.length ? "" : `<div class="tpau tpau-en-sub"><ol class="tpau-enus">${ex.map((e, k) => `<li class="tpau-enu tpau-nb" id="ej-${e.n}" data-n="${e.n}" tabindex="0" role="button" title="Abrir en la pizarra">
-      <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${esc(e.c)} · ${esc(e.cv)}${e.pon ? "" : " " + e.y}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p>${frase.has(e.n) ? `<p class="tpau-dif">${esc(frase.get(e.n))}</p>` : ""}
-      <div class="tpau-enu-b">${enunciado(e)}</div></li>`).join("")}</ol>${ex.length < P().ex.filter(e => esta(e, a, s)).length ? `<p class="pp-mas"><a href="selectividad.html?a=${a}&amp;s=${encodeURIComponent(s)}">Todos los de este tipo</a></p>` : ""}</div>`;
+      <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${e.propio ? esc(nombreEx(e)) : `${esc(e.c)} · ${esc(e.cv)}${e.pon ? "" : " " + e.y}`}${window.TIEMPO ? " " + TIEMPO.pon(tiempo(e)) : ""}</p>${frase.has(e.n) ? `<p class="tpau-dif">${esc(frase.get(e.n))}</p>` : ""}
+      <div class="tpau-enu-b">${enunciado(e)}</div></li>`).join("")}</ol>${nPau < P().ex.filter(e => esta(e, a, s)).length ? `<p class="pp-mas"><a href="selectividad.html?a=${a}&amp;s=${encodeURIComponent(s)}">Todos los de este tipo</a></p>` : ""}</div>`;
   });
 }
 
 /* Un ejercicio en la pizarra; las flechas pasan por los de la misma lista */
 function abre(n, lista){
-  const e = P().ex.find(x => x.n === n); if(!e || !window.TEMA || !TEMA.pizarra) return;
+  const e = P().ex.find(x => x.n === n) || propios().find(x => x.n === n); if(!e || !window.TEMA || !TEMA.pizarra) return;
   const k = lista.indexOf(n), va = d => lista[k + d] && k >= 0 ? () => abre(lista[k + d], lista) : null;
   TEMA.pizarra.abrir({id: "ej-" + n, tit: nombreEx(e), min: tiempo(e), enun: enunciado(e), sol: `<div class="paso oculto">${solucion(e)}</div>`, entera: true, ant: va(-1), sig: va(1)});
 }

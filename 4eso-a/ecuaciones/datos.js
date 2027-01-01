@@ -31,10 +31,10 @@ K.tema("4.º ESO A", "4eso-a.html", "Ecuaciones e inecuaciones", "Primer y segun
  ojo:{ojo:["Sin raíz exacta, se deja con la raíz o se da con decimales: lee el enunciado."], truco:["Si $a = 1$: las dos soluciones multiplicadas dan $c$ y sumadas, $-b$."]},
  c:[
  [R`Resuelve: $\;x^2 - 8x + 15 = 0$`, [L.ec2(1,-8,15)]],
- [R`Resuelve: $\;x^2 + 6x + 9 = 0$`, [L.ec2(1,6,9)]],
  I("Resuelve:", [["$3x^2 - 75 = 0$",R`$x^2 = 25$: $\;x = \pm 5$`],["$2x^2 - 10x = 0$","$2x(x - 5) = 0$: $\\;x = 0$ y $x = 5$"]]),
  [R`Resuelve: $\;3x^2 + 5x - 2 = 0$`, [L.ec2(3,5,-2)]],
- [R`Resuelve: $\;x^2 + 2x + 5 = 0$`, [L.ec2(1,2,5)]],
+ I("Sin resolver, di cuántas soluciones tiene:", [["$x^2 + 6x + 9 = 0$",R`$36 - 4 \cdot 9 = 0$: <b>una</b>, doble`],["$x^2 + 2x + 5 = 0$",R`$4 - 4 \cdot 5 = -16$: <b>ninguna</b>`],["$2x^2 - x - 4 = 0$",R`$1 + 4 \cdot 2 \cdot 4 = 33$: <b>dos</b>`]]),
+ [R`Resuelve y da las soluciones con dos decimales: $\;x^2 - 4x + 1 = 0$`, [L.ec2(1,-4,1), R`$$x_1 \approx 3,73 \qquad x_2 \approx 0,27$$`]],
  [R`Resuelve: $\;(x + 5)(3x - 12) = 0$`, [R`$$x + 5 = 0 \qquad x = -5$$$$3x - 12 = 0 \qquad x = 4$$`]],
  [R`Resuelve: $\;x(x - 3) = 10$`, ["$$x^2 - 3x - 10 = 0$$" + L.ec2(1,-3,-10)]],
  ["Escribe una ecuación de segundo grado con soluciones 2 y −6.", ["$$(x - 2)(x + 6) = 0$$$$x^2 + 4x - 12 = 0$$"]]]},
@@ -46,14 +46,14 @@ K.tema("4.º ESO A", "4eso-a.html", "Ecuaciones e inecuaciones", "Primer y segun
   [["Un marco", "Una foto de 10 cm por 15 cm tiene alrededor un marco de anchura constante. Foto y marco ocupan 300 cm². ¿Cuánto mide de ancho el marco?", ["$x$: ancho del marco. Se suma por los dos lados.", R`$$(10 + 2x)(15 + 2x) = 300$$$$150 + 50x + 4x^2 = 300$$$$4x^2 + 50x - 150 = 0$$`, R`Divido entre 2:$$2x^2 + 25x - 75 = 0$$` + L.ec2(2,25,-75), "Mide <b>2,5 cm</b>."]]]]],
  ojo:{ojo:["Las dos partes de la ecuación tienen que estar en las mismas unidades."], truco:["Comprueba con el enunciado, no con la ecuación: puede estar mal planteada."]},
  c:[
- ["La suma de tres números seguidos es 72. ¿Cuáles son?", [R`$$x + x + 1 + x + 2 = 72$$$$3x = 69$$$$x = 23$$<b>23, 24 y 25</b>.`]],
- ["Un número más su mitad es 45. ¿Qué número es?", [R`$$x + \dfrac{x}{2} = 45$$$$3x = 90$$$$x = 30$$`]],
+ ["La suma de tres números seguidos es 72. ¿Cuáles son?", [R`$$x + x + 1 + x + 2 = 72$$$$3x = 69$$$$x = 23$$Son <b>23, 24 y 25</b>.`]],
+ ["Un número más su mitad es 45. ¿Qué número es?", [R`$$x + \dfrac{x}{2} = 45$$$$3x = 90$$$$x = 30$$Es el <b>30</b>.`]],
  ["Una madre tiene 38 años y su hija, 14. ¿Hace cuántos años tenía la madre el cuádruple que la hija?", [R`$$38 - x = 4(14 - x)$$$$38 - x = 56 - 4x$$$$3x = 18$$$$x = 6$$Hace <b>6 años</b>: 32 y 8.`]],
  ["He gastado un tercio de mi dinero en un libro y la mitad en el cine, y me quedan 7 €. ¿Cuánto tenía?", [R`$$x - \dfrac{x}{3} - \dfrac{x}{2} = 7$$$$6x - 2x - 3x = 42$$$$x = 42$$Tenía <b>42 €</b>.`]],
  ["Un número al cuadrado menos el triple del número es 28. ¿Qué número es?", ["$$x^2 - 3x - 28 = 0$$" + L.ec2(1,-3,-28), "Hay dos: <b>7 y −4</b>."]],
  ["Un rectángulo tiene 34 cm de perímetro y 70 cm² de área. ¿Cuánto miden los lados?", [R`Un lado, $x$. El otro, $17 - x$.$$x(17 - x) = 70$$$$x^2 - 17x + 70 = 0$$`, L.ec2(1,-17,70), "Miden <b>10 cm y 7 cm</b>."]],
  ["En un triángulo rectángulo, un cateto mide 2 cm más que el otro y la hipotenusa, 10 cm. ¿Cuánto miden los catetos?", [R`$$x^2 + (x + 2)^2 = 100$$$$2x^2 + 4x - 96 = 0$$$$x^2 + 2x - 48 = 0$$`, L.ec2(1,2,-48), "Miden <b>6 cm y 8 cm</b>."]],
- ["Se mezclan 20 kg de café de 9 €/kg con café de 14 €/kg y sale a 11 €/kg. ¿Cuántos kilos del segundo se han usado?", [TABLA([["","kg","€/kg","€"],["A","20","9","180"],["B","$x$","14","$14x$"],["Mezcla","$20 + x$","11","$11(20 + x)$"]]), R`$$180 + 14x = 220 + 11x$$$$3x = 40$$$$x \approx 13,33$$<b>13,33 kg</b>, más o menos.`]]]},
+ ["Se mezclan 20 kg de café de 9 €/kg con café de 14 €/kg y sale a 12 €/kg. ¿Cuántos kilos del segundo se han usado?", [TABLA([["","kg","€/kg","€"],["A","20","9","180"],["B","$x$","14","$14x$"],["Mezcla","$20 + x$","12","$12(20 + x)$"]]), R`$$180 + 14x = 240 + 12x$$$$2x = 60$$$$x = 30$$Se han usado <b>30 kg</b> del segundo.`]]]},
 {t:"Inecuaciones de primer grado", d:"Resolver, dibujar y problemas.",
  tp:[
  ["Resolver", F(["Como una ecuación", "¿Divido por un negativo?", "Doy la vuelta al signo", "Intervalo"]) + C(["", R`$$5 - 2x \le 1$$$$-2x \le -4$$$$x \ge 2$$$$[2, +\infty)$$`]) + O("Multiplicar o dividir por un <b>negativo</b> da la vuelta al signo. Sumar o restar, no."), L.int(-2, 6, [[2, null, 1, 0, "azul"]]),
@@ -66,12 +66,12 @@ K.tema("4.º ESO A", "4eso-a.html", "Ecuaciones e inecuaciones", "Primer y segun
  c:[
  [R`Resuelve: $\;3x - 5 < 7$`, [R`$$3x < 12$$$$x < 4$$$$(-\infty, 4)$$`]],
  [R`Resuelve: $\;-4x \ge 20$`, [R`$$x \le -5$$$$(-\infty, -5]$$`]],
- [R`Resuelve: $\;2(x - 3) \le 5x + 6$`, [R`$$2x - 6 \le 5x + 6$$$$-3x \le 12$$$$x \ge -4$$$$[-4, +\infty)$$`]],
+ [R`Resuelve y dibuja la solución: $\;2(x - 3) \le 5x + 6$`, [R`$$2x - 6 \le 5x + 6$$$$-3x \le 12$$$$x \ge -4$$$$[-4, +\infty)$$` + L.int(-7, 2, [[-4, null, 1, 0]])]],
  [R`Resuelve: $\;\dfrac{x}{2} + 1 > \dfrac{x}{5} - 2$`, ["mcm: 10." + R`$$5x + 10 > 2x - 20$$$$3x > -30$$$$x > -10$$$$(-10, +\infty)$$`]],
  [R`Resuelve: $\left\{\begin{array}{l}x - 2 \ge 0\\3x < 15\end{array}\right.$`, [R`$$x \ge 2 \qquad x < 5$$$$[2, 5)$$`]],
  [R`Resuelve: $\left\{\begin{array}{l}2x + 1 > 9\\x + 4 < 6\end{array}\right.$`, [R`$$x > 4 \qquad x < 2$$No hay ningún número que cumpla las dos: <b>no tiene solución</b>.`]],
- ["Un ascensor admite 600 kg. Sube una persona de 80 kg con cajas de 35 kg. ¿Cuántas cajas puede llevar?", [R`$$80 + 35x \le 600$$$$35x \le 520$$$$x \le 14,86$$Como mucho, <b>14 cajas</b>.`]],
- ["Un taxi cobra 3 € de salida y 1,20 € por kilómetro. ¿Cuántos kilómetros puedo hacer si tengo 15 €?", [R`$$3 + 1,2x \le 15$$$$1,2x \le 12$$$$x \le 10$$Como mucho, <b>10 km</b>.`]]]}
+ ["Un ascensor admite 600 kg. Sube una persona de 80 kg con cajas de 35 kg. ¿Cuántas cajas puede llevar?", [R`$$80 + 35x \le 600$$$$35x \le 520$$$$x \le 14,86$$Puede llevar, como mucho, <b>14 cajas</b>.`]],
+ ["Un taxi cobra 3 € de salida y 1,20 € por kilómetro. ¿Cuántos kilómetros puedo hacer si tengo 15 €?", [R`$$3 + 1,2x \le 15$$$$1,2x \le 12$$$$x \le 10$$Puedo hacer, como mucho, <b>10 km</b>.`]]]}
 ]);
 })();
 window.TEMA.num = 5;

@@ -1,7 +1,7 @@
 /* Batería de 20 para el examen */
 (function(){
 var B = K.bat, R = String.raw;
-B(1,R`¿Cuántas soluciones reales tiene $x^4 - 13x^2 + 36 = 0$?`,L.bic(1,-13,36).concat(["Tiene <b>4</b>."]),"Bicuadrada",4,"","Llama $t$ a $x^2$.");
+B(1,R`¿Cuántas soluciones reales tiene $x^4 - 9x^2 = 0$?`,[R`Factor común.$$x^2(x^2 - 9) = 0$$$$x^2 = 0 \qquad x = 0$$$$x^2 = 9 \qquad x = \pm 3$$Tiene <b>3</b>.`],"Bicuadrada",3,"","Saca factor común.");
 B(1,R`¿Cuál es la solución positiva de $x^4 - 7x^2 - 18 = 0$?`,L.bic(1,-7,-18),"Bicuadrada",3,"","Una de las $t$ es negativa.");
 B(1,R`Las soluciones de $x^3 = 9x$ son…`,["$$x^3 - 9x = 0$$$$x(x + 3)(x - 3) = 0$$Son 0, 3 y −3."],"Factorizar",["0, 3 y −3","3 y −3","solo 3"],"","No dividas entre $x$.");
 B(1,R`Las soluciones de $(x - 4)(2x + 6) = 0$ son…`,["$$x - 4 = 0 \\qquad 2x + 6 = 0$$Son 4 y −3."],"Producto igual a 0",["4 y −3","−4 y 3","4 y −6"],"","Iguala a 0 cada factor.");
@@ -15,10 +15,10 @@ B(3,R`Resuelve $\sqrt{4x + 1} = 3$.`,["$$4x + 1 = 9$$$$x = 2$$"],"Una raíz",2,"
 B(3,R`¿Cuál es la solución de $\sqrt{x + 6} = x$?`,["$$x + 6 = x^2$$"+L.ec2(1,-1,-6)+R`Con −2: $\sqrt{4} = 2$ ✗. Solo vale 3.`],"Comprobar",3,"","Comprueba las dos.");
 B(3,R`$\sqrt{x - 4} = -3$ tiene…`,["Una raíz cuadrada no puede ser negativa."],"Sin solución",["ninguna solución","la solución 13","la solución −5"],"","¿Puede ser negativa una raíz?");
 B(3,R`$(\sqrt{x} + 3)^2$ es…`,[R`$$x + 6\sqrt{x} + 9$$`],"Elevar al cuadrado",[R`$x + 6\sqrt{x} + 9$`,"$x + 9$",R`$x + 3\sqrt{x} + 9$`],"","Cuadrado de una suma.");
-B(3,R`Resuelve $\sqrt{x + 5} = 1 + \sqrt{x}$.`,[R`$$x + 5 = 1 + 2\sqrt{x} + x$$$$\sqrt{x} = 2$$$$x = 4$$`],"Dos raíces",4,"","Al elevar se van las $x$.");
+B(3,R`Resuelve $\sqrt{x + 15} = 3 + \sqrt{x}$.`,[R`$$x + 15 = 9 + 6\sqrt{x} + x$$$$6 = 6\sqrt{x}$$$$x = 1$$`],"Dos raíces",1,"","Eleva al cuadrado: al simplificar queda una sola raíz.");
 B(4,R`Resuelve $2^{x-3} = 16$.`,["$$2^{x-3} = 2^4$$$$x = 7$$"],"Misma base",7,"","$16 = 2^4$");
 B(4,R`Resuelve $25^x = 5$. Da el resultado con decimales.`,[R`$$5^{2x} = 5^1$$$$x = \dfrac{1}{2} = 0,5$$`],"Misma base",0.5,"","$25 = 5^2$");
 B(4,R`¿Cuál es la mayor solución de $4^x - 12 \cdot 2^x + 32 = 0$?`,["$2^x = t$."+L.ec2(1,-12,32,"t"),"$$2^x = 8 \\qquad x = 3$$$$2^x = 4 \\qquad x = 2$$"],"Cambio de variable",3,"","$4^x = (2^x)^2$");
-B(4,R`Resuelve $\log_3 (x + 1) = 2$.`,["$$x + 1 = 3^2$$$$x = 8$$"],"Logarítmica",8,"","Usa la definición.");
+B(4,R`Resuelve $\log_2 (3x - 1) = 3$.`,[R`$$3x - 1 = 2^3$$$$3x = 9$$$$x = 3$$`],"Logarítmica",3,"","Usa la definición.");
 B(4,R`Resuelve $\log x + \log 4 = 2$.`,[R`$$\log 4x = \log 100$$$$4x = 100$$$$x = 25$$`],"Logarítmica",25,"",R`$2 = \log 100$`);
 })();

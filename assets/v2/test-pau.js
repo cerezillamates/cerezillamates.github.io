@@ -245,7 +245,7 @@ function carga(){
   if(!cargando) cargando = Promise.all([
     window.katex ? null : script("../../assets/katex/katex.min.js"),
     window.PAU ? null : script("pau/datos.js?v=202612311535")
-  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=202612311535").catch(() => null));
+  ]).then(() => window.PAU_CLASE || window.PAU_GENERANDO ? null : script("pau/clase.js?v=202612312026").catch(() => null));
   return cargando;
 }
 const compone = el => { if(window.Mates) Mates.formulas(el); if(window.pintaGrafs) pintaGrafs(el); };
@@ -296,9 +296,20 @@ const lista = sec.querySelector("ol.pau-sel");
 document.body.classList.add("con-tpau");
 const empieza = () => carga().then(monta).catch(err => { console.error("test-pau", err); caja.innerHTML = `<p class="tpau-carga">No se han podido cargar los ejercicios. Están en la <a href="selectividad.html#lista">tabla con filtros</a>.</p>`; });
 /* al imprimir hacen falta los enunciados de detrás de cada ficha */
-let empezado = false; const empiezaUna = () => { if(!empezado){ empezado = true; empieza(); } };
+let empezado = false; const empiezaUna = () => { if(!empezado){ empezado = true; empieza().then(abreEj); } };
+/* ?ej=propio-2#tarjeta-tvm abre en la pizarra ese ejercicio propio: el número es su posición, desde 0, en PAU_CLASE.propios[página]
+   (los códigos de las fichas A5 llevan ese enlace: no se cambia el orden de la lista y los nuevos van al final) */
+const EJ = (new URLSearchParams(location.search).get("ej") || "").match(/^propio-(\d+)$/);
+const abreEj = () => { if(!EJ) return; const abre = () => { const li = document.querySelector(`.tpau-enu[data-propio="${EJ[1]}"]`); if(!li) return;
+    /* la ficha del ejercicio, por detrás, y el ejercicio encima */
+    const t = li.closest(".tarjeta-tipo, #teoria > details"), v = li.closest(".volteo");
+    if(t && t.id && t.classList.contains("oculta-pant") && window.FICHAS){ history.replaceState(history.state, "", "#" + t.id); FICHAS.ve(t.id); dispatchEvent(new Event("resize")); }
+    /* se espera a que la hoja se vuelva a repartir después de cada paso */
+    setTimeout(() => { const b = v && !v.classList.contains("vuelta") && (document.querySelector(".m-voltea") || t && t.querySelector(".voltea")); if(b) b.click();
+      setTimeout(() => li.click(), 300); }, 300); };
+  if(document.readyState === "complete") setTimeout(abre, 0); else addEventListener("load", () => setTimeout(abre, 0)); };
 window.addEventListener("beforeprint", empiezaUna);
-if(location.hash === "#selectividad" || !("IntersectionObserver" in window)) empiezaUna();
+if(EJ || location.hash === "#selectividad" || !("IntersectionObserver" in window)) empiezaUna();
 else { const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); empiezaUna(); } }, {rootMargin:"1500px 0px"});
   io.observe(sec); $$(".tpau-sub").forEach(d => io.observe(d.closest(".volteo") || d)); }
 
@@ -757,8 +768,11 @@ function monta(){
   function corredor(caja, alSalir){
     let cola = [], i = 0, nombre = "", piz = false, lienzo = null;
     const sal = () => { pizarraFuera(); cola = []; alSalir(); };
+    /* sin pantalla completa (iPhone, al salir con Esc o al entrar con un enlace) la hoja la encogería: se pone encima de todo */
+    const encima = () => { if(!piz || document.fullscreenElement || !caja.showPopover || caja.matches(":popover-open")) return; caja.popover = "manual"; caja.showPopover(); if(lienzo) lienzo.ajusta(); };
     function pizarraFuera(){
       piz = false; if(lienzo){ lienzo.para(); lienzo = null; }
+      if(caja.popover){ if(caja.matches(":popover-open")) caja.hidePopover(); caja.removeAttribute("popover"); }
       caja.classList.remove("tpau-pizarra"); document.documentElement.classList.remove("con-pizarra-pau");
       if(document.fullscreenElement === caja && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     }
@@ -962,10 +976,10 @@ function monta(){
       else if(ev.key === "ArrowRight" || ev.key === "PageDown"){ ev.preventDefault(); i++; pinta(); }
       else if((ev.key === "ArrowLeft" || ev.key === "PageUp") && i){ ev.preventDefault(); i--; pinta(); }
     });
-    document.addEventListener("fullscreenchange", () => { if(piz && !document.fullscreenElement && lienzo) lienzo.ajusta(); });
+    document.addEventListener("fullscreenchange", () => { if(piz && !document.fullscreenElement){ encima(); if(lienzo) lienzo.ajusta(); } });
     return { empieza(xs, desde, nom, conPizarra){ cola = xs; i = desde || 0; nombre = nom || "";
       if(conPizarra && !piz){ piz = true; ATRAS.capa(sal); caja.classList.add("tpau-pizarra"); document.documentElement.classList.add("con-pizarra-pau");
-        if(caja.requestFullscreen) caja.requestFullscreen().catch(() => {}); }
+        if(caja.requestFullscreen) caja.requestFullscreen().catch(encima); else encima(); }
       else if(!conPizarra && piz) pizarraFuera();
       if(piz){ pinta(); return; }
       pinta(); arriba(caja); const ej = $(".tpau-ej", caja); if(ej) ej.focus({preventScroll:true}); } };
@@ -997,7 +1011,7 @@ function monta(){
       else { const h = art.querySelector("header h3, header h4") || art.querySelector("h3"); pseudo.push({n:"ej-" + art.id, pseudoEj:true, ejemplo:art, _t:t, c:(h ? h.textContent : "Ejemplo").trim(), b:"", f:[], L:[], lv:0}); }
     });
     /* CL.propios[página]: ejercicios propios, de tipos que en la PAU casi no se ven; siempre al final de su tarjeta */
-    const posibles = POSIBLES.concat((CL.propios || {})[pagina] || []).filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${s0 || 0}-${k}`, suelto:true, posible:true, _t:t,
+    const posibles = POSIBLES.concat(((CL.propios || {})[pagina] || []).map((x, i) => Object.assign({ip: i}, x))).filter(x => x.s === s0).map((x, k) => ({n:`pos-${pagina}-${s0 || 0}-${k}`, ip:x.ip, suelto:true, posible:true, _t:t,
       c: (x.propio ? "No es de la PAU" : "Aún no ha salido en la PAU") + (x.tema ? `: ${x.tema}` : ""), cv:"", y:"", lv:0, b:x.b, sol:x.sol, f:[], L:[]}));
     posibles.forEach(e => e._prio = 3);
     const ya = t.ex.filter(e => !e.suelto && !e._termina && yaHecho(e));
@@ -1033,7 +1047,8 @@ function monta(){
     const extras = DIF ? [] : fijos.filter(e => !tipos.includes(e)).concat(pseudo.filter(e => e.ejemplo.dataset.n));
     /* el ejemplo resuelto de este subapartado, si es uno de los ejercicios: se marca para no repetirlo */
     const delEjemplo = new Set(fijos.map(e => e.n).concat(pseudo.map(e => e.n)));
-    const run = corredor(zona, portadaSub);
+    /* al salir de la pizarra se vuelve a escribir la lista: hay que componer otra vez sus fórmulas y repartir la hoja */
+    const run = corredor(zona, () => { portadaSub(); compone(zona); window.dispatchEvent(new Event("resize")); });
     let faltan = [];
     /* cada ejercicio de casa va a la fila del de clase al que más se parece (lo que preguntan y el tipo de función) */
     const jac = (X, Y) => { const A = new Set(X); const i = Y.filter(k => A.has(k)).length; const u = A.size + Y.length - i; return u ? i / u : 1; };
@@ -1135,7 +1150,7 @@ function monta(){
       const sinCab = h => String(h || "").replace(/^\s*<p>([\s\S]*?)<\/p>/, (m, x) => { const t = x.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
         const soloNum = t.length < 90 && !/\$|funci|dad[ao]|sea /i.test(t) && (/calificaci|\bpuntos?\b/i.test(t) || /^(?:ejercicio|bloque|parte|pregunta|problema|cuesti[oó]n|opci[oó]n)\b[\s\w.ºª-]*$/i.test(t) || /^[A-D]?\.?\d+\.?$/.test(t));
         return soloNum ? "" : m; });
-      const enu = (e, k, attr, info) => `<li data-n="${e.n}" class="tpau-enu tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr} tabindex="0" role="button" title="Abrir en la pizarra${info ? " · " + info : ""}">
+      const enu = (e, k, attr, info) => `<li data-n="${e.n}"${e.ip >= 0 ? ` data-propio="${e.ip}"` : ""} class="tpau-enu tpau-nb p${e._prio ?? 3}${esBien(e) ? " hecho" : esMal(e) ? " mal" : ""}" ${attr} tabindex="0" role="button" title="Abrir en la pizarra${info ? " · " + info : ""}">
           <p class="tpau-enu-cab"><b class="tpau-enu-n">${k + 1}</b> ${titulo(e)}${e.gr ? ` <span class="tpau-gr">Gráfica</span>` : ""}${marcaLista(e)}${window.TIEMPO ? " " + TIEMPO.pon(TIEMPO.pau(enunciado(e), e.c)) : ""}</p>${difDe.has(e) && !e.posible ? `
           <p class="tpau-dif">${difDe.get(e)}</p>` : ""}
           <div class="tpau-enu-b">${sinCab(enunciado(e))}</div></li>`;
