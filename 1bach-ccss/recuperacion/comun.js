@@ -5,7 +5,7 @@ var R = String.raw, E = REL.E, AZ = DIB.AZ, RO = DIB.RO, VE = DIB.VE;
  "polinomios/1|Operaciones y división", "polinomios/2|Teorema del resto", "polinomios/3|Factorizar", "polinomios/4|Fracciones algebraicas", "ecuaciones/1|Ecuaciones", "ecuaciones/2|Exponenciales y logarítmicas", "ecuaciones/3|Sistemas y método de Gauss", "ecuaciones/4|Problemas con sistemas",
  "inecuaciones/1|Primer y segundo grado", "inecuaciones/2|Racionales y sistemas con una incógnita", "inecuaciones/3|Con dos incógnitas", "funciones/1|Dominio, cortes y operaciones", "funciones/2|Funciones elementales", "funciones/3|Funciones a trozos y valor absoluto", "funciones/4|Interpolación y problemas",
  "limites/1|Límite de una función", "limites/2|Indeterminaciones", "limites/3|Asíntotas", "limites/4|Continuidad",
- "derivadas/1|Tasa de variación y derivada", "derivadas/2|Reglas de derivación", "derivadas/3|Recta tangente", "derivadas/4|Crecimiento, extremos y optimización", "derivadas/5|Segunda derivada y curvatura",
+ "derivadas/1|Tasa de variación y derivada", "derivadas/2|Reglas de derivación", "derivadas/3|Recta tangente", "derivadas/4|Crecimiento, extremos y optimización", "ampliacion/1|Segunda derivada y curvatura",
  "bidimensional/1|Una variable", "bidimensional/2|Tablas y covarianza", "bidimensional/3|Correlación", "bidimensional/4|Regresión lineal y cuadrática"
 ].forEach(function(x){ x = x.split("|"); REL.fichas["1bach-ccss:" + x[0]] = x[1]; });
 REL.fichas["4eso:numeros/3"] = "Aproximaciones y errores (4.º ESO)";
