@@ -64,7 +64,19 @@ TEMA.registrar({
         "Más niños → la comida dura menos días: <b>I</b>. Le damos la vuelta a la fracción de la <i>x</i>.",
         R`$\dfrac{40}{50} = \dfrac{x}{10} \;\Rightarrow\; x = \dfrac{40 \cdot 10}{50} = 8$`
       ],
-      res:"Habrá comida para <b>8 días más</b>." }
+      res:"Habrá comida para <b>8 días más</b>." },
+    { nivel:"Práctica", min:6,
+      enun:"Un coche a 90 km/h tarda 2 h 20 min en hacer un trayecto. ¿Cuánto tardará a 105 km/h?",
+      pasos:["Paso el tiempo a minutos: 2 h 20 min = 140 min.", cuadro("km/h","Minutos",["90","140"],["105","x"],"","I"),
+             "Más velocidad → menos tiempo: <b>I</b>. Le damos la vuelta a la fracción de la <i>x</i>.",
+             R`$\dfrac{90}{105} = \dfrac{x}{140} \;\Rightarrow\; x = \dfrac{90 \cdot 140}{105} = 120$`, "120 minutos son 2 horas."],
+      res:"Tardará <b>2 horas</b>." },
+    { nivel:"Problema", min:6,
+      enun:"Un reloj se adelanta 5 minutos cada 12 horas.<br><b>a)</b> ¿Cuánto se adelanta en una semana?<br><b>b)</b> ¿Cuántos días tarda en adelantarse 1 hora?",
+      pasos:["Doble de tiempo → doble de adelanto: <b>D</b>.",
+             R`<b>a)</b> Una semana son $7 \cdot 24 = 168$ horas: $\dfrac{12}{168} = \dfrac{5}{x} \;\Rightarrow\; x = \dfrac{168 \cdot 5}{12} = 70$ minutos`,
+             R`<b>b)</b> 1 hora son 60 minutos: $\dfrac{5}{60} = \dfrac{12}{x} \;\Rightarrow\; x = \dfrac{60 \cdot 12}{5} = 144$ horas`, R`En días: $144 : 24 = 6$`],
+      res:"a) Se adelanta <b>1 h 10 min</b>.<br>b) Tarda <b>6 días</b>." }
   ],
 
   /* ===== TAREAS PARA CASA ===== */

@@ -74,7 +74,25 @@ TEMA.registrar({
         R`$\dfrac{3}{4} \cdot \dfrac{5}{6} \cdot \dfrac{60}{75} = \dfrac{2}{x} \;\Rightarrow\; \dfrac{900}{1800} = \dfrac{2}{x}$`,
         R`$x = \dfrac{2 \cdot 1800}{900} = 4$`
       ],
-      res:"Las 3 limpiadoras necesitarán <b>4 días</b>." }
+      res:"Las 3 limpiadoras necesitarán <b>4 días</b>." },
+    { nivel:"Práctica", min:6,
+      enun:"En una pista, 9 focos encendidos 10 horas gastan 20 € de luz. ¿Cuánto gastarán 15 focos iguales encendidos 12 horas?",
+      pasos:[
+        cuadro(["Focos","Horas","Euros"],["9","10","20"],["15","12","x"],["D","D"]),
+        "Más focos → más gasto: <b>D</b>. Más horas → más gasto: <b>D</b>.",
+        R`$\dfrac{9}{15} \cdot \dfrac{10}{12} = \dfrac{20}{x} \;\Rightarrow\; \dfrac{90}{180} = \dfrac{20}{x} \;\Rightarrow\; x = \dfrac{180 \cdot 20}{90} = 40$`
+      ],
+      res:"Gastarán <b>40 €</b>." },
+    { nivel:"Problema", min:8,
+      enun:"Cinco jardineros, trabajando 6 horas al día, podan 240 árboles en 8 días. ¿Cuántos jardineros hacen falta para podar 360 árboles en 6 días, trabajando 5 horas al día?",
+      pasos:[
+        "La <i>x</i> son los jardineros: esa columna va a la derecha.",
+        cuadro(["Árboles","Días","Horas/día","Jardineros"],["240","8","6","5"],["360","6","5","x"],["D","I","I"]),
+        R`Árboles: <b>D</b> → $\dfrac{240}{360}$. Días y horas: <b>I</b>, les damos la vuelta → $\dfrac{6}{8}$ y $\dfrac{5}{6}$`,
+        R`$\dfrac{240}{360} \cdot \dfrac{6}{8} \cdot \dfrac{5}{6} = \dfrac{5}{x} \;\Rightarrow\; \dfrac{7200}{17\,280} = \dfrac{5}{x}$`,
+        R`$x = \dfrac{17\,280 \cdot 5}{7200} = 12$`
+      ],
+      res:"Hacen falta <b>12 jardineros</b>." }
   ],
 
   casa: [

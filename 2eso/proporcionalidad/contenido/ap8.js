@@ -45,7 +45,15 @@ TEMA.registrar({
       pasos:[R`En 1 hora el primero llena $\dfrac14$. Queda $1 - \dfrac14 = \dfrac34$ del depósito`,
              R`Juntos, en 1 hora: $\dfrac14 + \dfrac{1}{12} = \dfrac{3}{12} + \dfrac{1}{12} = \dfrac{4}{12} = \dfrac13$`,
              R`Para lo que queda: $\dfrac34 : \dfrac13 = \dfrac34 \cdot 3 = \dfrac94 = 2,25$ h`, "2,25 h = 2 h 15 min. En total: 1 h + 2 h 15 min"],
-      res:"El depósito tarda <b>3 h 15 min</b> en llenarse." }
+      res:"El depósito tarda <b>3 h 15 min</b> en llenarse." },
+    { nivel:"Práctica", min:5,
+      enun:"Un grifo llena una alberca en 10 horas y otro, en 15 horas. ¿Cuánto tardan los dos juntos?",
+      pasos:[R`En 1 hora: $\dfrac{1}{10} + \dfrac{1}{15} = \dfrac{3}{30} + \dfrac{2}{30} = \dfrac{5}{30} = \dfrac{1}{6}$`, "Le doy la vuelta: 6 horas"],
+      res:"Los dos juntos tardan <b>6 horas</b>." },
+    { nivel:"Problema", min:7,
+      enun:"Dos grifos juntos llenan un depósito en 4 horas. El primero, él solo, tarda 6 horas. ¿Cuánto tarda el segundo solo?",
+      pasos:[R`En 1 hora, los dos juntos llenan $\dfrac14$, y el primero, $\dfrac16$`, R`El segundo llena lo que falta: $\dfrac14 - \dfrac16 = \dfrac{3}{12} - \dfrac{2}{12} = \dfrac{1}{12}$`, "Le doy la vuelta: 12 horas"],
+      res:"El segundo solo tarda <b>12 horas</b>." }
   ],
 
   casa: [

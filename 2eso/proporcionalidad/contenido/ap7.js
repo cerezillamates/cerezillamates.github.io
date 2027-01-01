@@ -63,7 +63,16 @@ TEMA.registrar({
              R`<b>a)</b> $15 \cdot 18 = 270$ €`,
              R`<b>b)</b> $3000 + 270 = 3270$ €`,
              R`<b>c)</b> $3270 : 18 \approx 181,67$ € al mes`],
-      res:"a) Paga <b>270 €</b> de interés.<br>b) Devuelve <b>3270 €</b> en total.<br>c) Paga unos <b>181,67 €</b> al mes." }
+      res:"a) Paga <b>270 €</b> de interés.<br>b) Devuelve <b>3270 €</b> en total.<br>c) Paga unos <b>181,67 €</b> al mes." },
+    { nivel:"Práctica", min:6,
+      enun:"Dejo 1500 € en el banco al 4 % anual durante 9 meses. ¿Qué interés me dan? ¿Cuánto dinero tendré al final?",
+      pasos:["<b>Paso 1. El interés de 1 año</b>: el 4 % de 1500 €.", R`$0,04 \cdot 1500 = 60$ € cada año`,
+             R`<b>Paso 2.</b> En 1 mes: $60 : 12 = 5$ €. En 9 meses: $5 \cdot 9 = 45$ €`, R`Al final: $1500 + 45 = 1545$ €`],
+      res:"Me dan <b>45 €</b> de interés y tendré <b>1545 €</b>." },
+    { nivel:"Problema", min:7,
+      enun:"Dejé 2500 € en el banco al 2 % anual y ahora tengo 2700 €. ¿Cuántos años han pasado?",
+      pasos:[R`Lo que he ganado: $2700 - 2500 = 200$ €`, R`<b>El interés de 1 año</b>: $0,02 \cdot 2500 = 50$ €`, R`¿Cuántas veces cabe? $200 : 50 = 4$`],
+      res:"Han pasado <b>4 años</b>." }
   ],
 
   casa: [

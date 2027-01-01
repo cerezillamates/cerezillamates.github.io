@@ -50,7 +50,20 @@ TEMA.registrar({
       pasos:[R`<b>a)</b> Menos constructores → más días: <b>I</b>. $\dfrac{8}{2} = \dfrac{x}{20} \;\Rightarrow\; 2 \cdot x = 8 \cdot 20 \;\Rightarrow\; x = 80$`,
              R`<b>b)</b> Ahora la $x$ son los constructores. Menos días → más constructores: <b>I</b>.`,
              R`$\dfrac{20}{10} = \dfrac{x}{8} \;\Rightarrow\; 10 \cdot x = 20 \cdot 8 \;\Rightarrow\; x = 16$`],
-      res:"a) 2 constructores tardarían <b>80 días</b>.<br>b) Harían falta <b>16 constructores</b>." }
+      res:"a) 2 constructores tardarían <b>80 días</b>.<br>b) Harían falta <b>16 constructores</b>." },
+    { nivel:"Práctica", min:5,
+      enun:"Entre 6 personas montan el escenario de las fiestas en 4 horas. ¿Cuánto tardarían 8 personas al mismo ritmo?",
+      pasos:[cuadro("Personas","Horas",["6","4"],["8","x"]), "Más personas → menos horas: <b>I</b>.",
+             R`Le damos la vuelta a la fracción de la $x$: $\dfrac{6}{8} = \dfrac{x}{4}$`,
+             R`En cruz: $8 \cdot x = 6 \cdot 4 \;\Rightarrow\; x = \dfrac{24}{8} = 3$`],
+      res:"8 personas tardarían <b>3 horas</b>." },
+    { nivel:"Problema", min:7,
+      enun:"Si leo 20 páginas al día, termino un libro en 15 días.<br><b>a)</b> ¿En cuántos días lo termino si leo 25 páginas al día?<br><b>b)</b> ¿Cuántas páginas tengo que leer al día para terminarlo en 10 días?",
+      pasos:["Más páginas al día → menos días: <b>I</b>.",
+             R`<b>a)</b> $\dfrac{20}{25} = \dfrac{x}{15} \;\Rightarrow\; 25 \cdot x = 20 \cdot 15 \;\Rightarrow\; x = 12$`,
+             R`<b>b)</b> Ahora la $x$ son las páginas: $\dfrac{15}{10} = \dfrac{x}{20} \;\Rightarrow\; 10 \cdot x = 15 \cdot 20 \;\Rightarrow\; x = 30$`,
+             "Compruebo: el libro tiene 20 · 15 = 300 páginas, y 25 · 12 = 300 y 30 · 10 = 300 ✓"],
+      res:"a) Lo termino en <b>12 días</b>.<br>b) Tengo que leer <b>30 páginas</b> al día." }
   ],
 
   casa: [
