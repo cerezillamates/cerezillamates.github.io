@@ -10,6 +10,7 @@ var Q = function(en){ return [D(en.replace("&", "")), pasos([].slice.call(argume
 function pasos(L){ var h = "", b = []; function cierra(){ if(b.length) h += E.apply(null, b); b = []; } L.forEach(function(x){ if(Array.isArray(x)){ cierra(); h += "<p>" + x[0] + "</p>"; } else b.push(x); }); cierra(); return h; }
 var S = function(a, b){ return R`\left\{\begin{aligned}${a}\\${b}\end{aligned}\right.`; };
 var sis = function(a, b){ return [D(S(a, b)), pasos([].slice.call(arguments, 2))]; };
+REL.fichas["ampliacion/2"] = "Simplificar fracciones algebraicas";
 REL.pon({bloques:[
 {t:"Polinomios", e:[
  {n:23, en:"Reduce:", th:"polinomios/3", c:2, a:[
@@ -40,12 +41,12 @@ REL.pon({bloques:[
  {n:34, en:"Descompón en factores:", th:"polinomios/4", p:"Primero, factor común. Después miro si queda una identidad notable.", a:[
   P("x^2 - 6x + 9", R`x^2 - 2 \cdot x \cdot 3 + 3^2`, "(x - 3)^2"), P("x^3 - 9x", "x(x^2 - 9)", "x(x + 3)(x - 3)"), P("3x^2 + 6x + 3", "3(x^2 + 2x + 1)", "3(x + 1)^2"),
   P("2x^3 - 12x^2 + 18x", "2x(x^2 - 6x + 9)", "2x(x - 3)^2"), P("x^4 - x^2", "x^2(x^2 - 1)", "x^2(x + 1)(x - 1)"), P("4x^2 + 4x + 1", R`(2x)^2 + 2 \cdot 2x \cdot 1 + 1^2`, "(2x + 1)^2")]},
- {n:35, en:"Saca factor común en el numerador y en el denominador y, después, simplifica:", th:"polinomios/4", a:[
+ {n:35, en:"Saca factor común en el numerador y en el denominador y, después, simplifica:", th:"ampliacion/2", a:[
   P(R`\dfrac{x}{x^2 + 2x}`, R`\dfrac{x}{x(x + 2)}`, R`\dfrac{1}{x + 2}`), P(R`\dfrac{2x^2 + 10x}{3x^3 + 15x^2}`, R`\dfrac{2x(x + 5)}{3x^2(x + 5)}`, R`\dfrac{2}{3x}`), P(R`\dfrac{2x^2 - 2x}{2x^3}`, R`\dfrac{2x(x - 1)}{2x^3}`, R`\dfrac{x - 1}{x^2}`)]},
  {n:9, en:"Calcula:", th:"polinomios/4", a:[
   P("(x - 3)^2", R`x^2 - 2 \cdot x \cdot 3 + 3^2`, "x^2 - 6x + 9"), P("(1 + 2x)^2", R`1^2 + 2 \cdot 1 \cdot 2x + (2x)^2`, "1 + 4x + 4x^2"), P(R`(x - 3) \cdot (x + 3)`, "x^2 - 3^2", "x^2 - 9")]},
  {n:10, en:"Saca factor común:", th:"polinomios/4", c:2, a:[P("3a^2 + 6a", "3a(a + 2)"), P("4x^3 + 6x^2 - 2x", "2x(2x^2 + 3x - 1)")]},
- {n:11, en:"Simplifica:", th:"polinomios/4", c:2, a:[P(R`\dfrac{3a}{3a^2 + 6a}`, R`\dfrac{3a}{3a(a + 2)}`, R`\dfrac{1}{a + 2}`), P(R`\dfrac{x^2 - 9}{x^2 - 6x + 9}`, R`\dfrac{(x + 3)(x - 3)}{(x - 3)^2}`, R`\dfrac{x + 3}{x - 3}`)]}]},
+ {n:11, en:"Simplifica:", th:"ampliacion/2", c:2, a:[P(R`\dfrac{3a}{3a^2 + 6a}`, R`\dfrac{3a}{3a(a + 2)}`, R`\dfrac{1}{a + 2}`), P(R`\dfrac{x^2 - 9}{x^2 - 6x + 9}`, R`\dfrac{(x + 3)(x - 3)}{(x - 3)^2}`, R`\dfrac{x + 3}{x - 3}`)]}]},
 {t:"Ecuaciones de primer grado", e:[
  {n:6, en:"Elimina denominadores y resuelve:", th:"ecuaciones/2", a:[
   Q(R`1 - \dfrac{x + 1}{3} = 2x - \dfrac{1}{3}`, ["Multiplico todo por 3:"], "3 - (x + 1) &= 6x - 1", "3 - x - 1 &= 6x - 1", "-x - 6x &= -1 - 3 + 1", "-7x &= -3", R`x &= \dfrac{3}{7}`),
