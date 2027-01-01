@@ -1,6 +1,6 @@
 /* Preguntas de la batería para el control, en el mismo orden que TEMA.control (clase.js). Ver assets/v2/bateria-tema.js */
 (function(){
-TEMA.secciones = [3,3,2,3,4,3,2];
+TEMA.secciones = [3,3,2,3,4,5];
 function E(e){ return {chica:1, x:[-4,4,1], y:[-4,4,1], e:e}; }
 TEMA.preguntas = [
  ["¿Cuál es una función?", ["A cada país, su capital","A cada número positivo, sus dos raíces cuadradas","Las dos"], 0, "En una función, a cada valor le corresponde uno solo."],
@@ -21,6 +21,6 @@ TEMA.preguntas = [
  ["Un técnico cobra 20 € por la visita y 15 € por hora. Ha cobrado 65 €. ¿Cuántas horas ha estado?", 3, "horas", "Resuelve $15x + 20 = 65$."],
  ["Un depósito de 100 litros pierde 5 litros por hora. ¿Cuántas horas pasan hasta que quedan 30 litros?", 14, "horas", "La fórmula es $y = -5x + 100$, y la $y$ vale 30."],
  ["Gimnasio $A$: 10 € por clase. Gimnasio $B$: 30 € fijos y 5 € por clase. ¿Con cuántas clases cuestan lo mismo?", 6, "clases", "Iguala: $10x = 5x + 30$."],
- ["¿Cuál es una parábola que se abre hacia abajo?", ["$y = -x + 6$","$y = 3x^2$","$y = 1 - x^2$"], 2, "Tiene que aparecer $x^2$ con signo negativo."],
- ["¿Cuál es la gráfica de $y = x^2 - 2$?", [E([["f",function(x){return x*x+2;},-1.5,1.5,{}]]),E([["f",function(x){return -x*x-2;},-1.5,1.5,{}]]),E([["f",function(x){return x*x-2;},-2.5,2.5,{}]])], 2, "¿Hacia dónde se abre? ¿Cuánto vale $y$ si $x = 0$?"]];
+ ["Un taxi cobra 3 € por subir y 1 € por kilómetro. ¿Cuál es la gráfica del precio?", [{chica:1,x:[0,6,1],y:[0,9,1],e:[["l",[[0,0],[3,9]],{}]]},{chica:1,x:[0,6,1],y:[0,9,1],e:[["l",[[0,3],[6,9]],{}]]},{chica:1,x:[0,6,1],y:[0,9,1],e:[["l",[[0,1],[2.67,9]],{}]]}], 1, "¿Cuánto se paga con 0 kilómetros? ¿Y cuánto sube cada kilómetro?"],
+ ["Ana sale en bici del km 0 a 20 km/h. A la vez, Leo sale del km 30 por la misma carretera y en el mismo sentido, a 10 km/h. ¿Cuántas horas tarda Ana en alcanzarlo?", 3, "horas", "Iguala: $20x = 10x + 30$."]];
 })();
