@@ -6,7 +6,7 @@ K.tema("1.º ESO", "1eso.html", "Potencias y raíces", "Qué es una potencia, c�
  f:[
  ["Base y exponente", "<p>Una potencia es una <b>multiplicación de factores iguales</b>.</p>$$2^5 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$$<ul><li><b>Base</b>, 2: el número que se repite.</li><li><b>Exponente</b>, 5: las veces que se repite.</li></ul><p class='tc-ojo'>$2^5$ no es $2 \\cdot 5$. Una vale 32 y la otra 10.</p>", K.g("\\Large 2^5 = 32||\\text{«dos elevado a cinco»}")],
  ["Cuadrados y cubos", "<p>$5^2$ se lee «cinco al <b>cuadrado</b>»: es el área de un cuadrado de lado 5.</p><p>$5^3$ se lee «cinco al <b>cubo</b>»: es el volumen de un cubo de lado 5.</p><p>Los cuadrados que hay que saberse:</p>" + TABLA([["$n$",1,2,3,4,5,6],["$n^2$",1,4,9,16,25,36]]) + TABLA([["$n$",7,8,9,10,11,12],["$n^2$",49,64,81,100,121,144]]), K.cuadrado(5)],
- ["Potencias de 10", "<p>Un <b>1</b> seguido de tantos <b>ceros</b> como diga el exponente.</p>$$10^3 = 1\\,000$$$$10^6 = 1\\,000\\,000$$<p>Sirven para escribir corto los números grandes:</p>$$45\\,000 = 45 \\cdot 10^3$$$$352 = 3 \\cdot 10^2 + 5 \\cdot 10 + 2$$<p>Y dos casos especiales, con cualquier base menos el 0:</p>$$7^1 = 7$$$$7^0 = 1$$"],
+ ["Potencias de 10", "<p>Un <b>1</b> seguido de tantos <b>ceros</b> como diga el exponente.</p>$$10^3 = 1000$$$$10^6 = 1\\,000\\,000$$<p>Sirven para escribir corto los números grandes:</p>$$45\\,000 = 45 \\cdot 10^3$$$$352 = 3 \\cdot 10^2 + 5 \\cdot 10 + 2$$<p>Y dos casos especiales, con cualquier base menos el 0:</p>$$7^1 = 7$$$$7^0 = 1$$"],
  ["Notación científica", "<p>Un número <b>entre 1 y 10</b>, sin llegar a 10, por una potencia de 10.</p>$$45\\,000 = 4,5 \\cdot 10^4$$<ol><li>Pongo la coma detrás de la <b>primera cifra</b>.</li><li>Cuento las cifras que quedan detrás: es el <b>exponente</b>.</li></ol><p>Al revés, muevo la coma a la derecha:</p>$$3,2 \\cdot 10^6 = 3\\,200\\,000$$<p>La calculadora la usa sola cuando el número no cabe en la pantalla.</p><p class='tc-ojo'>$45 \\cdot 10^3$ vale lo mismo, pero no es notación científica: 45 es mayor que 10.</p>"]],
  e:[
  ["Calcular potencias", ...I("Escribe como producto y calcula:", [["$3^4$","$3^4 = 3 \\cdot 3 \\cdot 3 \\cdot 3 = 81$"],["$10^4$","$10^4 = 10\\,000$"],["$6^3$","$6^3 = 6 \\cdot 6 \\cdot 6 = 216$"]])],
@@ -20,7 +20,7 @@ K.tema("1.º ESO", "1eso.html", "Potencias y raíces", "Qué es una potencia, c�
  I("Calcula:", [["$2^4$","$2^4 = 2 \\cdot 2 \\cdot 2 \\cdot 2 = 16$"],["$5^3$","$5^3 = 5 \\cdot 5 \\cdot 5 = 125$"],["$9^2$","$9^2 = 9 \\cdot 9 = 81$"]]),
  I("Escribe como una potencia:", [["$8 \\cdot 8 \\cdot 8$","$8^3$"],["$3 \\cdot 3 \\cdot 3 \\cdot 3 \\cdot 3$","$3^5$"]]),
  I("Calcula:", [["$10^5$","$10^5 = 100\\,000$"],["$1^{20}$","$1^{20} = 1$"],["$15^0$","$15^0 = 1$"]]),
- I("Escribe con una potencia de 10:", [["$7\\,000$","$7 \\cdot 10^3$"],["$3\\,200\\,000$","$32 \\cdot 10^5$"]]),
+ I("Escribe con una potencia de 10:", [["$7000$","$7 \\cdot 10^3$"],["$3\\,200\\,000$","$32 \\cdot 10^5$"]]),
  ["Escribe 5083 como suma, con potencias de 10. ¿Qué número es $2 \\cdot 10^4 + 6 \\cdot 10^2 + 1$?", ["No hay centenas.$$5083 = 5 \\cdot 10^3 + 8 \\cdot 10 + 3$$","$$20\\,000 + 600 + 1 = 20\\,601$$"]],
  I("¿Cuál es mayor?", [["$2^5$ o $5^2$","$2^5 = 32$ y $5^2 = 25$: es mayor $2^5$."],["$3^4$ o $4^3$","$3^4 = 81$ y $4^3 = 64$: es mayor $3^4$."]]),
  ["Un cuadrado mide 12 cm de lado. ¿Cuál es su área?", ["$$12^2 = 144 \\text{ cm}^2$$"]],

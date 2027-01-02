@@ -17,7 +17,7 @@ m: [
  ["Calcula $\\sqrt{\\dfrac{25}{9}}$", "$\\dfrac{5}{3}$"]],
 m: [
  ["Dos polígonos semejantes tienen 9 cm² y 36 cm² de área. ¿Cuál es la razón de semejanza?", ["$k = \\dfrac{36}{9} = 4$"], 1, ["$k^2 = \\dfrac{36}{9} = 4$", "$k = 2$"], "La razón de las áreas es $k^2$."],
- ["A escala 1 : 100, una habitación ocupa 20 cm² en el plano. ¿Qué área tiene de verdad?", ["$20 \\cdot 100 = 2\\,000 \\text{ cm}^2$"], 1, ["$20 \\cdot 100^2 = 200\\,000 \\text{ cm}^2$", "Son 20 m²."], "El área se multiplica por el cuadrado de la razón."]]},
+ ["A escala 1 : 100, una habitación ocupa 20 cm² en el plano. ¿Qué área tiene de verdad?", ["$20 \\cdot 100 = 2000 \\text{ cm}^2$"], 1, ["$20 \\cdot 100^2 = 200\\,000 \\text{ cm}^2$", "Son 20 m²."], "El área se multiplica por el cuadrado de la razón."]]},
 /* 3. Pitágoras y áreas de polígonos */
 {e: [
  ["Halla la hipotenusa si los catetos miden 9 y 12.", "15"],

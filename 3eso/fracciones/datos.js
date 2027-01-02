@@ -14,7 +14,7 @@ K.tema("3.º ESO", "3eso.html", "MCD, mcm y fracciones", "Repaso rápido de la d
  c:[
  ["Calcula el MCD y el mcm de 132 y 220.", K.ambos(132,220)], ["Calcula el MCD y el mcm de 54, 72 y 108.", K.ambos(54,72,108)],
  ["Simplifica $\\dfrac{168}{252}$ usando el MCD.", [...K.mcd(168,252), "Divido arriba y abajo entre 84.$$\\dfrac{168}{252} = \\dfrac{2}{3}$$"]],
- ["El producto de dos números es 1 944 y su mcm es 108. ¿Cuál es su MCD?", ["$$\\text{MCD} \\cdot \\text{mcm} = a \\cdot b$$","$$\\text{MCD} = 1944 : 108 = 18$$"]],
+ ["El producto de dos números es 1944 y su mcm es 108. ¿Cuál es su MCD?", ["$$\\text{MCD} \\cdot \\text{mcm} = a \\cdot b$$","$$\\text{MCD} = 1944 : 108 = 18$$"]],
  ["Se tienen 2,4 m de cinta roja y 1,8 m de cinta azul. Se cortan en trozos iguales, lo más largos posible, sin que sobre nada. ¿Cuántos trozos salen?", ["240 cm y 180 cm. Partes iguales: <b>MCD</b>.", ...K.mcd(240,180), "$$240 : 60 = 4 \\qquad 180 : 60 = 3$$Salen <b>7 trozos</b> de 60 cm."]],
  ["Un satélite da una vuelta a la Tierra en 90 minutos y otro en 2 horas. ¿Cada cuántas horas vuelven a coincidir?", ["2 horas son 120 minutos. Coincidir: <b>mcm</b>.", ...K.mcm(90,120), "360 minutos son <b>6 horas</b>."]],
  ["En una biblioteca hay menos de 500 libros. Si se agrupan de 8 en 8, de 12 en 12 o de 18 en 18, siempre sobran 5. ¿Cuál es el mayor número de libros que puede haber?", ["Sin los 5, es múltiplo de los tres.", ...K.mcm(8,12,18), "El mayor múltiplo de 72 que no se pasa:$$72 \\cdot 6 = 432$$$$432 + 5 = 437 \\text{ libros}$$", "Puede haber <b>437 libros</b>, como mucho."]],

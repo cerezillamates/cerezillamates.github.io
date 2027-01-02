@@ -20,7 +20,7 @@ m: [
  ["Un pasillo de 5 m mide 2 cm en un plano. ¿Cuál es la escala?", ["$5 : 2 = 2,5$", "Escala 1 : 2,5"], 1, ["$500 : 2 = 250$", "Escala 1 : 250"], "Las dos medidas, en la misma unidad: 5 m son 500 cm."]]},
 /* 3. Repartos proporcionales */
 {e: [
- ["Suma 2, 3 y 5, y divide 15 000 entre el resultado.", "$15\\,000 : 10 = 1\\,500$"],
+ ["Suma 2, 3 y 5, y divide 15 000 entre el resultado.", "$15\\,000 : 10 = 1500$"],
  ["Escribe $\\dfrac{1}{2}$, $\\dfrac{1}{3}$ y $\\dfrac{1}{4}$ con el mismo denominador.", "$\\dfrac{6}{12}$, $\\dfrac{4}{12}$ y $\\dfrac{3}{12}$"],
  ["3 kg cuestan 12 €. ¿Cuánto cuestan 7 kg?", "$12 : 3 \\cdot 7 = 28$ €"],
  ["¿Cuánto son $\\dfrac{3}{5}$ de 200?", "$200 : 5 \\cdot 3 = 120$"]],
@@ -49,11 +49,11 @@ m: [
 {e: [
  ["Escribe el 1,5 % en decimal.", "$0,015$"],
  ["¿Qué parte del año son 3 meses?", "$\\dfrac{3}{12} = \\dfrac{1}{4}$"],
- ["¿Cuánto es el 2 % de 9 000 €?", "$0,02 \\cdot 9\\,000 = 180$ €"],
+ ["¿Cuánto es el 2 % de 9000 €?", "$0,02 \\cdot 9000 = 180$ €"],
  ["Despeja $t$ en $I = c \\cdot r \\cdot t$", "$t = \\dfrac{I}{c \\cdot r}$"]],
 m: [
- ["¿Qué interés dan 6 000 € al 3 % durante 8 meses?", ["$I = 6\\,000 \\cdot 0,03 \\cdot 8 = 1\\,440$"], 1, ["$I = \\dfrac{6\\,000 \\cdot 0,03 \\cdot 8}{12} = 120 \\text{ €}$"], "El rédito es de cada año: con meses, se divide entre 12."],
- ["¿Cuánto tiempo hay que dejar 2 000 € al 4 % para ganar 240 €?", ["$t = \\dfrac{240}{2\\,000 \\cdot 4} = 0,03$"], 1, ["$t = \\dfrac{240}{2\\,000 \\cdot 0,04} = 3 \\text{ años}$"], "El rédito se escribe en decimal."]]},
+ ["¿Qué interés dan 6000 € al 3 % durante 8 meses?", ["$I = 6000 \\cdot 0,03 \\cdot 8 = 1440$"], 1, ["$I = \\dfrac{6000 \\cdot 0,03 \\cdot 8}{12} = 120 \\text{ €}$"], "El rédito es de cada año: con meses, se divide entre 12."],
+ ["¿Cuánto tiempo hay que dejar 2000 € al 4 % para ganar 240 €?", ["$t = \\dfrac{240}{2000 \\cdot 4} = 0,03$"], 1, ["$t = \\dfrac{240}{2000 \\cdot 0,04} = 3 \\text{ años}$"], "El rédito se escribe en decimal."]]},
 /* 7. Grifos y mezclas */
 {e: [
  ["Calcula $\\dfrac{1}{3} + \\dfrac{1}{6}$", "$\\dfrac{3}{6} = \\dfrac{1}{2}$"],

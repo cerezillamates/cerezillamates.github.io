@@ -52,20 +52,20 @@ K.tema("3.º ESO", "3eso.html", "Sucesiones", "Listas de números que siguen una
  ["Un taxi cobra 3 € al subir y 2 € por cada kilómetro. Escribe lo que cuesta un viaje de 1, 2, 3 y 4 km y la fórmula para $n$ km.", ["$$5, 7, 9, 11$$","Es aritmética, con $d = 2$.$$a_n = 2n + 3$$"]]]},
 {t:"Suma de una progresión aritmética", d:"Sumar muchos términos sin escribirlos todos.",
  f:[
- ["La idea de Gauss", "<p>Para sumar $1 + 2 + 3 + \\ldots + 100$, junto el primero con el último, el segundo con el penúltimo…</p>$$1 + 100 = 101$$$$2 + 99 = 101$$$$3 + 98 = 101$$<p>Todas las parejas suman lo mismo, y hay 50 parejas:</p>$$50 \\cdot 101 = 5\\,050$$", K.puntos([[1,2,3,4,5]])],
+ ["La idea de Gauss", "<p>Para sumar $1 + 2 + 3 + \\ldots + 100$, junto el primero con el último, el segundo con el penúltimo…</p>$$1 + 100 = 101$$$$2 + 99 = 101$$$$3 + 98 = 101$$<p>Todas las parejas suman lo mismo, y hay 50 parejas:</p>$$50 \\cdot 101 = 5050$$", K.puntos([[1,2,3,4,5]])],
  ["La fórmula", "$$S_n = \\dfrac{(a_1 + a_n) \\cdot n}{2}$$<p>Necesito tres datos: el <b>primero</b>, el <b>último</b> y <b>cuántos</b> hay.</p><p>Los 10 primeros de 5, 8, 11…:</p>$$a_{10} = 5 + 9 \\cdot 3 = 32$$$$S_{10} = \\dfrac{(5 + 32) \\cdot 10}{2} = 185$$<p class='tc-ojo'>Si no conozco el último, lo calculo antes con el término general.</p>"]],
  e:[
  ["Sumar los primeros términos", "Suma los 20 primeros términos de $3, 7, 11, 15\\ldots$", ["$$d = 7 - 3 = 4$$", ...sa(3,4,20)]],
- ["Sumar entre dos números", "Suma todos los múltiplos de 6 que hay entre 1 y 200.", ["Son 6, 12, 18… hasta 198. Es aritmética, con $d = 6$.","¿Cuántos hay?$$6n = 198$$$$n = 33$$","$$S_{33} = \\dfrac{(6 + 198) \\cdot 33}{2} = 3\\,366$$"]],
+ ["Sumar entre dos números", "Suma todos los múltiplos de 6 que hay entre 1 y 200.", ["Son 6, 12, 18… hasta 198. Es aritmética, con $d = 6$.","¿Cuántos hay?$$6n = 198$$$$n = 33$$","$$S_{33} = \\dfrac{(6 + 198) \\cdot 33}{2} = 3366$$"]],
  ["Problema", "Un teatro tiene 18 filas. En la primera hay 16 butacas y en cada fila hay 2 más que en la anterior. ¿Cuántas butacas hay en total?", ["Es aritmética: $a_1 = 16$ y $d = 2$.", ...sa(16,2,18), "Hay <b>594 butacas</b>."]],
- ["Por parejas", "Suma los números del 1 al 50 haciendo parejas, como Gauss.", ["Junto el primero con el último, el segundo con el penúltimo…$$1 + 50 = 51$$$$2 + 49 = 51$$","Con 50 números salen 25 parejas.$$25 \\cdot 51 = 1\\,275$$"]]],
+ ["Por parejas", "Suma los números del 1 al 50 haciendo parejas, como Gauss.", ["Junto el primero con el último, el segundo con el penúltimo…$$1 + 50 = 51$$$$2 + 49 = 51$$","Con 50 números salen 25 parejas.$$25 \\cdot 51 = 1275$$"]]],
  o:[[4],[1,2,3]],
  c:[
- ["Suma los números del 1 al 60.", ["$$S_{60} = \\dfrac{(1 + 60) \\cdot 60}{2} = 1\\,830$$"]],
+ ["Suma los números del 1 al 60.", ["$$S_{60} = \\dfrac{(1 + 60) \\cdot 60}{2} = 1830$$"]],
  ["Suma los 15 primeros términos de $4, 9, 14\\ldots$", ["$$d = 5$$", ...sa(4,5,15)]],
  ["Suma los 12 primeros términos de $30, 26, 22\\ldots$", ["$$d = 26 - 30 = -4$$", ...sa(30,-4,12)]],
  ["Suma los 25 primeros números impares.", ["Son 1, 3, 5… con $d = 2$.", ...sa(1,2,25), "Sale $25^2$: la suma de los $n$ primeros impares es siempre $n^2$."]],
- ["Suma los múltiplos de 5 que hay entre 1 y 101.", ["5, 10… hasta 100.$$5n = 100$$$$n = 20$$","$$S_{20} = \\dfrac{(5 + 100) \\cdot 20}{2} = 1\\,050$$"]],
+ ["Suma los múltiplos de 5 que hay entre 1 y 101.", ["5, 10… hasta 100.$$5n = 100$$$$n = 20$$","$$S_{20} = \\dfrac{(5 + 100) \\cdot 20}{2} = 1050$$"]],
  ["Ahorro 5 € la primera semana, 7 € la segunda, 9 € la tercera… ¿Cuánto he ahorrado en 10 semanas?", ["$$a_1 = 5 \\qquad d = 2$$", ...sa(5,2,10), "He ahorrado <b>140 €</b>."]],
  ["Se apilan troncos: 20 en la fila de abajo, 19 en la siguiente… y 6 en la de arriba. ¿Cuántos troncos hay?", ["Filas: de 20 a 6 hay $20 - 6 + 1 = 15$.","$$S_{15} = \\dfrac{(20 + 6) \\cdot 15}{2} = 195 \\text{ troncos}$$", "Hay <b>195 troncos</b>."]],
  ["Una progresión aritmética tiene $a_1 = 4$ y $S_{10} = 265$. ¿Cuánto vale $a_{10}$?", ["$$\\dfrac{(4 + a_{10}) \\cdot 10}{2} = 265$$","$$(4 + a_{10}) \\cdot 5 = 265$$$$4 + a_{10} = 53$$$$a_{10} = 49$$"]]]},
@@ -74,18 +74,18 @@ K.tema("3.º ESO", "3eso.html", "Sucesiones", "Listas de números que siguen una
  ["Qué es", "<p>Cada término se obtiene <b>multiplicando</b> el anterior por un número fijo, la <b>razón</b> $r$.</p>$$3, 6, 12, 24, 48\\ldots$$$$r = 6 : 3 = 2$$<p>La razón es un término <b>entre</b> el anterior. Puede ser una fracción:</p>$$80, 40, 20, 10\\ldots$$$$r = 40 : 80 = \\dfrac{1}{2}$$<p class='tc-ojo'>Aritmética: suma. Geométrica: multiplica.</p>", {x:[0,6,1],y:[0,50,10],xl:"Lugar que ocupa, n",yl:"Término",e:[["p",1,3,"3",{d:"no"}],["p",2,6,"6",{d:"no"}],["p",3,12,"12",{d:"no"}],["p",4,24,"24",{d:"no"}],["p",5,48,"48",{d:"no"}]]}],
  ["El término general", "$$a_n = a_1 \\cdot r^{n-1}$$<p>Con 3, 6, 12…:</p>$$a_n = 3 \\cdot 2^{n-1}$$$$a_8 = 3 \\cdot 2^7 = 3 \\cdot 128 = 384$$<p>Si conozco <b>otro</b> término $a_k$ en lugar del primero:</p>$$a_n = a_k \\cdot r^{n-k}$$<p class='tc-ojo'>Primero la potencia y después la multiplicación: $3 \\cdot 2^7$ no es $6^7$.</p>"]],
  e:[
- ["Término general", "En la progresión $5, 15, 45\\ldots$ encuentra el término general y calcula $a_6$.", ["Razón.$$r = 15 : 5 = 3$$", "Término general." + gn(5,3), "$$a_6 = 5 \\cdot 3^5 = 5 \\cdot 243 = 1\\,215$$"]],
+ ["Término general", "En la progresión $5, 15, 45\\ldots$ encuentra el término general y calcula $a_6$.", ["Razón.$$r = 15 : 5 = 3$$", "Término general." + gn(5,3), "$$a_6 = 5 \\cdot 3^5 = 5 \\cdot 243 = 1215$$"]],
  ["Conociendo dos términos", "En una progresión geométrica de términos positivos, $a_2 = 12$ y $a_4 = 48$. Halla $r$ y $a_1$.", ["Del 2.º al 4.º multiplico dos veces por $r$.$$48 = 12 \\cdot r^2$$$$r^2 = 4$$$$r = 2$$","$$a_1 = 12 : 2 = 6$$La progresión es 6, 12, 24, 48…"]],
- ["Problema: la población", "Un cultivo tiene 200 bacterias y se duplica cada hora. ¿Cuántas hay al cabo de 5 horas? ¿Cuándo habrá 25 600?", ["Empiezo con 200. Pasadas $n$ horas he multiplicado $n$ veces por 2.$$200 \\cdot 2^n$$","Con 5 horas:$$200 \\cdot 2^5 = 200 \\cdot 32 = 6\\,400$$","Para 25 600:$$200 \\cdot 2^n = 25\\,600$$$$2^n = 128 = 2^7$$Habrá 25 600 al cabo de <b>7 horas</b>."]],
+ ["Problema: la población", "Un cultivo tiene 200 bacterias y se duplica cada hora. ¿Cuántas hay al cabo de 5 horas? ¿Cuándo habrá 25 600?", ["Empiezo con 200. Pasadas $n$ horas he multiplicado $n$ veces por 2.$$200 \\cdot 2^n$$","Con 5 horas:$$200 \\cdot 2^5 = 200 \\cdot 32 = 6400$$","Para 25 600:$$200 \\cdot 2^n = 25\\,600$$$$2^n = 128 = 2^7$$Habrá 25 600 al cabo de <b>7 horas</b>."]],
  ["¿Aritmética o geométrica?", ...I("Clasifica y da la diferencia o la razón:", [["$2, 6, 10, 14\\ldots$","Suma 4: <b>aritmética</b>, $d = 4$."],["$2, 6, 18, 54\\ldots$","Multiplica por 3: <b>geométrica</b>, $r = 3$."],["$2, 6, 12, 20\\ldots$","Ni suma ni multiplica por lo mismo: <b>ninguna de las dos</b>."]])]],
  o:[[4],[1,2,3]],
  c:[
  I("Di si es geométrica y da la razón:", [["$7, 14, 28, 56\\ldots$","<b>Sí</b>, $r = 2$."],["$5, 10, 15, 20\\ldots$","<b>No</b>: es aritmética."],["$1, -3, 9, -27\\ldots$","<b>Sí</b>, $r = -3$."]]),
- ["Escribe el término general de $4, 20, 100\\ldots$ y calcula $a_5$.", ["$$r = 20 : 4 = 5$$" + gn(4,5), "$$a_5 = 4 \\cdot 5^4 = 4 \\cdot 625 = 2\\,500$$"]],
+ ["Escribe el término general de $4, 20, 100\\ldots$ y calcula $a_5$.", ["$$r = 20 : 4 = 5$$" + gn(4,5), "$$a_5 = 4 \\cdot 5^4 = 4 \\cdot 625 = 2500$$"]],
  ["Escribe los cinco primeros términos si $a_1 = 81$ y $r = \\dfrac{1}{3}$.", ["$$81, 27, 9, 3, 1$$"]],
  ["En una progresión geométrica, $a_1 = 6$ y $a_4 = 162$. ¿Cuál es la razón?", ["$$162 = 6 \\cdot r^3$$$$r^3 = 27$$$$r = 3$$"]],
  ["En la progresión $3, 6, 12\\ldots$ ¿qué lugar ocupa el 768?", ["$$3 \\cdot 2^{n-1} = 768$$$$2^{n-1} = 256 = 2^8$$","$$n - 1 = 8$$$$n = 9$$Ocupa el lugar <b>9</b>."]],
- ["Un vídeo tiene hoy 50 visitas y cada día se triplican. ¿Cuántas visitas tendrá dentro de 4 días?", ["$$50 \\cdot 3^4 = 50 \\cdot 81 = 4\\,050 \\text{ visitas}$$", "Dentro de 4 días tendrá <b>4 050 visitas</b>."]],
+ ["Un vídeo tiene hoy 50 visitas y cada día se triplican. ¿Cuántas visitas tendrá dentro de 4 días?", ["$$50 \\cdot 3^4 = 50 \\cdot 81 = 4050 \\text{ visitas}$$", "Dentro de 4 días tendrá <b>4050 visitas</b>."]],
  ["Un coche cuesta 20 000 € y cada año vale el 80 % del anterior. ¿Cuánto vale dentro de 3 años?", ["Razón:$$80 \\% = 0,8$$","$$20\\,000 \\cdot 0,8^3 = 20\\,000 \\cdot 0,512 = 10\\,240 \\text{ €}$$", "Dentro de 3 años vale <b>10 240 €</b>."]],
  ["Un papel tiene 0,1 mm de grosor. Cada vez que lo doblo por la mitad, el grosor se duplica. ¿Cuánto mediría después de doblarlo 10 veces?", ["Empiezo con 0,1 y multiplico 10 veces por 2.$$0,1 \\cdot 2^{10} = 0,1 \\cdot 1024 = 102,4 \\text{ mm}$$","Mediría <b>102,4 mm</b>, más de 10 cm."]]]}
 ]);

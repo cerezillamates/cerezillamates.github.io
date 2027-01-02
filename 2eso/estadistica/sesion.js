@@ -44,7 +44,7 @@ m: [
  ["¿Entre qué números enteros está $\\sqrt{5}$?", "Entre 2 y 3"]],
 m: [
  ["Los datos 1, 3 y 5 tienen media 3. Halla la varianza.", ["$\\sigma^2 = \\dfrac{(1 + 3 + 5)^2}{3} - 3^2$", "$\\sigma^2 = 27 - 9 = 18$"], 1, ["$\\sigma^2 = \\dfrac{1^2 + 3^2 + 5^2}{3} - 3^2$", "$\\sigma^2 = \\dfrac{35}{3} - 9 \\approx 2,67$"], "Cada dato se eleva al cuadrado antes de sumar."],
- ["Cinco sueldos: 1 000, 1 100, 1 200, 1 200 y 9 000 €. ¿Qué medida los representa mejor?", ["La media, que es 2 700 €."], 1, ["La mediana, que es 1 200 €."], "Hay un dato atípico, 9 000, que mueve mucho la media."]]},
+ ["Cinco sueldos: 1000, 1100, 1200, 1200 y 9000 €. ¿Qué medida los representa mejor?", ["La media, que es 2700 €."], 1, ["La mediana, que es 1200 €."], "Hay un dato atípico, 9000, que mueve mucho la media."]]},
 /* 6. Con la calculadora y la hoja de cálculo */
 {e: [
  ["Halla la media de 5, 7 y 9.", "7"],

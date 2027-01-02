@@ -44,10 +44,10 @@ K.tema("2.º ESO", "2eso.html", "Números enteros", "", [
  ["Hacia atrás", "Pienso un número, le resto 7, lo multiplico por $-3$ y obtengo 36. ¿Qué número he pensado?", ["Deshago la multiplicación.$$36 : (-3) = -12$$","Deshago la resta.$$-12 + 7 = -5$$","Compruebo.$$(-5 - 7) \\cdot (-3) = (-12) \\cdot (-3) = 36$$He pensado el <b>−5</b>."]]],
  o:[[1,2],[3]],
  c:[
- ["La temperatura baja 6 grados por cada kilómetro que se asciende. Si al pie de una montaña hay 14 °C, ¿qué temperatura hay 4 km más arriba?", ["$$14 - 4 \\cdot 6 = 14 - 24 = -10$Hay <b>−10 °C</b>."]],
+ ["La temperatura baja 6 grados por cada kilómetro que se asciende. Si al pie de una montaña hay 14 °C, ¿qué temperatura hay 4 km más arriba?", ["$$14 - 4 \\cdot 6 = 14 - 24 = -10$$Hay <b>−10 °C</b>."]],
  ["Un depósito tiene 200 litros. Pierde 15 litros cada hora y a la vez entran 6. ¿Cuántos litros tiene a las 8 horas?", ["Cada hora cambia:$$6 - 15 = -9$$","$$200 + 8 \\cdot (-9) = 200 - 72 = 128$$Tiene <b>128 litros</b>."]],
  ["Un examen tipo test tiene 20 preguntas: cada acierto suma 3 puntos, cada fallo resta 1 y en blanco no cuenta. Eva acierta 13, falla 5 y deja 2. ¿Cuántos puntos saca?", ["$$13 \\cdot 3 + 5 \\cdot (-1) + 2 \\cdot 0$$","$$39 - 5 = 34$$Saca <b>34 puntos</b>."]],
- ["La cuenta de una empresa tiene $-1\\,200$ €. Recibe tres pagos de 850 € y paga una factura de 970 €. ¿Cuánto queda?", ["$$-1200 + 3 \\cdot 850 - 970$$","$$-1200 + 2550 - 970 = 380$$Quedan <b>380 €</b>."]],
+ ["La cuenta de una empresa tiene $-1200$ €. Recibe tres pagos de 850 € y paga una factura de 970 €. ¿Cuánto queda?", ["$$-1200 + 3 \\cdot 850 - 970$$","$$-1200 + 2550 - 970 = 380$$Quedan <b>380 €</b>."]],
  ["Un termómetro ha bajado 6 grados por la noche y ha subido 11 por la mañana. Ahora marca 3 °C. ¿Cuánto marcaba al principio?", ["Voy hacia atrás.$$3 - 11 + 6 = -2$$Marcaba <b>−2 °C</b>."]],
  ["En una partida, Ana tiene $-15$ puntos y Luis tiene el triple de puntos que Ana. ¿Cuántos puntos los separan?", ["Luis:$$3 \\cdot (-15) = -45$$","$$-15 - (-45) = 30$$Los separan <b>30 puntos</b>, y gana Ana."]],
  ["La media de cuatro números es $-3$. Tres de ellos son 5, $-8$ y $-2$. ¿Cuál es el cuarto?", ["Los cuatro suman:$$4 \\cdot (-3) = -12$$","Los tres conocidos suman:$$5 - 8 - 2 = -5$$","$$-12 - (-5) = -7$$El cuarto es el <b>−7</b>."]],

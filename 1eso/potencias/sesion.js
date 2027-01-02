@@ -4,7 +4,7 @@ window.SESION = [
 {e: [
  ["Calcula $4 \\cdot 4 \\cdot 4$", "$64$"],
  ["Descompón 36 en factores primos", "$2^2 \\cdot 3^2$"],
- ["Calcula $2,5 \\cdot 1000$", "$2\\,500$"],
+ ["Calcula $2,5 \\cdot 1000$", "$2500$"],
  ["¿Cuál es el área de un cuadrado de 6 cm de lado?", "36 cm²"]],
 m: [
  ["Calcula $4^3$.", ["$4 \\cdot 3$", "$12$"], 1, ["$4 \\cdot 4 \\cdot 4$", "$64$"], "El exponente dice cuántas veces se repite el 4."],

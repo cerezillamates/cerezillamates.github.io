@@ -29,11 +29,11 @@ m: [
  ["Una pirámide de base cuadrada tiene 10 cm de lado y 12 cm de altura. Halla la apotema.", ["$a^2 = 12^2 + 10^2 = 244$", "$a \\approx 15,62$"], 1, ["$a^2 = 12^2 + 5^2 = 169$", "$a = 13 \\text{ cm}$"], "El cateto de la base es medio lado: 5 cm."]]},
 /* 4. Volúmenes */
 {e: [
- ["¿Cuántos litros caben en 1 m³?", "1 000 litros"],
+ ["¿Cuántos litros caben en 1 m³?", "1000 litros"],
  ["Calcula $5^3$", "$125$"],
  ["¿Qué área tiene un círculo de 10 cm de radio?", "$100\\pi \\approx 314,16$ cm²"],
  ["¿Cuántos cm² son 1 m²?", "10 000 cm²"]],
 m: [
  ["Halla el volumen de un cono de 3 cm de radio y 10 cm de altura.", ["$V = \\pi \\cdot 3^2 \\cdot 10 = 90\\pi$"], 1, ["$V = \\dfrac{\\pi \\cdot 3^2 \\cdot 10}{3}$", "$V = 30\\pi \\approx 94,25 \\text{ cm}^3$"], "$90\\pi$ es el cilindro. El cono es la tercera parte."],
- ["¿Cuántos centímetros cúbicos son 2 m³?", ["$2 \\cdot 100 = 200$"], 1, ["$2 \\cdot 1\\,000 \\cdot 1\\,000$", "2 000 000 cm³"], "De m³ a cm³ hay dos pasos de 1 000."]]}
+ ["¿Cuántos centímetros cúbicos son 2 m³?", ["$2 \\cdot 100 = 200$"], 1, ["$2 \\cdot 1000 \\cdot 1000$", "2 000 000 cm³"], "De m³ a cm³ hay dos pasos de 1000."]]}
 ];

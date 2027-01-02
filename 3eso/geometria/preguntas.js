@@ -2,7 +2,7 @@
 (function(){
 var B = K.bat, P = G.pi, f = (a, b) => `$${K.fr(a,b)}$`;
 B(1,"¿Cuánto mide cada ángulo interior de un pentágono regular?",["$$\\dfrac{180° \\cdot 3}{5} = 108°$$"],"Polígonos",108,"°","Resta 2 al número de lados, multiplica por 180 y reparte entre los lados.");
-B(1,"Los ángulos de un polígono convexo suman 1 260°. ¿Cuántos lados tiene?",["$$1260 : 180 = 7 = n - 2$$$$n = 9$$"],"Polígonos",9,"lados","Divide entre 180 y suma 2.");
+B(1,"Los ángulos de un polígono convexo suman 1260°. ¿Cuántos lados tiene?",["$$1260 : 180 = 7 = n - 2$$$$n = 9$$"],"Polígonos",9,"lados","Divide entre 180 y suma 2.");
 B(1,"Un ángulo inscrito mide 37°. ¿Cuánto mide el central que abarca el mismo arco?",["$$2 \\cdot 37° = 74°$$"],"Circunferencia",74,"°","El inscrito es la mitad del central.");
 B(1,"Los puntos que equidistan de los extremos de un segmento forman…",["La <b>mediatriz</b>."],"Lugares",["Su mediatriz","Su bisectriz","Una circunferencia"],"","Perpendicular por el punto medio.");
 B(1,"Una recta corta a dos rectas paralelas. Uno de los ángulos que forma mide 52°. ¿Cuánto mide el mayor de los ángulos que forma?",["Solo salen dos medidas, y suman 180°.$$180° - 52° = 128°$$"],"Paralelas",128,"°","Los ángulos son de 52° o su suplementario.");

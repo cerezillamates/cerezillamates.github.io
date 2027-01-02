@@ -3,7 +3,7 @@
 var B = K.bat, P = G.pi;
 B(1,"¿Cuál es el perímetro de un rectángulo de 13 cm por 6 cm?",["$$2 \\cdot 13 + 2 \\cdot 6 = 38 \\text{ cm}$$"],"Perímetro",38,"cm","Suma los cuatro lados.");
 B(1,"El perímetro de un cuadrado es 28 cm. ¿Cuál es su área?",["$$28 : 4 = 7 \\text{ cm}$$$$7 \\cdot 7 = 49 \\text{ cm}^2$$"],"Cuadrado",49,"cm²","Primero, el lado.");
-B(1,"¿Cuántos centímetros cuadrados son 2 m²?",["$$2 \\cdot 10\\,000 = 20\\,000 \\text{ cm}^2$$"],"Unidades",["20 000 cm²","200 cm²","2 000 cm²"],"","Un metro cuadrado es un cuadrado de 100 por 100 cm.");
+B(1,"¿Cuántos centímetros cuadrados son 2 m²?",["$$2 \\cdot 10\\,000 = 20\\,000 \\text{ cm}^2$$"],"Unidades",["20 000 cm²","200 cm²","2000 cm²"],"","Un metro cuadrado es un cuadrado de 100 por 100 cm.");
 B(1,"¿Cuántos metros cuadrados son 450 dm²?",["$$450 : 100 = 4,5 \\text{ m}^2$$"],"Unidades",4.5,"m²","En superficie va de 100 en 100.");
 B(1,"¿Cuántas hectáreas son 60 000 m²?",["$$60\\,000 : 10\\,000 = 6 \\text{ ha}$$"],"Unidades",6,"ha","Una hectárea son 10 000 m².");
 B(1,"Un pentágono regular tiene 35 cm de perímetro. ¿Cuánto mide el lado?",["$$35 : 5 = 7 \\text{ cm}$$"],"Perímetro",7,"cm","Tiene 5 lados iguales.");
