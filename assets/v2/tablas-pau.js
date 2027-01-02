@@ -73,7 +73,7 @@ function monta(){
   /* separadores: un tema en cada uno */
   $$(".m-seps", pau).forEach(n => n.remove());
   const nav = document.createElement("nav"); nav.className = "m-seps tp-seps"; nav.setAttribute("aria-label", "Tablas PAU de los demás temas");
-  nav.innerHTML = TEMAS.map(t => `<a href="../${t[0]}/${PAG}" style="--c:${t[2]}"${t === YO ? ' class="actual" aria-current="page"' : ""}><span>${t[1]}</span></a>`).join("");
+  nav.innerHTML = TEMAS.map(t => `<a href="../${t[0]}/${CIENCIAS && t[0] === "probabilidad" ? "selectividad.html" : PAG}" style="--c:${t[2]}"${t === YO ? ' class="actual" aria-current="page"' : ""}><span>${t[1]}</span></a>`).join("");
   pau.append(nav);
 
   /* delante, la tabla */
