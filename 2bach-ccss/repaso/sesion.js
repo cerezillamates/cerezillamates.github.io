@@ -25,7 +25,7 @@ m: [
 /* 4. Programación lineal */
 {e: [
  ["¿Cómo sabes qué lado de $2x + y \\le 8$ es el bueno?", "Con un punto: $(0, 0)$ lo cumple"],
- ["¿Dónde está el óptimo si la región es acotada?", "En un vértice o en todo un lado"],
+ ["¿Dónde se alcanza el óptimo si la región es acotada?", "En al menos uno de los vértices"],
  ["Escribe la restricción: cada A lleva 2 h, cada B, 5 h, y hay 40 h", "$2x + 5y \\le 40$"],
  ["El máximo se alcanza en dos vértices contiguos. ¿Cuántas soluciones hay?", "Infinitas: todo ese lado"]],
 m: [
@@ -40,7 +40,7 @@ m: [
  ["¿Cuánto valen $\\log 10$ y $\\ln 1$?", "$1$ y $0$"]],
 m: [
  ["Halla la asíntota vertical de $f(x) = \\dfrac{x^2 - 4}{x - 2}$.", ["$x - 2 = 0 \\iff x = 2$", "A.V.: $x = 2$"], 2, ["$\\lim\\limits_{x \\to 2} \\dfrac{(x - 2)(x + 2)}{x - 2} = 4$", "$\\nexists$ A.V.: es una discontinuidad evitable"], "No basta con que se anule el denominador. El límite tiene que ser infinito."],
- ["¿Es continua en $x = 1$ la función $f(x) = \\begin{cases} x^2 & \\text{si } x \\le 1 \\\\ 2x + 1 & \\text{si } x > 1 \\end{cases}$?", ["$f(1) = 1$", "Sí, porque $x^2$ y $2x + 1$ son polinómicas."], 2, ["$\\lim\\limits_{x \\to 1^-} f(x) = 1 \\qquad \\lim\\limits_{x \\to 1^+} f(x) = 3$", "No: tiene un salto finito."], "Eso vale dentro de cada trozo. En la frontera se comparan los laterales y $f(1)$."],
+ ["¿Es continua en $x = 1$ la función $f(x) = \\begin{cases} x^2 & \\text{si } x \\le 1 \\\\ 2x + 1 & \\text{si } x > 1 \\end{cases}$?", ["$f(1) = 1$", "Sí, porque $x^2$ y $2x + 1$ son polinómicas."], 2, ["$\\lim\\limits_{x \\to 1^-} f(x) = 1 \\qquad \\lim\\limits_{x \\to 1^+} f(x) = 3$", "No: discontinuidad de salto finito."], "Eso vale dentro de cada trozo. En la frontera se comparan los laterales y $f(1)$."],
  ["¿Tiene asíntota horizontal $f(x) = 3 + 2e^x$?", ["$\\lim\\limits_{x \\to +\\infty} (3 + 2e^x) = +\\infty$", "No tiene."], 2, ["$\\lim\\limits_{x \\to -\\infty} (3 + 2e^x) = 3$", "A.H.: $y = 3$ cuando $x \\to -\\infty$"], "En las exponenciales hay que mirar $+\\infty$ y $-\\infty$ por separado."]]},
 /* 6. Derivadas */
 {e: [
