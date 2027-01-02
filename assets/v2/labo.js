@@ -8,7 +8,8 @@ window.LABO = (function(){
 "use strict";
 var T = {}, sale = null;
 function el(et, cl, h){ var e = document.createElement(et); if(cl) e.className = cl; if(h !== undefined) e.innerHTML = tx(h); return e; }
-function tx(s){ return String(s).replace(/\$([^$]+)\$/g, function(_, t){ try { return katex.renderToString(t, {throwOnError: false, strict: false}); } catch(e){ return t; } }); }
+/* en 4.º y 1.º de Bach la condicionada se escribe P(A/B), como en su tema */
+function tx(s){ if(window.LAB && /^(4eso|1bach)/.test(window.LAB.id)) s = String(s).replace(/\\,\|\\,/g, "/"); return String(s).replace(/\$([^$]+)\$/g, function(_, t){ try { return katex.renderToString(t, {throwOnError: false, strict: false}); } catch(e){ return t; } }); }
 /* números para el texto y para las fórmulas: coma decimal y el menos largo */
 function N(v, d){ v = +v.toFixed(d === undefined ? 2 : d); if(v === 0) v = 0; return String(v).replace(".", ",").replace("-", "−"); }
 function K(v, d){ return N(v, d).replace(",", "{,}").replace("−", "-"); }
