@@ -212,6 +212,7 @@ kbd{font:600 .85em var(--f-texto);border:1px solid var(--cuadro-fuerte);border-b
 .tdat thead tr>*{border-bottom:1.5px solid #4b5364}
 .tdat tbody th{text-align:left}
 .tdat thead th:first-child:empty{border-color:transparent transparent #4b5364}
+@media(max-width:520px){ table.tdat{font-size:.88em} table.tdat :is(th,td){padding-left:.35em!important;padding-right:.35em!important} }
 @media (max-width:600px){.tdat{font-size:.86em}.tdat :is(th,td){padding:.2em .42em}}
 
 /* ---------- Figuras y laboratorios interactivos ---------- */
