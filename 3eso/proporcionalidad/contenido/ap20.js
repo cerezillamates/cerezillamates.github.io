@@ -87,7 +87,7 @@ TEMA.registrar({
       pasos:[R`Oro puro: $300 \cdot 0,750 = 225$ g y $200 \cdot 0,900 = 180$ g → $405$ g`, R`Ley: $405 : 500 = 0,81$`],
       res:"El lingote tiene una ley de <b>0,810</b> (un 81 % de oro)." },
     { nivel:"7. Grifos y mezclas", enun:"Dos grifos llenan un depósito en 6 y en 9 horas, y un desagüe lo vacía en 12 horas. Si se abren los tres a la vez, ¿cuánto tarda en llenarse? Da el resultado en horas y minutos.",
-      pasos:[R`En 1 hora: $\dfrac16 + \dfrac19 - \dfrac{1}{12} = \dfrac{6}{36} + \dfrac{4}{36} - \dfrac{3}{36} = \dfrac{7}{36}$`, R`Le doy la vuelta: $\dfrac{36}{7} \approx 5,14$ h`, R`$0,14$ h $\approx 0,14 \cdot 60 \approx 9$ min`],
+      pasos:[R`En 1 hora: $\dfrac16 + \dfrac19 - \dfrac{1}{12} = \dfrac{6}{36} + \dfrac{4}{36} - \dfrac{3}{36} = \dfrac{7}{36}$`, R`Le doy la vuelta: $\dfrac{36}{7} \approx 5,14$ h`, R`En horas enteras: $\dfrac{36}{7} = 5 + \dfrac17$, y $\dfrac17 \cdot 60 \approx 9$ min`],
       res:"El depósito tarda unas <b>5 h 9 min</b> en llenarse." }
   ],
 
