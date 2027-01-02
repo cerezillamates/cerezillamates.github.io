@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asíntotas · Análisis · 2.º Bach Ciencias</title>
+<meta name="description" content="Asíntotas para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Análisis: Asíntotas">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/analisis/asintotas.html">
+<meta property="og:title" content="Asíntotas · Análisis · 2.º Bach Ciencias">
+<meta property="og:description" content="Asíntotas para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-4" data-tema="Análisis" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-4">Análisis</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Asíntotas</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-4">Análisis</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Análisis, apartado 4</p>
+  <h1>Asíntotas</h1>
+  <p class="entrada">Verticales donde se anula el denominador. Horizontales u oblicuas, en el infinito.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Si el numerador también se anula, puede no haber asíntota vertical.</li><li>Con $e^x$, $+\infty$ y $-\infty$ dan resultados distintos.</li></ul>
+  <h3>Truco</h3><ul><li>Grado de arriba uno más que el de abajo: hay oblicua.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Verticales, horizontales y oblicuas</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Asíntota</th><th>Cómo se busca</th><th>Ecuación</th></tr></thead><tbody><tr><td>Vertical</td><td>Denominador 0, o borde del dominio: $\lim\limits_{x\to a}f(x)=\infty$</td><td>$x=a$</td></tr><tr><td>Horizontal</td><td>$\lim\limits_{x\to\infty}f(x)=L$</td><td>$y=L$</td></tr><tr><td>Oblicua</td><td>$m=\lim\limits_{x\to\infty}\dfrac{f(x)}x$, $\;n=\lim\limits_{x\to\infty}\left(f(x)-mx\right)$</td><td>$y=mx+n$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Con $e^x$ o $\ln(x)$</span><div class="formula">$$ \text{Mira }+\infty\text{ y }-\infty\text{ por separado} $$</div><div class="formula">$$ \lim_{x\to-\infty}e^x=0,\qquad\lim_{x\to+\infty}e^x=+\infty $$</div></div><p class="nota">Si hay asíntota horizontal por un lado, por ese lado no hay oblicua.</p>
+  <div class="ppau" data-a="4" data-s="Verticales, horizontales y oblicuas"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Hallar los parámetros</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Te dicen</th><th>Ecuación</th></tr></thead><tbody><tr><td>$x=p$ es asíntota vertical</td><td>Denominador en $p$ igual a 0</td></tr><tr><td>$y=mx+n$ es asíntota oblicua</td><td>$\lim\limits_{x\to\infty}\dfrac{f(x)}x=m$ y $\lim\limits_{x\to\infty}(f(x)-mx)=n$</td></tr><tr><td>La oblicua es paralela a $y=2x$</td><td>$m=2$</td></tr><tr><td>La oblicua pasa por $(p,q)$</td><td>$mp+n=q$</td></tr></tbody></table></div><p class="nota">Primero sale la letra de $m$. Con ese valor ya puesto, calcula $n$.</p>
+  <div class="ppau" data-a="4" data-s="Hallar los parámetros"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="tangente.html"><small>Anterior</small><b>3. Recta tangente y normal</b></a><a class="sig" href="monotonia.html"><small>Siguiente</small><b>5. Crecimiento y extremos</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/grafica.js?v=20261226a5" defer></script>
+<script>addEventListener("load",()=>{let t=0;const p=()=>{t=0;if(window.pintaGrafs)pintaGrafs()};new MutationObserver(()=>{t=t||requestAnimationFrame(p)}).observe(document.body,{childList:true,subtree:true});p()})</script>
+</body>
+</html>

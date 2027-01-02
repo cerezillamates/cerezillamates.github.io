@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sucesos y condicionada · Probabilidad · 2.º Bach Ciencias</title>
+<meta name="description" content="Sucesos y condicionada para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Probabilidad: Sucesos y condicionada">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/probabilidad/sucesos.html">
+<meta property="og:title" content="Sucesos y condicionada · Probabilidad · 2.º Bach Ciencias">
+<meta property="og:description" content="Sucesos y condicionada para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-5" data-tema="Probabilidad" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Sucesos y condicionada</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-5">Probabilidad</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Probabilidad, apartado 1</p>
+  <h1>Sucesos y condicionada</h1>
+  <p class="entrada">Antes de calcular, pon nombre a los sucesos y escribe los datos. Después busca la fórmula que los une.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Independientes no es lo mismo que incompatibles.</li><li>$P(A\,|\,B)$ y $P(B\,|\,A)$ no son iguales.</li></ul>
+  <h3>Truco</h3><ul><li>«Ni $A$ ni $B$» es el contrario de $A\cup B$.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c4" id="base-1">
+  <h3>Sucesos y propiedades</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Suceso</th><th>Se escribe</th><th>Ocurre si</th></tr></thead><tbody><tr><td>Contrario</td><td>$\bar A$, $\;A^c$</td><td>No ocurre $A$</td></tr><tr><td>Unión</td><td>$A\cup B$</td><td>Ocurre al menos uno</td></tr><tr><td>Intersección</td><td>$A\cap B$</td><td>Ocurren los dos</td></tr><tr><td>Diferencia</td><td>$A-B=A\cap\bar B$</td><td>Ocurre $A$ y no $B$</td></tr><tr><td>Incompatibles</td><td>$A\cap B=\emptyset$</td><td>No pueden ocurrir a la vez</td></tr></tbody></table></div><div class="mz-dos"><div><div class="recuadro def"><span class="tit">Leyes de De Morgan</span><div class="formula">$$ \overline{A\cup B}=\bar A\cap\bar B $$</div><div class="formula">$$ \overline{A\cap B}=\bar A\cup\bar B $$</div></div></div><div><div class="recuadro def"><span class="tit">Propiedades de la probabilidad</span><div class="formula">$$ 0\le P(A)\le1 $$</div><div class="formula">$$ P(\Omega)=1,\qquad P(\emptyset)=0 $$</div><div class="formula">$$ P(\bar A)=1-P(A) $$</div><div class="formula">$$ A\subset B\implies P(A)\le P(B) $$</div></div></div></div><p class="nota">«Ninguno» es $\bar A\cap\bar B$. «No los dos» es $\bar A\cup\bar B$. Si son incompatibles, $P(A\cup B)=P(A)+P(B)$.</p>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Unión, intersección y contrario</h3>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Ni $A$ ni $B$: ninguno</span><div class="formula">$$ P(\bar A\cap\bar B)=P(\overline{A\cup B})=1-P(A\cup B) $$</div><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 200" role="img" aria-label="Coloreado lo que queda fuera de A y de B"><path class="s2" fill-rule="evenodd" d="M6,6 H294 V194 H6 Z M150,48.8 A62,62 0 1 0 150,151.2 A62,62 0 1 0 150,48.8 Z"/><path class="l f" d="M6,6 H294 V194 H6 Z"/><circle class="l" cx="115" cy="100" r="62"/><circle class="l" cx="185" cy="100" r="62"/><text x="62" y="42" text-anchor="middle" class="g">A</text><text x="238" y="42" text-anchor="middle" class="g">B</text></svg></figure></div><div class="recuadro def"><span class="tit">Al menos uno no ocurre</span><div class="formula">$$ P(\bar A\cup\bar B)=P(\overline{A\cap B})=1-P(A\cap B) $$</div><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 200" role="img" aria-label="Coloreado todo menos la parte común"><path class="s2" fill-rule="evenodd" d="M6,6 H294 V194 H6 Z M150,48.8 A62,62 0 0 1 150,151.2 A62,62 0 0 1 150,48.8 Z"/><path class="l f" d="M6,6 H294 V194 H6 Z"/><circle class="l" cx="115" cy="100" r="62"/><circle class="l" cx="185" cy="100" r="62"/><text x="62" y="42" text-anchor="middle" class="g">A</text><text x="238" y="42" text-anchor="middle" class="g">B</text></svg></figure></div></div><p>Son las leyes de De Morgan. Y la unión: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.</p><div class="recuadro def"><span class="tit">Solo uno de los dos</span><div class="formula">$$ P(A\cap\bar B)=P(A)-P(A\cap B) $$</div><div class="formula">$$ P(\text{solo uno})=P(A)+P(B)-2P(A\cap B) $$</div></div><p class="nota">$A-B$ es lo mismo que $A\cap\bar B$.</p>
+  <div class="ppau" data-a="1" data-s="Unión, intersección y contrario"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Condicionada</h3>
+  <p>Sabiendo que, si, de los que: lo que va detrás es la condición, $P(\,\cdot\,|\,\text{condición})$.</p><div class="dos-col"><div class="recuadro def"><span class="tit">Probabilidad condicionada</span><div class="formula">$$ P(A\,|\,B)=\frac{P(A\cap B)}{P(B)} $$</div><div class="formula">$$ P(\bar A\,|\,B)=1-P(A\,|\,B) $$</div><div class="formula">$$ P(A\,|\,\bar B)=\frac{P(A\cap\bar B)}{P(\bar B)}=\frac{P(A)-P(A\cap B)}{1-P(B)} $$</div></div><div class="recuadro def"><span class="tit">Ejemplo</span><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 200" role="img" aria-label="Coloreado B y, más oscura, su parte común con A"><circle class="s1" cx="185" cy="100" r="62"/><path class="s2" d="M150,48.8 A62,62 0 0 1 150,151.2 A62,62 0 0 1 150,48.8 Z"/><path class="l f" d="M6,6 H294 V194 H6 Z"/><circle class="l" cx="115" cy="100" r="62"/><circle class="l" cx="185" cy="100" r="62"/><text x="62" y="42" text-anchor="middle" class="g">A</text><text x="238" y="42" text-anchor="middle" class="g">B</text><text x="150" y="107" text-anchor="middle">0,2</text><text x="214" y="107" text-anchor="middle">0,3</text></svg><figcaption>El total pasa a ser $B$</figcaption></figure><div class="formula">$$ P(A\,|\,B)=\frac{0{,}2}{0{,}5}=0{,}4 $$</div></div></div><p class="nota">En los exámenes de otras comunidades también se escribe $P(A/B)$. Si un suceso está dentro del otro, la intersección es el pequeño: $P(A\,|\,A\cup B)=\dfrac{P(A)}{P(A\cup B)}$.</p>
+  <div class="ppau" data-a="1" data-s="Condicionada"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>¿Independientes? ¿Incompatibles?</h3>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Independientes</span><div class="formula">$$ P(A\cap B)=P(A)\cdot P(B) $$</div><p>Si $P(B)&gt;0$, es lo mismo que $P(A\,|\,B)=P(A)$.</p><figure class="dpb hoja-graf cj"><svg viewBox="0 0 290 150" role="img" aria-label="Cuadrado partido por A y por B: B ocupa la misma parte dentro que fuera de A"><rect class="s1" x="180" y="84" width="100" height="60"/><rect class="s2" x="30" y="84" width="150" height="60"/><rect class="l" x="30" y="24" width="250" height="120"/><line class="l" x1="180" y1="24" x2="180" y2="144"/><line class="l" x1="30" y1="84" x2="280" y2="84"/><text x="105" y="17" text-anchor="middle" class="g">A</text><g class="ra"><text x="230" y="17" text-anchor="middle" class="g">A</text><line class="l m" x1="223" y1="1" x2="237" y2="1"/></g><text x="14" y="120" text-anchor="middle" class="g">B</text></svg><figcaption>$B$ ocupa lo mismo dentro y fuera de $A$</figcaption></figure><p>También lo son $\bar A$ y $\bar B$, y $A$ y $\bar B$.</p></div><div class="recuadro def"><span class="tit">Incompatibles</span><div class="formula">$$ A\cap B=\emptyset\;\Rightarrow\;P(A\cap B)=0 $$</div><p>Si $P(A\cap B)\ne0$, no son incompatibles.</p><figure class="dpb hoja-graf cj"><svg viewBox="0 0 300 150" role="img" aria-label="Dos conjuntos separados"><path class="l f" d="M6,6 H294 V144 H6 Z"/><circle class="s1" cx="90" cy="78" r="48"/><circle class="s1" cx="210" cy="78" r="48"/><circle class="l" cx="90" cy="78" r="48"/><circle class="l" cx="210" cy="78" r="48"/><text x="90" y="85" text-anchor="middle" class="g">A</text><text x="210" y="85" text-anchor="middle" class="g">B</text></svg><figcaption>No ocurren a la vez</figcaption></figure><p>Con $P(A)&gt;0$ y $P(B)&gt;0$, dos incompatibles no son independientes.</p></div></div><p class="nota">Concluye: $0{,}12\ne0{,}3\cdot0{,}5\iff A$ y $B$ no son independientes.</p><p class="nota">Si $A$ y $B$ son independientes, también lo son $\bar A$ y $B$, $A$ y $\bar B$, $\bar A$ y $\bar B$.</p>
+  <div class="ppau" data-a="1" data-s="¿Independientes? ¿Incompatibles?"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Laplace y tablas</h3>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Regla de Laplace</span><div class="formula">$$ P(A)=\frac{\text{casos favorables}}{\text{casos posibles}} $$</div><p>Solo si los resultados son equiprobables.</p><p>Si se sabe que ha ocurrido $B$, los casos posibles son solo los de $B$.</p><div class="formula">$$ P(\bar A)=1-P(A) $$</div><div class="formula">$$ P(\text{al menos uno})=1-P(\text{ninguno}) $$</div></div><div><figure class="dpb hoja-graf baja"><svg viewBox="0 0 200 192" role="img" aria-label="Tabla de las sumas de dos dados, con los seis casos que suman 7"><text x="47" y="20" text-anchor="middle" class="g">1</text><text x="16" y="49" text-anchor="middle" class="g">1</text><rect class="s0 l1" x="34" y="30" width="26" height="26"/><text x="47" y="49" text-anchor="middle">2</text><rect class="s0 l1" x="60" y="30" width="26" height="26"/><text x="73" y="49" text-anchor="middle">3</text><rect class="s0 l1" x="86" y="30" width="26" height="26"/><text x="99" y="49" text-anchor="middle">4</text><rect class="s0 l1" x="112" y="30" width="26" height="26"/><text x="125" y="49" text-anchor="middle">5</text><rect class="s0 l1" x="138" y="30" width="26" height="26"/><text x="151" y="49" text-anchor="middle">6</text><rect class="s2 l1" x="164" y="30" width="26" height="26"/><text x="177" y="49" text-anchor="middle" class="b">7</text><text x="73" y="20" text-anchor="middle" class="g">2</text><text x="16" y="75" text-anchor="middle" class="g">2</text><rect class="s0 l1" x="34" y="56" width="26" height="26"/><text x="47" y="75" text-anchor="middle">3</text><rect class="s0 l1" x="60" y="56" width="26" height="26"/><text x="73" y="75" text-anchor="middle">4</text><rect class="s0 l1" x="86" y="56" width="26" height="26"/><text x="99" y="75" text-anchor="middle">5</text><rect class="s0 l1" x="112" y="56" width="26" height="26"/><text x="125" y="75" text-anchor="middle">6</text><rect class="s2 l1" x="138" y="56" width="26" height="26"/><text x="151" y="75" text-anchor="middle" class="b">7</text><rect class="s0 l1" x="164" y="56" width="26" height="26"/><text x="177" y="75" text-anchor="middle">8</text><text x="99" y="20" text-anchor="middle" class="g">3</text><text x="16" y="101" text-anchor="middle" class="g">3</text><rect class="s0 l1" x="34" y="82" width="26" height="26"/><text x="47" y="101" text-anchor="middle">4</text><rect class="s0 l1" x="60" y="82" width="26" height="26"/><text x="73" y="101" text-anchor="middle">5</text><rect class="s0 l1" x="86" y="82" width="26" height="26"/><text x="99" y="101" text-anchor="middle">6</text><rect class="s2 l1" x="112" y="82" width="26" height="26"/><text x="125" y="101" text-anchor="middle" class="b">7</text><rect class="s0 l1" x="138" y="82" width="26" height="26"/><text x="151" y="101" text-anchor="middle">8</text><rect class="s0 l1" x="164" y="82" width="26" height="26"/><text x="177" y="101" text-anchor="middle">9</text><text x="125" y="20" text-anchor="middle" class="g">4</text><text x="16" y="127" text-anchor="middle" class="g">4</text><rect class="s0 l1" x="34" y="108" width="26" height="26"/><text x="47" y="127" text-anchor="middle">5</text><rect class="s0 l1" x="60" y="108" width="26" height="26"/><text x="73" y="127" text-anchor="middle">6</text><rect class="s2 l1" x="86" y="108" width="26" height="26"/><text x="99" y="127" text-anchor="middle" class="b">7</text><rect class="s0 l1" x="112" y="108" width="26" height="26"/><text x="125" y="127" text-anchor="middle">8</text><rect class="s0 l1" x="138" y="108" width="26" height="26"/><text x="151" y="127" text-anchor="middle">9</text><rect class="s0 l1" x="164" y="108" width="26" height="26"/><text x="177" y="127" text-anchor="middle">10</text><text x="151" y="20" text-anchor="middle" class="g">5</text><text x="16" y="153" text-anchor="middle" class="g">5</text><rect class="s0 l1" x="34" y="134" width="26" height="26"/><text x="47" y="153" text-anchor="middle">6</text><rect class="s2 l1" x="60" y="134" width="26" height="26"/><text x="73" y="153" text-anchor="middle" class="b">7</text><rect class="s0 l1" x="86" y="134" width="26" height="26"/><text x="99" y="153" text-anchor="middle">8</text><rect class="s0 l1" x="112" y="134" width="26" height="26"/><text x="125" y="153" text-anchor="middle">9</text><rect class="s0 l1" x="138" y="134" width="26" height="26"/><text x="151" y="153" text-anchor="middle">10</text><rect class="s0 l1" x="164" y="134" width="26" height="26"/><text x="177" y="153" text-anchor="middle">11</text><text x="177" y="20" text-anchor="middle" class="g">6</text><text x="16" y="179" text-anchor="middle" class="g">6</text><rect class="s2 l1" x="34" y="160" width="26" height="26"/><text x="47" y="179" text-anchor="middle" class="b">7</text><rect class="s0 l1" x="60" y="160" width="26" height="26"/><text x="73" y="179" text-anchor="middle">8</text><rect class="s0 l1" x="86" y="160" width="26" height="26"/><text x="99" y="179" text-anchor="middle">9</text><rect class="s0 l1" x="112" y="160" width="26" height="26"/><text x="125" y="179" text-anchor="middle">10</text><rect class="s0 l1" x="138" y="160" width="26" height="26"/><text x="151" y="179" text-anchor="middle">11</text><rect class="s0 l1" x="164" y="160" width="26" height="26"/><text x="177" y="179" text-anchor="middle">12</text></svg><figcaption>Dos dados: 36 casos; $P(\text{suma }7)=\tfrac6{36}$, la mayor</figcaption></figure></div></div><p class="nota">Si te dicen «sabiendo que», los casos posibles pasan a ser solo los de la condición: la fila o la columna de la tabla.</p>
+  <div class="ppau" data-a="1" data-s="Laplace y tablas"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a class="sig" href="bayes.html"><small>Siguiente</small><b>2. Árbol, total y Bayes</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

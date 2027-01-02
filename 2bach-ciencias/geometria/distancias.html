@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distancias · Geometría · 2.º Bach Ciencias</title>
+<meta name="description" content="Distancias para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Geometría: Distancias">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/geometria/distancias.html">
+<meta property="og:title" content="Distancias · Geometría · 2.º Bach Ciencias">
+<meta property="og:description" content="Distancias para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102b">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-3" data-tema="Geometría" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-3">Geometría</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Distancias</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-3">Geometría</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Geometría, apartado 5</p>
+  <h1>Distancias</h1>
+  <p class="entrada">La distancia es siempre el camino más corto, y el más corto es el perpendicular.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Antes de la fórmula, pasa todo el plano a un lado: $\dots=0$.</li><li>Para dos planos paralelos, primero iguala los coeficientes de $x$, $y$, $z$.</li></ul>
+  <h3>Truco</h3><ul><li>Estudia la posición antes de la distancia: si se cortan, es 0.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>De un punto o una recta a un plano</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">De $P(p_1,p_2,p_3)$ a $\pi\equiv Ax+By+Cz+D=0$</span><div class="formula">$$ d(P,\pi)=\dfrac{|Ap_1+Bp_2+Cp_3+D|}{\sqrt{A^2+B^2+C^2}} $$</div></div></div><div><figure class="dpb" style="max-width:310px"><svg viewBox="0 0 270 135" role="img" aria-label="Distancia de un punto a un plano"><polygon points="20,120 70,72 250,72 200,120" fill="#1f4fd8" fill-opacity="0.13" stroke="#1f4fd8" stroke-width="1.5"/><line x1="140" y1="16" x2="140" y2="96" stroke="#b3261e" stroke-width="2"/><path d="M140.0 87.0L149.0 87.0L149.0 96.0" fill="none" stroke="#5a6478" stroke-width="1.4"/><circle cx="140" cy="16" r="3.6" fill="#1c2430"/><text x="149" y="21" style="fill:#1c2430">P</text><circle cx="140" cy="96" r="3.6" fill="#1c2430"/><text x="149" y="56" style="fill:#b3261e">d</text><text x="222" y="90" style="fill:#1c2430">π</text></svg></figure></div></div><div class="recuadro def"><span class="tit">Se reducen a esta</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Recta paralela al plano</td><td>Distancia de un punto de la recta al plano</td></tr><tr><td>Dos planos paralelos</td><td>$\dfrac{|D-D^\prime|}{\sqrt{A^2+B^2+C^2}}$, con los mismos $A$, $B$ y $C$</td></tr></tbody></table></div></div><p class="nota">Si se cortan, la distancia es 0.</p>
+  <div class="ppau" data-a="5" data-s="De un punto o una recta a un plano"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>De un punto a una recta</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">De $P$ a $r$ ($A$, $\vec u$)</span><div class="formula">$$ d(P,r)=\dfrac{|\vec u\times\overrightarrow{AP}|}{|\vec u|} $$</div><p>Dos rectas paralelas: la distancia de un punto de una a la otra.</p></div></div><div><figure class="dpb" style="max-width:299px"><svg viewBox="0 0 260 130" role="img" aria-label="La distancia de P a la recta es la altura del paralelogramo"><polygon points="30,104 130,104 190,30 90,30" fill="#1f4fd8" fill-opacity="0.1" stroke="#1f4fd8" stroke-width="1.5"/><line x1="10" y1="104" x2="246" y2="104" stroke="#1c2430" stroke-width="2"/><line x1="30" y1="104" x2="124" y2="104" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="130.0,104.0 121.8,100.3 121.8,107.7" fill="#1f4fd8"/><line x1="30" y1="104" x2="86.2212" y2="34.6605" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="90.0,30.0 82.0,34.1 87.7,38.7" fill="#1f4fd8"/><line x1="90" y1="30" x2="90" y2="104" stroke="#b3261e" stroke-width="2"/><path d="M90.0 95.0L99.0 95.0L99.0 104.0" fill="none" stroke="#5a6478" stroke-width="1.4"/><circle cx="90" cy="30" r="3.6" fill="#1c2430"/><text x="84" y="21" style="fill:#1c2430">P</text><circle cx="30" cy="104" r="3.6" fill="#1c2430"/><text x="24" y="124" style="fill:#1c2430">A</text><text x="97" y="76" style="fill:#b3261e">d</text><text x="112" y="124" style="fill:#1f4fd8">u</text><text x="236" y="98" style="fill:#1c2430">r</text></svg></figure></div></div><p class="nota">Si también piden el punto más cercano, halla la proyección $M$ de $P$ sobre $r$: la distancia es $|\overrightarrow{PM}|$.</p>
+  <div class="ppau" data-a="5" data-s="De un punto a una recta"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Entre dos rectas que se cruzan</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">$r$ ($A$, $\vec u$) y $s$ ($B$, $\vec v$) se cruzan</span><div class="formula">$$ d(r,s)=\dfrac{|[\overrightarrow{AB},\vec u,\vec v]|}{|\vec u\times\vec v|} $$</div><p>Volumen del paralelepípedo entre el área de su base.</p></div></div><div><figure class="dpb" style="max-width:310px"><svg viewBox="0 0 270 165" role="img" aria-label="Dos rectas que se cruzan y su perpendicular común"><polygon points="16,150 66,112 262,112 212,150" fill="#1f4fd8" fill-opacity="0.08" stroke="#1f4fd8" stroke-width="1.5"/><polygon points="16,64 66,26 262,26 212,64" fill="#1f4fd8" fill-opacity="0.08" stroke="#1f4fd8" stroke-width="1.5"/><line x1="40" y1="56" x2="236" y2="34" stroke="#1c2430" stroke-width="2"/><line x1="74" y1="118" x2="212" y2="145" stroke="#1c2430" stroke-width="2"/><line x1="138" y1="45" x2="138" y2="130.5" stroke="#b3261e" stroke-width="2.2"/><path d="M138.0 54.0L146.9 53.0L146.9 44.0" fill="none" stroke="#5a6478" stroke-width="1.4"/><path d="M138.0 121.5L146.8 123.2L146.8 132.2" fill="none" stroke="#5a6478" stroke-width="1.4"/><circle cx="138" cy="45" r="3.6" fill="#1c2430"/><text x="132" y="36" style="fill:#1c2430">R</text><circle cx="138" cy="130.5" r="3.6" fill="#1c2430"/><text x="122" y="145.5" style="fill:#1c2430">S</text><text x="146" y="92" style="fill:#b3261e">d</text><text x="240" y="42" style="fill:#1c2430">r</text><text x="216" y="149" style="fill:#1c2430">s</text></svg></figure></div></div><div class="recuadro def"><span class="tit">También</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Plano que contiene a $r$ y es paralelo a $s$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Distancia de $B$ a ese plano</div></div></div></div>
+  <div class="ppau" data-a="5" data-s="Entre dos rectas que se cruzan"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Perpendicular común</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$R\in r$ con parámetro $t$, $S\in s$ con parámetro $\lambda$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$\overrightarrow{RS}\cdot\vec u=0$ y $\overrightarrow{RS}\cdot\vec v=0$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Saco $t$ y $\lambda$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Recta por $R$ y $S$</div></div></div><figure class="dpb" style="max-width:310px"><svg viewBox="0 0 270 165" role="img" aria-label="Dos rectas que se cruzan y su perpendicular común"><polygon points="16,150 66,112 262,112 212,150" fill="#1f4fd8" fill-opacity="0.08" stroke="#1f4fd8" stroke-width="1.5"/><polygon points="16,64 66,26 262,26 212,64" fill="#1f4fd8" fill-opacity="0.08" stroke="#1f4fd8" stroke-width="1.5"/><line x1="40" y1="56" x2="236" y2="34" stroke="#1c2430" stroke-width="2"/><line x1="74" y1="118" x2="212" y2="145" stroke="#1c2430" stroke-width="2"/><line x1="138" y1="45" x2="138" y2="130.5" stroke="#b3261e" stroke-width="2.2"/><path d="M138.0 54.0L146.9 53.0L146.9 44.0" fill="none" stroke="#5a6478" stroke-width="1.4"/><path d="M138.0 121.5L146.8 123.2L146.8 132.2" fill="none" stroke="#5a6478" stroke-width="1.4"/><circle cx="138" cy="45" r="3.6" fill="#1c2430"/><text x="132" y="36" style="fill:#1c2430">R</text><circle cx="138" cy="130.5" r="3.6" fill="#1c2430"/><text x="122" y="145.5" style="fill:#1c2430">S</text><text x="146" y="92" style="fill:#b3261e">d</text><text x="240" y="42" style="fill:#1c2430">r</text><text x="216" y="149" style="fill:#1c2430">s</text></svg></figure><p class="nota">De paso sale la distancia: $d(r,s)=|\overrightarrow{RS}|$. Solo la dirección: $\vec u\times\vec v$.</p>
+  <div class="ppau" data-a="5" data-s="Perpendicular común"></div>
+</div>
+<div class="tarjeta-tipo c4" id="tipo-5">
+  <h3>Recta que corta a otras dos</h3>
+  <div class="recuadro def"><span class="tit">Recta que pasa por $P$ y corta a $r$ y a $s$</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$\pi_1$: contiene a $r$ y a $P$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$\pi_2$: contiene a $s$ y a $P$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">La recta es $\pi_1\cap\pi_2$</div></div></div></div><p class="nota">Al final, comprueba que corta a las dos: si es paralela a una de ellas, no hay solución.</p>
+  <div class="ppau" data-a="5" data-s="Recta que corta a otras dos"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="simetricos.html"><small>Anterior</small><b>4. Ángulos y simétricos</b></a><a class="sig" href="areas-volumenes.html"><small>Siguiente</small><b>6. Áreas y volúmenes</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

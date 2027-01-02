@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuidad y derivabilidad · Análisis · 2.º Bach Ciencias</title>
+<meta name="description" content="Continuidad y derivabilidad para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Análisis: Continuidad y derivabilidad">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/analisis/derivabilidad.html">
+<meta property="og:title" content="Continuidad y derivabilidad · Análisis · 2.º Bach Ciencias">
+<meta property="og:description" content="Continuidad y derivabilidad para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-4" data-tema="Análisis" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-4">Análisis</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Continuidad y derivabilidad</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-4">Análisis</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Análisis, apartado 2</p>
+  <h1>Continuidad y derivabilidad</h1>
+  <p class="entrada">Primero la continuidad y después las derivadas laterales. En ese orden.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Si no es continua, no es derivable. No hace falta seguir.</li><li>El signo $=$ dice qué trozo da $f(a)$.</li></ul>
+  <h3>Truco</h3><ul><li>Con $|x|$, escribe siempre la función a trozos.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c3" id="base-1">
+  <h3>Dominio</h3>
+  <div class="tabla-desliza"><table class="tabla"><thead><tr><th>Función</th><th>Condición</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Polinomio, $e^x$, $\operatorname{sen}(x)$, $\cos(x)$, $\operatorname{arctg}(x)$</td><td>Ninguna</td><td>$\mathbb R$</td></tr><tr><td>$\dfrac{N(x)}{D(x)}$</td><td>$D(x)\ne0$</td><td>$\dfrac1{x-2}$: $\;\mathbb R-\{2\}$</td></tr><tr><td>$\sqrt{u}$</td><td>$u\ge0$</td><td>$\sqrt{x-3}$: $\;[3,+\infty)$</td></tr><tr><td>$\ln(u)$</td><td>$u&gt;0$</td><td>$\ln(x+1)$: $\;(-1,+\infty)$</td></tr><tr><td>$\operatorname{tg}(x)$</td><td>$\cos(x)\ne0$</td><td>$x\ne\dfrac\pi2+k\pi$</td></tr></tbody></table></div><p class="nota">Los polinomios y las funciones $e^x$, $\ln(x)$, $\operatorname{sen}(x)$, $\cos(x)$, raíces y cocientes son continuas en su dominio. En una función a trozos hay que mirar el dominio de cada trozo y los puntos donde cambia el trozo.</p>
+</div>
+<div class="tarjeta-tipo c4" id="base-2">
+  <h3>Continua y tipos de discontinuidad</h3>
+  <div class="recuadro def"><span class="tit">$f$ es continua en $x=a$</span><div class="formula">$$ \left.\left.\begin{aligned}\lim_{x\to a^-}f(x)&amp;=L\\\lim_{x\to a^+}f(x)&amp;=L\end{aligned}\right\}\;\exists\lim_{x\to a}f(x)=L\quad\right\}\;\lim_{x\to a}f(x)=f(a) $$</div></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Discontinuidad</th><th>Qué pasa en $x=a$</th></tr></thead><tbody><tr><td>Evitable</td><td>Existe el límite y es finito, pero no es $f(a)$ o no hay $f(a)$</td></tr><tr><td>De salto finito</td><td>Los dos laterales son números, pero distintos</td></tr><tr><td>De salto infinito</td><td>Algún lateral es infinito. Hay asíntota vertical: $x=a$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Ejemplos</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>$f(x)=\dfrac{x^2-1}{x-1}$</td><td>En $x=1$, el límite es 2 y no existe $f(1)$: evitable</td></tr><tr><td>$f(x)=\dfrac{|x|}x$</td><td>En $x=0$, los laterales son $-1$ y $1$: salto finito</td></tr><tr><td>$f(x)=\dfrac1x$</td><td>En $x=0$, los laterales son $-\infty$ y $+\infty$: salto infinito</td></tr></tbody></table></div></div><details class="plegado"><summary>Laboratorio: Qué falla en cada tipo</summary><div><div class="lab" data-lab="tipos" id="lab-tipos">
+    <header><h3>Qué falla en cada tipo</h3><p>El punto es siempre <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span>.</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Gráfica"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Continua con parámetros</h3>
+  <div class="recuadro def"><span class="tit">Si $x=a$</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Límite por la izquierda</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Límite por la derecha</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$f(a)$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Los tres iguales: sale una ecuación</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="formula">$$ f(x)=\begin{cases}x+k&amp;x<0\\e^{2x}&amp;x\ge0\end{cases} $$</div><div class="formula">$$ \lim_{x\to0^-}f(x)=k,\qquad\lim_{x\to0^+}f(x)=1=f(0) $$</div><div class="formula">$$ k=1 $$</div></div><p class="nota">Muchas veces uno de los dos límites se hace con L'Hôpital. Cada punto donde cambia el trozo da una ecuación.</p><details class="plegado"><summary>Laboratorio: Coser la función</summary><div><div class="lab" data-lab="coser" id="lab-coser">
+    <header><h3>Coser la función</h3><p><span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f(x)=\dfrac{1}{x-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span> si <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&lt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>, y <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">f(x)=x^2+a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span> si <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> (Andalucía, junio 2019).</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Gráfica de la función a trozos con el parámetro a"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details>
+  <div class="ppau" data-a="2" data-s="Continua con parámetros"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Derivable con parámetros</h3>
+  <div class="recuadro def"><span class="tit">Derivable ⇒ continua</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Continua en $x=a$: primera ecuación</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Deriva cada trozo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$f'(a^-)=f'(a^+)$: segunda ecuación</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Resuelve el sistema</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="formula">$$ f(x)=\begin{cases}ax+b&amp;x<1\\x^2&amp;x\ge1\end{cases} $$</div><div class="formula">$$ \text{Continua: }a+b=1\qquad\text{Derivable: }a=2 $$</div><div class="formula">$$ a=2,\quad b=-1 $$</div></div><details class="plegado"><summary>Laboratorio: Dos parámetros, dos condiciones</summary><div><div class="lab" data-lab="dos" id="lab-dos">
+    <header><h3>Dos parámetros, dos condiciones</h3><p><span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(x)=6x-3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span> si <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x\le1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>, y <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f(x)=ax^2+bx+2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span> si <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x&gt;1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>.</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Gráfica de la función a trozos con los parámetros a y b"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details><details class="plegado"><summary>Laboratorio: La tangente de un trozo al otro</summary><div><div class="lab" data-lab="lupa" id="lab-lupa">
+    <header><h3>La tangente de un trozo al otro</h3><p>Mueve el punto de un trozo al otro: en x = a, ¿la tangente sigue igual, gira de golpe o se pone vertical?</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Gráfica ampliada alrededor del punto frontera"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details>
+  <div class="ppau" data-a="2" data-s="Derivable con parámetros"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Estudiar la derivabilidad</h3>
+  <div class="recuadro def"><span class="tit">En los puntos donde cambia el trozo</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">¿Es continua? Si no, no es derivable</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Calcula $f'(a^-)$ y $f'(a^+)$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Iguales: derivable. Distintas: no</div></div></div></div><div class="mz-dos"><div><div class="recuadro def"><span class="tit">Valor absoluto</span><div class="formula">$$ |x-2|=\begin{cases}2-x&amp;x<2\\x-2&amp;x\ge2\end{cases} $$</div></div></div><div><div class="recuadro def"><span class="tit">Derivadas laterales</span><div class="formula">$$ f'(2^-)=-1,\quad f'(2^+)=1 $$</div><div class="formula">$$ \text{No es derivable en }x=2 $$</div></div></div></div><p class="nota">Lo primero, quitar el valor absoluto: se escribe la función a trozos.</p>
+  <div class="ppau" data-a="2" data-s="Estudiar la derivabilidad"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="limites.html"><small>Anterior</small><b>1. Límites</b></a><a class="sig" href="tangente.html"><small>Siguiente</small><b>3. Recta tangente y normal</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/grafica.js?v=20261226a5" defer></script>
+<script>addEventListener("load",()=>{let t=0;const p=()=>{t=0;if(window.pintaGrafs)pintaGrafs()};new MutationObserver(()=>{t=t||requestAnimationFrame(p)}).observe(document.body,{childList:true,subtree:true});p()})</script>
+</body>
+</html>

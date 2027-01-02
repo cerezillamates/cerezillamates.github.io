@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ángulos y simétricos · Geometría · 2.º Bach Ciencias</title>
+<meta name="description" content="Ángulos y simétricos para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Geometría: Ángulos y simétricos">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/geometria/simetricos.html">
+<meta property="og:title" content="Ángulos y simétricos · Geometría · 2.º Bach Ciencias">
+<meta property="og:description" content="Ángulos y simétricos para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102b">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-3" data-tema="Geometría" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-3">Geometría</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Ángulos y simétricos</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-3">Geometría</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Geometría, apartado 4</p>
+  <h1>Ángulos y simétricos</h1>
+  <p class="entrada">Para proyectar se sigue la dirección perpendicular. El simétrico está al otro lado, a la misma distancia.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Entre recta y plano, la fórmula da el seno.</li><li>$M$ no es el simétrico: es el punto medio.</li></ul>
+  <h3>Truco</h3><ul><li>Comprueba que $M$ cumple la ecuación del plano o de la recta.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Ángulos</h3>
+  <div class="recuadro def"><span class="tit">Con directores $\vec u$, $\vec v$ y normales $\vec n$, $\vec n_1$, $\vec n_2$</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Ángulo entre</th><th>Fórmula</th></tr></thead><tbody><tr><td>Dos rectas</td><td>$\cos\alpha=\dfrac{|\vec u\cdot\vec v|}{|\vec u|\cdot|\vec v|}$</td></tr><tr><td>Dos planos</td><td>$\cos\alpha=\dfrac{|\vec n_1\cdot\vec n_2|}{|\vec n_1|\cdot|\vec n_2|}$</td></tr><tr><td>Recta y plano</td><td>$\operatorname{sen}\alpha=\dfrac{|\vec u\cdot\vec n|}{|\vec u|\cdot|\vec n|}$</td></tr></tbody></table></div></div><p class="nota">Con el valor absoluto sale siempre el ángulo de 0° a 90°.</p><div class="recuadro def"><span class="tit">Perpendicular o paralela</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>$r\perp\pi$</td><td>$\vec u$ y $\vec n$ son proporcionales</td></tr><tr><td>$r\parallel\pi$ o $r\subset\pi$</td><td>$\vec u\cdot\vec n=0$</td></tr></tbody></table></div></div>
+  <div class="ppau" data-a="4" data-s="Ángulos"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Simétrico respecto de un plano</h3>
+  <div class="mz-dos"><div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Recta por $P$ con director $\vec n$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">La corto con $\pi$: sale $M$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$P^\prime=2M-P$</div></div></div><div class="recuadro def"><span class="tit">Qué es cada punto</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>$M$</td><td>Proyección ortogonal de $P$ sobre $\pi$</td></tr><tr><td>$P^\prime$</td><td>Simétrico de $P$ respecto de $\pi$</td></tr></tbody></table></div></div></div><div><figure class="dpb" style="max-width:310px"><svg viewBox="0 0 270 200" role="img" aria-label="El simétrico de P respecto del plano: M es el punto medio de P y P prima"><polygon points="20,120 70,72 250,72 200,120" fill="#1f4fd8" fill-opacity="0.13" stroke="#1f4fd8" stroke-width="1.5"/><line x1="140" y1="18" x2="140" y2="96" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="140" y1="120" x2="140" y2="178" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="140" y1="96" x2="140" y2="120" stroke="#b3261e" stroke-width="1" stroke-dasharray="5 4"/><path d="M140.0 87.0L149.0 87.0L149.0 96.0" fill="none" stroke="#5a6478" stroke-width="1.4"/><circle cx="140" cy="18" r="3.6" fill="#1c2430"/><text x="149" y="23" style="fill:#1c2430">P</text><circle cx="140" cy="96" r="3.6" fill="#b3261e"/><text x="118" y="101" style="fill:#b3261e">M</text><circle cx="140" cy="178" r="3.6" fill="#1c2430"/><text x="149" y="183" style="fill:#1c2430">P′</text><text x="222" y="90" style="fill:#1c2430">π</text></svg></figure></div></div>
+  <div class="ppau" data-a="4" data-s="Simétrico respecto de un plano"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Simétrico respecto de una recta</h3>
+  <div class="mz-dos"><div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Plano por $P$ con normal $\vec u$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Lo corto con $r$: sale $M$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$P^\prime=2M-P$</div></div></div><div class="recuadro def"><span class="tit">Qué es cada punto</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>$M$</td><td>Proyección ortogonal de $P$ sobre $r$</td></tr><tr><td>$P^\prime$</td><td>Simétrico de $P$ respecto de $r$</td></tr></tbody></table></div></div></div><div><figure class="dpb" style="max-width:287px"><svg viewBox="0 0 250 165" role="img" aria-label="El simétrico de P respecto de la recta r"><polygon points="70,150 70,52 150,18 150,112" fill="#1f4fd8" fill-opacity="0.1" stroke="#1f4fd8" stroke-width="1.5"/><line x1="14" y1="84" x2="236" y2="84" stroke="#1c2430" stroke-width="2"/><line x1="92" y1="46" x2="128" y2="122" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M119.0 84.0L115.1 75.9L106.1 75.9" fill="none" stroke="#5a6478" stroke-width="1.4"/><circle cx="92" cy="46" r="3.6" fill="#1c2430"/><text x="74" y="46" style="fill:#1c2430">P</text><circle cx="110" cy="84" r="3.6" fill="#b3261e"/><text x="118" y="76" style="fill:#b3261e">M</text><circle cx="128" cy="122" r="3.6" fill="#1c2430"/><text x="136" y="128" style="fill:#1c2430">P′</text><text x="222" y="76" style="fill:#1c2430">r</text><text x="76" y="142" style="fill:#1f4fd8">π</text></svg></figure></div></div><p class="nota">Respecto de un plano uso una recta. Respecto de una recta, uso un plano.</p>
+  <div class="ppau" data-a="4" data-s="Simétrico respecto de una recta"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Proyección y simétrica de una recta</h3>
+  <div class="mz-dos"><div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Corte de $r$ con $\pi$: $Q$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Otro punto $A\in r$: su proyección $M$ y su simétrico $A^\prime$</div></div></div><div class="recuadro def"><span class="tit">Con esos puntos</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Proyección de $r$</td><td>Recta por $Q$ y $M$</td></tr><tr><td>Simétrica de $r$</td><td>Recta por $Q$ y $A^\prime$</td></tr></tbody></table></div></div></div><div><figure class="dpb" style="max-width:322px"><svg viewBox="0 0 280 205" role="img" aria-label="La recta r, su proyección sobre el plano y su simétrica"><polygon points="16,130 66,78 264,78 214,130" fill="#1f4fd8" fill-opacity="0.13" stroke="#1f4fd8" stroke-width="1.5"/><line x1="60" y1="112" x2="212" y2="22" stroke="#1c2430" stroke-width="2"/><line x1="60" y1="112" x2="238" y2="96" stroke="#1f4fd8" stroke-width="2.4"/><line x1="60" y1="112" x2="212" y2="182" stroke="#1f6f3a" stroke-width="2.2"/><line x1="172" y1="45.7" x2="172" y2="102" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="172" y1="102" x2="172" y2="163.6" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="60" cy="112" r="3.6" fill="#1c2430"/><text x="42" y="116" style="fill:#1c2430">Q</text><circle cx="172" cy="45.7" r="3.6" fill="#1c2430"/><text x="156" y="40.7" style="fill:#1c2430">A</text><circle cx="172" cy="102" r="3.6" fill="#b3261e"/><text x="179" y="97" style="fill:#b3261e">M</text><circle cx="172" cy="163.6" r="3.6" fill="#1c2430"/><text x="150" y="175.6" style="fill:#1c2430">A′</text><text x="216" y="24" style="fill:#1c2430">r</text><text x="242" y="104" style="fill:#1f4fd8">proy.</text><text x="218" y="190" style="fill:#1f6f3a">r′</text></svg></figure></div></div><p class="nota">Si $r\parallel\pi$ no hay punto $Q$: la proyección y la simétrica pasan por $M$ y por $A^\prime$, con el mismo director $\vec u$. Si $r\perp\pi$, la proyección es un punto.</p>
+  <div class="ppau" data-a="4" data-s="Proyección y simétrica de una recta"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="posiciones.html"><small>Anterior</small><b>3. Posiciones relativas</b></a><a class="sig" href="distancias.html"><small>Siguiente</small><b>5. Distancias</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

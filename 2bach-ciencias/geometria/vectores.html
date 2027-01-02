@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectores · Geometría · 2.º Bach Ciencias</title>
+<meta name="description" content="Vectores para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Geometría: Vectores">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/geometria/vectores.html">
+<meta property="og:title" content="Vectores · Geometría · 2.º Bach Ciencias">
+<meta property="og:description" content="Vectores para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102b">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-3" data-tema="Geometría" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-3">Geometría</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Vectores</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-3">Geometría</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Geometría, apartado 1</p>
+  <h1>Vectores</h1>
+  <p class="entrada">Un vector de $\mathbb{R}^3$ tiene tres coordenadas. Con los tres productos salen ángulos, áreas y volúmenes.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$\vec u\cdot\vec v$ es un número y $\vec u\times\vec v$ es un vector.</li><li>En el producto vectorial, la coordenada de $\vec j$ cambia de signo.</li><li>El volumen lleva valor absoluto: no puede ser negativo.</li></ul>
+  <h3>Truco</h3><ul><li>Comprueba el producto vectorial: al multiplicarlo por $\vec u$ y por $\vec v$ tiene que dar 0.</li><li>Un vector normal se puede simplificar: solo importa su dirección. Para áreas, no lo simplifiques.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Operaciones y módulo</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">Vector entre dos puntos</span><div class="formula">$$ \overrightarrow{AB}=B-A $$</div><div class="formula">$$ |\vec u|=\sqrt{u_1^2+u_2^2+u_3^2} $$</div></div></div><div><div class="recuadro def"><span class="tit">Con $A(1,0,2)$ y $B(3,2,1)$</span><div class="formula">$$ \overrightarrow{AB}=(2,2,-1),\quad|\overrightarrow{AB}|=\sqrt{4+4+1}=3 $$</div></div></div></div><div class="recuadro def"><span class="tit">Puntos del segmento $AB$</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Punto medio</td><td>$M=\dfrac{A+B}2$</td></tr><tr><td>A un tercio de $A$</td><td>$A+\dfrac13\overrightarrow{AB}$</td></tr><tr><td>Vector unitario (módulo 1)</td><td>$\dfrac{\vec u}{|\vec u|}$</td></tr></tbody></table></div></div>
+  <div class="ppau" data-a="1" data-s="Operaciones y módulo"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Dependencia lineal</h3>
+  <div class="recuadro def"><span class="tit">Tres vectores de $\mathbb{R}^3$</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Determinante</th><th></th><th>Los tres vectores</th></tr></thead><tbody><tr><td>$\det(\vec u,\vec v,\vec w)\ne0$</td><td>Linealmente independientes</td><td>Forman una base de $\mathbb{R}^3$</td></tr><tr><td>$\det(\vec u,\vec v,\vec w)=0$</td><td>Linealmente dependientes</td><td>Son coplanarios</td></tr></tbody></table></div></div><div class="recuadro def"><span class="tit">Combinación lineal</span><div class="formula">$$ \vec w=a\vec u+b\vec v $$</div><p>Se iguala coordenada a coordenada: sale un sistema de 3 ecuaciones con $a$ y $b$.</p></div><p class="nota">Dos vectores son dependientes si sus coordenadas son proporcionales.</p>
+  <div class="ppau" data-a="1" data-s="Dependencia lineal"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Producto escalar</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">Producto escalar: es un número</span><div class="formula">$$ \vec u\cdot\vec v=u_1v_1+u_2v_2+u_3v_3 $$</div><div class="formula">$$ \vec u\cdot\vec v=|\vec u|\cdot|\vec v|\cdot\cos\alpha $$</div></div></div><div><div class="recuadro def"><span class="tit">Para qué sirve</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Ángulo</td><td>$\cos\alpha=\dfrac{\vec u\cdot\vec v}{|\vec u|\cdot|\vec v|}$</td></tr><tr><td>Perpendiculares</td><td>$\vec u\perp\vec v\iff\vec u\cdot\vec v=0$</td></tr></tbody></table></div></div></div></div><p class="nota">$\vec u$ y $\vec v$ son vectores no nulos. Si $\vec u\cdot\vec v&lt;0$, el ángulo es obtuso.</p>
+  <div class="ppau" data-a="1" data-s="Producto escalar"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Producto vectorial</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">Producto vectorial: es un vector</span><div class="formula">$$ \vec u\times\vec v=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\u_1&amp;u_2&amp;u_3\\v_1&amp;v_2&amp;v_3\end{vmatrix} $$</div><p>Es perpendicular a $\vec u$ y a $\vec v$.</p></div></div><div><figure class="dpb" style="max-width:299px"><svg viewBox="0 0 260 170" role="img" aria-label="El producto vectorial es perpendicular a los dos vectores; su módulo es el área del paralelogramo"><polygon points="60,140 170,150 230,110 120,100" fill="#1f4fd8" fill-opacity="0.13" stroke="#1f4fd8" stroke-width="1.5"/><line x1="60" y1="140" x2="164.025" y2="149.457" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="170.0,150.0 162.1,145.6 161.5,152.9" fill="#1f4fd8"/><line x1="60" y1="140" x2="115.008" y2="103.328" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="120.0,100.0 111.1,101.5 115.2,107.6" fill="#1f4fd8"/><line x1="60" y1="140" x2="60" y2="36" stroke="#b3261e" stroke-width="2.4"/><polygon points="60.0,30.0 56.3,38.2 63.7,38.2" fill="#b3261e"/><path d="M60.0 131.0L69.0 131.8L69.0 140.8" fill="none" stroke="#5a6478" stroke-width="1.4"/><text x="112" y="164" style="fill:#1f4fd8">u</text><text x="78" y="112" style="fill:#1f4fd8">v</text><text x="68" y="38" style="fill:#b3261e">u × v</text><text x="132" y="131" style="fill:#1c2430">área</text></svg></figure></div></div><div class="recuadro def"><span class="tit">Para qué sirve</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Área del paralelogramo</td><td>$|\vec u\times\vec v|$</td></tr><tr><td>Área del triángulo</td><td>$\dfrac12|\vec u\times\vec v|$</td></tr><tr><td>Vector perpendicular a dos</td><td>$\vec u\times\vec v$ y sus múltiplos</td></tr></tbody></table></div></div><p class="nota">$\vec v\times\vec u=-\,\vec u\times\vec v$: al cambiar el orden cambia el sentido.</p>
+  <div class="ppau" data-a="1" data-s="Producto vectorial"></div>
+</div>
+<div class="tarjeta-tipo c4" id="tipo-5">
+  <h3>Producto mixto</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">Producto mixto: es un número</span><div class="formula">$$ [\vec u,\vec v,\vec w]=\vec u\cdot(\vec v\times\vec w)=\begin{vmatrix}u_1&amp;u_2&amp;u_3\\v_1&amp;v_2&amp;v_3\\w_1&amp;w_2&amp;w_3\end{vmatrix} $$</div></div></div><div><figure class="dpb" style="max-width:287px"><svg viewBox="0 0 250 165" role="img" aria-label="Paralelepípedo de aristas u, v y w; el tetraedro es su sexta parte"><line x1="140" y1="148" x2="190" y2="114" stroke="#5a6478" stroke-width="1.4"/><line x1="140" y1="148" x2="168" y2="74" stroke="#5a6478" stroke-width="1.4"/><line x1="58" y1="66" x2="168" y2="74" stroke="#5a6478" stroke-width="1.4"/><line x1="58" y1="66" x2="108" y2="32" stroke="#5a6478" stroke-width="1.4"/><line x1="190" y1="114" x2="218" y2="40" stroke="#5a6478" stroke-width="1.4"/><line x1="168" y1="74" x2="218" y2="40" stroke="#5a6478" stroke-width="1.4"/><line x1="108" y1="32" x2="218" y2="40" stroke="#5a6478" stroke-width="1.4"/><line x1="80" y1="106" x2="190" y2="114" stroke="#5a6478" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="80" y1="106" x2="108" y2="32" stroke="#5a6478" stroke-width="1.3" stroke-dasharray="5 4"/><polygon points="30,140 140,148 58,66" fill="#b3261e" fill-opacity="0.14" stroke="#b3261e" stroke-width="1.5"/><polygon points="30,140 80,106 58,66" fill="#b3261e" fill-opacity="0.08" stroke="#b3261e" stroke-width="1.5"/><line x1="140" y1="148" x2="80" y2="106" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="30" y1="140" x2="134.016" y2="147.565" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="140.0,148.0 132.1,143.7 131.5,151.1" fill="#1f4fd8"/><line x1="30" y1="140" x2="75.0384" y2="109.374" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="80.0,106.0 71.1,107.6 75.3,113.7" fill="#1f4fd8"/><line x1="30" y1="140" x2="55.8766" y2="71.6117" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="58.0,66.0 51.7,72.4 58.5,75.0" fill="#1f4fd8"/><text x="90" y="164" style="fill:#1f4fd8">u</text><text x="84" y="120" style="fill:#1f4fd8">v</text><text x="26" y="92" style="fill:#1f4fd8">w</text></svg></figure></div></div><div class="recuadro def"><span class="tit">Para qué sirve</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Volumen del paralelepípedo</td><td>$|[\vec u,\vec v,\vec w]|$</td></tr><tr><td>Volumen del tetraedro</td><td>$\dfrac16|[\vec u,\vec v,\vec w]|$</td></tr><tr><td>Coplanarios</td><td>$[\vec u,\vec v,\vec w]=0$</td></tr></tbody></table></div></div>
+  <div class="ppau" data-a="1" data-s="Producto mixto"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a class="sig" href="rectas-planos.html"><small>Siguiente</small><b>2. Rectas y planos</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

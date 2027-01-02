@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recta tangente y normal · Análisis · 2.º Bach Ciencias</title>
+<meta name="description" content="Recta tangente y normal para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Análisis: Recta tangente y normal">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/analisis/tangente.html">
+<meta property="og:title" content="Recta tangente y normal · Análisis · 2.º Bach Ciencias">
+<meta property="og:description" content="Recta tangente y normal para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-4" data-tema="Análisis" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-4">Análisis</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Recta tangente y normal</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-4">Análisis</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Análisis, apartado 3</p>
+  <h1>Recta tangente y normal</h1>
+  <p class="entrada">Con el punto y la pendiente ya está la recta. La pendiente es la derivada.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>La pendiente es $f'(a)$, no $f(a)$.</li><li>La normal lleva el signo cambiado y la fracción del revés.</li></ul>
+  <h3>Truco</h3><ul><li>Comprueba que el punto está en la recta.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c3" id="base-1">
+  <h3>Tabla de derivadas</h3>
+  <div class="b-pc"><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Función</th><th>Derivada</th><th>Con $u=u(x)$</th><th>Derivada</th></tr></thead><tbody><tr><td>$k$</td><td>$0$</td><td>$u^n$</td><td>$n\,u^{n-1}\cdot u'$</td></tr><tr><td>$x^n$</td><td>$n\,x^{n-1}$</td><td>$\sqrt u$</td><td>$\dfrac{u'}{2\sqrt u}$</td></tr><tr><td>$e^x$</td><td>$e^x$</td><td>$e^u$</td><td>$e^u\cdot u'$</td></tr><tr><td>$a^x$</td><td>$a^x\ln(a)$</td><td>$a^u$</td><td>$a^u\ln(a)\cdot u'$</td></tr><tr><td>$\ln(x)$</td><td>$\dfrac1x$</td><td>$\ln(u)$</td><td>$\dfrac{u'}u$</td></tr><tr><td>$\operatorname{sen}(x)$</td><td>$\cos(x)$</td><td>$\operatorname{sen}(u)$</td><td>$\cos(u)\cdot u'$</td></tr><tr><td>$\cos(x)$</td><td>$-\operatorname{sen}(x)$</td><td>$\cos(u)$</td><td>$-\operatorname{sen}(u)\cdot u'$</td></tr><tr><td>$\operatorname{tg}(x)$</td><td>$1+\operatorname{tg}^2(x)=\dfrac1{\cos^2(x)}$</td><td>$\operatorname{tg}(u)$</td><td>$\dfrac{u'}{\cos^2(u)}$</td></tr><tr><td>$\operatorname{arctg}(x)$</td><td>$\dfrac1{1+x^2}$</td><td>$\operatorname{arctg}(u)$</td><td>$\dfrac{u'}{1+u^2}$</td></tr><tr><td>$\operatorname{arcsen}(x)$</td><td>$\dfrac1{\sqrt{1-x^2}}$</td><td>$\operatorname{arcsen}(u)$</td><td>$\dfrac{u'}{\sqrt{1-u^2}}$</td></tr></tbody></table></div></div><div class="b-mov"><div class="recuadro def"><span class="tit">Sencillas</span><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Función</th><th>Derivada</th></tr></thead><tbody><tr><td>$k$</td><td>$0$</td></tr><tr><td>$x^n$</td><td>$n\,x^{n-1}$</td></tr><tr><td>$e^x$</td><td>$e^x$</td></tr><tr><td>$a^x$</td><td>$a^x\ln(a)$</td></tr><tr><td>$\ln(x)$</td><td>$\dfrac1x$</td></tr><tr><td>$\operatorname{sen}(x)$</td><td>$\cos(x)$</td></tr><tr><td>$\cos(x)$</td><td>$-\operatorname{sen}(x)$</td></tr><tr><td>$\operatorname{tg}(x)$</td><td>$1+\operatorname{tg}^2(x)=\dfrac1{\cos^2(x)}$</td></tr><tr><td>$\operatorname{arctg}(x)$</td><td>$\dfrac1{1+x^2}$</td></tr><tr><td>$\operatorname{arcsen}(x)$</td><td>$\dfrac1{\sqrt{1-x^2}}$</td></tr></tbody></table></div></div><div class="recuadro def"><span class="tit">Con $u=u(x)$</span><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Función</th><th>Derivada</th></tr></thead><tbody><tr><td>$u^n$</td><td>$n\,u^{n-1}\cdot u'$</td></tr><tr><td>$\sqrt u$</td><td>$\dfrac{u'}{2\sqrt u}$</td></tr><tr><td>$e^u$</td><td>$e^u\cdot u'$</td></tr><tr><td>$a^u$</td><td>$a^u\ln(a)\cdot u'$</td></tr><tr><td>$\ln(u)$</td><td>$\dfrac{u'}u$</td></tr><tr><td>$\operatorname{sen}(u)$</td><td>$\cos(u)\cdot u'$</td></tr><tr><td>$\cos(u)$</td><td>$-\operatorname{sen}(u)\cdot u'$</td></tr><tr><td>$\operatorname{tg}(u)$</td><td>$\dfrac{u'}{\cos^2(u)}$</td></tr><tr><td>$\operatorname{arctg}(u)$</td><td>$\dfrac{u'}{1+u^2}$</td></tr><tr><td>$\operatorname{arcsen}(u)$</td><td>$\dfrac{u'}{\sqrt{1-u^2}}$</td></tr></tbody></table></div></div></div>
+</div>
+<div class="tarjeta-tipo c4" id="base-2">
+  <h3>Operaciones y regla de la cadena</h3>
+  <div class="tabla-desliza"><table class="tabla"><thead><tr><th></th><th>Derivada</th></tr></thead><tbody><tr><td>Suma</td><td>$(f+g)'=f'+g'$</td></tr><tr><td>Por un número</td><td>$(k\,f)'=k\,f'$</td></tr><tr><td>Producto</td><td>$(f\cdot g)'=f'g+f\,g'$</td></tr><tr><td>Cociente</td><td>$\left(\dfrac fg\right)'=\dfrac{f'g-f\,g'}{g^2}$</td></tr><tr><td>Cadena</td><td>$\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">De fuera hacia dentro</span><div class="tabla-desliza"><table class="tabla"><tbody><tr><td>$\operatorname{sen}^2(3x)$</td><td>$2\operatorname{sen}(3x)\cdot\cos(3x)\cdot3$</td></tr><tr><td>$\ln(x^2+1)$</td><td>$\dfrac{2x}{x^2+1}$</td></tr><tr><td>$\sqrt{1-x^2}$</td><td>$\dfrac{-2x}{2\sqrt{1-x^2}}=\dfrac{-x}{\sqrt{1-x^2}}$</td></tr><tr><td>$x\,e^{-x^2}$</td><td>$e^{-x^2}+x\,(-2x)\,e^{-x^2}=e^{-x^2}(1-2x^2)$</td></tr></tbody></table></div></div><div class="recuadro def"><span class="tit">Qué es la derivada</span><div class="formula">$$ f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h $$</div><p>Es la pendiente de la recta tangente en $x=a$.</p></div><details class="plegado"><summary>Laboratorio: De la secante a la tangente</summary><div><div class="lab" data-lab="secante" id="lab-secante">
+    <header><h3>De la secante a la tangente</h3><p>Beneficio de la almazara en <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">t=20</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span></span></span></span></span>.</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Parábola del beneficio con una recta secante que se acerca a la tangente en t igual a 20"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Tangente y normal en un punto</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">Recta tangente</span><div class="formula">$$ y-f(a)=f'(a)\,(x-a) $$</div></div></div><div><div class="recuadro def"><span class="tit">Recta normal</span><div class="formula">$$ y-f(a)=-\frac1{f'(a)}\,(x-a) $$</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo: $f(x)=x^2$ en $x=1$</span><div class="formula">$$ f(1)=1,\quad f'(x)=2x,\quad f'(1)=2 $$</div><div class="formula">$$ \text{Tangente: }y-1=2(x-1) $$</div><div class="formula">$$ \text{Normal: }y-1=-\tfrac12(x-1) $$</div></div><p class="nota">Si $f'(a)=0$, la tangente es horizontal, $y=f(a)$, y la normal es vertical, $x=a$.</p><details class="plegado"><summary>Laboratorio: La tangente que se desliza</summary><div><div class="lab" data-lab="tangente" id="lab-tangente">
+    <header><h3>La tangente que se desliza</h3><p>Arrastra el punto por la curva <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>9</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f(x)=x^3-9x+2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span>. La recta roja es la tangente; la discontinua, <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y=3x-3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span>.</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Curva f(x)=x^3-9x+2 con su recta tangente en el punto elegido"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details>
+  <div class="ppau" data-a="3" data-s="Tangente y normal en un punto"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Paralela o con pendiente dada</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Te dicen</th><th>Haces</th></tr></thead><tbody><tr><td>Paralela a $y=mx+n$</td><td>$f'(x)=m$</td></tr><tr><td>Perpendicular a $y=mx+n$</td><td>$f'(x)=-\dfrac1m$</td></tr><tr><td>Tangente horizontal</td><td>$f'(x)=0$</td></tr><tr><td>Pendiente máxima o mínima</td><td>Extremos de $f'$: $f''(x)=0$ y su signo</td></tr><tr><td>Paralela a la recta que pasa por $A$ y $B$</td><td>$f'(x)=\dfrac{y_B-y_A}{x_B-x_A}$</td></tr></tbody></table></div><p class="nota">De la ecuación sale $x$. Después calcula $f(x)$ para tener el punto.</p>
+  <div class="ppau" data-a="3" data-s="Paralela o con pendiente dada"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Hallar los parámetros</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Dato del enunciado</th><th>Ecuación</th></tr></thead><tbody><tr><td>Pasa por $(p,q)$</td><td>$f(p)=q$</td></tr><tr><td>En $x=p$ la tangente es $y=mx+n$</td><td>$f'(p)=m$ y $f(p)=mp+n$</td></tr><tr><td>En $x=p$ la normal tiene pendiente $m$</td><td>$f'(p)=-\dfrac1m$</td></tr><tr><td>Punto crítico en $x=p$</td><td>$f'(p)=0$</td></tr></tbody></table></div><p class="nota">De una recta tangente salen dos ecuaciones: la pendiente y el punto.</p>
+  <div class="ppau" data-a="3" data-s="Hallar los parámetros"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="derivabilidad.html"><small>Anterior</small><b>2. Continuidad y derivabilidad</b></a><a class="sig" href="asintotas.html"><small>Siguiente</small><b>4. Asíntotas</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/grafica.js?v=20261226a5" defer></script>
+<script>addEventListener("load",()=>{let t=0;const p=()=>{t=0;if(window.pintaGrafs)pintaGrafs()};new MutationObserver(()=>{t=t||requestAnimationFrame(p)}).observe(document.body,{childList:true,subtree:true});p()})</script>
+</body>
+</html>

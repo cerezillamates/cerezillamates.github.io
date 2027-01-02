@@ -1,0 +1,23 @@
+/* Para la PAU: «Tres al día» (repaso.js) y los exponentes de las fichas */
+/* el enunciado, con letra de imprenta como en el examen */
+body.marco #teoria .pa-enun{font-size:calc(var(--letra,1)*1.2rem);font-weight:400;line-height:1.5}
+.pa-enun p{margin:.45em 0}.pa-enun p:first-child{margin-top:0}
+.marco .tarjeta-tipo h3 small,.marco .m-tit small{font-size:.62em;font-weight:600;color:#5a6274;margin-left:.5em}
+/* el exponente de una matriz (A⁻¹, Aᵗ), despegado de la letra */
+.marco .katex .mathnormal+.msupsub{margin-left:.08em}
+.pa-bot{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:.8em 0}
+body.marco #teoria .pa-b{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;box-sizing:border-box;padding:4px 18px 6px;border:2px solid var(--b-azul);border-radius:10px;background:#fff;color:var(--b-azul);font:700 1.05em/1.1 var(--boli);text-decoration:none;cursor:pointer}
+body.marco #teoria .pa-b:hover{background:#eef2fc}
+body.marco #teoria .pa-b:is(.lleno,[aria-pressed="true"]){background:var(--b-azul);color:#fff}
+body.marco #teoria .pa-b.ve{border-color:var(--b-verde);color:var(--b-verde)}body.marco #teoria .pa-b.ve[aria-pressed="true"]{background:var(--b-verde);color:#fff}
+body.marco #teoria .pa-b.ro{border-color:var(--b-rojo);color:var(--b-rojo)}body.marco #teoria .pa-b.ro[aria-pressed="true"]{background:var(--b-rojo);color:#fff}
+.pa-temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 24px;margin:.4em 0}
+.pa-temas label{display:flex;align-items:center;gap:12px;min-height:46px;font:600 1em/1.1 var(--boli);cursor:pointer}
+.pa-temas input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--b-azul)}
+.pa-fila{display:grid;grid-template-columns:minmax(0,9.2em) minmax(0,1fr);gap:4px 14px;align-items:start;margin:.35em 0}
+.pa-fila b{font:600 1em/1.2 var(--boli)}.pa-fila>span{display:flex;flex-wrap:wrap;gap:5px}
+.pa-fila a,.pa-ley i{width:24px;height:24px;box-sizing:border-box;border:1.6px solid #8d97ab;border-radius:4px;background:#fff}
+.pa-fila a:hover{outline:3px solid #9db1ea}
+.pa-fila .e1,.pa-ley .e1{background:#f3b3b5;border-color:var(--b-rojo)}.pa-fila .e2,.pa-ley .e2{background:#ffdf8a;border-color:#a66f00}.pa-fila .e3,.pa-ley .e3{background:#3f9a66;border-color:var(--b-verde)}
+.pa-ley{display:flex;flex-wrap:wrap;gap:6px 24px}.pa-ley span{display:inline-flex;align-items:center;gap:8px}.pa-ley i{display:inline-block;width:18px;height:18px}
+@media (max-width:760px){.pa-fila{grid-template-columns:minmax(0,1fr)}.pa-fila a{width:28px;height:28px}.marco .m-tit small{font-size:.52em;white-space:nowrap}body.marco #teoria .pa-enun{font-size:1.06rem}}

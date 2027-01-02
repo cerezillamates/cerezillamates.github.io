@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectas y planos · Geometría · 2.º Bach Ciencias</title>
+<meta name="description" content="Rectas y planos para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Geometría: Rectas y planos">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/geometria/rectas-planos.html">
+<meta property="og:title" content="Rectas y planos · Geometría · 2.º Bach Ciencias">
+<meta property="og:description" content="Rectas y planos para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102b">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-3" data-tema="Geometría" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-3">Geometría</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Rectas y planos</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-3">Geometría</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Geometría, apartado 2</p>
+  <h1>Rectas y planos</h1>
+  <p class="entrada">Una recta se escribe con un punto y un vector director. Un plano, con un punto y un vector normal.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>En la forma continua, el signo cambia: $\dfrac{x+1}2$ pasa por $x=-1$.</li><li>En el plano, $(A,B,C)$ es perpendicular. En la recta, $(u_1,u_2,u_3)$ es paralelo.</li></ul>
+  <h3>Truco</h3><ul><li>Al acabar, sustituye los puntos del enunciado en el plano.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Ecuaciones de la recta</h3>
+  <div class="recuadro def"><span class="tit">Recta por $A(a_1,a_2,a_3)$ con director $\vec u=(u_1,u_2,u_3)$</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Forma</th><th>Ecuación</th></tr></thead><tbody><tr><td>Vectorial</td><td>$(x,y,z)=(a_1,a_2,a_3)+t\,(u_1,u_2,u_3),\ t\in\mathbb{R}$</td></tr><tr><td>Paramétricas</td><td>$x=a_1+t\,u_1,\quad y=a_2+t\,u_2,\quad z=a_3+t\,u_3$</td></tr><tr><td>Continua</td><td>$\dfrac{x-a_1}{u_1}=\dfrac{y-a_2}{u_2}=\dfrac{z-a_3}{u_3}$</td></tr><tr><td>Implícitas (dos planos)</td><td>$Ax+By+Cz+D=0,\quad A^\prime x+B^\prime y+C^\prime z+D^\prime=0$</td></tr></tbody></table></div></div><p class="nota">La forma continua solo se escribe si $u_1$, $u_2$ y $u_3$ son distintos de 0. Por dos puntos: $\vec u=\overrightarrow{AB}$.</p>
+  <div class="ppau" data-a="2" data-s="Ecuaciones de la recta"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Recta dada por dos planos</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Resuelvo el sistema de las dos ecuaciones</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Una incógnita es el parámetro $t$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Los coeficientes de $t$ son el director</div></div></div><div class="recuadro def"><span class="tit">Solo el vector director</span><div class="formula">$$ \vec u=\vec n_1\times\vec n_2 $$</div><p>La recta está en los dos planos: es perpendicular a los dos normales.</p></div><p class="nota">Para tener un punto, da un valor a una incógnita y resuelve las otras dos.</p>
+  <div class="ppau" data-a="2" data-s="Recta dada por dos planos"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Ecuación del plano</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">Plano por $A$ con normal $\vec n=(A,B,C)$</span><div class="formula">$$ \pi\equiv Ax+By+Cz+D=0 $$</div><p>$D$ sale al sustituir un punto del plano.</p></div></div><div><figure class="dpb" style="max-width:310px"><svg viewBox="0 0 270 140" role="img" aria-label="Un plano con su vector normal y una recta con su vector director"><polygon points="20,120 70,72 250,72 200,120" fill="#1f4fd8" fill-opacity="0.13" stroke="#1f4fd8" stroke-width="1.5"/><line x1="110" y1="98" x2="110" y2="34" stroke="#b3261e" stroke-width="2.4"/><polygon points="110.0,28.0 106.3,36.2 113.7,36.2" fill="#b3261e"/><path d="M110.0 89.0L119.0 89.0L119.0 98.0" fill="none" stroke="#5a6478" stroke-width="1.4"/><circle cx="110" cy="98" r="3.6" fill="#1c2430"/><text x="94" y="102" style="fill:#1c2430">A</text><text x="118" y="36" style="fill:#b3261e">n</text><line x1="140" y1="104" x2="190.231" y2="89.6483" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="196.0,88.0 187.1,86.7 189.1,93.8" fill="#1f4fd8"/><text x="170" y="112" style="fill:#1f4fd8">u</text><text x="222" y="90" style="fill:#1c2430">π</text></svg></figure></div></div><div class="recuadro def"><span class="tit">¿Cómo saco el normal?</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Me dan</th><th>Vector normal</th></tr></thead><tbody><tr><td>Un punto y dos direcciones $\vec u$, $\vec v$</td><td>$\vec n=\vec u\times\vec v$</td></tr><tr><td>Tres puntos $A$, $B$, $C$ no alineados</td><td>$\vec n=\overrightarrow{AB}\times\overrightarrow{AC}$</td></tr><tr><td>Un plano paralelo</td><td>El mismo normal</td></tr><tr><td>Una recta perpendicular</td><td>$\vec n$ = director de la recta</td></tr></tbody></table></div></div>
+  <div class="ppau" data-a="2" data-s="Ecuación del plano"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Plano que contiene a una recta</h3>
+  <div class="recuadro def"><span class="tit">El plano contiene a $r$: ya tengo un punto $A$ y una dirección $\vec u$</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Además…</th><th>Vector normal</th></tr></thead><tbody><tr><td>pasa por $P\notin r$</td><td>$\vec n=\vec u\times\overrightarrow{AP}$</td></tr><tr><td>es paralelo a $s$, de director $\vec v$</td><td>$\vec n=\vec u\times\vec v$</td></tr><tr><td>contiene a $s$, que corta a $r$</td><td>$\vec n=\vec u\times\vec v$</td></tr><tr><td>contiene a $s$, paralela a $r$</td><td>$\vec n=\vec u\times\overrightarrow{AB}$, con $B\in s$</td></tr><tr><td>es perpendicular a $\pi$</td><td>$\vec n=\vec u\times\vec n_\pi$</td></tr></tbody></table></div></div><p class="nota">Si al hacer el producto sale $\vec0$, las dos direcciones son la misma: hace falta otra.</p>
+  <div class="ppau" data-a="2" data-s="Plano que contiene a una recta"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="vectores.html"><small>Anterior</small><b>1. Vectores</b></a><a class="sig" href="posiciones.html"><small>Siguiente</small><b>3. Posiciones relativas</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

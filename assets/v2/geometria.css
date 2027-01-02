@@ -1,0 +1,8 @@
+/* Geometría (2.º Bach Ciencias): las flechas de los vectores. La regla general svg{max-width:100%} las dejaba con ancho 0 */
+.mano figure.hoja-graf{width:100%;max-width:520px}
+.mano svg.mano-graf{display:block;width:100%;height:auto}
+.fig-opt{margin:6px 0}
+.b-mov{display:none}@media (max-width:760px){.b-mov{display:block}.b-pc{display:none}}
+.mano .res .katex{border-bottom:3px double #1f3aa8;padding-bottom:1px}
+.mano .res .katex:has(.mfrac){display:inline-block;padding-bottom:.1em}
+.katex .accent-body svg,.katex .overlay svg,.katex .svg-align svg{max-width:none}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posiciones relativas · Geometría · 2.º Bach Ciencias</title>
+<meta name="description" content="Posiciones relativas para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Geometría: Posiciones relativas">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/geometria/posiciones.html">
+<meta property="og:title" content="Posiciones relativas · Geometría · 2.º Bach Ciencias">
+<meta property="og:description" content="Posiciones relativas para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102b">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-3" data-tema="Geometría" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-3">Geometría</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Posiciones relativas</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-3">Geometría</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Geometría, apartado 3</p>
+  <h1>Posiciones relativas</h1>
+  <p class="entrada">Cada plano es una ecuación. Los puntos comunes son las soluciones del sistema.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$\vec u\cdot\vec n=0$ no basta: falta ver si la recta está contenida.</li><li>Usa un parámetro distinto en cada recta.</li></ul>
+  <h3>Truco</h3><ul><li>«No se cortan» no es lo mismo que «paralelas»: en el espacio también se cruzan.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Recta y plano</h3>
+  <div class="recuadro def"><span class="tit">Recta $r$ ($A$, $\vec u$) y plano $\pi$ ($\vec n$)</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>$\vec u\cdot\vec n$</th><th>¿$A$ está en $\pi$?</th><th>Posición</th></tr></thead><tbody><tr><td>$\ne0$</td><td>No hace falta mirarlo</td><td>Secantes: se cortan en un punto</td></tr><tr><td>$=0$</td><td>No</td><td>Paralelos</td></tr><tr><td>$=0$</td><td>Sí</td><td>$r$ está contenida en $\pi$</td></tr></tbody></table></div></div><div class="recuadro def"><span class="tit">Punto de corte</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Recta en paramétricas</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Sustituyo $x$, $y$, $z$ en el plano</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Saco $t$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Sustituyo $t$ en la recta</div></div></div></div>
+  <div class="ppau" data-a="3" data-s="Recta y plano"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Dos planos</h3>
+  <div class="recuadro def"><span class="tit">$\pi_1\equiv Ax+By+Cz+D=0$ y $\pi_2\equiv A^\prime x+B^\prime y+C^\prime z+D^\prime=0$</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Coeficientes</th><th>Posición</th><th>Puntos comunes</th></tr></thead><tbody><tr><td>$(A,B,C)$ y $(A^\prime,B^\prime,C^\prime)$ no proporcionales</td><td>Secantes</td><td>Una recta</td></tr><tr><td>Proporcionales, y $D$, $D^\prime$ no siguen la proporción</td><td>Paralelos</td><td>Ninguno</td></tr><tr><td>Los cuatro, proporcionales</td><td>Coincidentes</td><td>Todo el plano</td></tr></tbody></table></div></div>
+  <div class="ppau" data-a="3" data-s="Dos planos"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Tres planos</h3>
+  <div class="recuadro def"><span class="tit">Tres planos: un sistema de 3 ecuaciones</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>$\operatorname{rg}A$</th><th>$\operatorname{rg}A^*$</th><th>Sistema</th><th>Posición</th></tr></thead><tbody><tr><td>3</td><td>3</td><td>S.C.D.</td><td>Se cortan en un punto</td></tr><tr><td>2</td><td>2</td><td>S.C.I.</td><td>Se cortan en una recta</td></tr><tr><td>2</td><td>3</td><td>S.I.</td><td>Sin puntos comunes: prisma, o dos paralelos y otro que los corta</td></tr><tr><td>1</td><td>1</td><td>S.C.I.</td><td>Coincidentes</td></tr><tr><td>1</td><td>2</td><td>S.I.</td><td>Paralelos, y puede haber dos coincidentes</td></tr></tbody></table></div></div><p class="nota">Con $\operatorname{rg}A=2$ hay que mirar los planos de dos en dos: si dos normales son proporcionales, esos dos planos son paralelos o coincidentes.</p>
+  <div class="ppau" data-a="3" data-s="Tres planos"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Dos rectas</h3>
+  <div class="recuadro def"><span class="tit">$r$ ($A$, $\vec u$) y $s$ ($B$, $\vec v$)</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>$\vec u$ y $\vec v$</th><th>Después miro</th><th>Posición</th></tr></thead><tbody><tr><td>Proporcionales</td><td>$B\in r$</td><td>Coincidentes</td></tr><tr><td>Proporcionales</td><td>$B\notin r$</td><td>Paralelas</td></tr><tr><td>No proporcionales</td><td>$[\overrightarrow{AB},\vec u,\vec v]=0$</td><td>Secantes</td></tr><tr><td>No proporcionales</td><td>$[\overrightarrow{AB},\vec u,\vec v]\ne0$</td><td>Se cruzan</td></tr></tbody></table></div></div><div class="dpb-dos"><figure class="dpb" style="max-width:138px"><svg viewBox="0 0 120 100" role="img" aria-label="Secantes"><line x1="10" y1="76" x2="110" y2="24" stroke="#1c2430" stroke-width="2"/><line x1="14" y1="24" x2="106" y2="80" stroke="#1f4fd8" stroke-width="2"/><circle cx="59" cy="51" r="3.6" fill="#1c2430"/></svg><figcaption>Secantes</figcaption></figure><figure class="dpb" style="max-width:138px"><svg viewBox="0 0 120 100" role="img" aria-label="Paralelas"><line x1="10" y1="62" x2="104" y2="18" stroke="#1c2430" stroke-width="2"/><line x1="18" y1="86" x2="112" y2="42" stroke="#1f4fd8" stroke-width="2"/></svg><figcaption>Paralelas</figcaption></figure><figure class="dpb" style="max-width:138px"><svg viewBox="0 0 120 100" role="img" aria-label="Se cruzan"><line x1="60" y1="8" x2="60" y2="38" stroke="#1c2430" stroke-width="2"/><line x1="60" y1="54" x2="60" y2="92" stroke="#1c2430" stroke-width="2"/><line x1="8" y1="62" x2="112" y2="32" stroke="#1f4fd8" stroke-width="2"/></svg><figcaption>Se cruzan</figcaption></figure></div><p class="nota">Para el punto de corte, usa un parámetro distinto en cada recta: $t$ y $\lambda$.</p>
+  <div class="ppau" data-a="3" data-s="Dos rectas"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="rectas-planos.html"><small>Anterior</small><b>2. Rectas y planos</b></a><a class="sig" href="simetricos.html"><small>Siguiente</small><b>4. Ángulos y simétricos</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>
