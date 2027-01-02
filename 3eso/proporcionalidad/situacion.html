@@ -190,7 +190,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.85rem}
 .hintbox{display:flex;flex-wrap:wrap;gap:8px}
 .hintbox .node{flex:1 1 180px;text-align:left;font-size:.92rem}
 .hintbox .pista{flex:1 1 100%;margin:0;padding:10px 14px;border-radius:12px;background:var(--yellow-bg);border:2px solid var(--line);font-size:1.02rem}
-.hintbox .pista::before{content:'💡 ';}
+.hintbox .pista::before{content:'';}
 .solbox{background:var(--blue-bg);border:2px solid var(--blue);border-radius:12px;padding:10px 12px;font-size:1.02rem;line-height:2}
 .solbox .res{color:var(--blue)}
 .ptchip{font-size:.8rem;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--yellow-bg,#fff3c4);color:var(--ink);border:2px solid var(--line)}
@@ -269,7 +269,9 @@ footer{margin-top:30px;color:var(--muted);font-size:.85rem}
 .sa-ir .tr span{display:block;height:100%;background:var(--blue)}
 .sa-en{display:flex;height:34px;border-radius:10px;overflow:hidden;border:2px solid var(--line)}
 .sa-en div{display:grid;place-items:center;font-size:.8rem;font-weight:700;color:#1d2433;white-space:nowrap;overflow:hidden}
-.sa-en .hc{background:#ffe3a8}.sa-en .gr{background:#f6c7c2}.sa-en .pr{background:#c9e8d4}
+.hc{background:#ffe3a8}.gr{background:#f6c7c2}.pr{background:#c9e8d4}
+.sa-tl h3{color:inherit!important}.sa-ex .steps li{flex-wrap:nowrap;gap:10px;align-items:flex-start}.sa-ex .steps .k{flex:none}
+.sa-ley{margin:6px 0 0;font-size:.85rem}.sa-ley span{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin:0 5px 0 12px}.sa-ley span:first-child{margin-left:0}
 .sa-tbl-wrap{overflow-x:auto}
 .sa-tbl{border-collapse:collapse;width:100%;font-size:.92rem}
 .sa-tbl th,.sa-tbl td{border:2px solid var(--line);padding:5px 7px;text-align:center}
@@ -429,23 +431,23 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
 <div style="max-width:1100px;margin:0 auto;padding:14px">
   <p class="sa-top" style="margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px"><a href="./">← Tema 3 · Proporcionalidad (3.º ESO)</a><button class="btn" id="saProy" type="button">Proyectar en la pizarra</button></p>
   <section class="view" id="v-sa">
-    <h2>🛒 Situación de aprendizaje: ¿es saludable nuestra cesta de la compra?</h2>
-    <div class="vids"><a href="https://www.educaciontrespuntocero.com/familias/leer-etiquetas-nutricionales/" target="_blank" rel="noopener">📖 Claves para leer las etiquetas nutricionales</a></div>
+    <h2>Situación de aprendizaje: ¿es saludable nuestra cesta de la compra?</h2>
+    <div class="vids"><a href="https://www.educaciontrespuntocero.com/familias/leer-etiquetas-nutricionales/" target="_blank" rel="noopener">Claves para leer las etiquetas nutricionales</a></div>
 
     <div class="sa-hero">
-      <div class="node c-y"><h3>🎯 El reto</h3><p>Mirad las etiquetas de los productos que compráis en casa y calculad sus <b>porcentajes</b>. ¿Comemos de forma <b>saludable y equilibrada</b>? ¿Qué cambiaríamos?</p></div>
-      <div class="node c-b"><h3>🖼 Producto final</h3><p>Un trabajo por grupo en <b>Moodle, el lunes</b>: la tabla de vuestra cesta, un gráfico, el semáforo y vuestras conclusiones.</p></div>
-      <div class="node c-d"><h3>👥 Cómo</h3><p>Grupos de 3 o 4. Cada alumno trae de casa <b>3 etiquetas</b> (foto o envase): algo del desayuno, algo de la merienda y algo de la comida. Se trabaja en <b>una sesión</b> de clase.</p></div>
+      <div class="node c-y"><h3>El reto</h3><p>Mirad las etiquetas de los productos que compráis en casa y calculad sus <b>porcentajes</b>. ¿Comemos de forma <b>saludable y equilibrada</b>? ¿Qué cambiaríamos?</p></div>
+      <div class="node c-b"><h3>Producto final</h3><p>Un trabajo por grupo en <b>Moodle, el lunes</b>: la tabla de vuestra cesta, un gráfico, el semáforo y vuestras conclusiones.</p></div>
+      <div class="node c-d"><h3>Cómo</h3><p>Grupos de 3 o 4. Cada alumno trae de casa <b>3 etiquetas</b> (foto o envase): algo del desayuno, algo de la merienda y algo de la comida. Se trabaja en <b>una sesión</b> de clase.</p></div>
     </div>
 
-    <h3 class="sa-h">🗓 Paso a paso</h3>
+    <h3 class="sa-h">Paso a paso</h3>
     <ol class="sa-steps">
-      <li><span class="k">🏠</span><div><b>Antes · en casa</b><p>Haz una foto (o copia) de la <b>tabla nutricional</b> de 3 productos: la columna <b>«por 100 g»</b> y el tamaño de la <b>ración</b>.</p></div></li>
-      <li><span class="k">1</span><div><b>En clase · una sesión</b><p>Leemos juntos la etiqueta de los cereales. Después cada grupo pasa sus productos por la calculadora proyectada (% de azúcar, grasa y sal, semáforo y % del día) y los junta en la tabla de la cesta.</p></div></li>
-      <li><span class="k">📤</span><div><b>Lunes · Moodle</b><p>Un trabajo por grupo: la tabla (en PDF con el botón de la cesta), un gráfico, las conclusiones y vuestro cambio saludable.</p></div></li>
+      <li><span class="k">1</span><div><b>Antes · en casa</b><p>Haz una foto (o copia) de la <b>tabla nutricional</b> de 3 productos: la columna <b>«por 100 g»</b> y el tamaño de la <b>ración</b>.</p></div></li>
+      <li><span class="k">2</span><div><b>En clase · una sesión</b><p>Leemos juntos la etiqueta de los cereales. Después cada grupo pasa sus productos por la calculadora proyectada (% de azúcar, grasa y sal, semáforo y % del día) y los junta en la tabla de la cesta.</p></div></li>
+      <li><span class="k">3</span><div><b>Lunes · Moodle</b><p>Un trabajo por grupo: la tabla (en PDF con el botón de la cesta), un gráfico, las conclusiones y vuestro cambio saludable.</p></div></li>
     </ol>
 
-    <h3 class="sa-h">🔎 Cómo se lee una etiqueta</h3>
+    <h3 class="sa-h">Cómo se lee una etiqueta</h3>
     <div class="sa-label-wrap">
       <div class="sa-label" aria-label="Ejemplo de etiqueta nutricional">
         <div class="sa-lt">Información nutricional</div>
@@ -466,25 +468,25 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
       </div>
     </div>
 
-    <h3 class="sa-h">🚦 Lo que hay que saber</h3>
+    <h3 class="sa-h">Lo que hay que saber</h3>
     <div class="sa-ref">
-      <div class="node c-g sa-tl"><h3>🚦 Semáforo (por 100 g)</h3>
+      <div class="node c-g sa-tl"><h3>Semáforo (por 100 g)</h3>
         <div class="sa-tlrow"><b>Azúcares</b><span class="tl g">≤ 5 g</span><span class="tl a">5 – 22,5 g</span><span class="tl r">&gt; 22,5 g</span></div>
         <div class="sa-tlrow"><b>Grasas</b><span class="tl g">≤ 3 g</span><span class="tl a">3 – 17,5 g</span><span class="tl r">&gt; 17,5 g</span></div>
         <div class="sa-tlrow"><b>Saturadas</b><span class="tl g">≤ 1,5 g</span><span class="tl a">1,5 – 5 g</span><span class="tl r">&gt; 5 g</span></div>
         <div class="sa-tlrow"><b>Sal</b><span class="tl g">≤ 0,3 g</span><span class="tl a">0,3 – 1,5 g</span><span class="tl r">&gt; 1,5 g</span></div>
         <p class="muted">🟢 poco · 🟡 medio · 🔴 mucho. Son los límites del semáforo nutricional británico (para alimentos; las bebidas tienen otros).</p></div>
-      <div class="node c-b"><h3>📅 Lo que puedes tomar al día (IR)</h3>
-        <p>⚡ Energía <b>2000 kcal</b> · 🧈 Grasas <b>70 g</b> · saturadas <b>20 g</b></p>
-        <p>🍞 Hidratos <b>260 g</b> · azúcares <b>90 g</b> · 🥚 Proteínas <b>50 g</b> · 🧂 Sal <b>6 g</b></p>
+      <div class="node c-b"><h3>Lo que puedes tomar al día (IR)</h3>
+        <p>Energía <b>2000 kcal</b> · Grasas <b>70 g</b> · saturadas <b>20 g</b></p>
+        <p>Hidratos <b>260 g</b> · azúcares <b>90 g</b> · Proteínas <b>50 g</b> · Sal <b>6 g</b></p>
         <p class="muted">Son las ingestas de referencia de un adulto medio que usan las etiquetas en Europa.</p></div>
-      <div class="node c-d"><h3>⚖ Dieta equilibrada</h3>
+      <div class="node c-d"><h3>Dieta equilibrada</h3>
         <p>De toda la energía del día:</p>
-        <p>🍞 hidratos <b>50 – 55 %</b> · 🧈 grasas <b>30 – 35 %</b> · 🥚 proteínas <b>10 – 15 %</b></p>
+        <p>hidratos <b>50 – 55 %</b> · grasas <b>30 – 35 %</b> · proteínas <b>10 – 15 %</b></p>
         <p>Para pasar de gramos a kcal: 1 g de hidratos o de proteínas = <b>4 kcal</b>; 1 g de grasa = <b>9 kcal</b></p></div>
     </div>
 
-    <h3 class="sa-h">👣 Ejemplo resuelto: los cereales del desayuno</h3>
+    <h3 class="sa-h">Ejemplo resuelto: los cereales del desayuno</h3>
     <div class="panel sa-ex">
       <p>Mira la etiqueta de arriba. Lucía desayuna una ración de 30 g de estos cereales.</p>
       <ol class="steps">
@@ -498,7 +500,7 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
       </ol>
     </div>
 
-    <h3 class="sa-h">🧮 Calculadora de etiquetas</h3>
+    <h3 class="sa-h">Calculadora de etiquetas</h3>
     <div class="panel">
       <p class="muted">Copia los datos «por 100 g» de tu etiqueta. Si a alguien le falta una, que elija un producto de la lista: son valores aproximados, parecidos a los de etiquetas reales.</p>
       <div class="chips" id="saEx"></div>
@@ -514,27 +516,27 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
         <label class="f">Sal (g)<input class="n" id="saSal" inputmode="decimal"></label>
       </div>
       <div id="saOut"></div>
-      <div class="btns"><button class="btn" id="saAdd">➕ Añadir a nuestra cesta</button></div>
+      <div class="btns"><button class="btn" id="saAdd">Añadir a nuestra cesta</button></div>
     </div>
 
-    <h3 class="sa-h">🧺 Nuestra cesta (la tabla para Moodle)</h3>
+    <h3 class="sa-h">Nuestra cesta (la tabla para Moodle)</h3>
     <div class="panel" id="sa-print">
       <div class="sa-ptitle">¿Es saludable nuestra cesta? · Grupo <input id="saG" class="sa-gin" placeholder="nombre del grupo" autocomplete="off"></div>
       <div id="saCesta"></div>
-      <div class="btns sa-noprint"><button class="btn" id="saPrint">Guardar la tabla en PDF para Moodle</button><button class="btn ghost" id="saClear">🗑 Vaciar la cesta</button></div>
+      <div class="btns sa-noprint"><button class="btn" id="saPrint">Guardar la tabla en PDF para Moodle</button><button class="btn ghost" id="saClear">Vaciar la cesta</button></div>
     </div>
 
-    <h3 class="sa-h">📤 Lo que entregáis en Moodle</h3>
+    <h3 class="sa-h">Lo que entregáis en Moodle</h3>
     <div class="sa-card">
-      <div class="sa-z sa-z1">🏷 <b>Título</b> · «¿Es saludable nuestra cesta?» · nombres del grupo</div>
-      <div class="sa-z sa-z2">📋 <b>La tabla</b><br>producto · ración · % azúcar · % grasa · % sal · semáforo · azúcar y sal en una ración · % del día</div>
-      <div class="sa-z sa-z3">📊 <b>Gráfico</b><br>barras con el % de azúcar de cada producto (pintadas con su color del semáforo)</div>
-      <div class="sa-z sa-z4">⚖ <b>¿Equilibrada?</b><br>una barra con el % de energía de hidratos, grasas y proteínas, y al lado lo recomendado</div>
-      <div class="sa-z sa-z5">💬 <b>Conclusiones</b><br>3 frases con números</div>
-      <div class="sa-z sa-z6">🔄 <b>Nuestro cambio saludable</b><br>qué producto cambiamos y cuánto bajan los %</div>
+      <div class="sa-z sa-z1"><b>Título</b> · «¿Es saludable nuestra cesta?» · nombres del grupo</div>
+      <div class="sa-z sa-z2"><b>La tabla</b><br>producto · ración · % azúcar · % grasa · % sal · semáforo · azúcar y sal en una ración · % del día</div>
+      <div class="sa-z sa-z3"><b>Gráfico</b><br>barras con el % de azúcar de cada producto (pintadas con su color del semáforo)</div>
+      <div class="sa-z sa-z4"><b>¿Equilibrada?</b><br>una barra con el % de energía de hidratos, grasas y proteínas, y al lado lo recomendado</div>
+      <div class="sa-z sa-z5"><b>Conclusiones</b><br>3 frases con números</div>
+      <div class="sa-z sa-z6"><b>Nuestro cambio saludable</b><br>qué producto cambiamos y cuánto bajan los %</div>
     </div>
     <div class="sa-qs node c-y">
-      <h3>💬 Preguntas para las conclusiones</h3>
+      <h3>Preguntas para las conclusiones</h3>
       <ol>
         <li>¿Qué producto tiene más azúcar <b>en %</b>? ¿Y en <b>una ración</b>? ¿Es el mismo? ¿Por qué?</li>
         <li>¿Cuántos 🔴 tiene vuestra cesta? ¿En qué nutriente hay más rojos?</li>
@@ -544,7 +546,7 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
       </ol>
     </div>
 
-    <h3 class="sa-h">✅ Rúbrica</h3>
+    <h3 class="sa-h">Rúbrica</h3>
     <div class="sa-rub-wrap"><table class="sa-rub">
       <tr><th>Criterio</th><th>4 · Excelente</th><th>3 · Bien</th><th>2 · Regular</th><th>1 · Hay que mejorar</th></tr>
       <tr><td><b>Lectura de etiquetas</b> (20 %)</td><td>Todos los datos bien copiados, con la ración</td><td>Algún dato sin ración</td><td>Varios datos mal copiados</td><td>Faltan etiquetas</td></tr>
@@ -555,7 +557,7 @@ p.try-sub{margin:0 0 6px;color:var(--muted)}
     </table></div>
     <p class="muted">La nota también es un porcentaje: cada criterio pesa lo que dice el paréntesis. Ejemplo: (4 · 0,2 + 3 · 0,3 + 4 · 0,2 + 3 · 0,2 + 4 · 0,1) : 4 = 0,875 → <b>8,75</b>.</p>
 
-    <details class="panel sa-prof"><summary><b>👩‍🏫 Para el profesor</b></summary>
+    <details class="panel sa-prof"><summary><b>Para el profesor</b></summary>
       <p><b>Saberes:</b> porcentajes (el % como decimal, el triángulo F = I × P, porcentaje de una cantidad, qué % representa), proporcionalidad directa (de 100 g a la ración), lectura e interpretación de tablas y gráficos.</p>
       <p><b>Conexiones:</b> Biología y Geología (nutrición y dieta), Educación Física (hábitos saludables) y ODS 3 (salud y bienestar).</p>
       <p><b>Ideas:</b> abrid una tarea en Moodle con entrega el lunes (un archivo por grupo); la tabla de la cesta se guarda en PDF con su botón. Las bebidas usan otros límites del semáforo: mejor dejarlas fuera o comentarlo. Los valores IR son para un adulto medio: sirven para comparar, no son una dieta.</p>
@@ -581,22 +583,22 @@ const SA_NM={kcal:'Energía',gra:'Grasas',sat:'Saturadas',hc:'Hidratos',azu:'Az�
 const SA_U={kcal:'kcal',gra:'g',sat:'g',hc:'g',azu:'g',pro:'g',sal:'g'};
 const SA_ID={kcal:'saKcal',gra:'saGra',sat:'saSat',hc:'saHc',azu:'saAzu',pro:'saPro',sal:'saSal'};
 const SA_PRE=[
-  {name:'🥣 Cereales', n:'Cereales de desayuno', r:30, v:{kcal:380,gra:3,sat:1,hc:80,azu:25,pro:8,sal:0.6}},
-  {name:'🍪 Galletas', n:'Galletas', r:30, v:{kcal:450,gra:16,sat:6,hc:68,azu:24,pro:7,sal:0.7}},
-  {name:'🍞 Pan integral', n:'Pan de molde integral', r:50, v:{kcal:250,gra:4,sat:0.6,hc:42,azu:4,pro:10,sal:1.1}},
-  {name:'🥛 Yogur natural', n:'Yogur natural', r:125, v:{kcal:60,gra:3,sat:2,hc:4.5,azu:4.5,pro:4,sal:0.15}},
-  {name:'🍟 Patatas de bolsa', n:'Patatas fritas de bolsa', r:40, v:{kcal:530,gra:33,sat:3.5,hc:50,azu:0.5,pro:6,sal:1.4}},
-  {name:'🐟 Atún en aceite', n:'Atún en aceite', r:60, v:{kcal:200,gra:10,sat:1.8,hc:0,azu:0,pro:27,sal:1}},
-  {name:'🍫 Crema de cacao', n:'Crema de cacao', r:15, v:{kcal:540,gra:31,sat:10,hc:57,azu:56,pro:6,sal:0.1}},
-  {name:'🌾 Copos de avena', n:'Copos de avena', r:40, v:{kcal:370,gra:7,sat:1.2,hc:59,azu:1,pro:13,sal:0.02}},
-  {name:'🧁 Magdalenas', n:'Magdalenas', r:28, v:{kcal:430,gra:20,sat:2.5,hc:55,azu:25,pro:6,sal:0.8}},
-  {name:'🍫 Barrita de cereales', n:'Barrita de cereales', r:25, v:{kcal:400,gra:10,sat:4,hc:70,azu:30,pro:6,sal:0.4}},
-  {name:'🍓 Mermelada', n:'Mermelada', r:20, v:{kcal:250,gra:0.1,sat:0,hc:60,azu:58,pro:0.4,sal:0.05}},
-  {name:'🍖 Jamón cocido', n:'Jamón cocido', r:30, v:{kcal:110,gra:3,sat:1,hc:1,azu:1,pro:19,sal:2.2}},
-  {name:'🧀 Queso fresco', n:'Queso fresco', r:60, v:{kcal:180,gra:13,sat:9,hc:3,azu:3,pro:12,sal:0.9}},
-  {name:'🍅 Tomate frito', n:'Tomate frito', r:40, v:{kcal:80,gra:3.5,sat:0.4,hc:10,azu:8,pro:1.5,sal:1.2}},
-  {name:'🍕 Pizza congelada', n:'Pizza congelada', r:150, v:{kcal:250,gra:10,sat:4.5,hc:30,azu:3,pro:10,sal:1.3}},
-  {name:'🥜 Cacahuetes salados', n:'Cacahuetes tostados con sal', r:30, v:{kcal:600,gra:49,sat:7,hc:12,azu:4,pro:25,sal:1.2}}
+  {name:'Cereales', n:'Cereales de desayuno', r:30, v:{kcal:380,gra:3,sat:1,hc:80,azu:25,pro:8,sal:0.6}},
+  {name:'Galletas', n:'Galletas', r:30, v:{kcal:450,gra:16,sat:6,hc:68,azu:24,pro:7,sal:0.7}},
+  {name:'Pan integral', n:'Pan de molde integral', r:50, v:{kcal:250,gra:4,sat:0.6,hc:42,azu:4,pro:10,sal:1.1}},
+  {name:'Yogur natural', n:'Yogur natural', r:125, v:{kcal:60,gra:3,sat:2,hc:4.5,azu:4.5,pro:4,sal:0.15}},
+  {name:'Patatas de bolsa', n:'Patatas fritas de bolsa', r:40, v:{kcal:530,gra:33,sat:3.5,hc:50,azu:0.5,pro:6,sal:1.4}},
+  {name:'Atún en aceite', n:'Atún en aceite', r:60, v:{kcal:200,gra:10,sat:1.8,hc:0,azu:0,pro:27,sal:1}},
+  {name:'Crema de cacao', n:'Crema de cacao', r:15, v:{kcal:540,gra:31,sat:10,hc:57,azu:56,pro:6,sal:0.1}},
+  {name:'Copos de avena', n:'Copos de avena', r:40, v:{kcal:370,gra:7,sat:1.2,hc:59,azu:1,pro:13,sal:0.02}},
+  {name:'Magdalenas', n:'Magdalenas', r:28, v:{kcal:430,gra:20,sat:2.5,hc:55,azu:25,pro:6,sal:0.8}},
+  {name:'Barrita de cereales', n:'Barrita de cereales', r:25, v:{kcal:400,gra:10,sat:4,hc:70,azu:30,pro:6,sal:0.4}},
+  {name:'Mermelada', n:'Mermelada', r:20, v:{kcal:250,gra:0.1,sat:0,hc:60,azu:58,pro:0.4,sal:0.05}},
+  {name:'Jamón cocido', n:'Jamón cocido', r:30, v:{kcal:110,gra:3,sat:1,hc:1,azu:1,pro:19,sal:2.2}},
+  {name:'Queso fresco', n:'Queso fresco', r:60, v:{kcal:180,gra:13,sat:9,hc:3,azu:3,pro:12,sal:0.9}},
+  {name:'Tomate frito', n:'Tomate frito', r:40, v:{kcal:80,gra:3.5,sat:0.4,hc:10,azu:8,pro:1.5,sal:1.2}},
+  {name:'Pizza congelada', n:'Pizza congelada', r:150, v:{kcal:250,gra:10,sat:4.5,hc:30,azu:3,pro:10,sal:1.3}},
+  {name:'Cacahuetes salados', n:'Cacahuetes tostados con sal', r:30, v:{kcal:600,gra:49,sat:7,hc:12,azu:4,pro:25,sal:1.2}}
 ];
 let SA_CESTA=[];
 const saLoadStore=()=>{ try{ SA_CESTA=JSON.parse(localStorage.getItem('saCesta'+LEVEL)||'[]')||[]; }catch(e){ SA_CESTA=[]; }
@@ -610,8 +612,9 @@ function saLoad(ex){ $('saN').value=ex.n; $('saR').value=F(ex.r); Object.keys(SA
 function saEnergy(v){ const hc=(v.hc||0)*4, gr=(v.gra||0)*9, pr=(v.pro||0)*4, t=hc+gr+pr; return {hc,gr,pr,t}; }
 function saEnBar(e){ if(!(e.t>0)) return '';
   const p=[e.hc/e.t,e.gr/e.t,e.pr/e.t];
-  return `<div class="sa-en"><div class="hc" style="width:${p[0]*100}%">🍞 ${F(p[0]*100,0)} %</div><div class="gr" style="width:${p[1]*100}%">🧈 ${F(p[1]*100,0)} %</div><div class="pr" style="width:${p[2]*100}%">🥚 ${F(p[2]*100,0)} %</div></div>
-    <div class="sa-en" style="height:22px;margin-top:4px;opacity:.85"><div class="hc" style="width:52.5%">recomendado 50 – 55 %</div><div class="gr" style="width:32.5%">30 – 35 %</div><div class="pr" style="width:15%">10 – 15 %</div></div>`; }
+  return `<div class="sa-en"><div class="hc" style="width:${p[0]*100}%">${F(p[0]*100,0)} %</div><div class="gr" style="width:${p[1]*100}%">${F(p[1]*100,0)} %</div><div class="pr" style="width:${p[2]*100}%">${F(p[2]*100,0)} %</div></div>
+    <div class="sa-en" style="height:22px;margin-top:4px;opacity:.85"><div class="hc" style="width:52.5%">recomendado 50 – 55 %</div><div class="gr" style="width:32.5%">30 – 35 %</div><div class="pr" style="width:15%">10 – 15 %</div></div>
+    <p class="sa-ley"><span class="hc"></span>hidratos <span class="gr"></span>grasas <span class="pr"></span>proteínas</p>`; }
 function saCalc(){
   const d=saRead(), v=d.v, r=d.r, out=$('saOut');
   if(!['azu','gra','sat','sal'].every(k=>isFinite(v[k]))){ out.innerHTML='<p class="muted">Rellena al menos azúcares, grasas, saturadas y sal.</p>'; return; }
@@ -626,9 +629,9 @@ function saCalc(){
        sal: ${F(r)} · ${F(v.sal/100,4)} = <b>${F(qs,2)} g</b> → ${fr(F(qs,2),'6')} = ${F(qs/6,3)} → <b>${F(qs/6*100,0)} %</b> de la sal del día</p>`+ir;
   }
   const e=saEnergy(v);
-  out.innerHTML=`<div class="sa-res"><div><b>🚦 Por cada 100 g (= %)</b><div class="sa-row" style="margin-top:6px">${sem}</div></div>
+  out.innerHTML=`<div class="sa-res"><div><b>Por cada 100 g (= %)</b><div class="sa-row" style="margin-top:6px">${sem}</div></div>
     <div>${ir||'<p class="muted">Escribe la ración para saber cuánto tomas.</p>'}</div>
-    ${e.t>0?`<div><b>⚖ ¿De dónde sale su energía?</b> hidratos ${F(v.hc)} · 4 = ${F(e.hc)} kcal · grasas ${F(v.gra)} · 9 = ${F(e.gr)} kcal · proteínas ${F(v.pro)} · 4 = ${F(e.pr)} kcal${saEnBar(e)}</div>`:''}</div>`;
+    ${e.t>0?`<div><b>¿De dónde sale su energía?</b> hidratos ${F(v.hc)} · 4 = ${F(e.hc)} kcal · grasas ${F(v.gra)} · 9 = ${F(e.gr)} kcal · proteínas ${F(v.pro)} · 4 = ${F(e.pr)} kcal${saEnBar(e)}</div>`:''}</div>`;
 }
 function saCesta(){
   const el=$('saCesta');
@@ -642,15 +645,15 @@ function saCesta(){
   const e={hc:T.hc*4,gr:T.gra*9,pr:T.pro*4}; e.t=e.hc+e.gr+e.pr;
   const ok=e.t>0?[[e.hc/e.t,.5,.55],[e.gr/e.t,.3,.35],[e.pr/e.t,.1,.15]].map(([x,a,b])=>x<a-0.005?'poco':(x>b+0.005?'mucho':'bien')):[];
   const nm=['hidratos','grasas','proteínas'];
-  const verdict=e.t>0?(ok.every(x=>x==='bien')?'✅ La energía se reparte como recomiendan: ¡equilibrada!':'⚠ No está equilibrada: '+ok.map((x,i)=>x==='bien'?'':`${x==='mucho'?'demasiadas':'pocas'} ${nm[i]}`).filter(Boolean).join(', ')+'.'):'';
+  const verdict=e.t>0?(ok.every(x=>x==='bien')?'La energía se reparte como recomiendan: ¡equilibrada!':'No está equilibrada: '+ok.map((x,i)=>x==='bien'?'':`${x==='mucho'?(i?'demasiadas':'demasiados'):(i?'pocas':'pocos')} ${nm[i]}`).filter(Boolean).join(', ')+'.'):'';
   const maxA=Math.max(30,...SA_CESTA.map(d=>d.v.azu));
   const chart=SA_CESTA.map(d=>{ const l=saLvl('azu',d.v.azu), col={g:'#9fd8b3',a:'#ffd86b',r:'#f2a39b'}[l];
     return `<div class="sa-bar"><span>${esc(d.n)}</span><div class="tr"><span style="width:${d.v.azu/maxA*100}%;background:${col}">${F(d.v.azu)} %</span></div></div>`; }).join('');
   el.innerHTML=`<div class="sa-tbl-wrap"><table class="sa-tbl"><thead><tr><th>Producto</th><th>Ración</th><th>% azúcar</th><th>% grasa</th><th>% sal</th><th>Semáforo<br><small>azúcar · grasa · saturadas · sal</small></th>
     <th>Azúcar en 1 ración</th><th>% del azúcar del día</th><th>Sal en 1 ración</th><th>% de la sal del día</th></tr></thead><tbody>${rows}</tbody>
     <tfoot><tr><td>Una ración de cada</td><td></td><td colspan="3">🔴 en total: ${reds}</td><td></td><td>${F(T.azu)} g</td><td>${F(T.azu/90*100,0)} %</td><td>${F(T.sal,2)} g</td><td>${F(T.sal/6*100,0)} %</td></tr></tfoot></table></div>
-    <div class="sa-chart"><b>📊 % de azúcar de cada producto</b>${chart}</div>
-    ${e.t>0?`<div class="sa-chart"><b>⚖ Energía de toda la cesta (una ración de cada): ${F(e.t,0)} kcal</b>${saEnBar(e)}</div><div class="sa-verdict"><b>${verdict}</b></div>`:''}`;
+    <div class="sa-chart"><b>% de azúcar de cada producto</b>${chart}</div>
+    ${e.t>0?`<div class="sa-chart"><b>Energía de toda la cesta (una ración de cada): ${F(e.t,0)} kcal</b>${saEnBar(e)}</div><div class="sa-verdict"><b>${verdict}</b></div>`:''}`;
   el.querySelectorAll('.sa-x').forEach(b=>b.addEventListener('click',()=>{ SA_CESTA.splice(+b.dataset.i,1); saSave(); saCesta(); }));
 }
 function saPrintPrep(){
