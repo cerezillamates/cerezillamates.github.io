@@ -93,6 +93,9 @@ function inicio(){
 }
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+/* lo que escribe el alumno: coma o punto, fracción (3/4) y miles con punto (12.000) */
+function lee1(s, sol){ s = s.replace(/\s/g,"").replace(/−/g,"-"); if(/^-?\d{1,3}(\.\d{3})+$/.test(s) && Math.abs(sol) >= 1000) s = s.replace(/\./g,""); s = s.replace(/,/g,".");
+  const q = /^(-?[\d.]+)\/(-?[\d.]+)$/.exec(s); return q ? q[1]/q[2] : parseFloat(s); }
 /* en los temas nuevos las opciones salen en distinto orden cada vez */
 function orden(p){ const r = p.opciones.map((_,k)=>k); if(B) for(let k=r.length-1;k>0;k--){ const j = Math.floor(Math.random()*(k+1)); [r[k],r[j]] = [r[j],r[k]]; } return r; }
 function pregunta(){
@@ -103,7 +106,7 @@ function pregunta(){
   enCurso = !practica;
   const campo = p.opciones
     ? `<div class="bt-ops">${orden(p).map(k=>`<button class="bt-op" data-k="${k}">${tx(p.opciones[k])}</button>`).join("")}</div>`
-    : `<div class="bt-num"><input id="r" inputmode="decimal" autocomplete="off" placeholder="tu resultado">${p.unidad?`<span>${p.unidad}</span>`:""}<button class="bt-b main" id="comp">Comprobar</button></div>`;
+    : `<div class="bt-num"><input id="r" inputmode="decimal" autocomplete="off" placeholder="tu resultado">${T.test.some(x=>x.sol < 0) ? `<button class="bt-b bt-signo" id="signo" type="button" aria-label="Cambiar el signo">+/−</button>` : ""}${p.unidad?`<span>${p.unidad}</span>`:""}<button class="bt-b main" id="comp">Comprobar</button></div>`;
   pinta(`<section class="bt-card">
     <div class="bt-cab"><span class="bt-sec">${p.sec}</span><span class="bt-cont">Pregunta ${i+1} de ${N}${practica ? "" : ` · llevas ${notaTxt(total)} punto${total === 4 ? "" : "s"}`}</span></div>
     <div class="bt-q">${tx(p.q)}</div>
@@ -114,7 +117,8 @@ function pregunta(){
   if(p.opciones) raiz.querySelectorAll(".bt-op").forEach(b=>b.onclick = () => responde(+b.dataset.k === p.ok, +b.dataset.k, b));
   else {
     const r = document.getElementById("r"); if(innerWidth > 760) r.focus({preventScroll:true});
-    const comp = () => { const v = parseFloat(r.value.replace(/\s/g,"").replace(",", ".").replace("−","-")); if(isNaN(v)){ fb("aviso","Escribe un número (con coma para los decimales)."); return; }
+    const signo = document.getElementById("signo"); if(signo) signo.onclick = () => { r.value = /^\s*[-−]/.test(r.value) ? r.value.replace(/^\s*[-−]/, "") : "-" + r.value; r.focus({preventScroll:true}); };   // el teclado de números del iPhone no tiene el menos
+    const comp = () => { const v = lee1(r.value, p.sol); if(isNaN(v)){ fb("aviso","Escribe un número (con coma para los decimales)."); return; }
       responde(Math.abs(v - p.sol) <= (p.tol!=null ? p.tol : 0.01), null, null); };
     document.getElementById("comp").onclick = comp; r.addEventListener("keydown", e=>{ if(e.key==="Enter") comp(); });
   }
