@@ -7,7 +7,7 @@ K.tema("4.º ESO A", "4eso-a.html", "Probabilidad", "Contar, regla de Laplace, �
  ["Principio del producto", F(["¿Cuántos pasos hay?", "Opciones de cada paso", "Multiplico"]) + C(["Se pueden repetir", R`Clave de 4 cifras:$$10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$$3 camisetas y 4 pantalones:$$3 \cdot 4 = 12$$`], ["No se pueden repetir", R`Cada vez queda uno menos. Podio con 8 atletas:$$8 \cdot 7 \cdot 6 = 336$$`]) + O("Si un paso tiene una condición, como acabar en par, empiezo por él. Con pocos casos, vale un árbol o una lista."), 0,
   [["Matrículas y menús", "<ol><li>a) Un menú tiene 3 primeros, 4 segundos y 2 postres. ¿Cuántos menús hay?</li><li>b) ¿Cuántas claves hay de 2 letras de 27 seguidas de 3 cifras?</li></ol>", [R`a) $$3 \cdot 4 \cdot 2 = 24$$Hay <b>24 menús</b>.`, R`b) $$27 \cdot 27 \cdot 10 \cdot 10 \cdot 10 = 729\,000$$Hay <b>729 000 claves</b>.`]]]],
  ["Ordenar y hacer grupos", A(["Ordenar todos", R`$n!$ $$5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$$`, "a"], ["Elegir y ordenar", R`uno menos cada vez$$6 \cdot 5 \cdot 4 = 120$$`, "v"], ["Hacer grupos", R`divido entre las formas de ordenarlo$$\dfrac{6 \cdot 5 \cdot 4}{3 \cdot 2 \cdot 1} = 20$$`, "r"]) + C(["¿Importa el orden?", "<ul><li>Presidenta y secretaria: <b>sí</b>.</li><li>Dos representantes: <b>no</b>. Ana y Luis es lo mismo que Luis y Ana.</li></ul>"], ["Así", R`De 8 personas, 2 representantes:$$\dfrac{8 \cdot 7}{2 \cdot 1} = 28$$`]) + O("Pregúntate: si cambio el orden, ¿sale algo distinto?"), 0,
-  [["El mismo grupo, dos preguntas", "En una clase de 25 se eligen 3 personas. ¿De cuántas formas, si son <ol><li>a) delegada, subdelegado y secretaria</li><li>b) tres ayudantes iguales</li></ol>", [R`a) Importa el orden.$$25 \cdot 24 \cdot 23 = 13\,800$$`, R`b) No importa.$$\dfrac{25 \cdot 24 \cdot 23}{3 \cdot 2 \cdot 1} = 2300$$`]]]]],
+  [["El mismo grupo, dos preguntas", "En una clase de 25 se eligen 3 personas. ¿De cuántas formas, si son <ol><li>a) delegada, subdelegado y secretaria</li><li>b) tres ayudantes iguales</li></ol>", [R`a) Importa el orden.$$25 \cdot 24 \cdot 23 = 13\,800$$`, R`b) No importa.$$\dfrac{25 \cdot 24 \cdot 23}{3 \cdot 2 \cdot 1} = 2300$$Hay <b>13 800 formas</b> de elegir los cargos y <b>2300</b> de elegir ayudantes.`]]]]],
  ojo:{ojo:["En una clave de 3 cifras vale el 007: el 0 también cuenta."], truco:["Haz primero la cuenta con números pequeños y una lista: así ves si hay que dividir."]},
  c:[
  ["Tengo 5 camisetas, 3 pantalones y 2 pares de zapatillas. ¿De cuántas formas me puedo vestir?", [R`$$5 \cdot 3 \cdot 2 = 30$$Me puedo vestir de <b>30 formas</b>.`]],
@@ -29,10 +29,10 @@ K.tema("4.º ESO A", "4eso-a.html", "Probabilidad", "Contar, regla de Laplace, �
  ojo:{ojo:["Una probabilidad nunca es mayor que 1 ni negativa."], truco:["«Al menos uno» es 1 menos la probabilidad de ninguno."]},
  c:[
  I("Se lanza un dado. Halla la probabilidad de sacar:", [["Un 5",R`$\dfrac{1}{6}$`],["Un número menor que 5",R`$\dfrac{4}{6} = \dfrac{2}{3}$`],["Un 7","$0$"]]),
- ["En una clase hay 12 chicas y 16 chicos. Se elige a alguien al azar. ¿Qué probabilidad hay de que sea chica?", [R`$$\dfrac{12}{28} = \dfrac{3}{7}$$`]],
- ["Se elige un número del 1 al 20. ¿Qué probabilidad hay de que sea primo?", ["2, 3, 5, 7, 11, 13, 17 y 19: son 8." + R`$$\dfrac{8}{20} = \dfrac{2}{5}$$`]],
- ["Se lanzan dos dados. ¿Qué probabilidad hay de que los dos números sean iguales?", ["Hay 6 parejas iguales de 36." + R`$$\dfrac{6}{36} = \dfrac{1}{6}$$`]],
- ["La probabilidad de que llueva mañana es 0,35. ¿Cuál es la de que no llueva?", [R`$$1 - 0,35 = 0,65$$`]],
+ ["En una clase hay 12 chicas y 16 chicos. Se elige a alguien al azar. ¿Qué probabilidad hay de que sea chica?", [R`$$\dfrac{12}{28} = \dfrac{3}{7}$$La probabilidad es $\dfrac{3}{7}$.`]],
+ ["Se elige un número del 1 al 20. ¿Qué probabilidad hay de que sea primo?", ["2, 3, 5, 7, 11, 13, 17 y 19: son 8." + R`$$\dfrac{8}{20} = \dfrac{2}{5}$$La probabilidad es $\dfrac{2}{5}$.`]],
+ ["Se lanzan dos dados. ¿Qué probabilidad hay de que los dos números sean iguales?", ["Hay 6 parejas iguales de 36." + R`$$\dfrac{6}{36} = \dfrac{1}{6}$$La probabilidad es $\dfrac{1}{6}$.`]],
+ ["La probabilidad de que llueva mañana es 0,35. ¿Cuál es la de que no llueva?", [R`$$1 - 0,35 = 0,65$$La probabilidad es <b>0,65</b>.`]],
  ["$P(A) = 0,5$, $P(B) = 0,3$ y $P(A \\cap B) = 0,1$. Calcula $P(A \\cup B)$.", [R`$$0,5 + 0,3 - 0,1 = 0,7$$`]],
  ["Se elige un número del 1 al 12. $A$ = «par» y $B$ = «múltiplo de 3». Escribe $A \\cap B$ y calcula $P(A \\cup B)$.", [R`$$A \cap B = \{6, 12\}$$`, R`$$\dfrac{6}{12} + \dfrac{4}{12} - \dfrac{2}{12} = \dfrac{8}{12} = \dfrac{2}{3}$$`]],
  ["Una fábrica revisa 400 bombillas y 12 no funcionan. ¿Qué probabilidad hay de que una falle? ¿Cuántas fallarán de 5000?", [R`$$\dfrac{12}{400} = 0,03$$$$0,03 \cdot 5000 = 150$$La probabilidad es <b>0,03</b> y fallarán unas <b>150</b>.`]]]},
@@ -46,14 +46,14 @@ K.tema("4.º ESO A", "4eso-a.html", "Probabilidad", "Contar, regla de Laplace, �
   [["Una encuesta", "De 80 personas, 50 tienen coche. De ellas, 20 tienen también moto. Tienen moto 32 en total. Haz la tabla. ¿Qué probabilidad hay de que alguien tenga moto? ¿Y sabiendo que no tiene coche?", [TABLA([["","Moto","Sin moto","Total"],["Coche","20","<b>30</b>","50"],["Sin coche","<b>12</b>","<b>18</b>","<b>30</b>"],["Total","32","<b>48</b>","80"]]), R`$$\dfrac{32}{80} = \dfrac{2}{5}$$`, R`$$\dfrac{12}{30} = \dfrac{2}{5}$$Es igual: tener moto no depende de tener coche.`]]]]],
  ojo:{ojo:["Coger dos a la vez es como coger una y otra <b>sin devolver</b>."], truco:["Suma las probabilidades de todos los caminos: tiene que dar 1."]},
  c:[
- ["Se lanzan dos monedas. Haz el árbol y halla la probabilidad de sacar una cara y una cruz.", [G.arbol([["C","1/2",[["C","1/2"],["X","1/2"]]],["X","1/2",[["C","1/2"],["X","1/2"]]]]), R`$$\dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}$$`]],
- ["Una urna tiene 3 bolas blancas y 7 negras. Se sacan dos sin devolver. ¿Qué probabilidad hay de que las dos sean negras?", [R`$$\dfrac{7}{10} \cdot \dfrac{6}{9} = \dfrac{42}{90} = \dfrac{7}{15}$$`]],
- ["La misma urna, con 3 blancas y 7 negras, devolviendo la primera. ¿Qué probabilidad hay de sacar una de cada color?", [R`Blanca y negra, o negra y blanca:$$\dfrac{3}{10} \cdot \dfrac{7}{10} + \dfrac{7}{10} \cdot \dfrac{3}{10}$$$$\dfrac{42}{100} = \dfrac{21}{50}$$`]],
- ["Se saca una carta de una baraja de 40 y se lanza un dado. ¿Qué probabilidad hay de sacar un as y un número par?", [R`$$\dfrac{4}{40} \cdot \dfrac{3}{6} = \dfrac{1}{20}$$`]],
+ ["Se lanzan dos monedas. Haz el árbol y halla la probabilidad de sacar una cara y una cruz.", [G.arbol([["C","1/2",[["C","1/2"],["X","1/2"]]],["X","1/2",[["C","1/2"],["X","1/2"]]]]), R`$$\dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}$$La probabilidad es $\dfrac{1}{2}$.`]],
+ ["Una urna tiene 3 bolas blancas y 7 negras. Se sacan dos sin devolver. ¿Qué probabilidad hay de que las dos sean negras?", [R`$$\dfrac{7}{10} \cdot \dfrac{6}{9} = \dfrac{42}{90} = \dfrac{7}{15}$$La probabilidad es $\dfrac{7}{15}$.`]],
+ ["La misma urna, con 3 blancas y 7 negras, devolviendo la primera. ¿Qué probabilidad hay de sacar una de cada color?", [R`Blanca y negra, o negra y blanca:$$\dfrac{3}{10} \cdot \dfrac{7}{10} + \dfrac{7}{10} \cdot \dfrac{3}{10}$$$$\dfrac{42}{100} = \dfrac{21}{50}$$La probabilidad es $\dfrac{21}{50}$.`]],
+ ["Se saca una carta de una baraja de 40 y se lanza un dado. ¿Qué probabilidad hay de sacar un as y un número par?", [R`$$\dfrac{4}{40} \cdot \dfrac{3}{6} = \dfrac{1}{20}$$La probabilidad es $\dfrac{1}{20}$.`]],
  ["Un jugador mete el 70 % de los penaltis. Tira 2. ¿Qué probabilidad hay de que meta alguno?", [R`$$1 - 0,3 \cdot 0,3 = 1 - 0,09 = 0,91$$La probabilidad de que meta alguno es <b>0,91</b>.`]],
- ["En una familia con tres hijos, ¿qué probabilidad hay de que sean todas niñas?", [R`$$\dfrac{1}{2} \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{8}$$`]],
- ["De 100 clientes, 60 son mujeres. Pagan con tarjeta 45 mujeres y 20 hombres. ¿Qué probabilidad hay de que un cliente pague con tarjeta, sabiendo que es hombre?", ["Hay 40 hombres." + R`$$\dfrac{20}{40} = \dfrac{1}{2}$$`]],
- ["Con los mismos datos (60 mujeres y 40 hombres; con tarjeta, 45 mujeres y 20 hombres), un cliente ha pagado con tarjeta. ¿Qué probabilidad hay de que sea mujer?", ["Han pagado con tarjeta 65." + R`$$\dfrac{45}{65} = \dfrac{9}{13}$$`]]]}
+ ["En una familia con tres hijos, ¿qué probabilidad hay de que sean todas niñas?", [R`$$\dfrac{1}{2} \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{8}$$La probabilidad es $\dfrac{1}{8}$.`]],
+ ["De 100 clientes, 60 son mujeres. Pagan con tarjeta 45 mujeres y 20 hombres. ¿Qué probabilidad hay de que un cliente pague con tarjeta, sabiendo que es hombre?", ["Hay 40 hombres." + R`$$\dfrac{20}{40} = \dfrac{1}{2}$$La probabilidad es $\dfrac{1}{2}$.`]],
+ ["Con los mismos datos (60 mujeres y 40 hombres; con tarjeta, 45 mujeres y 20 hombres), un cliente ha pagado con tarjeta. ¿Qué probabilidad hay de que sea mujer?", ["Han pagado con tarjeta 65." + R`$$\dfrac{45}{65} = \dfrac{9}{13}$$La probabilidad es $\dfrac{9}{13}$.`]]]}
 ]);
 })();
 window.TEMA.num = 10;

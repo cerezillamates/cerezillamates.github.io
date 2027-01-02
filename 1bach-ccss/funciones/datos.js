@@ -73,7 +73,7 @@ K.tema("1.º Bachillerato", "1bach-ccss.html", "Funciones", "Dominio, composici�
  [R`Halla la parábola que pasa por $(0, 1)$, $(1, 0)$ y $(2, 3)$.`, [R`$c = 1$.$$a + b = -1$$` + R`$$4a + 2b = 2$$`, R`La segunda entre 2, $2a + b = 1$, y resto: $a = 2$ y $b = -3$.$$y = 2x^2 - 3x + 1$$`]],
  ["Hacer pulseras cuesta 60 € de material fijo y 2 € por pulsera. Se venden a 5 €. ¿Cuántas hay que vender para cubrir gastos?", [R`$$5x = 60 + 2x$$$$x = 20$$Hay que vender <b>20 pulseras</b>.`]],
  [R`Una empresa ingresa $I(x) = 80x - x^2$ y gasta $C(x) = 20x + 500$ euros. Escribe el beneficio y di cuántas unidades lo hacen máximo.`, [R`$$B(x) = 80x - x^2 - 20x - 500 = -x^2 + 60x - 500$$`, R`$$x_v = \dfrac{-60}{-2} = 30 \qquad B(30) = 400$$Con <b>30 unidades</b> gana 400 €, el máximo.`]],
- ["Con esos datos, ¿entre cuántas unidades gana dinero?", [R`$$-x^2 + 60x - 500 = 0$$` , L.ec2(-1,60,-500), "Gana dinero <b>entre 10 y 50 unidades</b>."]],
+ ["Con esos datos, ¿entre cuántas unidades gana dinero?", [L.ec2(-1,60,-500), "Gana dinero <b>entre 10 y 50 unidades</b>."]],
  ["Alquilar un coche cuesta 40 € al día, o 25 € al día más 0,10 € por kilómetro. ¿Cuándo conviene cada opción, en un día?", [R`$$25 + 0,1x = 40$$$$x = 150$$Con <b>menos de 150 km</b> conviene la segunda; con más, la primera.`]]]}
 ]);
 })();

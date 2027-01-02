@@ -20,5 +20,5 @@ B(4,R`Si $P(A \cap B) = 0,18$ y $P(B) = 0,4$, ¿cuánto vale $P(A/B)$?`,[R`$$\df
 B(4,"De 20 perros, 8 son hembras, y 6 de ellas están vacunadas. Si se elige una hembra, ¿qué probabilidad hay de que esté vacunada?",[R`$$\dfrac{6}{8} = 0,75$$`],"Condicionada",0.75,"","Solo cuentan las 8 hembras.");
 B(4,"Se lanza un dado y ha salido más de 2. La probabilidad de que sea un 5 es…",[R`Posibles: 3, 4, 5 y 6.$$\dfrac{1}{4}$$`],"Condicionada",[R`$\dfrac{1}{4}$`,R`$\dfrac{1}{6}$`,R`$\dfrac{1}{3}$`],"","¿Cuántos casos posibles quedan?");
 B(4,R`Si $P(A) = 0,6$ y $P(A/B) = 0,6$, los sucesos A y B son…`,["Saber que ocurre B no cambia la probabilidad de A."],"Independencia",["independientes","incompatibles","contrarios"],"","¿Ha cambiado algo?");
-B(4,"El 40 % de los clientes compra pan, y el 25 % de los que compran pan compra leche. ¿Qué tanto por ciento compra las dos cosas?",[R`$$0,4 \cdot 0,25 = 0,1 = 10 \%$$`],"Producto",10,"%",R`$P(A \cap B) = P(A) \cdot P(B/A)$`);
+B(4,"El 40 % de los clientes compra pan, y el 25 % de los que compran pan compra leche. ¿Qué tanto por ciento compra las dos cosas?",[R`$$0,4 \cdot 0,25 = 0,1 = 10 \%$$Compra las dos cosas el <b>10 %</b>.`],"Producto",10,"%",R`$P(A \cap B) = P(A) \cdot P(B/A)$`);
 })();

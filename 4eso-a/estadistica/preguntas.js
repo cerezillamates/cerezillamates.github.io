@@ -1,7 +1,7 @@
 /* Batería de 20 para el examen */
 (function(){ var B = K.bat, R = String.raw;
 var T1 = TABLA([["$x_i$",1,2,3],["$f_i$",5,3,2]]), T2 = TABLA([["","Sí","No","Total"],["A",12,8,20],["B",6,24,30],["Total",18,32,50]]);
-B(1,"De 25 personas, 10 van en bici. ¿Cuál es la frecuencia relativa?",[R`$$\dfrac{10}{25} = 0,4$$`],"Frecuencias",0.4,"","Entre el total.");
+B(1,"De 25 personas, 10 van en bici. ¿Cuál es la frecuencia relativa?",[R`$$\dfrac{10}{25} = 0,4$$La frecuencia relativa es <b>0,4</b>.`],"Frecuencias",0.4,"","Entre el total.");
 B(1,"En un diagrama de sectores, ¿cuántos grados tiene el 25 %?",[R`$$0,25 \cdot 360 = 90$$`],"Sectores",90,"°","Una cuarta parte de la vuelta.");
 B(1,"¿Cuál es la media?"+T1,[R`$$\dfrac{5 + 6 + 6}{10} = 1,7$$`],"Media",1.7,"","Multiplica cada dato por su frecuencia.");
 B(1,"¿Cuál es la moda?"+T1,["El que más se repite es el <b>1</b>."],"Moda",1,"","La frecuencia más alta.");

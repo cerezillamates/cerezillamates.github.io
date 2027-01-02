@@ -1,7 +1,7 @@
 /* Batería de 20 para el examen */
 (function(){ var B = K.bat, R = String.raw;
 B(1,"Dos triángulos semejantes tienen un lado de 5 cm y su correspondiente de 15 cm. ¿Cuál es la razón de semejanza?",[R`$$15 : 5 = 3$$`],"Razón",3,"","Divide los lados.");
-B(1,"Un poste de 3 m da 2 m de sombra. ¿Cuántos metros mide un árbol que da 8 m de sombra?",[R`$$\dfrac{3 \cdot 8}{2} = 12$$`],"Sombras",12,"m","La sombra es 4 veces mayor.");
+B(1,"Un poste de 3 m da 2 m de sombra. ¿Cuántos metros mide un árbol que da 8 m de sombra?",[R`$$\dfrac{3 \cdot 8}{2} = 12$$El árbol mide <b>12 m</b>.`],"Sombras",12,"m","La sombra es 4 veces mayor.");
 B(1,"En un mapa a escala $1 : 100\\,000$, 4 cm son…",[R`$$400\,000 \text{ cm} = 4 \text{ km}$$`],"Escalas",["4 km","400 m","40 km"],"","Pasa los centímetros a kilómetros.");
 B(1,"Si los lados de un cuadrado se hacen el triple, su área se multiplica por…",["$$3^2 = 9$$"],"Áreas",9,"","$k^2$");
 B(1,"Dos cubos tienen aristas de 2 cm y 8 cm. ¿Cuántas veces es mayor el volumen del grande?",["$$k = 4 \\qquad 4^3 = 64$$"],"Volúmenes",64,"","$k^3$");
@@ -9,8 +9,8 @@ B(2,"Los catetos miden 8 cm y 15 cm. ¿Cuántos centímetros mide la hipotenusa?
 B(2,"¿Cuáles son los lados de un triángulo rectángulo?",["$$9^2 + 12^2 = 225 = 15^2$$"],"Pitágoras",["9, 12 y 15","5, 6 y 9","4, 5 y 6"],"","Prueba $a^2 = b^2 + c^2$.");
 B(2,"¿Cuál es el área, en cm², de un trapecio de bases 10 cm y 6 cm y altura 5 cm?",[R`$$\dfrac{(10 + 6) \cdot 5}{2} = 40$$`],"Áreas",40,"cm²","Suma las bases.");
 B(2,"El área de un círculo de 8 cm de diámetro es…",[R`$r = 4$.$$\pi \cdot 4^2 = 16\pi$$`],"Círculo",[R`$16\pi$ cm²`,R`$64\pi$ cm²`,R`$8\pi$ cm²`],"","El radio es la mitad.");
-B(2,"Se pone un suelo de 6 m por 4 m a 15 € el metro cuadrado. ¿Cuántos euros cuesta?",[R`$$24 \cdot 15 = 360$$`],"Problema",360,"€","Primero, el área.");
-B(3,"¿Cuántos litros caben en una caja de 50 cm por 20 cm por 30 cm?",[R`$$30\,000 \text{ cm}^3 = 30 \text{ dm}^3$$`],"Prisma",30,"L","1000 cm³ son 1 litro.");
+B(2,"Se pone un suelo de 6 m por 4 m a 15 € el metro cuadrado. ¿Cuántos euros cuesta?",[R`$$24 \cdot 15 = 360$$Cuesta <b>360 €</b>.`],"Problema",360,"€","Primero, el área.");
+B(3,"¿Cuántos litros caben en una caja de 50 cm por 20 cm por 30 cm?",[R`$$30\,000 \text{ cm}^3 = 30 \text{ dm}^3$$Caben <b>30 litros</b>.`],"Prisma",30,"L","1000 cm³ son 1 litro.");
 B(3,"El volumen de un cilindro de 2 cm de radio y 10 cm de altura es…",[R`$$\pi \cdot 2^2 \cdot 10 = 40\pi$$`],"Cilindro",[R`$40\pi$ cm³`,R`$20\pi$ cm³`,R`$200\pi$ cm³`],"","El radio, al cuadrado.");
 B(3,"Una pirámide tiene 36 cm² de base y 10 cm de altura. ¿Cuántos centímetros cúbicos tiene?",[R`$$\dfrac{36 \cdot 10}{3} = 120$$`],"Pirámide",120,"cm³","Entre 3.");
 B(3,"Un cono tiene 5 cm de radio y 12 cm de altura. ¿Cuántos centímetros mide la generatriz?",[R`$$\sqrt{25 + 144} = 13$$`],"Cono",13,"cm","Pitágoras.");
