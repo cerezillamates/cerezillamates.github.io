@@ -35,7 +35,7 @@ K.tema("1.º ESO", "1eso.html", "Estadística y probabilidad", "", [
  ["¿Quién es más regular?", "Puntos de dos jugadoras en cinco partidos." + TABLA([["Ana",9,11,10,12,8],["Eva",2,20,10,15,3]]) + "Halla la media y el rango de cada una. ¿Cuál es más regular?", ["Ana.$$\\dfrac{9 + 11 + 10 + 12 + 8}{5} = 10$$$$12 - 8 = 4$$","Eva.$$\\dfrac{2 + 20 + 10 + 15 + 3}{5} = 10$$$$20 - 2 = 18$$","Tienen la misma media. <b>Ana</b> es más regular: su rango es menor."]]],
  o:[[1],[2],[3],[4],[5]],
  c:[
- ["¿Cuántos alumnos han contestado? ¿Cuántos duermen 8 horas o más?", ["$$3 + 7 + 10 + 5 = 25$$","$$10 + 5 = 15$$"], G.bar([["6",3],["7",7],["8",10],["9",5]],1,"horas de sueño","alumnos")],
+ ["¿Cuántos alumnos han contestado? ¿Cuántos duermen 8 horas o más?", ["$$3 + 7 + 10 + 5 = 25$$","$$10 + 5 = 15$$Han contestado <b>25 alumnos</b> y 8 horas o más duermen <b>15</b>."], G.bar([["6",3],["7",7],["8",10],["9",5]],1,"horas de sueño","alumnos")],
  ["Halla la media de estas notas:$$7 \\;\\; 5 \\;\\; 9 \\;\\; 6 \\;\\; 8$$", ["$$\\dfrac{7 + 5 + 9 + 6 + 8}{5} = \\dfrac{35}{5} = 7$$"]],
  ["Halla la mediana y la moda:$$12 \\;\\; 9 \\;\\; 15 \\;\\; 9 \\;\\; 11 \\;\\; 14 \\;\\; 10$$", ["Los ordeno.$$9, 9, 10, 11, 12, 14, 15$$","Mediana: <b>11</b>. Moda: <b>9</b>."]],
  ["Dibuja el diagrama de barras de esta tabla. Halla la moda y la mediana." + TABLA([["Nota",5,6,7,8],["Alumnos",4,6,3,2]]), ["Una barra por nota, con la altura de su frecuencia." + G.bar([["5",4],["6",6],["7",3],["8",2]],1,"nota","alumnos"), "Moda: la barra más alta es la del <b>6</b>.","Mediana: son $4 + 6 + 3 + 2 = 15$ datos. En el centro está el octavo. Los cuatro primeros son 5 y los seis siguientes, 6: la mediana es <b>6</b>."]],

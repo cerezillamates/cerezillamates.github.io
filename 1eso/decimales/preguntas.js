@@ -17,7 +17,7 @@ B(3,"El kilo de pescado cuesta 12,80 €. ¿Cuánto cuestan 0,75 kg?",["$$0,75 \
 B(3,"Cinco entradas cuestan 32 €. ¿Cuánto cuesta una?",["$$32 : 5 = 6,40 \\text{ €}$$Cada entrada cuesta <b>6,40 €</b>."],"Precio por unidad",6.4,"€","Divide.");
 B(3,"De una cinta de 3 m se cortan 4 trozos de 60 cm. ¿Cuántos metros quedan?",["60 cm son 0,6 m.$$4 \\cdot 0,6 = 2,4 \\text{ m}$$","$$3 - 2,4 = 0,6 \\text{ m}$$Quedan <b>0,6 m</b>."],"Distinta unidad",.6,"m","Pasa todo a metros.");
 B(3,"¿Cuántas botellas de 0,75 L se llenan con 30 L?",["$$30 : 0,75 = 3000 : 75 = 40$$Se llenan <b>40 botellas</b>."],"Repartir",40,"botellas","Divide entre 0,75.");
-B(4,"¿Cuántos metros son 0,65 km?",["$$0,65 \\cdot 1000 = 650 \\text{ m}$$"],"Unidades",650,"m","Un kilómetro son 1000 metros.");
+B(4,"¿Cuántos metros son 0,65 km?",["$$0,65 \\cdot 1000 = 650 \\text{ m}$$Son <b>650 metros</b>."],"Unidades",650,"m","Un kilómetro son 1000 metros.");
 B(4,"¿Cuántos kilos son 85 g?",["$$85 : 1000 = 0,085 \\text{ kg}$$"],"Unidades",["0,085 kg","0,85 kg","8,5 kg"],"","Divide entre 1000.");
 B(4,"Pasa 3 hm 5 m 2 dm a metros.",["$$300 + 5 + 0,2 = 305,2 \\text{ m}$$"],"Forma compleja",305.2,"m","Pasa cada parte a metros y suma.");
 B(4,"Escribe 2,06 L en forma compleja.",["El 2 son litros, no hay decilitros y el 6 son centilitros."],"Forma compleja",["2 L 6 cL","2 L 6 dL","2 daL 6 L"],"","La primera cifra decimal son los decilitros.");

@@ -19,5 +19,5 @@ B(3,R`$(6 \cdot 10^9) : (2 \cdot 10^4)$ es…`,[R`$$3 \cdot 10^5$$`],"Dividir",[
 B(3,R`$5 \cdot 10^3 + 2 \cdot 10^2$ es…`,[R`$$5 \cdot 10^3 + 0,2 \cdot 10^3 = 5,2 \cdot 10^3$$`],"Sumar",[R`$5,2 \cdot 10^3$`,R`$7 \cdot 10^5$`,R`$7 \cdot 10^3$`],"","El mismo exponente en los dos.");
 B(3,"¿Cuál está bien escrito en notación científica?",["Una sola cifra antes de la coma, que no sea 0."],"Escribir",[R`$7,05 \cdot 10^{-8}$`,R`$70,5 \cdot 10^{-9}$`,R`$0,705 \cdot 10^{-7}$`],"","Una cifra del 1 al 9.");
 B(3,"Una célula mide $2 \\cdot 10^{-5}$ m. ¿Cuántas caben en fila en 1 m?",[R`$$\dfrac{1}{2 \cdot 10^{-5}} = 0,5 \cdot 10^5 = 50\,000$$`],"Problema",50000,"","1 entre lo que mide una.");
-B(3,"La Tierra está a $1,5 \\cdot 10^8$ km del Sol y Neptuno, a $4,5 \\cdot 10^9$ km. ¿Cuántas veces más lejos está Neptuno?",[R`$$\dfrac{4,5 \cdot 10^9}{1,5 \cdot 10^8} = 3 \cdot 10 = 30$$`],"Problema",30,"","Divide las distancias.");
+B(3,"La Tierra está a $1,5 \\cdot 10^8$ km del Sol y Neptuno, a $4,5 \\cdot 10^9$ km. ¿Cuántas veces más lejos está Neptuno?",[R`$$\dfrac{4,5 \cdot 10^9}{1,5 \cdot 10^8} = 3 \cdot 10 = 30$$Está <b>30 veces</b> más lejos.`],"Problema",30,"","Divide las distancias.");
 })();

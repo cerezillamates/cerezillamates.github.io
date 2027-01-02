@@ -33,10 +33,10 @@ TEMA.registrar({
       pasos:[R`Adultos: $x$. Niños: $y$`, R`Personas: $x + y = 80$. Dinero: $9x + 5y = 620$`, R`Multiplico la primera por 5: $5x + 5y = 400$`, R`Resto: $4x = 220 \;\Rightarrow\; x = 55$, y entonces $y = 80 - 55 = 25$`],
       res:"Han entrado <b>55 adultos</b> y <b>25 niños</b>.",
       clave:R`Compruébalo: $55 \cdot 9 + 25 \cdot 5 = 495 + 125 = 620$.` },
-    { nivel:"Problema", min:8, enun:R`Las dos cifras de un número suman 11. Si se cambian de orden, el número aumenta en 27. ¿Qué número es?`,
-      pasos:[R`Cifra de las decenas: $x$. Cifra de las unidades: $y$`, R`El número vale $10x + y$. Con las cifras cambiadas, $10y + x$`, R`Las cifras suman 11: $x + y = 11$`, R`Aumenta 27: $10y + x = 10x + y + 27 \;\Rightarrow\; 9y - 9x = 27 \;\Rightarrow\; y - x = 3$`, R`Sumo las dos ecuaciones: $2y = 14 \;\Rightarrow\; y = 7$, y entonces $x = 4$`],
-      res:"Es el <b>47</b>.",
-      clave:R`El número no es $xy$, que sería un producto. Compruébalo: $74 - 47 = 27$.` }
+    { nivel:"Problema", min:8, enun:R`Si Ana le da 10 € a Luis, los dos tienen lo mismo. Si Luis le da 10 € a Ana, ella tiene el triple que él. ¿Cuánto dinero tiene cada uno?`,
+      pasos:[R`Ana: $x$ euros. Luis: $y$ euros`, R`Ana le da 10 € a Luis: $x - 10 = y + 10$`, R`Luis le da 10 € a Ana: $x + 10 = 3(y - 10)$`, R`Despejo en la primera: $x = y + 20$`, R`Sustituyo: $y + 30 = 3y - 30 \;\Rightarrow\; 2y = 60 \;\Rightarrow\; y = 30$, y entonces $x = 50$`],
+      res:"Ana tiene <b>50 €</b> y Luis, <b>30 €</b>.",
+      clave:R`Lo que uno da, el otro lo recibe: cambian los dos. Compruébalo: $40 = 40$ y $60 = 3 \cdot 20$.` }
   ],
   casa: [
     { nivel:"Básico", enun:"El perímetro de un rectángulo es de 54 cm y la base mide 3 cm menos que el doble de la altura. Halla sus dimensiones.", pasos:[R`Base: $x$. Altura: $y$`, S("2x + 2y = 54","x = 2y - 3"), R`$2(2y - 3) + 2y = 54 \;\Rightarrow\; 6y = 60 \;\Rightarrow\; y = 10$`, R`$x = 2 \cdot 10 - 3 = 17$`], res:"La base mide <b>17 cm</b> y la altura, <b>10 cm</b>." },

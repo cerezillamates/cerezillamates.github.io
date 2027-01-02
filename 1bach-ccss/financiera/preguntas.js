@@ -11,7 +11,7 @@ B(1,"¿Qué tanto por ciento hay que subir un precio que ha bajado un 20 % para 
 B(2,"¿Qué intereses dan 2000 € al 5 % anual de interés simple en 3 años?",[R`$$2000 \cdot 0,05 \cdot 3 = 300$$Dan <b>300 €</b>.`],"Simple",300,"€",R`$C \cdot i \cdot t$`);
 B(2,"¿Cuántos euros son 1000 € al 10 % anual compuesto a los 2 años?",[R`$$1000 \cdot 1,1^2 = 1210$$Son <b>1210 €</b>.`],"Compuesto",1210,"€","Multiplica por 1,1 cada año.");
 B(2,"Un 12 % anual con pagos trimestrales es, cada trimestre, un…",[R`$$\dfrac{12}{4} = 3$$`],"Periodos",["3 %","1 %","4 %"],"","Hay 4 trimestres en un año.");
-B(2,"¿Cuántos periodos hay en 5 años con pagos mensuales?",[R`$$5 \cdot 12 = 60$$`],"Periodos",60,"","12 meses cada año.");
+B(2,"¿Cuántos periodos hay en 5 años con pagos mensuales?",[R`$$5 \cdot 12 = 60$$Hay <b>60 periodos</b>.`],"Periodos",60,"","12 meses cada año.");
 B(2,"La TAE de un 8 % anual con pagos semestrales es…",["$$1,04^2 = 1,0816$$"],"TAE",["8,16 %","8 %","16 %"],"","Un 4 % cada semestre, dos veces.");
 B(2,R`Para saber cuándo se triplica un capital al 6 % compuesto hay que resolver…`,["$$C \\cdot 1,06^t = 3C$$"],"Hallar el tiempo",["$1,06^t = 3$","$1,06t = 3$","$1 + 0,06t = 3$"],"","El tiempo está en el exponente.");
 B(2,"Un capital a interés compuesto pasa de 100 € a 121 € en 2 años. ¿A qué tanto por ciento anual?",["$$(1 + i)^2 = 1,21$$$$1 + i = 1,1$$Al <b>10 %</b>."],"Hallar el interés",10,"%","Haz la raíz cuadrada.");

@@ -5,7 +5,7 @@ B(1,"Hay 4 bocadillos, 3 bebidas y 2 postres. ¿Cuántos menús hay?",[R`$$4 \cd
 B(1,"¿Cuántas claves de 3 cifras hay, si se pueden repetir?",[R`$$10 \cdot 10 \cdot 10 = 1000$$`],"Con repetición",1000,"","Cada cifra, 10 opciones.");
 B(1,"¿De cuántas formas se pueden repartir oro, plata y bronce entre 5 corredores?",[R`$$5 \cdot 4 \cdot 3 = 60$$`],"Importa el orden",60,"","Cada vez queda uno menos.");
 B(1,"¿De cuántas formas se pueden sentar 3 amigos en 3 sillas?",[R`$$3 \cdot 2 \cdot 1 = 6$$`],"Ordenar todos",6,"","$3!$");
-B(1,"¿Cuántas parejas se pueden hacer con 7 personas?",[R`$$\dfrac{7 \cdot 6}{2} = 21$$`],"Grupos",21,"parejas","No importa el orden: entre 2.");
+B(1,"¿Cuántas parejas se pueden hacer con 7 personas?",[R`$$\dfrac{7 \cdot 6}{2} = 21$$Se pueden hacer <b>21 parejas</b>.`],"Grupos",21,"parejas","No importa el orden: entre 2.");
 B(1,"¿En qué caso importa el orden?",["Primero y segundo no es lo mismo que segundo y primero."],"¿Importa el orden?",["el podio de una carrera","elegir 2 libros para un viaje","un equipo de 5 jugadores"],"","Si cambio el orden, ¿cambia algo?");
 B(2,"Se lanza un dado. La probabilidad de sacar más de 4 es…",[R`5 y 6:$$\dfrac{2}{6} = \dfrac{1}{3}$$`],"Laplace",[R`$\dfrac{1}{3}$`,R`$\dfrac{1}{2}$`,R`$\dfrac{2}{3}$`],"","El 4 no entra.");
 B(2,"Una bolsa tiene 3 bolas rojas y 9 verdes. ¿Qué probabilidad hay de sacar una roja? Da el resultado con decimales.",[R`$$\dfrac{3}{12} = 0,25$$`],"Laplace",0.25,"","Entre las 12.");
