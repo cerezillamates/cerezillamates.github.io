@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operaciones y potencias · Matrices · 2.º Bach Ciencias</title>
+<meta name="description" content="Operaciones y potencias para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Matrices: Operaciones y potencias">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/matrices/potencias.html">
+<meta property="og:title" content="Operaciones y potencias · Matrices · 2.º Bach Ciencias">
+<meta property="og:description" content="Operaciones y potencias para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-1" data-tema="Matrices" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-1">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Operaciones y potencias</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-1">Matrices</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Matrices, apartado 1</p>
+  <h1>Operaciones y potencias</h1>
+  <p class="entrada">Con matrices, el orden importa: $A\cdot B$ y $B\cdot A$ no suelen ser iguales. Para una potencia grande se busca la regla en las primeras.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$A\cdot B\ne B\cdot A$ en general.</li><li>$(A+B)^2$ no es $A^2+2AB+B^2$ si no conmutan.</li></ul>
+  <h3>Truco</h3><ul><li>Antes de hacer $A^4$, mira si $A^2$ o $A^3$ son $I$, $-I$ u $O$.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c3" id="base-1">
+  <h3>Operaciones y tipos</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Operación</th><th>¿Cuándo se puede?</th><th>Propiedades</th></tr></thead><tbody><tr><td>$A+B$</td><td>Misma dimensión</td><td>$A+B=B+A$</td></tr><tr><td>$k\cdot A$</td><td>Siempre</td><td>$k(A+B)=kA+kB$</td></tr><tr><td>$A\cdot B$</td><td>$A_{m\times n}\cdot B_{n\times p}=C_{m\times p}$</td><td>$A(BC)=(AB)C$; en general, $AB\ne BA$</td></tr><tr><td>$A^t$</td><td>Siempre</td><td>$(A+B)^t=A^t+B^t$; $\;(AB)^t=B^tA^t$</td></tr></tbody></table></div><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Matriz</th><th>Cómo es</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Triangular</td><td>Ceros a un lado de la diagonal</td><td>$\begin{pmatrix}1&amp;5\\0&amp;2\end{pmatrix}$</td></tr><tr><td>Diagonal</td><td>Ceros fuera de la diagonal</td><td>$\begin{pmatrix}1&amp;0\\0&amp;2\end{pmatrix}$</td></tr><tr><td>Simétrica</td><td>$A^t=A$</td><td>$\begin{pmatrix}1&amp;5\\5&amp;2\end{pmatrix}$</td></tr><tr><td>Antisimétrica</td><td>$A^t=-A$: la diagonal, ceros</td><td>$\begin{pmatrix}0&amp;5\\-5&amp;0\end{pmatrix}$</td></tr></tbody></table></div><p class="nota">$AB=O$ no obliga a que $A=O$ o $B=O$. Tampoco se puede simplificar: de $AB=AC$ no sale $B=C$, salvo que $A$ tenga inversa.</p>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Potencia n-ésima</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$A^2$, $A^3$, $A^4$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Qué elementos no cambian? ¿Cómo cambia cada uno de los demás?</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Escribe $A^n$</div></div><div class="cm-fin"><div class="cm-n">Sustituye $n$ por el número que piden</div></div></div><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Si al hacer $A^2,A^3,A^4$ sale…</th><th>con $n$ es…</th></tr></thead><tbody><tr><td>$2,3,4,\dots$</td><td>$n$</td></tr><tr><td>$2a,3a,4a,\dots$</td><td>$na$</td></tr><tr><td>$-2,-3,-4,\dots$</td><td>$-n$</td></tr><tr><td>$2,4,8,\dots$ (con $A^1$: $1$)</td><td>$2^{\,n-1}$</td></tr><tr><td>$4,8,16,\dots$ (con $A^1$: $2$)</td><td>$2^{\,n}$</td></tr><tr><td>$1,-1,1,\dots$ (con $A^1$: $-1$)</td><td>$(-1)^n$</td></tr><tr><td>$2a,3a^2,4a^3,\dots$ (con $A^1$: $1$)</td><td>$n\,a^{\,n-1}$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Con exponentes</span><div class="mz-fila"><div class="formula">$$ A^{m}\cdot A^{n}=A^{m+n} $$</div><div class="formula">$$ (A^{m})^{n}=A^{m\cdot n} $$</div><div class="formula">$$ (A^t)^n=(A^n)^t $$</div></div></div>
+  <div class="ppau" data-a="1" data-s="Potencia n-ésima"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Potencias que se repiten</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Si sale…</th><th>Las potencias son</th><th>Ejemplo</th></tr></thead><tbody><tr><td>$A^2=I$</td><td>Par: $I$. Impar: $A$</td><td>$A^{2017}=A$</td></tr><tr><td>$A^2=-I$</td><td>Se repiten de 4 en 4: $A^4=I$</td><td>$A^{31}=A^{28}\cdot A^3=A^3=-A$</td></tr><tr><td>$A^3=I$</td><td>Se repiten de 3 en 3</td><td>$41=3\cdot13+2:\ A^{41}=A^2$</td></tr><tr><td>$A^3=-I$</td><td>$A^{3k}=(-I)^k$</td><td>$A^{2025}=(-I)^{675}=-I$</td></tr><tr><td>$A^3=O$</td><td>$A^n=O$ para todo $n\ge3$</td><td>$A^{10}=O$</td></tr><tr><td>$A^2=2I$</td><td>$A^{2k}=2^kI$</td><td>$A^{2013}=2^{1006}A$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Con el resto de la división</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Calcula $A^2$, $A^3$… hasta que salga $I$, $-I$ u $O$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Divide el exponente entre ese número</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Queda $A$ elevada al resto</div></div></div></div>
+  <div class="ppau" data-a="1" data-s="Potencias que se repiten"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Hallar los elementos de una matriz</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">Dos matrices iguales</span><p>Coinciden todos sus elementos: sale una ecuación por cada uno.</p><div class="formula">$$ \begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\iff\left\{\begin{aligned}a&amp;=1,\ b=2\\c&amp;=3,\ d=4\end{aligned}\right. $$</div></div></div><div><div class="recuadro def"><span class="tit">Lo que te pueden pedir</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Conmutan</td><td>$A\cdot B=B\cdot A$</td></tr><tr><td>Simétrica</td><td>$A^t=A$</td></tr><tr><td>Antisimétrica</td><td>$A^t=-A$</td></tr><tr><td>Suma de la diagonal 1</td><td>$a+d=1$</td></tr><tr><td>Determinante 1</td><td>$ad-bc=1$</td></tr></tbody></table></div></div></div></div><p class="nota">Comprueba el valor en todas las ecuaciones. $(A+B)^2=A^2+AB+BA+B^2$: solo es $A^2+2AB+B^2$ si conmutan. Con $I$ siempre: $(A+kI)^2=A^2+2kA+k^2I$.</p>
+  <div class="ppau" data-a="1" data-s="Hallar los elementos de una matriz"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a class="sig" href="determinantes.html"><small>Siguiente</small><b>2. Determinantes</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuaciones matriciales · Matrices · 2.º Bach Ciencias</title>
+<meta name="description" content="Ecuaciones matriciales para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Matrices: Ecuaciones matriciales">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/matrices/ecuaciones.html">
+<meta property="og:title" content="Ecuaciones matriciales · Matrices · 2.º Bach Ciencias">
+<meta property="og:description" content="Ecuaciones matriciales para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-1" data-tema="Matrices" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-1">Matrices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Ecuaciones matriciales</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-1">Matrices</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Matrices, apartado 5</p>
+  <h1>Ecuaciones matriciales</h1>
+  <p class="entrada">No se puede dividir entre una matriz: se multiplica por la inversa, por el lado que toca.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$X=A^{-1}B$ no es lo mismo que $X=B\,A^{-1}$.</li><li>$AX-3X=(A-3I)X$: el 3 lleva la $I$.</li></ul>
+  <h3>Truco</h3><ul><li>Despeja con letras hasta el final y luego pon los números.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>AX = B y XA = B</h3>
+  <div class="recuadro def"><span class="tit">Por el lado en el que está la matriz que quito</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Ecuación</th><th>Multiplico los dos lados</th><th>Solución</th></tr></thead><tbody><tr><td>$A\,X=B$</td><td>$A^{-1}A\,X=A^{-1}B$</td><td>$X=A^{-1}B$</td></tr><tr><td>$X\,A=B$</td><td>$X\,A\,A^{-1}=B\,A^{-1}$</td><td>$X=B\,A^{-1}$</td></tr><tr><td>$A\,X=12I$</td><td>$A^{-1}A\,X=12A^{-1}$</td><td>$X=12A^{-1}$</td></tr><tr><td>$A^2X=B$</td><td>$(A^2)^{-1}A^2X=(A^2)^{-1}B$</td><td>$X=(A^2)^{-1}B$</td></tr></tbody></table></div></div><p class="nota">$A^{-1}\cdot A=I$ e $I\cdot X=X$. Las dimensiones de $X$ salen de multiplicar: $A_{3\times3}\cdot X_{3\times2}=B_{3\times2}$.</p>
+  <div class="ppau" data-a="5" data-s="AX = B y XA = B"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Dos matrices que quitar: AXB = C</h3>
+  <div class="recuadro def"><span class="tit">Cada una por su lado</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Ecuación</th><th>Solución</th></tr></thead><tbody><tr><td>$A\,X\,B=C$</td><td>$X=A^{-1}C\,B^{-1}$</td></tr><tr><td>$A^{-1}X\,A=B$</td><td>$X=A\,B\,A^{-1}$</td></tr><tr><td>$A\,X\,B^{-1}=C$</td><td>$X=A^{-1}C\,B$</td></tr><tr><td>$A^3X\,B^{-1}=A^2$</td><td>$X=(A^3)^{-1}A^2B=A^{-1}B$</td></tr><tr><td>$A\,X\,A^{-1}+B=C\,A^{-1}$</td><td>Por $A$ a la derecha: $A\,X+B\,A=C$</td></tr></tbody></table></div></div><p class="nota">Simplifica con letras antes de multiplicar números. El orden de las matrices no se puede cambiar.</p>
+  <div class="ppau" data-a="5" data-s="Dos matrices que quitar: AXB = C"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Primero se aísla: AX + B = C</h3>
+  <div class="mz-dos"><div class="recuadro def"><span class="tit">Lo que suma pasa restando</span><div class="mz-fila"><div class="formula">$$ \begin{aligned}&amp;A\,X+B=C \\ &amp;A\,X=C-B \\ &amp;\underbrace{A^{-1}\,A}_{\textstyle I}\,X=A^{-1}\textcolor{#c0392b}{(}C-B\textcolor{#c0392b}{)} \\ &amp;X=A^{-1}\textcolor{#c0392b}{(}C-B\textcolor{#c0392b}{)}\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp; X\,A-B=C \\ &amp;X\,A=C+B \\ &amp;X\,\underbrace{A\,A^{-1}}_{\textstyle I}=\textcolor{#c0392b}{(}C+B\textcolor{#c0392b}{)}A^{-1} \\ &amp;X=\textcolor{#c0392b}{(}C+B\textcolor{#c0392b}{)}A^{-1}\end{aligned} $$</div></div></div><div class="recuadro def"><span class="tit">Simplifica con letras</span><div class="mz-fila"><div class="formula">$$ \begin{aligned}&amp;A\,X+B=A^2C \\ &amp;A\,X=A^2C-B \\ &amp;\underbrace{A^{-1}\,A}_{\textstyle I}\,X=A^{-1}(A^2C-B) \\ &amp;X=\underbrace{A^{-1}\,A}_{\textstyle I}\,A\,C-A^{-1}B \\ &amp;X=A\,C-A^{-1}B\end{aligned} $$</div><div class="formula">$$ \begin{aligned}&amp; A^2+3X=A \\ &amp;3X=A-A^2 \\ &amp;X=\tfrac13(A-A^2)\end{aligned} $$</div></div></div></div>
+<div class="recuadro def"><span class="tit">Si aparece $X^{-1}$</span><div class="mz-fila"><div class="formula">$$ \begin{aligned}&amp;X^{-1}A=B \\ &amp;X\,X^{-1}A=X\,B \\ &amp;A=X\,B \\ &amp;X=A\,B^{-1}\end{aligned} $$</div><div class="formula">$$ X^{-1}=C\iff X=C^{-1} $$</div></div></div><div class="recuadro def"><span class="tit">Con dos incógnitas, $X$ e $Y$</span><p>Por reducción, como un sistema de números.</p><div class="mz-fila"><div class="formula">$$ \left\{\begin{aligned}2X-Y&amp;=A\\X-3Y&amp;=B\end{aligned}\right. $$</div><div class="formula">$$ \begin{aligned}&amp;6X-3Y=3A\\&amp;5X=3A-B\\&amp;X=\tfrac15(3A-B)\end{aligned} $$</div></div></div>
+  <div class="ppau" data-a="5" data-s="Primero se aísla: AX + B = C"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Sacar factor común</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Con dos $X$</th><th>Factor común</th><th>Solución</th></tr></thead><tbody><tr><td>$A\,X+X=B$</td><td>$(A+I)\,X=B$</td><td>$X=(A+I)^{-1}B$</td></tr><tr><td>$X\,A+X=B$</td><td>$X\,(A+I)=B$</td><td>$X=B\,(A+I)^{-1}$</td></tr><tr><td>$A\,X=B\,X+C$</td><td>$(A-B)\,X=C$</td><td>$X=(A-B)^{-1}C$</td></tr><tr><td>$X\,A-3X=B$</td><td>$X\,(A-3I)=B$</td><td>$X=B\,(A-3I)^{-1}$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Si aparece $X^2$, desarrolla</span><div class="formula">$$ (X+A)^2=X^2+X\,A+A\,X+A^2 $$</div><p>Al pasar todo a un lado, $X^2$ se va.</p></div><p class="nota">$A\,X+X\,B$: la $X$ está a los dos lados, no se puede sacar factor común.</p>
+  <div class="ppau" data-a="5" data-s="Sacar factor común"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="inversa.html"><small>Anterior</small><b>4. Matriz inversa</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Todos los ejercicios de la PAU</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

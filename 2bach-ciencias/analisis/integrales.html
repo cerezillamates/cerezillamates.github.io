@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrales · Análisis · 2.º Bach Ciencias</title>
+<meta name="description" content="Integrales para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Análisis: Integrales">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/analisis/integrales.html">
+<meta property="og:title" content="Integrales · Análisis · 2.º Bach Ciencias">
+<meta property="og:description" content="Integrales para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-4" data-tema="Análisis" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-4">Análisis</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Integrales</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-4">Análisis</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Análisis, apartado 8</p>
+  <h1>Integrales</h1>
+  <p class="entrada">Mira primero si es inmediata. Si no, por partes, racional o con un cambio.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>No olvides $+C$.</li><li>Al hacer un cambio, cambia también $dx$.</li></ul>
+  <h3>Truco</h3><ul><li>Deriva el resultado: tiene que salir la función de dentro.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c1" id="base-1">
+  <h3>Primitivas inmediatas</h3>
+  <div class="b-pc"><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Integral</th><th>Primitiva</th><th>Con $u$ y su derivada $u'$</th><th>Primitiva</th></tr></thead><tbody><tr><td>$\displaystyle\int x^n\,dx$, $\;n\ne-1$</td><td>$\dfrac{x^{n+1}}{n+1}+C$</td><td>$\displaystyle\int u^n\,u'\,dx$</td><td>$\dfrac{u^{n+1}}{n+1}+C$</td></tr><tr><td>$\displaystyle\int\dfrac1x\,dx$</td><td>$\ln|x|+C$</td><td>$\displaystyle\int\dfrac{u'}u\,dx$</td><td>$\ln|u|+C$</td></tr><tr><td>$\displaystyle\int e^x\,dx$</td><td>$e^x+C$</td><td>$\displaystyle\int e^u\,u'\,dx$</td><td>$e^u+C$</td></tr><tr><td>$\displaystyle\int\cos(x)\,dx$</td><td>$\operatorname{sen}(x)+C$</td><td>$\displaystyle\int\cos(u)\,u'\,dx$</td><td>$\operatorname{sen}(u)+C$</td></tr><tr><td>$\displaystyle\int\operatorname{sen}(x)\,dx$</td><td>$-\cos(x)+C$</td><td>$\displaystyle\int\operatorname{sen}(u)\,u'\,dx$</td><td>$-\cos(u)+C$</td></tr><tr><td>$\displaystyle\int\dfrac1{\cos^2(x)}\,dx$</td><td>$\operatorname{tg}(x)+C$</td><td>$\displaystyle\int\dfrac{u'}{\cos^2(u)}\,dx$</td><td>$\operatorname{tg}(u)+C$</td></tr><tr><td>$\displaystyle\int\dfrac1{1+x^2}\,dx$</td><td>$\operatorname{arctg}(x)+C$</td><td>$\displaystyle\int\dfrac{u'}{1+u^2}\,dx$</td><td>$\operatorname{arctg}(u)+C$</td></tr><tr><td>$\displaystyle\int\dfrac1{\sqrt{1-x^2}}\,dx$</td><td>$\operatorname{arcsen}(x)+C$</td><td>$\displaystyle\int\dfrac{u'}{\sqrt{1-u^2}}\,dx$</td><td>$\operatorname{arcsen}(u)+C$</td></tr></tbody></table></div></div><div class="b-mov"><div class="recuadro def"><span class="tit">Sencillas</span><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Integral</th><th>Primitiva</th></tr></thead><tbody><tr><td>$\displaystyle\int x^n\,dx$, $\;n\ne-1$</td><td>$\dfrac{x^{n+1}}{n+1}+C$</td></tr><tr><td>$\displaystyle\int\dfrac1x\,dx$</td><td>$\ln|x|+C$</td></tr><tr><td>$\displaystyle\int e^x\,dx$</td><td>$e^x+C$</td></tr><tr><td>$\displaystyle\int\cos(x)\,dx$</td><td>$\operatorname{sen}(x)+C$</td></tr><tr><td>$\displaystyle\int\operatorname{sen}(x)\,dx$</td><td>$-\cos(x)+C$</td></tr><tr><td>$\displaystyle\int\dfrac1{\cos^2(x)}\,dx$</td><td>$\operatorname{tg}(x)+C$</td></tr><tr><td>$\displaystyle\int\dfrac1{1+x^2}\,dx$</td><td>$\operatorname{arctg}(x)+C$</td></tr><tr><td>$\displaystyle\int\dfrac1{\sqrt{1-x^2}}\,dx$</td><td>$\operatorname{arcsen}(x)+C$</td></tr></tbody></table></div></div><div class="recuadro def"><span class="tit">Con $u$ y su derivada $u'$</span><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Integral</th><th>Primitiva</th></tr></thead><tbody><tr><td>$\displaystyle\int u^n\,u'\,dx$</td><td>$\dfrac{u^{n+1}}{n+1}+C$</td></tr><tr><td>$\displaystyle\int\dfrac{u'}u\,dx$</td><td>$\ln|u|+C$</td></tr><tr><td>$\displaystyle\int e^u\,u'\,dx$</td><td>$e^u+C$</td></tr><tr><td>$\displaystyle\int\cos(u)\,u'\,dx$</td><td>$\operatorname{sen}(u)+C$</td></tr><tr><td>$\displaystyle\int\operatorname{sen}(u)\,u'\,dx$</td><td>$-\cos(u)+C$</td></tr><tr><td>$\displaystyle\int\dfrac{u'}{\cos^2(u)}\,dx$</td><td>$\operatorname{tg}(u)+C$</td></tr><tr><td>$\displaystyle\int\dfrac{u'}{1+u^2}\,dx$</td><td>$\operatorname{arctg}(u)+C$</td></tr><tr><td>$\displaystyle\int\dfrac{u'}{\sqrt{1-u^2}}\,dx$</td><td>$\operatorname{arcsen}(u)+C$</td></tr></tbody></table></div></div></div>
+</div>
+<div class="tarjeta-tipo c2" id="base-2">
+  <h3>Linealidad y ajustar un número</h3>
+  <div class="recuadro def"><span class="tit">Propiedades</span><div class="formula">$$ \int\big(f(x)+g(x)\big)\,dx=\int f(x)\,dx+\int g(x)\,dx $$</div><div class="formula">$$ \int k\,f(x)\,dx=k\int f(x)\,dx $$</div></div><div class="recuadro def"><span class="tit">Falta un número en $u'$: multiplica y divide</span><div class="tabla-desliza"><table class="tabla"><tbody><tr><td>$\displaystyle\int x\,e^{x^2}dx$</td><td>$\dfrac12\displaystyle\int2x\,e^{x^2}dx=\dfrac12e^{x^2}+C$</td></tr><tr><td>$\displaystyle\int\cos(3x)\,dx$</td><td>$\dfrac13\operatorname{sen}(3x)+C$</td></tr><tr><td>$\displaystyle\int\dfrac x{x^2+1}\,dx$</td><td>$\dfrac12\ln(x^2+1)+C$</td></tr><tr><td>$\displaystyle\int\dfrac1{4+x^2}\,dx$</td><td>$\dfrac14\displaystyle\int\dfrac1{1+\left(\frac x2\right)^2}\,dx=\dfrac12\operatorname{arctg}\left(\dfrac x2\right)+C$</td></tr></tbody></table></div></div><p class="nota">Solo se puede ajustar un número, nunca una $x$. Si falta una $x$, la integral no es inmediata.</p>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Por partes</h3>
+  <div class="recuadro def"><span class="tit">Fórmula</span><div class="formula">$$ \int u\,dv=u\,v-\int v\,du $$</div></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Integral</th><th>$u$</th><th>$dv$</th></tr></thead><tbody><tr><td>Polinomio por $e^x$, $\operatorname{sen}(x)$ o $\cos(x)$</td><td>Polinomio</td><td>Lo demás</td></tr><tr><td>$\ln(x)$ o $\operatorname{arctg}(x)$, con o sin polinomio</td><td>Logaritmo o arco tangente</td><td>Lo demás</td></tr><tr><td>$e^x\cos(x)$, $e^x\operatorname{sen}(x)$</td><td>La trigonométrica</td><td>$e^x\,dx$</td></tr></tbody></table></div><p class="nota">Si el polinomio es de grado 2, se hace dos veces. Con $e^x\cos(x)$ vuelve a salir la integral del principio, $I$: se despeja.</p>
+  <div class="ppau" data-a="8" data-s="Por partes"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Racionales</h3>
+  <div class="recuadro def"><span class="tit">Pasos</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Grado de arriba $\ge$ grado de abajo: divide</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Factoriza el denominador</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Fracciones simples</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Logaritmos</div></div></div></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Denominador</th><th>Fracciones</th></tr></thead><tbody><tr><td>$(x-1)(x+2)$</td><td>$\dfrac A{x-1}+\dfrac B{x+2}$</td></tr><tr><td>$(x-1)^2$</td><td>$\dfrac A{x-1}+\dfrac B{(x-1)^2}$</td></tr><tr><td>$x^2+1$ (sin raíces)</td><td>$\displaystyle\int\dfrac{dx}{x^2+1}=\operatorname{arctg}(x)+C$</td></tr></tbody></table></div><p class="nota">$\displaystyle\int\dfrac A{x-a}\,dx=A\ln|x-a|+C$; $\;\displaystyle\int\dfrac B{(x-a)^2}\,dx=\dfrac{-B}{x-a}+C$</p>
+  <div class="ppau" data-a="8" data-s="Racionales"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Cambio de variable</h3>
+  <div class="recuadro def"><span class="tit">Pasos</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Escribe $t=\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Despeja $x$ y calcula $dx$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Cambia todo: no puede quedar ninguna $x$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Integra</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Deshaz el cambio</div></div></div></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Cambio</th><th>$dx$</th></tr></thead><tbody><tr><td>$t=e^x$</td><td>$dx=\dfrac{dt}t$</td></tr><tr><td>$t=\sqrt x$</td><td>$dx=2t\,dt$</td></tr><tr><td>$t=\sqrt{x+a}$</td><td>$dx=2t\,dt$</td></tr><tr><td>$t=\sqrt{e^x}$</td><td>$dx=\dfrac2t\,dt$</td></tr></tbody></table></div>
+  <div class="ppau" data-a="8" data-s="Cambio de variable"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>La primitiva que pasa por un punto</h3>
+  <div class="recuadro def"><span class="tit">Una primitiva</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Integra: $F(x)+C$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Pasa por $(p,q)$: $F(p)+C=q$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Halla $C$</div></div></div></div><div class="recuadro def"><span class="tit">Si te dan $f''$</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Integra: $f'(x)$ con $C$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Usa el dato de $f'$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Integra otra vez: $f(x)$ con $D$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Usa el punto</div></div></div></div><p class="nota">Extremo o tangente horizontal en $x=p$: $f'(p)=0$. Si te dan dos puntos, salen $C$ y $D$ con un sistema.</p>
+  <div class="ppau" data-a="8" data-s="La primitiva que pasa por un punto"></div>
+</div>
+<div class="tarjeta-tipo c4" id="tipo-5">
+  <h3>Integral definida</h3>
+  <div class="recuadro def"><span class="tit">Regla de Barrow: $f$ continua en $[a,b]$ y $F$ una primitiva</span><div class="formula">$$ \int_a^bf(x)\,dx=\big[F(x)\big]_a^b=F(b)-F(a) $$</div></div><div class="recuadro def"><span class="tit">Con cambio de variable</span><div class="formula">$$ \int_0^3\frac{x}{\sqrt{1+x}}\,dx,\quad t=\sqrt{1+x} $$</div><div class="formula">$$ x=0\to t=1,\qquad x=3\to t=2 $$</div><div class="formula">$$ \int_1^2\frac{t^2-1}t\,2t\,dt $$</div></div><p class="nota">Si cambias los límites, no hace falta deshacer el cambio.</p><div class="recuadro def"><span class="tit">Propiedades</span><div class="formula">$$ \int_a^b(f+g)=\int_a^bf+\int_a^bg,\qquad\int_a^bk\,f=k\int_a^bf $$</div><div class="formula">$$ \int_a^bf=\int_a^cf+\int_c^bf,\qquad\int_b^af=-\int_a^bf,\qquad\int_a^af=0 $$</div></div><details class="plegado"><summary>Laboratorio: Integral frente a área</summary><div><div class="lab" data-lab="area" id="lab-area">
+    <header><h3>Integral frente a área</h3><p><span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=x^3-3x^2+2x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span></span></span></span></span>. Mueve el límite superior <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span> y compara la integral con el área sombreada.</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Gráfica de f con la región entre 0 y b sombreada: azul por encima del eje y roja por debajo"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details>
+  <div class="ppau" data-a="8" data-s="Integral definida"></div>
+</div>
+<div class="tarjeta-tipo c5" id="tipo-6">
+  <h3>A trozos y con parámetros</h3>
+  <div class="recuadro def"><span class="tit">A trozos o con valor absoluto</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Escribe los trozos</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Parte la integral donde cambia</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Barrow en cada trozo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Suma</div></div></div></div><div class="recuadro def"><span class="tit">Con una letra</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Calcula la integral con la letra dentro</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Iguala al valor del enunciado</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Resuelve</div></div></div></div><p class="nota">Si $a&lt;c&lt;b$: $\;\displaystyle\int_a^bf=\displaystyle\int_a^cf+\displaystyle\int_c^bf$</p>
+  <div class="ppau" data-a="8" data-s="A trozos y con parámetros"></div>
+</div>
+<div class="tarjeta-tipo c6" id="tipo-7">
+  <h3>Teorema fundamental del cálculo</h3>
+  <div class="recuadro def"><span class="tit">Teorema fundamental del cálculo: $f$ continua en un intervalo que contiene a $a$</span><div class="formula">$$ F(x)=\int_a^xf(t)\,dt\quad\Rightarrow\quad F'(x)=f(x),\quad F(a)=0 $$</div></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="formula">$$ F(x)=\int_0^xe^{t^2}dt $$</div><div class="formula">$$ F'(x)=e^{x^2},\quad F(0)=0 $$</div><div class="formula">$$ \text{Tangente en }x=0:\;y=x $$</div></div><p class="nota">Para crecimiento, curvatura, tangentes o L'Hôpital no hace falta calcular la integral. Solo si piden $F$ en otro punto.</p>
+  <div class="ppau" data-a="8" data-s="Teorema fundamental del cálculo"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="optimizacion.html"><small>Anterior</small><b>7. Optimización</b></a><a class="sig" href="areas.html"><small>Siguiente</small><b>9. Áreas y volúmenes</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/grafica.js?v=20261226a5" defer></script>
+<script>addEventListener("load",()=>{let t=0;const p=()=>{t=0;if(window.pintaGrafs)pintaGrafs()};new MutationObserver(()=>{t=t||requestAnimationFrame(p)}).observe(document.body,{childList:true,subtree:true});p()})</script>
+</body>
+</html>

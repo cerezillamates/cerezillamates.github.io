@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árbol, total y Bayes · Probabilidad · 2.º Bach Ciencias</title>
+<meta name="description" content="Árbol, total y Bayes para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Probabilidad: Árbol, total y Bayes">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/probabilidad/bayes.html">
+<meta property="og:title" content="Árbol, total y Bayes · Probabilidad · 2.º Bach Ciencias">
+<meta property="og:description" content="Árbol, total y Bayes para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-5" data-tema="Probabilidad" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Árbol, total y Bayes</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-5">Probabilidad</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Probabilidad, apartado 2</p>
+  <h1>Árbol, total y Bayes</h1>
+  <p class="entrada">Un árbol ordena el problema: cada camino se multiplica y los caminos se suman.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Las ramas que salen de un mismo punto suman 1.</li><li>Si te preguntan por «no defectuoso», cambian las segundas ramas.</li></ul>
+  <h3>Truco</h3><ul><li>En Bayes, el denominador es la probabilidad total que ya has calculado.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Probabilidad total y Bayes</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Primeras ramas: el reparto $A_1,A_2,\dots$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Segundas ramas: la característica $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Las ramas de cada nudo suman $1$</div></div></div><div class="dos-col"><div><div class="recuadro def"><span class="tit">Probabilidad total</span><div class="formula">$$ P(B)=P(A_1)\,P(B\,|\,A_1)+P(A_2)\,P(B\,|\,A_2)+\dots $$</div><p>$A_1,A_2,\dots$ no ocurren a la vez y entre todos cubren $E$. Se suman los caminos que acaban en $B$.</p></div><div class="recuadro def"><span class="tit">Teorema de Bayes</span><div class="formula">$$ P(A_i\,|\,B)=\frac{P(A_i)\,P(B\,|\,A_i)}{P(B)} $$</div><p>Sabiendo que ha pasado $B$: su camino entre el total.</p><p>De $A_1$ o de $A_3$: se suman. No de $A_1$: $1-P(A_1\,|\,B)$.</p></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Dos fábricas; $B$ es «defectuosa».</p><div class="arbol" data-arbol='[["A₁", "0{,}6", [["B", "0{,}02"], ["B’", "0{,}98"]]], ["A₂", "0{,}4", [["B", "0{,}05"], ["B’", "0{,}95"]]]]'></div><div class="formula">$$ P(B)=0{,}6\cdot0{,}02+0{,}4\cdot0{,}05=0{,}032 $$</div><div class="formula">$$ P(A_1\,|\,B)=\frac{0{,}6\cdot0{,}02}{0{,}032}=0{,}375 $$</div></div></div>
+  <div class="ppau" data-a="2" data-s="Probabilidad total y Bayes"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Sacar un dato que falta</h3>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">El total como dato</span><p>Dan $P(B)$ y falta una rama, $P(B\,|\,A_2)=x$:</p><div class="formula">$$ P(A_1)\,P(B\,|\,A_1)+P(A_2)\,x=P(B) $$</div></div><div class="recuadro def"><span class="tit">Ejemplo: $P(B)=0{,}032$</span><div class="arbol" data-arbol='[["A₁", "0{,}6", [["B", "0{,}02"], ["B’", "0{,}98"]]], ["A₂", "0{,}4", [["B", "x"], ["B’", "1 − x"]]]]'></div><div class="formula">$$ 0{,}6\cdot0{,}02+0{,}4x=0{,}032 $$</div><div class="formula">$$ 0{,}4x=0{,}02\iff x=0{,}05 $$</div></div></div>
+  <div class="ppau" data-a="2" data-s="Sacar un dato que falta"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Urnas: extracciones</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Las ramas de cada nudo suman $1$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Un camino: $\times$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Varios caminos: $+$</div></div></div><div class="dos-col"><div class="recuadro def"><span class="tit">Sin reemplazamiento</span><p>Urna con 5 M y 3 H. Cada vez, una menos arriba y abajo.</p><div class="arbol" data-arbol='[["M", "5/8", [["M", "4/7"], ["H", "3/7"]]], ["H", "3/8", [["M", "5/7"], ["H", "2/7"]]]]'></div><div class="formula">$$ P(\text{una y una})=\tfrac58\cdot\tfrac37+\tfrac38\cdot\tfrac57=\tfrac{30}{56} $$</div></div><div><div class="recuadro def"><span class="tit">Con reemplazamiento</span><p>La urna no cambia: extracciones independientes.</p><div class="formula">$$ P(MMM)=\Big(\frac58\Big)^3 $$</div></div><div class="recuadro def"><span class="tit">Tres extracciones</span><div class="formula">$$ P(MMM)=\frac58\cdot\frac47\cdot\frac36 $$</div><div class="formula">$$ P(\text{2 M y 1 H})=3\cdot\frac58\cdot\frac47\cdot\frac36 $$</div><p>Tres órdenes: MMH, MHM, HMM.</p><p>Si las tres son distintas (A, B y C), hay $3\cdot2\cdot1=6$ órdenes.</p></div></div></div><p class="nota">Si la bola cambia la urna (se añade una, se pasa a otra bolsa), vuelve a contar las bolas en cada rama.</p>
+  <div class="ppau" data-a="2" data-s="Urnas: extracciones"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Independientes: al menos uno</h3>
+  <div class="dos-col"><div class="recuadro def"><span class="tit">Sucesos independientes</span><div class="formula">$$ P(A\cap B\cap C)=P(A)\cdot P(B)\cdot P(C) $$</div><div class="formula">$$ P(\text{al menos uno})=1-P(\bar A)\cdot P(\bar B)\cdot P(\bar C) $$</div></div><div class="recuadro def"><span class="tit">Ejemplo</span><p>Tres alarmas funcionan con probabilidades $0{,}9$, $0{,}8$ y $0{,}7$. ¿Y que funcione alguna?</p><div class="formula">$$ P(\text{ninguna})=0{,}1\cdot0{,}2\cdot0{,}3=0{,}006 $$</div><div class="formula">$$ P(\text{alguna})=1-0{,}006=0{,}994 $$</div></div></div>
+  <div class="ppau" data-a="2" data-s="Independientes: al menos uno"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="sucesos.html"><small>Anterior</small><b>1. Sucesos y condicionada</b></a><a class="sig" href="binomial.html"><small>Siguiente</small><b>3. Distribución binomial</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

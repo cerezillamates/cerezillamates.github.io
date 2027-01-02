@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Áreas y volúmenes · Geometría · 2.º Bach Ciencias</title>
+<meta name="description" content="Áreas y volúmenes para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Geometría: Áreas y volúmenes">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/geometria/areas-volumenes.html">
+<meta property="og:title" content="Áreas y volúmenes · Geometría · 2.º Bach Ciencias">
+<meta property="og:description" content="Áreas y volúmenes para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102b">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-3" data-tema="Geometría" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-3">Geometría</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Áreas y volúmenes</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-3">Geometría</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Geometría, apartado 6</p>
+  <h1>Áreas y volúmenes</h1>
+  <p class="entrada">El producto vectorial da áreas y el producto mixto da volúmenes.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Triángulo: $\frac12$. Tetraedro: $\frac16$.</li><li>Los vectores tienen que salir del mismo vértice.</li></ul>
+  <h3>Truco</h3><ul><li>Con valor absoluto y un parámetro, busca dos soluciones.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Área de un triángulo</h3>
+  <div class="recuadro def"><span class="tit">Con los vectores desde un mismo vértice</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Triángulo $ABC$</td><td>$\dfrac12|\overrightarrow{AB}\times\overrightarrow{AC}|$</td></tr><tr><td>Paralelogramo de lados $AB$ y $AC$</td><td>$|\overrightarrow{AB}\times\overrightarrow{AC}|$</td></tr><tr><td>$A$, $B$, $C$ alineados</td><td>$\overrightarrow{AB}\times\overrightarrow{AC}=\vec0$</td></tr></tbody></table></div></div><div class="recuadro def"><span class="tit">Corte de un plano con los ejes</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Eje $OX$</td><td>$y=0,\ z=0$</td></tr><tr><td>Eje $OY$</td><td>$x=0,\ z=0$</td></tr><tr><td>Eje $OZ$</td><td>$x=0,\ y=0$</td></tr></tbody></table></div></div>
+  <div class="ppau" data-a="6" data-s="Área de un triángulo"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Volumen de un tetraedro</h3>
+  <div class="mz-dos"><div><div class="recuadro def"><span class="tit">Tetraedro $ABCD$</span><div class="formula">$$ V=\dfrac16\,|[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}]| $$</div><p>Los tres vectores salen del mismo punto.</p></div></div><div><figure class="dpb" style="max-width:287px"><svg viewBox="0 0 250 165" role="img" aria-label="Paralelepípedo de aristas u, v y w; el tetraedro es su sexta parte"><line x1="140" y1="148" x2="190" y2="114" stroke="#5a6478" stroke-width="1.4"/><line x1="140" y1="148" x2="168" y2="74" stroke="#5a6478" stroke-width="1.4"/><line x1="58" y1="66" x2="168" y2="74" stroke="#5a6478" stroke-width="1.4"/><line x1="58" y1="66" x2="108" y2="32" stroke="#5a6478" stroke-width="1.4"/><line x1="190" y1="114" x2="218" y2="40" stroke="#5a6478" stroke-width="1.4"/><line x1="168" y1="74" x2="218" y2="40" stroke="#5a6478" stroke-width="1.4"/><line x1="108" y1="32" x2="218" y2="40" stroke="#5a6478" stroke-width="1.4"/><line x1="80" y1="106" x2="190" y2="114" stroke="#5a6478" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="80" y1="106" x2="108" y2="32" stroke="#5a6478" stroke-width="1.3" stroke-dasharray="5 4"/><polygon points="30,140 140,148 58,66" fill="#b3261e" fill-opacity="0.14" stroke="#b3261e" stroke-width="1.5"/><polygon points="30,140 80,106 58,66" fill="#b3261e" fill-opacity="0.08" stroke="#b3261e" stroke-width="1.5"/><line x1="140" y1="148" x2="80" y2="106" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="30" y1="140" x2="134.016" y2="147.565" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="140.0,148.0 132.1,143.7 131.5,151.1" fill="#1f4fd8"/><line x1="30" y1="140" x2="75.0384" y2="109.374" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="80.0,106.0 71.1,107.6 75.3,113.7" fill="#1f4fd8"/><line x1="30" y1="140" x2="55.8766" y2="71.6117" stroke="#1f4fd8" stroke-width="2.4"/><polygon points="58.0,66.0 51.7,72.4 58.5,75.0" fill="#1f4fd8"/><text x="90" y="164" style="fill:#1f4fd8">u</text><text x="84" y="120" style="fill:#1f4fd8">v</text><text x="26" y="92" style="fill:#1f4fd8">w</text></svg></figure></div></div><p class="nota">Cuatro puntos son coplanarios si el determinante es 0. Con un parámetro, el valor absoluto da dos casos.</p>
+  <div class="ppau" data-a="6" data-s="Volumen de un tetraedro"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Puntos de una recta con una condición</h3>
+  <div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Recta en paramétricas</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Un punto cualquiera: $P$ con $t$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Escribo la condición con $P$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Saco $t$ y sustituyo</div></div></div><div class="recuadro def"><span class="tit">La condición</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Equidista de $A$ y $B$</td><td>$|\overrightarrow{AP}|=|\overrightarrow{BP}|$</td></tr><tr><td>Distancia $k$ a un plano</td><td>$d(P,\pi)=k$</td></tr><tr><td>Triángulo de área $S$</td><td>$\dfrac12|\overrightarrow{AB}\times\overrightarrow{AP}|=S$</td></tr><tr><td>Tetraedro de volumen $V$</td><td>$\dfrac16|[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AP}]|=V$</td></tr></tbody></table></div></div>
+  <div class="ppau" data-a="6" data-s="Puntos de una recta con una condición"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Cuadriláteros</h3>
+  <div class="recuadro def"><span class="tit">Vértices seguidos $A$, $B$, $C$, $D$</span><div class="tabla-desliza"><table class="tabla apila"><tbody><tr><td>Paralelogramo</td><td>$\overrightarrow{AD}=\overrightarrow{BC}\implies D=A+C-B$</td></tr><tr><td>Centro</td><td>Punto medio de $AC$</td></tr><tr><td>Rectángulo</td><td>Además, $\overrightarrow{AB}\cdot\overrightarrow{BC}=0$</td></tr><tr><td>Rombo</td><td>Además, $|\overrightarrow{AB}|=|\overrightarrow{BC}|$</td></tr><tr><td>Cuadrado</td><td>Las dos cosas</td></tr></tbody></table></div></div><p class="nota">Si no dicen que los vértices van seguidos, hay tres paralelogramos posibles.</p>
+  <div class="ppau" data-a="6" data-s="Cuadriláteros"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="distancias.html"><small>Anterior</small><b>5. Distancias</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Todos los ejercicios de la PAU</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

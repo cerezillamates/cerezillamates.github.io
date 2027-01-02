@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimización · Análisis · 2.º Bach Ciencias</title>
+<meta name="description" content="Optimización para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Análisis: Optimización">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/analisis/optimizacion.html">
+<meta property="og:title" content="Optimización · Análisis · 2.º Bach Ciencias">
+<meta property="og:description" content="Optimización para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-4" data-tema="Análisis" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-4">Análisis</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Optimización</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-4">Análisis</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Análisis, apartado 7</p>
+  <h1>Optimización</h1>
+  <p class="entrada">Se escribe lo que hay que hacer máximo o mínimo con una sola letra, y se deriva.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Lee qué piden: las dimensiones, el área o el coste.</li><li>Justifica que es máximo o mínimo: se puntúa.</li></ul>
+  <h3>Truco</h3><ul><li>Escribe entre qué valores puede estar $x$.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Perímetros y áreas</h3>
+  <div class="recuadro def"><span class="tit">Pasos</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Dibujo y letras</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">El dato: despeja una letra</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Función con una sola letra</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$f'(x)=0$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Tabla: comprueba que es máximo o mínimo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Contesta con unidades</div></div></div></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Figura</th><th>Dato que la ata</th></tr></thead><tbody><tr><td>Rectángulo dentro de un semicírculo de radio $r$</td><td>$x^2+y^2=r^2$</td></tr><tr><td>Rectángulo dentro de un triángulo</td><td>Triángulos semejantes</td></tr><tr><td>Rectángulo bajo una curva</td><td>El vértice está en la curva: $y=f(x)$</td></tr><tr><td>Ventana con semicírculo de base $x$</td><td>Radio $\dfrac x2$, arco $\dfrac{\pi x}2$</td></tr></tbody></table></div>
+  <div class="ppau" data-a="7" data-s="Perímetros y áreas"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Volúmenes y costes</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Cuerpo</th><th>Volumen</th><th>Superficie</th></tr></thead><tbody><tr><td>Cilindro con dos tapas</td><td>$\pi r^2h$</td><td>$2\pi r^2+2\pi rh$</td></tr><tr><td>Cilindro sin tapa</td><td>$\pi r^2h$</td><td>$\pi r^2+2\pi rh$</td></tr><tr><td>Caja de base cuadrada, sin tapa</td><td>$x^2h$</td><td>$x^2+4xh$</td></tr></tbody></table></div><p class="nota">Si hay precios, cada superficie se multiplica por el suyo. Un litro es un decímetro cúbico.</p>
+  <div class="ppau" data-a="7" data-s="Volúmenes y costes"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Distancias y números</h3>
+  <div class="recuadro def"><span class="tit">Distancia de un punto $(p,q)$ a una curva</span><div class="formula">$$ d(x)=\sqrt{(x-p)^2+(f(x)-q)^2} $$</div><div class="formula">$$ d\text{ es mínima donde lo de dentro es mínimo} $$</div></div><p class="nota">No hace falta derivar la raíz: basta con lo de dentro.</p>
+  <div class="ppau" data-a="7" data-s="Distancias y números"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="curvatura.html"><small>Anterior</small><b>6. Curvatura e inflexión</b></a><a class="sig" href="integrales.html"><small>Siguiente</small><b>8. Integrales</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/grafica.js?v=20261226a5" defer></script>
+<script>addEventListener("load",()=>{let t=0;const p=()=>{t=0;if(window.pintaGrafs)pintaGrafs()};new MutationObserver(()=>{t=t||requestAnimationFrame(p)}).observe(document.body,{childList:true,subtree:true});p()})</script>
+</body>
+</html>

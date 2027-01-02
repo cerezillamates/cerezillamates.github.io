@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribución binomial · Probabilidad · 2.º Bach Ciencias</title>
+<meta name="description" content="Distribución binomial para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Probabilidad: Distribución binomial">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/probabilidad/binomial.html">
+<meta property="og:title" content="Distribución binomial · Probabilidad · 2.º Bach Ciencias">
+<meta property="og:description" content="Distribución binomial para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-5" data-tema="Probabilidad" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-5">Probabilidad</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Distribución binomial</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-5">Probabilidad</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Probabilidad, apartado 3</p>
+  <h1>Distribución binomial</h1>
+  <p class="entrada">Se repite lo mismo varias veces y se cuentan los éxitos.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>«Más de 3» empieza en 4. «Al menos 3» empieza en 3.</li><li>Define $X$ y di que es binomial: se puntúa.</li></ul>
+  <h3>Truco</h3><ul><li>«Al menos uno» se hace siempre con el contrario.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c3" id="base-1">
+  <h3>Variable aleatoria: media y desviación</h3>
+  <div class="recuadro def"><span class="tit">Variable discreta: una tabla con los valores y sus probabilidades</span><div class="tabla-desliza"><table class="tabla"><thead><tr><th>$x_i$</th><th>$0$</th><th>$1$</th><th>$2$</th></tr></thead><tbody><tr><td>$p_i$</td><td>$0{,}5$</td><td>$0{,}3$</td><td>$0{,}2$</td></tr></tbody></table></div><div class="formula">$$ \sum p_i=1,\qquad\mu=\sum x_i\,p_i,\qquad\sigma^2=\sum x_i^2\,p_i-\mu^2 $$</div><div class="formula">$$ \mu=0\cdot0{,}5+1\cdot0{,}3+2\cdot0{,}2=0{,}7 $$</div><div class="formula">$$ \sigma^2=0\cdot0{,}5+1\cdot0{,}3+4\cdot0{,}2-0{,}7^2=0{,}61 $$</div><div class="formula">$$ \sigma=\sqrt{0{,}61}\approx0{,}781 $$</div></div><div class="mz-dos"><div><div class="recuadro def"><span class="tit">Binomial $B(n;\,p)$</span><div class="formula">$$ \mu=n\,p,\qquad\sigma=\sqrt{n\,p\,q} $$</div></div></div><div><div class="recuadro def"><span class="tit">Variable continua</span><div class="formula">$$ P(X=a)=0 $$</div><div class="formula">$$ P(X\le a)=P(X\lt a) $$</div></div></div></div><p class="nota">La media también se llama esperanza o valor esperado.</p>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Exactamente k</h3>
+  <div class="recuadro def"><span class="tit">¿Es una binomial?</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Solo dos resultados: éxito o fracaso</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Siempre la misma $p$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Repeticiones independientes</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$X\sim B(n;\,p)$, $\;q=1-p$</div></div></div></div><div class="mz-dos"><div><div class="recuadro def"><span class="tit">Fórmula</span><div class="formula">$$ P(X=k)=\binom nk\,p^k\,q^{\,n-k} $$</div><div class="formula">$$ \binom nk=\frac{n!}{k!\,(n-k)!} $$</div></div></div><div><div class="recuadro def"><span class="tit">Ejemplo: $B(6;\;0{,}6)$</span><div class="formula">$$ P(X=4)=\binom64\cdot0{,}6^4\cdot0{,}4^2 $$</div><div class="formula">$$ =15\cdot0{,}1296\cdot0{,}16=0{,}311 $$</div></div></div></div><p class="nota">El número combinatorio sale con la tecla nCr de la calculadora.</p>
+  <div class="ppau" data-a="3" data-s="Exactamente k"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Al menos y como máximo</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>El enunciado dice</th><th>Es</th><th>Lo calculo</th></tr></thead><tbody><tr><td>al menos uno</td><td>$X\ge1\quad$</td><td>$1-P(X=0)=1-q^n$</td></tr><tr><td>al menos dos</td><td>$X\ge2\quad$</td><td>$1-\big[P(X=0)+P(X=1)\big]$</td></tr><tr><td>más de uno</td><td>$X\ge2\quad$</td><td>$1-\big[P(X=0)+P(X=1)\big]$</td></tr><tr><td>como máximo uno, no más de uno</td><td>$X\le1\quad$</td><td>$P(X=0)+P(X=1)$</td></tr><tr><td>al menos 5 de 6</td><td>$X\ge5\quad$</td><td>$P(X=5)+P(X=6)$</td></tr></tbody></table></div><p class="nota">Elige el camino con menos sumandos. «Al menos 9 no defectuosas de 10» es lo mismo que «como máximo 1 defectuosa».</p>
+  <div class="ppau" data-a="3" data-s="Al menos y como máximo"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Binomial dentro de otro problema</h3>
+  <div class="recuadro def"><span class="tit">La probabilidad sale del apartado anterior</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Calcula $p$ con la normal, un árbol o una condicionada</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Cambia de letra: $Y=$ n.º de…</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$Y\sim B(n;\,p)$ con esa $p$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Calcula lo que piden</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="formula">$$ X\sim N(24;\;3),\quad p=P(X\le21)=0{,}1587 $$</div><div class="formula">$$ Y\sim B(10;\;0{,}1587),\quad P(Y\le1)=0{,}8413^{10}+10\cdot0{,}1587\cdot0{,}8413^9 $$</div></div><p class="nota">Deja la $p$ con 4 decimales.</p>
+  <div class="ppau" data-a="3" data-s="Binomial dentro de otro problema"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="bayes.html"><small>Anterior</small><b>2. Árbol, total y Bayes</b></a><a class="sig" href="normal.html"><small>Siguiente</small><b>4. Distribución normal</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

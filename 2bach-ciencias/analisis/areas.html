@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Áreas y volúmenes · Análisis · 2.º Bach Ciencias</title>
+<meta name="description" content="Áreas y volúmenes para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Análisis: Áreas y volúmenes">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/analisis/areas.html">
+<meta property="og:title" content="Áreas y volúmenes · Análisis · 2.º Bach Ciencias">
+<meta property="og:description" content="Áreas y volúmenes para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-4" data-tema="Análisis" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-4">Análisis</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Áreas y volúmenes</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-4">Análisis</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Análisis, apartado 9</p>
+  <h1>Áreas y volúmenes</h1>
+  <p class="entrada">Áreas: cortes, dibujo, signo y una integral por cada trozo. Volúmenes: la función al cuadrado, por π.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>Un área nunca es negativa.</li><li>En el volumen, primero el cuadrado y después la integral. Y no olvides $\pi$.</li><li>Haz el dibujo aunque no lo pidan.</li></ul>
+  <h3>Truco</h3><ul><li>Si las funciones son pares, calcula la mitad derecha y multiplica por 2.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Entre la curva y el eje</h3>
+  <div class="recuadro def"><span class="tit">Pasos</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$f(x)=0$: cortes con $OX$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Dibujo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Signo de $f$ en cada trozo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Una integral por trozo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$A$ = suma en valor absoluto</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="formula">$$ A=\left|\int_0^2f(x)\,dx\right|+\left|\int_2^4f(x)\,dx\right| $$</div></div><p class="nota">Si haces una sola integral desde el principio hasta el final, lo que está por debajo del eje se resta.</p><details class="plegado"><summary>Laboratorio: Por qué hay que partir</summary><div><div class="lab" data-lab="area" id="lab-area3">
+    <header><h3>Por qué hay que partir</h3><p><span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=x^3-3x^2+2x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">x</span></span></span></span></span>. Lleva <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span> hasta 2: la integral vale 0, pero el recinto no.</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Gráfica de f con la región entre 0 y b sombreada: azul por encima del eje y roja por debajo"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details>
+  <div class="ppau" data-a="9" data-s="Entre la curva y el eje"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Entre dos curvas</h3>
+  <div class="recuadro def"><span class="tit">Pasos</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$f(x)=g(x)$: cortes</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Dibujo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">¿Cuál va arriba en cada trozo?</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">$\displaystyle\int(\text{arriba}-\text{abajo})\,dx$</div></div></div></div><p class="nota">Con valor absoluto, a trozos o con tres líneas, parte también donde cambia la función de arriba o la de abajo.</p>
+  <div class="ppau" data-a="9" data-s="Entre dos curvas"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Con la recta tangente o normal</h3>
+  <div class="recuadro def"><span class="tit">Pasos</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Recta tangente o normal</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Dibujo</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Cortes de la recta con la curva</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Integral</div></div></div></div><p class="nota">La tangente toca a la curva en el punto de tangencia: es una raíz doble. Así, $x^3-3x+2=(x-1)^2(x+2)$. Si también cierra el eje, parte donde la curva lo corta.</p>
+  <div class="ppau" data-a="9" data-s="Con la recta tangente o normal"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>Hallar un parámetro</h3>
+  <div class="recuadro def"><span class="tit">Pasos</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Cortes, con la letra</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Integral, con la letra</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Iguala al área</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Elige el valor que cumple la condición</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo: $y=x^2$ e $y=ax$, con $a&gt;0$</span><div class="formula">$$ x=0,\quad x=a $$</div><div class="formula">$$ \int_0^a(ax-x^2)\,dx=\frac{a^3}2-\frac{a^3}3=\frac{a^3}6 $$</div></div><p class="nota">Antes de sustituir, comprueba qué función va arriba.</p>
+  <div class="ppau" data-a="9" data-s="Hallar un parámetro"></div>
+</div>
+<div class="tarjeta-tipo c4" id="tipo-5">
+  <h3>Volúmenes de revolución</h3>
+  <div class="recuadro def"><span class="tit">La gráfica gira alrededor de $OX$</span><div class="formula">$$ V=\pi\int_a^bf(x)^2\,dx $$</div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Límites: te los dan o son los cortes con $OX$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Eleva la función al cuadrado y desarrolla</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Integral y Barrow</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Multiplica por $\pi$: u³</div></div></div></div><div class="mz-dos"><div><div class="recuadro def"><span class="tit">Ejemplo: $f(x)=3x$, de 0 a 2</span><div class="formula">$$ V=\pi\int_0^2(3x)^2dx=\pi\int_0^29x^2dx $$</div><div class="formula">$$ =\pi\big[3x^3\big]_0^2=24\pi\text{ u}^3 $$</div></div></div><div><div class="recuadro def"><span class="tit">Con hueco: $f$ por fuera y $g$ por dentro</span><div class="formula">$$ V=\pi\int_a^b\left(f(x)^2-g(x)^2\right)dx $$</div></div></div></div><p class="nota">No hace falta partir donde la función cambia de signo: al elevar al cuadrado, todo es positivo. En Andalucía entra, pero no ha salido en los exámenes de 2010 a 2026: estos ejercicios son de otras comunidades.</p>
+  <div class="ppau" data-a="9" data-s="Volúmenes de revolución"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a href="integrales.html"><small>Anterior</small><b>8. Integrales</b></a><a class="sig" href="selectividad.html"><small>Siguiente</small><b>Todos los ejercicios de la PAU</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/grafica.js?v=20261226a5" defer></script>
+<script>addEventListener("load",()=>{let t=0;const p=()=>{t=0;if(window.pintaGrafs)pintaGrafs()};new MutationObserver(()=>{t=t||requestAnimationFrame(p)}).observe(document.body,{childList:true,subtree:true});p()})</script>
+</body>
+</html>

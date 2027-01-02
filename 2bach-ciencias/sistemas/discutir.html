@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discutir con un parámetro · Sistemas · 2.º Bach Ciencias</title>
+<meta name="description" content="Discutir con un parámetro para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Sistemas: Discutir con un parámetro">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/sistemas/discutir.html">
+<meta property="og:title" content="Discutir con un parámetro · Sistemas · 2.º Bach Ciencias">
+<meta property="og:description" content="Discutir con un parámetro para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-2" data-tema="Sistemas" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-2">Sistemas</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Discutir con un parámetro</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-2">Sistemas</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Sistemas, apartado 1</p>
+  <h1>Discutir con un parámetro</h1>
+  <p class="entrada">Discutir es decir, para cada valor de la letra, si hay una solución, infinitas o ninguna. Se hace comparando rangos.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>$|A|=0$ no es S.I. ni S.C.I. todavía: falta el rango de $A^*$.</li><li>Escribe todos los casos, también el de $|A|\ne0$.</li></ul>
+  <h3>Truco</h3><ul><li>Si dos filas de $(A|B)$ son iguales, el sistema no es S.C.D.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c4" id="base-1">
+  <h3>Clases de sistemas y Gauss</h3>
+  <div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Sistema</th><th>Soluciones</th><th>Última fila de Gauss</th></tr></thead><tbody><tr><td>Compatible determinado (S.C.D.)</td><td>Una</td><td>$0\ \ 0\ \ k\mid m$, con $k\ne0$</td></tr><tr><td>Compatible indeterminado (S.C.I.)</td><td>Infinitas</td><td>$0\ \ 0\ \ 0\mid 0$</td></tr><tr><td>Incompatible (S.I.)</td><td>Ninguna</td><td>$0\ \ 0\ \ 0\mid m$, con $m\ne0$</td></tr></tbody></table></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="mz-fila"><div class="formula">$$ \left(\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\2&amp;1&amp;-1&amp;1\\1&amp;-1&amp;2&amp;5\end{array}\right) $$</div><div class="formula">$$ \xrightarrow[F_3-F_1]{F_2-2F_1}\left(\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;-1&amp;-3&amp;-11\\0&amp;-2&amp;1&amp;-1\end{array}\right) $$</div><div class="formula">$$ \xrightarrow{F_3-2F_2}\left(\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;-1&amp;-3&amp;-11\\0&amp;0&amp;7&amp;21\end{array}\right) $$</div></div><div class="formula">$$ 7z=21\iff z=3;\qquad -y-9=-11\iff y=2;\qquad x=1 $$</div></div><p class="nota">La tabla es para 3 ecuaciones y 3 incógnitas, cuando las dos primeras filas no se anulan. Cambiar dos filas de sitio no cambia las soluciones.</p>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Tres ecuaciones con tres incógnitas</h3>
+  <div class="recuadro def"><span class="tit">Teorema de Rouché-Fröbenius (3 incógnitas)</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Rangos</th><th>El sistema es</th><th>Soluciones</th></tr></thead><tbody><tr><td>$\operatorname{rg}A=\operatorname{rg}A^*=3$</td><td>S.C.D.</td><td>Una</td></tr><tr><td>$\operatorname{rg}A=\operatorname{rg}A^*&lt;3$</td><td>S.C.I.</td><td>Infinitas</td></tr><tr><td>$\operatorname{rg}A\ne\operatorname{rg}A^*$</td><td>S.I.</td><td>Ninguna</td></tr></tbody></table></div></div><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$|A|$ con la letra</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Resuelvo $|A|=0$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Si $|A|\ne0$: S.C.D.</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Cada valor que da 0, por separado: rango de $A$ y de $A^*$</div></div></div><p class="nota">$A$: los coeficientes. $A^*$: los coeficientes y la columna de los términos independientes.</p>
+  <div class="ppau" data-a="1" data-s="Tres ecuaciones con tres incógnitas"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Sistemas homogéneos</h3>
+  <div class="recuadro def"><span class="tit">Todos los términos independientes son 0</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th></th><th>El sistema es</th><th>Soluciones</th></tr></thead><tbody><tr><td>$|A|\ne0$</td><td>S.C.D.</td><td>Solo la trivial: $(0,0,0)$</td></tr><tr><td>$|A|=0$</td><td>S.C.I.</td><td>Infinitas, además de la trivial</td></tr></tbody></table></div></div><p class="nota">Nunca es S.I.: $(0,0,0)$ siempre vale. Por eso $\operatorname{rg}A=\operatorname{rg}A^*$ y basta con estudiar $|A|$.</p>
+  <div class="ppau" data-a="1" data-s="Sistemas homogéneos"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Más ecuaciones que incógnitas</h3>
+  <div class="recuadro def"><span class="tit">Con 2 incógnitas y 3 ecuaciones, $A^*$ es cuadrada</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$|A^*|$ con la letra</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Si $|A^*|\ne0$: $\operatorname{rg}A^*=3$ y $\operatorname{rg}A\le2$, S.I.</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Si $|A^*|=0$: sustituyo y miro los rangos</div></div></div></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Con 2 incógnitas</th><th>Es</th></tr></thead><tbody><tr><td>$\operatorname{rg}A=\operatorname{rg}A^*=2$</td><td>S.C.D.</td></tr><tr><td>$\operatorname{rg}A=\operatorname{rg}A^*=1$</td><td>S.C.I.</td></tr></tbody></table></div><p class="nota">Se compara con el número de incógnitas, que es 2, no con el de ecuaciones.</p>
+  <div class="ppau" data-a="1" data-s="Más ecuaciones que incógnitas"></div>
+</div>
+<div class="tarjeta-tipo c3" id="tipo-4">
+  <h3>La letra solo está en los términos independientes</h3>
+  <div class="recuadro def"><span class="tit">$|A|$ no lleva la letra</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">$|A|=0$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Un menor de orden 2 distinto de 0</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Lo orlo con la columna $B$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Ese determinante lleva la letra</div></div></div></div><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>El menor orlado</th><th>Es</th></tr></thead><tbody><tr><td>$\ne0$</td><td>$\operatorname{rg}A=2\ne\operatorname{rg}A^*=3$: S.I.</td></tr><tr><td>$=0$</td><td>$\operatorname{rg}A=\operatorname{rg}A^*=2$: S.C.I.</td></tr></tbody></table></div><p class="nota">Si $|A|\ne0$, el sistema es S.C.D. para cualquier valor de la letra.</p>
+  <div class="ppau" data-a="1" data-s="La letra solo está en los términos independientes"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a class="sig" href="resolver.html"><small>Siguiente</small><b>2. Resolver</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+</body>
+</html>

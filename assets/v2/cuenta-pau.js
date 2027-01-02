@@ -6,8 +6,9 @@
   var raiz = document.currentScript.src.replace(/assets\/v2\/cuenta-pau\.js.*$/, "");
   var a = document.createElement("a");
   a.className = "cuenta-pau";
-  a.href = raiz + "2bach-ccss/entregas.html#calendario";
-  a.title = "PAU de Andalucía: 1, 2 y 3 de junio de 2027. Pulsa para ver el calendario de entregas semanales";
+  var CIE = /2bach-ciencias/.test(location.pathname);
+  a.title = "PAU de Andalucía: 1, 2 y 3 de junio de 2027. Pulsa para ver " + (CIE ? "cómo es el examen" : "el calendario de entregas semanales");
+  a.href = raiz + (CIE ? "2bach-ciencias.html#examen" : "2bach-ccss/entregas.html#calendario");
   function pinta(){
     var h = new Date(); h.setHours(0,0,0,0);
     var d = Math.round((PRIMERO - h)/864e5);

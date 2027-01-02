@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Límites · Análisis · 2.º Bach Ciencias</title>
+<meta name="description" content="Límites para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta name="mates:pagina" content="Análisis: Límites">
+<meta name="mates:curso" content="2.º Bach Ciencias">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/v2/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v2/fuentes/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="canonical" href="https://cerezillamates.github.io/2bach-ciencias/analisis/limites.html">
+<meta property="og:title" content="Límites · Análisis · 2.º Bach Ciencias">
+<meta property="og:description" content="Límites para la PAU de Matemáticas II de Andalucía: teoría, pasos y ejercicios resueltos a mano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="../../assets/v2/estilo.css?v=202612311534">
+<link rel="stylesheet" href="../../assets/v2/prob.css?v=202701011436">
+<script src="../../assets/v2/profe.js?v=20261207a"></script>
+<script src="../../assets/v2/atras.js?v=20261225c8"></script>
+<script src="../../assets/v2/mates.js?v=20261226a9" defer></script>
+<script src="../../assets/katex/katex.min.js" defer></script>
+<script src="pau/datos.js?v=20270102b" defer></script>
+<script src="../../assets/v2/tiempo.js?v=20261231r1" defer></script>
+<script src="../../assets/v2/pizarra-clase.js?v=20270101s1" defer></script>
+<script src="../../assets/v2/prob-pau.js?v=202701011436" defer></script>
+<script src="../../assets/v2/fichas.js?v=20261225c8" defer></script>
+<link rel="stylesheet" href="../../assets/v2/geometria.css?v=20270102a">
+<link rel="stylesheet" href="../../assets/v2/marco.css?v=20270101s1">
+</head>
+<body class="marco" data-volver="../../2bach-ciencias.html#tema-4" data-tema="Análisis" style="--tapa:#1f4a3a">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="barra-in">
+  <a class="marca" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="34" height="34" style="border-radius:8px"><span>Matemáticas<small>Seño Mercedes Cerezo</small></span></a>
+  <nav class="migas" aria-label="Estás en"><a href="../../index.html">Inicio</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html">2.º Bach Ciencias</a><span class="sep" aria-hidden="true">/</span><a href="../../2bach-ciencias.html#tema-4">Análisis</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Límites</span></nav><a class="volver" href="../../2bach-ciencias.html#tema-4">Análisis</a>
+  <div class="acciones"></div>
+</div></header>
+<script src="../../assets/v2/cuenta-pau.js?v=20270102b"></script>
+<div class="hoja">
+  <aside class="margen" aria-label="En esta página"></aside>
+  <main class="cuerpo" id="contenido">
+<div>
+<div class="cabeza-postit">
+<header class="portada-pag">
+  <p class="curso">Análisis, apartado 1</p>
+  <h1>Límites</h1>
+  <p class="entrada">Casi todos salen con la regla de L'Hôpital. Antes de usarla, sustituye: tiene que salir una indeterminación.</p>
+</header>
+<section id="fallos" class="pinchado" aria-label="Errores frecuentes y consejos">
+  <h2>Ojo</h2><ul><li>L'Hôpital solo vale con $\frac00$ o $\frac\infty\infty$.</li><li>Escribe la indeterminación: se puntúa.</li></ul>
+  <h3>Truco</h3><ul><li>$\ln(x)$ crece más despacio que $x$, y $x$ más despacio que $e^x$.</li></ul>
+</section>
+</div>
+<section id="teoria">
+  <h2>Teoría y ejercicios de la PAU</h2>
+<div class="tarjeta-tipo c3" id="base-1">
+  <h3>Antes de L'Hôpital</h3>
+  <div class="recuadro def"><span class="tit">Primero, sustituye</span><div class="tabla-desliza"><table class="tabla apila"><thead><tr><th>Si sale</th><th>El límite</th></tr></thead><tbody><tr><td>Un número</td><td>Es ese número</td></tr><tr><td>$\left[\dfrac k0\right]$, con $k\ne0$</td><td>Es infinito: mira los dos laterales para saber el signo</td></tr><tr><td>$\left[\dfrac k\infty\right]$</td><td>$0$</td></tr><tr><td>$\left[\dfrac00,\ \text{IND}\right]$, $\left[\dfrac\infty\infty,\ \text{IND}\right]$</td><td>Indeterminación: factoriza o L'Hôpital</td></tr><tr><td>$[\infty-\infty,\ \text{IND}]$</td><td>Indeterminación: haz la resta o usa el conjugado</td></tr><tr><td>$[0\cdot\infty,\ \text{IND}]$</td><td>Indeterminación: escríbelo como un cociente</td></tr></tbody></table></div></div><div class="mz-dos"><div><div class="recuadro def"><span class="tit">Cociente de polinomios, en el infinito</span><div class="tabla-desliza"><table class="tabla"><thead><tr><th>Grado</th><th>Límite</th></tr></thead><tbody><tr><td>Arriba mayor</td><td>$\pm\infty$</td></tr><tr><td>Iguales</td><td>Cociente de los coeficientes principales</td></tr><tr><td>Abajo mayor</td><td>$0$</td></tr></tbody></table></div></div></div><div><div class="recuadro def"><span class="tit">Con el conjugado</span><div class="formula">$$ \lim_{x\to+\infty}\left(\sqrt{x^2+2x}-x\right)=[\infty-\infty,\ \text{IND}] $$</div><div class="formula">$$ =\lim_{x\to+\infty}\frac{2x}{\sqrt{x^2+2x}+x}=\frac2{1+1}=1 $$</div></div></div></div><details class="plegado"><summary>Laboratorio: Acércate</summary><div><div class="lab" data-lab="acercate" id="lab-acercate">
+    <header><h3>Acércate</h3><p>Elige un límite y mueve el deslizador. Los puntos se acercan al valor de <span class="m"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> (o se van al infinito) y abajo ves a qué se acercan sus imágenes y si es una asíntota vertical, una asíntota horizontal o una discontinuidad evitable.</p></header>
+    <div class="lienzo"><svg class="graf" role="img" aria-label="Gráfica de la función con dos puntos que se acercan al valor del límite"></svg></div>
+    <div class="mandos"></div>
+    <div class="lectura" aria-live="polite"></div>
+  </div></div></details>
+</div>
+<div class="tarjeta-tipo c0" id="tipo-1"><span id="metodo"></span><span id="tarjeta-pasos"></span>
+  <h3>Regla de L'Hôpital</h3>
+  <div class="recuadro def"><span class="tit">Regla de L'Hôpital</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Sustituye</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Sale $\dfrac00$ o $\dfrac\infty\infty$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Deriva arriba y abajo, por separado</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Sustituye otra vez</div></div></div></div><div class="mz-dos"><div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="formula">$$ \lim_{x\to0}\frac{e^x-1}{\operatorname{sen}(x)}=\left[\frac00,\ \text{IND}\right] $$</div><div class="formula">$$ =\lim_{x\to0}\frac{e^x}{\cos(x)}=\frac11=1 $$</div></div></div><div><div class="recuadro def"><span class="tit">Si sale $0\cdot\infty$</span><div class="formula">$$ f\cdot g=\frac f{1/g} $$</div><div class="formula">$$ x\,e^{-x}=\frac x{e^x} $$</div></div></div></div><p class="nota">No es la derivada de un cociente: se deriva el numerador y se deriva el denominador, cada uno por su lado. Si vuelve a salir una indeterminación, se repite.</p>
+  <div class="ppau" data-a="1" data-s="Regla de L'Hôpital"></div>
+</div>
+<div class="tarjeta-tipo c1" id="tipo-2">
+  <h3>Hallar un parámetro</h3>
+  <div class="recuadro def"><span class="tit">El límite es finito</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">L'Hôpital hasta que el denominador sea 0 y el numerador no</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Numerador $=0$: sale la primera letra</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Sigue con L'Hôpital</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Iguala al valor del enunciado</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="formula">$$ \lim_{x\to0}\frac{\operatorname{sen}(x)-ax}{x^2}=\left[\frac00,\ \text{IND}\right]=\lim_{x\to0}\frac{\cos(x)-a}{2x}=\left[\frac{1-a}0\right] $$</div><div class="formula">$$ 1-a=0\iff a=1 $$</div></div><p class="nota">Un número distinto de 0 entre 0 da infinito. Para que el límite sea finito, el numerador también tiene que valer 0.</p>
+  <div class="ppau" data-a="1" data-s="Hallar un parámetro"></div>
+</div>
+<div class="tarjeta-tipo c2" id="tipo-3">
+  <h3>Restas: infinito menos infinito</h3>
+  <div class="recuadro def"><span class="tit">$\infty-\infty$</span><div class="cmapa cm-sin-raiz"><div class="cm-fila"><div class="cm-n">Haz la resta: un solo cociente</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">Ahora sale $\dfrac00$</div><span class="cm-fl" aria-hidden="true">→</span><div class="cm-n">L'Hôpital</div></div></div></div><div class="recuadro def"><span class="tit">Ejemplo</span><div class="formula">$$ \lim_{x\to0}\left(\frac1x-\frac1{e^x-1}\right)=\lim_{x\to0}\frac{e^x-1-x}{x\,(e^x-1)}=\left[\frac00,\ \text{IND}\right] $$</div></div>
+  <div class="ppau" data-a="1" data-s="Restas: infinito menos infinito"></div>
+</div>
+</section>
+<nav class="siguiente" aria-label="Apartados"><a class="sig" href="derivabilidad.html"><small>Siguiente</small><b>2. Continuidad y derivabilidad</b></a></nav>
+</div>
+  </main>
+</div>
+<footer class="pie">
+  <p>Materiales de <b>Mercedes Cerezo</b>, profesora de Matemáticas. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license noopener" target="_blank">Licencia CC BY-NC-SA 4.0</a>: puedes usarlos y adaptarlos citando la autoría, sin fines comerciales y con la misma licencia.</p>
+  <p>Los enunciados de la PAU pertenecen a sus universidades y comunidades.</p>
+</footer>
+<script src="../../assets/v2/pasa-hoja.js?v=20270101h3" defer></script>
+<script src="../../assets/v2/marco.js?v=20261226a4" defer></script>
+<script src="../../assets/v2/grafica.js?v=20261226a5" defer></script>
+<script>addEventListener("load",()=>{let t=0;const p=()=>{t=0;if(window.pintaGrafs)pintaGrafs()};new MutationObserver(()=>{t=t||requestAnimationFrame(p)}).observe(document.body,{childList:true,subtree:true});p()})</script>
+</body>
+</html>

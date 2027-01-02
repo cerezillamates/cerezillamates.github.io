@@ -8,7 +8,8 @@
 "use strict";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const TEMAS = [["matrices", "Matrices", "#0f6b4f"], ["sistemas", "Sistemas", "#a8480f"], ["programacion-lineal", "Programación lineal", "#1d3fbf"],
+const CIENCIAS = /2bach-ciencias/.test(location.pathname);
+const TEMAS = CIENCIAS ? [["matrices", "Matrices", "#0f6b4f"], ["sistemas", "Sistemas", "#a8480f"], ["geometria", "Geometría", "#1d3fbf"], ["analisis", "Análisis", "#5b35a5"], ["probabilidad", "Probabilidad", "#a3275c"]] : [["matrices", "Matrices", "#0f6b4f"], ["sistemas", "Sistemas", "#a8480f"], ["programacion-lineal", "Programación lineal", "#1d3fbf"],
   ["analisis", "Análisis", "#5b35a5"], ["probabilidad", "Probabilidad", "#a3275c"], ["inferencia", "Inferencia", "#0b6a80"]];
 /* andalucia-antes.html: el mismo archivador con los exámenes de Andalucía de antes de la LOMLOE (pau/antes.js) */
 const ANTES = /andalucia-antes/.test(location.pathname), PAG = ANTES ? "andalucia-antes.html" : "selectividad.html";
@@ -19,14 +20,14 @@ const LETRAS = [["A", 1, "Dimensiones: ¿se puede multiplicar?", "Dimensiones"],
   ["B", 2, null, "Potencias"], ["C", 4, null, "Inversa"], ["C*", 4, "¿Tiene inversa? Con un parámetro", "¿Tiene inversa?"], ["D", 5, null, "Ecuaciones matriciales"], ["D*", 5, "Sistemas de matrices", "Sistemas de matrices"],
   ["E", 3, null, "Determinantes y rango"], ["F", 6, null, "Problemas con matrices"]];
 function tipos(){
-  if(TEMA_ === "matrices") return LETRAS.map(l => ({k: l[0], a: l[1], s: l[2], t: l[3]}));
+  if(TEMA_ === "matrices" && !CIENCIAS) return LETRAS.map(l => ({k: l[0], a: l[1], s: l[2], t: l[3]}));
   const A = window.PAUPL ? PAUPL.tipos : (window.PROB || window.PAU).apartados;
   return Object.keys(A).map(k => ({k, a: k, s: null, t: Array.isArray(A[k]) ? A[k][0] : A[k]}));
 }
 function codigos(e){
   if(e.T) return e.T.map(String);
   const v = [[e.a, e.s]].concat(Array.isArray(e.x) ? e.x : []);
-  if(TEMA_ !== "matrices") return [...new Set(v.map(p => String(p[0])))];
+  if(TEMA_ !== "matrices" || CIENCIAS) return [...new Set(v.map(p => String(p[0])))];
   const c = [...new Set(v.map(p => (LETRAS.find(l => l[1] === +p[0] && l[2] === p[1]) || LETRAS.find(l => l[1] === +p[0]))[0]))];
   return c.filter(k => k.includes("*") || !c.some(o => o !== k && o[0] === k));   /* C* ya incluye calcular la inversa */
 }
@@ -80,7 +81,7 @@ function monta(){
   const marcar = {"programacion-lineal": "tabla.html", analisis: "#funciones"}[TEMA_];
   s.innerHTML = `<div class="m-fila tp-fila"><h2 class="m-tit"><span>${YO[1]}: ${ANTES ? "Andalucía antes de la LOMLOE" : "tabla PAU"}</span></h2><button type="button" class="m-voltea" data-tp="detras">Ejercicios</button></div>
     <div class="tp-mandos">${ANTES ? "" : `<span class="tp-dos" role="group" aria-label="Tabla"><button type="button" data-vista="and">Andalucía</button><button type="button" data-vista="resto">Otras comunidades</button></span>`}
-      <button type="button" class="boton fino" data-tp="tabla">Imprimir la tabla</button>${marcar && !ANTES ? `<a href="${marcar}">Marcar los hechos</a>` : ""}<a href="${ANTES ? "selectividad.html" : "andalucia-antes.html"}">${ANTES ? "Archivador desde 2017" : "Andalucía antes de la LOMLOE"}</a><span class="tp-nota"></span></div>
+      <button type="button" class="boton fino" data-tp="tabla">Imprimir la tabla</button>${marcar && !ANTES ? `<a href="${marcar}">Marcar los hechos</a>` : ""}${CIENCIAS && TEMA_ === "probabilidad" ? "" : `<a href="${ANTES ? "selectividad.html" : "andalucia-antes.html"}">${ANTES ? "Archivador desde 2017" : "Andalucía antes de la LOMLOE"}</a>`}<span class="tp-nota"></span></div>
     <div class="tp-ley" role="group" aria-label="Tipos de ejercicio">${TIPOS.map(t => `<button type="button" data-k="${t.k}" aria-pressed="false"><b>${t.k}</b> ${esc(t.t)}</button>`).join("")}</div>
     <div class="tp-caja" tabindex="0" role="region" aria-label="Tabla PAU"></div>
     ${FUERA.size ? `<p class="tp-fuera">Fuera de la tabla: ${[...FUERA].map(([k, v], i) => `<button type="button" data-f="${i}">${esc(k)} (${v.n})</button>`).join(", ")}</p>` : ""}`;
