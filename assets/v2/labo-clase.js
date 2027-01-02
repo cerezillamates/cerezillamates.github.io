@@ -80,7 +80,7 @@ var P = {
   [S`$x^2 - 5x + 4 < 0$. Solución: $(-\infty, 1) \cup (4, +\infty)$`, 0, S`Prueba con $x = 0$: queda $4 < 0$, que es falso.`],
   ["A 30 m de una torre, el ángulo de elevación es de 40°. La torre mide 25,2 m", 1, "Con 45° mediría lo mismo que la distancia, 30 m. Con 40°, algo menos."],
   ["La hipotenusa mide 8 cm y un cateto, 9,2 cm", 0, "Un cateto no puede medir más que la hipotenusa."],
-  [S`La distancia entre $(1, 2)$ y $(4, 6)$ es $-5$`, 0, "Una distancia no puede ser negativa."],
+  [S`La distancia entre $(2, 1)$ y $(5, 5)$ es $-5$`, 0, "Una distancia no puede ser negativa."],
   [S`$P(A) = 0{,}4$ y $P(A \cap B) = 0{,}5$`, 0, S`$A \cap B$ está dentro de $A$: su probabilidad no puede ser mayor.`],
   ["Cinco personas se pueden poner en fila de 120 formas distintas", 1, S`$5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$`],
   [S`El coeficiente de correlación es $r = -1{,}2$`, 0, S`$r$ está entre −1 y 1.`]],
@@ -93,11 +93,11 @@ var P = {
   [S`$P(Z < -1) = 0{,}1587$`, 1, "−1 está a la izquierda del 0: tiene que salir menos de 0,5."],
   ["Un banco da un 5 % nominal anual, con intereses cada mes. La TAE es del 4,8 %", 0, "Los intereses de cada mes también dan intereses: la TAE no puede ser menor que el 5 %."],
   ["Un préstamo de 6000 € se devuelve en 24 cuotas de 240 €", 0, S`$24 \cdot 240 = 5760$ €: se devolvería menos de lo prestado.`],
-  [S`$\log x + \log (x - 3) = 1$. Solución: $x = -2$`, 0, S`$\log(-2)$ no existe.`],
+  [S`$\log x + \log (x - 9) = 1$. Solución: $x = -1$`, 0, S`$\log(-1)$ no existe.`],
   [S`$2^x = -8$. Solución: $x = -3$`, 0, S`$2^x$ siempre es positivo. No tiene solución.`],
   [S`$\displaystyle\lim_{x \to +\infty} \dfrac{2x^2 + 1}{x^2 - 3} = 2$`, 1, "Tienen el mismo grado: es el cociente de los coeficientes de mayor grado."],
   [S`$f$ es creciente en $(0, 3)$ y $f'(2) = -4$`, 0, "Donde la función crece, la derivada no puede ser negativa."],
-  [S`La recta tangente a $f(x) = x^2$ en $x = 3$ es $y = 6x - 9$`, 1, S`Pasa por $(3, 9)$ y su pendiente es $f'(3) = 6$.`],
+  [S`La recta tangente a $f(x) = x^2$ en $x = 2$ es $y = 4x - 4$`, 1, S`Pasa por $(2, 4)$ y su pendiente es $f'(2) = 4$.`],
   [S`La desviación típica de 3, 3, 3 y 3 es 0`, 1, "Todos los datos son iguales a la media: no se separan nada."],
   [S`$P(B) = 0{,}2$ y $P(A \cap B) = 0{,}3$`, 0, S`$A \cap B$ está dentro de $B$: su probabilidad no puede ser mayor.`]],
 "2bach-ccss": [
@@ -107,7 +107,7 @@ var P = {
   [S`En $[0, 4]$, el máximo absoluto de $f$ es 5 y $f(4) = 9$`, 0, "Ningún valor de la función en el intervalo puede pasar del máximo absoluto. Faltaba mirar los extremos."],
   [S`La recta $x = -1$ es A.V. de $f(x) = \dfrac{1}{x^2 + 1}$`, 0, S`El denominador nunca es 0: $\nexists$ A.V.`],
   [S`La recta $y = 3$ es A.H. de $f(x) = x^2 + 3$`, 0, S`Es una función polinómica: $\displaystyle\lim_{x \to \pm\infty} f(x) = +\infty$ y $\nexists$ A.H.`],
-  [S`La recta $y = 2$ es A.H. de $f(x) = \dfrac{2x + 1}{x - 3}$`, 1, S`$\displaystyle\lim_{x \to \pm\infty} \dfrac{2x + 1}{x - 3} = 2$`],
+  [S`La recta $y = 2$ es A.H. de $f(x) = \dfrac{4x - 1}{2x + 3}$`, 1, S`$\displaystyle\lim_{x \to \pm\infty} \dfrac{4x - 1}{2x + 3} = \dfrac{4}{2} = 2$`],
   [S`$f'(2) = 0$, $f''(2) = -6$ y $f$ tiene un mínimo relativo en $x = 2$`, 0, S`Si $f''(2) < 0$, es un máximo relativo.`],
   [S`La recta tangente a $f(x) = x^2$ en $x = 1$ es $y = 2x - 1$`, 1, S`Pasa por $(1, 1)$ y su pendiente es $f'(1) = 2$.`],
   [S`$f(2) = 7$ y la recta tangente en $x = 2$ es $y = 3x - 1$`, 0, S`En $x = 2$ la recta vale 5. Tiene que pasar por el punto $(2, 7)$.`],
@@ -132,7 +132,7 @@ var P = {
   [S`$P(A) = 0{,}6$ y $P(A \cup B) = 0{,}5$`, 0, S`En $A \cup B$ está todo $A$: su probabilidad no puede ser menor.`],
   [S`$A$ y $B$ son incompatibles, $P(A) = 0{,}7$ y $P(B) = 0{,}5$`, 0, S`Entonces $P(A \cup B) = 0{,}7 + 0{,}5 = 1{,}2$, mayor que 1.`],
   [S`$A$ y $B$ son independientes, $P(A) = 0{,}5$, $P(B) = 0{,}4$ y $P(A \cap B) = 0{,}2$`, 1, S`$0{,}5 \cdot 0{,}4 = 0{,}2$`],
-  [S`De 400 personas, 240 están a favor. El intervalo para la proporción es $(0{,}552;\; 0{,}648)$`, 1, S`El centro es 0,6, igual que $\hat p = \dfrac{240}{400}$.`]]
+  [S`De 100 personas, 50 están a favor. El intervalo para la proporción es $(0{,}402;\; 0{,}598)$`, 1, S`El centro es 0,5, igual que $\hat p = \dfrac{50}{100}$.`]]
 };
 L.puede = P;
 L.pon("puedeser", {t: "¿Puede ser?", g: "juego", d: "Esto es lo que ha salido al hacer un ejercicio. Di si puede ser, sin repetir la cuenta.", f: function(m, dib, c){

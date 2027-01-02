@@ -62,15 +62,18 @@ function ejes(x0, x1, y0, y1, u){ var w = (x1 - x0) * u, h = (y1 - y0) * u, X = 
     clip: '<clipPath id="lbc"><rect width="' + w + '" height="' + h + '"/></clipPath>'}; }
 
 /* ---------- La página ---------- */
+var tema = 0;
 function abre(){
   if(sale){ sale(); sale = null; }
-  var L = window.LAB, id = decodeURIComponent(location.hash.slice(1)), X = T[id], esta = L.lista.filter(function(x){ return x[0] === id; })[0], B = document.body;
+  var L = window.LAB, id = decodeURIComponent(location.hash.slice(1)), X = T[id], esta = L.lista.filter(function(x){ return x[0] === id; })[0], B = document.body, tem = /^tema-(\d+)$/.exec(id);
+  /* #tema-7: solo los laboratorios de ese tema, para entrar desde su carpeta */
+  if(!esta) tema = tem ? +tem[1] : 0; var DT = tema ? L.lista.filter(function(x){ return x[1] === tema; }) : L.lista; if(!DT.length){ tema = 0; DT = L.lista; }
   B.className = "labo marco"; B.style.setProperty("--tema", L.color); B.innerHTML = "";
-  var cab = el("header", "m-cab"), v = el("a", "m-volver", X && esta ? "Laboratorio" : L.curso); v.href = X && esta ? "#" : L.vuelve; v.title = "Volver a " + v.textContent; cab.append(v);
+  var cab = el("header", "m-cab"), v = el("a", "m-volver", X && esta ? "Laboratorio" : L.curso); v.href = X && esta ? "#" + (tema ? "tema-" + tema : "") : L.vuelve + (tema ? "#tema-" + tema : ""); v.title = "Volver a " + v.textContent; cab.append(v);
   var car = el("div", "m-carpeta", '<div class="m-hoja"><main class="m-papel"></main></div>'), P = car.querySelector("main"); B.append(cab, car);
   document.title = (X && esta ? X.t + " · " : "") + "Laboratorio · " + L.curso + " · Seño Mercedes Cerezo";
   if(!X || !esta){
-    P.innerHTML = '<h1 class="m-tit"><span>Laboratorio</span></h1>' + [["lab", "Mueve y mira"], ["juego", "Para jugar en clase"]].map(function(g){ return g[0] === "lab" && !L.teoria && !L.lista.some(function(x){ return T[x[0]].g === "lab"; }) ? "" : '<section class="lb-g"><h2>' + g[1] + "</h2><ul>" + L.lista.filter(function(x){ return T[x[0]].g === g[0]; }).map(function(x){ return '<li><a href="#' + x[0] + '"><b>' + T[x[0]].t + "</b><small>" + (x[1] ? "Tema " + x[1] + ". " : "") + x[2] + "</small></a></li>"; }).join("") + (g[0] === "lab" ? (L.teoria || []).map(function(x){ return '<li><a href="' + x[0] + '"><b>' + tx(x[1]) + "</b><small>" + x[2] + "</small></a></li>"; }).join("") : "") + "</ul></section>"; }).join("");
+    P.innerHTML = '<h1 class="m-tit"><span>Laboratorio' + (tema ? " · " + DT[0][2] : "") + '</span></h1>' + [["lab", "Mueve y mira"], ["juego", "Para jugar en clase"]].map(function(g){ return (tema || g[0] === "lab" && !L.teoria) && !DT.some(function(x){ return T[x[0]].g === g[0]; }) ? "" : '<section class="lb-g"><h2>' + g[1] + "</h2><ul>" + DT.filter(function(x){ return T[x[0]].g === g[0]; }).map(function(x){ return '<li><a href="#' + x[0] + '"><b>' + T[x[0]].t + "</b>" + (tema ? "" : "<small>" + (x[1] ? "Tema " + x[1] + ". " : "") + x[2] + "</small>") + "</a></li>"; }).join("") + (g[0] === "lab" ? (L.teoria || []).map(function(x){ return '<li><a href="' + x[0] + '"><b>' + tx(x[1]) + "</b><small>" + x[2] + "</small></a></li>"; }).join("") : "") + "</ul></section>"; }).join("") + (tema ? '<p class="lb-d"><a href="#">Ver todo el laboratorio</a></p>' : "");
     return; }
   P.append(el("h1", "m-tit", "<span>" + X.t + "</span>"), el("p", "lb-d", X.d));
   var dos = el("div", "lb-2" + (X.abajo ? " abajo" : "")), m = el("div", "lb-m"), dib = el("div", "lb-dib"); dos.append(m, dib); P.append(dos);
