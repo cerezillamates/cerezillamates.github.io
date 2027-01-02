@@ -5,8 +5,8 @@
 "use strict";
 var L = LABO, az = L.az, de = L.de, K = L.K, pol = L.pol, rec = L.rec, let_ = L.let_, lin = L.lin;
 function mas(v){ return v < 0 ? "- " + -v : "+ " + v; }
-function campo(p, t){ var l = L.el("label", "", t + " "), i = document.createElement("input"); i.type = "text"; i.inputMode = "decimal"; i.autocomplete = "off"; l.append(i); p.append(l); return i; }
-function lee(i){ var t = i.value.trim().replace(/[€\s]/g, "").replace(",", ".").replace("−", "-"); return t === "" ? NaN : Number(t); }
+function campo(p, t){ var l = L.el("label", "", t + " "), i = document.createElement("input"); i.type = "text"; i.inputMode = "text"; i.autocomplete = "off"; l.append(i); p.append(l); return i; }
+function lee(i){ var q = /^(-?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/.exec(i.value.replace(/[€\s]/g, "").replace(/,/g, ".").replace(/−/g, "-")); return q && +(q[2] || 1) ? q[1] / (q[2] || 1) : NaN; } /* el teclado de números del iPhone no tiene el menos */
 
 /* ---------- Dibuja el problema ---------- */
 L.pon("barras", {t: "Dibuja el problema", g: "juego", d: "Haz una barra para cada persona con trozos iguales de $x$ y con trozos de unidades. La ecuación se lee en el dibujo.", f: function(m, dib, C){
