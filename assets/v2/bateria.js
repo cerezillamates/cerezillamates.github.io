@@ -93,9 +93,29 @@ function inicio(){
 }
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* lo que escribe el alumno: coma o punto, fracción (3/4) y miles con punto (12.000) */
-function lee1(s, sol){ s = s.replace(/\s/g,"").replace(/−/g,"-"); if(/^-?\d{1,3}(\.\d{3})+$/.test(s) && Math.abs(sol) >= 1000) s = s.replace(/\./g,""); s = s.replace(/,/g,".");
-  const q = /^(-?[\d.]+)\/(-?[\d.]+)$/.exec(s); return q ? q[1]/q[2] : parseFloat(s); }
+/* lo que escribe el alumno: coma o punto, fracción (3/4), número mixto (2 1/2), miles (12.000 o 12 000), signo menos de cualquier tipo,
+   con su unidad o sin ella, con «x =» delante; en las probabilidades, también en %. Lo que no es un solo número da NaN: se avisa y no cuenta como fallo */
+const UNI = [["%"], ["°","º","grados"], ["°c","ºc","grados","°","º"], ["€","euros","euro"], ["h","horas","hora"], ["min","minutos","minuto"], ["s","segundos","segundo"], ["l","litros","litro"],
+  ["cm","centímetros","centimetros"], ["m","metros","metro"], ["km","kilómetros","kilometros"], ["mm","milímetros","milimetros"], ["kg","kilos","kilo","kilogramos"], ["g","gramos"], ["ha","hectáreas","hectareas"],
+  ["cm²","cm2","cm^2"], ["m²","m2","m^2"], ["cm³","cm3","cm^3"], ["€/día","€/dia"], ["unidades cuadradas","u²","u2"]];
+const un1 = "(?:\\d+(?:[.,]\\d+)?|[.,]\\d+)";
+function numero(s){
+  if(/^-?\d{1,3}([. ]\d{3})+(,\d+)?$/.test(s)) s = s.replace(/[. ]/g, "");      // miles
+  let q = new RegExp("^(-?) ?(" + un1 + ") ?/ ?(-?) ?(" + un1 + ")$").exec(s); const n = x => parseFloat(x.replace(",", "."));
+  if(q) return (q[1] ? -1 : 1) * (q[3] ? -1 : 1) * n(q[2]) / n(q[4]);
+  q = /^(-?) ?(\d+) (\d+) ?\/ ?(\d+)$/.exec(s); if(q) return (q[1] ? -1 : 1) * (+q[2] + q[3]/q[4]);
+  q = new RegExp("^(-?) ?(" + un1 + ")$").exec(s); return q ? (q[1] ? -1 : 1) * n(q[2]) : NaN; }
+function lee1(s, p){
+  s = s.toLowerCase().replace(/[−–—‐‑]/g, "-").replace(/\s+/g, " ").trim();
+  const nom = (/\$([a-zσ])\$[^$]*$/.exec(p.q) || [, "x"])[1]; if(s.startsWith(nom) && /^. ?=/.test(s)) s = s.slice(1).trim();
+  s = s.replace(/^= ?/, "").replace(/^\+ ?/, "");
+  const u = (p.unidad || "").toLowerCase(), suyas = u ? [u, u.replace(/s$/, ""), ...[].concat(...UNI.filter(g => g[0] === u || g.slice(1).includes(u) && !u.startsWith("°")))] : [];
+  const q = /^([-\d.,\/ ]*\d)(?: ?([^\d.,\/ -].*))?$/.exec(s); if(!q) return NaN;
+  const v = numero(q[1].trim());
+  if(!q[2] || suyas.includes(q[2])) return /^-?\d{1,3}\.\d{3}$/.test(q[1].trim()) && Math.abs(p.sol) < 1000 ? parseFloat(q[1]) : v;
+  if(q[2] === "%" && !u && p.sol > 0 && p.sol < 1) return v/100;
+  return NaN; }
+const acierta = (v, p) => Math.abs(v - p.sol) <= (p.tol || 0) + 1e-9;
 /* en los temas nuevos las opciones salen en distinto orden cada vez */
 function orden(p){ const r = p.opciones.map((_,k)=>k); if(B) for(let k=r.length-1;k>0;k--){ const j = Math.floor(Math.random()*(k+1)); [r[k],r[j]] = [r[j],r[k]]; } return r; }
 function pregunta(){
@@ -106,7 +126,7 @@ function pregunta(){
   enCurso = !practica;
   const campo = p.opciones
     ? `<div class="bt-ops">${orden(p).map(k=>`<button class="bt-op" data-k="${k}">${tx(p.opciones[k])}</button>`).join("")}</div>`
-    : `<div class="bt-num"><input id="r" inputmode="decimal" autocomplete="off" placeholder="tu resultado">${T.test.some(x=>x.sol < 0) ? `<button class="bt-b bt-signo" id="signo" type="button" aria-label="Cambiar el signo">+/−</button>` : ""}${p.unidad?`<span>${p.unidad}</span>`:""}<button class="bt-b main" id="comp">Comprobar</button></div>`;
+    : `<div class="bt-num"><input id="r" inputmode="decimal" autocomplete="off" placeholder="tu resultado"><button class="bt-b bt-signo" id="signo" type="button" aria-label="Cambiar el signo">+/−</button>${p.unidad?`<span>${p.unidad}</span>`:""}<button class="bt-b main" id="comp">Comprobar</button></div>`;
   pinta(`<section class="bt-card">
     <div class="bt-cab"><span class="bt-sec">${p.sec}</span><span class="bt-cont">Pregunta ${i+1} de ${N}${practica ? "" : ` · llevas ${notaTxt(total)} punto${total === 4 ? "" : "s"}`}</span></div>
     <div class="bt-q">${tx(p.q)}</div>
@@ -117,9 +137,9 @@ function pregunta(){
   if(p.opciones) raiz.querySelectorAll(".bt-op").forEach(b=>b.onclick = () => responde(+b.dataset.k === p.ok, +b.dataset.k, b));
   else {
     const r = document.getElementById("r"); if(innerWidth > 760) r.focus({preventScroll:true});
-    const signo = document.getElementById("signo"); if(signo) signo.onclick = () => { r.value = /^\s*[-−]/.test(r.value) ? r.value.replace(/^\s*[-−]/, "") : "-" + r.value; r.focus({preventScroll:true}); };   // el teclado de números del iPhone no tiene el menos
-    const comp = () => { const v = lee1(r.value, p.sol); if(isNaN(v)){ fb("aviso","Escribe un número (con coma para los decimales)."); return; }
-      responde(Math.abs(v - p.sol) <= (p.tol!=null ? p.tol : 0.01), null, null); };
+    document.getElementById("signo").onclick = () => { r.value = /^\s*[-−]/.test(r.value) ? r.value.replace(/^\s*[-−]/, "") : "-" + r.value; r.focus({preventScroll:true}); };   // el teclado de números del iPhone no tiene el menos
+    const comp = () => { const v = lee1(r.value, p); if(isNaN(v)){ fb("aviso","Escribe solo un número (con coma para los decimales)."); return; }
+      responde(acierta(v, p), null, null); };
     document.getElementById("comp").onclick = comp; r.addEventListener("keydown", e=>{ if(e.key==="Enter") comp(); });
   }
 }
@@ -134,7 +154,7 @@ function salta(){
   if(!E.intentos[i]){ E.intentos[i] = 1; guarda(); verSolucion(); fb("mal", `<b>Inténtalo antes de ver la solución.</b> <div class="bt-pista"><b>Pista:</b> ${tx(p.pista)}</div>${practica ? "" : `<small>Si la aciertas ahora: ${notaTxt(vale()/2)} puntos.</small>`}`); return; }   // nunca la solución a la primera
   E.cuartos[i] = 0; E.hecho[i] = true; E.saltada[i] = true; guarda();
   raiz.querySelectorAll(".bt-op").forEach(b=>{ b.disabled = true; if(+b.dataset.k === p.ok) b.classList.add("bien"); });
-  const inp = document.getElementById("r"); if(inp){ inp.disabled = true; inp.value = String(p.sol).replace(".", ","); document.getElementById("comp").disabled = true; }
+  const inp = document.getElementById("r"); if(inp){ inp.disabled = true; inp.value = String(p.sol).replace(".", ",").replace("-", "−"); document.getElementById("comp").disabled = true; }
   sigue(i);
   fb("aviso", `<b>La solución</b>
     <div class="bt-ex">${tx(p.explic)}</div>`);
