@@ -19,7 +19,7 @@ m: [
 m: [
  ["Calcula $\\lim\\limits_{x \\to 2} \\dfrac{x^2 - 4}{x - 2}$.", ["Sale 0 entre 0.", "El límite es 0."], 2, ["$\\lim\\limits_{x \\to 2} (x + 2) = 4$"], "Es una indeterminación: hay que factorizar y simplificar."],
  ["Calcula $\\lim\\limits_{x \\to +\\infty} \\dfrac{3x^2 + 1}{x^3}$.", ["Sale infinito entre infinito.", "El límite es 1."], 2, ["El límite es 0."], "Abajo el grado es mayor: el denominador crece más deprisa."],
- ["Calcula $\\lim\\limits_{x \\to +\\infty} (x^2 - x)$.", ["Sale infinito menos infinito.", "El límite es 0."], 2, ["Manda $x^2$: el límite es $+\\infty$."], "Prueba con $x = 100$: sale $9\\,900$."]]},
+ ["Calcula $\\lim\\limits_{x \\to +\\infty} (x^2 - x)$.", ["Sale infinito menos infinito.", "El límite es 0."], 2, ["Manda $x^2$: el límite es $+\\infty$."], "Prueba con $x = 100$: sale $9900$."]]},
 /* 3. Asíntotas */
 {e: [
  ["Resuelve $x^2 - 1 = 0$", "$x = 1$ y $x = -1$"],

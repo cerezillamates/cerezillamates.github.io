@@ -33,10 +33,10 @@ TEMA.registrar({
       pasos:[R`<b>a)</b> $2 \cdot Q(x) = 4x - 2$`, R`$x^2 - 3x + 2 - (4x - 2) = x^2 - 3x + 2 - 4x + 2 = x^2 - 7x + 4$`, R`<b>b)</b> $x \cdot Q(x) = 2x^2 - x$`, R`$2x^2 - x + x^2 - 3x + 2 = 3x^2 - 4x + 2$`],
       res:R`a) $x^2 - 7x + 4$ &nbsp; b) $3x^2 - 4x + 2$`,
       clave:R`Primero el producto y después la resta, con paréntesis: $-(4x - 2) = -4x + 2$.` },
-    { nivel:"Problema", min:7, enun:R`Con cerillas se hacen cuadrados en fila, pegados uno a otro. Para 1 cuadrado hacen falta 4 cerillas; para 2 cuadrados, 7; para 3 cuadrados, 10.<br><b>a)</b> ¿Cuántas hacen falta para 4 cuadrados? ¿Y para 5?<br><b>b)</b> Escribe la expresión para $n$ cuadrados.<br><b>c)</b> ¿Cuántas cerillas hacen falta para 20 cuadrados?`,
-      pasos:[R`<b>a)</b> Cada cuadrado nuevo añade 3 cerillas: $10 + 3 = 13$ y $13 + 3 = 16$`, R`<b>b)</b> Una cerilla para empezar y 3 por cada cuadrado: $3n + 1$`, R`Compruebo con $n = 3$: $3 \cdot 3 + 1 = 10$ ✓`, R`<b>c)</b> $3 \cdot 20 + 1 = 61$`],
-      res:R`a) 13 y 16 cerillas.<br>b) $3n + 1$<br>c) Hacen falta <b>61 cerillas</b>.`,
-      clave:R`No es $4n$: dos cuadrados pegados comparten una cerilla.` }
+    { nivel:"Problema", min:7, enun:R`Un polígono de $n$ lados tiene $D(n) = \dfrac{n^2 - 3n}{2}$ diagonales.<br><b>a)</b> Comprueba la fórmula con un cuadrado.<br><b>b)</b> ¿Cuántas diagonales tiene un hexágono? ¿Y un polígono de 10 lados?<br><b>c)</b> Calcula $D(3)$ y explica el resultado.`,
+      pasos:[R`<b>a)</b> $D(4) = \dfrac{4^2 - 3 \cdot 4}{2} = \dfrac{16 - 12}{2} = 2$. Un cuadrado tiene 2 diagonales ✓`, R`<b>b)</b> $D(6) = \dfrac{6^2 - 3 \cdot 6}{2} = \dfrac{36 - 18}{2} = 9$`, R`$D(10) = \dfrac{10^2 - 3 \cdot 10}{2} = \dfrac{100 - 30}{2} = 35$`, R`<b>c)</b> $D(3) = \dfrac{3^2 - 3 \cdot 3}{2} = \dfrac{9 - 9}{2} = 0$`],
+      res:R`a) Salen 2, las que tiene un cuadrado.<br>b) El hexágono tiene <b>9 diagonales</b> y el polígono de 10 lados, <b>35</b>.<br>c) Sale 0: un triángulo no tiene diagonales.`,
+      clave:R`$D(6)$ es el valor numérico del polinomio para $n = 6$. Primero, las potencias.` }
   ],
   casa: [
     { nivel:"Básico", enun:R`Dado $A(x) = 5x - 2x^3 + 4 + 3x^3 - x$:<br><b>a)</b> Redúcelo, ordénalo y di su grado. <b>b)</b> Calcula $A(2)$.`,

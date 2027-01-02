@@ -13,7 +13,7 @@ B(2,"$9 \\cdot 27$ como potencia de 3 es…",["$$3^2 \\cdot 3^3 = 3^5$$"],"Bases
 B(2,"Escribe como una sola potencia y calcula: $2^{10} : \\left(2^2\\right)^3$",["$$2^{10} : 2^6 = 2^4 = 16$$"],"Varias operaciones",16,"","Primero la potencia de la potencia.");
 B(3,"$5\\,600\\,000$ en notación científica es…",["La coma se mueve 6 lugares: $5,6 \\cdot 10^6$."],"Notación científica",["$5,6 \\cdot 10^6$","$56 \\cdot 10^5$","$5,6 \\cdot 10^5$"],"","El número de delante tiene que estar entre 1 y 10.");
 B(3,"Escribe con todas las cifras $8,04 \\cdot 10^4$.",["Muevo la coma 4 lugares: $8,04 \\cdot 10^4 = 80\\,400$."],"Al revés",80400,"","Mueve la coma 4 lugares a la derecha.");
-B(3,"$\\left(4 \\cdot 10^3\\right) \\cdot \\left(5 \\cdot 10^4\\right)$ es igual a…",["$$20 \\cdot 10^7 = 2 \\cdot 10^8$$"],"Multiplicar",["$2 \\cdot 10^8$","$2 \\cdot 10^7$","$9 \\cdot 10^7$"],"","20 es mayor que 10: hay que arreglarlo.");
+B(3,"Una empresa gana 32 millones de euros. En notación científica son…",["$$32\\,000\\,000 = 3,2 \\cdot 10^7$$"],"Notación científica",["$3,2 \\cdot 10^7$ €","$32 \\cdot 10^6$ €","$3,2 \\cdot 10^6$ €"],"","Un millón tiene 6 ceros.");
 B(3,"¿Cuál es el mayor?",["Miro primero el exponente: $1,2 \\cdot 10^8$."],"Comparar",["$1,2 \\cdot 10^8$","$9,9 \\cdot 10^7$","$8,7 \\cdot 10^6$"],"","Manda el exponente.");
 B(4,"Calcula $\\sqrt{256}$.",["$16^2 = 256$: <b>16</b>. O factorizando: $256 = 2^8$ y $\\sqrt{2^8} = 2^4 = 16$."],"Raíz cuadrada",16,"","Factoriza y divide el exponente entre 2.");
 B(4,"¿Cuánto vale $\\sqrt[3]{-64}$?",["$(-4)^3 = -64$: vale <b>−4</b>."],"Raíz cúbica",["$-4$","No existe","$-8$"],"","Busca un número que al cubo dé $-64$.");

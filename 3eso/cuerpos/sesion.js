@@ -11,7 +11,7 @@ m: [
  ["Halla el área de una esfera de 10 cm de diámetro.", ["$A = 4\\pi \\cdot 10^2 = 400\\pi$"], 1, ["$A = 4\\pi \\cdot 5^2 = 100\\pi \\approx 314,16 \\text{ cm}^2$"], "En la fórmula va el radio: 5 cm."]]},
 /* 2. Volúmenes */
 {e: [
- ["¿Cuántos litros son 3 500 cm³?", "3,5 litros"],
+ ["¿Cuántos litros son 3500 cm³?", "3,5 litros"],
  ["Resuelve $36h = 180$", "$h = 5$"],
  ["Calcula $\\sqrt[3]{64}$", "$4$"],
  ["¿Qué área tiene la base de un cilindro de 2 cm de radio?", "$4\\pi \\approx 12,57$ cm²"]],
@@ -25,6 +25,6 @@ m: [
  ["¿Cuántos grados gira la Tierra en una hora?", "$360 : 24 = 15$ grados"],
  ["¿Cuánto mide el arco de 90° en una circunferencia de 4 m de radio?", "$2\\pi \\approx 6,28$ m"]],
 m: [
- ["Una botella mide el doble de alto que otra semejante de 500 mL. ¿Cuánto contiene?", ["$500 \\cdot 2 = 1\\,000 \\text{ mL}$"], 1, ["$500 \\cdot 2^3 = 4\\,000 \\text{ mL}$"], "Crece a lo alto, a lo ancho y a lo largo: el volumen se multiplica por $k^3$."],
+ ["Una botella mide el doble de alto que otra semejante de 500 mL. ¿Cuánto contiene?", ["$500 \\cdot 2 = 1000 \\text{ mL}$"], 1, ["$500 \\cdot 2^3 = 4000 \\text{ mL}$"], "Crece a lo alto, a lo ancho y a lo largo: el volumen se multiplica por $k^3$."],
  ["Dos ciudades del mismo meridiano están a 40° N y a 10° S. ¿Cuántos grados las separan?", ["$40 - 10 = 30$"], 1, ["$40 + 10 = 50$"], "Están a distinto lado del ecuador."]]}
 ];

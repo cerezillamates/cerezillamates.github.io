@@ -10,7 +10,7 @@ B(2,"¿Qué magnitudes son directamente proporcionales?",["El doble de kilos cue
 B(2,"Tres camisetas iguales cuestan 25,50 €. ¿Cuánto cuestan 5?",["$$25,50 : 3 = 8,50 \\text{ €}$$$$5 \\cdot 8,50 = 42,50$$Cuestan <b>42,50 €</b>."],"Reducir a la unidad",42.5,"€","Halla cuánto cuesta una.");
 B(2,"Un grifo echa 36 litros en 4 minutos. ¿Cuántos echa en 15 minutos?",["$$36 : 4 = 9$$$$15 \\cdot 9 = 135$$Echa <b>135 litros</b>."],"Reducir a la unidad",135,"litros","¿Cuántos en un minuto?");
 B(2,"Con 6 kg de aceitunas se saca 1,2 L de aceite. ¿Cuántos litros se sacan con 50 kg?",["$$1,2 : 6 = 0,2 \\text{ L por kilo}$$$$50 \\cdot 0,2 = 10$$Se sacan <b>10 L</b>."],"Reducir a la unidad",10,"L","¿Cuánto sale de un kilo?");
-B(2,"Para 6 personas hacen falta 450 g de pasta. ¿Para cuántas personas hay con 1 200 g?",["Cada una, $450 : 6 = 75$ g.$$1200 : 75 = 16$$Hay para <b>16 personas</b>."],"Regla de tres",16,"personas","¿Cuánto come cada una?");
+B(2,"Para 6 personas hacen falta 450 g de pasta. ¿Para cuántas personas hay con 1200 g?",["Cada una, $450 : 6 = 75$ g.$$1200 : 75 = 16$$Hay para <b>16 personas</b>."],"Regla de tres",16,"personas","¿Cuánto come cada una?");
 B(2,"En un plano, 2 cm son 5 m. ¿Cuántos centímetros mide en el plano un pasillo de 15 m?",["$$x = \\dfrac{2 \\cdot 15}{5} = 6$$En el plano mide <b>6 cm</b>."],"Regla de tres",6,"cm","15 m es el triple de 5 m.");
 B(3,"¿Qué fracción es el 20 %?",["$$\\dfrac{20}{100} = \\dfrac{1}{5}$$"],"Fracción",[f(1,5),f(1,20),f(1,4)],"","20 de cada 100. Simplifica.");
 B(3,"¿Qué número decimal es el 6 %?",["$$6 : 100 = 0,06$$"],"Decimal",["$0,06$","$0,6$","$6,00$"],"","Divide entre 100.");

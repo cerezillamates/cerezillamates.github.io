@@ -17,7 +17,7 @@ m: [
  ["Calcula $\\dfrac{10 \\cdot 45}{6}$", "$\\dfrac{450}{6} = 75$"]],
 m: [
  ["3 kg de naranjas cuestan 4,50 €. ¿Cuánto cuestan 5 kg?", ["$\\dfrac{3}{5} = \\dfrac{x}{4,50}$", "$x = 2,70 \\text{ €}$"], 1, ["$\\dfrac{3}{5} = \\dfrac{4,50}{x}$", "$x = \\dfrac{5 \\cdot 4,50}{3} = 7,50 \\text{ €}$"], "Los 5 kg van con la $x$. Más kilos no pueden costar menos."],
- ["En un mapa a escala 1 : 20 000, dos pueblos están a 8 cm. ¿Qué distancia hay de verdad?", ["$8 \\cdot 20\\,000 = 160\\,000 \\text{ cm}$", "Hay 160 km."], 2, ["$160\\,000 \\text{ cm} = 1\\,600 \\text{ m}$", "Hay 1,6 km."], "Un kilómetro son 100 000 cm, no 1 000."]]},
+ ["En un mapa a escala 1 : 20 000, dos pueblos están a 8 cm. ¿Qué distancia hay de verdad?", ["$8 \\cdot 20\\,000 = 160\\,000 \\text{ cm}$", "Hay 160 km."], 2, ["$160\\,000 \\text{ cm} = 1600 \\text{ m}$", "Hay 1,6 km."], "Un kilómetro son 100 000 cm, no 1000."]]},
 /* 3. Proporcionalidad inversa */
 {e: [
  ["¿Directa o inversa? Más grifos iguales, menos tiempo en llenar.", "Inversa"],
@@ -56,13 +56,13 @@ m: [
  ["De 30 alumnos, 12 son chicos. ¿Qué porcentaje son?", ["$\\dfrac{30}{12} \\cdot 100 = 250$"], 1, ["$\\dfrac{12}{30} \\cdot 100 = 40$", "Son el 40 %."], "La parte, arriba. Una parte de la clase no puede pasar del 100 %."]]},
 /* 7. Interés simple */
 {e: [
- ["¿Cuánto es el 3 % de 2 000 €?", "$0,03 \\cdot 2\\,000 = 60$ €"],
+ ["¿Cuánto es el 3 % de 2000 €?", "$0,03 \\cdot 2000 = 60$ €"],
  ["¿Qué parte del año son 6 meses?", "La mitad"],
  ["450 € suben un 10 %. ¿En cuánto se quedan?", "$450 + 45 = 495$ €"],
- ["El 2 % de un número es 30. ¿Qué número es?", "$\\dfrac{100 \\cdot 30}{2} = 1\\,500$"]],
+ ["El 2 % de un número es 30. ¿Qué número es?", "$\\dfrac{100 \\cdot 30}{2} = 1500$"]],
 m: [
- ["Guardo 4 000 € al 2 % durante 3 años. ¿Cuánto dinero tendré?", ["$0,02 \\cdot 4\\,000 = 80$", "$4\\,000 + 80 = 4\\,080 \\text{ €}$"], 2, ["$3 \\cdot 80 = 240$", "$4\\,000 + 240 = 4\\,240 \\text{ €}$"], "80 € es lo que gano en un año, y son 3."],
- ["¿Qué interés dan 1 000 € al 5 % en 6 meses?", ["$0,05 \\cdot 1\\,000 = 50$", "$6 \\cdot 50 = 300 \\text{ €}$"], 2, ["$50 : 2 = 25 \\text{ €}$"], "50 € es el interés de un año, y 6 meses son medio."]]},
+ ["Guardo 4000 € al 2 % durante 3 años. ¿Cuánto dinero tendré?", ["$0,02 \\cdot 4000 = 80$", "$4000 + 80 = 4080 \\text{ €}$"], 2, ["$3 \\cdot 80 = 240$", "$4000 + 240 = 4240 \\text{ €}$"], "80 € es lo que gano en un año, y son 3."],
+ ["¿Qué interés dan 1000 € al 5 % en 6 meses?", ["$0,05 \\cdot 1000 = 50$", "$6 \\cdot 50 = 300 \\text{ €}$"], 2, ["$50 : 2 = 25 \\text{ €}$"], "50 € es el interés de un año, y 6 meses son medio."]]},
 /* 8. Grifos y trabajo en común */
 {e: [
  ["Calcula $\\dfrac{1}{4} + \\dfrac{1}{12}$", "$\\dfrac{4}{12} = \\dfrac{1}{3}$"],

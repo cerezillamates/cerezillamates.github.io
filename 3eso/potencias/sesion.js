@@ -20,7 +20,7 @@ m: [
  ["Escribe como una sola potencia $4^3 \\cdot 2^5$", ["$8^8$"], 1, ["$\\left(2^2\\right)^3 \\cdot 2^5$", "$2^6 \\cdot 2^5 = 2^{11}$"], "Las bases tienen que ser iguales: $4 = 2^2$."]]},
 /* 3. Notación científica */
 {e: [
- ["Calcula $2,5 \\cdot 10^3$", "$2\\,500$"],
+ ["Calcula $2,5 \\cdot 10^3$", "$2500$"],
  ["Calcula $10^{-2}$", "$\\dfrac{1}{100} = 0,01$"],
  ["Escribe como una sola potencia $10^4 \\cdot 10^{-7}$", "$10^{-3}$"],
  ["Calcula $4 \\cdot 10^2 + 3 \\cdot 10^2$", "$7 \\cdot 10^2 = 700$"]],

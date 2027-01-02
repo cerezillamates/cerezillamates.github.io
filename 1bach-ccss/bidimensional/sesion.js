@@ -7,7 +7,7 @@ window.SESION = [
  ["Halla la marca de clase de $[10, 20)$", "$15$"],
  ["¿Cuánto es el 80 % de 200?", "$160$"]],
 m: [
- ["Sueldos: media $1\\,500$ € y $\\sigma = 300$ €. Propinas: media 20 € y $\\sigma = 10$ €. ¿Qué es más regular?", ["10 es menor que 300.", "Las propinas."], 2, ["$CV = 0,2$ en los sueldos y $0,5$ en las propinas.", "Los sueldos."], "La desviación depende del tamaño de los datos: se compara el $CV$."],
+ ["Sueldos: media $1500$ € y $\\sigma = 300$ €. Propinas: media 20 € y $\\sigma = 10$ €. ¿Qué es más regular?", ["10 es menor que 300.", "Las propinas."], 2, ["$CV = 0,2$ en los sueldos y $0,5$ en las propinas.", "Los sueldos."], "La desviación depende del tamaño de los datos: se compara el $CV$."],
  ["Hay 40 datos. Para hallar $Q_1$, ¿qué número busco en la columna $F_i$?", ["$Q_1$ es el 25 %.", "Busco el 25."], 2, ["El 25 % de 40 es 10: busco el 10."], "25 es el porcentaje. En $F_i$ hay cantidades de datos."],
  ["$N = 10$, $\\bar{x} = 6$ y la suma de $x_i^2 \\cdot f_i$ es 400. Halla la desviación típica.", ["$\\sigma = \\sqrt{400 - 6^2}$", "$\\sigma \\approx 19,08$"], 1, ["$\\sigma = \\sqrt{\\dfrac{400}{10} - 6^2}$", "$\\sigma = 2$"], "Falta dividir la suma entre $N$."]]},
 /* 2. Tablas y covarianza */

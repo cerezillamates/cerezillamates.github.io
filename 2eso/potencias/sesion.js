@@ -21,13 +21,13 @@ m: [
  ["Escribe como una sola potencia $\\left(2^3\\right)^2$", ["$2^{3 + 2} = 2^5$"], 1, ["$2^{3 \\cdot 2} = 2^6$"], "En la potencia de una potencia, los exponentes se multiplican."]]},
 /* 3. Notación científica */
 {e: [
- ["Calcula $4,7 \\cdot 1\\,000$", "$4\\,700$"],
+ ["Calcula $4,7 \\cdot 1000$", "$4700$"],
  ["¿Cuántos ceros tiene un millón?", "Seis: $1\\,000\\,000 = 10^6$"],
  ["Escribe como una sola potencia $10^4 \\cdot 10^3$", "$10^7$"],
- ["Calcula $10^8 : 10^5$", "$10^3 = 1\\,000$"]],
+ ["Calcula $10^8 : 10^5$", "$10^3 = 1000$"]],
 m: [
  ["Escribe 45 000 en notación científica.", ["$45 \\cdot 10^3$"], 1, ["$4,5 \\cdot 10^4$"], "Vale lo mismo, pero el número de delante tiene que ser menor que 10."],
- ["Calcula $\\left(3 \\cdot 10^4\\right) \\cdot \\left(2 \\cdot 10^5\\right)$", ["$6 \\cdot 10^{4 \\cdot 5}$", "$6 \\cdot 10^{20}$"], 1, ["$6 \\cdot 10^{4 + 5}$", "$6 \\cdot 10^9$"], "Al multiplicar potencias de 10, los exponentes se suman."]]},
+ ["Escribe $2,5 \\cdot 10^4$ con todas las cifras.", ["Detrás de 25 pongo 4 ceros.", "$250\\,000$"], 1, ["Muevo la coma 4 lugares a la derecha.", "$25\\,000$"], "Uno de los lugares ya lo ocupa el 5: solo hacen falta 3 ceros."]]},
 /* 4. Raíces y operaciones combinadas */
 {e: [
  ["¿Qué números al cuadrado dan 49?", "$7$ y $-7$"],

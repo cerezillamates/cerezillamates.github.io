@@ -38,7 +38,7 @@ TEMA.registrar({
       pasos:["$\\bar{x} = \\dfrac{2 + 4 + 4 + 4 + 5 + 5 + 7 + 9}{8} = \\dfrac{40}{8} = 5$ goles",
              "$\\sigma^2 = \\dfrac{2^2 + 4^2 + 4^2 + 4^2 + 5^2 + 5^2 + 7^2 + 9^2}{8} - 5^2 = \\dfrac{232}{8} - 25 = 29 - 25 = 4$",
              "$\\sigma = \\sqrt{4} = 2$ goles"],
-      res:"Media 5, varianza 4 y desviación típica <b>2 goles</b>. $\\bar{x} \\pm \\sigma$: casi todos los partidos, entre 3 y 7 goles." },
+      res:"Media 5, varianza 4 y desviación típica <b>2 goles</b>. $\\bar{x} \\pm \\sigma$: la mayoría de los partidos, 6 de los 8, entre 3 y 7 goles." },
     { nivel:"Práctica", min:8,
       enun:"Vuelve a las dos calles del ruido (media 66 dB en las dos). Calcula la desviación típica de cada una. ¿Confirma lo que decía el rango?"+EST.datos([["Hora","1.ª","2.ª","3.ª","4.ª","5.ª"],["Calle Mayor",62,65,70,68,65],["Calle Olmo",50,72,64,75,69]]),
       pasos:["Mayor: $\\sigma^2 = \\dfrac{62^2 + 65^2 + 70^2 + 68^2 + 65^2}{5} - 66^2 = \\dfrac{21818}{5} - 4356 = 4363,6 - 4356 = 7,6$",

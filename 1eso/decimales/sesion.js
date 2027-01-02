@@ -5,7 +5,7 @@ window.SESION = [
  ["Escribe $\\dfrac{3}{10}$ con coma", "$0,3$"],
  ["Calcula $\\dfrac{1}{4} + \\dfrac{1}{2}$", "$\\dfrac{3}{4}$"],
  ["¿Cuántas centésimas son 2 décimas?", "20"],
- ["Redondea $3\\,482$ a las centenas", "$3\\,500$"]],
+ ["Redondea $3482$ a las centenas", "$3500$"]],
 m: [
  ["Ordena de menor a mayor: $0,5$, $0,38$ y $0,214$.", ["5 es menor que 38, y 38 es menor que 214.", "$0,5 < 0,38 < 0,214$"], 1, ["Con tres decimales: $0,500$, $0,380$ y $0,214$.", "$0,214 < 0,38 < 0,5$"], "Tener más cifras no es ser mayor. Se comparan primero las décimas."],
  ["Redondea $7,96$ a las décimas.", ["Quito el 6: sumo 1 al 9.", "$7,10$"], 2, ["$8,0$"], "9 décimas y una más son 10 décimas: una unidad."],
@@ -24,7 +24,7 @@ m: [
 {e: [
  ["Calcula $3,5 \\cdot 100$", "$350$"],
  ["Calcula $2,4 : 10$", "$0,24$"],
- ["¿Cuántos gramos tiene un kilo?", "$1\\,000$"],
+ ["¿Cuántos gramos tiene un kilo?", "$1000$"],
  ["Calcula $5 - 1,8$", "$3,2$"]],
 m: [
  ["Pasa 3,5 m a centímetros.", ["De metros a centímetros hay 2 lugares.", "$3,5 : 100 = 0,035$ cm"], 2, ["$3,5 \\cdot 100 = 350$ cm"], "El centímetro es más pequeño: salen más. Se multiplica."],
