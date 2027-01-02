@@ -1830,3 +1830,18 @@ body.marco .lab .lienzo svg{max-height:calc(100vh - 190px)}
 /* Análisis: el nombre, pequeño, al pie del ejercicio */
 .pp-pie::before{content:"Cerezilla Mates";font:600 1.15rem/1 "Caveat",cursive;color:#7b849a;white-space:nowrap}
 @media (max-width:640px){.pp-pie::before{flex:1 0 100%}}
+/* Notas rojas de las soluciones: siempre a la derecha de su paso y sin pisar la cuenta (Sergio, 2-ene-2027).
+   La columna de la cuenta nunca es más estrecha que su fórmula más larga; si no cabe, se desliza la hoja. */
+.mano{overflow-x:auto}
+.mano .r{grid-template-columns:minmax(min-content,1fr) minmax(150px,210px)}
+.piz-sol:not(.grande) .mano .r:has(>.anota),.pau-sel .mano .r:has(>.anota){display:grid;grid-template-columns:minmax(min-content,1fr) minmax(110px,30%);gap:0 16px;align-items:start}
+.piz-sol:not(.grande) .mano .anota,.pau-sel .mano .anota{grid-column:2;margin:4px 0 0}
+details.sol>.dentro.mano .r:has(>.anota){display:grid;grid-template-columns:minmax(min-content,1fr) minmax(130px,200px);gap:0 18px;align-items:start}
+details.sol>.dentro.mano .r:has(>.anota)>.anota{grid-column:2;margin:4px 0 0}
+.pzc-res .mano .r:has(>.anota),.pzc-pasos .mano .r:has(>.anota),.pzc-impr .mano .r:has(>.anota){display:grid;grid-template-columns:minmax(min-content,1fr) minmax(7em,28%);gap:0 1.2em;align-items:start}
+.pzc-res .mano .r:has(>.anota)>.anota,.pzc-pasos .mano .r:has(>.anota)>.anota,.pzc-impr .mano .r:has(>.anota)>.anota{grid-column:2}
+.mano .r:has(>.anota)>p,.mano .r:has(>.anota)>table,.mano .r:has(>.anota)>figure,.mano .r:has(>.anota)>.desliza{grid-column:1}
+@media (max-width:760px){
+  .mano .r,.piz-sol:not(.grande) .mano .r:has(>.anota),.pau-sel .mano .r:has(>.anota),details.sol>.dentro.mano .r:has(>.anota),.pzc-res .mano .r:has(>.anota),.pzc-pasos .mano .r:has(>.anota){grid-template-columns:minmax(0,1fr)}
+  .mano .anota,.piz-sol:not(.grande) .mano .anota,.pau-sel .mano .anota,details.sol>.dentro.mano .r:has(>.anota)>.anota,.pzc-res .mano .r:has(>.anota)>.anota,.pzc-pasos .mano .r:has(>.anota)>.anota{grid-column:1;margin:0 0 6px}
+}
